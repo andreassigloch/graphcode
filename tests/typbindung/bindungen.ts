@@ -51,13 +51,10 @@ import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleV
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, FunctionCriticality as FunctionCriticality_SCHEMA_function_criticality, MetricPolicySchema as MetricPolicySchema_SCHEMA_metric_policy, ModuleMetrics as ModuleMetrics_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
 import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e } from '@sigloch/graph-api-core';
 import { ReadinessMarkSchema as ReadinessMarkSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
-import { MetricVector as MetricVector_SCHEMA_metric_vector, metrics as fn_FUNC_arch_fitness } from '@sigloch/se-engine';
 
 // FUNC-apply-reseed — src/kernel/harness-import.ts#applyReseed
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_apply_reseed: (p1: z.infer<typeof OntologyJsonSchema_SCHEMA_ontology_json>) => (void) | Promise<void> = fn_FUNC_apply_reseed;
-// FUNC-arch-fitness — packages/se-engine/src/metrics.ts#metrics
-export const _FUNC_arch_fitness: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof MetricVector_SCHEMA_metric_vector>) | Promise<z.infer<typeof MetricVector_SCHEMA_metric_vector>> = fn_FUNC_arch_fitness;
 // FUNC-audit-stats: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-audit-trail — src/surface/audit.ts#projectAuditEntries
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -116,7 +113,6 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // FUNC-export-marker-clear — src/kernel/export-marker.ts#clearExportPending
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
-// FUNC-fit-advisory: nicht prüfbar — nicht exportiert
 // FUNC-function-criticality — packages/contracts/src/se/function-criticality.ts#functionCriticality
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_function_criticality: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>) | Promise<z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>> = fn_FUNC_function_criticality;
