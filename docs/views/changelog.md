@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 641 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 641 CR · 629 done · 1 open.
+Total: 641 CR · 630 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -260,7 +260,7 @@ Total: 641 CR · 629 done · 1 open.
 | `CR-GC-1035` | done | graphcodes eigene Messdaten docs/messung nach graphanalyze |
 | `CR-GC-1036` | done | Änderungs-Heatmap als Analyse-Tool nach graphanalyze |
 | `CR-GC-1037` | done | Push-Prüfung sperrt sich an ihren eigenen Test-Beispielwerten |
-| `CR-GC-1038` | n/a | Push-Prüfung über aise statt eigener Kopie |
+| `CR-GC-1038` | done | Push-Prüfung über aise statt eigener Kopie |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

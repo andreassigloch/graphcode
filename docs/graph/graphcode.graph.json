@@ -326,7 +326,8 @@
       "id": "CR-GC-1038",
       "type": "CR",
       "name": "Push-Prüfung über aise statt eigener Kopie",
-      "description": "docs/cr/open/CR-GC-1038-push-pru-fung-u-ber-aise-statt-eigener-k.md"
+      "description": "docs/cr/done/CR-GC-1038-push-pru-fung-u-ber-aise-statt-eigener-k.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-104",
@@ -42259,5 +42260,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1663
+  "graphVersion": 1664
 }
