@@ -386,7 +386,8 @@
       "id": "CR-GC-1046",
       "type": "CR",
       "name": "verify:full nimmt mehrere CR-IDs: ein Suite-Lauf, eine Messzeile je CR",
-      "description": "docs/cr/open/CR-GC-1046-verify-full-nimmt-mehrere-cr-ids-ein-sui.md"
+      "description": "docs/cr/done/CR-GC-1046-verify-full-nimmt-mehrere-cr-ids-ein-sui.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1047",
@@ -42070,5 +42071,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1684
+  "graphVersion": 1685
 }
