@@ -12,7 +12,7 @@ import { tmpdir, hostname } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
-import { StoreLock, StoreOwnershipError } from '../src/kernel/store-lock.js';
+import { StoreLock, StoreOwnershipError, StoreLockLostError } from '../src/kernel/store-lock.js';
 import { readPackageVersion } from '../src/kernel/package-version.js';
 import { codeRootDir, neuesteAenderung, installierteContracts, bootStempel } from '../src/kernel/build-stamp.js';
 import { readHostStatus } from '../src/surface/status.js';
@@ -28,6 +28,20 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
     lockPath = join(dir, '.graphcode', 'owner.lock');
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('assertHeld (CR-GC-1042): passes while owned; after a takeover it throws and reports the loss once', () => {
+    let lost = 0;
+    const a = new StoreLock(lockPath, { onLockLost: () => lost++ });
+    a.acquire();
+    expect(() => a.assertHeld()).not.toThrow();
+    // Ein anderer Host nimmt die Datei: fremde PID im Lock.
+    writeFileSync(lockPath, JSON.stringify({ pid: 1, hostname: hostname(), startedAt: new Date().toISOString(), version: '0', boot: 'x' }));
+    expect(() => a.assertHeld()).toThrow(StoreLockLostError);
+    expect(() => a.assertHeld()).toThrow(StoreLockLostError);
+    expect(lost).toBe(1);
+    expect(readFileSync(lockPath, 'utf8')).toContain('"pid":1'); // der fremde Lock bleibt unangetastet
+    a.release();
+  });
 
   it('refuses a second owner while the first is held (loud, not silent)', () => {
     const a = new StoreLock(lockPath);

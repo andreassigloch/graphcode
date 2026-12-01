@@ -72,6 +72,18 @@ export class StoreOwnershipError extends Error {
   }
 }
 
+/** Thrown when a write finds the lock gone or taken over by another process (CR-GC-1042). */
+export class StoreLockLostError extends Error {
+  constructor(readonly lockPath: string) {
+    super(
+      `graphcode: this process no longer owns the store lock ${lockPath} — another host took it over. ` +
+        `The write was refused: two writers on one Kuzu store lose data silently (REQ-single-kuzu-owner). ` +
+        `Restart the session; it then re-reads the store from disk.`,
+    );
+    this.name = 'StoreLockLostError';
+  }
+}
+
 /** A single-owner lock over a store directory, held for the life of the harness process. */
 export class StoreLock {
   private held = false;
@@ -153,6 +165,24 @@ export class StoreLock {
     } catch {
       return false; // Datei verschwunden zwischen Lesen und Stempeln
     }
+  }
+
+  /**
+   * Vor jedem Schreiben auf den Store: der Lock gehört noch uns, sonst wird abgewiesen (CR-GC-1042).
+   *
+   * Der Puls merkt den Verlust erst nach bis zu `HEARTBEAT_MS`. In diesem Fenster nahm ein Host ohne
+   * Lock weiter Schreibzüge an: Kuzu verweigert den zweiten Schreiber nicht, und der Store verlor
+   * still Kanten, die beide Seiten als angenommen gemeldet hatten. Der Verlust wird wie beim Puls
+   * gemeldet (`onLockLost`, einmal), und der Schreibzug scheitert laut.
+   */
+  assertHeld(): void {
+    if (this.heartbeat()) return;
+    if (this.held) {
+      this.stopPulse();
+      this.held = false;
+      this.opts.onLockLost?.();
+    }
+    throw new StoreLockLostError(this.lockPath);
   }
 
   private startPulse(): void {

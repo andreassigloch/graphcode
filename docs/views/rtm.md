@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 310 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 311 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 70 REQ
@@ -366,7 +366,7 @@
 | `REQ-volllauf-nennt-folge` | `TEST-test-schlupf` | `FUNC-verify-lane-full` | `MOD-dev-scripts` |
 | `REQ-volllauf-schreibt-schlupf` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 229 REQ
+### Entwurf (SWE.3 · HWE.2) — 230 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -525,6 +525,7 @@
 | `REQ-roundtrip-conformance` | `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
 | `REQ-rule-enforcement` | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` | `FUNC-evaluate-rules` | `MOD-kernel` |
+| `REQ-schreiben-nur-mit-lock` | `TEST-store-lock` · `TEST-store-zwei-schreiber` | `FUNC-graph-store` | `MOD-kernel` |
 | `REQ-schritt-an-gate` | `TEST-generate-stufen` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-se-help-erklaert-aus-graph-help` | `TEST-skill-se-help` | `FUNC-se-help` | `MOD-agent-surface` |
 | `REQ-se-plan-nennt-gruppen` | `TEST-se-plan-groups` | `FUNC-se-plan` | `MOD-agent-surface` |

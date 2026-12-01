@@ -162,6 +162,8 @@ export class GraphStore {
    */
   async commit(candidate: Graph, delta: GraphDelta | null): Promise<void> {
     if (delta) {
+      // CR-GC-1042: ein Host ohne Lock schreibt nicht — der Puls merkt den Verlust erst spaeter.
+      this.opts.lock.assertHeld();
       // CR-GC-644: der Vertrag wird an der Persistenzgrenze geprueft, nicht beim Erzeuger behauptet.
       GraphDeltaSchema.parse(delta);
       const { storage } = this.opts;
@@ -184,11 +186,13 @@ export class GraphStore {
       repoRoot,
       systemId: scope.systemId,
       replace: async (graph: Graph) => {
+        this.opts.lock.assertHeld();
         await storage.saveNodes(graph.nodes);
         await storage.saveEdges(graph.edges);
         this.graph = graph;
       },
       clear: async () => {
+        this.opts.lock.assertHeld();
         // `deleteNodes` issues DETACH DELETE — incident edges go with each node.
         const uids = this.graph.nodes.map((n) => n.uid);
         if (uids.length) await storage.deleteNodes(uids);

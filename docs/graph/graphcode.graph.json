@@ -11467,6 +11467,15 @@
       ]
     },
     {
+      "id": "REQ-schreiben-nur-mit-lock",
+      "type": "REQ",
+      "name": "Schreiben nur mit gehaltenem Store-Lock",
+      "description": "Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-schritt-an-gate",
       "type": "REQ",
       "name": "Schritt geht ans Gate",
@@ -16172,6 +16181,19 @@
       ]
     },
     {
+      "id": "TEST-store-zwei-schreiber",
+      "type": "TEST",
+      "name": "Zwei Schreiber auf einem Store",
+      "description": "Abnahme der Datei tests/store-zwei-schreiber.test.ts: zwei echte Prozesse auf einem Store im Wegwerf-Repo; A schreibt, verliert den Lock an B, B schreibt, A versucht erneut zu schreiben. Bestanden, wenn A abgewiesen wird und der Store genau die Kanten traegt, die mit Erfolg gemeldet wurden.",
+      "testRefs": [
+        {
+          "file": "tests/store-zwei-schreiber.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
       "id": "TEST-target-profile",
       "type": "TEST",
       "name": "Zielprofil als Steuer-Konfiguration",
@@ -19351,6 +19373,26 @@
     {
       "source": "CR-GC-1041",
       "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1042",
+      "target": "FUNC-claim-store-lock",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1042",
+      "target": "FUNC-graph-store",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1042",
+      "target": "MOD-kernel",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1042",
+      "target": "REQ-schreiben-nur-mit-lock",
       "type": "relation"
     },
     {
@@ -35278,6 +35320,11 @@
     },
     {
       "source": "FUNC-graph-store",
+      "target": "REQ-schreiben-nur-mit-lock",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-graph-store",
       "target": "REQ-snapshot-drift-notice",
       "type": "satisfy"
     },
@@ -40658,6 +40705,11 @@
     },
     {
       "source": "TEST-store-lock",
+      "target": "REQ-schreiben-nur-mit-lock",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-store-lock",
       "target": "REQ-single-kuzu-owner",
       "type": "verify"
     },
@@ -40679,6 +40731,11 @@
     {
       "source": "TEST-store-recovery",
       "target": "REQ-store-recovery",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-store-zwei-schreiber",
+      "target": "REQ-schreiben-nur-mit-lock",
       "type": "verify"
     },
     {
@@ -42073,5 +42130,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1687
+  "graphVersion": 1688
 }

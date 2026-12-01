@@ -16109,7 +16109,7 @@
       ]
     },
     "tests/store-lock.test.ts": {
-      "hash": "6d1a26ce915f4c6c",
+      "hash": "c9aac2e3efce959f",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -16239,6 +16239,39 @@
         "src/kernel/store-lock.ts",
         "src/kernel/store-rebuild-notice.ts",
         "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/store-zwei-schreiber.test.ts": {
+      "hash": "8542d7ca8fe8c1fc",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/config.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/workspace.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "tests/helpers/schreiber-prozess.mjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

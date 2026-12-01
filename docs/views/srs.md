@@ -4,7 +4,7 @@
 
 # graphcode — System Requirements Specification · SRS-graphcode
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 310 REQ. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 311 REQ. Deterministisch generiert.
 
 ## 1  Business Requirements (BRS)
 
@@ -287,6 +287,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -606,6 +614,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -838,6 +854,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -1010,6 +1034,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -1173,6 +1205,14 @@ Ein Mensch ruft einen lesenden Skill; der Skill zieht die Messung aus den Lesewe
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -1950,6 +1990,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -2015,6 +2063,14 @@ Der Agent ruft graph_tests mit der Aenderungsmenge; das Werkzeug fragt harness.t
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -2330,6 +2386,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -2600,6 +2664,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -2852,6 +2924,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -3060,6 +3140,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -3151,6 +3239,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -3572,6 +3668,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -3735,6 +3839,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -3992,6 +4104,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -4043,6 +4163,14 @@ Der Agent fragt graph_impact, graph_expand oder graph_elements; das Werkzeug gib
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -4352,6 +4480,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -4532,6 +4668,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -4621,6 +4765,14 @@ Der Agent ruft graph_export; das Werkzeug liest den Graphen, schreibt docs/graph
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -4773,6 +4925,14 @@ Der Agent ruft graph_tests mit der Aenderungsmenge; das Werkzeug fragt harness.t
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -5076,6 +5236,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -5305,6 +5473,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -5645,6 +5821,14 @@ Verification ◀ `TEST-umbau-ausloeser` (integration) · satisfy ◀ `FUNC-rules
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -6172,6 +6356,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -6490,6 +6682,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -6537,6 +6737,14 @@ Das Dashboard fragt ueber host.sock graph_metrics, graph_readiness oder graph_ge
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -6813,6 +7021,14 @@ Das Dashboard fragt GET /health; die Bruecke laesst die Regeln einmal laufen und
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -7272,6 +7488,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -7409,6 +7633,14 @@ Der Agent ruft graph_export; das Werkzeug liest den Graphen, schreibt docs/graph
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -7725,6 +7957,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -8111,6 +8351,14 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -8519,6 +8767,14 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -8956,6 +9212,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -9264,6 +9528,14 @@ Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), la
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
+
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
 Beim Start meldet der Host, wenn der committete Snapshot seit dem letzten Export oder Reseed ein anderer ist als der, aus dem der Store stammt (Hash der Datei gegen den Stempel unter .graphcode). Er nennt graph_reseed und ändert nichts; steht ein Export aus, meldet er den Konflikt. Fehlt der Stempel, meldet er nichts. Kein zweites DB-Handle, kein Vergleich Knoten für Knoten. (CR-GC-931)
@@ -9379,6 +9651,14 @@ Schliesst der stdio-Client oder kommt ein Signal oder geht der Lock verloren, ra
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -11223,6 +11503,14 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
 io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+
+###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
+
+Falls ein Host den Store-Lock an einen anderen Prozess verloren hat, dann weist der Store jeden Schreibzug mit StoreLockLostError ab, bevor er den Store beruehrt; die Arbeitskopie und das Audit bleiben unveraendert.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-store-lock` (integration) · `TEST-store-zwei-schreiber` (integration) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-snapshot-drift-notice` — Snapshot-Abweichung beim Start melden
 
@@ -16460,7 +16748,7 @@ verify ▶ `REQ-single-measurement-path` · testRefs: `tests/steering-snapshot.t
 
 Abnahme der Datei tests/store-lock.test.ts: ein zweiter Schreiber auf demselben Store wird laut abgewiesen statt still ueberschrieben, ein verwaister Lock wird zurueckgeholt, und ein lebender bleibt unangetastet. Dazu die Serialisierung, damit sich Reseed und Mutation nie verschraenken.
 
-verify ▶ `REQ-first-session-claims-store-lock` · `REQ-harness-factory-returns-one-owner` · `REQ-one-gate-per-repo` · `REQ-reseed-ohne-verschraenkung` · `REQ-single-kuzu-owner` · `REQ-store-lock-uebernahme` · `SCHEMA-lock-owner` · testRefs: `tests/store-lock.test.ts`
+verify ▶ `REQ-first-session-claims-store-lock` · `REQ-harness-factory-returns-one-owner` · `REQ-one-gate-per-repo` · `REQ-reseed-ohne-verschraenkung` · `REQ-schreiben-nur-mit-lock` · `REQ-single-kuzu-owner` · `REQ-store-lock-uebernahme` · `SCHEMA-lock-owner` · testRefs: `tests/store-lock.test.ts`
 
 #### 3.4.170  `TEST-store-recovery` — Store-Recovery-Test
 
@@ -16468,823 +16756,829 @@ Abnahme der Datei tests/store-recovery.test.ts: eine Store-Datei mit ueberschrie
 
 verify ▶ `REQ-risk-store-unreadable` · `REQ-store-recovery` · testRefs: `tests/store-recovery.test.ts`
 
-#### 3.4.171  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
+#### 3.4.171  `TEST-store-zwei-schreiber` — Zwei Schreiber auf einem Store
+
+Abnahme der Datei tests/store-zwei-schreiber.test.ts: zwei echte Prozesse auf einem Store im Wegwerf-Repo; A schreibt, verliert den Lock an B, B schreibt, A versucht erneut zu schreiben. Bestanden, wenn A abgewiesen wird und der Store genau die Kanten traegt, die mit Erfolg gemeldet wurden.
+
+verify ▶ `REQ-schreiben-nur-mit-lock` · testRefs: `tests/store-zwei-schreiber.test.ts`
+
+#### 3.4.172  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
 
 Abnahme der Datei tests/target-profile.test.ts: Schema nur mit Themen, eine Datei mit Gewichten oder Zielwerten scheitert laut, Laden der Themen; graph_suggest nimmt kein target und graph_metrics traegt keine Zielmarke, gegen einen echten Disk-Kuzu. (CR-GC-861)
 
 verify ▶ `REQ-profil-laden` · `REQ-target-shifts-ranking` · `REQ-thresholds-from-config` · `SCHEMA-target-profile` · testRefs: `tests/target-profile.test.ts`
 
-#### 3.4.172  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
+#### 3.4.173  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
 
 Zwei Laeufe auf identischem Graphen, verschieden nur im Vorzeichen des Ziels; assertiert Score-Negation, Spitzenwechsel und Magnituden-Invarianz.
 
 verify ▶ `REQ-target-shifts-ranking` · `REQ-umbau-haelt-vorhersage` · testRefs: `tests/mcp.suggest.test.ts`
 
-#### 3.4.173  `TEST-target-state` — Abnahme Zielbild
+#### 3.4.174  `TEST-target-state` — Abnahme Zielbild
 
 Konzept: moneyflow und sirail werden allein ueber Regeln und Steuerung strukturiert; der Autor nimmt FUNC- und MOD-View ab; die Vertraege je Modulrand sind ohne Aussageverlust nicht weiter reduzierbar.
 
 verify ▶ `REQ-target-state`
 
-#### 3.4.174  `TEST-task-analysen` — Analyse-Tasks
+#### 3.4.175  `TEST-task-analysen` — Analyse-Tasks
 
 Am Task-Eintritt verweist der Schritt auf den Skill des Tasks; ein Bauplan-Stempel von Hand schliesst den Eintritt nicht; ein Patch ersetzt die Stempel ganz, und jeder Analyse-Skill schliesst mit Lesen, Uebernehmen, ganz Schreiben.
 
 verify ▶ `REQ-analyse-artefakt-vor-stempel` · `REQ-analyse-zaehlt-mit-auftrag` · `REQ-se-plan-stempel-ganz-schreiben` · testRefs: `tests/task-analysen.test.ts`
 
-#### 3.4.175  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
+#### 3.4.176  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
 
 Abnahme der Datei tests/testreport.ruecknahme.test.ts: nach einer gemeldeten Aenderung traegt der Eintrag des betroffenen Tests kein Ergebnis mehr und FM-03 meldet das Risiko; ein nicht betroffener Test behaelt sein Ergebnis; ein frisches Ergebnis im selben Aufruf bleibt; eine unbekannte uid wird abgewiesen.
 
 verify ▶ `REQ-risk-stale-test-result` · `REQ-test-result-withdrawn-on-change` · testRefs: `tests/testreport.ruecknahme.test.ts`
 
-#### 3.4.176  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
+#### 3.4.177  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
 
 Abnahme der Datei tests/mcp.tests-deduction.test.ts: ein impacted TEST-Knoten wird ueber testRefs eindeutig auf eine lauffaehige Datei aufgeloest, graph_tests erzeugt daraus ein selektives Run-Kommando ueber genau diese Dateien, und ein TEST ohne testRefs erscheint unter unresolved statt zu verschwinden. Synthetische Disk-Kuzu-Fixture.
 
 verify ▶ `REQ-test-runnable-binding` · `REQ-tests-aufloesen` · `REQ-vitest-aufruf-aus-tests` · testRefs: `tests/mcp.tests-deduction.test.ts`
 
-#### 3.4.177  `TEST-test-schlupf` — Schlupf und Zusage
+#### 3.4.178  `TEST-test-schlupf` — Schlupf und Zusage
 
 Schlupf gegen Auswahl und Graph-Anteil, Folge rueckwaerts (VOLL neutral, Schlupf bricht ab, je CR die juengste Zeile), Blackbox- und Schnittstellenbindung am synthetischen Graphen, gepruefte JSONL-Zeilen.
 
 verify ▶ `REQ-full-run-on-probation` · `REQ-lane-red-without-report` · `REQ-risk-selection-misses-red-test` · `REQ-volllauf-nennt-folge` · `REQ-volllauf-schreibt-schlupf` · `SCHEMA-lauf-urteil` · `SCHEMA-schlupf-zeile` · `SCHEMA-vitest-lauf` · testRefs: `tests/test-schlupf.test.ts`
 
-#### 3.4.178  `TEST-test-von-hand` — Test von Hand
+#### 3.4.179  `TEST-test-von-hand` — Test von Hand
 
 Testbeschreibung von Hand im tmp-Repo mit Disk-Kuzu: Bindung ueber die Ueberschrift, Ergebnis mit Protokoll, kein vitest-Befehl, Ruecknahme bei geaendertem SCHEMA
 
 verify ▶ `REQ-test-von-hand-auswahl` · `REQ-test-von-hand-ergebnis` · `REQ-test-von-hand-spur` · testRefs: `tests/test-von-hand.test.ts`
 
-#### 3.4.179  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
+#### 3.4.180  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
 
 Abnahme der Datei tests/testreport.kopf-bindung.test.ts: echtes Disk-Kuzu und echte Dateien; Bindung mit Ergebnis, kein Doppel beim zweiten Lauf, Anhaengen an eine bestehende Bindung, und je ein benannter Grund fuer keine, zwei, fremde uid, fehlendes Werkzeug, fehlende und repo-fremde Datei.
 
 verify ▶ `REQ-testref-kopf-bindung` · testRefs: `tests/testreport.kopf-bindung.test.ts`
 
-#### 3.4.180  `TEST-testref-materialize` — Export stub-materialization test
+#### 3.4.181  `TEST-testref-materialize` — Export stub-materialization test
 
 graph_export scaffoldt einen lauffaehigen it.todo-Stub fuer eine fehlende testRef-Datei, ueberschreibt nie eine existierende, ueberspringt concept-only; danach loest graph_tests auf die materialisierte Datei auf. (CR-GC-205 Item 4)
 
 verify ▶ `REQ-testref-materialized` · testRefs: `tests/export.testref-materialize.test.ts`
 
-#### 3.4.181  `TEST-testreport` — Rueckweg des Testergebnisses
+#### 3.4.182  `TEST-testreport` — Rueckweg des Testergebnisses
 
 Abnahme der Datei tests/testreport.test.ts: das Ergebnis eines Laufs kommt in den Graphen und der Pruefreport wieder heraus. Vorher meldete die Ergebnis-Regel jeden TEST-Knoten als ergebnislos, waehrend die Suite vollstaendig gruen lief.
 
 verify ▶ `REQ-audit-trail` · `REQ-ingest-je-testref` · `REQ-test-runnable-binding` · testRefs: `tests/testreport.test.ts`
 
-#### 3.4.182  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
+#### 3.4.183  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
 
 Zwei Repos, identischer Graph, verschieden nur in graphcode.config.jsonc; assertiert das gekippte Urteil bei identischer Messung.
 
 verify ▶ `REQ-thresholds-from-config` · `SCHEMA-metric-policy` · testRefs: `tests/config.test.ts`
 
-#### 3.4.183  `TEST-token-efficiency` — Token-Budget-Test
+#### 3.4.184  `TEST-token-efficiency` — Token-Budget-Test
 
 graph_impact-Kontext ist messbar kleiner als ein Volltext-/grep-Dump desselben Scopes (Token-Count-Assertion).
 
 verify ▶ `REQ-benchmark-harness` · `REQ-precise-context` · `REQ-token-efficiency`
 
-#### 3.4.184  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
+#### 3.4.185  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
 
 Zugriffe des Werkzeug-Kontexts am echten Kontext: Graphversion, Sitzungskennung, Besitzer-PID; createToolContext gibt das Original zurück. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/tool-context.test.ts`
 
-#### 3.4.185  `TEST-tool-contract` — Werkzeug-Vertrags-Test
+#### 3.4.186  `TEST-tool-contract` — Werkzeug-Vertrags-Test
 
 Parst die ECHTE Registry aus acht Fabriken an einem echten Harness gegen MCPToolRegistrySchema und den Kontext gegen ToolContext; Ablehnung prüfen die erzeugten Vertragstests.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · `SCHEMA-tool-context` · testRefs: `tests/tool-contract.test.ts`
 
-#### 3.4.186  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
+#### 3.4.187  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
 
 Prueft, dass eine laufende Sitzung eine geaenderte Werkzeugliste des Hosts erfaehrt.
 
 verify ▶ `REQ-risk-client-holds-stale-tool-list`
 
-#### 3.4.187  `TEST-typbindung` — Typbindung-Test
+#### 3.4.188  `TEST-typbindung` — Typbindung-Test
 
 Regeln des Erzeugers an einer Kette mit Aufrufer, gerufener FUNC und Helfer; Code vor Kette; Gleichstand der committeten Bindungsdatei mit der neu erzeugten. (CR-GC-1026, CR-GC-1027)
 
 verify ▶ `REQ-typbindung` · `REQ-typbindung-regeln` · testRefs: `tests/typbindung.test.ts`
 
-#### 3.4.188  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
+#### 3.4.189  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
 
 Abnahme der Datei tests/se-author-uc.test.ts: die Stilregel ist ausfuehrbar statt Prosa. Hoechstens 25 Woerter, hoechstens zwei Fachbegriffe, jeder davon an einem Knoten geerdet, geprueft auch gegen den committeten Graphen.
 
 verify ▶ `REQ-interactive-capture-suggest` · testRefs: `tests/se-author-uc.test.ts`
 
-#### 3.4.189  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
+#### 3.4.190  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
 
 Je auslösender Regel nennt der Hinweis graph_suggest; MT-02 ohne Zug nicht. An einer echten Kuzu-Arbeitskopie mit RD-04-Befund nennen beide Werkzeuge graph_suggest, schweigen nach dem Aufruf und melden neu, sobald Stand und Befundmenge sich geändert haben.
 
 verify ▶ `REQ-generate-nennt-suggest` · `REQ-violations-nennt-suggest` · testRefs: `tests/umbau-ausloeser.test.ts`
 
-#### 3.4.190  `TEST-upgrade` — Abnahme des upgrade-Verbs
+#### 3.4.191  `TEST-upgrade` — Abnahme des upgrade-Verbs
 
 Abnahme der Datei tests/upgrade.test.ts: die Reihenfolge macht den Befehl aus. Erst installieren, dann die Artefakte vom NEU installierten Build schreiben lassen, dann den alten Host beenden. Bleibt ein Schritt aus, steht das im Bericht statt als stiller Erfolg. npm und Signale sind injiziert, kein Netz.
 
 verify ▶ `REQ-install-idempotent` · `REQ-repo-update` · `REQ-update-traegt-policy-ein` · `REQ-upgrade-check-zaehlt-fremde-skills` · `REQ-upgrade-entfernt-fremde-skills` · testRefs: `tests/upgrade.test.ts`, `tests/config-nachziehen.test.ts`
 
-#### 3.4.191  `TEST-verify-code-plan` — verify:code --plan fährt nichts
+#### 3.4.192  `TEST-verify-code-plan` — verify:code --plan fährt nichts
 
 Startet scripts/verify-code.mjs als Prozess mit --plan: eine gebundene Quelldatei ergibt Spur CODE und ein Kommando mit den Testdateien der Auswahl, eine Quelldatei ohne Knoten ergibt Spur VOLL und das Kommando ohne Dateiargument; beide enden mit Exit 0 innerhalb von 20 s, ohne Rückmeldung und ohne vitest-Bericht. (CR-GC-972)
 
 verify ▶ `REQ-verify-code-plan-nennt-spur` · testRefs: `tests/verify-code-plan.test.ts`
 
-#### 3.4.192  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
+#### 3.4.193  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
 
 Prueft, dass jede Testdatei unter tests/ mit ihrem heutigen Inhalt gemessen ist, dass jede Ausnahme ein gemessener Leser mit Grund ist und dass kein Test der Spur den Repo-Store oeffnet.
 
 verify ▶ `REQ-model-lane-fixed-set` · `REQ-testspur-passt-zum-diff` · testRefs: `tests/verify-model.completeness.test.ts`
 
-#### 3.4.193  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
+#### 3.4.194  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
 
 Vertragstest SCHEMA-adapter-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-adapter-befund` · testRefs: `tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts`
 
-#### 3.4.194  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
+#### 3.4.195  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
 
 Prueft AuditEntrySchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-audit-record` · testRefs: `tests/vertrag/SCHEMA-audit-record.vertrag.test.ts`
 
-#### 3.4.195  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
+#### 3.4.196  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
 
 Vertragstest SCHEMA-audit-stats, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-audit-stats` · testRefs: `tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts`
 
-#### 3.4.196  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
+#### 3.4.197  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
 
 Erzeugter Vertragstest SCHEMA-audit-stats-input: since und consumerId, Ablehnung falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-stats-input` · testRefs: `tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts`
 
-#### 3.4.197  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
+#### 3.4.198  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
 
 Erzeugter Vertragstest SCHEMA-audit-trail-input: alle Felder mit Vorgaben, Ablehnung nicht positiver Grenze und falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-trail-input` · testRefs: `tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts`
 
-#### 3.4.198  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
+#### 3.4.199  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
 
 Vertragstest SCHEMA-aufruf-ohne-daten: erzeugt aus z.void (undefined angenommen, jeder Wert abgelehnt). Der Parse in stop steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-aufruf-ohne-daten` · testRefs: `tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts`
 
-#### 3.4.199  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
+#### 3.4.200  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
 
 Unit-Tests des Lesers von refine (drei feste Formen als Datenform), der Fallbildung daraus und des Abbruchs bei jeder anderen Bedingung, dazu Mutanten: Operator, Check, Oder-Kette, Muster. (CR-GC-1000)
 
 verify ▶ `REQ-contract-test-cases` · testRefs: `tests/vertrag-ausdruck.test.ts`
 
-#### 3.4.200  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
+#### 3.4.201  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
 
 Erzeugter Vertragstest SCHEMA-authoring-guide-input: type als Pflicht, Ablehnung ohne type und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-authoring-guide-input` · testRefs: `tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts`
 
-#### 3.4.201  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
+#### 3.4.202  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
 
 Vertragstest SCHEMA-branch-merge-report, erzeugt aus dem Zod-Schema, einschliesslich seiner Bedingung. (CR-GC-1000)
 
 verify ▶ `SCHEMA-branch-merge-report` · testRefs: `tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts`
 
-#### 3.4.202  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
+#### 3.4.203  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
 
 Vertragstest SCHEMA-chain-metrics, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-chain-metrics` · testRefs: `tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts`
 
-#### 3.4.203  `TEST-vertrag-cli-command` — Vertragstest CliCommand
+#### 3.4.204  `TEST-vertrag-cli-command` — Vertragstest CliCommand
 
 Vertragstest SCHEMA-cli-command, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cli-command` · testRefs: `tests/vertrag/SCHEMA-cli-command.vertrag.test.ts`
 
-#### 3.4.204  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
+#### 3.4.205  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
 
 Vertragstest SCHEMA-code-lane-plan, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-code-lane-plan` · testRefs: `tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts`
 
-#### 3.4.205  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
+#### 3.4.206  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
 
 Erzeugter Vertragstest aus SCHEMA-code-urteil (graphcode vertragstest): nimmt das Beispiel an, lehnt jedes fehlende Pflichtfeld, jeden falschen Typ und jeden Wert außerhalb der Werteliste ab.
 
 verify ▶ `SCHEMA-code-urteil` · testRefs: `tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts`
 
-#### 3.4.206  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
+#### 3.4.207  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
 
 Vertragstest SCHEMA-completeness, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-completeness` · testRefs: `tests/vertrag/SCHEMA-completeness.vertrag.test.ts`
 
-#### 3.4.207  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
+#### 3.4.208  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
 
 Erzeugter Vertragstest SCHEMA-context-input: id und depth, Ablehnung nicht positiver und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-context-input` · testRefs: `tests/vertrag/SCHEMA-context-input.vertrag.test.ts`
 
-#### 3.4.208  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
+#### 3.4.209  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
 
 Vertragstest SCHEMA-cr-groups, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cr-groups` · testRefs: `tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts`
 
-#### 3.4.209  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
+#### 3.4.210  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
 
 Vertragstest SCHEMA-cr-groups-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-cr-groups-anfrage` · testRefs: `tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts`
 
-#### 3.4.210  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
+#### 3.4.211  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
 
 Vertragstest SCHEMA-eingangs-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-eingangs-befund` · testRefs: `tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts`
 
-#### 3.4.211  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
+#### 3.4.212  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
 
 Erzeugter Vertragstest SCHEMA-elements-input: alle Felder mit Vorgaben, Ablehnung je falschem Typ, nicht positiver Grenze und fremdem Format. (CR-GC-1015)
 
 verify ▶ `SCHEMA-elements-input` · testRefs: `tests/vertrag/SCHEMA-elements-input.vertrag.test.ts`
 
-#### 3.4.212  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
+#### 3.4.213  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
 
 Erzeugter Vertragstest SCHEMA-expand-input: jeder Zweig, Ablehnung eines fremden Zweigs und nicht positiver Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-expand-input` · testRefs: `tests/vertrag/SCHEMA-expand-input.vertrag.test.ts`
 
-#### 3.4.213  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
+#### 3.4.214  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
 
 Vertragstest SCHEMA-export-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-export-answer` · testRefs: `tests/vertrag/SCHEMA-export-answer.vertrag.test.ts`
 
-#### 3.4.214  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
+#### 3.4.215  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
 
 Erzeugter Vertragstest SCHEMA-export-input: name, views und force, Ablehnung eines Namens mit Pfadtrenner, einer fremden Sicht und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-export-input` · testRefs: `tests/vertrag/SCHEMA-export-input.vertrag.test.ts`
 
-#### 3.4.215  `TEST-vertrag-export-pending` — Vertragstest ExportPending
+#### 3.4.216  `TEST-vertrag-export-pending` — Vertragstest ExportPending
 
 Vertragstest SCHEMA-export-pending, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-export-pending` · testRefs: `tests/vertrag/SCHEMA-export-pending.vertrag.test.ts`
 
-#### 3.4.216  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
+#### 3.4.217  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
 
 Vertragstest SCHEMA-format-e, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-format-e` · testRefs: `tests/vertrag/SCHEMA-format-e.vertrag.test.ts`
 
-#### 3.4.217  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
+#### 3.4.218  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
 
 Vertragstest SCHEMA-function-criticality gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-function-criticality` · testRefs: `tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts`
 
-#### 3.4.218  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
+#### 3.4.219  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
 
 Erzeugter Vertragstest SCHEMA-generate-input: jedes Feld und jeder Task, Ablehnung einer Schwelle ausserhalb 0 bis 1 und eines fremden Tasks. (CR-GC-1016)
 
 verify ▶ `SCHEMA-generate-input` · testRefs: `tests/vertrag/SCHEMA-generate-input.vertrag.test.ts`
 
-#### 3.4.219  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
+#### 3.4.220  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
 
 Prueft GenerationRequestSchema gegen das Beispiel, jedes Pflichtfeld, jede Werteliste und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1022)
 
 verify ▶ `SCHEMA-generation-request` · testRefs: `tests/vertrag/SCHEMA-generation-request.vertrag.test.ts`
 
-#### 3.4.220  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
+#### 3.4.221  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
 
 Vertragstest SCHEMA-generation-step, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-generation-step` · testRefs: `tests/vertrag/SCHEMA-generation-step.vertrag.test.ts`
 
-#### 3.4.221  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
+#### 3.4.222  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
 
 Erzeugter Vertragstest SCHEMA-get-edges-input: jede Richtung und jedes Format, Ablehnung fremder Werte. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-edges-input` · testRefs: `tests/vertrag/SCHEMA-get-edges-input.vertrag.test.ts`
 
-#### 3.4.222  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
+#### 3.4.223  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
 
 Erzeugter Vertragstest SCHEMA-get-node-input: uid als Pflicht, Ablehnung ohne uid und mit falschem Typ. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-node-input` · testRefs: `tests/vertrag/SCHEMA-get-node-input.vertrag.test.ts`
 
-#### 3.4.223  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
+#### 3.4.224  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
 
 Vertragstest SCHEMA-graph-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-graph-delta` · testRefs: `tests/vertrag/SCHEMA-graph-delta.vertrag.test.ts`
 
-#### 3.4.224  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
+#### 3.4.225  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
 
 Vertragstest SCHEMA-grenz-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-grenz-befund` · testRefs: `tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts`
 
-#### 3.4.225  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
+#### 3.4.226  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
 
 Erzeugter Vertragstest SCHEMA-harness-config: repoRoot und scope in jeder Form, Ablehnung je fehlendem Feld und falschem Typ. (CR-GC-1018)
 
 verify ▶ `SCHEMA-harness-config` · testRefs: `tests/vertrag/SCHEMA-harness-config.vertrag.test.ts`
 
-#### 3.4.226  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
+#### 3.4.227  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
 
 Erzeugter Vertragstest SCHEMA-harness-handle: Beispiel mit allen Funktionen, Ablehnung je fehlendem Mitglied und je Nicht-Funktion. (CR-GC-991)
 
 verify ▶ `SCHEMA-harness-handle` · testRefs: `tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts`
 
-#### 3.4.227  `TEST-vertrag-health-report` — Vertragstest HealthPayload
+#### 3.4.228  `TEST-vertrag-health-report` — Vertragstest HealthPayload
 
 Vertragstest SCHEMA-health-report, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-health-report` · testRefs: `tests/vertrag/SCHEMA-health-report.vertrag.test.ts`
 
-#### 3.4.228  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
+#### 3.4.229  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
 
 Erzeugter Vertragstest SCHEMA-help-input: token als Pflicht, Ablehnung ohne token und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-help-input` · testRefs: `tests/vertrag/SCHEMA-help-input.vertrag.test.ts`
 
-#### 3.4.229  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
+#### 3.4.230  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
 
 Erzeugter Vertragstest SCHEMA-impact-input: id und depth, Ablehnung negativer und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-impact-input` · testRefs: `tests/vertrag/SCHEMA-impact-input.vertrag.test.ts`
 
-#### 3.4.230  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
+#### 3.4.231  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
 
 Vertragstest SCHEMA-impact-slice gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-impact-slice` · testRefs: `tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts`
 
-#### 3.4.231  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
+#### 3.4.232  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
 
 Vertragstest SCHEMA-impacted-tests, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-impacted-tests` · testRefs: `tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts`
 
-#### 3.4.232  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
+#### 3.4.233  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
 
 Erzeugter Vertragstest SCHEMA-import-access: Beispiel mit beiden Texten und beiden Funktionen, Ablehnung je fehlendem Mitglied, je falschem Typ, je leerem Text und eines Zusatzfelds. (CR-GC-1012)
 
 verify ▶ `SCHEMA-import-access` · testRefs: `tests/vertrag/SCHEMA-import-access.vertrag.test.ts`
 
-#### 3.4.233  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
+#### 3.4.234  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
 
 Vertragstest SCHEMA-import-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Zähler, Zählung je Typ, Status, Befund je Element, leere Pfade). (CR-GC-986)
 
 verify ▶ `SCHEMA-import-summary` · testRefs: `tests/vertrag/SCHEMA-import-summary.vertrag.test.ts`
 
-#### 3.4.234  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
+#### 3.4.235  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
 
 Vertragstest SCHEMA-init-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-init-report` · testRefs: `tests/vertrag/SCHEMA-init-report.vertrag.test.ts`
 
-#### 3.4.235  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
+#### 3.4.236  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
 
 Vertragstest SCHEMA-install-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-install-result` · testRefs: `tests/vertrag/SCHEMA-install-result.vertrag.test.ts`
 
-#### 3.4.236  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
+#### 3.4.237  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
 
 Vertragstest SCHEMA-lauf-urteil, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lauf-urteil` · testRefs: `tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts`
 
-#### 3.4.237  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
+#### 3.4.238  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
 
 Vertragstest SCHEMA-lock-owner, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lock-owner` · testRefs: `tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts`
 
-#### 3.4.238  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
+#### 3.4.239  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
 
 Vertragstest SCHEMA-markdown-text, erzeugt aus dem Zod-Schema: Text angenommen, Nicht-Text abgelehnt. (CR-GC-959)
 
 verify ▶ `SCHEMA-markdown-text` · testRefs: `tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts`
 
-#### 3.4.239  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
+#### 3.4.240  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
 
 Vertragstest SCHEMA-markdown-view, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-markdown-view` · testRefs: `tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts`
 
-#### 3.4.240  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
+#### 3.4.241  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
 
 Erzeugter Vertragstest SCHEMA-mcp-tool: Beispiel mit Funktionen, Ablehnung je Pflichtfeld, safeParse und handler als Funktion. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool` · testRefs: `tests/vertrag/SCHEMA-mcp-tool.vertrag.test.ts`
 
-#### 3.4.241  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
+#### 3.4.242  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
 
 Erzeugter Vertragstest SCHEMA-mcp-tool-registry: leere Registry, Werkzeug je Name, Ablehnung eines Werts, der kein Werkzeug ist. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool-registry` · testRefs: `tests/vertrag/SCHEMA-mcp-tool-registry.vertrag.test.ts`
 
-#### 3.4.242  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
+#### 3.4.243  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
 
 Vertragstest SCHEMA-metric-policy, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung Vergleich zweier Zahlfelder. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metric-policy` · testRefs: `tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts`
 
-#### 3.4.243  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
+#### 3.4.244  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
 
 Vertragstest SCHEMA-metrics-answer, erzeugt aus dem Zod-Schema, einschliesslich der Policy. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metrics-answer` · testRefs: `tests/vertrag/SCHEMA-metrics-answer.vertrag.test.ts`
 
-#### 3.4.244  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
+#### 3.4.245  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
 
 Erzeugter Vertragstest SCHEMA-metrics-input: scope und constraintCarriers, Ablehnung einer leeren scope-Liste und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-metrics-input` · testRefs: `tests/vertrag/SCHEMA-metrics-input.vertrag.test.ts`
 
-#### 3.4.245  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
+#### 3.4.246  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
 
 Vertragstest SCHEMA-module-metrics gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-module-metrics` · testRefs: `tests/vertrag/SCHEMA-module-metrics.vertrag.test.ts`
 
-#### 3.4.246  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
+#### 3.4.247  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
 
 Vertragstest SCHEMA-mutate-answer: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Union-Varianten), von Hand die Wertregeln (Zähler, graphVersion, confidence, Listen, Bindungsreport, Steuerdelta, OCC) und am echten Werkzeug jede Antwortvariante von graph_mutate (Probelauf und Anwendung, summary und full, Ablehnungen, OCC, unbekannter Skill, Format-Fehler, Warnungen, refs). (CR-GC-985)
 
 verify ▶ `SCHEMA-mutate-answer` · testRefs: `tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts`, `tests/mcp.mutate-answer.test.ts`
 
-#### 3.4.247  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
+#### 3.4.248  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
 
 Vertragstest SCHEMA-mutate-command, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung mindestens eines von N Feldern. (CR-GC-1000)
 
 verify ▶ `SCHEMA-mutate-command` · testRefs: `tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts`
 
-#### 3.4.248  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
+#### 3.4.249  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
 
 Vertragstest SCHEMA-mutate-result, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-mutate-result` · testRefs: `tests/vertrag/SCHEMA-mutate-result.vertrag.test.ts`
 
-#### 3.4.249  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
+#### 3.4.250  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
 
 Vertragstest SCHEMA-ontology-graph gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-ontology-graph` · testRefs: `tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts`
 
-#### 3.4.250  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
+#### 3.4.251  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
 
 Vertragstest SCHEMA-ontology-json, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-ontology-json` · testRefs: `tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts`
 
-#### 3.4.251  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
+#### 3.4.252  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
 
 Erzeugter Vertragstest SCHEMA-own-kuzu-options: OWN- und ATTACH-Auftrag, Ablehnung je fehlender Funktion, leerem Text und Zusatzfeld. (CR-GC-1018)
 
 verify ▶ `SCHEMA-own-kuzu-options` · testRefs: `tests/vertrag/SCHEMA-own-kuzu-options.vertrag.test.ts`
 
-#### 3.4.252  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
+#### 3.4.253  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
 
 Erzeugter Vertragstest SCHEMA-readiness-input: detail und verlauf, Ablehnung ausserhalb 1 bis 1000 und gebrochener Zahlen. (CR-GC-1014)
 
 verify ▶ `SCHEMA-readiness-input` · testRefs: `tests/vertrag/SCHEMA-readiness-input.vertrag.test.ts`
 
-#### 3.4.253  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
+#### 3.4.254  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
 
 Vertragstest SCHEMA-readiness-report, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-readiness-report` · testRefs: `tests/vertrag/SCHEMA-readiness-report.vertrag.test.ts`
 
-#### 3.4.254  `TEST-vertrag-real-ref` — Vertragstest RealRef
+#### 3.4.255  `TEST-vertrag-real-ref` — Vertragstest RealRef
 
 Vertragstest SCHEMA-real-ref, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-real-ref` · testRefs: `tests/vertrag/SCHEMA-real-ref.vertrag.test.ts`
 
-#### 3.4.255  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
+#### 3.4.256  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
 
 Vertragstest SCHEMA-rejected-trace, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-rejected-trace` · testRefs: `tests/vertrag/SCHEMA-rejected-trace.vertrag.test.ts`
 
-#### 3.4.256  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
+#### 3.4.257  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
 
 Vertragstest SCHEMA-render-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Format, Sicht, Größe, Pfad, Vorlage null). (CR-GC-986)
 
 verify ▶ `SCHEMA-render-summary` · testRefs: `tests/vertrag/SCHEMA-render-summary.vertrag.test.ts`
 
-#### 3.4.257  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
+#### 3.4.258  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
 
 Vertragstest SCHEMA-repo-pfad: erzeugt aus dem Zod-Schema (nicht leerer Text, leerer Text abgelehnt, falscher Typ). Der Parse an den Grenzen steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-repo-pfad` · testRefs: `tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts`
 
-#### 3.4.258  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
+#### 3.4.259  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
 
 Vertragstest SCHEMA-repo-status, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-repo-status` · testRefs: `tests/vertrag/SCHEMA-repo-status.vertrag.test.ts`
 
-#### 3.4.259  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
+#### 3.4.260  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
 
 Erzeugter Vertragstest SCHEMA-reseed-input: mit und ohne path, Ablehnung eines falschen Typs. (CR-GC-1017)
 
 verify ▶ `SCHEMA-reseed-input` · testRefs: `tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts`
 
-#### 3.4.260  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
+#### 3.4.261  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
 
 Vertragstest SCHEMA-rewind-summary, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-971)
 
 verify ▶ `SCHEMA-rewind-summary` · testRefs: `tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts`
 
-#### 3.4.261  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
+#### 3.4.262  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
 
 Vertragstest SCHEMA-rule-violation gegen das Paket @sigloch/contracts/harness: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-rule-violation` · testRefs: `tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts`
 
-#### 3.4.262  `TEST-vertrag-rules-evaluate-input` — Vertragstest Eingabe rules_evaluate
+#### 3.4.263  `TEST-vertrag-rules-evaluate-input` — Vertragstest Eingabe rules_evaluate
 
 Erzeugter Vertragstest SCHEMA-rules-evaluate-input: jede detail-Form, Vorgabe full, Ablehnung eines fremden Werts. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-evaluate-input` · testRefs: `tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts`
 
-#### 3.4.263  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
+#### 3.4.264  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
 
 Erzeugter Vertragstest SCHEMA-rules-get-violations-input: jede severity und detail-Form, Ablehnung fremder Werte. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-get-violations-input` · testRefs: `tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts`
 
-#### 3.4.264  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
+#### 3.4.265  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
 
 Vertragstest SCHEMA-schema-fingerprint, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schema-fingerprint` · testRefs: `tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts`
 
-#### 3.4.265  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
+#### 3.4.266  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
 
 Vertragstest SCHEMA-schlupf-zeile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schlupf-zeile` · testRefs: `tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts`
 
-#### 3.4.266  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
+#### 3.4.267  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
 
 Vertragstest SCHEMA-session-registry, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-session-registry` · testRefs: `tests/vertrag/SCHEMA-session-registry.vertrag.test.ts`
 
-#### 3.4.267  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
+#### 3.4.268  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
 
 Prueft ShimRequestSchema gegen das Beispiel und jedes Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-shim-request` · testRefs: `tests/vertrag/SCHEMA-shim-request.vertrag.test.ts`
 
-#### 3.4.268  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
+#### 3.4.269  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
 
 Vertragstest SCHEMA-sitzungsende: erzeugt aus dem Zod-Schema (Werteliste eingefroren, jeder Wert angenommen, Fremdwert abgelehnt). Der Parse in end und die gebundenen Signale stehen in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-sitzungsende` · testRefs: `tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts`
 
-#### 3.4.269  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
+#### 3.4.270  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
 
 Vertragstest SCHEMA-skill-sync-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Grenzen. (CR-GC-999)
 
 verify ▶ `SCHEMA-skill-sync-result` · testRefs: `tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts`
 
-#### 3.4.270  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
+#### 3.4.271  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
 
 Erzeugter Vertragstest SCHEMA-skill-text: Beispiel mit name, description und version, Ablehnung je fehlendem Feld, je falschem Typ, version unter 0 und eines Zusatzfelds. (CR-GC-1013)
 
 verify ▶ `SCHEMA-skill-text` · testRefs: `tests/vertrag/SCHEMA-skill-text.vertrag.test.ts`
 
-#### 3.4.271  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
+#### 3.4.272  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
 
 Vertragstest SCHEMA-steering-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-delta` · testRefs: `tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts`
 
-#### 3.4.272  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
+#### 3.4.273  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
 
 Vertragstest SCHEMA-steering-snapshot, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-snapshot` · testRefs: `tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts`
 
-#### 3.4.273  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
+#### 3.4.274  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
 
 Vertragstest SCHEMA-store-rebuild-notice, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-store-rebuild-notice` · testRefs: `tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts`
 
-#### 3.4.274  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
+#### 3.4.275  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
 
 Prueft GraphSuggestAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-suggest-answer` · testRefs: `tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts`
 
-#### 3.4.275  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
+#### 3.4.276  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
 
 Erzeugter Vertragstest SCHEMA-suggest-input: k und layer, Ablehnung ausserhalb 1 bis 20 und einer fremden Ebene. (CR-GC-1016)
 
 verify ▶ `SCHEMA-suggest-input` · testRefs: `tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts`
 
-#### 3.4.276  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
+#### 3.4.277  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
 
 Vertragstest SCHEMA-target-profile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-target-profile` · testRefs: `tests/vertrag/SCHEMA-target-profile.vertrag.test.ts`
 
-#### 3.4.277  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
+#### 3.4.278  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
 
 Vertragstest SCHEMA-test-impact-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-test-impact-anfrage` · testRefs: `tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts`
 
-#### 3.4.278  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
+#### 3.4.279  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
 
 Vertragstest SCHEMA-test-ingest-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-test-ingest-answer` · testRefs: `tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts`
 
-#### 3.4.279  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
+#### 3.4.280  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
 
 Vertragstest SCHEMA-test-ingest-input, aus dem Schema erzeugt (graphcode vertragstest): je Variante die Annahme, je Pflichtfeld die Ablehnung, Typ, Enum, Mindestlaenge und Zusatzfeld, dazu die Werteliste des Art-Felds. (CR-GC-992)
 
 verify ▶ `SCHEMA-test-ingest-input` · testRefs: `tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts`
 
-#### 3.4.280  `TEST-vertrag-test-refs` — Vertragstest TestRefs
+#### 3.4.281  `TEST-vertrag-test-refs` — Vertragstest TestRefs
 
 Vertragstest SCHEMA-test-refs, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-refs` · testRefs: `tests/vertrag/SCHEMA-test-refs.vertrag.test.ts`
 
-#### 3.4.281  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
+#### 3.4.282  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
 
 Vertragstest SCHEMA-test-selection, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-selection` · testRefs: `tests/vertrag/SCHEMA-test-selection.vertrag.test.ts`
 
-#### 3.4.282  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
+#### 3.4.283  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
 
 Erzeugter Vertragstest SCHEMA-tests-input: changeSet und depth, Ablehnung einer leeren Liste und negativer Tiefe. (CR-GC-1014)
 
 verify ▶ `SCHEMA-tests-input` · testRefs: `tests/vertrag/SCHEMA-tests-input.vertrag.test.ts`
 
-#### 3.4.283  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
+#### 3.4.284  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
 
 Erzeugter Vertragstest SCHEMA-tool-context: Beispiel, Ablehnung je fehlendem Mitglied, fremder Schlüssel. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/vertrag/SCHEMA-tool-context.vertrag.test.ts`
 
-#### 3.4.284  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
+#### 3.4.285  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
 
 Vertragstest SCHEMA-trajectory gegen das Paket @sigloch/learning-core/interfaces: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-trajectory` · testRefs: `tests/vertrag/SCHEMA-trajectory.vertrag.test.ts`
 
-#### 3.4.285  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
+#### 3.4.286  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
 
 Vertragstest SCHEMA-typbindung-eingabe, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-eingabe` · testRefs: `tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts`
 
-#### 3.4.286  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
+#### 3.4.287  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
 
 Vertragstest SCHEMA-typbindung-ergebnis, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-ergebnis` · testRefs: `tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts`
 
-#### 3.4.287  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
+#### 3.4.288  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
 
 Vertragstest SCHEMA-typbindung-optionen, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-optionen` · testRefs: `tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts`
 
-#### 3.4.288  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
+#### 3.4.289  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
 
 Vertragstest SCHEMA-update-event, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-update-event` · testRefs: `tests/vertrag/SCHEMA-update-event.vertrag.test.ts`
 
-#### 3.4.289  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
+#### 3.4.290  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
 
 Vertragstest SCHEMA-upgrade-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-upgrade-report` · testRefs: `tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts`
 
-#### 3.4.290  `TEST-vertrag-verlauf` — Vertragstest Verlauf
+#### 3.4.291  `TEST-vertrag-verlauf` — Vertragstest Verlauf
 
 Vertragstest SCHEMA-verlauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-verlauf` · testRefs: `tests/vertrag/SCHEMA-verlauf.vertrag.test.ts`
 
-#### 3.4.291  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
+#### 3.4.292  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
 
 Erzeugter Vertragstest SCHEMA-verlauf-request: mit und ohne Zwischenspeicher und Fenster, Ablehnung eines Fensters unter 1 und einer ungueltigen Policy. (CR-GC-1018)
 
 verify ▶ `SCHEMA-verlauf-request` · testRefs: `tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts`
 
-#### 3.4.292  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
+#### 3.4.293  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
 
 Erzeugter Vertragstest SCHEMA-vertragstest-bericht
 
 verify ▶ `SCHEMA-vertragstest-bericht` · testRefs: `tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts`
 
-#### 3.4.293  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
+#### 3.4.294  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
 
 Erzeugter Vertragstest SCHEMA-vertragstest-satz
 
 verify ▶ `SCHEMA-vertragstest-satz` · testRefs: `tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts`
 
-#### 3.4.294  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
+#### 3.4.295  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
 
 Vertragstest SCHEMA-vitest-lauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-vitest-lauf` · testRefs: `tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts`
 
-#### 3.4.295  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
+#### 3.4.296  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
 
 Vertragstest SCHEMA-work-set: das erzeugte Beispiel und die Ablehnung je Pflichtfeld, dazu von Hand die leere Menge, negative und gebrochene Zugzahl, leere uid. (CR-GC-975)
 
 verify ▶ `SCHEMA-work-set` · testRefs: `tests/vertrag/SCHEMA-work-set.vertrag.test.ts`
 
-#### 3.4.296  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
+#### 3.4.297  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
 
 Vertragstest SCHEMA-zug-bericht, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-zug-bericht` · testRefs: `tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts`
 
-#### 3.4.297  `TEST-vertragstest-generator` — Vertragstest-Generator
+#### 3.4.298  `TEST-vertragstest-generator` — Vertragstest-Generator
 
 Unit-Tests des Erzeugers (je Konstrukt ein kleines Schema: verschachteltes Objekt, Liste, Tupel, Record, Union, optional, Tiefengrenze, rekursives z.lazy) und das Verb gegen ein Temp-Repo mit Parameter-Property: Datei entsteht, fremde und ungebundene SCHEMA fehlen, fehlendes Symbol im Bericht, uid ohne realRef ist Aufruffehler
 
 verify ▶ `REQ-contract-test-cases` · `REQ-contract-test-generation` · `REQ-contract-test-manual` · testRefs: `tests/vertragstest.test.ts`
 
-#### 3.4.298  `TEST-view-fmea` — Sicht FMEA zeigt Ort
+#### 3.4.299  `TEST-view-fmea` — Sicht FMEA zeigt Ort
 
 Abnahme der Datei tests/view-fmea.test.ts: die Sicht fmea sortiert nach Prioritaet und nennt je Risiko Kette, Traeger, Gegenmassnahme mit Erfueller oder fehlender Funktion, Nachweis mit Datei, Ergebnis und Datum sowie den Analyse-CR.
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/view-fmea.test.ts`
 
-#### 3.4.299  `TEST-views-auditor` — Sichten fuer den Auditor
+#### 3.4.300  `TEST-views-auditor` — Sichten fuer den Auditor
 
 Abnahme der Datei tests/views.auditor.test.ts: die Nachweismatrix zeigt, auf welcher Ebene eine Anforderung sitzt, und die Verifikationsmatrix, welcher Test eine Schnittstelle zwischen zwei Funktionen abdeckt. Beides stand im Graphen und war ohne Lauf nicht lesbar.
 
 verify ▶ `REQ-doc-export` · `REQ-readiness-model` · testRefs: `tests/views.auditor.test.ts`
 
-#### 3.4.300  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
+#### 3.4.301  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
 
 Abnahme der Datei tests/views.conformance.test.ts: eine Sicht darf nur lesen, was Ontologie und Regeln deklarieren. Die Fehlerklasse dagegen ist die volle Konformitaet auf einer leeren Sicht, also ein gruener Bericht ueber nichts.
 
 verify ▶ `REQ-doc-export` · `REQ-shared-views-no-fork` · testRefs: `tests/views.conformance.test.ts`
 
-#### 3.4.301  `TEST-violation-context` — Reparatur-Kontext am Verstoss
+#### 3.4.302  `TEST-violation-context` — Reparatur-Kontext am Verstoss
 
 Abnahme der Datei tests/mcp.violation-context.test.ts: die Regel-Werkzeuge reichen den Reparatur-Kontext der Contracts durch, statt ihn flachzuklopfen. Wer einen Verstoss aufloest, bekommt Hinweis und Kandidaten aus derselben Antwort, ohne eine zweite Abfrage.
 
 verify ▶ `REQ-precise-context` · `REQ-rule-enforcement` · testRefs: `tests/mcp.violation-context.test.ts`
 
-#### 3.4.302  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
+#### 3.4.303  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
 
 Der Skill-Text nennt nur Felder, Gruende und Regeln, die die Vertraege RiskCarriers, RequirementScope, ChainMetrics und der Regelkatalog tragen, und keine Rechenvorschrift. Der dritte Schritt liest answerPath und answerPathBlockedBy so, wie chainMetrics sie rechnet: die Liste nennt nur die Hindernisse auf dem Weg.
 
 verify ▶ `REQ-vorbereitung-constraints` · `REQ-vorbereitung-reads-metrics` · testRefs: `tests/skill-vorbereitung-felder.test.ts`
 
-#### 3.4.303  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
+#### 3.4.304  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
 
 Ein direkter handler-Aufruf bekommt die Defaults des Schemas (graph_elements limit 100) und scheitert bei ungueltiger Eingabe an der Pruefung.
 
 verify ▶ `REQ-tool-input-parsed-once` · `REQ-werkzeuge-wirken-im-repo` · testRefs: `tests/werkzeug-eingang-geparst.test.ts`
 
-#### 3.4.304  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
+#### 3.4.305  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
 
 Typ-Test (expectTypeOf, geprueft von tsc): ein Werkzeug der Fabrik hat sein Ergebnis statt any, das Schema bleibt am Werkzeug, ein unbekannter Name ist kein Schluessel.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · testRefs: `tests/werkzeug-register-typ.test.ts`
 
-#### 3.4.305  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
+#### 3.4.306  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
 
 Ein Spezifikationslauf, der in einem Zug alle Knoten anfasst, bekommt einen Umfang-Ausweis konstanter Groesse: die Scheibe als Zahl statt als uid-Liste, in allen drei Lesewerkzeugen, auf echtem Kuzu-Store.
 
 verify ▶ `REQ-token-efficiency` · testRefs: `tests/working-set.spezlauf.test.ts`
 
-#### 3.4.306  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
+#### 3.4.307  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
 
 Faehrt an einem Modell auf Platte je Zug einen Probelauf und wendet denselben Zug danach echt an. Prueft, dass jede Zeile des Berichts die Zeile von graph_metrics nach dem Anwenden ist, dass jede nicht genannte Zeile die von davor ist und dass entfallene Kennungen stimmen. Dazu der Zug ohne Wirkung mit leeren Listen und der abgelehnte Zug ohne Bericht. (CR-GC-790)
 
 verify ▶ `REQ-zug-zeigt-kennzahlen-danach` · testRefs: `tests/zug-kennzahlen-danach.test.ts`
 
-Traceability: 310 REQ · 310 verified · 0 without a verifying TEST (R-01).
+Traceability: 311 REQ · 311 verified · 0 without a verifying TEST (R-01).
 
 ### 3.5  Appendices
 

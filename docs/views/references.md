@@ -204,6 +204,10 @@
 | `CR-GC-1041` | relation | `MOD-surface` |
 | `CR-GC-1041` | relation | `REQ-boot-stempel-prozessstart` |
 | `CR-GC-1041` | relation | `REQ-proxy-alter-code-keine-befoerderung` |
+| `CR-GC-1042` | relation | `FUNC-claim-store-lock` |
+| `CR-GC-1042` | relation | `FUNC-graph-store` |
+| `CR-GC-1042` | relation | `MOD-kernel` |
+| `CR-GC-1042` | relation | `REQ-schreiben-nur-mit-lock` |
 | `CR-GC-1045` | relation | `FUNC-zug-bericht` |
 | `CR-GC-1045` | relation | `MOD-kernel-measure` |
 | `CR-GC-1045` | relation | `SCHEMA-metrics-answer` |
@@ -3318,6 +3322,7 @@
 | `FUNC-graph-store` | io | `FLOW-lock-release-close` |
 | `FUNC-graph-store` | io | `FLOW-store-load` |
 | `FUNC-graph-store` | io | `FLOW-store-query` |
+| `FUNC-graph-store` | satisfy | `REQ-schreiben-nur-mit-lock` |
 | `FUNC-graph-store` | satisfy | `REQ-snapshot-drift-notice` |
 | `FUNC-graph-store` | satisfy | `REQ-steering-pre` |
 | `FUNC-graph-suggest` | allocate | `MOD-loop` |
@@ -4360,11 +4365,13 @@
 | `TEST-store-lock` | verify | `REQ-harness-factory-returns-one-owner` |
 | `TEST-store-lock` | verify | `REQ-one-gate-per-repo` |
 | `TEST-store-lock` | verify | `REQ-reseed-ohne-verschraenkung` |
+| `TEST-store-lock` | verify | `REQ-schreiben-nur-mit-lock` |
 | `TEST-store-lock` | verify | `REQ-single-kuzu-owner` |
 | `TEST-store-lock` | verify | `REQ-store-lock-uebernahme` |
 | `TEST-store-lock` | verify | `SCHEMA-lock-owner` |
 | `TEST-store-recovery` | verify | `REQ-risk-store-unreadable` |
 | `TEST-store-recovery` | verify | `REQ-store-recovery` |
+| `TEST-store-zwei-schreiber` | verify | `REQ-schreiben-nur-mit-lock` |
 | `TEST-target-profile` | verify | `REQ-profil-laden` |
 | `TEST-target-profile` | verify | `REQ-target-shifts-ranking` |
 | `TEST-target-profile` | verify | `REQ-thresholds-from-config` |

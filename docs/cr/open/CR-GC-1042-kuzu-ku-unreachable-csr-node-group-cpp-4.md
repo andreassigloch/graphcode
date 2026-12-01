@@ -31,6 +31,29 @@ Dagegen oder offen:
 2. Bleibt er grün, ist die Hypothese widerlegt; Ursache weiter suchen (Reseed oder Merge, der Kanten verwirft, Neustart aus älterem Stand; siehe ITEM-2026-1095).
 3. Frage 3 aus dem Befund in jedem Fall: Ein Check vergleicht Store und Snapshot und meldet Kanten, die ohne Audit-Eintrag fehlen, bevor ein Schreibzug scheitert.
 
+## Ergebnis (2026-12-01)
+
+**Hypothese belegt, mit einer Einschränkung.** `tests/store-zwei-schreiber.test.ts` (zwei echte Prozesse, ein
+Store im Wegwerf-Repo) war zuerst rot: A schreibt 5 Kanten, A verliert den Lock (Lock-Datei 200 s alt, B übernimmt
+ihn und schreibt 5 Kanten), A schreibt noch einmal 5 Kanten und bekommt `success: true`. Der Store hält danach
+10 statt 15 Kanten (`expected 10 to be 15`). Die fünf Kanten fehlen ohne Löschzug im Audit-Log, ohne Fehlermeldung.
+Handversuch vorab: Kuzu verweigert den zweiten Schreiber nicht (beide Prozesse öffnen den Store); bei zwei
+gleichzeitig schreibenden Prozessen blieben 99 von 150 Kanten des einen Prozesses erhalten.
+`KU_UNREACHABLE` (csr_node_group.cpp:411) ließ sich in keinem Lauf auslösen (4 Läufe, bis 150 Kanten an einem Knoten);
+sein Auftreten beim Wiederanlegen bleibt unbelegt.
+
+**Root Cause.** CR-GC-865 hat den Abbau nach Lock-Verlust gedeckelt, aber der Verlust wird nur vom Puls bemerkt
+(`src/kernel/store-lock.ts`, `HEARTBEAT_MS` = 30 s). In diesem Fenster nahm der Host Schreibzüge an
+(`GraphStore.commit`, `src/kernel/graph-store.ts`). Die Schreibzüge kamen ohne Prüfung des Locks bis in den Store.
+
+**Änderung.** `StoreLock.assertHeld()` prüft vor jedem Schreiben, ob der Lock noch uns gehört, meldet den Verlust
+einmal über `onLockLost` und wirft `StoreLockLostError`. `GraphStore.commit`, `importTarget().replace` und
+`.clear` rufen sie. Tests: `store-zwei-schreiber.test.ts` (rot vor, grün nach der Änderung), `store-lock.test.ts`.
+
+**Schritt 3 (Entscheidung des Autors, 2026-12-01).** Der Vergleich Store gegen Snapshot bleibt beim Export
+(Refuse-to-clobber-Guard in `graph_export`, `src/projections/export.ts`). Es entsteht kein Check beim Start und
+keiner bei jedem Schreibzug; CR-GC-392 gilt weiter.
+
 ---
 
 ## Entscheidungen
@@ -39,6 +62,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wo läuft der Vergleich Store gegen Snapshot (Start, jeder Schreibzug, Export)? | bleibt beim Export | Ursache schließt der Lock-Fix; graph_export meldet den Restfall; CR-GC-392 gilt weiter |
 
 ---
 
