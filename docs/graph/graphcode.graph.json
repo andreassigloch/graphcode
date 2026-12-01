@@ -402,7 +402,8 @@
       "id": "CR-GC-1048",
       "type": "CR",
       "name": "verify:code waehlt tests/verify-model.completeness.test.ts nicht, wenn sich eine Testdatei aendert — Schlupf im Volllauf CR-GC-1043",
-      "description": "docs/cr/open/CR-GC-1048-verify-code-waehlt-tests-verify-model-co.md"
+      "description": "docs/cr/done/CR-GC-1048-verify-code-waehlt-tests-verify-model-co.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1049",
@@ -42147,5 +42148,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1691
+  "graphVersion": 1692
 }
