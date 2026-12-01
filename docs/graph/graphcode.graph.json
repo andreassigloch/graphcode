@@ -388,6 +388,18 @@
       "description": "docs/cr/open/CR-GC-1046-verify-full-nimmt-mehrere-cr-ids-ein-sui.md"
     },
     {
+      "id": "CR-GC-1047",
+      "type": "CR",
+      "name": "Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen",
+      "description": "docs/cr/open/CR-GC-1047-volllauf-je-cr-streichen-ci-und-publish-.md"
+    },
+    {
+      "id": "CR-GC-1048",
+      "type": "CR",
+      "name": "verify:code waehlt tests/verify-model.completeness.test.ts nicht, wenn sich eine Testdatei aendert — Schlupf im Volllauf CR-GC-1043",
+      "description": "docs/cr/open/CR-GC-1048-verify-code-waehlt-tests-verify-model-co.md"
+    },
+    {
       "id": "CR-GC-105",
       "type": "CR",
       "name": "Architektur-Verfeinerung",
@@ -42057,5 +42069,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1680
+  "graphVersion": 1682
 }

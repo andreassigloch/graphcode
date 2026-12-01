@@ -1,0 +1,46 @@
+# CR-GC-1047: Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen
+
+**Erstellt:** 2026-12-01
+**Item:** bok/items/ITEM-2026-1794.json (Lane: code)
+
+---
+
+## Root Cause, Solution, Impact
+
+- **Root cause:** Der Volllauf je CR (CR-GC-718) läuft seit 30.09. auf Probe. 182 CODE-Messzeilen, seit 15.11. 9 von 75 mit Schlupf (12 %). Kein Schlupf war ein Produktfehler, den CI nicht auch gefunden hätte. CI fährt die volle Suite bei jedem Push (rund 16 min). Die Schwelle „10 in Folge" erreicht man bei 12 % nur mit rund 28 % Wahrscheinlichkeit; die Folge von 34 (19.–26.11.) blieb ohne Wirkung.
+- **Solution:**
+  1. Der Volllauf je CR entfällt. `scripts/verify-full.mjs` und das npm-Skript `verify:full` werden gelöscht (kein paralleler Pfad); CI auf master und der Release-Zug vor dem Publish bleiben der Riegel.
+  2. Schlupf wird aus CI gemessen: CI lädt den vitest-JSON-Bericht je Hälfte als Artefakt hoch. Ein Skript liest für die CI-Läufe auf master die Berichte (`gh run download`), nimmt die CR-Kennungen aus der Commit-Nachricht, berechnet die Auswahl mit denselben Funktionen wie `verify:code` (`planCodeLane`, `selectForChange`) und schreibt je CR eine Zeile nach `docs/messung/testauswahl.jsonl`. Jede Zeile nennt ihre Herkunft (CI-Lauf-ID).
+  3. Reine Funktionen in `src/projections/test-schlupf.ts`, die danach keinen Leser haben, werden gelöscht (`crIdsAus` aus CR-GC-1046 gehört dazu, wenn das CI-Skript sie nicht braucht).
+  4. CLAUDE.md (Test discipline, Tabelle der Spuren), `docs/messung/kennzahlen.md` und `scripts/messung.mjs` (Größe 9 liest `dauer`) nachziehen; FAQ `welche-tests-fahren` in aise-bok nachziehen (Koordinator).
+- **Impact:** Ein CR-Abschluss kostet lokal `verify:code` (Median 60 % eines Volllaufs) statt `verify:code` plus Volllauf. Die Messung des Schlupfs bleibt erhalten, aus CI statt lokal.
+
+## Akzeptanz
+
+- [ ] `grep` findet `verify:full` und `verify-full` nur noch in CR-/Archiv-Prosa und in `testauswahl.jsonl`.
+- [ ] CI lädt den Bericht je Hälfte hoch; das Skript schreibt für einen echten CI-Lauf auf master je CR eine Zeile, die `SchlupfZeileSchema` parst.
+- [ ] Test mit einem echten (heruntergeladenen oder als Fixture festgehaltenen) CI-Bericht: ein roter Test außerhalb der Auswahl ergibt Schlupf, einer innerhalb keinen; rot gesehen.
+- [ ] `npm run messung` läuft weiter.
+
+---
+
+## Entscheidungen
+
+_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+| Bleibt der Volllauf je CR vor dem Abschluss? | Nein. CI auf master und der Publish-Lauf sind der Riegel | Autor 01.12.2026 nach Auswertung von testauswahl.jsonl (s. Root cause) |
+| Wird Schlupf weiter gemessen? | Ja, aus den CI-Läufen, eine Zeile je CR | Autor 01.12.2026; ohne Messung entscheidet nichts mehr über die Auswahl |
+
+---
+
+## Umfang laut `graph_impact`
+
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+
+_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+
+- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
+- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
+- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
