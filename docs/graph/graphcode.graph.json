@@ -370,6 +370,12 @@
       "description": "docs/cr/open/CR-GC-1043-modell-spur-haengt-unter-last-worker-blo.md"
     },
     {
+      "id": "CR-GC-1044",
+      "type": "CR",
+      "name": "graph_suggest beschleunigen: ein Aufruf blockiert den Host 4,3 bis 4,6 s (CR-GVE-401); der Agent ruft es bei offenem Befund von R-04, CR-01, BW-02, RD-04 nach jeder Modellaenderung (CR-GC-934)",
+      "description": "docs/cr/open/CR-GC-1044-graph-suggest-beschleunigen-ein-aufruf-b.md"
+    },
+    {
       "id": "CR-GC-105",
       "type": "CR",
       "name": "Architektur-Verfeinerung",
@@ -42291,5 +42297,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1673
+  "graphVersion": 1674
 }

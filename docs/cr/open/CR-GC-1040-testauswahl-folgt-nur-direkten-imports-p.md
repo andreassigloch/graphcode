@@ -14,6 +14,15 @@ Beobachtet 2026-09-25 (CR-GC-660): 'verify-code' fuer src/loop/preflight.ts waeh
 - **Solution:** dasselbe Verfahren wie CR-GC-1034, für Quelldateien. Die Messung erfasst je Testdatei die geladenen Module, daraus wird die Auswahl. Das Ergebnis des Spikes ITEM-2026-1755 (sem, roam-code) vorher abwarten oder mitnehmen.
 - **Impact:** Ein Bruch im Executor-Pfad fällt in `verify:code` auf, nicht erst in der vollen Suite.
 
+## Weitere Fälle der lückenhaften Testauswahl (aufgegangen, 01.12.)
+
+- **ITEM-2026-759:** Testauswahl verify:code verfehlt tests/generate.test.ts bei Aenderung an kernel/measure/readiness.ts (transitiver Import ueber Snapshot) - Schlupf in CR-GC-745, Folge auf 0/10; ausserdem zaehlt verify:full die im Link-Modus erwartet roten lockfile-sync/distribution als Schlupf
+- **ITEM-2026-1184:** verify:code sieht Leser einer Fixture nicht: Diff an beispielgraphen/sigllm-v98 waehlte 2 statt 8 Testdateien (CR-GC-891)
+- **ITEM-2026-1309:** Testauswahl: Skill-Aenderung waehlt die Tests des Skills nicht aus (verify:code fand bei CR-GC-863 2 von 5 Testdateien; Versions-Pins in skill-*.test.ts erst im Volllauf rot)
+- **ITEM-2026-1310:** CODE-Spur übersieht geänderte .mjs-Skripte: kein Test ausgewählt, keine VOLL-Spur — Gemessen 2026-11-11 bei CR-GC-914: Änderung an scripts/retro-kpi.mjs, verify:code meldet '0 Quelldatei(en)' und wählt tests/retro-kpi.test.ts nicht aus, obwohl der Test das Skript direkt importiert. Root Cause: isSourceFile in src/projections/test-selection-audit.ts:33 akzeptiert nur .ts/.tsx; scripts/*.mjs zählen weder als Quelldatei noch lösen sie den Rückfall auf VOLL aus ('eine geänderte Quelldatei ohne Knoten'). Impact: Eine Spur meldet grün, weil sie weniger gesehen hat — genau der Fall, den CLAUDE.md ausschliesst. Vorschlag: .mjs/.js unter scripts/ (und bin/) als Quelldatei werten; Auswahl über den direkten Import wie bei .ts, ohne Treffer Rückfall auf VOLL.
+
+Abnahme: Jeder der fünf Fälle (565 und diese vier) wählt nach dem CR die genannten Testdateien.
+
 ---
 
 ## Entscheidungen
