@@ -143,6 +143,22 @@ function isDeadSocket(err: unknown): boolean {
 }
 
 /**
+ * Befoerderung nur mit aktuellem Code (CR-GC-1041). Ein Proxy, dessen Code aelter ist als der
+ * Build auf der Platte, wird nicht zum Host: er liefe mit altem Code weiter und hielte den Lock.
+ * `veraltet` nennt den Grund oder `null`; der Proxy meldet ihn als `HostGoneError` (Session neu starten).
+ */
+export function promoteNurMitAktuellemCode(
+  promote: () => Promise<MCPToolRegistry>,
+  veraltet: () => string | null,
+): () => Promise<MCPToolRegistry> {
+  return async () => {
+    const grund = veraltet();
+    if (grund) throw new Error(`Befoerderung abgelehnt, Proxy-Code ist veraltet: ${grund}`);
+    return promote();
+  };
+}
+
+/**
  * The proxy's tool surface: the SAME registry shape (names, descriptions, Zod
  * input schemas) as the host binds — taken from `bindToolsToHarness` itself so
  * the surface can never drift — with every handler replaced by a socket forward.

@@ -39,7 +39,7 @@ import { readPackageVersion } from '../kernel/package-version.js';
 import { PACKAGE_NAME, HOST_ENTRY } from './scaffold-templates.js';
 import { readLockOwner } from '../kernel/store-lock.js';
 import { LockOwner } from '../kernel/lock-owner-contract.js';
-import { neuesteAenderung, installierteContracts } from '../kernel/build-stamp.js';
+import { neuesteAenderung, installierteContracts, bootStempel } from '../kernel/build-stamp.js';
 // Das Probe-Budget gehoert dem Viewer-Modul: Bericht und Starter muessen sich ueber
 // „laeuft ein Viewer" einig sein, sonst startet der eine, was der andere schon sieht.
 import { PROBE_TIMEOUT_MS } from './gve.js';
@@ -284,6 +284,11 @@ export function judgeBootDrift(
 /** Der jetzige Stand eines fremden Code-Verzeichnisses — die Paketwurzel liegt eine Ebene darüber. */
 function plattenStandVon(codeRoot: string): { codeMtimeMs: number; contracts?: string } {
   return { codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts(dirname(codeRoot)) };
+}
+
+/** Ist der Code dieses Prozesses (Stempel beim Laden) aelter als der Build auf der Platte? Grund oder `null`. */
+export function eigenerCodeVeraltet(): string | null {
+  return judgeBootDrift(bootStempel, plattenStandVon(bootStempel.codeRoot));
 }
 
 /** Die EINE Aktion, wenn der Host mit altem Code laeuft. Der Reconnect ersetzt den Prozess. */

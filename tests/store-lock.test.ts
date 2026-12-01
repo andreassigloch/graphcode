@@ -14,7 +14,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { StoreLock, StoreOwnershipError } from '../src/kernel/store-lock.js';
 import { readPackageVersion } from '../src/kernel/package-version.js';
-import { codeRootDir, neuesteAenderung, installierteContracts, buildStempel } from '../src/kernel/build-stamp.js';
+import { codeRootDir, neuesteAenderung, installierteContracts, bootStempel } from '../src/kernel/build-stamp.js';
 import { readHostStatus } from '../src/surface/status.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
@@ -312,7 +312,7 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
       const root = codeRootDir();
       // `src` im Dev-Baum, `dist` im veroeffentlichten Paket — nie die Paketwurzel selbst.
       expect(['src', 'dist']).toContain(root.split('/').pop());
-      expect(buildStempel().codeRoot).toBe(root);
+      expect(bootStempel.codeRoot).toBe(root);
     });
   });
 });

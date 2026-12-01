@@ -30,7 +30,8 @@ import { StoreOwnershipError } from '../kernel/store-lock.js';
 import { SessionLifecycle } from './session-lifecycle.js';
 import { attachGve } from './gve.js';
 import { RepoPfadSchema } from './repo-pfad-contract.js';
-import { startHostSocket, buildProxyRegistry, HOST_SOCK_BASENAME, type HostSocket } from './host-shim.js';
+import { startHostSocket, buildProxyRegistry, promoteNurMitAktuellemCode, HOST_SOCK_BASENAME, type HostSocket } from './host-shim.js';
+import { eigenerCodeVeraltet } from './status.js';
 import { HostBridge } from './host.js';
 import { LiveFeed } from './live-feed.js';
 import { loadGraphcodeConfig } from '../kernel/config.js';
@@ -254,7 +255,10 @@ export async function serveStdio(opts?: {
     // Election lost → thin proxy to the live host. `promote` is the single
     // re-election attempt when the host dies mid-session (stale-lock reclaim).
     const socketPath = join(repoRoot, '.graphcode', HOST_SOCK_BASENAME);
-    registry = buildProxyRegistry({ socketPath, promote: electAndBoot });
+    registry = buildProxyRegistry({
+      socketPath,
+      promote: promoteNurMitAktuellemCode(electAndBoot, eigenerCodeVeraltet),
+    });
     process.stderr.write(
       `[graphcode] client: store owned by pid ${err.owner.pid} — proxying stdio to ${socketPath}\n`,
     );

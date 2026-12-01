@@ -100,12 +100,19 @@ export function installierteContracts(paketWurzel = packageRootDir()): string | 
   }
 }
 
-/** Der Stempel des laufenden Prozesses — einmal beim Boot genommen, in den Lock geschrieben. */
-export function buildStempel(): BuildStamp {
+/**
+ * Der Stempel des laufenden Prozesses, genommen beim LADEN dieses Moduls (CR-GC-1041).
+ *
+ * Nicht beim Übernehmen des Locks: ein Proxy, der Stunden nach seinem Start zum Host
+ * befördert wird, führt den Code vom Start aus, nicht den von der Platte. Gemessen 2026-09-24:
+ * pid 71029 (Start 18:22) trug nach der Beförderung um 19:28 den Plattenstand von 19:03 im
+ * Lock, `status` meldete `Version OK`. Das Modul wird beim Start des Prozesses geladen
+ * (statische Importkette von `cli.ts`), der Stempel gehört also zum Code, den er ausführt.
+ */
+export const bootStempel: BuildStamp = (() => {
   const codeRoot = codeRootDir();
-  return {
-    codeRoot,
-    codeMtimeMs: neuesteAenderung(codeRoot),
-    contracts: installierteContracts(),
-  };
-}
+  return { codeRoot, codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts() };
+})();
+
+/** Wann der Prozess gestartet ist (ISO) — Prozessstart, nicht der Moment einer Lock-Übernahme. */
+export const bootStartedAt: string = new Date(Date.now() - process.uptime() * 1000).toISOString();

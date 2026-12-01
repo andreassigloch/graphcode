@@ -17,7 +17,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
-import { startHostSocket, buildProxyRegistry, HostGoneError, HOST_SOCK_BASENAME, type HostSocket } from '../src/surface/host-shim.js';
+import { startHostSocket, buildProxyRegistry, promoteNurMitAktuellemCode, HostGoneError, HOST_SOCK_BASENAME, type HostSocket } from '../src/surface/host-shim.js';
 import { alsFormatE } from './helpers/format-e.js';
 import type { HarnessConfig, MutateCommand, MutateResult } from '@sigloch/contracts/harness';
 
@@ -166,5 +166,43 @@ describe('TEST-host-shim (CR-GC-235): host election + thin socket proxy', () => 
     hostSock = null;
 
     await expect(proxy.graph_elements.handler({ limit: 1, format: 'json' })).rejects.toThrow(HostGoneError);
+  });
+
+  it('CR-GC-1041: ein Proxy mit aelterem Code als der Build wird beim Tod des Hosts nicht befoerdert', async () => {
+    let befoerdert = 0;
+    const proxy = buildProxyRegistry({
+      socketPath,
+      promote: promoteNurMitAktuellemCode(
+        async () => {
+          befoerdert++;
+          return {} as MCPToolRegistry;
+        },
+        () => 'Code unter dist wurde nach dem Boot des Hosts gebaut',
+      ),
+    });
+    await hostSock!.close();
+    hostSock = null;
+
+    await expect(proxy.graph_elements.handler({ limit: 1, format: 'json' })).rejects.toThrow(/veraltet.*nach dem Boot/);
+    expect(befoerdert).toBe(0);
+  });
+
+  it('CR-GC-1041: ein Proxy mit aktuellem Code wird befoerdert', async () => {
+    let befoerdert = 0;
+    const proxy = buildProxyRegistry({
+      socketPath,
+      promote: promoteNurMitAktuellemCode(
+        async () => {
+          befoerdert++;
+          return { graph_elements: { handler: async () => 'lokal' } } as unknown as MCPToolRegistry;
+        },
+        () => null,
+      ),
+    });
+    await hostSock!.close();
+    hostSock = null;
+
+    await expect(proxy.graph_elements.handler({ limit: 1, format: 'json' })).resolves.toBe('lokal');
+    expect(befoerdert).toBe(1);
   });
 });
