@@ -10,8 +10,8 @@
  *   - er kippt keine erfolgreiche Mutation, wenn er selbst scheitert.
  * Dazu der atomare Write: ein paralleler Leser darf nie eine halbe Datei sehen.
  *
- * Echtes Disk-Kuzu im tmp-Verzeichnis (nie :memory:), echte Schreibvorgänge, echte
- * Timer (Debounce klein gesetzt). Der Export-Zähler ist ein durchreichender Wrapper um
+ * Echtes Disk-Kuzu im tmp-Verzeichnis (nie :memory:), echte Schreibvorgänge, gefaelschte
+ * Uhr (Debounce klein gesetzt). Der Export-Zähler ist ein durchreichender Wrapper um
  * das ECHTE graph_export — gezählt wird, was wirklich exportiert hat.
  *
  * @author andreas@siglochconsulting
@@ -67,7 +67,19 @@ function addReq(n: number) {
   };
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/**
+ * Die Uhr steuert der Test (ITEM-2026-968, ITEM-2026-871): ein echtes Warten ("sleep(4 * Fenster)")
+ * zaehlt unter Last die Exporte zu frueh. Gefaelscht ist nur der Timer; Store, Promises und
+ * Dateischreiben laufen echt.
+ */
+async function mitFalscherUhr(fn: () => Promise<void>): Promise<void> {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  try {
+    await fn();
+  } finally {
+    vi.useRealTimers();
+  }
+}
 
 describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
   let tmp: string;
@@ -100,13 +112,20 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
   });
 
   it('exportiert nach einer Mutation, ohne dass jemand graph_export ruft', async () => {
-    registerAutoExport(harness, counted, { debounceMs: DEBOUNCE });
-    expect(existsSync(join(tmp, GRAPH_JSON))).toBe(false);
+    const calls: Promise<unknown>[] = [];
+    const tracked: ToolRegistry['graph_export'] = { ...counted, handler: (input) => { const p = counted.handler(input); calls.push(p); return p; } };
+    await mitFalscherUhr(async () => {
+      registerAutoExport(harness, tracked, { debounceMs: DEBOUNCE });
+      expect(existsSync(join(tmp, GRAPH_JSON))).toBe(false);
 
-    const res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
-    expect(res.success).toBe(true);
+      const res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
+      expect(res.success).toBe(true);
+      expect(calls).toHaveLength(0); // das Fenster ist noch offen
 
-    await sleep(DEBOUNCE * 4);
+      await vi.advanceTimersByTimeAsync(DEBOUNCE);
+      expect(calls).toHaveLength(1);
+      await calls[0]; // der Export hat geschrieben
+    });
     expect(exports).toBe(1);
     const written = JSON.parse(readFileSync(join(tmp, GRAPH_JSON), 'utf8')) as { elements: Array<{ id: string }> };
     expect(written.elements.map((e) => e.id)).toContain('REQ-1');
@@ -156,25 +175,34 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
         return registry['graph_export'].handler(input);
       },
     };
-    registerAutoExport(harness, slow, { debounceMs: DEBOUNCE });
+    const calls: Promise<unknown>[] = [];
+    const tracked: ToolRegistry['graph_export'] = { ...slow, handler: (input) => { const p = slow.handler(input); calls.push(p); return p; } };
+    await mitFalscherUhr(async () => {
+      registerAutoExport(harness, tracked, { debounceMs: DEBOUNCE });
 
-    await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
-    await sleep(DEBOUNCE * 2); // Export #1 läuft und hängt
-    expect(started).toBe(1);
-    expect(exports).toBe(0);
+      await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
+      await vi.advanceTimersByTimeAsync(DEBOUNCE); // Export #1 laeuft und haengt
+      expect(started).toBe(1);
+      expect(exports).toBe(0);
 
-    await registry['graph_mutate'].handler(alsEingabe(addReq(2)));
-    await registry['graph_mutate'].handler(alsEingabe(addReq(3)));
-    await sleep(DEBOUNCE * 2);
-    expect(started).toBe(1); // kein zweiter Export parallel zum laufenden
+      await registry['graph_mutate'].handler(alsEingabe(addReq(2)));
+      await registry['graph_mutate'].handler(alsEingabe(addReq(3)));
+      await vi.advanceTimersByTimeAsync(DEBOUNCE);
+      expect(started).toBe(1); // kein zweiter Export parallel zum laufenden
 
-    release!();
-    await sleep(DEBOUNCE * 4);
-    expect(started).toBe(2); // genau EIN Nachlauf für beide Mutationen
+      release!();
+      await calls[0]; // Export #1 ist fertig, der Nachlauf ist angesetzt
+      await vi.advanceTimersByTimeAsync(DEBOUNCE);
+      expect(started).toBe(2); // genau EIN Nachlauf fuer beide Mutationen
+      await calls[1];
+      await vi.advanceTimersByTimeAsync(DEBOUNCE);
+      expect(started).toBe(2); // und danach ist Ruhe
+    });
     expect(exports).toBe(2);
   });
 
   it('kein Export ohne echte Änderung: no-op-Batch und geblockter Batch lösen nichts aus', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     registerAutoExport(harness, counted, { debounceMs: DEBOUNCE });
 
     // no-op: update-edge auf eine Kante, die es nicht gibt → applied, aber mutations === 0
@@ -192,7 +220,11 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     });
     expect(blocked.success).toBe(false);
 
-    await sleep(DEBOUNCE * 4);
+    try {
+      await vi.advanceTimersByTimeAsync(DEBOUNCE * 4); // das Fenster laeuft ab, nichts ist angesetzt
+    } finally {
+      vi.useRealTimers();
+    }
     expect(exports).toBe(0);
     expect(existsSync(join(tmp, GRAPH_JSON))).toBe(false);
   });
@@ -203,12 +235,13 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
       ...registry['graph_export'],
       handler: async () => { throw new Error('boom'); },
     };
-    registerAutoExport(harness, failing, { debounceMs: DEBOUNCE, onError: (e) => errors.push(e) });
-
-    const res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
+    let res!: Awaited<ReturnType<ToolRegistry['graph_mutate']['handler']>>;
+    await mitFalscherUhr(async () => {
+      registerAutoExport(harness, failing, { debounceMs: DEBOUNCE, onError: (e) => errors.push(e) });
+      res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
+      await vi.advanceTimersByTimeAsync(DEBOUNCE);
+    });
     expect(res.success).toBe(true);
-
-    await sleep(DEBOUNCE * 4);
     expect(errors).toHaveLength(1);
     expect((errors[0] as Error).message).toBe('boom');
     // Die Mutation liegt trotzdem im Store — der Export ist Projektion, nicht Wahrheit.
