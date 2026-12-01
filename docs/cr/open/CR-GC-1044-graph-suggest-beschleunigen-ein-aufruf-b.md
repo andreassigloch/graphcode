@@ -84,6 +84,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Gilt die Grenze 1,0 s je graph_suggest-Aufruf in graphcode? | Nein; graphcode schließt mit dem gemessenen Stand, der Rest liegt in se-engine (CR-SM-465) | Autor 01.12.2026: nachmessen, dann se-engine-CR |
 
 ---
 

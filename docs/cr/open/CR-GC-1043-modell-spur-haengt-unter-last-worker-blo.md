@@ -19,6 +19,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Mit wie vielen Threads läuft der Kuzu-Store? | Mit einem, als Invariante an einer Stelle in graph-api-core (CR-SM-429); graphcode setzt keinen zweiten Wert | 3800 Läufe mit 1 Thread ohne Hänger, mit Standard 1 Hänger in 600; 1 Thread ist zudem schneller (2,2 s gegen 3,6 s je Lauf) |
 
 ---
 
