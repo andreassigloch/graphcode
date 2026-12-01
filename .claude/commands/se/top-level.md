@@ -1,6 +1,6 @@
 ---
 name: se:top-level
-version: 15
+version: 14
 description: Cut the top level — SYS blackbox, use cases, architecture targets, then the triad (FUNC / FCHAIN + contracts / MOD + stack) at the width per level that RD-04 and RD-05 judge, recursing by blackbox decomposition until a FUNC carries a realRef
 ---
 
