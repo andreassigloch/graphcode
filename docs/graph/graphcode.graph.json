@@ -9460,6 +9460,15 @@
       ]
     },
     {
+      "id": "REQ-boot-stempel-prozessstart",
+      "type": "REQ",
+      "name": "Boot-Stempel traegt den Codestand des Prozessstarts",
+      "description": "Wenn ein Prozess den Store-Lock uebernimmt, traegt der Boot-Stempel im Lock den Codestand und die Zeit seines Prozessstarts, nicht den Plattenstand bei der Uebernahme.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-bootstrap-through-gate",
       "type": "REQ",
       "name": "Ungeprueften Bestand nur durchs Gate",
@@ -10930,6 +10939,15 @@
       "created_at": "2026-08-16T00:00:00.000Z",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "REQ",
+      "name": "Proxy mit altem Code wird nicht Host",
+      "description": "Falls der Host stirbt und der Code eines Proxys aelter ist als der Build auf der Platte, dann lehnt der Proxy die Befoerderung zum Host ab und meldet HostGoneError; ein Proxy mit aktuellem Code wird befoerdert.",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -13791,6 +13809,19 @@
           "level": "performance",
           "result": "passed",
           "ranAt": "2026-12-01T13:51:49.795Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-boot-stempel-prozess",
+      "type": "TEST",
+      "name": "Boot-Stempel gehoert zum Prozessstart",
+      "description": "Abnahme der Datei tests/boot-stempel-prozess.test.ts: ein echter Kindprozess laedt store-lock, danach entsteht ein neuer Build, erst dann uebernimmt er den Lock. Bestanden, wenn codeMtimeMs und startedAt im Lock vor dem Build liegen.",
+      "testRefs": [
+        {
+          "file": "tests/boot-stempel-prozess.test.ts",
+          "tool": "vitest",
+          "level": "integration"
         }
       ]
     },
@@ -19420,6 +19451,36 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "FUNC-claim-store-lock",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "FUNC-host-proxy",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "MOD-kernel",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "MOD-surface",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "REQ-boot-stempel-prozessstart",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1041",
+      "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "relation"
     },
     {
       "source": "CR-GC-105",
@@ -34554,6 +34615,11 @@
     },
     {
       "source": "FUNC-claim-store-lock",
+      "target": "REQ-boot-stempel-prozessstart",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-claim-store-lock",
       "target": "REQ-first-session-claims-store-lock",
       "type": "satisfy"
     },
@@ -35694,6 +35760,11 @@
       "source": "FUNC-host-proxy",
       "target": "FLOW-proxy-call",
       "type": "io"
+    },
+    {
+      "source": "FUNC-host-proxy",
+      "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-host-proxy",
@@ -38883,6 +38954,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-boot-stempel-prozess",
+      "target": "REQ-boot-stempel-prozessstart",
+      "type": "verify"
+    },
+    {
       "source": "TEST-bootstrap",
       "target": "REQ-bootstrap-through-gate",
       "type": "verify",
@@ -39617,6 +39693,11 @@
     {
       "source": "TEST-host-shim",
       "target": "REQ-host-holds-only-kuzu-handle",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-host-shim",
+      "target": "REQ-proxy-alter-code-keine-befoerderung",
       "type": "verify"
     },
     {
@@ -42303,5 +42384,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1675
+  "graphVersion": 1676
 }

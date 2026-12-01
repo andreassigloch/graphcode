@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 310 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 312 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 70 REQ
@@ -366,7 +366,7 @@
 | `REQ-volllauf-nennt-folge` | `TEST-test-schlupf` | `FUNC-verify-lane-full` | `MOD-dev-scripts` |
 | `REQ-volllauf-schreibt-schlupf` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 229 REQ
+### Entwurf (SWE.3 · HWE.2) — 231 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -387,6 +387,7 @@
 | `REQ-bau-nimmt-nichts-an` | `TEST-skill-bau` | `FUNC-se-bau` | `MOD-agent-surface` |
 | `REQ-bau-vertragstest-erzeugen` | `TEST-skill-bau` | `FUNC-se-bau` | `MOD-agent-surface` |
 | `REQ-bericht-ist-kein-urteil` | `TEST-gate-urteilt-und-speichert` | `FUNC-zug-bericht` | `MOD-kernel-measure` |
+| `REQ-boot-stempel-prozessstart` | `TEST-boot-stempel-prozess` | `FUNC-claim-store-lock` | `MOD-kernel` |
 | `REQ-buildable-standalone` | `TEST-distribution` | `MOD-surface` | — |
 | `REQ-cache-layering` | `TEST-cache` | `MOD-surface` | — |
 | `REQ-cdr-fragen-vor-dem-bau` | `TEST-skill-cdr` | `FUNC-se-cdr` | `MOD-agent-surface` |
@@ -501,6 +502,7 @@
 | `REQ-precommit-timeout` | `TEST-hooks` | `MOD-kernel` | — |
 | `REQ-profil-laden` | `TEST-target-profile` | `FUNC-target-profile-load` | `MOD-loop` |
 | `REQ-progressive-expansion` | `TEST-impact-subgraph` | `FUNC-graph-expand` | `MOD-kernel` |
+| `REQ-proxy-alter-code-keine-befoerderung` | `TEST-host-shim` | `FUNC-host-proxy` | `MOD-surface` |
 | `REQ-proxy-reicht-an-host` | `TEST-host-shim` | `FUNC-host-proxy` | `MOD-surface` |
 | `REQ-quality-metric` | `TEST-code-quality` · `TEST-fit-advisory` · `TEST-graph-metrics` · `TEST-retro-kpi` | `MOD-kernel` | — |
 | `REQ-query-precision` | `TEST-impact-subgraph` · `TEST-read-format-param` | `FUNC-graph-impact` | `MOD-kernel` |

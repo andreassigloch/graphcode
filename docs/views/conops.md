@@ -227,6 +227,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1034` | done | Modell-Testspur: Ausschlussliste aus gemessenen Lesezugriffen ableiten statt von Hand pflegen | `FUNC-verify-lane-model` |
 | `CR-GC-1036` | done | Änderungs-Heatmap als Analyse-Tool nach graphanalyze | `MOD-dev-scripts` |
 | `CR-GC-104` | done | Skills/Prompts-Modul | `MOD-agent-surface` · `REQ-doc-export` |
+| `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code | `FUNC-claim-store-lock` · `FUNC-host-proxy` · `MOD-kernel` · `MOD-surface` · `REQ-boot-stempel-prozessstart` · `REQ-proxy-alter-code-keine-befoerderung` |
 | `CR-GC-105` | done | Architektur-Verfeinerung | `MOD-surface` · `REQ-impact-based-testing` · `REQ-interface-change-escalation` · `REQ-small-model-viable` |
 | `CR-GC-106` | done | Interface-Schemas | `MOD-projections` · `REQ-interface-schema` |
 | `CR-GC-107` | done | Dashboard auf SE-Ontologie | `MOD-kernel` · `REQ-dashboard-ontology-sync` |

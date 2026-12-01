@@ -20,12 +20,12 @@ Gemessen 2026-09-24: Prozess 71029 (node dist/cli.js mcp, gestartet 18:22 als Pr
 - Auslegung „upgrade befördert keine alten Proxys“: Der Proxy lehnt die Beförderung selbst ab, wenn sein Code älter als der Build ist (`promoteNurMitAktuellemCode`, `src/surface/host-shim.ts`), und meldet `HostGoneError`; die Sitzung verbindet neu. Vom Koordinator angenommen, weil ITEM-2026-549 genau das verlangt.
 - Nicht durch Test belegt: die Verdrahtung in `src/surface/mcp-server.ts` (`buildProxyRegistry`).
 
-## Offene Modellzüge (nur in einer Sitzung im graphcode-Repo, über `graph_mutate`)
+## Modellzüge (erledigt 01.12.2026, Stand 1676)
 
-1. Neue REQ über se:author-req, etwa „Ein Proxy, dessen Code älter ist als der Build, wird nicht zum Host; der Stempel im Lock trägt den Code des Prozessstarts.“ `satisfy` von `FUNC-claim-store-lock`.
-2. Neuer TEST `TEST-boot-stempel-prozess` mit `testRefs` auf `tests/boot-stempel-prozess.test.ts` (vitest, integration), `verify` auf die REQ aus 1.
-3. `TEST-host-shim` zusätzlich `verify` auf die REQ aus 1 (Fälle „CR-GC-1041“ in `tests/host-shim.test.ts`).
-4. relation-Kanten von CR-GC-1041 auf REQ, `FUNC-claim-store-lock` und `MOD-kernel`/`MOD-surface`.
+Zwei REQ statt einer, weil zwei Funktionen in zwei Modulen erfüllen:
+- `REQ-boot-stempel-prozessstart`, `satisfy` von `FUNC-claim-store-lock`, `verify` von `TEST-boot-stempel-prozess` (`testRefs` auf `tests/boot-stempel-prozess.test.ts`).
+- `REQ-proxy-alter-code-keine-befoerderung`, `satisfy` von `FUNC-host-proxy`, `verify` von `TEST-host-shim`.
+- relation-Kanten von CR-GC-1041 auf beide REQ, `FUNC-claim-store-lock`, `FUNC-host-proxy`, `MOD-kernel`, `MOD-surface`.
 
 Schließen erst nach dem Lauf auf der Zielumgebung (Release von graphcode, Freigabe des Autors) und nach den Modellzügen.
 

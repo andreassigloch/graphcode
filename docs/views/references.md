@@ -200,6 +200,12 @@
 | `CR-GC-104` | relation | `MOD-agent-surface` |
 | `CR-GC-104` | relation | `MS-1-specification` |
 | `CR-GC-104` | relation | `REQ-doc-export` |
+| `CR-GC-1041` | relation | `FUNC-claim-store-lock` |
+| `CR-GC-1041` | relation | `FUNC-host-proxy` |
+| `CR-GC-1041` | relation | `MOD-kernel` |
+| `CR-GC-1041` | relation | `MOD-surface` |
+| `CR-GC-1041` | relation | `REQ-boot-stempel-prozessstart` |
+| `CR-GC-1041` | relation | `REQ-proxy-alter-code-keine-befoerderung` |
 | `CR-GC-105` | relation | `MOD-surface` |
 | `CR-GC-105` | relation | `MS-1-specification` |
 | `CR-GC-105` | relation | `REQ-impact-based-testing` |
@@ -3160,6 +3166,7 @@
 | `FUNC-claim-store-lock` | io | `FLOW-lock-file` |
 | `FUNC-claim-store-lock` | io | `FLOW-lock-lost` |
 | `FUNC-claim-store-lock` | io | `FLOW-store-ownership` |
+| `FUNC-claim-store-lock` | satisfy | `REQ-boot-stempel-prozessstart` |
 | `FUNC-claim-store-lock` | satisfy | `REQ-first-session-claims-store-lock` |
 | `FUNC-claim-store-lock` | satisfy | `REQ-store-lock-uebernahme` |
 | `FUNC-cli-dispatch` | allocate | `MOD-surface` |
@@ -3383,6 +3390,7 @@
 | `FUNC-host-proxy` | allocate | `MOD-surface` |
 | `FUNC-host-proxy` | io | `FLOW-bind-request-proxy` |
 | `FUNC-host-proxy` | io | `FLOW-proxy-call` |
+| `FUNC-host-proxy` | satisfy | `REQ-proxy-alter-code-keine-befoerderung` |
 | `FUNC-host-proxy` | satisfy | `REQ-proxy-reicht-an-host` |
 | `FUNC-host-socket` | allocate | `MOD-surface` |
 | `FUNC-host-socket` | io | `FLOW-dashboard-answer` |
@@ -4006,6 +4014,7 @@
 | `TEST-auto-export` | verify | `REQ-graph-snapshot-per-commit` |
 | `TEST-auto-export` | verify | `REQ-risk-auto-export-fails-silently` |
 | `TEST-batch-seed` | verify | `REQ-batch-seed-performance` |
+| `TEST-boot-stempel-prozess` | verify | `REQ-boot-stempel-prozessstart` |
 | `TEST-bootstrap` | verify | `REQ-bootstrap-through-gate` |
 | `TEST-bootstrap` | verify | `REQ-import-nur-ueber-mutate` |
 | `TEST-bridge-follows-lock` | verify | `REQ-readonly-bridge` |
@@ -4145,6 +4154,7 @@
 | `TEST-host-shim` | verify | `REQ-docked-session-reelects-once` |
 | `TEST-host-shim` | verify | `REQ-further-session-docks-via-socket` |
 | `TEST-host-shim` | verify | `REQ-host-holds-only-kuzu-handle` |
+| `TEST-host-shim` | verify | `REQ-proxy-alter-code-keine-befoerderung` |
 | `TEST-host-shim` | verify | `REQ-proxy-reicht-an-host` |
 | `TEST-host-shim` | verify | `REQ-risk-owner-ends-with-docked-sessions` |
 | `TEST-host-shim` | verify | `REQ-single-kuzu-owner` |
