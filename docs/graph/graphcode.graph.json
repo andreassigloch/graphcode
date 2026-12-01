@@ -333,7 +333,8 @@
       "id": "CR-GC-1039",
       "type": "CR",
       "name": "Ausgelieferte Skills setzen aise voraus",
-      "description": "docs/cr/open/CR-GC-1039-ausgelieferte-skills-setzen-aise-voraus.md"
+      "description": "docs/cr/done/CR-GC-1039-ausgelieferte-skills-setzen-aise-voraus.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-104",
@@ -42290,5 +42291,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1672
+  "graphVersion": 1673
 }

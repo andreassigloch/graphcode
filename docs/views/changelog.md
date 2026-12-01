@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 646 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 646 CR · 630 done · 1 open.
+Total: 646 CR · 631 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -261,7 +261,7 @@ Total: 646 CR · 630 done · 1 open.
 | `CR-GC-1036` | done | Änderungs-Heatmap als Analyse-Tool nach graphanalyze |
 | `CR-GC-1037` | done | Push-Prüfung sperrt sich an ihren eigenen Test-Beispielwerten |
 | `CR-GC-1038` | done | Push-Prüfung über aise statt eigener Kopie |
-| `CR-GC-1039` | n/a | Ausgelieferte Skills setzen aise voraus |
+| `CR-GC-1039` | done | Ausgelieferte Skills setzen aise voraus |
 | `CR-GC-1040` | n/a | Testauswahl folgt nur direkten Imports — preflight.ts waehlt die Executor-Tests nicht, die ihn ueber den Gate-Zugang pruefen |
 | `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code |
 | `CR-GC-1042` | n/a | Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang |
