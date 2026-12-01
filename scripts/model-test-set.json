@@ -56,6 +56,10 @@
       "hash": "bbd4eb3bc472fe8c",
       "liest": []
     },
+    "tests/boot-stempel-prozess.test.ts": {
+      "hash": "ce377449ca7810b3",
+      "liest": []
+    },
     "tests/bootstrap.test.ts": {
       "hash": "4c43b85c47b100d1",
       "liest": []
@@ -373,7 +377,7 @@
       "liest": []
     },
     "tests/host-shim.test.ts": {
-      "hash": "911d2cb60e76332e",
+      "hash": "854e8810f97c5485",
       "liest": []
     },
     "tests/host.bridge-attach.test.ts": {
@@ -945,7 +949,7 @@
       "liest": []
     },
     "tests/store-lock.test.ts": {
-      "hash": "ee5d4bb72c76de73",
+      "hash": "6d1a26ce915f4c6c",
       "liest": []
     },
     "tests/store-recovery.test.ts": {
