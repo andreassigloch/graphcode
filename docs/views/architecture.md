@@ -107,6 +107,7 @@
 | `FUNC-rewind` | FUNC | graphcode rewind <ref> |
 | `FUNC-rules-tool` | FUNC | rules_evaluate / rules_get_violations |
 | `FUNC-schema-guard` | FUNC | schemaFingerprint |
+| `FUNC-schlupf-aus-ci` | FUNC | npm run schlupf:ci |
 | `FUNC-score-completeness` | FUNC | computeMarks(violations) |
 | `FUNC-se-bau` | FUNC | Skill se-bau |
 | `FUNC-se-cdr` | FUNC | Skill se-cdr |
@@ -143,7 +144,6 @@
 | `FUNC-typbindung-verb` | FUNC | Typbindung-Verb |
 | `FUNC-upgrade` | FUNC | executeUpgrade(opts) |
 | `FUNC-verify-lane-code` | FUNC | npm run verify:code |
-| `FUNC-verify-lane-full` | FUNC | npm run verify:full |
 | `FUNC-verify-lane-model` | FUNC | npm run verify:model |
 | `FUNC-vertragstest-verb` | FUNC | executeVertragstest |
 | `FUNC-vorschlag` | FUNC | Vorschlag nach dem Zug |
@@ -258,6 +258,7 @@
 | `FUNC-rewind` | `MOD-surface` |
 | `FUNC-rules-tool` | `MOD-projections` |
 | `FUNC-schema-guard` | `MOD-kernel` |
+| `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
 | `FUNC-score-completeness` | `MOD-projections` |
 | `FUNC-se-bau` | `MOD-agent-surface` |
 | `FUNC-se-cdr` | `MOD-agent-surface` |
@@ -294,7 +295,6 @@
 | `FUNC-typbindung-verb` | `MOD-surface` |
 | `FUNC-upgrade` | `MOD-surface` |
 | `FUNC-verify-lane-code` | `MOD-dev-scripts` |
-| `FUNC-verify-lane-full` | `MOD-dev-scripts` |
 | `FUNC-verify-lane-model` | `MOD-dev-scripts` |
 | `FUNC-vertragstest-verb` | `MOD-surface` |
 | `FUNC-vorschlag` | `MOD-loop` |

@@ -4,22 +4,21 @@
  */
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { buildContext, planCodeLane } from '../src/projections/test-selection-audit.js';
+import { zeilenAusLauf } from '../scripts/schlupf-aus-ci.mjs';
 import type { Graph } from '@sigloch/graph-api-core';
 import {
   blackboxBindung,
-  crIdsAus,
+  crIdsAusNachricht,
   dauerVon,
   laufUrteil,
   leseSchlupfZeilen as leseSchlupfZeilenSync,
-  linkModusVon,
-  UMGEBUNG_LINK_MODUS,
   schlupfFreieFolge,
   type VitestLauf,
   schlupfVon,
-  SCHLUPF_SCHWELLE,
   type SchlupfZeile,
 } from '../src/projections/test-schlupf.js';
 
@@ -52,24 +51,11 @@ describe('Schlupf (CR-GC-718)', () => {
     expect(schlupfFreieFolge(zeilen)).toBe(1);
     // ohne CR-4 zaehlt die Folge bis zum Schlupf von CR-1: CR-5, CR-2 (CR-3 VOLL neutral)
     expect(schlupfFreieFolge(zeilen.filter((z) => z.cr !== 'CR-4'))).toBe(2);
-    expect(SCHLUPF_SCHWELLE).toBe(10);
   });
 });
 
-describe('Umgebung: im Link-Modus erwartet rote Tests sind kein Schlupf (CR-GC-947)', () => {
+describe('Zeilen aus dem Bestand: Felder des lokalen Volllaufs bleiben lesbar (CR-GC-947)', () => {
   const dist = 'tests/distribution.test.ts';
-
-  it('im Link-Modus steht ein roter distribution.test.ts unter umgebung, ohne Link-Modus ist er Schlupf', () => {
-    expect(UMGEBUNG_LINK_MODUS).toEqual(['tests/distribution.test.ts', 'tests/lockfile-sync.test.ts']);
-    const link = schlupfVon([dist, 'tests/b.test.ts'], ['tests/a.test.ts'], [], true);
-    expect(link.umgebung).toEqual([dist]);
-    expect(link.schlupf).toEqual(['tests/b.test.ts']);
-    expect(link.schlupfNurGraph).toEqual(['tests/b.test.ts']);
-    const ohne = schlupfVon([dist, 'tests/b.test.ts'], ['tests/a.test.ts'], [], false);
-    expect(ohne.umgebung).toEqual([]);
-    expect(ohne.schlupf).toEqual([dist, 'tests/b.test.ts']);
-    expect(schlupfVon([dist], [], []).schlupf).toEqual([dist]);
-  });
 
   it('eine Zeile aus dem Bestand ohne die neuen Felder wird gelesen; die Felder bleiben undefined, nie 0', () => {
     const alt = JSON.stringify(zeile('CR-GC-1', '2026-01-01', 'CODE'));
@@ -94,20 +80,6 @@ describe('Umgebung: im Link-Modus erwartet rote Tests sind kein Schlupf (CR-GC-9
     const mitUmgebung = { ...zeile('CR-2', '2026-01-02', 'CODE'), linkModus: true, umgebung: [dist] };
     const alterSchlupf = zeile('CR-1', '2026-01-01', 'CODE', [dist]);
     expect(schlupfFreieFolge([alterSchlupf, mitUmgebung])).toBe(1);
-  });
-
-  it('linkModusVon: Symlink unter node_modules/@sigloch ist Link-Modus, ein echtes Verzeichnis nicht', () => {
-    const root = mkdtempSync(join(tmpdir(), 'link-modus-'));
-    try {
-      expect(linkModusVon(root)).toBe(false); // kein node_modules: nicht erfasst ist hier false
-      mkdirSync(join(root, 'node_modules/@sigloch/echt'), { recursive: true });
-      expect(linkModusVon(root)).toBe(false);
-      mkdirSync(join(root, 'arbeitskopie'));
-      symlinkSync(join(root, 'arbeitskopie'), join(root, 'node_modules/@sigloch/verlinkt'));
-      expect(linkModusVon(root)).toBe(true);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
   });
 });
 
@@ -248,20 +220,75 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
   }, 60_000);
 });
 
-describe('CR-GC-1046: ein Volllauf für mehrere CRs', () => {
-  it('nimmt mehrere Kennungen, doppelte zählen einmal', () => {
-    expect(crIdsAus(['CR-GC-1044', 'CR-GC-1045', 'CR-GC-1044'])).toEqual(['CR-GC-1044', 'CR-GC-1045']);
-    expect(crIdsAus(['CR-GC-718'])).toEqual(['CR-GC-718']);
+describe('CR-GC-1047: Schlupf aus CI-Läufen', () => {
+  it('crIdsAusNachricht nimmt jede Kennung einmal, in der Reihenfolge des ersten Auftretens', () => {
+    expect(crIdsAusNachricht('feat: x (CR-GC-1044)\n\nauch CR-GC-1045 und CR-GC-1044')).toEqual(['CR-GC-1044', 'CR-GC-1045']);
+    expect(crIdsAusNachricht('docs: ohne Kennung')).toEqual([]);
   });
 
-  it('leer oder eine ungültige Kennung ergibt null', () => {
-    expect(crIdsAus([])).toBeNull();
-    expect(crIdsAus(['CR-GC-1044', '1045'])).toBeNull();
+  // Der Bericht ist ein echter vitest-JSON-Lauf dreier Testdateien (Pfade auf den CI-Rechner umgeschrieben).
+  // Rot wird je Fall in einer Kopie gesetzt: eine Datei in der Auswahl, eine außerhalb.
+  const bericht = readFileSync(join(__dirname, 'fixtures/ci-bericht-vitest.json'), 'utf8');
+  const ctx = buildContext(join(__dirname, '..'));
+  const ZUSAGE = { blackbox: LEER, schnittstelle: LEER };
+  const GEAENDERT = ['src/projections/test-schlupf.ts'];
+  const rotSetzen = (text: string, datei: string): string => {
+    const j = JSON.parse(text) as { testResults: Array<{ name: string; status: string }> };
+    const t = j.testResults.find((r) => r.name.endsWith(`/${datei}`));
+    if (!t) throw new Error(`Fixture ohne ${datei}`);
+    t.status = 'failed';
+    return JSON.stringify(j);
+  };
+  const lauf = (berichte: string[], erfolg: boolean, nachricht = 'refactor: x (CR-GC-1047)') =>
+    zeilenAusLauf({
+      ciRun: 4711, at: '2026-12-01T10:00:00Z', code: 'abcd1234', nachricht, erfolg, berichte,
+      dateienJeCr: () => GEAENDERT, ctx, zusage: ZUSAGE,
+    });
+
+  it('Vorbedingung: die geänderte Datei wählt tests/rc04.erzeuger-parst-loop-projections.test.ts, nicht tests/messung.test.ts', () => {
+    const plan = planCodeLane(GEAENDERT, ctx, {});
+    expect(plan.lane).toBe('CODE');
+    expect(plan.files).toContain('tests/rc04.erzeuger-parst-loop-projections.test.ts');
+    expect(plan.files).not.toContain('tests/messung.test.ts');
   });
 
-  it('der Runner bricht bei einer ungültigen Kennung vor dem Lauf mit Exit 2 ab', () => {
-    const r = spawnSync('node', ['scripts/verify-full.mjs', 'CR-GC-1044', 'kein-cr'], { encoding: 'utf8' });
-    expect(r.status).toBe(2);
-    expect(r.stderr).toContain('<CR-ID> [<CR-ID> …]');
+  it('grüner Lauf: eine Zeile je CR, die SchlupfZeileSchema parst, Herkunft ciRun, kein Schlupf', () => {
+    const r = lauf([bericht], true);
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen).toHaveLength(1);
+    expect(r.zeilen[0]).toMatchObject({ cr: 'CR-GC-1047', ciRun: 4711, spur: 'CODE', rot: [], schlupf: [] });
+    expect(r.zeilen[0].gesamt).toBe(3);
+    expect(() => leseSchlupfZeilenSync(JSON.stringify(r.zeilen[0]) + '\n')).not.toThrow();
+  });
+
+  it('ein roter Test innerhalb der Auswahl ist kein Schlupf', () => {
+    const r = lauf([rotSetzen(bericht, 'tests/rc04.erzeuger-parst-loop-projections.test.ts')], false);
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen[0].rot).toEqual(['tests/rc04.erzeuger-parst-loop-projections.test.ts']);
+    expect(r.zeilen[0].schlupf).toEqual([]);
+  });
+
+  it('ein roter Test außerhalb der Auswahl ist Schlupf', () => {
+    const r = lauf([rotSetzen(bericht, 'tests/messung.test.ts')], false);
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen[0].schlupf).toEqual(['tests/messung.test.ts']);
+  });
+
+  it('zwei Hälften werden zusammengelegt: Schlupf der zweiten Hälfte zählt', () => {
+    const j = JSON.parse(bericht) as { testResults: Array<{ name: string }> };
+    const messung = (t: { name: string }): boolean => t.name.endsWith('/tests/messung.test.ts');
+    const a = JSON.stringify({ testResults: j.testResults.filter((t) => !messung(t)) });
+    const b = rotSetzen(JSON.stringify({ testResults: j.testResults.filter(messung) }), 'tests/messung.test.ts');
+    const r = lauf([a, b], false);
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen[0].gesamt).toBe(3);
+    expect(r.zeilen[0].schlupf).toEqual(['tests/messung.test.ts']);
+  });
+
+  it('kein Beleg: roter Lauf ohne rote Datei, und eine Nachricht ohne CR-Kennung', () => {
+    const rot = lauf([bericht], false);
+    expect(rot.beleg).toBe(false);
+    const ohne = lauf([bericht], true, 'chore: nichts');
+    expect(ohne.beleg).toBe(false);
   });
 });

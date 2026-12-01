@@ -146,14 +146,14 @@ export function wertKetten(stand) {
 }
 
 /** Nr 6 — Schlupf: die Folge ohne Schlupf (`schlupfFreieFolge`) und der Anteil der CODE-CRs mit Schlupf. */
-export function wertSchlupf(zeilen, folge, schwelle) {
+export function wertSchlupf(zeilen, folge) {
   const jeCr = new Map();
   for (const z of zeilen) {
     const v = jeCr.get(z.cr) ?? { spur: z.spur, schlupf: false };
     jeCr.set(z.cr, { spur: z.spur, schlupf: v.schlupf || z.schlupf.length > 0 });
   }
   const code = [...jeCr.values()].filter((v) => v.spur === 'CODE');
-  return `Folge ohne Schlupf ${folge} CRs der Spur CODE (Schwelle ${schwelle}); CODE-CRs mit Schlupf ${code.filter((v) => v.schlupf).length} von ${code.length}`;
+  return `Folge ohne Schlupf ${folge} CRs der Spur CODE; CODE-CRs mit Schlupf ${code.filter((v) => v.schlupf).length} von ${code.length}`;
 }
 
 /** Nr 7 — Bindung der Blackbox- und Schnittstellen-Tests, aus der juengsten Zeile je CR. */

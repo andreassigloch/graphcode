@@ -1,55 +1,24 @@
 /**
- * test-schlupf.ts — misst, ob die Testauswahl aus dem Graphen reicht (CR-GC-718).
+ * test-schlupf.ts — misst, ob die Testauswahl aus dem Graphen reicht (CR-GC-718, CR-GC-1047).
  *
- * WARUM: Die Regel „volle Suite vor jedem CR-Abschluss" war eine Absicherung ohne Messung.
- * Zwei grüne Läufe nebeneinander beweisen nichts; die Frage ist, ob der Volllauf je einen
- * roten Test fand, den die Auswahl derselben Änderung nicht enthielt — der **Schlupf**.
- * Nach `SCHLUPF_SCHWELLE` CRs der CODE-Spur ohne Schlupf entfällt der Volllauf je CR
- * (Entscheid des Autors 2026-09-30); CI und Publish fahren ihn weiter.
+ * WARUM: Die Frage ist, ob die volle Suite je einen roten Test fand, den die Auswahl derselben
+ * Änderung nicht enthielt — der **Schlupf**. Seit CR-GC-1047 fährt niemand die Suite je CR lokal;
+ * `scripts/schlupf-aus-ci.mjs` liest die Berichte der CI-Läufe auf master und schreibt je CR eine Zeile.
  *
  * DIE ZUSAGE dahinter: die Tests der Blackboxen und ihrer Schnittstellen sind zu 100 % an
  * Laufadressen gebunden; was innerhalb einer Blackbox an Unit-Tests läuft, kennt die Blackbox
  * selbst (in der Auswahl: der direkte Import). `blackboxBindung` misst diese Zusage am Snapshot.
  *
- * Reine Funktionen — der Runner `scripts/verify-full.mjs` fährt die Suite und schreibt die Zeile.
+ * Reine Funktionen — das Skript liest die Berichte und schreibt die Zeile.
  *
  * @author andreas@siglochconsulting
  */
-import { lstatSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { z } from 'zod/v4';
 import type { Graph } from '@sigloch/graph-api-core';
 
-/** Form einer CR-Kennung, z. B. `CR-GC-718`. */
-const CR_ID = /^CR-[A-Z]+-\d+[A-Z]?$/;
-
-/**
- * CR-GC-1046: die CR-Kennungen eines Volllaufs. Ein Lauf deckt alle CRs auf demselben Commit;
- * je CR entsteht eine Messzeile. Leer oder eine ungültige Kennung ergibt `null` — der Runner
- * bricht dann vor dem Lauf ab. Doppelte Kennungen zählen einmal.
- */
-export function crIdsAus(argv: readonly string[]): string[] | null {
-  if (argv.length === 0 || argv.some((a) => !CR_ID.test(a))) return null;
-  return [...new Set(argv)];
-}
-
-/** So viele CRs der CODE-Spur ohne Schlupf in Folge, dann entfällt der Volllauf je CR. */
-export const SCHLUPF_SCHWELLE = 10;
-
-/**
- * Testdateien, die im Link-Modus (`npm run link:siblings`) erwartet rot sind (CR-GC-947). Sie messen den
- * Zustand des Rechners, nicht die Testauswahl; CI fährt ohne Link-Modus und fängt beide.
- */
-export const UMGEBUNG_LINK_MODUS: readonly string[] = ['tests/distribution.test.ts', 'tests/lockfile-sync.test.ts'];
-
-/** Link-Modus: mindestens ein `node_modules/@sigloch/*` ist ein Symlink. Ohne `node_modules` ist es keiner. */
-export function linkModusVon(repoRoot: string): boolean {
-  const dir = join(repoRoot, 'node_modules', '@sigloch');
-  try {
-    return readdirSync(dir).some((n) => lstatSync(join(dir, n)).isSymbolicLink());
-  } catch {
-    return false;
-  }
+/** CR-GC-1047: die CR-Kennungen einer Commit-Nachricht, in der Reihenfolge des ersten Auftretens, ohne Doppelte. */
+export function crIdsAusNachricht(nachricht: string): string[] {
+  return [...new Set(nachricht.match(/CR-[A-Z]+-\d+[A-Z]?/g) ?? [])];
 }
 
 const BindungsTeilSchema = z.object({ total: z.number().int(), gebunden: z.number().int(), offen: z.array(z.string()) });
@@ -73,6 +42,8 @@ export const SchlupfZeileSchema = z.object({
   zusage: BlackboxBindungSchema,
   /** CR-GC-947 — fehlt in älteren Zeilen; fehlend heißt „nicht erfasst", nie 0 oder `false`. */
   linkModus: z.boolean().optional(),
+  /** CR-GC-1047: ID des CI-Laufs auf master, dessen Bericht die Zeile misst. Fehlt in Zeilen des lokalen Volllaufs. */
+  ciRun: z.number().int().positive().optional(),
   /**
    * Rote Dateien, die die Umgebung verursacht: im Link-Modus erwartet rot, oder vom Autor als Störung
    * markiert (CR-GC-923: `npm pack` unter Last zweier paralleler Volläufe, einzeln grün). Sie stehen nicht in `schlupf`.
@@ -92,21 +63,15 @@ export function leseSchlupfZeilen(text: string): SchlupfZeile[] {
   return text.split('\n').filter(Boolean).map((l) => SchlupfZeileSchema.parse(JSON.parse(l)));
 }
 
-/**
- * Rote Dateien gegen die Auswahl derselben Änderung. Im Link-Modus zählen die Dateien aus
- * `UMGEBUNG_LINK_MODUS` nicht als Schlupf, sondern stehen unter `umgebung` (CR-GC-947).
- */
+/** Rote Dateien gegen die Auswahl derselben Änderung. */
 export function schlupfVon(
   rot: readonly string[],
   auswahl: readonly string[],
   ausGraph: readonly string[],
-  linkModus = false,
-): { schlupf: string[]; schlupfNurGraph: string[]; umgebung: string[] } {
+): { schlupf: string[]; schlupfNurGraph: string[] } {
   const a = new Set(auswahl);
   const g = new Set(ausGraph);
-  const umgebung = linkModus ? rot.filter((f) => UMGEBUNG_LINK_MODUS.includes(f)) : [];
-  const echt = rot.filter((f) => !umgebung.includes(f));
-  return { schlupf: echt.filter((f) => !a.has(f)), schlupfNurGraph: echt.filter((f) => !g.has(f)), umgebung };
+  return { schlupf: rot.filter((f) => !a.has(f)), schlupfNurGraph: rot.filter((f) => !g.has(f)) };
 }
 
 /**

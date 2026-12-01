@@ -1,0 +1,421 @@
+{
+ "numTotalTestSuites": 10,
+ "numPassedTestSuites": 10,
+ "numFailedTestSuites": 0,
+ "numPendingTestSuites": 0,
+ "numTotalTests": 33,
+ "numPassedTests": 33,
+ "numFailedTests": 0,
+ "numPendingTests": 0,
+ "numTodoTests": 0,
+ "snapshot": {
+  "added": 0,
+  "failure": false,
+  "filesAdded": 0,
+  "filesRemoved": 0,
+  "filesRemovedList": [],
+  "filesUnmatched": 0,
+  "filesUpdated": 0,
+  "matched": 0,
+  "total": 0,
+  "unchecked": 0,
+  "uncheckedKeysByFile": [],
+  "unmatched": 0,
+  "updated": 0,
+  "didUpdate": false
+ },
+ "startTime": 1796150851987,
+ "success": true,
+ "testResults": [
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern fuehrt genau die S1-Test-IDs der Leitlinie \u00a79.4 (CR-GC-948, CR-GC-951)",
+     "status": "passed",
+     "title": "fuehrt genau die S1-Test-IDs der Leitlinie \u00a79.4 (CR-GC-948, CR-GC-951)",
+     "duration": 0.7793330000000083,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern wirft, wenn eine S1-Test-ID keine Zeile hat",
+     "status": "passed",
+     "title": "wirft, wenn eine S1-Test-ID keine Zeile hat",
+     "duration": 0.44487499999999613,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern T-O1 hat eine Zeile im Messstand und fehlt nicht still",
+     "status": "passed",
+     "title": "T-O1 hat eine Zeile im Messstand und fehlt nicht still",
+     "duration": 0.23324999999999818,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern T-O1: bestanden erst mit reproduzierter Referenzkette UND \u2265 90 % bewertbaren Ketten",
+     "status": "passed",
+     "title": "T-O1: bestanden erst mit reproduzierter Referenzkette UND \u2265 90 % bewertbaren Ketten",
+     "duration": 0.2883329999999944,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern wirft, wenn eine Zeile keinen Stempel traegt",
+     "status": "passed",
+     "title": "wirft, wenn eine Zeile keinen Stempel traegt",
+     "duration": 0.09070800000000645,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern T-H2: eine Matrix ohne RC-08/09 ist nicht bestanden, eine mit fremder ID auch",
+     "status": "passed",
+     "title": "T-H2: eine Matrix ohne RC-08/09 ist nicht bestanden, eine mit fremder ID auch",
+     "duration": 0.16075000000000728,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "messung: Runner-Kern"
+     ],
+     "fullName": "messung: Runner-Kern T-E8: liest den Median des genannten Messpunkts, nicht die erste Fundstelle",
+     "status": "passed",
+     "title": "T-E8: liest den Median des genannten Messpunkts, nicht die erste Fundstelle",
+     "duration": 0.10750000000001592,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert"
+     ],
+     "fullName": "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert besteht bei 0 Fehlern und gehaltenen Marken; der Plan wachsend aendert das Urteil nicht",
+     "status": "passed",
+     "title": "besteht bei 0 Fehlern und gehaltenen Marken; der Plan wachsend aendert das Urteil nicht",
+     "duration": 0.14266699999998878,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert"
+     ],
+     "fullName": "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert besteht nicht bei einem Fehler",
+     "status": "passed",
+     "title": "besteht nicht bei einem Fehler",
+     "duration": 0.115791999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert"
+     ],
+     "fullName": "T-M3 (CR-GC-946): Fehler und Marken, die Befunde je Stufe als Wert besteht nicht, wenn eine erreichte Marke zurueckfaellt, und nennt den Stand",
+     "status": "passed",
+     "title": "besteht nicht, wenn eine erreichte Marke zurueckfaellt, und nennt den Stand",
+     "duration": 0.05312500000002274,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle ein zweiter Lauf nennt je Groesse den Vorwert des ersten",
+     "status": "passed",
+     "title": "ein zweiter Lauf nennt je Groesse den Vorwert des ersten",
+     "duration": 1.112415999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle seit bleibt, solange Wert und Urteil gleich sind, und springt, wenn eines sich aendert",
+     "status": "passed",
+     "title": "seit bleibt, solange Wert und Urteil gleich sind, und springt, wenn eines sich aendert",
+     "duration": 0.11745899999999665,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle eine neue Zeile hat keinen Vorwert, die alten behalten ihren",
+     "status": "passed",
+     "title": "eine neue Zeile hat keinen Vorwert, die alten behalten ihren",
+     "duration": 0.1271250000000066,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle stand.json mit unbekanntem Urteil wird nicht gelesen",
+     "status": "passed",
+     "title": "stand.json mit unbekanntem Urteil wird nicht gelesen",
+     "duration": 0.21562499999998863,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle die Datei traegt Vorwert und Wochentabelle, und kein \u201enicht erhoben\"",
+     "status": "passed",
+     "title": "die Datei traegt Vorwert und Wochentabelle, und kein \u201enicht erhoben\"",
+     "duration": 0.15575000000001182,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle kalenderwoche: ISO-Zaehlung an den Jahresgrenzen",
+     "status": "passed",
+     "title": "kalenderwoche: ISO-Zaehlung an den Jahresgrenzen",
+     "duration": 0.06983299999998849,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle wochenTabelle: der letzte Stand je Woche, Plan getrennt, Marken benannt",
+     "status": "passed",
+     "title": "wochenTabelle: der letzte Stand je Woche, Plan getrennt, Marken benannt",
+     "duration": 0.11033299999999713,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle Nr 12: je CR eine Aussage ueber alle Sitzungen; ohne Protokoll und ohne Loeschung zaehlt der CR nicht",
+     "status": "passed",
+     "title": "Nr 12: je CR eine Aussage ueber alle Sitzungen; ohne Protokoll und ohne Loeschung zaehlt der CR nicht",
+     "duration": 4.062874999999991,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle Nr 12: ohne das lokale Protokoll steht \u201enicht gemessen\" mit Grund, kein Abbruch (CR-GC-951)",
+     "status": "passed",
+     "title": "Nr 12: ohne das lokale Protokoll steht \u201enicht gemessen\" mit Grund, kein Abbruch (CR-GC-951)",
+     "duration": 0.13887500000001296,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle"
+     ],
+     "fullName": "stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle Nr 9: eine Zeile der Spur VOLL gibt keine Dauer, denn Auswahl und Volllauf waeren dieselbe Zahl",
+     "status": "passed",
+     "title": "Nr 9: eine Zeile der Spur VOLL gibt keine Dauer, denn Auswahl und Volllauf waeren dieselbe Zahl",
+     "duration": 0.057959000000010974,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796150852150,
+   "endTime": 1796150852159.139,
+   "status": "passed",
+   "message": "",
+   "name": "/home/runner/work/graphcode/graphcode/tests/messung.test.ts"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "CR-GC-983: generationStep parst den Schritt"
+     ],
+     "fullName": "CR-GC-983: generationStep parst den Schritt lehnt einen Schritt mit Schwelle NaN ab",
+     "status": "passed",
+     "title": "lehnt einen Schritt mit Schwelle NaN ab",
+     "duration": 1.729332999999997,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "CR-GC-983: generationStep parst den Schritt"
+     ],
+     "fullName": "CR-GC-983: generationStep parst den Schritt liefert fuer eine gueltige Schwelle den Schritt",
+     "status": "passed",
+     "title": "liefert fuer eine gueltige Schwelle den Schritt",
+     "duration": 2.650624999999991,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "CR-GC-983: laufUrteil parst das Urteil"
+     ],
+     "fullName": "CR-GC-983: laufUrteil parst das Urteil lehnt ein Urteil ab, dessen rote Dateien keine Texte sind",
+     "status": "passed",
+     "title": "lehnt ein Urteil ab, dessen rote Dateien keine Texte sind",
+     "duration": 0.33241700000002083,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "CR-GC-983: laufUrteil parst das Urteil"
+     ],
+     "fullName": "CR-GC-983: laufUrteil parst das Urteil liefert fuer eine gueltige Abbildung das Urteil",
+     "status": "passed",
+     "title": "liefert fuer eine gueltige Abbildung das Urteil",
+     "duration": 0.20520800000002737,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796150852783,
+   "endTime": 1796150852787.3325,
+   "status": "passed",
+   "message": "",
+   "name": "/home/runner/work/graphcode/graphcode/tests/rc04.erzeuger-parst-loop-projections.test.ts"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR"
+     ],
+     "fullName": "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR ITEM-565: eine Datei, die ein Test nur transitiv l\u00e4dt, w\u00e4hlt diesen Test",
+     "status": "passed",
+     "title": "ITEM-565: eine Datei, die ein Test nur transitiv l\u00e4dt, w\u00e4hlt diesen Test",
+     "duration": 8.096000000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR"
+     ],
+     "fullName": "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR ITEM-759: kernel/measure/readiness.ts w\u00e4hlt tests/generate.test.ts",
+     "status": "passed",
+     "title": "ITEM-759: kernel/measure/readiness.ts w\u00e4hlt tests/generate.test.ts",
+     "duration": 19.861541000000017,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR"
+     ],
+     "fullName": "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR ITEM-1184: eine Fixture w\u00e4hlt jede Testdatei, die sie nennt und liest",
+     "status": "passed",
+     "title": "ITEM-1184: eine Fixture w\u00e4hlt jede Testdatei, die sie nennt und liest",
+     "duration": 1.021583000000021,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR"
+     ],
+     "fullName": "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR ITEM-1309: ein Skill-Text w\u00e4hlt die Tests, die ihn lesen",
+     "status": "passed",
+     "title": "ITEM-1309: ein Skill-Text w\u00e4hlt die Tests, die ihn lesen",
+     "duration": 0.9107500000000073,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR"
+     ],
+     "fullName": "TEST-selection-measured-loads: die f\u00fcnf F\u00e4lle des CR ITEM-1310: ein .mjs-Skript ist eine Quelldatei und w\u00e4hlt den Test, der es importiert",
+     "status": "passed",
+     "title": "ITEM-1310: ein .mjs-Skript ist eine Quelldatei und w\u00e4hlt den Test, der es importiert",
+     "duration": 0.2527499999999918,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn"
+     ],
+     "fullName": "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn eine Quelldatei ohne Knoten, aber mit gemessenem Leser: Auswahl aus der Messung",
+     "status": "passed",
+     "title": "eine Quelldatei ohne Knoten, aber mit gemessenem Leser: Auswahl aus der Messung",
+     "duration": 0.24645799999998985,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn"
+     ],
+     "fullName": "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn eine Quelldatei ohne Knoten und ohne Leser: Volllauf",
+     "status": "passed",
+     "title": "eine Quelldatei ohne Knoten und ohne Leser: Volllauf",
+     "duration": 0.09308300000000713,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn"
+     ],
+     "fullName": "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn eine Testdatei ohne Messung: Volllauf statt einer Auswahl, die sie nicht sieht",
+     "status": "passed",
+     "title": "eine Testdatei ohne Messung: Volllauf statt einer Auswahl, die sie nicht sieht",
+     "duration": 0.05816599999999994,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn"
+     ],
+     "fullName": "TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht gr\u00fcn eine Fixture ohne Leser w\u00e4hlt nichts und meldet KEINE Spur",
+     "status": "passed",
+     "title": "eine Fixture ohne Leser w\u00e4hlt nichts und meldet KEINE Spur",
+     "duration": 0.11741599999999153,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796150852360,
+   "endTime": 1796150852391.1174,
+   "status": "passed",
+   "message": "",
+   "name": "/home/runner/work/graphcode/graphcode/tests/test-selection.geladen.test.ts"
+  }
+ ]
+}

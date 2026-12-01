@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 105 SCHEMA · 288 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 105 SCHEMA · 287 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -175,7 +175,7 @@
 | `FLOW-channel-skill-reference` | `FUNC-graph-generate-tool` | `FUNC-agent-loop` |
 | `FLOW-channel-steer-advisory` | `FUNC-graph-mutate-tool` | `FUNC-agent-loop` |
 | `FLOW-cli-command` | `FUNC-cli-dispatch` | `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` |
-| `FLOW-cli-invocation` | `ACTOR-auftraggeber` | `FUNC-cli-dispatch` · `FUNC-commit-check` · `FUNC-verify-lane-code` · `FUNC-verify-lane-full` · `FUNC-verify-lane-model` |
+| `FLOW-cli-invocation` | `ACTOR-auftraggeber` | `FUNC-cli-dispatch` · `FUNC-commit-check` · `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · `FUNC-verify-lane-model` |
 | `FLOW-cli-invocation-import-code` | `FUNC-agent-loop` | `FUNC-cli-dispatch` |
 | `FLOW-cli-invocation-render` | `ACTOR-auftraggeber` | `FUNC-cli-dispatch` |
 | `FLOW-cli-output-import-code` | `FUNC-cli-dispatch` | `ACTOR-auftraggeber` |
@@ -186,7 +186,7 @@
 | `FLOW-cli-output-typbindung` | `FUNC-cli-dispatch` | `ACTOR-auftraggeber` |
 | `FLOW-cli-output-upgrade` | `FUNC-cli-dispatch` | `ACTOR-auftraggeber` |
 | `FLOW-cli-output-vertragstest` | `FUNC-cli-dispatch` | `ACTOR-auftraggeber` |
-| `FLOW-code-lane-plan` | `FUNC-plan-code-lane` | `FUNC-verify-lane-code` · `FUNC-verify-lane-full` |
+| `FLOW-code-lane-plan` | `FUNC-plan-code-lane` | `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` |
 | `FLOW-code-urteil` | `FUNC-code-urteil` | `ACTOR-auftraggeber` |
 | `FLOW-commit-check-request` | `FUNC-commit-check` | `FUNC-check-code-conformance` |
 | `FLOW-commit-check-verdict` | `FUNC-commit-check` | `ACTOR-auftraggeber` |
@@ -264,9 +264,8 @@
 | `FLOW-install-result-init` | `FUNC-init-verb` | `ACTOR-auftraggeber` |
 | `FLOW-install-result-upgrade` | `FUNC-upgrade` | `FUNC-cli-dispatch` |
 | `FLOW-lane-output` | `FUNC-verify-lane-code` | `ACTOR-auftraggeber` |
-| `FLOW-lane-output-full` | `FUNC-verify-lane-full` | `ACTOR-auftraggeber` |
 | `FLOW-lane-output-model` | `FUNC-verify-lane-model` | `ACTOR-auftraggeber` |
-| `FLOW-lauf-urteil` | `FUNC-lauf-urteil` | `FUNC-verify-lane-code` · `FUNC-verify-lane-full` |
+| `FLOW-lauf-urteil` | `FUNC-lauf-urteil` | `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` |
 | `FLOW-lifecycle-create` | `FUNC-serve-stdio` | `FUNC-session-shutdown` |
 | `FLOW-live-event` | `FUNC-emit-update-event` | `FUNC-broadcast-diff` |
 | `FLOW-lock-file` | `FUNC-claim-store-lock` | `FUNC-upgrade` |
@@ -280,7 +279,7 @@
 | `FLOW-marker-clear-reseed` | `FUNC-apply-reseed` | `FUNC-export-marker-clear` |
 | `FLOW-marker-set` | `FUNC-mutate` | `FUNC-export-marker` |
 | `FLOW-mcp-tool` | `FUNC-graph-suggest` | `FUNC-bind-tools` |
-| `FLOW-meldung` | `FUNC-aenderung-melden` | `FUNC-verify-lane-code` · `FUNC-verify-lane-full` |
+| `FLOW-meldung` | `FUNC-aenderung-melden` | `FUNC-verify-lane-code` |
 | `FLOW-merge-answer` | `FUNC-graph-merge-tool` | `FUNC-agent-loop` |
 | `FLOW-merge-report` | `FUNC-merge-nodes` | `FUNC-graph-merge-tool` |
 | `FLOW-metric-policy` | `FUNC-load-config` | `FUNC-evaluate-rules` |
@@ -303,7 +302,7 @@
 | `FLOW-own-kuzu-request` | `FUNC-serve-sse` | `FUNC-own-kuzu-host` |
 | `FLOW-own-kuzu-request-stdio` | `FUNC-serve-stdio` | `FUNC-own-kuzu-host` |
 | `FLOW-plan-request` | `FUNC-verify-lane-code` | `FUNC-plan-code-lane` |
-| `FLOW-plan-request-full` | `FUNC-verify-lane-full` | `FUNC-plan-code-lane` |
+| `FLOW-plan-request-full` | `FUNC-schlupf-aus-ci` | `FUNC-plan-code-lane` |
 | `FLOW-proxy-build` | `FUNC-serve-stdio` | `FUNC-host-proxy` |
 | `FLOW-proxy-call` | `FUNC-host-proxy` | `FUNC-host-socket` |
 | `FLOW-query-export` | `FUNC-graph-export-snapshot` | `FUNC-export-markdown` |
@@ -328,9 +327,10 @@
 | `FLOW-rules-evaluate-call` | `FUNC-agent-loop` | `FUNC-rules-tool` |
 | `FLOW-rules-get-violations-call` | `FUNC-agent-loop` | `FUNC-rules-tool` |
 | `FLOW-schema-fingerprint` | `FUNC-schema-guard` | `FUNC-open-store` |
-| `FLOW-schlupf-request` | `FUNC-verify-lane-full` | `FUNC-measure-test-schlupf` |
-| `FLOW-schlupf-result` | `FUNC-measure-test-schlupf` | `FUNC-verify-lane-full` |
-| `FLOW-schlupf-zeile` | `FUNC-verify-lane-full` | `ACTOR-auftraggeber` |
+| `FLOW-schlupf-ci-ausgabe` | `FUNC-schlupf-aus-ci` | `ACTOR-auftraggeber` |
+| `FLOW-schlupf-request` | `FUNC-schlupf-aus-ci` | `FUNC-measure-test-schlupf` |
+| `FLOW-schlupf-result` | `FUNC-measure-test-schlupf` | `FUNC-schlupf-aus-ci` |
+| `FLOW-schlupf-zeile` | `FUNC-schlupf-aus-ci` | `ACTOR-auftraggeber` |
 | `FLOW-seed-request` | `FUNC-serve-stdio` | `FUNC-seed-from-json` |
 | `FLOW-seed-request-import-code` | `FUNC-import-code-verb` | `FUNC-seed-from-json` |
 | `FLOW-seed-request-render` | `FUNC-render-verb` | `FUNC-seed-from-json` |
@@ -377,7 +377,6 @@
 | `FLOW-test-ingest-call` | `FUNC-aenderung-melden` | `FUNC-test-ingest` |
 | `FLOW-test-ingest-call-agent` | `FUNC-agent-loop` | `FUNC-test-ingest` |
 | `FLOW-test-run-report-code` | `FUNC-verify-lane-code` | `FUNC-aenderung-melden` |
-| `FLOW-test-run-report-full` | `FUNC-verify-lane-full` | `FUNC-aenderung-melden` |
 | `FLOW-test-selection` | `FUNC-deduce-tests` | `FUNC-agent-loop` |
 | `FLOW-tests-call` | `FUNC-agent-loop` | `FUNC-deduce-tests` |
 | `FLOW-tool-context` | `FUNC-tool-context` | `FUNC-bind-tools` |
@@ -400,7 +399,7 @@
 | `FLOW-viewer-start` | `FUNC-gve-supervise` | `ACTOR-dashboard` |
 | `FLOW-viewer-stop` | `FUNC-gve-supervise` | `ACTOR-dashboard` |
 | `FLOW-vitest-lauf-code` | `FUNC-verify-lane-code` | `FUNC-lauf-urteil` |
-| `FLOW-vitest-lauf-full` | `FUNC-verify-lane-full` | `FUNC-lauf-urteil` |
+| `FLOW-vitest-lauf-full` | `FUNC-schlupf-aus-ci` | `FUNC-lauf-urteil` |
 | `FLOW-vorschlag` | `FUNC-vorschlag` | `FUNC-graph-mutate-tool` |
 | `FLOW-work-set` | `FUNC-tool-context` | `FUNC-graph-readiness` |
 | `FLOW-write-slot` | `FUNC-graph-suggest` | `FUNC-tool-context` |

@@ -19,7 +19,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { leseSchlupfZeilen, schlupfFreieFolge, SCHLUPF_SCHWELLE } from '../dist/projections/test-schlupf.js';
+import { leseSchlupfZeilen, schlupfFreieFolge } from '../dist/projections/test-schlupf.js';
 import {
   parseStand, mitVorwert, alsStand, wochenTabelle, renderStand as renderStandDatei,
   wertSteuer, wertTests, wertKetten, wertSchlupf, wertZusage, wertDauer, zeileLoeschung,
@@ -239,11 +239,11 @@ async function erhebe() {
   zeile('G4', 'Testergebnis je Anforderung (keine Schwelle)', wertTests(jung), 'ohne Schwelle');
   zeile('G5', 'Ketten bewertbar im eigenen Modell (keine Schwelle)', wertKetten(jung), 'ohne Schwelle');
 
-  // Groessen 6, 7, 9: die jeweils juengste Zeile je CR aus `docs/messung/testauswahl.jsonl` (verify:full).
+  // Groessen 6, 7, 9: die jeweils juengste Zeile je CR aus `docs/messung/testauswahl.jsonl` (`npm run schlupf:ci`, CI-Läufe auf master).
   const auswahl = leseSchlupfZeilen(readFileSync(join(REPO, 'docs', 'messung', 'testauswahl.jsonl'), 'utf8'));
   const dauer = wertDauer(auswahl);
   if (dauer === null) throw new Error('messung G9: keine Zeile in testauswahl.jsonl traegt `dauer`');
-  zeile('G6', 'Folge ohne Schlupf, bereinigt (keine Schwelle)', wertSchlupf(auswahl, schlupfFreieFolge(auswahl), SCHLUPF_SCHWELLE), 'ohne Schwelle');
+  zeile('G6', 'Folge ohne Schlupf, bereinigt (keine Schwelle)', wertSchlupf(auswahl, schlupfFreieFolge(auswahl)), 'ohne Schwelle');
   zeile('G7', 'Bindung der Blackbox- und Schnittstellen-Tests (keine Schwelle)', wertZusage(auswahl.at(-1)), 'ohne Schwelle');
   zeile('G9', 'Dauer Auswahl gegen Volllauf (keine Schwelle)', dauer, 'ohne Schwelle');
 

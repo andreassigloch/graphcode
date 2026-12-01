@@ -21,10 +21,10 @@ Dateigrenze 10: CR-GC-1047 trägt den Code (verify-full.mjs löschen, package.js
 
 ## Akzeptanz
 
-- [ ] `grep` findet `verify:full` und `verify-full` nur noch in CR-/Archiv-Prosa und in `testauswahl.jsonl`.
-- [ ] CI lädt den Bericht je Hälfte hoch; das Skript schreibt für einen echten CI-Lauf auf master je CR eine Zeile, die `SchlupfZeileSchema` parst.
-- [ ] Test mit einem echten (heruntergeladenen oder als Fixture festgehaltenen) CI-Bericht: ein roter Test außerhalb der Auswahl ergibt Schlupf, einer innerhalb keinen; rot gesehen.
-- [ ] `npm run messung` läuft weiter.
+- [ ] `grep` findet `verify:full` und `verify-full` nur noch in CR-/Archiv-Prosa und in `testauswahl.jsonl` — Rest (CLAUDE.md, kennzahlen.md, zwei Testkommentare) in CR-GC-1049.
+- [ ] CI lädt den Bericht je Hälfte hoch; das Skript schreibt für einen echten CI-Lauf auf master je CR eine Zeile, die `SchlupfZeileSchema` parst. Offen bis zum ersten Push: Artefakte `vitest-1`/`vitest-2` auch bei roter Suite, Pfadschnitt ab `/tests/`, Inhalt je Hälfte unter `--shard`, dann `npm run schlupf:ci -- --limit 3`.
+- [x] `tests/test-schlupf.test.ts` mit `tests/fixtures/ci-bericht-vitest.json` (echter lokaler vitest-Bericht, Pfade auf den CI-Rechner umgeschrieben): roter Test außerhalb der Auswahl ist Schlupf, innerhalb keiner, zwei Hälften werden zusammengelegt; rot gesehen.
+- [x] `npm run messung` läuft weiter; Größe 6 nennt die Folge ohne Schwelle.
 
 ---
 
@@ -50,3 +50,7 @@ _(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
 - `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
 - `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+
+## Modellzug (01.12.2026, Stand 1695)
+
+Gelöscht: FUNC-verify-lane-full, FCHAIN-verify-lane-full, FLOW-lane-output-full, FLOW-test-run-report-full, REQ-full-run-on-probation, REQ-volllauf-nennt-folge, REQ-volllauf-schreibt-schlupf. Neu: FUNC-schlupf-aus-ci (`scripts/schlupf-aus-ci.mjs#zeilenAusLauf`), FCHAIN-schlupf-aus-ci, FLOW-schlupf-ci-ausgabe, REQ-schlupf-aus-ci (Gegenmaßnahme zu REQ-risk-selection-misses-red-test) mit REQ-schlupf-ci-zeile und REQ-schlupf-gegen-auswahl, verifiziert von TEST-test-schlupf. Vier FLOW-Texte nennen schlupf:ci statt verify:full.

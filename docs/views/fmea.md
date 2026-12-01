@@ -273,7 +273,7 @@ Die Testauswahl laesst einen roten Test aus. Ein Fehler erreicht den Commit.
 
 | Gegenmaßnahme | Wortlaut | Erfüller |
 |---|---|---|
-| `REQ-full-run-on-probation` | Jeder Volllauf vor einem CR-Abschluss haelt fest, ob ein roter Test ausserhalb der Auswahl derselben Aenderung lag, und nennt die Zahl der CRs der CODE-Spur ohne Schlupf in Folge. | **Funktion fehlt** |
+| `REQ-schlupf-aus-ci` | Wenn ein CI-Lauf auf master die volle Suite gefahren hat, haelt die Messung je CR der Commit-Nachricht fest, ob ein roter Test ausserhalb der Auswahl derselben Aenderung lag. | **Funktion fehlt** |
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|

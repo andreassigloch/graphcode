@@ -132,7 +132,6 @@
 | `REQ-fmea-reads-places` | `TEST-fmea-reads-places` | `FUNC-se-fmea` | `MOD-agent-surface` |
 | `REQ-formatE-diff-dialect` | `TEST-edge-only-batch` · `TEST-formate-name` · `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-formatE-parity` | `TEST-formate-binding` · `TEST-formate-ops` · `TEST-mutate-input-formate` · `TEST-read-format-param` · `TEST-roundtrip` | `MOD-projections` | — |
-| `REQ-full-run-on-probation` | `TEST-test-schlupf` | — | — |
 | `REQ-gate-judges-and-stores` | `TEST-gate-urteilt-und-speichert` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-gate-only-writes` | `TEST-export-graph-guard` · `TEST-graph-realize` · `TEST-path-containment` · `TEST-single-write-door` | `SYS-graphcode` | — |
 | `REQ-gate-weist-vertragsfremd-ab` | `TEST-mutate-schema-guard` | `FUNC-mutate` | `MOD-kernel` |
@@ -239,6 +238,9 @@
 | `REQ-roundtrip-conformance` | `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
 | `REQ-rule-enforcement` | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` | `FUNC-evaluate-rules` | `MOD-kernel` |
+| `REQ-schlupf-aus-ci` | `TEST-test-schlupf` | — | — |
+| `REQ-schlupf-ci-zeile` | `TEST-test-schlupf` | `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
+| `REQ-schlupf-gegen-auswahl` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-schritt-an-gate` | `TEST-generate-stufen` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-se-plan-nennt-gruppen` | `TEST-se-plan-groups` | `FUNC-se-plan` | `MOD-agent-surface` |
 | `REQ-se-plan-stempel-ganz-schreiben` | `TEST-task-analysen` | `MOD-agent-surface` | — |
@@ -287,8 +289,6 @@
 | `REQ-viewer-owned-by-repo` | `TEST-gve-autostart` · `TEST-gve-supervision` | — | — |
 | `REQ-viewer-ueberlebt-host` | `TEST-gve-supervision` · `TEST-host-ende-sichtbar` | `FUNC-gve-supervise` | `MOD-surface` |
 | `REQ-vitest-aufruf-aus-tests` | `TEST-test-runnable-binding` | `FUNC-deduce-tests` | `MOD-projections` |
-| `REQ-volllauf-nennt-folge` | `TEST-test-schlupf` | `FUNC-verify-lane-full` | `MOD-dev-scripts` |
-| `REQ-volllauf-schreibt-schlupf` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-vorbereitung-constraints` | `TEST-vorbereitung-reads-metrics` | `FUNC-se-vorbereitung` | `MOD-agent-surface` |
 | `REQ-vorbereitung-reads-metrics` | `TEST-vorbereitung-reads-metrics` | `FUNC-se-vorbereitung` | `MOD-agent-surface` |
 | `REQ-zuege-sparen` | `TEST-sitzung-kpi` | — | — |
@@ -314,7 +314,6 @@
 | `REQ-export-marker-tracks-drift` | `TEST-graph-time-travel` | — | — |
 | `REQ-export-no-clobber` | `TEST-export-graph-guard` · `TEST-mcp-export-guard` | `FUNC-graph-export-snapshot` | `MOD-projections` |
 | `REQ-export-refuses-until-held-back-repaired` | `TEST-import-rejected-traces` | `FUNC-graph-export-snapshot` | `MOD-projections` |
-| `REQ-full-run-on-probation` | `TEST-test-schlupf` | — | — |
 | `REQ-graceful-degradation` | `TEST-gve-supervision` · `TEST-reduced-llm` | `FCHAIN-apply-gate` | — |
 | `REQ-graph-integrity` | `TEST-codec-validation` · `TEST-graph-integrity` · `TEST-import-sys-anchor` · `TEST-merge-no-duplicate-edge` | `MOD-projections` | — |
 | `REQ-graph-is-ssot` | `TEST-deny-stale-read` · `TEST-graph-is-ssot` · `TEST-path-containment` | `FCHAIN-snapshot-roundtrip` | — |
@@ -356,6 +355,9 @@
 | `REQ-risk-stale-test-result` | `TEST-lane-reports-change` · `TEST-test-result-withdrawn-on-change` | `FCHAIN-test-ingest` | — |
 | `REQ-risk-steering-delta-missing` | `TEST-steering-delta-in-answer` | `FCHAIN-steering-loop` | — |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
+| `REQ-schlupf-aus-ci` | `TEST-test-schlupf` | — | — |
+| `REQ-schlupf-ci-zeile` | `TEST-test-schlupf` | `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
+| `REQ-schlupf-gegen-auswahl` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-single-measurement-path` | `TEST-graph-metrics` · `TEST-single-measurement-path` · `TEST-steering-snapshot` | `FUNC-take-steering-snapshot` | `MOD-kernel-measure` |
 | `REQ-small-model-viable` | `TEST-mvp-e2e` · `TEST-reduced-llm` | `FCHAIN-apply-gate` | — |
 | `REQ-spur-meldet-zurueck` | `TEST-lane-reports-change` | `FUNC-aenderung-melden` | `MOD-dev-scripts` |
@@ -363,8 +365,6 @@
 | `REQ-steering-delta-in-answer-tested` | `TEST-steering-delta-in-answer` | `FUNC-compute-steering-delta` | `MOD-kernel-measure` |
 | `REQ-steering-promise-one-owner` | `TEST-steering-promise-one-owner` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-test-result-withdrawn-on-change` | `TEST-test-result-withdrawn-on-change` | `FUNC-test-ingest` | `MOD-projections` |
-| `REQ-volllauf-nennt-folge` | `TEST-test-schlupf` | `FUNC-verify-lane-full` | `MOD-dev-scripts` |
-| `REQ-volllauf-schreibt-schlupf` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 
 ### Entwurf (SWE.3 · HWE.2) — 230 REQ
 
@@ -525,6 +525,8 @@
 | `REQ-roundtrip-conformance` | `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
 | `REQ-rule-enforcement` | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` | `FUNC-evaluate-rules` | `MOD-kernel` |
+| `REQ-schlupf-ci-zeile` | `TEST-test-schlupf` | `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
+| `REQ-schlupf-gegen-auswahl` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-schreiben-nur-mit-lock` | `TEST-store-lock` · `TEST-store-zwei-schreiber` | `FUNC-graph-store` | `MOD-kernel` |
 | `REQ-schritt-an-gate` | `TEST-generate-stufen` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-se-help-erklaert-aus-graph-help` | `TEST-skill-se-help` | `FUNC-se-help` | `MOD-agent-surface` |
@@ -595,8 +597,6 @@
 | `REQ-viewer-ueberlebt-host` | `TEST-gve-supervision` · `TEST-host-ende-sichtbar` | `FUNC-gve-supervise` | `MOD-surface` |
 | `REQ-violations-nennt-suggest` | `TEST-umbau-ausloeser` | `FUNC-rules-tool` | `MOD-projections` |
 | `REQ-vitest-aufruf-aus-tests` | `TEST-test-runnable-binding` | `FUNC-deduce-tests` | `MOD-projections` |
-| `REQ-volllauf-nennt-folge` | `TEST-test-schlupf` | `FUNC-verify-lane-full` | `MOD-dev-scripts` |
-| `REQ-volllauf-schreibt-schlupf` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-vorbereitung-constraints` | `TEST-vorbereitung-reads-metrics` | `FUNC-se-vorbereitung` | `MOD-agent-surface` |
 | `REQ-vorbereitung-reads-metrics` | `TEST-vorbereitung-reads-metrics` | `FUNC-se-vorbereitung` | `MOD-agent-surface` |
 | `REQ-zug-zeigt-kennzahlen-danach` | `TEST-zug-kennzahlen-danach` | `FUNC-zug-bericht` | `MOD-kernel-measure` |

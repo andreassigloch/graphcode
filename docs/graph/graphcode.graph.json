@@ -5289,6 +5289,12 @@
       "description": "Beim Hoststart vergleicht GraphStore.open den Fingerabdruck des laufenden Meta-Modells mit dem Marker; bei Abweichung wirft es den Store weg, baut ihn aus der committeten SSOT neu auf und meldet das dem Nutzer."
     },
     {
+      "id": "FCHAIN-schlupf-aus-ci",
+      "type": "FCHAIN",
+      "name": "Schlupf aus CI messen",
+      "description": "Der Entwickler faehrt npm run schlupf:ci auf aktuellem master; die Messung liest die Berichte der CI-Laeufe, plant je CR die Auswahl ueber planCodeLane und schreibt je CR eine Schlupf-Zeile nach docs/messung/testauswahl.jsonl."
+    },
+    {
       "id": "FCHAIN-session-end",
       "type": "FCHAIN",
       "name": "Sitzung beenden",
@@ -5354,12 +5360,6 @@
       "type": "FCHAIN",
       "name": "Code-Test-Spur fahren (npm)",
       "description": "Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. verify:full ist ein eigener Einsprung und eine eigene Kette (CR-GC-874)."
-    },
-    {
-      "id": "FCHAIN-verify-lane-full",
-      "type": "FCHAIN",
-      "name": "Volle Test-Spur fahren (npm)",
-      "description": "Der Entwickler faehrt npm run verify:full vor dem CR-Abschluss; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt die volle Suite, meldet das Ergebnis ueber graph_test_ingest zurueck und schreibt die Schlupf-Zeile. Eigener Einsprung neben verify:code: kein Aufruf zwischen den beiden Skripten (CR-GC-874)."
     },
     {
       "id": "FLOW-adapter-befund",
@@ -6476,13 +6476,6 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-lane-output-full",
-      "type": "FLOW",
-      "name": "Spur-Ausgabe (verify:full)",
-      "description": "Plan, Bindungsgrad, Ergebnis und Schlupf der vollen Spur auf stderr. Beleg: scripts/verify-full.mjs.",
-      "sync": "sync"
-    },
-    {
       "id": "FLOW-lane-output-model",
       "type": "FLOW",
       "name": "Spur-Ausgabe (verify:model)",
@@ -6800,8 +6793,8 @@
     {
       "id": "FLOW-plan-request-full",
       "type": "FLOW",
-      "name": "Spur-Anfrage (verify:full)",
-      "description": "Die geaenderten Dateien und der Kontext, mit denen verify:full planCodeLane ruft. Beleg: scripts/verify-full.mjs.",
+      "name": "Spur-Anfrage (schlupf:ci)",
+      "description": "Die Dateien der Aenderung eines CR und der Kontext, mit denen schlupf:ci planCodeLane ruft. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
@@ -6989,24 +6982,31 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-schlupf-ci-ausgabe",
+      "type": "FLOW",
+      "name": "Ausgabe (schlupf:ci)",
+      "description": "Je CI-Lauf auf stderr: geschriebene Zeilen, Schlupf je CR und uebersprungene Laeufe mit Grund. Beleg: scripts/schlupf-aus-ci.mjs.",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-schlupf-request",
       "type": "FLOW",
       "name": "Schlupf-Anfrage",
-      "description": "Rote Tests, Auswahl und reine Graph-Treffer, die verify:full an schlupfVon gibt. Beleg: scripts/verify-full.mjs.",
+      "description": "Rote Tests, Auswahl und reine Graph-Treffer, die schlupf:ci an schlupfVon gibt. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
       "id": "FLOW-schlupf-result",
       "type": "FLOW",
       "name": "Schlupf",
-      "description": "Der Schlupf, den schlupfVon an verify:full zurueckgibt. Beleg: src/projections/test-schlupf.ts.",
+      "description": "Der Schlupf, den schlupfVon an schlupf:ci zurueckgibt. Beleg: src/projections/test-schlupf.ts.",
       "sync": "sync"
     },
     {
       "id": "FLOW-schlupf-zeile",
       "type": "FLOW",
       "name": "Schlupf-Zeile",
-      "description": "Die Zeile in docs/messung/testauswahl.jsonl und auf stderr, die verify:full je Lauf schreibt.",
+      "description": "Die Zeile in docs/messung/testauswahl.jsonl und auf stderr, die schlupf:ci je CR und CI-Lauf schreibt.",
       "sync": "async"
     },
     {
@@ -7351,13 +7351,6 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-test-run-report-full",
-      "type": "FLOW",
-      "name": "Testlauf-Bericht (Spur VOLL)",
-      "description": "Der vitest-Bericht der vollen Suite mit der Aenderungsmenge, den verify:full ueber graph_test_ingest zurueckmeldet (meldeZurueck).",
-      "sync": "sync"
-    },
-    {
       "id": "FLOW-test-selection",
       "type": "FLOW",
       "name": "Selektive Testauswahl",
@@ -7526,8 +7519,8 @@
     {
       "id": "FLOW-vitest-lauf-full",
       "type": "FLOW",
-      "name": "vitest-Lauf Vollspur",
-      "description": "Der beendete vitest-Lauf der Spur verify:full: Exit-Status, Signal und der JSON-Bericht, falls vitest ihn schrieb.",
+      "name": "CI-Lauf mit Berichten",
+      "description": "Der beendete CI-Lauf: Ergebnis success oder failure und die zwei JSON-Berichte der Haelften, zusammengelegt. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
@@ -8481,7 +8474,7 @@
       "id": "FUNC-measure-test-schlupf",
       "type": "FUNC",
       "name": "Testauswahl-Schlupf messen",
-      "description": "Misst vor dem CR-Abschluss den Schlupf: die roten Testdateien eines Volllaufs gegen die Auswahl, die verify:code fuer dieselbe Aenderung trifft, und die Folge von CRs ohne Schlupf; dazu die Zusage, dass Blackbox- und Schnittstellentests gebunden sind. Im Link-Modus zaehlen die dort erwartet roten Dateien (distribution, lockfile-sync) nicht als Schlupf, sie stehen unter umgebung. Je Zeile haelt er ausserdem fest: Link-Modus, Dauer der Auswahl und des Volllaufs als Summe je Testdatei, Grenzmenge (FUNC und SCHEMA an Modulgrenzen im Modell von Pflichtmenge). Das Urteil ueber einen Lauf (laufUrteil) liest Bericht und Exit zusammen. Getragen von scripts/verify-full.mjs. (CR-GC-718, CR-GC-854, CR-GC-947)",
+      "description": "Misst den Schlupf: die roten Testdateien der vollen Suite eines CI-Laufs gegen die Auswahl, die verify:code fuer dieselbe Aenderung trifft; dazu die Zusage, dass Blackbox- und Schnittstellentests gebunden sind. (CR-GC-718, CR-GC-1047)",
       "realRef": {
         "file": "src/projections/test-schlupf.ts",
         "symbol": "schlupfVon",
@@ -8649,6 +8642,17 @@
         "file": "src/kernel/schema-guard.ts",
         "symbol": "schemaFingerprint",
         "lang": "ts"
+      }
+    },
+    {
+      "id": "FUNC-schlupf-aus-ci",
+      "type": "FUNC",
+      "name": "npm run schlupf:ci",
+      "description": "Liest je CI-Lauf auf master die zwei vitest-Berichte (Artefakte vitest-1, vitest-2), nimmt die CR-Kennungen aus der Commit-Nachricht, plant je CR die Auswahl wie verify:code und schreibt je CR eine Schlupf-Zeile mit der ID des CI-Laufs. Meldet nichts an graph_test_ingest.",
+      "realRef": {
+        "file": "scripts/schlupf-aus-ci.mjs",
+        "symbol": "zeilenAusLauf",
+        "lang": "js"
       }
     },
     {
@@ -9030,15 +9034,6 @@
         "file": "scripts/verify-code.mjs"
       },
       "acceptedFindings": []
-    },
-    {
-      "id": "FUNC-verify-lane-full",
-      "type": "FUNC",
-      "name": "npm run verify:full",
-      "description": "Die npm-Spur verify:full: plant die Code-Spur, faehrt die volle Suite, meldet das Ergebnis ueber graph_test_ingest zurueck und schreibt die Schlupf-Zeile. Beleg: scripts/verify-full.mjs.",
-      "realRef": {
-        "file": "scripts/verify-full.mjs"
-      }
     },
     {
       "id": "FUNC-verify-lane-model",
@@ -9915,16 +9910,6 @@
       "kinds": [
         "non-functional"
       ]
-    },
-    {
-      "id": "REQ-full-run-on-probation",
-      "type": "REQ",
-      "name": "Volllauf auf Bewaehrung",
-      "description": "Jeder Volllauf vor einem CR-Abschluss haelt fest, ob ein roter Test ausserhalb der Auswahl derselben Aenderung lag, und nennt die Zahl der CRs der CODE-Spur ohne Schlupf in Folge.",
-      "kinds": [
-        "functional"
-      ],
-      "role": "mitigation"
     },
     {
       "id": "REQ-further-session-docks-via-socket",
@@ -11475,6 +11460,34 @@
       ]
     },
     {
+      "id": "REQ-schlupf-aus-ci",
+      "type": "REQ",
+      "name": "Schlupf wird aus CI gemessen",
+      "description": "Wenn ein CI-Lauf auf master die volle Suite gefahren hat, haelt die Messung je CR der Commit-Nachricht fest, ob ein roter Test ausserhalb der Auswahl derselben Aenderung lag.",
+      "kinds": [
+        "functional"
+      ],
+      "role": "mitigation"
+    },
+    {
+      "id": "REQ-schlupf-ci-zeile",
+      "type": "REQ",
+      "name": "schlupf:ci schreibt eine Zeile je CR und Lauf",
+      "description": "Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR der Commit-Nachricht eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-schlupf-gegen-auswahl",
+      "type": "REQ",
+      "name": "Schlupf sind rote Tests ausserhalb der Auswahl",
+      "description": "Wenn die Messung rote Testdateien und die Auswahl einer Aenderung erhaelt, nennt sie als Schlupf genau die roten Dateien, die nicht in der Auswahl lagen.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-schreiben-nur-mit-lock",
       "type": "REQ",
       "name": "Schreiben nur mit gehaltenem Store-Lock",
@@ -12251,24 +12264,6 @@
       "type": "REQ",
       "name": "vitest-Aufruf aus TEST-Knoten",
       "description": "Wenn graph_tests ein Changeset aufgeloest hat, nennt es den vitest-Aufruf ueber genau die Testdateien der betroffenen TEST-Knoten.",
-      "kinds": [
-        "functional"
-      ]
-    },
-    {
-      "id": "REQ-volllauf-nennt-folge",
-      "type": "REQ",
-      "name": "Volllauf nennt schlupffreie Folge",
-      "description": "Wenn der Volllauf endet, nennt verify:full die Zahl der CRs der CODE-Spur ohne Schlupf in Folge und meldet ab 10 (Invariante), dass der Volllauf je CR entfallen darf.",
-      "kinds": [
-        "functional"
-      ]
-    },
-    {
-      "id": "REQ-volllauf-schreibt-schlupf",
-      "type": "REQ",
-      "name": "Volllauf schreibt Schlupf",
-      "description": "Wenn der Volllauf vor einem CR-Abschluss endet, schreibt er eine Zeile, die festhaelt, ob ein roter Test ausserhalb der Auswahl derselben Aenderung lag.",
       "kinds": [
         "functional"
       ]
@@ -19419,6 +19414,26 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1047",
+      "target": "FUNC-measure-test-schlupf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1047",
+      "target": "FUNC-schlupf-aus-ci",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1047",
+      "target": "MOD-dev-scripts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1047",
+      "target": "REQ-schlupf-aus-ci",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-1048",
       "target": "FUNC-select-tests",
       "type": "relation"
@@ -19426,6 +19441,16 @@
     {
       "source": "CR-GC-1048",
       "target": "FUNC-verify-lane-code",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1049",
+      "target": "REQ-schlupf-aus-ci",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1049",
+      "target": "UC-efficient-testing",
       "type": "relation"
     },
     {
@@ -23795,11 +23820,6 @@
       "type": "relation"
     },
     {
-      "source": "CR-GC-718",
-      "target": "REQ-full-run-on-probation",
-      "type": "relation"
-    },
-    {
       "source": "CR-GC-719",
       "target": "REQ-gate-only-writes",
       "type": "relation"
@@ -23827,11 +23847,6 @@
     {
       "source": "CR-GC-720",
       "target": "FUNC-plan-code-lane",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-720",
-      "target": "REQ-full-run-on-probation",
       "type": "relation"
     },
     {
@@ -25605,11 +25620,6 @@
       "type": "relation"
     },
     {
-      "source": "CR-GC-836",
-      "target": "FUNC-verify-lane-full",
-      "type": "relation"
-    },
-    {
       "source": "CR-GC-837",
       "target": "FUNC-author-actor",
       "type": "relation"
@@ -25702,11 +25712,6 @@
     {
       "source": "CR-GC-839",
       "target": "FUNC-verify-lane-code",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-839",
-      "target": "FUNC-verify-lane-full",
       "type": "relation"
     },
     {
@@ -25992,11 +25997,6 @@
     {
       "source": "CR-GC-854",
       "target": "FUNC-verify-lane-code",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-854",
-      "target": "FUNC-verify-lane-full",
       "type": "relation"
     },
     {
@@ -26287,11 +26287,6 @@
     {
       "source": "CR-GC-874",
       "target": "FUNC-tool-context",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-874",
-      "target": "FUNC-verify-lane-full",
       "type": "relation"
     },
     {
@@ -26742,11 +26737,6 @@
     {
       "source": "CR-GC-918",
       "target": "REQ-export-marker-tracks-drift",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-918",
-      "target": "REQ-full-run-on-probation",
       "type": "relation"
     },
     {
@@ -27212,11 +27202,6 @@
     {
       "source": "CR-GC-947",
       "target": "FUNC-measure-test-schlupf",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-947",
-      "target": "FUNC-verify-lane-full",
       "type": "relation"
     },
     {
@@ -29142,6 +29127,36 @@
       "type": "compose"
     },
     {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-lauf-urteil",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-measure-test-schlupf",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-plan-code-lane",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-resolve-tests-from-code",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-schlupf-aus-ci",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-schlupf-aus-ci",
+      "target": "FUNC-select-tests",
+      "type": "compose"
+    },
+    {
       "source": "FCHAIN-session-end",
       "target": "FUNC-auto-export",
       "type": "compose"
@@ -29928,61 +29943,6 @@
       "type": "satisfy"
     },
     {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-aenderung-melden",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-graph-store",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-lauf-urteil",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-measure-test-schlupf",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-mutate",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-plan-code-lane",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-resolve-tests-from-code",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-select-tests",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-test-ingest",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-tool-context",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-verify-lane-full",
-      "target": "FUNC-verify-lane-full",
-      "type": "compose"
-    },
-    {
       "source": "FLOW-adapter-befund",
       "target": "FUNC-verify-lane-model",
       "type": "io"
@@ -30604,12 +30564,12 @@
     },
     {
       "source": "FLOW-cli-invocation",
-      "target": "FUNC-verify-lane-code",
+      "target": "FUNC-schlupf-aus-ci",
       "type": "io"
     },
     {
       "source": "FLOW-cli-invocation",
-      "target": "FUNC-verify-lane-full",
+      "target": "FUNC-verify-lane-code",
       "type": "io"
     },
     {
@@ -30724,12 +30684,12 @@
     },
     {
       "source": "FLOW-code-lane-plan",
-      "target": "FUNC-verify-lane-code",
+      "target": "FUNC-schlupf-aus-ci",
       "type": "io"
     },
     {
       "source": "FLOW-code-lane-plan",
-      "target": "FUNC-verify-lane-full",
+      "target": "FUNC-verify-lane-code",
       "type": "io"
     },
     {
@@ -31700,16 +31660,6 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-lane-output-full",
-      "target": "ACTOR-auftraggeber",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-lane-output-full",
-      "target": "SCHEMA-code-lane-plan",
-      "type": "relation"
-    },
-    {
       "source": "FLOW-lane-output-model",
       "target": "ACTOR-auftraggeber",
       "type": "io"
@@ -31718,15 +31668,15 @@
       "source": "FLOW-lane-output-model",
       "target": "SCHEMA-code-lane-plan",
       "type": "relation"
+    },
+    {
+      "source": "FLOW-lauf-urteil",
+      "target": "FUNC-schlupf-aus-ci",
+      "type": "io"
     },
     {
       "source": "FLOW-lauf-urteil",
       "target": "FUNC-verify-lane-code",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-lauf-urteil",
-      "target": "FUNC-verify-lane-full",
       "type": "io"
     },
     {
@@ -31876,11 +31826,6 @@
     {
       "source": "FLOW-meldung",
       "target": "FUNC-verify-lane-code",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-meldung",
-      "target": "FUNC-verify-lane-full",
       "type": "io"
     },
     {
@@ -32424,6 +32369,16 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-schlupf-ci-ausgabe",
+      "target": "ACTOR-auftraggeber",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-schlupf-ci-ausgabe",
+      "target": "SCHEMA-schlupf-zeile",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-schlupf-request",
       "target": "FUNC-measure-test-schlupf",
       "type": "io"
@@ -32435,7 +32390,7 @@
     },
     {
       "source": "FLOW-schlupf-result",
-      "target": "FUNC-verify-lane-full",
+      "target": "FUNC-schlupf-aus-ci",
       "type": "io"
     },
     {
@@ -33090,16 +33045,6 @@
     },
     {
       "source": "FLOW-test-run-report-code",
-      "target": "SCHEMA-test-ingest-input",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-test-run-report-full",
-      "target": "FUNC-aenderung-melden",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-test-run-report-full",
       "target": "SCHEMA-test-ingest-input",
       "type": "relation"
     },
@@ -33954,17 +33899,17 @@
     },
     {
       "source": "FUNC-block-bedienung",
+      "target": "FUNC-schlupf-aus-ci",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
       "target": "FUNC-upgrade",
       "type": "compose"
     },
     {
       "source": "FUNC-block-bedienung",
       "target": "FUNC-verify-lane-code",
-      "type": "compose"
-    },
-    {
-      "source": "FUNC-block-bedienung",
-      "target": "FUNC-verify-lane-full",
       "type": "compose"
     },
     {
@@ -35800,7 +35745,7 @@
     },
     {
       "source": "FUNC-measure-test-schlupf",
-      "target": "REQ-volllauf-schreibt-schlupf",
+      "target": "REQ-schlupf-gegen-auswahl",
       "type": "satisfy"
     },
     {
@@ -36148,6 +36093,41 @@
     {
       "source": "FUNC-schema-guard",
       "target": "REQ-fingerabdruck-bilden",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "MOD-dev-scripts",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "FLOW-plan-request-full",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "FLOW-schlupf-ci-ausgabe",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "FLOW-schlupf-request",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "FLOW-schlupf-zeile",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "FLOW-vitest-lauf-full",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-schlupf-aus-ci",
+      "target": "REQ-schlupf-ci-zeile",
       "type": "satisfy"
     },
     {
@@ -36941,46 +36921,6 @@
       "type": "satisfy"
     },
     {
-      "source": "FUNC-verify-lane-full",
-      "target": "MOD-dev-scripts",
-      "type": "allocate"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-lane-output-full",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-plan-request-full",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-schlupf-request",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-schlupf-zeile",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-test-run-report-full",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "FLOW-vitest-lauf-full",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-verify-lane-full",
-      "target": "REQ-volllauf-nennt-folge",
-      "type": "satisfy"
-    },
-    {
       "source": "FUNC-verify-lane-model",
       "target": "MOD-dev-scripts",
       "type": "allocate"
@@ -37666,16 +37606,6 @@
       "type": "compose"
     },
     {
-      "source": "REQ-full-run-on-probation",
-      "target": "REQ-volllauf-nennt-folge",
-      "type": "compose"
-    },
-    {
-      "source": "REQ-full-run-on-probation",
-      "target": "REQ-volllauf-schreibt-schlupf",
-      "type": "compose"
-    },
-    {
       "source": "REQ-graph-is-ssot",
       "target": "REQ-doc-export",
       "type": "compose"
@@ -38060,7 +37990,7 @@
     },
     {
       "source": "REQ-risk-selection-misses-red-test",
-      "target": "REQ-full-run-on-probation",
+      "target": "REQ-schlupf-aus-ci",
       "type": "compose"
     },
     {
@@ -38106,6 +38036,16 @@
     {
       "source": "REQ-schema-version-migration",
       "target": "REQ-store-folgt-fingerabdruck",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-schlupf-aus-ci",
+      "target": "REQ-schlupf-ci-zeile",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-schlupf-aus-ci",
+      "target": "REQ-schlupf-gegen-auswahl",
       "type": "compose"
     },
     {
@@ -40835,11 +40775,6 @@
     },
     {
       "source": "TEST-test-schlupf",
-      "target": "REQ-full-run-on-probation",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-test-schlupf",
       "target": "REQ-lane-red-without-report",
       "type": "verify"
     },
@@ -40850,12 +40785,17 @@
     },
     {
       "source": "TEST-test-schlupf",
-      "target": "REQ-volllauf-nennt-folge",
+      "target": "REQ-schlupf-aus-ci",
       "type": "verify"
     },
     {
       "source": "TEST-test-schlupf",
-      "target": "REQ-volllauf-schreibt-schlupf",
+      "target": "REQ-schlupf-ci-zeile",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-test-schlupf",
+      "target": "REQ-schlupf-gegen-auswahl",
       "type": "verify"
     },
     {
@@ -41766,22 +41706,17 @@
     },
     {
       "source": "UC-efficient-testing",
+      "target": "FCHAIN-schlupf-aus-ci",
+      "type": "compose"
+    },
+    {
+      "source": "UC-efficient-testing",
       "target": "FCHAIN-test-ingest",
       "type": "compose"
     },
     {
       "source": "UC-efficient-testing",
       "target": "FCHAIN-verify-lane",
-      "type": "compose"
-    },
-    {
-      "source": "UC-efficient-testing",
-      "target": "FCHAIN-verify-lane-full",
-      "type": "compose"
-    },
-    {
-      "source": "UC-efficient-testing",
-      "target": "REQ-full-run-on-probation",
       "type": "compose"
     },
     {
@@ -41797,6 +41732,11 @@
     {
       "source": "UC-efficient-testing",
       "target": "REQ-risk-stale-test-result",
+      "type": "compose"
+    },
+    {
+      "source": "UC-efficient-testing",
+      "target": "REQ-schlupf-aus-ci",
       "type": "compose"
     },
     {
@@ -42148,5 +42088,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1692
+  "graphVersion": 1695
 }
