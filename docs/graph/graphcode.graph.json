@@ -361,7 +361,8 @@
       "id": "CR-GC-1042",
       "type": "CR",
       "name": "Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang",
-      "description": "docs/cr/open/CR-GC-1042-kuzu-ku-unreachable-csr-node-group-cpp-4.md"
+      "description": "docs/cr/done/CR-GC-1042-kuzu-ku-unreachable-csr-node-group-cpp-4.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1043",
@@ -42130,5 +42131,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1688
+  "graphVersion": 1689
 }
