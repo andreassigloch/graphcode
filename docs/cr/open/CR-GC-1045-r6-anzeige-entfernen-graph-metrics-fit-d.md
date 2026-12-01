@@ -20,11 +20,11 @@ Folge in sigloch-modules: se-engine metrics(), METRIC_DIMENSIONS, toArray, eigen
 
 ## Akzeptanz
 
-- [ ] `graph_impact` und `graph_tests` vor dem Löschzug (se-umbau); Liste der betroffenen Tests im CR.
-- [ ] grep über graphcode und graph-view-edit findet `computeFitAdvisory`, `FitAdvisory`, `archMetrics`, `fitDelta` und `known-answer-set` nicht mehr; der Steuerwert ist unverändert (gleiche `steerAdvisory` vor und nach dem Umbau an einem Probelauf am Selbstmodell).
-- [ ] Antwortverträge von `graph_metrics` und `graph_suggest` ohne die entfernten Felder, Vertragstests grün.
-- [ ] Leitlinie (T-O4) und `docs/messung/kennzahlen.md` nachgezogen.
-- [ ] Modellzug: FUNC/SCHEMA mit realRef auf entfernte Symbole umhängen oder löschen (Koordinator).
+- [x] Vor dem Löschzug: Kanten je Knoten über `graph_get_edges` (Koordinator, Stand 1676); Testliste im Abschnitt „Umfang“.
+- [x] grep findet die Namen nur noch in CR-/Archiv-Prosa, in eingefrorenen Fixtures `tests/fixtures/*.graph.json` und in graph-view-edit `docs/mockups/17-wirkketten-vorschlag.html` sowie `docs/project/vorschlag-wirkketten-darstellung.md` (historische Entwürfe, nicht geändert). Kommentar `src/behavior-flow.mjs` in graph-view-edit nachgezogen (7de1784). Steuerwert unverändert: `tests/steuerwert.gleich-nach-r6-entfernung.test.ts`, Festwert vor dem Umbau gemessen, Sabotage-Probe rot.
+- [x] Antwortverträge von `graph_metrics` und `graph_suggest` ohne die entfernten Felder; Vertragstests neu erzeugt und grün (Volllauf 01.12., 355 Dateien).
+- [x] Leitlinie (T-O4) und `docs/messung/kennzahlen.md` nachgezogen.
+- [x] Modellzug (Stand 1678): gelöscht FUNC-fit-advisory, FUNC-arch-fitness, vier FLOW, SCHEMA-fit-advisory, SCHEMA-metric-vector, REQ-advisory-vor-nach, REQ-fitness-sechs-dimensionen, TEST-fit-advisory, TEST-vertrag-fit-advisory, TEST-vertrag-metric-vector; Texte von MOD-kernel-measure, FLOW-gate-verdict, SCHEMA-metrics-answer, TEST-schema-parse-at-interface nachgezogen. Skill se:top-level nennt „steer advisory“.
 
 ---
 

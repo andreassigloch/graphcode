@@ -15,7 +15,7 @@
 
 - [x] Mehrere IDs ergeben eine Zeile je CR, ein Suite-Lauf (Schleife über `jeCr` in `scripts/verify-full.mjs`; Beleg im ersten Einsatz).
 - [x] Eine ungültige ID bricht vor dem Lauf ab (Exit 2), `tests/test-schlupf.test.ts`, rot gesehen.
-- [ ] Erster Einsatz: CR-GC-1044 und CR-GC-1045 in einem Lauf.
+- [x] Erster Einsatz 01.12.: ein Lauf für CR-GC-1043 bis -1046, vier Messzeilen, 355 Dateien grün. Folge-Entscheidung: CR-GC-1047 streicht den Volllauf je CR wieder; dieser Modus gilt bis dahin.
 
 ---
 
