@@ -38,7 +38,7 @@ CR-GC-261: `kernel/measure/readiness.ts` and `kernel/harness.ts` (moving the App
 governance change, not a formatting one).
 
 **Measurement lives in `kernel/measure/`** (CR-GC-467, Entscheidung 1; moves CR-GC-468–471):
-readiness, fit-advisory, test-selection, nd-similarity — graph → number, used by the gate to
+readiness, steer advisory (`fit-advisory.ts`), test-selection, nd-similarity — graph → number, used by the gate to
 judge. `projections/` renders them, it does not own them. The layer order
 `kernel ← loop ← projections ← surface ← index/cli` is enforced by
 `tests/import-boundaries.test.ts`.

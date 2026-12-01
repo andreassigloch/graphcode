@@ -15,12 +15,8 @@
  * Read-only. Schwellenlos: die Kohäsion trägt bewusst keine Ampel (CR-SM-223);
  * wer sie ampeln will, tut das im Konsumenten.
  *
- * CR-GC-451: dazu `fit` — der ℝ⁶-IST-Vektor auf der Architektur-Ebene. Er wurde
- * längst gerechnet und entschied über jede `graph_suggest`-Empfehlung, kam aber
- * an kein Tool; ein Dashboard konnte deshalb nur die Zielrichtung zeigen und
- * musste daneben schreiben, dass es den Ist-Wert nicht gibt. Auch hier KEINE
- * eigene Rechnung: `archMetrics` (fit-advisory.ts) ist dieselbe Funktion, aus
- * der das Δm-Advisory seine Differenz bildet.
+ * CR-GC-1045: das Feld `fit` (der ℝ⁶-Ist-Vektor, CR-GC-451) ist entfernt; die Anzeige der sechs
+ * Architekturwerte hatte keinen Leser und entschied nichts mehr.
  *
  * CR-GC-767: dazu `chains` und `measurability` — die Kennzahlen je FCHAIN und die
  * Quote der bewertbaren Ketten. Wieder KEINE Rechnung hier: `chainMetrics()` aus
@@ -55,10 +51,8 @@ import {
   FunctionCriticality,
   MetricPolicySchema,
 } from '@sigloch/contracts/se';
-import { MetricVector } from '@sigloch/se-engine';
 import { PolicySourceSchema } from '../kernel/config.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
-import { archMetrics } from '../kernel/measure/fit-advisory.js';
 import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
 
 export const GraphMetricsInputSchema = z.looseObject({
@@ -110,11 +104,6 @@ export const GraphMetricsAnswerSchema = z.object({
   constraintCarriers: ConstraintCarriers.optional(),
   policy: MetricPolicySchema,
   policySource: PolicySourceSchema,
-  /** CR-GC-451: der ℝ⁶-Ist-Vektor. CR-GC-861: ohne Zielmarke — Gewichte und Zielwerte sind zurueckgebaut. */
-  fit: z.object({
-    layer: z.literal('arch'),
-    metrics: MetricVector,
-  }),
   graphVersion: z.number().int(),
 });
 export type GraphMetricsAnswer = z.infer<typeof GraphMetricsAnswerSchema>;
@@ -140,7 +129,6 @@ export function bindMetricsTools(ctx: ToolPort) {
       // benannte contracts-Startwert ist — verschwiegen wird nichts.
       const { config, source } = harness.getGraphcodeConfig();
       const graph = harness.getGraph();
-      const metrics = archMetrics(graph);
       const ontology = toOntologyGraph(graph);
       const chains = chainMetrics(ontology);
       // CR-GC-787: eine Kennung, die keine Funktion oder Kette dieses Modells ist, wird benannt
@@ -166,7 +154,6 @@ export function bindMetricsTools(ctx: ToolPort) {
         ...(input.constraintCarriers ? { constraintCarriers: constraintCarriers(ontology) } : {}),
         policy: config.metricPolicy,
         policySource: source,
-        fit: { layer: 'arch', metrics },
         graphVersion: graphVersion(),
       });
     },

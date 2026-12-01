@@ -363,8 +363,7 @@ export function analyseSkill(ruleId: string): string | undefined {
 /**
  * Der Prompt des Handoffs: die Struktur traegt, weiter mit graph_suggest (CR-GC-853).
  *
- * Bis CR-GC-853 nannte er `graph_suggest {target: …}` mit den Gewichten des Zielprofils und das
- * fitAdvisory als Richtungsanzeige. Das Feld `target` gibt es seit CR-GC-483 nicht mehr, die Gewichte
+ * Bis CR-GC-853 nannte er `graph_suggest {target: …}` mit den Gewichten des Zielprofils. Das Feld `target` gibt es seit CR-GC-483 nicht mehr, die Gewichte
  * nicht seit CR-GC-853. graph_suggest rankt nach dem Steuerwert, dem Abstand zu den Regelschwellen;
  * im Probelauf zeigt `steerAdvisory`, ob ein Zug ihn verringert.
  */

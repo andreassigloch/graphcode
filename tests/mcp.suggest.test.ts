@@ -1,7 +1,7 @@
 /**
  * CR-GC-273 — graph_suggest: dünnes MCP-Binding auf @sigloch/se-engine.
  *
- * Fund-Ebene (Violation + Richtung + Δm) für jede feuernde Operator-Regel;
+ * Fund-Ebene (Violation + Richtung) für jede feuernde Operator-Regel;
  * ein konkreter Edit NUR aus rule-spezifischen Fix-Templates, jeder mit
  * dryRun-3-Tier-Verdict durchs echte Gate. Read-only: der Graph ist nach dem
  * Aufruf byte-identisch. Real disk Kuzu (temp dir), no mocks.
@@ -39,7 +39,7 @@ const FIXTURE = {
   traces: [] as Array<{ source: string; target: string; type: string }>,
 };
 
-describe('graph_suggest (CR-GC-273): Fund + Richtung + Δm, Template-Edit mit dryRun-Verdict', () => {
+describe('graph_suggest (CR-GC-273): Fund + Richtung, Template-Edit mit dryRun-Verdict', () => {
   let tmp: string;
   let harness: GraphCodeHarness;
   let tools: MCPToolRegistry;
@@ -62,12 +62,14 @@ describe('graph_suggest (CR-GC-273): Fund + Richtung + Δm, Template-Edit mit dr
     const res = (await tools.graph_suggest.handler({})) as GraphSuggestResult;
     // CR-GC-483/CR-SM-292: hier stand `expect(res.target.length).toBe(6)` — der ℝ⁶-Zielvektor
     // in der Antwort. Weder Eingabefeld noch Ausgabefeld gibt es noch; gerankt wird nach dem
-    // Chebyshev-Score ueber die Verstossmasse, und der braucht keine Gewichte. Was die Antwort
-    // stattdessen sagen MUSS, ist die Messebene — ohne sie sind zwei Zahlen nicht vergleichbar.
+    // Chebyshev-Score ueber die Verstossmasse, und der braucht keine Gewichte.
+    // CR-GC-1045: auch die Ebenen (`layer`, `advisoryLayer`, `layerMismatch`) und das Δm (`delta`) gibt es nicht mehr.
     expect(res).not.toHaveProperty('target');
-    expect(res.advisoryLayer).toBe('arch');
+    expect(res).not.toHaveProperty('layer');
+    expect(res).not.toHaveProperty('advisoryLayer');
+    expect(res).not.toHaveProperty('layerMismatch');
     expect(res.suggestions.length).toBeGreaterThan(0);
-    // CR-GC-431: zwei Gruppen — anwendbar mit positivem Δm zuerst, dann der Rest;
+    // CR-GC-431: zwei Gruppen — anwendbar mit positivem Score zuerst, dann der Rest;
     // INNERHALB jeder Gruppe score-absteigend. Eine globale Monotonie gäbe es nur,
     // wenn ein unanwendbarer Fund einen anwendbaren Zug verdrängen dürfte.
     const group = (s: (typeof res.suggestions)[number]) => (s.applicable && s.score > 0 ? 0 : 1);
@@ -79,12 +81,12 @@ describe('graph_suggest (CR-GC-273): Fund + Richtung + Δm, Template-Edit mit dr
     for (const s of res.suggestions) {
       expect(s.elementId.length).toBeGreaterThan(0);
       expect(s.message.length).toBeGreaterThan(0);
-      expect(s.delta.length).toBe(6);
+      expect(s).not.toHaveProperty('delta');
     }
   });
 
   it('CR-R01-Template-Edit kommt mit dryRun-Gate-Verdict; Fund-only ohne verdict', async () => {
-    const res = (await tools.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
+    const res = (await tools.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
 
     const crSuggestion = res.suggestions.find((s) => s.ruleId === 'CR-R01');
     expect(crSuggestion?.edit).toMatchObject({ source: 'CR-1', target: 'FUNC-parse', type: 'relation' });
@@ -107,47 +109,22 @@ describe('graph_suggest (CR-GC-273): Fund + Richtung + Δm, Template-Edit mit dr
     expect(after.nodes.length).toBe(before.nodes.length);
   });
 
-  // CR-GC-352 §3.2 — die zweite Falle: wer auf 'all' rankt und das Gate-Advisory
-  // liest, vergleicht zwei Ebenen. Bisher sagte das nur ein Kommentar im Test.
-  it('benennt beide Messebenen und meldet den Widerspruch, wenn sie auseinanderlaufen', async () => {
-    const all = (await tools.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
-    expect(all.layer).toBe('all');
-    expect(all.advisoryLayer).toBe('arch');
-    expect(all.layerMismatch).toContain("layer:'all'");
-    expect(all.layerMismatch).toContain("layer:'arch'");
-
-    // Gleiche Ebene → nichts zu melden. Ohne diese Hälfte wäre der Hinweis
-    // Dauerrauschen statt eines Signals.
-    const arch = (await tools.graph_suggest.handler({ k: 20, layer: 'arch' })) as GraphSuggestResult;
-    expect(arch.advisoryLayer).toBe('arch');
-    expect(arch.layerMismatch).toBeUndefined();
-  });
-
-  it('das Verdict trägt das Δm des Gate-Advisorys — und genau das wird publiziert (CR-GC-431)', async () => {
-    const res = (await tools.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
+  it('das Verdict trägt den Steuerwert des Gates — und genau der wird als score publiziert (CR-GC-431)', async () => {
+    const res = (await tools.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
     const withEdit = res.suggestions.find((s) => s.verdict);
     expect(withEdit, 'kein Template-Edit in der Fixture — der Test hätte kein Subjekt').toBeDefined();
-    // Sechs Komponenten, dieselbe kanonische Ordnung wie `target` und `delta`.
-    expect(withEdit!.verdict!.fitDelta.length).toBe(6);
-    // CR-1 -relation-> FUNC-parse bewegt den Architektur-Teilgraphen nicht (CR ist
-    // kein ARCH_TYPE) — das Advisory ist also null.
-    expect(withEdit!.verdict!.fitDelta.every((d) => d === 0)).toBe(true);
-    // CR-GC-431: publiziert wird GENAU diese Zahl, nicht mehr das Δm der generischen
-    // Sonde. Vorher zeigte `delta` hier einen Ausschlag auf 'all', während der
-    // ausgelieferte Edit den arch-Teilgraphen gar nicht bewegt — zwei Zahlen für
-    // dieselbe Änderung, die prominente davon die falsche.
+    // CR-GC-1045: das Verdict trägt nur Urteil und Steuerwert, kein Δm.
+    expect(Object.keys(withEdit!.verdict!).sort()).toEqual(['steer', 'success', 'tier', 'violations']);
+    // CR-1 -relation-> FUNC-parse bewegt keine Regelschwelle: der Steuerwert ändert sich nicht.
     expect(withEdit!.applicable).toBe(true);
-    expect(withEdit!.delta).toEqual(withEdit!.verdict!.fitDelta);
-    expect(withEdit!.score).toBe(0);
-    // Der Ebenen-Unterschied verschwindet dadurch nicht — er ist nur benannt:
-    // anwendbare Scores messen auf 'arch', Fund-Zeilen auf 'all'.
-    expect(res.layerMismatch).toContain('applicable:true');
+    expect(withEdit!.verdict!.steer!.improvement).toBe(0);
+    expect(withEdit!.score).toBe(withEdit!.verdict!.steer!.improvement);
   });
 
   // CR-GC-431 — Fund-only muss ohne Rückschluss aus dem fehlenden `edit` erkennbar
   // sein, und darf nicht über einem anwendbaren Zug ranken.
   it('markiert jede Suggestion als anwendbar oder nicht — Fund-only rankt nie oben', async () => {
-    const res = (await tools.graph_suggest.handler({ k: 20, layer: 'arch' })) as GraphSuggestResult;
+    const res = (await tools.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
     for (const s of res.suggestions) expect(typeof s.applicable, `${s.ruleId} ohne applicable-Flag`).toBe('boolean');
     // R-01 (REQ ohne verifizierenden TEST) hat kein Fix-Template — Fund-Ebene.
     const r01 = res.suggestions.find((s) => s.ruleId === 'R-01');

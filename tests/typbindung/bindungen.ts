@@ -9,7 +9,6 @@ import { formatEToCommands as fn_FUNC_decode } from '../../src/kernel/format-e-c
 import { HarnessHandle as HarnessHandle_SCHEMA_harness_handle } from '../../src/kernel/harness-handle-contract.js';
 import { OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, RejectedTraceSchema as RejectedTraceSchema_SCHEMA_rejected_trace, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, seedFromJsonFile as fn_FUNC_seed_from_json } from '../../src/kernel/harness-import.js';
 import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EingangsBefund as EingangsBefund_SCHEMA_eingangs_befund, GrenzBefund as GrenzBefund_SCHEMA_grenz_befund, einAdapterJeAkteur as fn_FUNC_ein_adapter_je_akteur, eingaengeNurAus as fn_FUNC_eingaenge_nur_aus, grenzeNurMitSchema as fn_FUNC_grenze_nur_mit_schema } from '../../src/kernel/measure/constraints.js';
-import { FitAdvisory as FitAdvisory_SCHEMA_fit_advisory, computeFitAdvisory as fn_FUNC_fit_advisory } from '../../src/kernel/measure/fit-advisory.js';
 import { SteeringDelta as SteeringDelta_SCHEMA_steering_delta, SteeringSnapshotSchema as SteeringSnapshotSchema_SCHEMA_steering_snapshot, computeSteeringDelta as fn_FUNC_compute_steering_delta, takeSteeringSnapshot as fn_FUNC_take_steering_snapshot } from '../../src/kernel/measure/steering-snapshot.js';
 import { CodeLanePlanSchema as CodeLanePlanSchema_SCHEMA_code_lane_plan, TestImpactAnfrageSchema as TestImpactAnfrageSchema_SCHEMA_test_impact_anfrage, TestImpactResultSchema as TestImpactResultSchema_SCHEMA_impacted_tests, impactedTests as fn_FUNC_select_tests } from '../../src/kernel/measure/test-selection.js';
 import { ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
@@ -117,9 +116,7 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // FUNC-export-marker-clear — src/kernel/export-marker.ts#clearExportPending
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
-// FUNC-fit-advisory — src/kernel/measure/fit-advisory.ts#computeFitAdvisory
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_fit_advisory: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FitAdvisory_SCHEMA_fit_advisory>) | Promise<z.infer<typeof FitAdvisory_SCHEMA_fit_advisory>> = fn_FUNC_fit_advisory;
+// FUNC-fit-advisory: nicht prüfbar — nicht exportiert
 // FUNC-function-criticality — packages/contracts/src/se/function-criticality.ts#functionCriticality
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_function_criticality: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>) | Promise<z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>> = fn_FUNC_function_criticality;

@@ -145,8 +145,7 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       '`measurability`.\n' +
       '• `steerAdvisory` — der Steuerwert `before`/`after`, `improvement`, die schlimmste Stelle ' +
       'danach in `worstAt`. `workOrder` — `moves` (Dateien, die mit einer umgehängten Funktion ' +
-      'wandern) und `blind` (Funktionen ohne Bindung). Beide fehlen, wenn sie nichts melden. Das Δm je ' +
-      'Dimension (ℝ⁶) steht nie im Ergebnis (CR-GC-853); `graph_suggest` nennt es als `delta`.\n' +
+      'wandern) und `blind` (Funktionen ohne Bindung). Beide fehlen, wenn sie nichts melden.\n' +
       '• Nur im Probelauf: `steeringDelta` (`blockingErrors` und je Stufe in `stages` die Zahl der ' +
       'Befunde davor und danach). Nur beim Schreiben: `refs` (Bindungen, die der Zug schließt oder ' +
       'öffnet) und `vorschlag` (ein Satz für den Nutzer).\n' +
@@ -175,9 +174,9 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'Welcher Umbau zahlt sich aus: Kandidaten-Edits, gerankt danach, wie weit jeder den Abstand zu ' +
       'den Regelschwellen verringert. Er schlägt vor; angewandt wird über `graph_mutate`, nie automatisch.',
     se:
-      'Je Vorschlag: `ruleId`/`elementId` (woher er kommt), `delta` (Δm in ℝ⁶), `score` (Verbesserung ' +
+      'Je Vorschlag: `ruleId`/`elementId` (woher er kommt), `score` (Verbesserung ' +
       'des Steuerwerts), `steer` und — wenn eine Fix-Vorlage einen Edit HERLEITEN konnte — `edit` mit ' +
-      'seiner `rationale`. Der generische `applyRule`-Trace ist eine Δm-RICHTUNGSSONDE und wird nie ' +
+      'seiner `rationale`. Der generische `applyRule`-Trace ist eine Sonde und wird nie ' +
       'als Edit ausgeliefert: ausgeliefert wird nur, was ein regel-spezifisches Template deterministisch ' +
       'aus dem Elementtext ableiten konnte (Spike-2-Befund: kein einziger generisch synthetisierter ' +
       'Edit war unverändert anwendbar). `FIX_ROUNDTRIP` in se-engine sagt je Regel, ob ihre Vorlage den ' +

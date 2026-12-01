@@ -18,7 +18,7 @@ import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { computeSteeringDelta, takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { stripViolationContext, groupViolationsByRule, type GroupedViolation } from '../kernel/evaluation.js';
 import { GraphMutateAnswerSchema, type BindingReport, type GraphMutateAnswer } from './mutate-answer.js';
-import { steerAdvisoryIsSilent, type FitAdvisory, type SteerAdvisory } from '../kernel/measure/fit-advisory.js';
+import { steerAdvisoryIsSilent, type SteerAdvisory } from '../kernel/measure/fit-advisory.js';
 import { workOrderIsSilent, type WorkOrder } from '../kernel/measure/work-order.js';
 import { mitBericht } from '../kernel/measure/zug-bericht.js';
 import { vorschlagNachAnwendung } from '../loop/next-step.js';
@@ -157,9 +157,9 @@ function summarizeViolations<T extends { violations: MutateResult['violations'] 
 /**
  * Advisory-Bloecke, die nichts melden, weglassen (CR-GC-576).
  *
- * Gemessen an `runs/opus5-5`, 23 Gate-Antworten: `fitAdvisory` war 12-mal von 21 leer,
- * `workOrder` 18-mal von 21, und `steerAdvisory` **21-mal von 21** — durchgehend. Zusammen
- * 11.990 Zeichen, die sagen, dass nichts passiert ist.
+ * Gemessen an `runs/opus5-5`, 23 Gate-Antworten: `workOrder` war 18-mal von 21 leer und
+ * `steerAdvisory` **21-mal von 21** — durchgehend. Zusammen mit dem inzwischen entfernten
+ * Architekturmass (CR-GC-1045) 11.990 Zeichen, die sagen, dass nichts passiert ist.
  *
  * WEGLASSEN, nicht kuerzen: „kein Feld" und „Feld mit lauter Nullen" sagen dasselbe, und wer
  * doch das Null-Delta braucht, liest es aus `graph_metrics` oder `graph_readiness`. Der
@@ -170,12 +170,10 @@ function summarizeViolations<T extends { violations: MutateResult['violations'] 
  * CR-GC-309 fuer die Violations gezogen hat.
  *
  * Was „nichts melden" heisst, steht je Block bei seinem ERZEUGER (`steerAdvisoryIsSilent`,
- * `workOrderIsSilent`) und nicht hier — hier wird nur angewandt. `fitAdvisory` faellt immer weg
- * (CR-GC-853).
+ * `workOrderIsSilent`) und nicht hier — hier wird nur angewandt.
  */
 function dropSilentAdvisories<T extends object>(result: T): T {
   const r = result as T & {
-    fitAdvisory?: FitAdvisory;
     steerAdvisory?: SteerAdvisory;
     workOrder?: WorkOrder;
     confidence?: number;
@@ -183,11 +181,6 @@ function dropSilentAdvisories<T extends object>(result: T): T {
   const out = { ...r };
   // CR-GC-590: `confidence` ist eine Konstante (0 oder 1) ohne einen einzigen Leser — weg.
   delete out.confidence;
-  // CR-GC-853: der ℝ⁶ steht nie im Ergebnis. Bis hier kam er nur mit Zielgewichten (CR-GC-590);
-  // die Gewichte sind zurueckgebaut, Option A des Auftraggebers: Kennzahlen finden, Constraints
-  // steuern. Eine schlechtere ℝ⁶-Kennzahl verletzt nichts, was der Autor will. Den Abstand zu den
-  // Regelschwellen traegt `steerAdvisory`; graph_suggest liest den ℝ⁶ direkt aus `mitBericht`.
-  delete out.fitAdvisory;
   if (out.steerAdvisory && steerAdvisoryIsSilent(out.steerAdvisory)) delete out.steerAdvisory;
   if (out.workOrder && workOrderIsSilent(out.workOrder)) delete out.workOrder;
   return out as T;
@@ -345,19 +338,18 @@ export function bindWriteTools(ctx: ToolContext) {
         // Cast: MCP transports deserialize commands as plain objects; harness.mutate()
         // validates internally via MutateCommandSchema.
         // CR-GC-778: die Berichte zum Zug rechnet diese Schicht aus dem Paar, das das Gate herausgibt.
-        // Das Architekturmass nur im Probelauf — beim echten Schreiben blockt, waehlt und rankt es
-        // nichts. CR-GC-790: ebenso `metricsAfter`, die geaenderten Zeilen der Kennzahlen danach —
+        // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
         // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
         const result = mitBericht(
           await harness.mutateWithStates(commands, { dryRun: input.dryRun }),
           harness.getMetricPolicy(),
-          { fit: input.dryRun },
+          { probe: input.dryRun },
         );
         if (input.dryRun) {
           // Der Gate-dryRun lässt den Applied-Zustand in-memory (CR-GC-234) —
           // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
           // Delta 0), dann die Working Copy restaurieren. Pure Messung, kein
-          // Einfluss auf tier/success (Muster fitAdvisory/CR-274).
+          // Einfluss auf tier/success (CR-GC-274).
           const steeringAfter = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
           await harness.loadGraph();
           const preview = { ...result, steeringDelta: computeSteeringDelta(steeringBefore!, steeringAfter) };

@@ -4690,7 +4690,7 @@
       ]
     },
     "tests/gate.urteilt-und-speichert.test.ts": {
-      "hash": "121072f15bc2a553",
+      "hash": "325433fc0ef905cf",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -5262,41 +5262,6 @@
         "src/kernel/workspace.ts",
         "src/surface/create-harness.ts",
         "src/surface/emit.ts",
-        "tests/helpers/store.ts",
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
-    "tests/harness.fit-advisory.test.ts": {
-      "hash": "77a997f43b964051",
-      "liest": [],
-      "laedt": [
-        "src/kernel/apply-commands.ts",
-        "src/kernel/build-stamp.ts",
-        "src/kernel/call-edges.ts",
-        "src/kernel/config.ts",
-        "src/kernel/conformance.ts",
-        "src/kernel/element-node.ts",
-        "src/kernel/element-slice.ts",
-        "src/kernel/export-marker.ts",
-        "src/kernel/export-pending-contract.ts",
-        "src/kernel/gate.ts",
-        "src/kernel/graph-store.ts",
-        "src/kernel/harness-import.ts",
-        "src/kernel/harness.ts",
-        "src/kernel/hooks.ts",
-        "src/kernel/lock-owner-contract.ts",
-        "src/kernel/measure/fit-advisory.ts",
-        "src/kernel/measure/test-selection.ts",
-        "src/kernel/measure/work-order.ts",
-        "src/kernel/measure/zug-bericht.ts",
-        "src/kernel/package-version.ts",
-        "src/kernel/schema-fingerprint-contract.ts",
-        "src/kernel/schema-guard.ts",
-        "src/kernel/snapshot-stamp.ts",
-        "src/kernel/source-roots.ts",
-        "src/kernel/store-lock.ts",
-        "src/kernel/store-rebuild-notice.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -9618,7 +9583,7 @@
       ]
     },
     "tests/mcp.suggest.test.ts": {
-      "hash": "c927764ce1e58e44",
+      "hash": "0502fe11fe376ef8",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -10357,7 +10322,7 @@
       ]
     },
     "tests/metrics.test.ts": {
-      "hash": "c0656a68a50753d3",
+      "hash": "17c19910a4b3be66",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -13979,7 +13944,7 @@
       ]
     },
     "tests/schema-parse-at-interface.test.ts": {
-      "hash": "9d39b599b90fed43",
+      "hash": "0ca0b20ec8ff1e31",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -14765,7 +14730,7 @@
       ]
     },
     "tests/skill-optimize-vorlage.test.ts": {
-      "hash": "450483fef74e636d",
+      "hash": "bdc4da6c98bb043d",
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
@@ -15791,7 +15756,7 @@
       ]
     },
     "tests/steering.convergence-witness.spike.test.ts": {
-      "hash": "1ddcf14cf4b3e6ea",
+      "hash": "62ae47ba5663de4b",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -15811,7 +15776,6 @@
         "src/kernel/harness.ts",
         "src/kernel/hooks.ts",
         "src/kernel/lock-owner-contract.ts",
-        "src/kernel/measure/fit-advisory.ts",
         "src/kernel/measure/test-selection.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
@@ -15829,94 +15793,6 @@
         "src/projections/verification-report.ts",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
-    "tests/steering.divergence-two-profiles.test.ts": {
-      "hash": "1ca782d8bdc47682",
-      "liest": [],
-      "laedt": [
-        "src/kernel/apply-commands.ts",
-        "src/kernel/build-stamp.ts",
-        "src/kernel/call-edges.ts",
-        "src/kernel/config.ts",
-        "src/kernel/conformance.ts",
-        "src/kernel/element-node.ts",
-        "src/kernel/element-slice.ts",
-        "src/kernel/evaluation.ts",
-        "src/kernel/export-marker.ts",
-        "src/kernel/export-pending-contract.ts",
-        "src/kernel/format-e-commands.ts",
-        "src/kernel/gate.ts",
-        "src/kernel/graph-store.ts",
-        "src/kernel/harness-import.ts",
-        "src/kernel/harness.ts",
-        "src/kernel/hooks.ts",
-        "src/kernel/lock-owner-contract.ts",
-        "src/kernel/measure/fit-advisory.ts",
-        "src/kernel/measure/focus-set.ts",
-        "src/kernel/measure/readiness.ts",
-        "src/kernel/measure/steering-snapshot.ts",
-        "src/kernel/measure/test-selection.ts",
-        "src/kernel/measure/work-order.ts",
-        "src/kernel/measure/working-set.ts",
-        "src/kernel/measure/zug-bericht.ts",
-        "src/kernel/merge.ts",
-        "src/kernel/package-version.ts",
-        "src/kernel/schema-fingerprint-contract.ts",
-        "src/kernel/schema-guard.ts",
-        "src/kernel/snapshot-stamp.ts",
-        "src/kernel/source-roots.ts",
-        "src/kernel/store-lock.ts",
-        "src/kernel/store-rebuild-notice.ts",
-        "src/kernel/tool-contract.ts",
-        "src/kernel/workspace.ts",
-        "src/loop/channel-rank.ts",
-        "src/loop/decisions.ts",
-        "src/loop/generate-klauseln.ts",
-        "src/loop/generate-step-core.ts",
-        "src/loop/generate.ts",
-        "src/loop/next-step.ts",
-        "src/loop/se-plan.ts",
-        "src/loop/stagnation.ts",
-        "src/loop/suggest.ts",
-        "src/loop/target-profile-contract.ts",
-        "src/loop/target-profile.ts",
-        "src/loop/task-artifact.ts",
-        "src/loop/umbau-ausloeser.ts",
-        "src/projections/authoring-example.ts",
-        "src/projections/export.ts",
-        "src/projections/exporter.ts",
-        "src/projections/graphcode.ts",
-        "src/projections/help-content.ts",
-        "src/projections/help.ts",
-        "src/projections/helpers.ts",
-        "src/projections/incose.ts",
-        "src/projections/metrics.ts",
-        "src/projections/panels.ts",
-        "src/projections/report.ts",
-        "src/projections/srs.ts",
-        "src/projections/testreport.ts",
-        "src/projections/tool-help.ts",
-        "src/projections/trajectory.ts",
-        "src/projections/verification-report.ts",
-        "src/projections/verlauf-cache.ts",
-        "src/projections/verlauf-repo.ts",
-        "src/projections/verlauf.ts",
-        "src/surface/audit-stats.ts",
-        "src/surface/audit.ts",
-        "src/surface/mcp-tools.ts",
-        "src/surface/mutate-answer.ts",
-        "src/surface/read.ts",
-        "src/surface/scaffold-templates.ts",
-        "src/surface/tool-context-contract.ts",
-        "src/surface/tool-context.ts",
-        "src/surface/wissensdatei.ts",
-        "src/surface/write.ts",
-        "tests/fixtures/divergence-graph.ts",
-        "tests/fixtures/steering-graphs.ts",
-        "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16143,6 +16019,94 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/steuerwert.gleich-nach-r6-entfernung.test.ts": {
+      "hash": "e9eb9164929e03c0",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/read.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
+        "tests/fixtures/perf-basis.graph.json",
+        "tests/fixtures/steering-graphs.ts",
+        "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/store-lock.test.ts": {
       "hash": "6d1a26ce915f4c6c",
       "liest": [],
@@ -16279,7 +16243,7 @@
       ]
     },
     "tests/suggest.add-node.test.ts": {
-      "hash": "b510498917ff6f13",
+      "hash": "ce39319bbfa94685",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -16367,7 +16331,7 @@
       ]
     },
     "tests/suggest.gleiche-vorschlaege.test.ts": {
-      "hash": "d441a92e65be4074",
+      "hash": "1f38a52153205668",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -16544,7 +16508,7 @@
       ]
     },
     "tests/suggest.ranks-the-delivered-edit.test.ts": {
-      "hash": "4673f018319f4768",
+      "hash": "11fa7667e53c9912",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -16731,7 +16695,7 @@
       ]
     },
     "tests/target-profile.test.ts": {
-      "hash": "580687d05cc265b8",
+      "hash": "6dfa6aecf114172d",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -20556,18 +20520,6 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertrag/SCHEMA-fit-advisory.vertrag.test.ts": {
-      "hash": "fba7b471e7f7b2cf",
-      "liest": [],
-      "laedt": [
-        "src/kernel/call-edges.ts",
-        "src/kernel/conformance.ts",
-        "src/kernel/measure/fit-advisory.ts",
-        "src/kernel/source-roots.ts",
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
     "tests/vertrag/SCHEMA-format-e.vertrag.test.ts": {
       "hash": "26d4dfc2164e3d3c",
       "liest": [],
@@ -21036,13 +20988,12 @@
       ]
     },
     "tests/vertrag/SCHEMA-metrics-answer.vertrag.test.ts": {
-      "hash": "c451d08478bff2a9",
+      "hash": "979e3a49efb462f5",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
-        "src/kernel/measure/fit-advisory.ts",
         "src/kernel/source-roots.ts",
         "src/projections/metrics.ts",
         "tests/setup/git-env.setup.ts",
@@ -21772,7 +21723,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts": {
-      "hash": "8e908e8e9d2c4acd",
+      "hash": "02b401114209528a",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -21799,7 +21750,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts": {
-      "hash": "188111a655ca6fb5",
+      "hash": "3b39b81bd3786996",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -22175,7 +22126,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts": {
-      "hash": "0e1daf0ebf9cdd34",
+      "hash": "847eb2b30b6198a4",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -22606,7 +22557,7 @@
       ]
     },
     "tests/work-order.test.ts": {
-      "hash": "3fe4fcc1f358ba43",
+      "hash": "76a58f66424269ea",
       "liest": [],
       "laedt": [
         ".git",

@@ -3,9 +3,8 @@
  * graph_suggest (CR-GC-273) + graph_generate (CR-GC-275).
  *
  * Dünnes MCP-Binding auf @sigloch/se-engine (aimpro-Fahrplan-Schritt 3):
- * gegeben eine Zielrichtung im ℝ⁶-Metrikraum, ranke die feuernden
- * Operator-Regeln nach Δm·t̂. Ausgeliefert wird die FUND-EBENE (Violation +
- * Richtung + Δm) — ein konkreter Edit nur, wenn ein rule-spezifisches
+ * ranke die feuernden Operator-Regeln nach dem Steuerwert. Ausgeliefert wird die FUND-EBENE (Violation +
+ * Richtung) — ein konkreter Edit nur, wenn ein rule-spezifisches
  * Fix-Template ihn deterministisch aus dem Elementtext herleitet (Spike-2:
  * kein generisch synthetisierter Edit war unverändert anwendbar).
  *
@@ -19,14 +18,14 @@
  * aus einem zweiten Pfad (`fix-templates`). Beide Zahlen im selben Objekt wichen
  * bis zum umgekehrten Vorzeichen voneinander ab, und die falsche stand im
  * Ranking-Feld. Hier wird deshalb umgerankt: wo ein Edit anwendbar ist, gehört
- * `score` DIESEM Edit — genommen aus dem Gate-Advisory, das ohnehin für den
+ * `score` DIESEM Edit — genommen aus dem Steuerwert des Gates, der ohnehin für den
  * dryRun anfällt (kein zweiter Messpfad).
  *
  * CR-SM-292 — **die Zahl selbst ist eine andere geworden.** Gerankt wird nicht mehr
  * `Δm · t̂` im 6-Metrik-Raum, sondern der CHEBYSHEV-Score über die messenden Regeln:
  * `score` einer anwendbaren Suggestion ist `verdict.steer.improvement`, also um wie viel
- * der schlimmste normierte Überschuss sinkt. `fitDelta` reist weiter mit und wird
- * berichtet, entscheidet aber nichts mehr. Gemessen an der CR-GC-430-Fixture: der alte
+ * der schlimmste normierte Überschuss sinkt. Das Δm im ℝ⁶ (`delta` je Suggestion und je Verdict) ist mit
+ * CR-GC-1045 entfernt: es entschied nichts mehr und hatte keinen Leser. Gemessen an der CR-GC-430-Fixture: der alte
  * ℝ⁶-Fahrer macht fünf Schritte statt zwei und räumt drei Verstöße mehr weg, landet aber
  * auf demselben Chebyshev-Score — die Extraschritte bewegen, was nicht der schlimmste
  * Überschuss ist. Genau dafür wurde umgestellt.
@@ -59,10 +58,6 @@ export const GraphSuggestInputSchema = z.object({
   // Chebyshev-Score ueber die Verstossmasse (CR-SM-292). Es gibt nichts mehr zu gewichten:
   // normiert wird gegen die Regelschwellen, und die stehen an den Regeln.
   k: z.number().int().positive().max(20).default(5).describe('Top-k Suggestions (Default 5).'),
-  layer: z
-    .enum(['all', 'arch'])
-    .default('arch')
-    .describe("Messebene für Δm: 'arch' = Architektur-Teilgraph (FUNC/FLOW/MOD/SCHEMA/ACTOR), 'all' = ganzer Graph."),
 });
 
 export const GraphGenerateInputSchema = z.object({
@@ -116,20 +111,8 @@ export const SuggestVerdictSchema = z.strictObject({
   success: z.boolean(),
   violations: z.array(z.strictObject({ ruleId: z.string(), severity: z.string(), message: z.string() })),
   /**
-   * Δm des Gate-Advisorys für genau diesen Edit — gemessen auf `advisoryLayer`
-   * des umgebenden Ergebnisses, NICHT auf der Ranking-Ebene (CR-GC-353/352).
-   * Vorher wurde die Zahl weggeworfen, sodass ein Treiber sie nur über einen
-   * eigenen `graph_mutate`-dryRun bekam — und dann ohne den Hinweis, dass sie
-   * von einer anderen Ebene stammt als sein Ranking.
-   *
-   * Seit CR-GC-431 ist das zugleich die QUELLE von `score`/`delta` einer
-   * anwendbaren Suggestion — eine Messung, nicht zwei.
-   */
-  fitDelta: z.array(z.number()),
-  /**
    * CR-GC-483: der Chebyshev-Score des Zuges am Gate — `improvement > 0` heisst, er hat die
-   * SCHLIMMSTE Stelle des Modells entschaerft. Das ist die Zahl, nach der gerankt wird;
-   * `fitDelta` steht daneben und wird nur noch berichtet.
+   * SCHLIMMSTE Stelle des Modells entschaerft. Das ist die Zahl, nach der gerankt wird.
    */
   steer: SteerAdvisory.optional(),
 });
@@ -139,21 +122,25 @@ export type SuggestVerdict = z.infer<typeof SuggestVerdictSchema>;
  * Eine gerankte Suggestion (CR-GC-431).
  *
  * `applicable: true` heißt: ein Template-Edit liegt bei UND das Gate hat ihn im
- * dryRun durchgelassen — dann messen `score`/`delta` GENAU DIESEN Edit (Quelle:
- * `verdict.fitDelta`, das Gate-Advisory auf `advisoryLayer`).
+ * dryRun durchgelassen — dann misst `score` GENAU DIESEN Edit (Quelle:
+ * `verdict.steer`).
  *
  * `applicable: false` heißt: es gibt nichts anzuwenden — entweder Fund-Ebene
  * ohne Template-Edit, oder das Gate hat den Edit abgelehnt (`verdict.success:
- * false`). Dann stammen `score`/`delta` aus der generischen Operator-Sonde
- * (`applyRule`) und beschreiben die Hebelwirkung des FUNDES, keinen Zug, den
+ * false`). Dann stammen `score` aus der generischen Operator-Sonde
+ * (`applyRule`) und beschreibt die Hebelwirkung des FUNDES, keinen Zug, den
  * jemand ausführen könnte. Solche Zeilen ranken nie über einer anwendbaren
- * Suggestion mit positivem Δm.
+ * Suggestion mit positivem Score.
  */
-export const RankedSuggestionSchema = SuggestionSchema.extend({ applicable: z.boolean(), verdict: SuggestVerdictSchema.optional() });
+export const RankedSuggestionSchema = SuggestionSchema.omit({ delta: true }).extend({ applicable: z.boolean(), verdict: SuggestVerdictSchema.optional() });
 export type RankedSuggestion = z.infer<typeof RankedSuggestionSchema>;
 
-/** Messebene, auf der `harness.mutate()` sein `fitAdvisory` bildet (CR-GC-274). */
-const ADVISORY_LAYER = 'arch' as const;
+/**
+ * Die Ebene, auf der se-engine seine Sonde misst. Die Sonde rechnet ein Δm, das hier weggeworfen wird
+ * (CR-GC-1045); `score` und Reihenfolge hängen nicht an der Ebene. 'arch' bleibt, damit die Sonde nicht
+ * auf dem ganzen Graphen rechnet. Entfällt mit der Folge in se-engine (ITEM-2026-1772).
+ */
+const SONDEN_EBENE = 'arch' as const;
 
 /** Numerischer Schlupf: darunter ist ein Score „flach", keine Verbesserung. */
 const SCORE_EPS = 1e-12;
@@ -216,21 +203,6 @@ export function batchFor(edit: SuggestedEdit): MutateCommand[] {
 
 /** Die Antwort von graph_suggest (CR-GC-1020): der Handler parst sie, bevor sie den Prozess verlaesst. */
 export const GraphSuggestAnswerSchema = z.strictObject({
-  /** Messebene des RANKINGS (= Eingabe `layer`). */
-  layer: GraphSuggestInputSchema.shape.layer.unwrap(),
-  /**
-   * Messebene des GATE-ADVISORYS (`verdict.fitDelta`) — heute fest `'arch'`.
-   * Zwei Zahlen, zwei Ebenen: ohne diese Angabe konnte ein Treiber auf `'all'`
-   * ranken und ein Δ von 0 aus dem Advisory lesen, ohne dass irgendetwas den
-   * Widerspruch benannte. Seit CR-GC-431 ist das zugleich die Messebene von
-   * `score`/`delta` jeder ANWENDBAREN Suggestion.
-   */
-  advisoryLayer: z.literal(ADVISORY_LAYER),
-  /**
-   * Gesetzt, sobald Ranking- und Advisory-Ebene auseinanderlaufen. Kein Fehler
-   * und keine Warnung im Log — ein Satz IM ERGEBNIS, weil genau dort gelesen wird.
-   */
-  layerMismatch: z.string().optional(),
   suggestions: z.array(RankedSuggestionSchema),
 });
 export type GraphSuggestResult = z.infer<typeof GraphSuggestAnswerSchema>;
@@ -260,17 +232,18 @@ export function bindSuggestTools(ctx: ToolPort) {
       // etwas zu tun haette. `.graphcode/target-profile.json` traegt seit CR-GC-861 nur noch die
       // Themen; `graph_generate` liest sie.
       // CR-GC-431: ALLE Kandidaten holen, nicht die Top-k der Sonde. Das k-Fenster
-      // wird erst NACH dem Umranken auf das Edit-Δm geschnitten — sonst fiele ein
+      // wird erst NACH dem Umranken auf den Score des Edits geschnitten — sonst fiele ein
       // gut bewerteter Edit heraus, weil die generische Sonde ihn niedrig rankte.
       // CR-GC-444 / CR-SM-286: die ND-Klammer ist entfallen. Der Konsolidierungs-Operator las
       // die ND-02-Matrix aus dem contracts-Modulzustand und durfte sie nicht aus einem fremden
       // Lauf erben; jetzt rechnet `contractSimilarity(og, …)` sie fuer GENAU diesen Graphen.
-      const suggestions = suggestEdits(og, { layer: input.layer });
+      // Das Δm der Sonde (`delta`) verlässt den Prozess nicht (CR-GC-1045).
+      const suggestions = suggestEdits(og, { layer: SONDEN_EBENE }).map(({ delta: _sonde, ...rest }) => rest);
 
       // dryRun-Preview der Template-Edits auf der Schreibkette (kein Interleaving
       // mit echten Writes). Alle Edits werden gegen DENSELBEN Stand beurteilt (`probeMany`):
       // die Probezüge schreiben nichts in die Arbeitskopie, es bleibt nichts liegen. CR-GC-1044:
-      // Regelbasis, ℝ⁶ und Steuerwert des Standes davor entstehen einmal je Aufruf, nicht je Edit.
+      // Regelbasis und Steuerwert des Standes davor entstehen einmal je Aufruf, nicht je Edit.
       const verdicts = await serializeToolWrite(async () => {
         const mitEdit = suggestions.filter((s) => s.edit);
         // Der Dry-Run urteilt über den VOLLSTÄNDIGEN Verbund (CR-GC-435/444).
@@ -284,13 +257,12 @@ export function bindSuggestTools(ctx: ToolPort) {
         const davor = stand ? messeDavor(stand, policy) : undefined;
         const urteile: SuggestVerdict[] = [];
         mitEdit.forEach((_s, i) => {
-          // CR-GC-778: Architekturmass und Steuerwert rechnet das Werkzeug aus dem Paar des Gates.
-          const res = mitBericht(outcomes[i], policy, { fit: true }, davor);
+          // CR-GC-778: den Steuerwert rechnet das Werkzeug aus dem Paar des Gates.
+          const res = mitBericht(outcomes[i], policy, { probe: true }, davor);
           urteile.push({
             tier: res.tier,
             success: res.success,
             violations: res.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
-            fitDelta: res.fitAdvisory?.delta ?? [],
             steer: res.steerAdvisory,
           });
         });
@@ -299,9 +271,9 @@ export function bindSuggestTools(ctx: ToolPort) {
       });
 
       // CR-GC-431 — die publizierte Zahl misst das, was ausgeliefert wird:
-      // Wo ein Template-Edit anwendbar ist, sind `score`/`delta` das Δm GENAU
-      // DIESES Edits (Quelle: das Gate-Advisory oben, kein zweiter Messpfad).
-      // Vorher rankte hier das Δm einer generischen Operator-Sonde, während im
+      // Wo ein Template-Edit anwendbar ist, ist `score` der Steuerwert GENAU
+      // DIESES Edits (Quelle: das Gate oben, kein zweiter Messpfad).
+      // Vorher rankte hier eine generische Operator-Sonde, während im
       // selben Objekt ein anderer Edit lag — bis hin zum umgekehrten Vorzeichen.
       const ranked: RankedSuggestion[] = suggestions.map((s, i) => {
         const verdict = verdicts[i];
@@ -313,14 +285,12 @@ export function bindSuggestTools(ctx: ToolPort) {
         }
         return {
           ...s,
-          // Δm bleibt die ABLESUNG des ausgelieferten Edits, nicht mehr der Sonde.
-          delta: verdict.fitDelta.length > 0 ? verdict.fitDelta : s.delta,
           score: verdict.steer.improvement,
           applicable: true,
           verdict,
         };
       });
-      // Anwendbares mit positivem Δm zuerst — sonst stünde ein Fund, den niemand
+      // Anwendbares mit positivem Score zuerst — sonst stünde ein Fund, den niemand
       // ausführen kann, weiter über einem Zug, den das Gate durchlässt. Innerhalb
       // beider Gruppen: Score absteigend, Tiebreak ruleId (deterministisch).
       // Tiebreak bis auf elementId: seit dem Konsolidierungs-Operator (CR-GC-444)
@@ -343,19 +313,6 @@ export function bindSuggestTools(ctx: ToolPort) {
       // zur naechsten Modellaenderung nennen sie graph_suggest nicht wieder.
       merkeSuggestAufruf(harness, ctx.graphVersion(), harness.evaluateRules());
       return GraphSuggestAnswerSchema.parse({
-        layer: input.layer,
-        advisoryLayer: ADVISORY_LAYER,
-        ...(input.layer !== ADVISORY_LAYER
-          ? {
-              layerMismatch:
-                `Ranking auf layer:'${input.layer}', Gate-Advisory (verdict.fitDelta) auf ` +
-                `layer:'${ADVISORY_LAYER}' — die beiden Zahlen sind NICHT vergleichbar. ` +
-                `Konkret: score/delta einer Suggestion mit applicable:true stammen aus dem ` +
-                `Advisory und messen auf layer:'${ADVISORY_LAYER}', die der Fund-Zeilen ` +
-                `(applicable:false) auf layer:'${input.layer}'. ` +
-                `Für eine Kette aus einer Ebene: layer:'${ADVISORY_LAYER}' ranken.`,
-            }
-          : {}),
         suggestions: ranked.slice(0, input.k),
       });
     },

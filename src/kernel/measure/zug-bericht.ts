@@ -1,7 +1,7 @@
 /**
  * zug-bericht.ts — die Berichte zu einem angenommenen Zug (CR-GC-778).
  *
- * Architekturmass, Steuerwert und Dateiliste rechnete bis hierher das Gate selbst, nach dem
+ * Steuerwert und Dateiliste rechnete bis hierher das Gate selbst, nach dem
  * Speichern, und haengte sie an seine Antwort. Das Gate urteilt und speichert; berichten ist
  * nicht sein Geschaeft, und es zog das Messwerk in den Kern zurueck. Jetzt gibt das Gate den
  * Stand davor und danach heraus, und wer berichten will, rechnet HIER aus diesem Paar — die
@@ -34,7 +34,7 @@ import {
   type MetricPolicy,
 } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../conformance.js';
-import { computeFitAdvisory, steerAdvisoryFrom, measure, measureSteer, FitAdvisory, SteerAdvisory, type SteerDavor } from './fit-advisory.js';
+import { steerAdvisoryFrom, measureSteer, SteerAdvisory, type SteerDavor } from './fit-advisory.js';
 import { congruenceWorkOrder, WorkOrder } from './work-order.js';
 
 const Kennungen = z.array(z.string());
@@ -91,8 +91,6 @@ export function computeMetricsAfter(before: Graph, after: Graph): MetricsAfter {
 
 /** Der Vertrag der Berichte — er quert die Grenze vom Messwerk zur Werkzeugschicht. */
 export const ZugBericht = z.object({
-  /** Nur im Probelauf: das Architekturmass blockt nicht, waehlt nicht und rankt nicht. */
-  fitAdvisory: FitAdvisory.optional(),
   steerAdvisory: SteerAdvisory,
   workOrder: WorkOrder,
   /**
@@ -114,30 +112,29 @@ export interface ZugStaende {
 }
 
 /**
- * Die Messwerte des Standes davor, die in jedem Bericht gebraucht werden (CR-GC-1044). Mehrere Züge
+ * Der Messwert des Standes davor, der in jedem Bericht gebraucht wird (CR-GC-1044). Mehrere Züge
  * über denselben Stand messen ihn einmal, nicht einmal je Zug.
  */
 export interface Davor {
   readonly graph: Graph;
-  readonly fit: number[];
   readonly steer: SteerDavor;
 }
 
 export function messeDavor(graph: Graph, policy: MetricPolicy): Davor {
-  return { graph, fit: measure(graph), steer: measureSteer(graph, policy) };
+  return { graph, steer: measureSteer(graph, policy) };
 }
 
 export function zugBericht(
   before: Graph,
   after: Graph,
   policy: MetricPolicy,
-  opts: { fit: boolean },
+  opts: { probe: boolean },
   davor: Davor = messeDavor(before, policy),
 ): ZugBericht | BerichtFehlt {
   try {
     const bericht: ZugBericht = {
-      // `fit` ist der Probelauf: beide Berichte haben nur dort einen Leser (CR-GC-778, CR-GC-790).
-      ...(opts.fit ? { fitAdvisory: computeFitAdvisory(before, after, davor.fit), metricsAfter: computeMetricsAfter(before, after) } : {}),
+      // `probe` ist der Probelauf: `metricsAfter` hat nur dort einen Leser (CR-GC-790).
+      ...(opts.probe ? { metricsAfter: computeMetricsAfter(before, after) } : {}),
       steerAdvisory: steerAdvisoryFrom(davor.steer, after, policy),
       workOrder: congruenceWorkOrder(before, after),
     };
@@ -154,7 +151,7 @@ export function zugBericht(
 export function mitBericht<R extends object>(
   outcome: { result: R; states: ZugStaende | null },
   policy: MetricPolicy,
-  opts: { fit: boolean },
+  opts: { probe: boolean },
   davor?: Davor,
 ): R & Partial<ZugBericht & BerichtFehlt> {
   if (!outcome.states) return outcome.result;

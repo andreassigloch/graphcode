@@ -360,10 +360,13 @@ describe('se:optimize Version 3: Quelle (b), Pruefung, Wahl (CR-GC-785)', () => 
   it('jedes Feld eines Vorschlags von graph_suggest, das der Skill nennt, traegt die Antwort', () => {
     const anwendbar = vorschlaege.find((s) => s.applicable === true && s.edit && s.verdict);
     expect(anwendbar, 'Praemisse: am Probemodell gibt es einen anwendbaren Vorschlag').toBeDefined();
-    for (const feld of ['ruleId', 'elementId', 'score', 'delta', 'applicable', 'edit', 'verdict']) {
+    for (const feld of ['ruleId', 'elementId', 'score', 'applicable', 'edit', 'verdict']) {
       expect(skill, feld).toContain(`\`${feld}\``);
       expect(anwendbar, feld).toHaveProperty(feld);
     }
+    // CR-GC-1045: das Δm je Dimension gibt es nicht mehr, weder in der Antwort noch im Skill.
+    expect(anwendbar).not.toHaveProperty('delta');
+    expect(skill).not.toContain('Δm');
     // Die Lesart von `score`: die Verbesserung des Steuerwerts aus dem Trockenlauf genau dieses Zugs.
     expect(skill).toMatch(/`score`[^\n]*Steuerwert/);
     const urteil = anwendbar!.verdict as { steer: { improvement: number } };

@@ -11,7 +11,6 @@
  * was bleibt, sind die Verträge selbst. Diese Suite prüft, dass sie die emittierte
  * Form annehmen und die kaputte abweisen:
  *   SCHEMA-generation-step  → `GenerationStep`
- *   SCHEMA-fit-advisory     → `FitAdvisory`
  *   SCHEMA-steering-delta   → `SteeringDelta`
  *
  * Echter Pfad für den Schritt: disk-Kuzu-Harness + echte Tool-Registry.
@@ -27,22 +26,11 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import { GenerationStep } from '../src/loop/generate.js';
-import { FitAdvisory } from '../src/kernel/measure/fit-advisory.js';
 import { SteeringDelta } from '../src/kernel/measure/steering-snapshot.js';
 
 // ---------------------------------------------------------------------------
-// SCHEMA-fit-advisory + SCHEMA-steering-delta — die Verträge am Verdict
+// SCHEMA-steering-delta — der Vertrag am Verdict
 // ---------------------------------------------------------------------------
-
-/** Ein fitAdvisory, wie `harness.mutate()` es emittiert. */
-const FIT = {
-  layer: 'arch' as const,
-  dimensions: ['a', 'b'],
-  before: [1, 1],
-  after: [1.5, 0.75],
-  delta: [0.5, -0.25],
-  regressions: ['b'],
-};
 
 /** Ein steeringDelta, wie der dryRun-Zweig von `graph_mutate` es emittiert. */
 const DELTA = {
@@ -50,23 +38,6 @@ const DELTA = {
   // CR-GC-757: Befunde je Stufe, `delta = before − after` (positiv = weniger Befunde).
   stages: { Anforderung: { before: 5, after: 3, delta: 2 }, Modul: { before: 1, after: 2, delta: -1 } },
 };
-
-describe('SCHEMA-fit-advisory ist ein geprüfter Vertrag (RC-04)', () => {
-  it('vertragstreues Advisory kommt als Daten durch', () => {
-    expect(FitAdvisory.parse(FIT)).toEqual(FIT);
-  });
-
-  it('ein Advisory mit falsch typisiertem delta ist KEINE Messung', () => {
-    // Genau die Antwort, die ein blanker Cast durchlässt: `delta` kein Zahlen-Array.
-    expect(FitAdvisory.safeParse({ ...FIT, delta: 'kaputt' }).success).toBe(false);
-  });
-
-  it('ein unvollständiges Advisory zählt nicht als Messung (Vertrag, nicht Teilform)', () => {
-    // `{delta}` allein ist keine FitAdvisory: layer/dimensions/before/after/
-    // regressions gehören zum Vertrag, das Gate liefert sie immer mit.
-    expect(FitAdvisory.safeParse({ delta: [9] }).success).toBe(false);
-  });
-});
 
 describe('SCHEMA-steering-delta ist ein geprüfter Vertrag (RC-04)', () => {
   it('vertragstreues Delta kommt als Daten durch — je Stufe, die es nennt', () => {

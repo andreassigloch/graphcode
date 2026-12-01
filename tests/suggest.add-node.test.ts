@@ -132,7 +132,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
     const rig = await makeRig(R32_FIXTURE);
     try {
       expect(has(rig, 'R-32', 'SCHEMA-order'), 'R-32 feuert am Fixture nicht').toBe(true);
-      const res = (await rig.tools.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
+      const res = (await rig.tools.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
       const s = res.suggestions.find((x) => x.ruleId === 'R-32' && x.elementId === 'SCHEMA-order');
       expect(s?.edit?.op).toBe('add-node');
       expect(
@@ -154,7 +154,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
     const rig = await makeRig(rd04Fixture());
     try {
       expect(has(rig, 'RD-04', 'FUNC-P'), 'RD-04 feuert am Fixture nicht').toBe(true);
-      const res = (await rig.tools.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
+      const res = (await rig.tools.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
       const s = res.suggestions.find((x) => x.ruleId === 'RD-04' && x.elementId === 'FUNC-P');
       expect(s?.edit?.op).toBe('add-node');
       expect(s?.edit?.retires?.length).toBeGreaterThan(0);
@@ -185,7 +185,7 @@ describe('CR-GC-696C: der angewandte add-node-Batch zaehlt als gelieferte Vorlag
     const rig = await makeRig(rd04Fixture());
     try {
       const { registry, ctx } = bindToolsWithContext(rig.harness);
-      const res = (await registry.graph_suggest.handler({ k: 20, layer: 'all' })) as GraphSuggestResult;
+      const res = (await registry.graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
       const s = res.suggestions.find((x) => x.ruleId === 'RD-04' && x.elementId === 'FUNC-P' && x.applicable);
       expect(s?.edit?.op).toBe('add-node');
       expect(s?.edit?.retires?.length).toBeGreaterThan(0);

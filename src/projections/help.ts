@@ -130,7 +130,7 @@ export function helpEntry(id: string): HelpEntry | undefined {
     return { id, kind: 'panel', title: id, plain: content.plain, se: content.se, prompt: content.prompt, source: 'authored' };
   }
 
-  // Metric dimension (CR-GC-458) — the six ℝ⁶ names `graph_metrics` reports. `plain` collapses
+  // Metric dimension (CR-GC-458) — the six ℝ⁶ names (METRIC_HELP). `plain` collapses
   // purpose+lever into one sentence for consumers that read only the two classic layers; `se`
   // names the formula. The one action that follows from understanding a dimension is writing a
   // constraint at an element (CR-GC-852: se:constraints, no weights since CR-GC-853).

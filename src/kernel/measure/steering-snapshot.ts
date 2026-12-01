@@ -8,7 +8,7 @@
  * frühere Inline-Sequenz in generate.ts ist hierher extrahiert.
  *
  * Reine Messung, deterministisch — beeinflusst weder tier noch success
- * (Muster fitAdvisory/CR-274: "die Metrik rankt, das Gate urteilt").
+ * (CR-GC-274: "die Metrik rankt, das Gate urteilt").
  *
  * @author andreas@siglochconsulting
  */

@@ -1,7 +1,7 @@
 /**
  * CR-GC-1044 — graph_suggest liefert nach dem Umbau dieselben Vorschläge in derselben Reihenfolge.
  *
- * Der Umbau rechnet den Stand vor dem Zug (Regelbasis des Gates, ℝ⁶ und Steuerwert davor) einmal
+ * Der Umbau rechnet den Stand vor dem Zug (Regelbasis des Gates und Steuerwert davor) einmal
  * je Aufruf statt einmal je Kandidat. Zwei Prüfungen halten das Ergebnis fest:
  *
  *   1. REIHENFOLGE — die Liste (Regel, Element, Edit) steht als Festwert hier. Er wurde vor dem
@@ -26,7 +26,7 @@ import { makeSteeringConfig } from './fixtures/steering-graphs.js';
 import { DIVERGENCE_FIXTURE } from './fixtures/divergence-graph.js';
 import { batchFor, type GraphSuggestResult } from '../src/loop/suggest.js';
 
-/** Vor dem Umbau am alten Code gemessen (k: 20, layer: 'arch'). */
+/** Vor dem Umbau am alten Code gemessen (k: 20). */
 const REIHENFOLGE_VOR_UMBAU: string[] = [
   'RD-04|SYS-triage|add-node:FUNC-triage-ebene-compose->FUNC-archive|true',
   'R-23|MOD-retention|add-trace:FUNC-notify-allocate->MOD-retention|true',
@@ -50,7 +50,7 @@ async function mitRig<T>(fn: (h: GraphCodeHarness, res: GraphSuggestResult) => P
   try {
     await harness.initialize();
     await harness.importGraph(DIVERGENCE_FIXTURE);
-    const res = (await bindToolsToHarness(harness).graph_suggest.handler({ k: 20, layer: 'arch' })) as GraphSuggestResult;
+    const res = (await bindToolsToHarness(harness).graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
     return await fn(harness, res);
   } finally {
     await harness.close();
@@ -70,13 +70,12 @@ describe('CR-GC-1044 graph_suggest: gleiche Vorschläge, gleiche Reihenfolge', (
       const mitEdit = res.suggestions.filter((s) => s.edit);
       expect(mitEdit.length).toBeGreaterThan(0);
       for (const s of mitEdit) {
-        const r = mitBericht(await h.mutateWithStates(batchFor(s.edit!), { dryRun: true }), h.getMetricPolicy(), { fit: true });
+        const r = mitBericht(await h.mutateWithStates(batchFor(s.edit!), { dryRun: true }), h.getMetricPolicy(), { probe: true });
         await h.loadGraph();
         expect(s.verdict).toEqual({
           tier: r.tier,
           success: r.success,
           violations: r.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
-          fitDelta: r.fitAdvisory?.delta ?? [],
           steer: r.steerAdvisory,
         });
       }

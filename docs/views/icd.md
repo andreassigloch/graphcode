@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 107 SCHEMA · 292 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 105 SCHEMA · 288 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -33,7 +33,6 @@
 | `SCHEMA-export-answer` | src/projections/export.ts#GraphExportAnswerSchema | n/a |
 | `SCHEMA-export-input` | src/projections/export.ts#GraphExportInputSchema | n/a |
 | `SCHEMA-export-pending` | src/kernel/export-pending-contract.ts#ExportPending | n/a |
-| `SCHEMA-fit-advisory` | src/kernel/measure/fit-advisory.ts#FitAdvisory | reviewed |
 | `SCHEMA-format-e` | packages/graph-api-core/src/format-e-door.ts#FormatEInputSchema | reviewed |
 | `SCHEMA-function-criticality` | packages/contracts/src/se/function-criticality.ts#FunctionCriticality | reviewed |
 | `SCHEMA-generate-input` | src/loop/suggest.ts#GraphGenerateInputSchema | n/a |
@@ -61,7 +60,6 @@
 | `SCHEMA-mcp-tool` | src/kernel/tool-contract.ts#MCPToolSchema | n/a |
 | `SCHEMA-mcp-tool-registry` | src/kernel/tool-contract.ts#MCPToolRegistrySchema | n/a |
 | `SCHEMA-metric-policy` | packages/contracts/src/se/policy.ts#MetricPolicySchema | n/a |
-| `SCHEMA-metric-vector` | packages/se-engine/src/metrics.ts#MetricVector | reviewed |
 | `SCHEMA-metrics-answer` | src/projections/metrics.ts#GraphMetricsAnswerSchema | reviewed |
 | `SCHEMA-metrics-input` | src/projections/metrics.ts#GraphMetricsInputSchema | n/a |
 | `SCHEMA-module-metrics` | packages/contracts/src/se/metric-rules.ts#ModuleMetrics | reviewed |
@@ -150,7 +148,6 @@
 | `FLOW-anleitung-se-vorbereitung` | `FUNC-se-vorbereitung` | `FUNC-agent-loop` |
 | `FLOW-anleitung-test` | `FUNC-test` | `FUNC-agent-loop` |
 | `FLOW-anleitung-test-ui` | `FUNC-test-ui` | `FUNC-agent-loop` |
-| `FLOW-arch-fitness` | `FUNC-arch-fitness` | `FUNC-fit-advisory` |
 | `FLOW-audit-entries` | `FUNC-audit-trail` | `FUNC-agent-loop` |
 | `FLOW-audit-entry` | `FUNC-graph-mutate-tool` | `FUNC-tool-context` |
 | `FLOW-audit-entry-merge` | `FUNC-graph-merge-tool` | `FUNC-tool-context` |
@@ -221,9 +218,6 @@
 | `FLOW-export-request-import-code` | `FUNC-import-code-verb` | `FUNC-graph-export-snapshot` |
 | `FLOW-export-write-slot` | `FUNC-graph-export-snapshot` | `FUNC-tool-context` |
 | `FLOW-fingerprint-request` | `FUNC-open-store` | `FUNC-schema-guard` |
-| `FLOW-fit-advisory` | `FUNC-fit-advisory` | `FUNC-zug-bericht` |
-| `FLOW-fit-anfrage` | `FUNC-zug-bericht` | `FUNC-fit-advisory` |
-| `FLOW-fitness-anfrage` | `FUNC-fit-advisory` | `FUNC-arch-fitness` |
 | `FLOW-formatE-artifact-agent` | `FUNC-agent-loop` | `FUNC-graph-mutate-tool` · `FUNC-host-proxy` |
 | `FLOW-formatE-artifact-read-tools` | `FUNC-read-tools` | `FUNC-agent-loop` |
 | `FLOW-formatE-tool` | `FUNC-graph-mutate-tool` | `FUNC-decode` |

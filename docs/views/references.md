@@ -73,7 +73,6 @@
 | `CR-GC-1009` | relation | `SCHEMA-cr-groups` |
 | `CR-GC-1009` | relation | `SCHEMA-eingangs-befund` |
 | `CR-GC-1009` | relation | `SCHEMA-export-pending` |
-| `CR-GC-1009` | relation | `SCHEMA-fit-advisory` |
 | `CR-GC-1009` | relation | `SCHEMA-generation-step` |
 | `CR-GC-1009` | relation | `SCHEMA-graph-delta` |
 | `CR-GC-1009` | relation | `SCHEMA-grenz-befund` |
@@ -138,7 +137,6 @@
 | `CR-GC-1019` | relation | `SCHEMA-completeness` |
 | `CR-GC-1019` | relation | `SCHEMA-impact-slice` |
 | `CR-GC-1019` | relation | `SCHEMA-mcp-tool` |
-| `CR-GC-1019` | relation | `SCHEMA-metric-vector` |
 | `CR-GC-1019` | relation | `SCHEMA-mutate-result` |
 | `CR-GC-1019` | relation | `SCHEMA-ontology-graph` |
 | `CR-GC-1019` | relation | `SCHEMA-rule-violation` |
@@ -206,6 +204,9 @@
 | `CR-GC-1041` | relation | `MOD-surface` |
 | `CR-GC-1041` | relation | `REQ-boot-stempel-prozessstart` |
 | `CR-GC-1041` | relation | `REQ-proxy-alter-code-keine-befoerderung` |
+| `CR-GC-1045` | relation | `FUNC-zug-bericht` |
+| `CR-GC-1045` | relation | `MOD-kernel-measure` |
+| `CR-GC-1045` | relation | `SCHEMA-metrics-answer` |
 | `CR-GC-105` | relation | `MOD-surface` |
 | `CR-GC-105` | relation | `MS-1-specification` |
 | `CR-GC-105` | relation | `REQ-impact-based-testing` |
@@ -729,7 +730,6 @@
 | `CR-GC-573` | relation | `FUNC-generation-step` |
 | `CR-GC-574` | relation | `UC-loop-closure` |
 | `CR-GC-575` | relation | `FUNC-generation-step` |
-| `CR-GC-576` | relation | `FUNC-fit-advisory` |
 | `CR-GC-576` | relation | `FUNC-graph-merge-tool` |
 | `CR-GC-576` | relation | `FUNC-graph-mutate-tool` |
 | `CR-GC-576` | relation | `FUNC-graph-reseed-tool` |
@@ -772,7 +772,6 @@
 | `CR-GC-590` | relation | `REQ-formatE-parity` |
 | `CR-GC-590` | relation | `REQ-single-write-door` |
 | `CR-GC-591` | relation | `FUNC-block-gate` |
-| `CR-GC-591` | relation | `FUNC-fit-advisory` |
 | `CR-GC-591` | relation | `FUNC-generation-step` |
 | `CR-GC-591` | relation | `FUNC-harness-cli` |
 | `CR-GC-591` | relation | `SCHEMA-steering-channel` |
@@ -1141,7 +1140,6 @@
 | `CR-GC-776` | relation | `MOD-loop` |
 | `CR-GC-777` | relation | `FUNC-generation-step` |
 | `CR-GC-777` | relation | `FUNC-graph-suggest` |
-| `CR-GC-778` | relation | `FUNC-fit-advisory` |
 | `CR-GC-778` | relation | `FUNC-mutate` |
 | `CR-GC-779` | relation | `REQ-gate-survives-rule-failure` |
 | `CR-GC-779` | relation | `REQ-loop-convergence-monitor` |
@@ -1458,7 +1456,6 @@
 | `CR-GC-852` | relation | `FUNC-se-vorbereitung` |
 | `CR-GC-852` | relation | `REQ-constraints-skill-vertrag` |
 | `CR-GC-852` | relation | `REQ-vorbereitung-reads-metrics` |
-| `CR-GC-853` | relation | `FUNC-fit-advisory` |
 | `CR-GC-853` | relation | `FUNC-generation-step` |
 | `CR-GC-853` | relation | `FUNC-graph-mutate-tool` |
 | `CR-GC-853` | relation | `FUNC-se-constraints` |
@@ -1721,7 +1718,6 @@
 | `CR-GC-952` | relation | `SCHEMA-skill-text` |
 | `CR-GC-953` | relation | `FUNC-graph-help` |
 | `CR-GC-954` | relation | `FUNC-verify-lane-code` |
-| `CR-GC-954` | relation | `REQ-advisory-vor-nach` |
 | `CR-GC-954` | relation | `REQ-audit-eintrag-code-stand` |
 | `CR-GC-954` | relation | `REQ-author-actor-kein-eigenes-teil` |
 | `CR-GC-954` | relation | `REQ-author-req-eine-uid-je-testdatei` |
@@ -1733,7 +1729,6 @@
 | `CR-GC-954` | relation | `REQ-elemente-nach-typ-und-suche` |
 | `CR-GC-954` | relation | `REQ-export-fasst-zusammen` |
 | `CR-GC-954` | relation | `REQ-export-fehler-kippt-nicht` |
-| `CR-GC-954` | relation | `REQ-fitness-sechs-dimensionen` |
 | `CR-GC-954` | relation | `REQ-hilfe-erklaert-token` |
 | `CR-GC-954` | relation | `REQ-import-meldet-unbewiesene-req` |
 | `CR-GC-954` | relation | `REQ-import-nur-ueber-mutate` |
@@ -1769,7 +1764,6 @@
 | `CR-GC-958` | relation | `SCHEMA-code-lane-plan` |
 | `CR-GC-958` | relation | `SCHEMA-cr-groups` |
 | `CR-GC-958` | relation | `SCHEMA-eingangs-befund` |
-| `CR-GC-958` | relation | `SCHEMA-fit-advisory` |
 | `CR-GC-958` | relation | `SCHEMA-generation-step` |
 | `CR-GC-958` | relation | `SCHEMA-grenz-befund` |
 | `CR-GC-958` | relation | `SCHEMA-impacted-tests` |
@@ -1846,17 +1840,14 @@
 | `CR-GC-981` | relation | `FUNC-vertragstest-verb` |
 | `CR-GC-981` | relation | `SCHEMA-function-criticality` |
 | `CR-GC-981` | relation | `SCHEMA-impact-slice` |
-| `CR-GC-981` | relation | `SCHEMA-metric-vector` |
 | `CR-GC-981` | relation | `SCHEMA-module-metrics` |
 | `CR-GC-981` | relation | `SCHEMA-ontology-graph` |
 | `CR-GC-981` | relation | `SCHEMA-rule-violation` |
 | `CR-GC-981` | relation | `SCHEMA-trajectory` |
 | `CR-GC-981` | relation | `SCHEMA-vertragstest-satz` |
 | `CR-GC-982` | relation | `FUNC-compute-steering-delta` |
-| `CR-GC-982` | relation | `FUNC-fit-advisory` |
 | `CR-GC-982` | relation | `FUNC-open-store` |
 | `CR-GC-982` | relation | `FUNC-zug-bericht` |
-| `CR-GC-982` | relation | `SCHEMA-fit-advisory` |
 | `CR-GC-982` | relation | `SCHEMA-steering-delta` |
 | `CR-GC-982` | relation | `SCHEMA-store-rebuild-notice` |
 | `CR-GC-982` | relation | `SCHEMA-zug-bericht` |
@@ -1929,11 +1920,9 @@
 | `FCHAIN-agent-query` | compose | `FUNC-read-tools` |
 | `FCHAIN-agent-query` | satisfy | `REQ-precise-context` |
 | `FCHAIN-apply-gate` | compose | `FUNC-agent-loop` |
-| `FCHAIN-apply-gate` | compose | `FUNC-arch-fitness` |
 | `FCHAIN-apply-gate` | compose | `FUNC-decode` |
 | `FCHAIN-apply-gate` | compose | `FUNC-emit-trajectory` |
 | `FCHAIN-apply-gate` | compose | `FUNC-evaluate-rules` |
-| `FCHAIN-apply-gate` | compose | `FUNC-fit-advisory` |
 | `FCHAIN-apply-gate` | compose | `FUNC-graph-mutate-tool` |
 | `FCHAIN-apply-gate` | compose | `FUNC-graph-store` |
 | `FCHAIN-apply-gate` | compose | `FUNC-mutate` |
@@ -2210,12 +2199,10 @@
 | `FCHAIN-snapshot-roundtrip` | compose | `FUNC-seed-from-json` |
 | `FCHAIN-snapshot-roundtrip` | satisfy | `REQ-graph-is-ssot` |
 | `FCHAIN-steering-loop` | compose | `FUNC-agent-loop` |
-| `FCHAIN-steering-loop` | compose | `FUNC-arch-fitness` |
 | `FCHAIN-steering-loop` | compose | `FUNC-compute-readiness` |
 | `FCHAIN-steering-loop` | compose | `FUNC-compute-steering-delta` |
 | `FCHAIN-steering-loop` | compose | `FUNC-decode` |
 | `FCHAIN-steering-loop` | compose | `FUNC-evaluate-rules` |
-| `FCHAIN-steering-loop` | compose | `FUNC-fit-advisory` |
 | `FCHAIN-steering-loop` | compose | `FUNC-generation-step` |
 | `FCHAIN-steering-loop` | compose | `FUNC-graph-generate-tool` |
 | `FCHAIN-steering-loop` | compose | `FUNC-graph-mutate-tool` |
@@ -2325,8 +2312,6 @@
 | `FLOW-anleitung-test` | relation | `SCHEMA-skill-text` |
 | `FLOW-anleitung-test-ui` | io | `FUNC-agent-loop` |
 | `FLOW-anleitung-test-ui` | relation | `SCHEMA-skill-text` |
-| `FLOW-arch-fitness` | io | `FUNC-fit-advisory` |
-| `FLOW-arch-fitness` | relation | `SCHEMA-metric-vector` |
 | `FLOW-audit-entries` | io | `FUNC-agent-loop` |
 | `FLOW-audit-entries` | relation | `SCHEMA-audit-record` |
 | `FLOW-audit-entry` | io | `FUNC-tool-context` |
@@ -2486,12 +2471,6 @@
 | `FLOW-export-write-slot` | relation | `SCHEMA-export-answer` |
 | `FLOW-fingerprint-request` | io | `FUNC-schema-guard` |
 | `FLOW-fingerprint-request` | relation | `SCHEMA-schema-fingerprint` |
-| `FLOW-fit-advisory` | io | `FUNC-zug-bericht` |
-| `FLOW-fit-advisory` | relation | `SCHEMA-fit-advisory` |
-| `FLOW-fit-anfrage` | io | `FUNC-fit-advisory` |
-| `FLOW-fit-anfrage` | relation | `SCHEMA-ontology-graph` |
-| `FLOW-fitness-anfrage` | io | `FUNC-arch-fitness` |
-| `FLOW-fitness-anfrage` | relation | `SCHEMA-ontology-graph` |
 | `FLOW-formatE-artifact-agent` | io | `FUNC-graph-mutate-tool` |
 | `FLOW-formatE-artifact-agent` | io | `FUNC-host-proxy` |
 | `FLOW-formatE-artifact-agent` | relation | `SCHEMA-format-e` |
@@ -2996,9 +2975,6 @@
 | `FUNC-apply-reseed` | io | `FLOW-marker-clear-reseed` |
 | `FUNC-apply-reseed` | io | `FLOW-reseeded-graph` |
 | `FUNC-apply-reseed` | satisfy | `REQ-reseed-ersetzt-store` |
-| `FUNC-arch-fitness` | allocate | `MOD-kernel-measure` |
-| `FUNC-arch-fitness` | io | `FLOW-arch-fitness` |
-| `FUNC-arch-fitness` | satisfy | `REQ-fitness-sechs-dimensionen` |
 | `FUNC-audit-stats` | allocate | `MOD-surface` |
 | `FUNC-audit-stats` | io | `FLOW-audit-report` |
 | `FUNC-audit-stats` | satisfy | `REQ-rule-calibration` |
@@ -3107,13 +3083,11 @@
 | `FUNC-block-live-dashboard` | compose | `FUNC-broadcast-diff` |
 | `FUNC-block-live-dashboard` | compose | `FUNC-emit-update-event` |
 | `FUNC-block-live-dashboard` | compose | `FUNC-serve-sse` |
-| `FUNC-block-messwerk` | compose | `FUNC-arch-fitness` |
 | `FUNC-block-messwerk` | compose | `FUNC-chain-metrics` |
 | `FUNC-block-messwerk` | compose | `FUNC-compute-readiness` |
 | `FUNC-block-messwerk` | compose | `FUNC-compute-steering-delta` |
 | `FUNC-block-messwerk` | compose | `FUNC-ein-adapter-je-akteur` |
 | `FUNC-block-messwerk` | compose | `FUNC-eingaenge-nur-aus` |
-| `FUNC-block-messwerk` | compose | `FUNC-fit-advisory` |
 | `FUNC-block-messwerk` | compose | `FUNC-function-criticality` |
 | `FUNC-block-messwerk` | compose | `FUNC-grenze-nur-mit-schema` |
 | `FUNC-block-messwerk` | compose | `FUNC-module-metrics` |
@@ -3260,10 +3234,6 @@
 | `FUNC-export-marker-clear` | allocate | `MOD-kernel` |
 | `FUNC-export-marker-clear` | io | `FLOW-export-cleared` |
 | `FUNC-export-marker-clear` | satisfy | `REQ-export-marke-loeschen` |
-| `FUNC-fit-advisory` | allocate | `MOD-kernel-measure` |
-| `FUNC-fit-advisory` | io | `FLOW-fit-advisory` |
-| `FUNC-fit-advisory` | io | `FLOW-fitness-anfrage` |
-| `FUNC-fit-advisory` | satisfy | `REQ-advisory-vor-nach` |
 | `FUNC-function-criticality` | allocate | `MOD-projections` |
 | `FUNC-function-criticality` | io | `FLOW-function-criticality` |
 | `FUNC-function-criticality` | satisfy | `REQ-kritikalitaet-je-func` |
@@ -3684,7 +3654,6 @@
 | `FUNC-vorschlag` | io | `FLOW-vorschlag` |
 | `FUNC-vorschlag` | satisfy | `REQ-recommend-next-step` |
 | `FUNC-zug-bericht` | allocate | `MOD-kernel-measure` |
-| `FUNC-zug-bericht` | io | `FLOW-fit-anfrage` |
 | `FUNC-zug-bericht` | io | `FLOW-zug-bericht` |
 | `FUNC-zug-bericht` | satisfy | `REQ-bericht-ist-kein-urteil` |
 | `FUNC-zug-bericht` | satisfy | `REQ-zug-zeigt-kennzahlen-danach` |
@@ -4085,9 +4054,6 @@
 | `TEST-export-graph-guard` | verify | `REQ-gate-only-writes` |
 | `TEST-export-graph-guard` | verify | `REQ-risk-partial-store-after-reseed` |
 | `TEST-first-step` | verify | `REQ-steering-from-metrics` |
-| `TEST-fit-advisory` | verify | `REQ-advisory-vor-nach` |
-| `TEST-fit-advisory` | verify | `REQ-quality-metric` |
-| `TEST-fit-advisory` | verify | `REQ-steering-from-metrics` |
 | `TEST-flow-contracts` | verify | `REQ-export-marke-setzen` |
 | `TEST-flow-contracts` | verify | `SCHEMA-export-pending` |
 | `TEST-fmea-reads-places` | verify | `REQ-fmea-checks-entry` |
@@ -4111,7 +4077,6 @@
 | `TEST-graph-integrity` | verify | `REQ-graph-integrity` |
 | `TEST-graph-is-ssot` | verify | `REQ-graph-is-ssot` |
 | `TEST-graph-metrics` | verify | `REQ-chain-metrics` |
-| `TEST-graph-metrics` | verify | `REQ-fitness-sechs-dimensionen` |
 | `TEST-graph-metrics` | verify | `REQ-kritikalitaet-je-func` |
 | `TEST-graph-metrics` | verify | `REQ-messstand-nachvollziehbar` |
 | `TEST-graph-metrics` | verify | `REQ-metrics-constraint-carriers` |
@@ -4315,7 +4280,6 @@
 | `TEST-schema-migration` | verify | `REQ-store-folgt-fingerabdruck` |
 | `TEST-schema-migration` | verify | `SCHEMA-schema-fingerprint` |
 | `TEST-schema-migration` | verify | `SCHEMA-store-rebuild-notice` |
-| `TEST-schema-parse-at-interface` | verify | `SCHEMA-fit-advisory` |
 | `TEST-schema-parse-at-interface` | verify | `SCHEMA-generation-step` |
 | `TEST-schema-parse-at-interface` | verify | `SCHEMA-steering-delta` |
 | `TEST-se-plan-groups` | verify | `REQ-cr-gruppen-rechnen` |
@@ -4478,7 +4442,6 @@
 | `TEST-vertrag-export-answer` | verify | `SCHEMA-export-answer` |
 | `TEST-vertrag-export-input` | verify | `SCHEMA-export-input` |
 | `TEST-vertrag-export-pending` | verify | `SCHEMA-export-pending` |
-| `TEST-vertrag-fit-advisory` | verify | `SCHEMA-fit-advisory` |
 | `TEST-vertrag-format-e` | verify | `SCHEMA-format-e` |
 | `TEST-vertrag-function-criticality` | verify | `SCHEMA-function-criticality` |
 | `TEST-vertrag-generate-input` | verify | `SCHEMA-generate-input` |
@@ -4506,7 +4469,6 @@
 | `TEST-vertrag-mcp-tool` | verify | `SCHEMA-mcp-tool` |
 | `TEST-vertrag-mcp-tool-registry` | verify | `SCHEMA-mcp-tool-registry` |
 | `TEST-vertrag-metric-policy` | verify | `SCHEMA-metric-policy` |
-| `TEST-vertrag-metric-vector` | verify | `SCHEMA-metric-vector` |
 | `TEST-vertrag-metrics-answer` | verify | `SCHEMA-metrics-answer` |
 | `TEST-vertrag-metrics-input` | verify | `SCHEMA-metrics-input` |
 | `TEST-vertrag-module-metrics` | verify | `SCHEMA-module-metrics` |

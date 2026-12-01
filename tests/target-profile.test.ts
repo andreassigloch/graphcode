@@ -141,12 +141,6 @@ describe('CR-GC-483/861: die Profildatei rankt nicht und traegt keine Zielmarke'
     expect(parsed).not.toHaveProperty('target');
     const res = (await tools.graph_suggest.handler(parsed)) as GraphSuggestResult;
     expect(res).not.toHaveProperty('target');
-    expect(res.advisoryLayer).toBe('arch');
-  });
-
-  it('graph_metrics traegt den Ist-Vektor, aber keine Zielmarke (CR-GC-861)', async () => {
-    const res = (await tools.graph_metrics.handler({})) as { fit: Record<string, unknown> };
-    expect(res.fit).toHaveProperty('metrics');
-    expect(res.fit).not.toHaveProperty('target');
+    expect(res).not.toHaveProperty('advisoryLayer');
   });
 });

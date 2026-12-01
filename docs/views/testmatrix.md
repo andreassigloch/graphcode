@@ -4,13 +4,12 @@
 
 # graphcode — Verification Cross-Reference Matrix (VCRM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 312 REQ rows. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 310 REQ rows. Deterministisch generiert.
 
 | REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |
 |---|---|---|---|
 | `REQ-abstraction` | ✓ | ⚠ nie gelaufen | `TEST-abstraction` |
 | `REQ-advisory-roundtrip-latency` | ✓ | ✓ passed | `TEST-advisory-roundtrip-latency` |
-| `REQ-advisory-vor-nach` | ✓ | ✓ passed | `TEST-fit-advisory` |
 | `REQ-agent-agnostic` | ✓ | ✓ passed | `TEST-agent-agnostic` |
 | `REQ-agent-loop-executes-skill` | ✓ | ⚠ 1/2 passed | `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` |
 | `REQ-analyse-artefakt-vor-stempel` | ✓ | ✓ passed | `TEST-task-analysen` |
@@ -76,7 +75,6 @@
 | `REQ-export-refuses-until-held-back-repaired` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
 | `REQ-fingerabdruck-bilden` | ✓ | ✓ passed | `TEST-schema-migration` |
 | `REQ-first-session-claims-store-lock` | ✓ | ✓ passed | `TEST-store-lock` |
-| `REQ-fitness-sechs-dimensionen` | ✓ | ✓ passed | `TEST-graph-metrics` |
 | `REQ-fmea-checks-entry` | ✓ | ✓ passed | `TEST-fmea-reads-places` |
 | `REQ-fmea-reads-places` | ✓ | ✓ passed | `TEST-fmea-reads-places` |
 | `REQ-formatE-diff-dialect` | ✓ | ✓ passed | `TEST-edge-only-batch` · `TEST-formate-name` · `TEST-roundtrip` |
@@ -184,7 +182,7 @@
 | `REQ-proxy-alter-code-keine-befoerderung` | ✓ | ✓ passed | `TEST-host-shim` |
 | `REQ-proxy-reicht-an-host` | ✓ | ✓ passed | `TEST-host-shim` |
 | `REQ-published-counts-match-code` | ✓ | ✓ passed | `TEST-claude-md-toolsearch` · `TEST-published-counts-match-code` · `TEST-skill-kinds-werte` · `TEST-skill-rule-ids` |
-| `REQ-quality-metric` | ✓ | ⚠ 3/4 passed | `TEST-code-quality` · `TEST-fit-advisory` · `TEST-graph-metrics` · `TEST-retro-kpi` |
+| `REQ-quality-metric` | ✓ | ⚠ 2/3 passed | `TEST-code-quality` · `TEST-graph-metrics` · `TEST-retro-kpi` |
 | `REQ-query-precision` | ✓ | ✓ passed | `TEST-impact-subgraph` · `TEST-read-format-param` |
 | `REQ-readiness-completeness` | ✓ | ✓ passed | `TEST-readiness-completeness` |
 | `REQ-readiness-model` | ✓ | ✓ passed | `TEST-readiness-model` · `TEST-views-auditor` |
@@ -266,7 +264,7 @@
 | `REQ-status-sammeln` | ✓ | ✓ passed | `TEST-status-verb` |
 | `REQ-stdio-fuehrt-im-repo-aus` | ✓ | ✓ passed | `TEST-mcp-stdio-server` |
 | `REQ-steering-delta-in-answer-tested` | ✓ | ⚠ nie gelaufen | `TEST-steering-delta-in-answer` |
-| `REQ-steering-from-metrics` | ✓ | ✓ passed | `TEST-artifact-coupling` · `TEST-first-step` · `TEST-fit-advisory` |
+| `REQ-steering-from-metrics` | ✓ | ✓ passed | `TEST-artifact-coupling` · `TEST-first-step` |
 | `REQ-steering-post` | ✓ | ✓ passed | `TEST-single-measurement-path` |
 | `REQ-steering-pre` | ✓ | ✓ passed | `TEST-single-measurement-path` |
 | `REQ-steering-promise-one-owner` | ✓ | ⚠ nie gelaufen | `TEST-steering-promise-one-owner` |
@@ -321,8 +319,8 @@
 | `REQ-zug-zeigt-kennzahlen-danach` | ✓ | ✓ passed | `TEST-zug-kennzahlen-danach` |
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
-Coverage: 312/312 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 273/312 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Coverage: 310/310 REQ mit verify-Kante (100%) · 0 offen (R-01).
+Belegt: 271/310 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 
@@ -384,7 +382,6 @@ Belegt: 273/312 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-agent-loop` → `FUNC-test-ingest` | `FLOW-test-ingest-call-agent` | `FCHAIN-test-ingest` | `TEST-lane-reports-change` · `TEST-test-result-withdrawn-on-change` | integration | passed |
 | `FUNC-agent-loop` → `FUNC-test-ui` | `FLOW-skill-request` | `FCHAIN-skill-help` | ⚠ keine Abdeckung |  |  |
 | `FUNC-apply-reseed` → `FUNC-seed-from-json` | `FLOW-reseeded-graph` | `FCHAIN-host-start` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-snapshot-roundtrip` | `TEST-deny-stale-read` · `TEST-export-graph-guard` · `TEST-graph-is-ssot` · `TEST-import-rejected-traces` · `TEST-path-containment` · `TEST-tool-list-change-announced` | integration, unit | passed |
-| `FUNC-arch-fitness` → `FUNC-fit-advisory` | `FLOW-arch-fitness` | `FCHAIN-apply-gate` · `FCHAIN-steering-loop` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | acceptance, e2e, integration, performance, unit | passed |
 | `FUNC-audit-stats` → `FUNC-agent-loop` | `FLOW-audit-report` | `FCHAIN-loop-closure` · `FCHAIN-skill-report` | `TEST-audit-trail-projection` · `TEST-prompt-provenance` | integration | passed |
 | `FUNC-audit-trail` → `FUNC-agent-loop` | `FLOW-audit-entries` | `FCHAIN-loop-closure` | `TEST-audit-trail-projection` · `TEST-prompt-provenance` | integration | passed |
 | `FUNC-author-actor` → `FUNC-agent-loop` | `FLOW-anleitung-author-actor` | `FCHAIN-skill-authoring` | `TEST-skill-moves-are-legal` |  |  |
@@ -445,8 +442,6 @@ Belegt: 273/312 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-export-markdown` → `FUNC-cr-groups` | `FLOW-cr-groups-request` | `FCHAIN-doc-export` | ⚠ keine Abdeckung |  |  |
 | `FUNC-export-markdown` → `FUNC-graph-export-snapshot` | `FLOW-markdown-text` | `FCHAIN-doc-export` · `FCHAIN-snapshot-freshness` | `TEST-auto-export` · `TEST-graph-time-travel` | integration | passed |
 | `FUNC-export-markdown` → `FUNC-render-verb` | `FLOW-markdown-text` | `FCHAIN-render-document` | ⚠ keine Abdeckung |  |  |
-| `FUNC-fit-advisory` → `FUNC-arch-fitness` | `FLOW-fitness-anfrage` | `FCHAIN-apply-gate` · `FCHAIN-steering-loop` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | acceptance, e2e, integration, performance, unit | passed |
-| `FUNC-fit-advisory` → `FUNC-zug-bericht` | `FLOW-fit-advisory` | `FCHAIN-apply-gate` · `FCHAIN-steering-loop` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | acceptance, e2e, integration, performance, unit | passed |
 | `FUNC-function-criticality` → `FUNC-graph-metrics` | `FLOW-function-criticality` | `FCHAIN-dashboard-metrics` · `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |
 | `FUNC-generation-step` → `FUNC-graph-generate-tool` | `FLOW-next-step-advice` | `FCHAIN-dashboard-metrics` · `FCHAIN-generation-states` · `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
 | `FUNC-generation-step` → `FUNC-take-steering-snapshot` | `FLOW-snapshot-request` | `FCHAIN-dashboard-metrics` · `FCHAIN-generation-states` · `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
@@ -666,8 +661,7 @@ Belegt: 273/312 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-verify-lane-full` → `FUNC-plan-code-lane` | `FLOW-plan-request-full` | `FCHAIN-verify-lane-full` | ⚠ keine Abdeckung |  |  |
 | `FUNC-vertragstest-verb` → `FUNC-erzeuge-vertragstests` | `FLOW-vertragstest-satz` | `FCHAIN-contract-test-generation` | ⚠ keine Abdeckung |  |  |
 | `FUNC-vorschlag` → `FUNC-graph-mutate-tool` | `FLOW-vorschlag` | `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
-| `FUNC-zug-bericht` → `FUNC-fit-advisory` | `FLOW-fit-anfrage` | `FCHAIN-apply-gate` · `FCHAIN-steering-loop` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | acceptance, e2e, integration, performance, unit | passed |
 | `FUNC-zug-bericht` → `FUNC-graph-mutate-tool` | `FLOW-zug-bericht` | `FCHAIN-apply-gate` · `FCHAIN-steering-loop` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | acceptance, e2e, integration, performance, unit | passed |
 | `FUNC-zug-bericht` → `FUNC-graph-suggest` | `FLOW-zug-bericht` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 
-> 235/341 deklarierte FUNC↔FUNC-Verbindungen sind über die Kette TEST→REQ←FCHAIN→FUNC abgedeckt · 106 offen. Nur Paare mit gemeinsamer FCHAIN — Ko-Adjazenz an einer geteilten FLOW ist keine deklarierte Schnittstelle (CR-GC-315). Leeres level/Ergebnis = am TEST nicht gepflegt.
+> 231/337 deklarierte FUNC↔FUNC-Verbindungen sind über die Kette TEST→REQ←FCHAIN→FUNC abgedeckt · 106 offen. Nur Paare mit gemeinsamer FCHAIN — Ko-Adjazenz an einer geteilten FLOW ist keine deklarierte Schnittstelle (CR-GC-315). Leeres level/Ergebnis = am TEST nicht gepflegt.

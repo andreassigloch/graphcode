@@ -250,11 +250,9 @@ export const HELP_ELEMENT_STATES =
   'anywhere in the graph.';
 
 /**
- * One authored metric item (CR-GC-458). The six ℝ⁶ dimensions decide every
- * `graph_suggest` recommendation, sit in the target profile, ride along in every
- * gate verdict's fit-advisory, and since CR-GC-451 leave the host as a current-state
- * vector in `graph_metrics` — and until now the help catalogue did not know a single
- * one of them. `graph_help({ token: 'coherence' })` answered `unknown token`, so any
+ * One authored metric item (CR-GC-458). The six ℝ⁶ dimensions (CR-GC-1045: no longer shown by
+ * `graph_metrics`, `graph_suggest` or the gate; only this help text remains) — until CR-GC-458 the
+ * help catalogue did not know a single one of them. `graph_help({ token: 'coherence' })` answered `unknown token`, so any
  * consumer wanting to explain them wrote its own text: the second source that is
  * deliberately avoided for rule text.
  *

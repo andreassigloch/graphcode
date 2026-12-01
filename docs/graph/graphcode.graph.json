@@ -5528,14 +5528,6 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-arch-fitness",
-      "type": "FLOW",
-      "name": "Architektur-Fitness (R^6)",
-      "description": "Sechs Topologiewerte ueber den ganzen Teilgraphen. Das einzige Signal der Schleife, das nicht aus dem Regelstrom stammt, und deshalb der Tiebreaker im Ranking.",
-      "status": "reviewed",
-      "sync": "sync"
-    },
-    {
       "id": "FLOW-audit-entries",
       "type": "FLOW",
       "name": "Audit-Einzelsaetze",
@@ -6088,28 +6080,6 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-fit-advisory",
-      "type": "FLOW",
-      "name": "Fit-Advisory (Richtung im Metrikraum)",
-      "description": "Richtung und Regressionen eines Kandidaten im R^6-Metrikraum. Reine Messung: rankt, urteilt nicht.",
-      "status": "reviewed",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-fit-anfrage",
-      "type": "FLOW",
-      "name": "Graphpaar (an das Architekturmass)",
-      "description": "Das Graphpaar vorher und nachher, das mitBericht im Probelauf an das Architekturmass gibt. Beleg: src/loop/zug-bericht.ts.",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-fitness-anfrage",
-      "type": "FLOW",
-      "name": "Graphpaar (an die Messung)",
-      "description": "Das Graphpaar, das fitAdvisory an die Messung der Architektur gibt. Beleg: src/loop/fit-advisory.ts.",
-      "sync": "sync"
-    },
-    {
       "id": "FLOW-formatE-artifact-agent",
       "type": "FLOW",
       "name": "Format-E-Artefakt (Agent)",
@@ -6150,7 +6120,7 @@
       "id": "FLOW-gate-verdict",
       "type": "FLOW",
       "name": "Gate-Verdikt (Antwort im Aufruf)",
-      "description": "Das Urteil des Apply-Gates ueber eine angewendete oder probierte Mutation, als Antwort im Aufruf: success, tier, Violations, Confidence; beim Probelauf dazu fitAdvisory, steeringDelta und steerAdvisory. Erzeugt nur mutate. Abnehmer sind die Werkzeuge, die das Gate rufen (graph_mutate, graph_suggest, graph_test_ingest, replayBranchLog) und die Post-Apply-Hooks (Live-Ereignis, Auto-Export). Den Auftraggeber erreicht es nur ueber die Antwort von graph_mutate. Wer das Urteil spaeter aus dem Log liest, bezieht FLOW-audit-record. (CR-GC-501, CR-GC-823, CR-GC-840)",
+      "description": "Das Urteil des Apply-Gates ueber eine angewendete oder probierte Mutation, als Antwort im Aufruf: success, tier, Violations, Confidence; beim Probelauf dazu steeringDelta und steerAdvisory. Erzeugt nur mutate. Abnehmer sind die Werkzeuge, die das Gate rufen (graph_mutate, graph_suggest, graph_test_ingest, replayBranchLog) und die Post-Apply-Hooks (Live-Ereignis, Auto-Export). Den Auftraggeber erreicht es nur ueber die Antwort von graph_mutate. Wer das Urteil spaeter aus dem Log liest, bezieht FLOW-audit-record. (CR-GC-501, CR-GC-823, CR-GC-840, CR-GC-1045)",
       "status": "reviewed",
       "sync": "sync",
       "realRef": {
@@ -7610,19 +7580,6 @@
       }
     },
     {
-      "id": "FUNC-arch-fitness",
-      "type": "FUNC",
-      "name": "metrics(graph, layer arch)",
-      "description": "Misst die Architektur-Topologie als Vektor in R^6 — das einzige Signal der Schleife, das nicht aus dem Regelstrom stammt, und deshalb im Ranking der Tiebreaker. Fremdpaket @sigloch/se-engine, deshalb external. (Herkunft korrigiert CR-GC-453)",
-      "status": "done",
-      "external": true,
-      "realRef": {
-        "file": "packages/se-engine/src/metrics.ts",
-        "symbol": "metrics",
-        "lang": "ts"
-      }
-    },
-    {
       "id": "FUNC-audit-stats",
       "type": "FUNC",
       "name": "aggregateAuditEntries(entries)",
@@ -8121,18 +8078,6 @@
       "realRef": {
         "file": "src/kernel/export-marker.ts",
         "symbol": "clearExportPending",
-        "lang": "ts"
-      }
-    },
-    {
-      "id": "FUNC-fit-advisory",
-      "type": "FUNC",
-      "name": "computeFitAdvisory(before, after)",
-      "description": "Bewertet einen Kandidaten im R^6-Metrikraum vor und nach der probierten Mutation und liefert die Richtung als Advisory. Die Metrik rankt, das Gate urteilt.",
-      "status": "done",
-      "realRef": {
-        "file": "src/kernel/measure/fit-advisory.ts",
-        "symbol": "computeFitAdvisory",
         "lang": "ts"
       }
     },
@@ -9134,8 +9079,8 @@
     {
       "id": "MOD-kernel-measure",
       "type": "MOD",
-      "name": "measure — Messung: Readiness, Fit-Advisory, Testauswahl, Ähnlichkeit, Steuerungs-Snapshot",
-      "description": "Die Ebene im Kern, mit der das Gate urteilt: reine Funktionen Graph → Zahl (Readiness je Dimension und Phase, ℝ⁶-Fit-Advisory vorher/nachher, betroffene Tests je Change, ND-Ähnlichkeit, Steuerungs-Snapshot und -Delta). Kein I/O, kein Store-Zugriff, kein Transport — projections zeigt diese Zahlen an, besitzt sie nicht. Liegt unter src/kernel/measure/ (CR-GC-467 Entscheidung 1, Moves CR-GC-468–472); Sub-MOD statt sechstem Modul, weil die Antwort auf 'zu gross' eine Ebene ist (se:top-level).",
+      "name": "measure — Messung: Readiness, Testauswahl, Ähnlichkeit, Steuerungs-Snapshot",
+      "description": "Die Ebene im Kern, mit der das Gate urteilt: reine Funktionen Graph → Zahl (Readiness je Dimension und Phase, betroffene Tests je Change, ND-Ähnlichkeit, Steuerungs-Snapshot und -Delta, Steuerwert-Advisory). Kein I/O, kein Store-Zugriff, kein Transport — projections zeigt diese Zahlen an, besitzt sie nicht. Liegt unter src/kernel/measure/ (CR-GC-467 Entscheidung 1, Moves CR-GC-468–472); Sub-MOD statt sechstem Modul, weil die Antwort auf 'zu gross' eine Ebene ist (se:top-level). Fit-Advisory entfernt CR-GC-1045.",
       "path": "src/kernel/measure"
     },
     {
@@ -9255,15 +9200,6 @@
       "created_at": "2026-08-05T00:00:00.000Z",
       "kinds": [
         "non-functional"
-      ]
-    },
-    {
-      "id": "REQ-advisory-vor-nach",
-      "type": "REQ",
-      "name": "Fit-Advisory nennt Vektor vor",
-      "description": "Wenn ein Zug probiert wird, liefert computeFitAdvisory aus dem Graphen vor und nach dem Zug die sechs Dimensionen mit Vektor vorher, nachher, Delta und als regressions genau die Dimensionen mit Delta unter null; ein Zug ohne Wirkung auf die Topologie ergibt Delta null.",
-      "kinds": [
-        "functional"
       ]
     },
     {
@@ -9895,15 +9831,6 @@
       "type": "REQ",
       "name": "Erste Sitzung erwirbt den Store-Lock",
       "description": "Die erste Sitzung eines Repos erwirbt den Store-Lock atomar; ein zweiter Erwerb wird laut und mit Nennung des Besitzers abgewiesen.",
-      "kinds": [
-        "functional"
-      ]
-    },
-    {
-      "id": "REQ-fitness-sechs-dimensionen",
-      "type": "REQ",
-      "name": "Architektur-Fitness liefert sechs Dimensionen",
-      "description": "Wenn eine Fitness-Anfrage mit dem Ontologie-Graphen eingeht, liefert die Architektur-Fitness (metrics von se-engine, Ebene arch) den Vektor mit den sechs Dimensionen modifiability, faultTolerance, flowEfficiency, coherence, viability und scalability, je als endliche Zahl.",
       "kinds": [
         "functional"
       ]
@@ -12618,18 +12545,6 @@
       }
     },
     {
-      "id": "SCHEMA-fit-advisory",
-      "type": "SCHEMA",
-      "name": "FitAdvisory",
-      "description": "layer, dimensions, before, after, delta, regressions.",
-      "status": "reviewed",
-      "realRef": {
-        "file": "src/kernel/measure/fit-advisory.ts",
-        "symbol": "FitAdvisory",
-        "lang": "ts"
-      }
-    },
-    {
       "id": "SCHEMA-format-e",
       "type": "SCHEMA",
       "name": "Format-E",
@@ -12939,23 +12854,10 @@
       }
     },
     {
-      "id": "SCHEMA-metric-vector",
-      "type": "SCHEMA",
-      "name": "MetricVector",
-      "description": "Sechs Topologiedimensionen: modifiability, faultTolerance, flowEfficiency, coherence, viability, scalability. Aus @sigloch/se-engine, deshalb external. Der Befund RC-04 bleibt bewusst stehen: der Vektor wird im selben Prozess gerechnet und gelesen, je Messung neu. (Herkunft korrigiert CR-GC-453; CR-GC-413, CR-GC-1019)",
-      "status": "reviewed",
-      "external": true,
-      "realRef": {
-        "file": "packages/se-engine/src/metrics.ts",
-        "symbol": "MetricVector",
-        "lang": "ts"
-      }
-    },
-    {
       "id": "SCHEMA-metrics-answer",
       "type": "SCHEMA",
       "name": "graph_metrics-Antwort",
-      "description": "Die Antwort von graph_metrics als EIN Vertrag: modules nach ModuleMetrics, functions nach FunctionCriticality, chains und measurability nach ChainMetrics, riskCarriers nach RiskCarriers, scope nur auf Anfrage nach RequirementScope, constraintCarriers nur auf Anfrage nach ConstraintCarriers (reqId, carriers, by), policy nach MetricPolicySchema mit policySource, fit mit MetricVector (ohne Zielmarke seit CR-GC-861), graphVersion. Zusammengesetzt aus den Vertraegen der Bloecke, nicht nachgebaut; die Grundgesamtheiten MOD, FUNC und FCHAIN bleiben getrennte Bloecke. Der Handler parst seine Antwort vor der Rueckgabe. (CR-GC-821, CR-GC-857, CR-GC-861)",
+      "description": "Die Antwort von graph_metrics als EIN Vertrag: modules nach ModuleMetrics, functions nach FunctionCriticality, chains und measurability nach ChainMetrics, riskCarriers nach RiskCarriers, scope nur auf Anfrage nach RequirementScope, constraintCarriers nur auf Anfrage nach ConstraintCarriers (reqId, carriers, by), policy nach MetricPolicySchema mit policySource, graphVersion. Das Feld fit ist seit CR-GC-1045 entfernt. Zusammengesetzt aus den Vertraegen der Bloecke, nicht nachgebaut; die Grundgesamtheiten MOD, FUNC und FCHAIN bleiben getrennte Bloecke. Der Handler parst seine Antwort vor der Rueckgabe. (CR-GC-821, CR-GC-857, CR-GC-861, CR-GC-1045)",
       "status": "reviewed",
       "realRef": {
         "file": "src/projections/metrics.ts",
@@ -14235,21 +14137,6 @@
       "testRefs": [
         {
           "file": "tests/mcp.first-step.test.ts",
-          "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-01T13:51:49.795Z"
-        }
-      ]
-    },
-    {
-      "id": "TEST-fit-advisory",
-      "type": "TEST",
-      "name": "Delta-Advisory je Mutation",
-      "description": "Abnahme der Datei tests/harness.fit-advisory.test.ts: jede erfolgreiche Mutation traegt ein fitAdvisory mit Vorher, Nachher und Delta auf der Architektur-Ebene, auch im dryRun. Es ist eine Messung, kein Gate: tier und success bleiben davon unberuehrt.",
-      "testRefs": [
-        {
-          "file": "tests/harness.fit-advisory.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
@@ -15705,7 +15592,7 @@
       "id": "TEST-schema-parse-at-interface",
       "type": "TEST",
       "name": "Schema-Parse an der Schnittstelle",
-      "description": "Vertragstest SCHEMA-fit-advisory, SCHEMA-steering-delta (Ranking-Grenze executor-rank) und SCHEMA-generation-step (Registry-Grenze runExecutor): vertragstreue Antwort kommt als Daten durch, formfremde wird abgewiesen statt still gerankt. (CR-GC-413)",
+      "description": "Vertragstest SCHEMA-steering-delta (Ranking-Grenze executor-rank) und SCHEMA-generation-step (Registry-Grenze runExecutor): vertragstreue Antwort kommt als Daten durch, formfremde wird abgewiesen statt still gerankt. (CR-GC-413, CR-GC-1045)",
       "testRefs": [
         {
           "file": "tests/schema-parse-at-interface.test.ts",
@@ -16933,21 +16820,6 @@
       ]
     },
     {
-      "id": "TEST-vertrag-fit-advisory",
-      "type": "TEST",
-      "name": "Vertragstest FitAdvisory",
-      "description": "Vertragstest SCHEMA-fit-advisory, erzeugt aus dem Zod-Schema. (CR-GC-1009)",
-      "testRefs": [
-        {
-          "file": "tests/vertrag/SCHEMA-fit-advisory.vertrag.test.ts",
-          "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-01T13:51:49.795Z"
-        }
-      ]
-    },
-    {
       "id": "TEST-vertrag-format-e",
       "type": "TEST",
       "name": "Vertragstest Format-E-Eingabe",
@@ -17345,21 +17217,6 @@
       "testRefs": [
         {
           "file": "tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts",
-          "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-01T13:51:49.795Z"
-        }
-      ]
-    },
-    {
-      "id": "TEST-vertrag-metric-vector",
-      "type": "TEST",
-      "name": "Vertragstest Metrikvektor",
-      "description": "Vertragstest SCHEMA-metric-vector gegen das Paket @sigloch/se-engine: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)",
-      "testRefs": [
-        {
-          "file": "tests/vertrag/SCHEMA-metric-vector.vertrag.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
@@ -18761,11 +18618,6 @@
     },
     {
       "source": "CR-GC-1009",
-      "target": "SCHEMA-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-1009",
       "target": "SCHEMA-generation-step",
       "type": "relation"
     },
@@ -19104,11 +18956,6 @@
     {
       "source": "CR-GC-1019",
       "target": "SCHEMA-mcp-tool",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-1019",
-      "target": "SCHEMA-metric-vector",
       "type": "relation"
     },
     {
@@ -19480,6 +19327,21 @@
     {
       "source": "CR-GC-1041",
       "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1045",
+      "target": "FUNC-zug-bericht",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1045",
+      "target": "MOD-kernel-measure",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1045",
+      "target": "SCHEMA-metrics-answer",
       "type": "relation"
     },
     {
@@ -22380,11 +22242,6 @@
     },
     {
       "source": "CR-GC-576",
-      "target": "FUNC-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-576",
       "target": "FUNC-graph-merge-tool",
       "type": "relation"
     },
@@ -22591,11 +22448,6 @@
     {
       "source": "CR-GC-591",
       "target": "FUNC-block-gate",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-591",
-      "target": "FUNC-fit-advisory",
       "type": "relation"
     },
     {
@@ -24440,11 +24292,6 @@
     },
     {
       "source": "CR-GC-778",
-      "target": "FUNC-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-778",
       "target": "FUNC-mutate",
       "type": "relation"
     },
@@ -26025,11 +25872,6 @@
     },
     {
       "source": "CR-GC-853",
-      "target": "FUNC-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-853",
       "target": "FUNC-generation-step",
       "type": "relation"
     },
@@ -27340,11 +27182,6 @@
     },
     {
       "source": "CR-GC-954",
-      "target": "REQ-advisory-vor-nach",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-954",
       "target": "REQ-audit-eintrag-code-stand",
       "type": "relation"
     },
@@ -27396,11 +27233,6 @@
     {
       "source": "CR-GC-954",
       "target": "REQ-export-fehler-kippt-nicht",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-954",
-      "target": "REQ-fitness-sechs-dimensionen",
       "type": "relation"
     },
     {
@@ -27576,11 +27408,6 @@
     {
       "source": "CR-GC-958",
       "target": "SCHEMA-eingangs-befund",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-958",
-      "target": "SCHEMA-fit-advisory",
       "type": "relation"
     },
     {
@@ -27965,11 +27792,6 @@
     },
     {
       "source": "CR-GC-981",
-      "target": "SCHEMA-metric-vector",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-981",
       "target": "SCHEMA-module-metrics",
       "type": "relation"
     },
@@ -28000,22 +27822,12 @@
     },
     {
       "source": "CR-GC-982",
-      "target": "FUNC-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-982",
       "target": "FUNC-open-store",
       "type": "relation"
     },
     {
       "source": "CR-GC-982",
       "target": "FUNC-zug-bericht",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-982",
-      "target": "SCHEMA-fit-advisory",
       "type": "relation"
     },
     {
@@ -28386,11 +28198,6 @@
     },
     {
       "source": "FCHAIN-apply-gate",
-      "target": "FUNC-arch-fitness",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-apply-gate",
       "target": "FUNC-decode",
       "type": "compose"
     },
@@ -28407,12 +28214,6 @@
       "type": "compose",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
-    },
-    {
-      "source": "FCHAIN-apply-gate",
-      "target": "FUNC-fit-advisory",
-      "type": "compose",
-      "weight": "1"
     },
     {
       "source": "FCHAIN-apply-gate",
@@ -29813,12 +29614,6 @@
     },
     {
       "source": "FCHAIN-steering-loop",
-      "target": "FUNC-arch-fitness",
-      "type": "compose",
-      "weight": "1"
-    },
-    {
-      "source": "FCHAIN-steering-loop",
       "target": "FUNC-compute-readiness",
       "type": "compose"
     },
@@ -29835,11 +29630,6 @@
     {
       "source": "FCHAIN-steering-loop",
       "target": "FUNC-evaluate-rules",
-      "type": "compose"
-    },
-    {
-      "source": "FCHAIN-steering-loop",
-      "target": "FUNC-fit-advisory",
       "type": "compose"
     },
     {
@@ -30386,16 +30176,6 @@
     {
       "source": "FLOW-anleitung-test-ui",
       "target": "SCHEMA-skill-text",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-arch-fitness",
-      "target": "FUNC-fit-advisory",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-arch-fitness",
-      "target": "SCHEMA-metric-vector",
       "type": "relation"
     },
     {
@@ -31196,36 +30976,6 @@
     {
       "source": "FLOW-fingerprint-request",
       "target": "SCHEMA-schema-fingerprint",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-fit-advisory",
-      "target": "FUNC-zug-bericht",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-fit-advisory",
-      "target": "SCHEMA-fit-advisory",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-fit-anfrage",
-      "target": "FUNC-fit-advisory",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-fit-anfrage",
-      "target": "SCHEMA-ontology-graph",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-fitness-anfrage",
-      "target": "FUNC-arch-fitness",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-fitness-anfrage",
-      "target": "SCHEMA-ontology-graph",
       "type": "relation"
     },
     {
@@ -33764,21 +33514,6 @@
       "type": "satisfy"
     },
     {
-      "source": "FUNC-arch-fitness",
-      "target": "MOD-kernel-measure",
-      "type": "allocate"
-    },
-    {
-      "source": "FUNC-arch-fitness",
-      "target": "FLOW-arch-fitness",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-arch-fitness",
-      "target": "REQ-fitness-sechs-dimensionen",
-      "type": "satisfy"
-    },
-    {
       "source": "FUNC-audit-stats",
       "target": "MOD-surface",
       "type": "allocate"
@@ -34320,11 +34055,6 @@
     },
     {
       "source": "FUNC-block-messwerk",
-      "target": "FUNC-arch-fitness",
-      "type": "compose"
-    },
-    {
-      "source": "FUNC-block-messwerk",
       "target": "FUNC-chain-metrics",
       "type": "compose"
     },
@@ -34346,11 +34076,6 @@
     {
       "source": "FUNC-block-messwerk",
       "target": "FUNC-eingaenge-nur-aus",
-      "type": "compose"
-    },
-    {
-      "source": "FUNC-block-messwerk",
-      "target": "FUNC-fit-advisory",
       "type": "compose"
     },
     {
@@ -35099,26 +34824,6 @@
     {
       "source": "FUNC-export-marker-clear",
       "target": "REQ-export-marke-loeschen",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-fit-advisory",
-      "target": "MOD-kernel-measure",
-      "type": "allocate"
-    },
-    {
-      "source": "FUNC-fit-advisory",
-      "target": "FLOW-fit-advisory",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-fit-advisory",
-      "target": "FLOW-fitness-anfrage",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-fit-advisory",
-      "target": "REQ-advisory-vor-nach",
       "type": "satisfy"
     },
     {
@@ -37238,11 +36943,6 @@
     },
     {
       "source": "FUNC-zug-bericht",
-      "target": "FLOW-fit-anfrage",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-zug-bericht",
       "target": "FLOW-zug-bericht",
       "type": "io"
     },
@@ -39347,21 +39047,6 @@
       "type": "verify"
     },
     {
-      "source": "TEST-fit-advisory",
-      "target": "REQ-advisory-vor-nach",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-fit-advisory",
-      "target": "REQ-quality-metric",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-fit-advisory",
-      "target": "REQ-steering-from-metrics",
-      "type": "verify"
-    },
-    {
       "source": "TEST-flow-contracts",
       "target": "REQ-export-marke-setzen",
       "type": "verify"
@@ -39478,11 +39163,6 @@
     {
       "source": "TEST-graph-metrics",
       "target": "REQ-chain-metrics",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-graph-metrics",
-      "target": "REQ-fitness-sechs-dimensionen",
       "type": "verify"
     },
     {
@@ -40552,11 +40232,6 @@
     },
     {
       "source": "TEST-schema-parse-at-interface",
-      "target": "SCHEMA-fit-advisory",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-schema-parse-at-interface",
       "target": "SCHEMA-generation-step",
       "type": "verify"
     },
@@ -41374,11 +41049,6 @@
       "type": "verify"
     },
     {
-      "source": "TEST-vertrag-fit-advisory",
-      "target": "SCHEMA-fit-advisory",
-      "type": "verify"
-    },
-    {
       "source": "TEST-vertrag-format-e",
       "target": "SCHEMA-format-e",
       "type": "verify"
@@ -41511,11 +41181,6 @@
     {
       "source": "TEST-vertrag-metric-policy",
       "target": "SCHEMA-metric-policy",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-vertrag-metric-vector",
-      "target": "SCHEMA-metric-vector",
       "type": "verify"
     },
     {
@@ -42384,5 +42049,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1676
+  "graphVersion": 1678
 }

@@ -32,10 +32,9 @@ export const BindingReportSchema = z.object({
 export type BindingReport = z.infer<typeof BindingReportSchema>;
 
 /**
- * Berichte zum Zug, wie sie ueber die Leitung gehen: `fitAdvisory` steht nie darin (CR-GC-853), ein Bericht,
- * der nichts meldet, fehlt (CR-GC-576), und `berichtFehlt` nennt einen Bericht, den die Messung nicht lieferte.
+ * Berichte zum Zug, wie sie ueber die Leitung gehen: ein Bericht, der nichts meldet, fehlt (CR-GC-576), und `berichtFehlt` nennt einen Bericht, den die Messung nicht lieferte.
  */
-const BerichteAufDerLeitung = ZugBericht.omit({ fitAdvisory: true }).partial().extend({ berichtFehlt: z.string().optional() });
+const BerichteAufDerLeitung = ZugBericht.partial().extend({ berichtFehlt: z.string().optional() });
 
 export const GraphMutateAnswerSchema = z.object({
   ...MutateResultSchema.omit({ violations: true, graphVersion: true }).shape,

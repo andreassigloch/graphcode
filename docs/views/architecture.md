@@ -13,7 +13,6 @@
 | `FUNC-aenderung-melden` | FUNC | Aenderung melden |
 | `FUNC-agent-loop` | FUNC | Agent-Ablaufsteuerung |
 | `FUNC-apply-reseed` | FUNC | applyReseed |
-| `FUNC-arch-fitness` | FUNC | metrics(graph, layer arch) |
 | `FUNC-audit-stats` | FUNC | aggregateAuditEntries(entries) |
 | `FUNC-audit-trail` | FUNC | projectAuditEntries(entries, opts) |
 | `FUNC-author-actor` | FUNC | Skill se:author-actor |
@@ -63,7 +62,6 @@
 | `FUNC-export-markdown` | FUNC | exportMarkdown(graph, view) |
 | `FUNC-export-marker` | FUNC | Drift-Marker setzen |
 | `FUNC-export-marker-clear` | FUNC | Drift-Marker loeschen |
-| `FUNC-fit-advisory` | FUNC | computeFitAdvisory(before, after) |
 | `FUNC-function-criticality` | FUNC | functionCriticality(graph) |
 | `FUNC-generation-step` | FUNC | generationStep |
 | `FUNC-goal-steerer` | FUNC | Führung |
@@ -153,7 +151,7 @@
 | `MOD-agent-surface` | MOD | agent-surface — Skill-Treiber |
 | `MOD-dev-scripts` | MOD | dev-scripts — Entwicklerskripte |
 | `MOD-kernel` | MOD | kernel — Store, Gate, Regeln, OpLog |
-| `MOD-kernel-measure` | MOD | measure — Messung: Readiness, Fit-Advisory, Testauswahl, Ähnlichkeit, Steuerungs-Snapshot |
+| `MOD-kernel-measure` | MOD | measure — Messung: Readiness, Testauswahl, Ähnlichkeit, Steuerungs-Snapshot |
 | `MOD-loop` | MOD | loop — Fokus |
 | `MOD-projections` | MOD | projections — Graph nach Artefakt |
 | `MOD-surface` | MOD | surface — MCP, CLI, Host-Socket, Viewer |
@@ -166,7 +164,6 @@
 | `FUNC-aenderung-melden` | `MOD-dev-scripts` |
 | `FUNC-agent-loop` | `MOD-agent-surface` |
 | `FUNC-apply-reseed` | `MOD-kernel` |
-| `FUNC-arch-fitness` | `MOD-kernel-measure` |
 | `FUNC-audit-stats` | `MOD-surface` |
 | `FUNC-audit-trail` | `MOD-surface` |
 | `FUNC-author-actor` | `MOD-agent-surface` |
@@ -216,7 +213,6 @@
 | `FUNC-export-markdown` | `MOD-projections` |
 | `FUNC-export-marker` | `MOD-kernel` |
 | `FUNC-export-marker-clear` | `MOD-kernel` |
-| `FUNC-fit-advisory` | `MOD-kernel-measure` |
 | `FUNC-function-criticality` | `MOD-projections` |
 | `FUNC-generation-step` | `MOD-loop` |
 | `FUNC-goal-steerer` | ⚠ nicht alloziert (R-22) |

@@ -41,10 +41,20 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben. Der Umfang kommt aus grep über Aufrufer und Tests (Stand 2026-12-01, Worktree ITEM-2026-1771).
 
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+Entfernt (Code):
+- `src/kernel/measure/fit-advisory.ts`: `FitAdvisory`, `archMetrics`, `measure`, `computeFitAdvisory`. Bleibt: `SteerAdvisory`, `steerAdvisoryIsSilent`, `SteerDavor`, `measureSteer`, `computeSteerAdvisory`, `steerAdvisoryFrom`. Der Dateiname bleibt, weil das Modell ihn bindet.
+- `src/kernel/measure/zug-bericht.ts`: Feld `fitAdvisory`, `Davor.fit`; Option `fit` heißt jetzt `probe` (steuert nur noch `metricsAfter`). Aufrufer: `src/surface/write.ts:351`, `src/loop/suggest.ts:288`, Tests.
+- `src/surface/write.ts`: `dropSilentAdvisories` löscht `fitAdvisory` nicht mehr; `src/surface/mutate-answer.ts`: `ZugBericht.omit({ fitAdvisory })` entfällt.
+- `src/loop/suggest.ts`: `verdict.fitDelta`, Feld `delta` je Suggestion (se-engine liefert es weiter; wird verworfen), Eingabe `layer`, Ausgabe `layer`, `advisoryLayer`, `layerMismatch` (alle drei beschrieben nur das Δm). Die Sonde in se-engine misst fest auf `arch` (`SONDEN_EBENE`).
+- `src/projections/metrics.ts`: `graph_metrics.fit`; `src/projections/tool-help.ts`: Texte zu `delta` und ℝ⁶.
+- `scripts/known-answer-set.mjs` (gelöscht); `scripts/model-test-set.json` neu gemessen.
 
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+Tests:
+- gelöscht: `harness.fit-advisory.test.ts`, `steering.divergence-two-profiles.test.ts` (Fahrer rankt nach `fitDelta`), `vertrag/SCHEMA-fit-advisory.vertrag.test.ts`.
+- umgestellt: `gate.urteilt-und-speichert`, `mcp.suggest`, `metrics`, `schema-parse-at-interface`, `skill-optimize-vorlage`, `steering.convergence-witness.spike`, `suggest.add-node`, `suggest.gleiche-vorschlaege`, `suggest.ranks-the-delivered-edit` (zweite Prüfung, Fahrer gegen ℝ⁶, entfällt), `target-profile`, `work-order`.
+- neu erzeugt (`graphcode vertragstest`): `SCHEMA-zug-bericht`, `SCHEMA-suggest-answer`, `SCHEMA-suggest-input`, `SCHEMA-metrics-answer`; `graphcode typbindung`.
+- neu: `steuerwert.gleich-nach-r6-entfernung.test.ts` (Festwert `steerAdvisory` je Vorschlag am Selbstmodell `tests/fixtures/perf-basis.graph.json`, vor dem Umbau gemessen).
+
+Nicht angefasst: `METRIC_HELP` (graph_help-Texte zu den sechs Dimensionen), `tests/helpers/witness.ts` und `arch.optimization-dry-run.spike.test.ts` (messen ℝ⁶ selbst über se-engine).

@@ -8,7 +8,7 @@
  *
  * KEIN Produktionscode — Messung + Klassifikator leben nur in
  * tests/helpers/witness.ts. Metriken ausschließlich über toOntologyGraph +
- * se-engine metrics (derselbe Mapper wie fitAdvisory/Snapshot, CR-GC-303/324).
+ * se-engine metrics (derselbe Mapper wie der Snapshot, CR-GC-303/324).
  *
  * Drei Sequenzen, alle durch das echte Apply-Gate (real disk Kuzu, no mocks):
  *   1. konvergent  — SSOT-Kopie, degradiert um 12 verify- + 4 satisfy-Kanten,
@@ -27,7 +27,6 @@ import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR, type Graph } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { computeFitAdvisory } from '../src/kernel/measure/fit-advisory.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { witnessSample, classifySequence, type WitnessSample } from './helpers/witness.js';
 
@@ -191,17 +190,15 @@ describe('CR-GC-407 Spike: Konvergenz-Zeuge (w·m(G) + Zustands-Archiv)', () => 
       states.push(freeze(harness));
     }
 
-    // Die Paar-Delta-Sicht (computeFitAdvisory, strikt before/after): JEDER
-    // Schritt hebt mindestens eine Dimension — der Kreis sieht schrittweise
-    // wie Fortschritt aus.
-    for (let i = 1; i < states.length; i++) {
-      const adv = computeFitAdvisory(states[i - 1], states[i]);
-      const positive = adv.dimensions.filter((_, q) => adv.delta[q] > 1e-9);
-      console.log(`[Sequenz 2 Zyklus] Schritt ${i} Paar-Δ:`, adv.delta.map((d) => +d.toFixed(4)), '→ hebt', positive);
-      expect(positive.length).toBeGreaterThan(0);
-    }
-
     const samples = states.map((g) => witnessSample(g));
+
+    // Die Paar-Delta-Sicht (strikt vorher/nachher, aus dem Messpfad des Spikes): JEDER Schritt hebt
+    // mindestens eine Dimension — der Kreis sieht schrittweise wie Fortschritt aus.
+    for (let k = 1; k < samples.length; k++) {
+      const delta = samples[k].vector.map((x, q) => x - samples[k - 1].vector[q]);
+      console.log(`[Sequenz 2 Zyklus] Schritt ${k} Paar-Δ:`, delta.map((d) => +d.toFixed(4)));
+      expect(delta.some((d) => d > 1e-9)).toBe(true);
+    }
     console.log('[Sequenz 2 Zyklus] Zeugen-Verlauf w·m:', samples.map((s) => +s.scalar.toFixed(6)));
 
     // NEGATIV-KONTROLLE (die Blindheit, die den Spike motiviert): ohne

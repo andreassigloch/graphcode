@@ -9,7 +9,7 @@
  * KONKRETE nächste Generierungs-Instruktion — welche Elemente, für welche
  * Eltern, wie viele Kandidaten, und das Gate-Protokoll (dryRun-Vergleich per
  * Verdict + steerAdvisory, gewählter Batch echt). Readiness-getrieben bis zur
- * Schwelle, dann Handoff auf die ℝ⁶-Optimierung (graph_suggest, Schritt 3).
+ * Schwelle, dann Handoff auf die Optimierung nach dem Steuerwert (graph_suggest, Schritt 3).
  *
  * Deterministischer Kern nach dem se-plan-Muster: DIESE Funktion ist die
  * testbare Zustandsmaschine (seed → expand → handoff); das Vorschlagen selbst

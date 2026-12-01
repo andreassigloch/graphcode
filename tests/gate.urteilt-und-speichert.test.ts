@@ -68,7 +68,6 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   it('die Antwort des Gates traegt keinen der drei Berichte mehr', async () => {
     const res = await harness.mutate(BRUECKE);
     expect(res.success).toBe(true);
-    expect(res).not.toHaveProperty('fitAdvisory');
     expect(res).not.toHaveProperty('steerAdvisory');
     expect(res).not.toHaveProperty('workOrder');
     // CR-GC-790: auch der vierte Bericht entsteht nicht im Gate.
@@ -104,25 +103,21 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
     expect(harness.getGraph().edges.length).toBe(FIXTURE.traces.length);
   });
 
-  it('der Bericht entsteht aus dem Paar: Steuerwert und Dateiliste immer, das Architekturmass nur auf Wunsch', async () => {
+  it('der Bericht entsteht aus dem Paar: Steuerwert und Dateiliste immer, die Kennzahlen danach nur im Probelauf', async () => {
     const outcome = await harness.mutateWithStates(BRUECKE);
-    const ohne = mitBericht(outcome, DEFAULT_METRIC_POLICY, { fit: false });
+    const ohne = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: false });
     expect(ohne).toHaveProperty('steerAdvisory');
     expect(ohne).toHaveProperty('workOrder');
     expect(ohne).not.toHaveProperty('metricsAfter');
-    expect(ohne).not.toHaveProperty('fitAdvisory');
-    const mit = mitBericht(outcome, DEFAULT_METRIC_POLICY, { fit: true });
-    const fit = mit.fitAdvisory;
-    if (!fit) throw new Error('mitBericht mit fit:true ohne fitAdvisory');
-    // CR-GC-790: mit dem Architekturmass kommen die Kennzahlen danach, beide nur im Probelauf.
+    const mit = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: true });
+    // CR-GC-790: die Kennzahlen danach kommen nur im Probelauf.
     expect(mit).toHaveProperty('metricsAfter');
-    // Die Brueckenkante verschmilzt zwei Komponenten → viability steigt.
-    expect(fit.delta[fit.dimensions.indexOf('viability')]).toBeGreaterThan(0);
+    expect(mit).toHaveProperty('steerAdvisory');
   });
 
   it('der Bericht traegt seinen Vertrag — ohne Dateiliste ist es keiner', async () => {
     const { states } = await harness.mutateWithStates(BRUECKE);
-    const bericht = zugBericht(states!.before, states!.after, DEFAULT_METRIC_POLICY, { fit: true });
+    const bericht = zugBericht(states!.before, states!.after, DEFAULT_METRIC_POLICY, { probe: true });
     expect(ZugBericht.parse(bericht)).toEqual(bericht);
     const { workOrder: _ohne, ...rest } = bericht as ZugBericht;
     expect(ZugBericht.safeParse(rest).success).toBe(false);
@@ -130,9 +125,8 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
 
   it('ein geblockter Zug bleibt ohne Bericht', async () => {
     const outcome = await harness.mutateWithStates(ILLEGAL);
-    const res = mitBericht(outcome, DEFAULT_METRIC_POLICY, { fit: true });
+    const res = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: true });
     expect(res).not.toHaveProperty('steerAdvisory');
-    expect(res).not.toHaveProperty('fitAdvisory');
     expect(res).not.toHaveProperty('workOrder');
   });
 
@@ -140,11 +134,11 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
     const outcome = await harness.mutateWithStates(BRUECKE);
     // Ein Stand, den keine Messung lesen kann: der Graph ohne Knotenliste.
     const kaputt = { ...outcome, states: { before: outcome.states!.before, after: { edges: [] } as unknown as Graph } };
-    const res = mitBericht(kaputt, DEFAULT_METRIC_POLICY, { fit: true }) as { success: boolean; berichtFehlt?: string };
+    const res = mitBericht(kaputt, DEFAULT_METRIC_POLICY, { probe: true }) as { success: boolean; berichtFehlt?: string };
     expect(res.success).toBe(true);
     expect(res.berichtFehlt).toMatch(/Bericht zum Zug nicht berechenbar/);
     expect(res).not.toHaveProperty('steerAdvisory');
     expect(harness.getGraph().edges.length).toBe(FIXTURE.traces.length + 1);
-    expect(zugBericht(outcome.states!.before, outcome.states!.after, DEFAULT_METRIC_POLICY, { fit: false })).not.toHaveProperty('berichtFehlt');
+    expect(zugBericht(outcome.states!.before, outcome.states!.after, DEFAULT_METRIC_POLICY, { probe: false })).not.toHaveProperty('berichtFehlt');
   });
 });

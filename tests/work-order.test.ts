@@ -112,7 +112,7 @@ describe('CR-GC-490: der Auftrag erreicht das Mutations-Ergebnis', () => {
           { op: 'add-edge', edge: { sourceId: 'FUNC-a', targetId: 'MOD-y', edgeType: 'allocate', attributes: {} } },
         ]),
         m.harness.getMetricPolicy(),
-        { fit: false },
+        { probe: false },
       ) as unknown as { success: boolean; tier: string; workOrder: { moves: FileMove[]; blind: unknown[] } };
 
       expect(res.success, 'der Zug selbst muss durchs Gate gehen').toBe(true);

@@ -23,8 +23,6 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
-import { computeFitAdvisory } from '../src/kernel/measure/fit-advisory.js';
-import { METRIC_DIMENSIONS, toArray } from '@sigloch/se-engine';
 import {
   DEFAULT_METRIC_POLICY,
   chainMetrics,
@@ -228,33 +226,10 @@ describe('TEST-graph-metrics: Kennzahlen je MOD, auch ohne Verstoss (CR-GC-326)'
     expect(res.graphVersion).toBeGreaterThanOrEqual(0);
   });
 
-  // CR-GC-451: der ℝ⁶-Ist-Vektor verlaesst den Host. Er wurde laengst gerechnet
-  // und entschied ueber jede graph_suggest-Empfehlung, kam aber an kein Tool —
-  // ein Dashboard konnte nur die Zielrichtung zeigen.
-  describe('fit — der Ist-Vektor auf der Architektur-Ebene (CR-GC-451)', () => {
-    it('liefert alle sechs Dimensionen, benannt und als Zahl', async () => {
-      const { fit } = await tools.graph_metrics.handler({});
-      expect(fit.layer).toBe('arch');
-      expect(Object.keys(fit.metrics).sort()).toEqual([...METRIC_DIMENSIONS].sort());
-      for (const d of METRIC_DIMENSIONS) expect(Number.isFinite(fit.metrics[d])).toBe(true);
-    });
-
-    it('ist DIESELBE Messung, gegen die graph_suggest sein Δm rechnet', async () => {
-      // Das ist der Kern des CR: nicht „ein Vektor mit passendem Schema", sondern
-      // GENAU der, auf dem das Ranking sitzt. Beweis ohne zweite Rechnung im Test:
-      // das Fit-Advisory einer Nullmutation (before === after) hat als `before`
-      // exakt den Vektor, den das Tool herausgibt.
-      const { fit } = await tools.graph_metrics.handler({});
-      const graph = harness.getGraph();
-      const advisory = computeFitAdvisory(graph, graph);
-      expect(advisory.before).toEqual(toArray(fit.metrics));
-      expect(advisory.delta.every((d) => d === 0)).toBe(true);
-    });
-
-    it('traegt keine Zielmarke — Gewichte und Zielwerte sind zurueckgebaut (CR-GC-861)', async () => {
-      const { fit } = await tools.graph_metrics.handler({});
-      expect(Object.keys(fit).sort()).toEqual(['layer', 'metrics']);
-    });
+  // CR-GC-1045: der ℝ⁶-Ist-Vektor (`fit`, CR-GC-451) ist entfernt. Er hatte keinen Leser.
+  it('traegt kein `fit` mehr', async () => {
+    const res = await tools.graph_metrics.handler({});
+    expect(res).not.toHaveProperty('fit');
   });
 });
 

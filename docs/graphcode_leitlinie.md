@@ -208,7 +208,6 @@ und was gleich bleiben muss; kein Code ohne `realRef`.
   Handlungsklassen (T-O2).
 - Jeder angewandte Optimierungszug hält die Schutzinvarianten und seine vorab festgelegte Prognose
   (T-O3).
-- Die Modellarchitektur-Kennzahl bewertet einen bestätigt guten Zug als Verbesserung (T-O4).
 - Umbauzüge (Verschieben, Verträge konsolidieren, parallele Pfade zusammenlegen) werden gefunden
   und verbessern messbar (T-O5, T-O6).
 - IRR und FMEA sind gelaufen, ihre Befunde stehen als REQ/TEST im Modell und als Prüffragen am
@@ -259,12 +258,11 @@ Am Ziel sind wir, wenn FUNC- und MOD-View ein vernünftiges Blackboxing zeigen, 
 ein Konstrukt wie moneyflow oder sirail strukturieren lässt und die resultierenden Datenströme ein
 Optimum an Verträgen haben.
 
-**DoD Ziel:** T-V1 bis T-V4, T-O4 und T-C1 sind an moneyflow **oder** sirail erfüllt, und alle
+**DoD Ziel:** T-V1 bis T-V4 und T-C1 sind an moneyflow **oder** sirail erfüllt, und alle
 Tests aus §9 stehen auf „bestanden" oder tragen eine benannte Ausnahme.
 
 **Offene Punkte auf dem Weg dorthin** (Stand 2026-10-15):
-- **Optimieren:** Keine Architektur-Kennzahl rankt bekannt bessere Zustände richtig (T-O4), und keine Rangfolge
-  aus Kennzahlen ordnet Umbauvorschläge (T-O3). Kettenkennzahlen, Antwortweg und Träger je Risiko sind Produktcode,
+- **Optimieren:** Keine Rangfolge aus Kennzahlen ordnet Umbauvorschläge (T-O3). Kettenkennzahlen, Antwortweg und Träger je Risiko sind Produktcode,
   Vorbereitung, Laufzeitanalyse und Optimierer sind Skills (T-O1, T-O2, T-O3, T-O8). Offen: synchrone Tiefe und
   Fehlerpfad-Tiefe, die Bewertung gegen Profil-NFR mit Diagnose, IRR und die Risiken als Prüffragen am Code (T-O7).
 - **Steuerung bei CR-Arbeit:** Sie wirkt bei Greenfield und über die Historie, nicht am Bestand (T-E1, T-C3).
@@ -385,7 +383,7 @@ Readiness trennt die Arme nicht.
 | **T-O1** Kettenkennzahlen | Lassen sich die acht Kennzahlen deterministisch richtig rechnen? | `graph_metrics` (`chains`, Rechnung in contracts); `scripts/kettenkennzahlen.mjs`, Referenzkette „Zahlung auslösen" | Referenzkette reproduziert; ≥ 90 % der Ketten auswertbar |
 | **T-O2** Profil auf der Kette | Wird jede profilierte FCHAIN bewertet und diagnostiziert? | NFR-REQ an FCHAIN; Antwortweg aus `graph_metrics` (`answerPath`, CR-SM-408); Skill `se-laufzeit` (CR-GC-783) | 100 % der profilierten FCHAINs bewertet; jede Verletzung mit treibendem Knoten |
 | **T-O3** Degradationsschutz | Hält ein Optimierungszug die Invarianten? | Skill `se:optimize` Version 3: Trockenlauf durchs Gate, Kennzahlen davor und danach (`metricsAfter`, CR-GC-785, CR-GC-790); Prognose im CR | jede REQ behält `satisfy`; Schwellen halten; Prognose erfüllt |
-| **T-O4** Vorzeichen der Architekturkennzahl | Rankt die Kennzahl bekannt bessere Zustände höher? | `scripts/known-answer-set.mjs`; graphanalyze `rig/moneyflow-struktur` | Known-Answer-Set richtig gerankt |
+| **T-O4** entfallen | Die Anzeige der sechs Architekturwerte (ℝ⁶) ist entfernt (CR-GC-1045, Entscheidung des Autors 2026-12-01); der Steuerwert (§3) bleibt | — | — |
 | **T-O5** Umbauzüge | Verbessert ein Umbauzug den Schnitt messbar? | `tests/arch.optimization-dry-run.spike.test.ts` | Modularität Q und Innenanteil steigen |
 | **T-O6** Parallele Pfade finden | Findet das System Duplikate zum Zusammenlegen? | Known-Answer-Spikes `spike-nd-known-answer`, `spike-engpass-known-answer` (privates Messarchiv) | ≥ 6 von 7 bekannten Paaren gefunden |
 | **T-O7** Inhaltliche Analysen | Sind IRR/FMEA gelaufen und in Modell und Code wirksam? | Skills `se-irr`, `se-fmea`; Prüfliste im Rig | jeder Befund als REQ/TEST oder benannte Ausnahme; Risiken als Prüffragen am Code |

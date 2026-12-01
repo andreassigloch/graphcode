@@ -1,6 +1,6 @@
 ---
 name: se:optimize
-version: 12
+version: 13
 description: Einen Umbauvorschlag proben und seinen Gesamt-Impact als Vorlage zeigen — Vorschläge aus einer Analyse (feste Form) und Vorschläge von graph_suggest, getrennt. Trockenlauf durchs Gate, Vorlage davor und danach, Wahl durch den Autor. Nach CDR, vor den Kettentests. Kein Auto-Apply; Anwenden und Nachmessen gehören dem CR des Umbaus.
 ---
 
@@ -28,7 +28,7 @@ Du rechnest keine Kennzahl: die Vorlage liest du aus `graph_metrics`, aus den Be
 | Quelle | Woher | Was ein Vorschlag trägt |
 |---|---|---|
 | **(a) Analyse** | der Abschnitt der Vorschläge im CR einer Analyse: „Architekturvorschläge" bei `se-fmea`, „Vorschläge" bei `se-laufzeit` | die feste Form `Zweck | Kette | Ort | Handlungsklasse | Prognose | Preis` |
-| **(b) Baumgüte** | `graph_suggest`, zur Güte von Modulbaum und Funktionsbaum | `ruleId`, `elementId`, `edit`, `score`, `delta`, `applicable`, `verdict` |
+| **(b) Baumgüte** | `graph_suggest`, zur Güte von Modulbaum und Funktionsbaum | `ruleId`, `elementId`, `edit`, `score`, `applicable`, `verdict` |
 
 Zeig sie in zwei Abschnitten. Es gibt keine gemeinsame Rangfolge und keinen Vergleich über die
 Quellen hinweg: ein Vorschlag aus (a) dient einer Anforderung an einer Kette, einer aus (b) dem
@@ -45,7 +45,7 @@ dem Autor vor der Probe: er ist deine Übersetzung, nicht Teil des Vorschlags.
 graph_suggest { "k": 5 }
 ```
 
-- `applicable: true`: `score` und `delta` messen genau den beigelegten `edit`. `score` ist die Verbesserung des Steuerwerts, die der Trockenlauf dieses Zugs ergab (`verdict.steer.improvement`); `delta` ist das Δm je Dimension und wird nur berichtet.
+- `applicable: true`: `score` misst genau den beigelegten `edit`: die Verbesserung des Steuerwerts, die der Trockenlauf dieses Zugs ergab (`verdict.steer.improvement`).
 - `applicable: false`: es gibt nichts anzuwenden, also auch nichts zu proben. Ein Fund ohne `edit`, oder das Gate hat den Zug abgelehnt (Grund in `verdict.violations`). `score` misst dann eine Sonde am Fund. Sag das dazu.
 - `score` kleiner oder gleich 0: der Zug entschärft die schlimmste Stelle nicht. Sag das dazu.
 - `edit.node` ist gesetzt (der Zug legt einen neuen Knoten samt Kanten an): sprich den Zug als **ein** Batch durchs Gate, nie Knoten und Kanten getrennt. Der Name des Knotens ist ein Platzhalter aus dem Befund; ersetze den Platzhalternamen vor der Probe durch den Namen, den der Autor wählt.
@@ -123,8 +123,7 @@ Der Trockenlauf schreibt nichts. Was sein Urteil trägt:
 | `workOrder` | `moves`: Dateien, die mit einer umgehängten Funktion wandern; `blind`: Funktionen ohne Bindung |
 | `metricsAfter` | die Zeilen von `graph_metrics`, die der Zug ändert oder neu anlegt, im Stand danach: `chains`, `modules`, `functions` und `riskCarriers` mit `risks` und `surface`. `removed` nennt je Liste die Kennungen der Zeilen, die entfallen. Leere Listen heißen: der Zug ändert keine Kennzahl |
 
-`steerAdvisory` und `workOrder` fehlen in der Antwort, wenn sie nichts melden. Das Δm je Dimension
-steht nicht in der Probe; es kommt nur aus `graph_suggest` als `delta` und wird nur berichtet.
+`steerAdvisory` und `workOrder` fehlen in der Antwort, wenn sie nichts melden.
 `metricsAfter` steht bei jedem Trockenlauf da, den das Gate durchlässt, auch leer. Fehlt es dort, nennt
 `berichtFehlt` den Grund, und die Spalte „danach" bleibt für diesen Vorschlag offen.
 
