@@ -1,6 +1,6 @@
 ---
 name: se-laufzeit
-version: 6
+version: 7
 description: Laufzeitanalyse einer Wirkkette — liest den Antwortweg (die Glieder, auf die die Antwort an den Akteur wartet) aus graph_metrics, nennt Befunde je Ort, fehlende Anforderungen an das Datenalter und Vorschläge mit Preis. Auf Stufe 8, nach se-vorbereitung. Setzt kein Merkmal, schätzt keine Zeit, wendet keinen Umbau an.
 ---
 
@@ -112,9 +112,9 @@ geteilten Funktion lädst du keinen weiteren Fluss auf, ohne das zu nennen.
 
 ## 5. Ergebnis: ein CR
 
-Schreib die Analyse als Text eines geschlossenen CR. Leg ihn so an: `aise item new --target <repo>
---body "<Zusammenfassung>" "Laufzeit: <Kette>"`, dann `aise dispatch prepare <ITEM> --lane graph`.
-aise vergibt die Nummer mit Repo-Präfix und legt `docs/cr/open/<CR-Kennung>-<slug>.md` samt CR-Knoten
+Schreib die Analyse als Text eines geschlossenen CR. Leg ihn so an: Text in eine Datei schreiben, dann
+`npx cr new --titel "Laufzeit: <Kette>" --text <Datei>`.
+cr vergibt die Nummer mit Repo-Präfix und legt `docs/cr/open/<CR-Kennung>-<slug>.md` samt CR-Knoten
 an; du wählst keine Nummer. Eine neue Analyse ist ein neuer CR. Abschnitte der Datei:
 
 1. Kette, Laufzeitanforderung, `graphVersion`
@@ -146,7 +146,7 @@ Nenne bei jedem `graph_mutate` dieses Skills `skill: "se-laufzeit"`; so zählt d
 
 Lies `violations` im Ergebnis; ein Fehler blockt den ganzen Batch. Dazu je eine `relation`-Kante vom
 CR-Knoten auf jede REQ, die dieser Lauf schrieb (`CR relation → REQ`; auf einen TEST nimmt das Gate
-keine Kante, er hängt an seiner REQ). Danach `aise cr close <CR-Kennung>`: es verschiebt die Datei
+keine Kante, er hängt an seiner REQ). Danach `npx cr close <CR-Kennung>`: es verschiebt die Datei
 nach `docs/cr/done/` und setzt den Status; du schreibst `status` nie. Ohne Wahl des Autors schreibst du nichts; die Lücke steht dann im CR unter „offen".
 
 ---

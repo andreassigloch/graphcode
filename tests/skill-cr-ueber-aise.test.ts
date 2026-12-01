@@ -1,10 +1,10 @@
 /**
  * TEST-skill-cr-ueber-aise
  *
- * CR-GC-938 — Skills lassen Nummer, Status und Kanten des CR von aise und vom Gate bestimmen.
+ * CR-GC-938 — Skills lassen Nummer, Status und Kanten des CR von cr und vom Gate bestimmen.
  *
  * Entschieden (FAQ cr-nummer-vergeben, cr-knoten-status, cr-relation-zieltypen, cr-commitref):
- * `aise dispatch prepare` vergibt die Nummer und legt den CR-Knoten an, `aise cr close` setzt den
+ * `npx cr new` vergibt die Nummer und legt den CR-Knoten an, `npx cr close` setzt den
  * Status, `relation` von CR geht nur auf Typen, die `TRACE_PATTERNS` kennt, `commitRef` gibt es nicht.
  * Die Zieltypen kommen aus `isValidTrace`, keine gepflegte Liste.
  *
@@ -57,11 +57,15 @@ describe('TEST-skill-cr-ueber-aise (CR-GC-938)', () => {
     expect(zeilen(/CR[^.\n]{0,120}`relation`[^.\n]{0,80}\b(TEST|FLOW)\b|`relation`-Kante auf jede REQ und jeden TEST/)).toEqual([]);
   });
 
-  it('zeigt den richtigen Weg: aise dispatch prepare und aise cr close', () => {
+  it('zeigt den richtigen Weg: npx cr new und npx cr close, ohne aise (CR-GC-1039)', () => {
     for (const n of ['se-conops.md', 'se-irr.md', 'se-trade.md', 'se-fmea.md', 'se-laufzeit.md', join('se', 'optimize.md')]) {
       const t = DATEIEN.find((d) => d.name === n)!.text;
-      expect(t, n).toMatch(/aise dispatch prepare/);
-      expect(t, n).toMatch(/aise cr close/);
+      expect(t, n).toMatch(/npx cr new/);
+      expect(t, n).toMatch(/npx cr close/);
     }
+  });
+
+  it('kein ausgelieferter Skill nennt das Werkzeug aise (CR-GC-1039)', () => {
+    expect(zeilen(/\baise\b/)).toEqual([]);
   });
 });

@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 8$/m);
+    expect(text).toMatch(/^version: 9$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -72,9 +72,9 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   });
 
   describe('Pflichten des Koordinators', () => {
-    it('weicht der Modellstand vom CR ab: aise dispatch prepare neu, vor dem Start', () => {
+    it('weicht der Modellstand vom CR ab: CR neu anlegen, vor dem Start', () => {
       expect(koordinator()).toMatch(/Modellstand/);
-      expect(koordinator()).toMatch(/aise dispatch prepare/);
+      expect(koordinator()).toMatch(/npx cr new/);
     });
     it('ein Agent je CR der Gruppe, im eigenen Arbeitsordner', () => {
       expect(koordinator()).toMatch(/ein Agent je CR/i);
@@ -85,7 +85,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/testRefs/);
       expect(koordinator()).toMatch(/roll(?:t|st)[^.\n]*aus/i);
       expect(koordinator()).toMatch(/Testlauf[^.\n]*Zielumgebung/);
-      expect(koordinator()).toMatch(/aise cr close/);
+      expect(koordinator()).toMatch(/npx cr close/);
     });
     it('eine Rückfrage des Umsetzers geht an se-cdr, nicht an den Auftraggeber', () => {
       expect(koordinator()).toMatch(/Rückfrage[^.\n]*se-cdr/);

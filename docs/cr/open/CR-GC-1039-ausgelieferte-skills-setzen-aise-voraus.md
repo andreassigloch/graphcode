@@ -31,6 +31,8 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie legen ausgelieferte Skills einen CR an und schließen ihn? | Sie rufen `npx cr new` und `npx cr close`. graphcode hängt dafür an `@sigloch/cr` (dependency `^0.1.0`) und trägt `docs/cr/config.json`. | Ein fremder Nutzer des npm-Pakets hat kein aise; `npx cr` liegt mit dem Paket vor. |
+| Was sagt se-bau zum Veröffentlichen? | Paket-neutral: nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Kein Befehl. | Der Release-Zug gehört zu aise, nicht zu graphcode. |
 
 ---
 
@@ -43,3 +45,9 @@ _(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
 - `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
 - `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+
+---
+
+## Abweichungen
+
+Mehr als 10 Dateien: 8 Skills, `package.json`, `package-lock.json`, `docs/cr/config.json`, 2 Tests (`skill-cr-ueber-aise`, `skill-bau`), dieser CR sowie die mitgestagten `docs/graph` und `docs/views`. Der Schnitt ist mechanisch (derselbe Ersatz in jedem Skill); ein Split ließe die Skills halb auf aise stehen und verletzte das Kriterium „kein Skill nennt aise“.

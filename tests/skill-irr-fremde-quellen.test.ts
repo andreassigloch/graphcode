@@ -45,7 +45,7 @@ describe('TEST-skill-irr-fremde-quellen (CR-GC-894)', () => {
   });
 
   it('liest das SCHEMA der Antwort-Fluesse und belegt es mit der Zaehlabfrage (CR-GC-925)', () => {
-    expect(skill).toMatch(/^version: 8$/m);
+    expect(skill).toMatch(/^version: 9$/m);
     expect(schritt).toMatch(/read the SCHEMA of its answer flow \(`sync`\)/);
     expect(schritt).toMatch(/back each field the SCHEMA names with the count of fields that carry a value/);
   });

@@ -1,6 +1,6 @@
 ---
 name: se-plan
-version: 16
+version: 17
 description: Generate the implementation/integration plan — order the build along the model's integration tree (leaves up), check the test concept is complete BEFORE cutting, cut CRs (≤10 files) whose content is the graph_context slice, enforce an io-integration test per CR, and write MS/CR/relation through the gate. Order and cut only; it asks nothing, writes no REQ or TEST and does not run the build
 ---
 
@@ -61,10 +61,10 @@ Each CR's deliverables **fall out of its subgraph** — do not write them by han
 - **a pinned dependency version as an explicit prerequisite** when the CR needs a shared package. A locally linked working copy (`npm link`) can false-green a CR against a dist nobody else has.
 
 ## 6. Write the plan — CR through the family path, edges through the gate
-- **CR:** `aise item new --target <repo> --body "<text>" "Bau: <title>"`, then `aise dispatch prepare <ITEM> --lane code --wurzel <carrier uids>`. aise mints the number, writes the CR file and the CR node. Never `add-node` a CR by hand.
-- **MS and edges** via `graph_mutate`: `+ MS-…`, `CR → MS` `relation`, `MS → MS` `relation [label:depends-on]`, the scope `relation`s. The CR node is open from `aise dispatch prepare` on (AF-05 reads it); `aise cr close` sets it done. You never write `status`.
+- **CR:** write the text to a file, then run `npx cr new --titel "Bau: <title>" --text <file> --wurzel <carrier uids>` (comma-separated). cr mints the number, writes the CR file and the CR node. Never `add-node` a CR by hand.
+- **MS and edges** via `graph_mutate`: `+ MS-…`, `CR → MS` `relation`, `MS → MS` `relation [label:depends-on]`, the scope `relation`s. The CR node is open from `npx cr new` on (AF-05 reads it); `npx cr close` sets it done. You never write `status`.
   Pass `skill: "se-plan"` on every `graph_mutate` call of this skill, so the audit counts the move under this skill.
-- Every aise call moves the `graphVersion` by one — re-read it before your batch, or the gate rejects the stale base.
+- Every `cr` call that writes the CR node moves the `graphVersion` by one — re-read it before your batch, or the gate rejects the stale base.
 - Inspect `violations`; the gate blocks a batch with a new error (R-18, R-01) — fix and re-apply. Never hand-edit the SSOT.
 
 ## 7. The CR is a derived context-pack, not written scope

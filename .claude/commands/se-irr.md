@@ -1,6 +1,6 @@
 ---
 name: se-irr
-version: 8
+version: 9
 description: Assumption Review — detect unproven assumptions, ask which become requirements, write each chosen one as a REQ with its verifying TEST, record the review as a closed CR (CREATE, gate-only)
 ---
 
@@ -31,9 +31,9 @@ Pass `skill: "se-irr"` on every `graph_mutate` call of this skill, so the audit 
 
 ## 3. Record the review as a closed change request
 A review is a change to the model, and it is documented like one — one text, one node, edges to what it touched:
-1. **Text.** `aise item new --target <repo> --body "<text>" "<title>"`, then `aise dispatch prepare <ITEM> --lane graph`. aise mints the number with the repo prefix, writes `docs/cr/open/<CR id>-<slug>.md` and the CR node; you choose no number. Write into that file: it names the commit the review ran against (`git rev-parse --short HEAD`) and carries the whole list: `assumption | why it is load-bearing | evidence today | what would falsify it | decision (REQ id, or declined and why)`. It is the only prose record — a new review is a new CR, never an edit of an old one.
+1. **Text.** Write the text to a file, then run `npx cr new --titel "<title>" --text <file>`. cr mints the number with the repo prefix, writes `docs/cr/open/<CR id>-<slug>.md` and the CR node and prints `{"id","pfad"}`; you choose no number. Write into that file: it names the commit the review ran against (`git rev-parse --short HEAD`) and carries the whole list: `assumption | why it is load-bearing | evidence today | what would falsify it | decision (REQ id, or declined and why)`. It is the only prose record — a new review is a new CR, never an edit of an old one.
 2. **Model.** In the same `graph_mutate` batch as the requirements, add one `relation` edge from the CR node to every REQ this review wrote (`CR relation → REQ`).
-3. **Close.** `aise cr close <CR id>` moves the file to `docs/cr/done/` and sets the status on the node; you never write `status`.
+3. **Close.** `npx cr close <CR id>` moves the file to `docs/cr/done/` and sets the status on the node; you never write `status`.
 
 A closed CR documents; it orders no build. The function that satisfies a requirement comes with the next modelling move, and the build order is cut later by `se-plan`, as for everything else that is not built yet. A review in which nothing was chosen still gets its CR — the list and the declined decisions are the result.
 

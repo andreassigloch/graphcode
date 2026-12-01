@@ -127,7 +127,7 @@
 | `REQ-interface-change-escalation` | ✓ | ⚠ nie gelaufen | `TEST-interface-escalation` |
 | `REQ-interface-change-names-dependents` | ✓ | ⚠ nie gelaufen | `TEST-interface-change-names-dependents` |
 | `REQ-interface-schema` | ✓ | ✓ passed | `TEST-readiness-completeness` |
-| `REQ-irr-fremde-quellen` | ✓ | ✗ failed | `TEST-skill-irr-fremde-quellen` |
+| `REQ-irr-fremde-quellen` | ✓ | ✓ passed | `TEST-skill-irr-fremde-quellen` |
 | `REQ-kritikalitaet-je-func` | ✓ | ✓ passed | `TEST-graph-metrics` |
 | `REQ-lane-red-without-report` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-lane-reports-change` | ✓ | ✓ passed | `TEST-lane-reports-change` |
@@ -320,7 +320,7 @@
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
 Coverage: 310/310 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 271/310 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Belegt: 272/310 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 

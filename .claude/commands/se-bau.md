@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 8
+version: 9
 description: Bau eines CR in zwei Rollen — Koordinator (Hauptsitzung) startet je CR einen Agenten, schreibt das Modell allein und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -19,19 +19,19 @@ Wer die Hauptsitzung ist, liest **Koordinator**. Wer als Agent einen CR baut, li
 Die Hauptsitzung koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `skill: "se-bau"` auf.
 
 1. **Modellstand prüfen, vor dem Start.** Der CR nennt den Modellstand, bei dem er geschnitten wurde.
-   Steht das Modell jetzt woanders, laufe `aise dispatch prepare` neu und gib dem Agenten den neuen Text.
+   Steht das Modell jetzt woanders, lege den CR mit `npx cr new` neu an (neuer Schnitt, neuer Text) und gib dem Agenten den neuen Text.
    Beispiel: CR-INF-069 wurde bei Modellstand 154 geschnitten und ab Stand 324 gebaut.
 2. **Ein Agent je CR einer Gruppe, jeder in eigenem Arbeitsordner** (git worktree). Die Gruppen stehen in
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
 3. **Das Modell schreibst du allein**, nur im Haupt-Arbeitsordner: Kanten und `testRefs` über `graph_mutate`,
-   den Status über `aise cr close`. Agenten schreiben nichts davon.
-4. **Erst ausrollen, dann schließen:** Du rollst je CR nacheinander aus. `aise cr close` läuft erst nach
+   den Status über `npx cr close`. Agenten schreiben nichts davon.
+4. **Erst ausrollen, dann schließen:** Du rollst je CR nacheinander aus. `npx cr close` läuft erst nach
    dem Testlauf auf der Zielumgebung. Sechs CRs in immo-infra wurden ohne diesen Lauf geschlossen und nachgeholt.
-   `aise release publish` fährst du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug.
+   Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug.
 5. **Eine Rückfrage des Umsetzers geht an se-cdr zurück**, nicht an den Auftraggeber. Ein Umsetzer meldet
    eine Lücke; die Lücke ist ein Befund der Spezifikation. se-cdr stellt sie als Frage, se:author-req
-   schreibt die Antwort als REQ mit TEST. Danach läuft `aise dispatch prepare` neu (Punkt 1), und der
+   schreibt die Antwort als REQ mit TEST. Danach schneidest du den CR neu (Punkt 1), und der
    Umsetzer startet mit dem ergänzten Text. Im Lauf ohne Mensch (headless) beantwortet niemand die Frage:
    se:author-req schreibt sie als Annahme (REQ mit offenem Zielwert und TEST), und dein Abschlussbericht
    nennt jede Annahme.
