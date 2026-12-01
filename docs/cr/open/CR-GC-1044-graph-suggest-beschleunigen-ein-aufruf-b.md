@@ -34,10 +34,36 @@ Umbau: `Gate.basis()` und `Gate.probe()` (Regelbasis einmal, Arbeitskopie bleibt
 
 Akzeptanz: Gleichheit der Vorschläge ist durch `tests/suggest.gleiche-vorschlaege.test.ts` belegt (Reihenfolge als Festwert vor dem Umbau, Urteil je Edit gegen den unveränderten Weg von `graph_mutate`, Positivkontrolle rot gesehen). Die Grenze 1,0 s ist NICHT erreicht (4068 ms). Der größte Rest ist `suggestEdits` in `@sigloch/se-engine` mit 1422 ms (35 %); allein er liegt über der Grenze. Dafür ist ein CR im Repo sigloch-modules nötig.
 
+## Nachmessung nach CR-GC-1045 (2026-12-01)
+
+Aufbau: Selbstmodell `docs/graph/graphcode.graph.json`, Wegwerf-Store über `openMeasured`, Handler `graph_suggest` (Default), Median aus 10 Aufrufen nach einem Warmlauf, 7 Kandidaten mit Edit. „vorher" = Commit 0f8c1811 (Umbau 1044, R6 noch in jedem Probezug), „nachher" = Commit 6ab568b8 (1045, R6 entfernt). Beide Stände im selben Zeitfenster hintereinander gefahren, zwei Durchgänge. Die Maschine war mit anderen Läufen belegt (Load 19 bis 20 auf der Maschine); gemessen ist CPU-Zeit des Prozesses (`process.cpuUsage`), nicht Wanduhr. Der zweite Durchgang war ruhiger und steht in der Tabelle; der erste (CPU-Zeit) unten daneben.
+
+| Schritt | vorher ms (0f8c1811) | nachher ms (6ab568b8) | Durchgang 1: vorher / nachher |
+|---|---|---|---|
+| `suggestEdits` (se-engine), einzeln gemessen | 1639 | 1641 | 2641 / 2739 |
+| Trockenlauf durchs Gate (`probeMany`, 7 Edits) | 1536 | 1508 | 2405 / 2429 |
+| `evaluateRules` für `merkeSuggestAufruf` | 137 | 185 | 234 / 277 |
+| `loadGraph` | 0 | 0 | 0 / 0 |
+| Berichte je Edit und Rest des Handlers (Differenz) | 1445 | 1061 | 2499 / 1920 |
+| Aufruf gesamt | 4757 | 4395 | 7779 / 7365 |
+
+Lesart: Die absoluten Werte schwanken mit der Last (Durchgang 1 liegt um den Faktor 1,6 höher). Das Paar im selben Durchgang ist belastbar: die Berichte sinken um 384 ms (Durchgang 2) und 579 ms (Durchgang 1), der Aufruf gesamt um 362 und 414 ms. `suggestEdits` und Gate bleiben gleich. Die in der Messung oben genannten 4068 ms sind auf ruhiger Maschine entstanden und nicht mit diesen Werten vergleichbar.
+
+Befund zu `suggestEdits` (CPU-Profil, `node --cpu-prof`, 6 Aufrufe, Werte je Aufruf gerundet; Profilzeit ist größer als die Tabellenwerte, die Anteile sind der Punkt):
+
+- `fixFor` → `bestBySteer` (`fix-templates.js:517`, `operators.js:333`): rund 650 ms. Es prüft je Operator mehrere Umhängungen gegen den Steuerwert, jede mit voller Regelauswertung auf einer Kopie.
+- `measure` → `metrics` (`suggest.js:36`, `metrics.js:56`): rund 430 ms (`betweenness` 240 ms, `detectCommunities` 120 ms). Sie liefert nur `delta`; graphcode verwirft `delta` (`src/loop/suggest.ts`, `({ delta: _sonde, ...rest })`). Das ist der klarste Ansatzpunkt: `delta` streichen oder nur auf Anforderung rechnen.
+- `GraphIndex.build`/`push` (`@sigloch/contracts` `graph-index.js`): rund 600 ms inklusive über alle Aufrufer, davon `push` 475 ms Eigenzeit; jede Kandidaten-Kopie baut den Index neu.
+- In den Regelauswertungen (Gate und se-engine gleichermaßen, Quelle `@sigloch/contracts`): `crShouldHaveMilestone` (`cr-quality-rules.js:136`) rund 440 ms und `similarity.build` (`similarity.js:56`) rund 420 ms je Aufruf, im Gate also je Probezug. Beides liegt in contracts, nicht in graphcode.
+
+Offener Befund in graphcode-Code (nicht gebaut, Auftrag verlangt Meldung): `steerAdvisoryFrom` (`src/kernel/measure/fit-advisory.ts:81`) wertet je Probezug den vollen Regelkatalog auf dem Stand danach aus (`evaluateAllRules(a, policy)`), rund 630 ms je Aufruf über 7 Edits. Der Steuerwert liest nur `STEER_RULES`; `evaluateAllRules` nimmt als dritten Parameter die Teilmenge (so rechnet `suggestEdits` selbst, CR-SM-378). Ein Umbau würde den Aufruf auf ungefähr 3,8 s senken; die Grenze 1,0 s bliebe unerreicht. Entscheidung des Autors, ob eigener CR.
+
+Item für den Rest in se-engine: ITEM-2026-1774 (CR-SM-465, `suggestEdits` 1422 ms). Die Befunde oben (delta, `bestBySteer`, Index je Kopie) gehören dort hinein.
+
 ## Akzeptanz
 
 - [x] Messung vorher/nachher am Selbstmodell, Median aus 10 Aufrufen, Anteile je Schritt im CR.
-- [ ] Host blockiert je Aufruf ≤ 1,0 s (Vorschlag, vom Autor zu bestätigen).
+- [x] Grenze 1,0 s: in graphcode nicht erreichbar; Rest liegt in se-engine, Item an sigloch-modules (Autor 01.12.). Item: ITEM-2026-1774 (CR-SM-465).
 - [x] Gleiche Vorschläge in gleicher Reihenfolge vor und nach dem Umbau (Test).
 
 ---
