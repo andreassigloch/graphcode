@@ -6014,9 +6014,9 @@ Prompt-realisierter Skill se-trade: Trade Study — Optionen bewerten, die Entsc
 
 io ◀ `FLOW-skill-request` · io ▶ `FLOW-anleitung-se-trade` · allocate ▶ `MOD-agent-surface`
 
-###### `REQ-trade-cr-ueber-aise` — Entscheidung läuft über aise
+###### `REQ-trade-cr-ueber-aise` — Entscheidung läuft über cr
 
-Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der aise dispatch prepare Nummer und CR-Knoten anlegt und aise cr close den Status setzt, und die den Status nie per graph_mutate schreibt.
+Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der npx cr new Nummer und CR-Knoten anlegt und npx cr close den Status setzt, und die den Status nie per graph_mutate schreibt. Kein ausgelieferter Skill nennt das Werkzeug aise.
 
 priority: must · status: n/a · kinds: functional
 
@@ -11524,9 +11524,9 @@ Prompt-realisierter Skill se-trade: Trade Study — Optionen bewerten, die Entsc
 
 io ◀ `FLOW-skill-request` · io ▶ `FLOW-anleitung-se-trade` · allocate ▶ `MOD-agent-surface`
 
-###### `REQ-trade-cr-ueber-aise` — Entscheidung läuft über aise
+###### `REQ-trade-cr-ueber-aise` — Entscheidung läuft über cr
 
-Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der aise dispatch prepare Nummer und CR-Knoten anlegt und aise cr close den Status setzt, und die den Status nie per graph_mutate schreibt.
+Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der npx cr new Nummer und CR-Knoten anlegt und npx cr close den Status setzt, und die den Status nie per graph_mutate schreibt. Kein ausgelieferter Skill nennt das Werkzeug aise.
 
 priority: must · status: n/a · kinds: functional
 
@@ -16346,9 +16346,9 @@ Abnahme der Datei tests/skill-constraints.test.ts: der Skill heisst se:constrain
 
 verify ▶ `REQ-constraints-skill-vertrag` · testRefs: `tests/skill-constraints.test.ts`
 
-#### 3.4.146  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von aise führen
+#### 3.4.146  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von cr führen
 
-Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von aise und vom Gate bestimmen.
+Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von cr und vom Gate bestimmen und nennen aise nicht.
 
 verify ▶ `REQ-trade-cr-ueber-aise` · testRefs: `tests/skill-cr-ueber-aise.test.ts`
 

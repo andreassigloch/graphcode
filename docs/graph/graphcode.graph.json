@@ -357,6 +357,12 @@
       "description": "docs/cr/open/CR-GC-1041-boot-stempel-nimmt-den-plattenstand-bei-.md"
     },
     {
+      "id": "CR-GC-1042",
+      "type": "CR",
+      "name": "Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang",
+      "description": "docs/cr/open/CR-GC-1042-kuzu-ku-unreachable-csr-node-group-cpp-4.md"
+    },
+    {
       "id": "CR-GC-105",
       "type": "CR",
       "name": "Architektur-Verfeinerung",
@@ -12071,8 +12077,8 @@
     {
       "id": "REQ-trade-cr-ueber-aise",
       "type": "REQ",
-      "name": "Entscheidung läuft über aise",
-      "description": "Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der aise dispatch prepare Nummer und CR-Knoten anlegt und aise cr close den Status setzt, und die den Status nie per graph_mutate schreibt.",
+      "name": "Entscheidung läuft über cr",
+      "description": "Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der npx cr new Nummer und CR-Knoten anlegt und npx cr close den Status setzt, und die den Status nie per graph_mutate schreibt. Kein ausgelieferter Skill nennt das Werkzeug aise.",
       "kinds": [
         "functional"
       ]
@@ -13585,7 +13591,7 @@
           "tool": "vitest",
           "level": "performance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13603,7 +13609,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13624,7 +13630,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13639,7 +13645,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13655,7 +13661,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13670,7 +13676,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13685,7 +13691,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13700,7 +13706,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13719,7 +13725,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13734,7 +13740,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13749,7 +13755,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13765,7 +13771,7 @@
           "tool": "vitest",
           "level": "performance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13785,7 +13791,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13800,7 +13806,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13838,7 +13844,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13853,7 +13859,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13873,14 +13879,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/knowledge-binding.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13897,7 +13903,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13927,7 +13933,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13942,7 +13948,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13957,7 +13963,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13972,7 +13978,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -13987,7 +13993,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14002,7 +14008,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14017,7 +14023,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14039,7 +14045,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14058,7 +14064,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14073,7 +14079,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14088,7 +14094,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14106,7 +14112,7 @@
           "tool": "vitest",
           "level": "e2e",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14126,7 +14132,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14152,7 +14158,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14167,7 +14173,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14182,7 +14188,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14197,7 +14203,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14212,7 +14218,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14227,7 +14233,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14242,7 +14248,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14257,7 +14263,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14272,7 +14278,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14293,7 +14299,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14308,7 +14314,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14323,7 +14329,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14338,7 +14344,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14353,7 +14359,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14370,7 +14376,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14388,7 +14394,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14403,7 +14409,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14418,7 +14424,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14434,7 +14440,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14451,7 +14457,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14466,7 +14472,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14481,7 +14487,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14496,7 +14502,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14511,7 +14517,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14526,7 +14532,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14541,7 +14547,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14560,7 +14566,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14575,7 +14581,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14590,7 +14596,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14610,7 +14616,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14625,14 +14631,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/import-code-befund-element.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14647,7 +14653,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14662,7 +14668,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14677,7 +14683,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14692,7 +14698,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14707,7 +14713,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14723,7 +14729,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14738,7 +14744,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14753,7 +14759,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14768,7 +14774,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14802,7 +14808,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14817,7 +14823,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14832,7 +14838,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14852,7 +14858,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14867,7 +14873,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14885,7 +14891,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14905,7 +14911,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14937,7 +14943,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14954,7 +14960,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14974,7 +14980,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -14994,7 +15000,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15014,7 +15020,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15039,7 +15045,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15061,7 +15067,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15076,7 +15082,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15091,7 +15097,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15106,7 +15112,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15126,7 +15132,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15141,7 +15147,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15156,7 +15162,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15171,7 +15177,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15186,7 +15192,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15206,7 +15212,7 @@
           "tool": "vitest",
           "level": "e2e",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15221,7 +15227,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15236,7 +15242,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15252,7 +15258,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15267,7 +15273,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15282,7 +15288,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15297,7 +15303,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15312,7 +15318,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15331,14 +15337,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/hooks.prompt-relay.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15353,7 +15359,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15368,7 +15374,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15383,7 +15389,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15402,7 +15408,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15419,7 +15425,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15437,7 +15443,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15452,7 +15458,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15481,7 +15487,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15498,7 +15504,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15515,7 +15521,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15530,7 +15536,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15558,14 +15564,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/retro-verlauf.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15580,7 +15586,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15600,7 +15606,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15619,7 +15625,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15641,7 +15647,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15656,7 +15662,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15672,7 +15678,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15687,7 +15693,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15702,7 +15708,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15717,7 +15723,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15735,7 +15741,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15750,7 +15756,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15765,7 +15771,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15781,7 +15787,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15796,7 +15802,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15812,7 +15818,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15828,7 +15834,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15843,22 +15849,22 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
     {
       "id": "TEST-skill-cr-ueber-aise",
       "type": "TEST",
-      "name": "Skills lassen den CR von aise führen",
-      "description": "Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von aise und vom Gate bestimmen.",
+      "name": "Skills lassen den CR von cr führen",
+      "description": "Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von cr und vom Gate bestimmen und nennen aise nicht.",
       "testRefs": [
         {
           "file": "tests/skill-cr-ueber-aise.test.ts",
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15873,7 +15879,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15888,7 +15894,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15903,7 +15909,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15918,8 +15924,8 @@
           "file": "tests/skill-irr-fremde-quellen.test.ts",
           "tool": "vitest",
           "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "result": "failed",
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15934,7 +15940,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15949,7 +15955,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15970,7 +15976,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -15985,7 +15991,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16000,7 +16006,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16018,7 +16024,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16033,7 +16039,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16048,7 +16054,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16064,7 +16070,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16084,7 +16090,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16103,7 +16109,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16124,7 +16130,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16139,7 +16145,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16166,7 +16172,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16181,7 +16187,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16200,7 +16206,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16215,7 +16221,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16230,7 +16236,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16252,7 +16258,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16267,7 +16273,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16285,7 +16291,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16300,7 +16306,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16317,7 +16323,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16331,7 +16337,7 @@
           "file": "tests/testreport.kopf-bindung.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16348,7 +16354,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16363,7 +16369,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16378,7 +16384,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16406,7 +16412,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16421,7 +16427,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16444,7 +16450,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16459,7 +16465,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16474,7 +16480,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16489,14 +16495,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/config-nachziehen.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16511,7 +16517,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16526,7 +16532,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16541,7 +16547,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16556,7 +16562,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16571,7 +16577,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16586,7 +16592,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16601,7 +16607,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16616,7 +16622,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16631,7 +16637,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16646,7 +16652,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16661,7 +16667,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16676,7 +16682,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16691,7 +16697,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16706,7 +16712,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16721,7 +16727,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16736,7 +16742,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16751,7 +16757,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16766,7 +16772,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16782,7 +16788,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16797,7 +16803,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16812,7 +16818,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16827,7 +16833,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16842,7 +16848,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16857,7 +16863,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16872,7 +16878,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16887,7 +16893,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16902,7 +16908,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16917,7 +16923,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16932,7 +16938,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16947,7 +16953,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16962,7 +16968,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16977,7 +16983,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -16992,7 +16998,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17007,7 +17013,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17022,7 +17028,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17037,7 +17043,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17052,7 +17058,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17067,7 +17073,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17082,7 +17088,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17097,7 +17103,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17112,7 +17118,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17127,7 +17133,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17142,7 +17148,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17157,7 +17163,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17172,7 +17178,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17187,7 +17193,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17202,7 +17208,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17217,7 +17223,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17232,7 +17238,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17247,7 +17253,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17262,7 +17268,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17277,7 +17283,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17292,7 +17298,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17307,7 +17313,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17322,7 +17328,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17337,7 +17343,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17352,7 +17358,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17367,14 +17373,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         },
         {
           "file": "tests/mcp.mutate-answer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17389,7 +17395,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17404,7 +17410,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17419,7 +17425,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17434,7 +17440,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17449,7 +17455,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17464,7 +17470,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17479,7 +17485,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17494,7 +17500,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17509,7 +17515,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17524,7 +17530,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17539,7 +17545,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17554,7 +17560,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17569,7 +17575,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17584,7 +17590,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17599,7 +17605,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17614,7 +17620,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17629,7 +17635,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17644,7 +17650,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17659,7 +17665,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17674,7 +17680,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17689,7 +17695,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17704,7 +17710,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17719,7 +17725,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17734,7 +17740,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17749,7 +17755,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17764,7 +17770,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17779,7 +17785,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17794,7 +17800,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17809,7 +17815,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17824,7 +17830,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17840,7 +17846,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17855,7 +17861,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17870,7 +17876,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17885,7 +17891,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17900,7 +17906,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17915,7 +17921,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17930,7 +17936,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17945,7 +17951,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17961,7 +17967,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17977,7 +17983,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -17993,7 +17999,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18008,7 +18014,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18023,7 +18029,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18038,7 +18044,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18053,7 +18059,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18068,7 +18074,7 @@
           "file": "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18083,7 +18089,7 @@
           "file": "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18098,7 +18104,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18113,7 +18119,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18128,7 +18134,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18145,7 +18151,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18160,7 +18166,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18175,7 +18181,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18190,7 +18196,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18205,7 +18211,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18220,7 +18226,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18235,7 +18241,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18250,7 +18256,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18265,7 +18271,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -18280,7 +18286,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T09:23:55.423Z"
+          "ranAt": "2026-12-01T13:40:45.885Z"
         }
       ]
     },
@@ -42278,5 +42284,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1667
+  "graphVersion": 1670
 }
