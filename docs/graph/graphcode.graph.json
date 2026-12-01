@@ -330,6 +330,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1039",
+      "type": "CR",
+      "name": "Ausgelieferte Skills setzen aise voraus",
+      "description": "docs/cr/open/CR-GC-1039-ausgelieferte-skills-setzen-aise-voraus.md"
+    },
+    {
       "id": "CR-GC-104",
       "type": "CR",
       "name": "Skills/Prompts-Modul",
@@ -337,6 +343,18 @@
       "status": "done",
       "created_at": "2026-06-16T00:00:00.000Z",
       "commitRef": "551e2bc"
+    },
+    {
+      "id": "CR-GC-1040",
+      "type": "CR",
+      "name": "Testauswahl folgt nur direkten Imports — preflight.ts waehlt die Executor-Tests nicht, die ihn ueber den Gate-Zugang pruefen",
+      "description": "docs/cr/open/CR-GC-1040-testauswahl-folgt-nur-direkten-imports-p.md"
+    },
+    {
+      "id": "CR-GC-1041",
+      "type": "CR",
+      "name": "Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code",
+      "description": "docs/cr/open/CR-GC-1041-boot-stempel-nimmt-den-plattenstand-bei-.md"
     },
     {
       "id": "CR-GC-105",
@@ -42260,5 +42278,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1664
+  "graphVersion": 1667
 }

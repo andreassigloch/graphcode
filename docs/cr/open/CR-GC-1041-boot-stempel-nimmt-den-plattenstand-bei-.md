@@ -1,0 +1,36 @@
+# CR-GC-1041: Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code
+
+**Typ:** aus Item ITEM-2026-549 (bug)
+**Erstellt:** 2026-12-01
+**Item:** bok/items/ITEM-2026-549.json (Lane: code)
+
+---
+
+Gemessen 2026-09-24: Prozess 71029 (node dist/cli.js mcp, gestartet 18:22 als Proxy einer Claude-Code-Sitzung) wurde nach 'graphcode upgrade' (SIGTERM an Host 1126) um 19:28 per Re-Election zum Host befoerdert. owner.lock traegt boot.codeMtimeMs = Plattenstand 19:03 (Build danach) und startedAt 19:28 — der Prozess fuehrt aber den um 18:22 geladenen Code aus. Beleg: graph_generate liefert fuer RD-01 das alte req-Template, dieselbe Abfrage mit dist lokal die CR-GC-648-Klausel. graphcode status meldet 'Version OK' — falsch-gruen. Fix: boot-Stempel beim PROZESSSTART festhalten (Modul-Ladezeit), nicht bei Lock-Uebernahme; und upgrade sollte Proxies desselben Repos nicht befoerdern lassen, die aelter als der Build sind.
+
+## Root Cause, Solution, Impact
+
+- **Root cause:** Der Stempel nimmt den Plattenstand bei der Übernahme des Locks, nicht beim Prozessstart. Ein beförderter Proxy mit altem Code meldet „Version OK“.
+- **Solution:** Stempel beim Laden des Moduls setzen. `upgrade` befördert keine Proxys, die älter sind als der Build.
+- **Impact:** `graphcode status` meldet nicht mehr falsch grün (FAQ `host-oder-version-veraltet`).
+
+---
+
+## Entscheidungen
+
+_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+
+---
+
+## Umfang laut `graph_impact`
+
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids am Item (`aise dispatch prepare <ITEM> --wurzel <uid>[,…]`).
+
+_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+
+- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
+- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
+- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
