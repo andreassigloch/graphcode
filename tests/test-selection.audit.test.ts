@@ -430,6 +430,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       byFile: fileToNodes(graph),
       mods: modPaths(graph),
       importsByTest: new Map(),
+      loadedByTest: new Map([['tests/alpha.test.ts', new Set<string>()], ['tests/beta.test.ts', new Set<string>()]]),
       allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'],
     };
     const result = selectForChange(['src/x/thing.ts'], local);
@@ -453,6 +454,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       byFile: fileToNodes(graph),
       mods: modPaths(graph),
       importsByTest: new Map(),
+      loadedByTest: new Map([['tests/alpha.test.ts', new Set<string>()], ['tests/beta.test.ts', new Set<string>()]]),
       allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'],
     };
     const result = selectForChange(['src/y/thing.ts'], local);

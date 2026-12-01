@@ -61,6 +61,7 @@ describe('TEST-lane-reports-change: geaenderte Dateien → changeSet (CR-GC-800)
     byFile: fileToNodes(graph),
     mods: [{ uid: 'MOD-m', path: 'src/m' }],
     importsByTest: new Map(),
+    loadedByTest: new Map(),
     allSources: ['src/m/a.ts', 'src/m/neu.ts'],
     allTests: ['tests/a.test.ts', 'tests/b.test.ts'],
   };

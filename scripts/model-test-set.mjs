@@ -15,7 +15,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +27,27 @@ import { fileURLToPath } from 'node:url';
 export function isModelLanePath(rel) {
   if (rel.startsWith('.claude/')) return false;
   return /^docs\/(graph|views|cr)\//.test(rel) || rel.endsWith('.md');
+}
+
+/**
+ * Welche gelesenen Pfade die Messung unter `laedt` aufnimmt (CR-GC-1040) — die Quelle der CODE-Spur.
+ * Alles, was ein Lauf aus dem Repo lädt, außer der Spur MODELL (die steht unter `liest`), Fremdcode
+ * (`node_modules`, `dist`, `.git`) und den Auslösern des Volllaufs (`package.json`, `tsconfig*`,
+ * `vitest.config.*`), die jeder Test liest und die ohnehin den Volllauf wählen.
+ */
+export function isLoadedPath(rel) {
+  if (isModelLanePath(rel)) return false;
+  if (/^(node_modules|dist|\.git|\.vitest|coverage)\//.test(rel)) return false;
+  return !/^(package(-lock)?\.json|tsconfig[^/]*|vitest\.config\.[^/]+)$/.test(rel);
+}
+
+/** Alle Testdateien unter `tests/`, auch in Unterordnern (`tests/vertrag/`), repo-relativ und sortiert — die eine Aufzählung. */
+export function allTestFiles(repoRoot) {
+  return readdirSync(`${repoRoot}/tests`, { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith('.test.ts'))
+    .map((f) => `tests/${f}`)
+    .sort();
 }
 
 /** Fingerabdruck einer Testdatei — ändert sie sich, ist ihre Messung veraltet. */

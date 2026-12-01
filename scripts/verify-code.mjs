@@ -12,6 +12,10 @@
  * zweiter Pfad. Quelle ist der COMMITTETE Snapshot, nie der Kuzu-Store: der MCP-Server
  * besitzt das einzige Handle (REQ-single-kuzu-owner).
  *
+ * Seit CR-GC-1040 kommt zur Graph-Auswahl die gemessene: jede Testdatei, deren Lauf eine geänderte
+ * Datei lädt (`laedt` in `model-test-set.json`, Messung `npm run verify:model:messen`) — auch transitiv,
+ * auch Fixtures, Skill-Texte und `scripts/*.mjs`.
+ *
  * Die Honigfalle und ihre zwei Riegel: eine abgeleitete Menge ist nur so gut wie die
  * Bindung, aus der sie kommt. Deshalb (1) fällt jede nicht auflösbare Quelldatei — und
  * jede leere Auswahl — auf die VOLLE Spur zurück, nie auf `--passWithNoTests`, und (2)

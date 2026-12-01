@@ -124,7 +124,7 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   | Lane | Verb | When | Scope |
   |---|---|---|---|
   | MODELL | `npm run verify:model` | only model, views, CRs or Markdown in the diff (`isModelLanePath`; skill texts under `.claude/` are CODE) | the tests that measurably read those files (`npm run verify:model:messen` writes `scripts/model-test-set.json`; a new or changed test turns `tests/verify-model.completeness.test.ts` red until measured) |
-  | CODE | `npm run verify:code` | source files changed | derived per changeset from the committed snapshot via `impactedTests()` — the same function `graph_tests` uses |
+  | CODE | `npm run verify:code` | source files changed (`.ts`, and `.mjs/.cjs/.js` under `scripts/` and `bin/`), fixtures, skill texts | derived per changeset from the committed snapshot via `impactedTests()` — the same function `graph_tests` uses — plus every test whose measured run loads a changed file (`laedt` in `scripts/model-test-set.json`, CR-GC-1040; a test without measurement forces the FULL lane) |
   | VOLL | `npm run verify:full <CR>` · `npm test` | before closing a CR (until 10 CRs without Schlupf), before publish, in CI | the whole suite — the only lane that catches the clean-machine class |
 
 - **A derived set is only as good as its binding.** `verify:code` prints the binding ratio of the

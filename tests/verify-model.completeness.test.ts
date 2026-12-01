@@ -16,24 +16,19 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { INCLUDED, AUSNAHMEN, MEASUREMENT, FILE_PARALLELISM, hashOf, isModelLanePath } from '../scripts/model-test-set.mjs';
+import { allTestFiles, INCLUDED, AUSNAHMEN, MEASUREMENT, FILE_PARALLELISM, hashOf, isLoadedPath, isModelLanePath } from '../scripts/model-test-set.mjs';
 
-const TESTS_DIR = join(process.cwd(), 'tests');
 
-const allTestFiles = (): string[] =>
-  readdirSync(TESTS_DIR)
-    .filter((f) => f.endsWith('.test.ts'))
-    .map((f) => `tests/${f}`)
-    .sort();
+const allTests = (): string[] => allTestFiles(process.cwd());
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), 'utf8');
-const dateien: Record<string, { hash: string; liest: string[] }> = MEASUREMENT.dateien;
+const dateien: Record<string, { hash: string; liest: string[]; laedt?: string[] }> = MEASUREMENT.dateien;
 
 describe('TEST-verify-model-completeness: die Modell-Spur veraltet nicht still (CR-GC-399, CR-GC-1034)', () => {
   it('jede Testdatei ist mit ihrem heutigen Inhalt gemessen', () => {
-    const stale = allTestFiles().filter((f) => dateien[f]?.hash !== hashOf(read(f)));
+    const stale = allTests().filter((f) => dateien[f]?.hash !== hashOf(read(f)));
     expect(
       stale,
       `Diese Testdateien sind neu oder geändert und noch nicht gemessen — ob sie Modell, Sichten, ` +
@@ -42,7 +37,7 @@ describe('TEST-verify-model-completeness: die Modell-Spur veraltet nicht still (
   });
 
   it('die Messung nennt keine Datei, die es nicht gibt', () => {
-    const existing = new Set(allTestFiles());
+    const existing = new Set(allTests());
     expect(Object.keys(dateien).filter((f) => !existing.has(f))).toEqual([]);
   });
 
@@ -61,6 +56,27 @@ describe('TEST-verify-model-completeness: die Modell-Spur veraltet nicht still (
     expect(isModelLanePath('.claude/commands/se-bau.md')).toBe(false);
     expect(isModelLanePath('src/kernel/gate.ts')).toBe(false);
     expect(isModelLanePath('docs/project/systemmodell-in-bildern.html')).toBe(false);
+  });
+
+  it('jede Messung führt `laedt` (CR-GC-1040) — ohne sähe die CODE-Spur diese Testdatei nicht', () => {
+    const ohne = allTests().filter((f) => !Array.isArray(dateien[f]?.laedt));
+    expect(ohne, `ohne \`laedt\` — messen: npm run verify:model:messen -- --alle\n  ${ohne.join('\n  ')}`).toEqual([]);
+  });
+
+  it('Gegenprobe von `laedt`: das Skript, das ein Test importiert, steht darin; Spur MODELL und Fremdcode nicht', () => {
+    expect(dateien['tests/retro-kpi.test.ts']?.laedt).toContain('scripts/retro-kpi.mjs');
+    expect(dateien['tests/skill-bau.test.ts']?.laedt).toContain('.claude/commands/se-bau.md');
+    for (const m of Object.values(dateien)) {
+      for (const p of m.laedt ?? []) {
+        expect(isLoadedPath(p), `${p} gehört nicht in \`laedt\``).toBe(true);
+      }
+    }
+    expect(isLoadedPath('src/kernel/gate.ts')).toBe(true);
+    expect(isLoadedPath('beispielgraphen/sigllm-v98.graph.json')).toBe(true);
+    expect(isLoadedPath('docs/graph/graphcode.graph.json')).toBe(false);
+    expect(isLoadedPath('node_modules/zod/index.js')).toBe(false);
+    expect(isLoadedPath('dist/cli.js')).toBe(false);
+    expect(isLoadedPath('package.json')).toBe(false);
   });
 
   it('Gegenprobe der Messung: ein SSOT-Leser ist in der Spur, ein Wegwerf-Repo-Test nicht', () => {

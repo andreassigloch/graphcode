@@ -30,7 +30,13 @@ import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '.
 const FULL_RUN_TRIGGERS = [/^package(-lock)?\.json$/, /^tsconfig/, /^vitest\.config\./];
 
 export const isTestFile = (p: string): boolean => /\.test\.tsx?$/.test(p);
-export const isSourceFile = (p: string): boolean => /\.tsx?$/.test(p) && !isTestFile(p) && !p.endsWith('.d.ts');
+/**
+ * Quelldatei = `.ts/.tsx` (ohne Test und `.d.ts`) oder ein Skript `.mjs/.cjs/.js` unter `scripts/` oder `bin/`
+ * (CR-GC-1040). Vorher zählten die Skripte weder als Quelldatei noch lösten sie den Volllauf aus: die Spur
+ * meldete "0 Quelldatei(en)" und grün.
+ */
+export const isSourceFile = (p: string): boolean =>
+  (/\.tsx?$/.test(p) && !isTestFile(p) && !p.endsWith('.d.ts')) || /^(scripts|bin)\/.+\.(mjs|cjs|js)$/.test(p);
 
 /** Alle Dateien unterhalb `dir`, die `pred` erfüllen — ohne node_modules/dist/dotdirs. */
 export function walk(dir: string, pred: (p: string) => boolean, out: string[] = []): string[] {
@@ -164,12 +170,30 @@ export function directImports(repoRoot: string, testFiles: string[]): Map<string
   return map;
 }
 
+/**
+ * Die Messung `scripts/model-test-set.json` (CR-GC-1034, erweitert in CR-GC-1040): je Testdatei die
+ * Dateien, die der Lauf lädt oder liest (`laedt`). Eine Testdatei ohne Eintrag oder ohne `laedt` fehlt
+ * in der Map — die Auswahl behandelt sie als ungemessen.
+ */
+export const MESSUNG_DATEI = 'scripts/model-test-set.json';
+export function loadedByTest(repoRoot: string): Map<string, Set<string>> {
+  const map = new Map<string, Set<string>>();
+  const file = join(repoRoot, MESSUNG_DATEI);
+  if (!existsSync(file)) return map;
+  const doc = JSON.parse(readFileSync(file, 'utf8')) as { dateien?: Record<string, { laedt?: string[] }> };
+  for (const [test, m] of Object.entries(doc.dateien ?? {})) if (Array.isArray(m.laedt)) map.set(test, new Set(m.laedt));
+  return map;
+}
+
 /** Alles, was die Kennzahlen brauchen — einmal gelesen, an alle weitergereicht. */
 export interface AuditContext {
   graph: Graph;
   byFile: Map<string, string[]>;
   mods: Array<{ uid: string; path: string }>;
+  /** Nur das Vergleichsorakel von `recall` (M2). Die Auswahl liest `loadedByTest`. */
   importsByTest: Map<string, Set<string>>;
+  /** Testdatei → Dateien, die ihr Lauf lädt (gemessen, CR-GC-1040). Die Quelle der Auswahl. */
+  loadedByTest: Map<string, Set<string>>;
   allSources: string[];
   allTests: string[];
 }
@@ -213,28 +237,35 @@ export interface Selection {
  * ChangeSet überhaupt im Modell hängt). Beides ist die Reichweite der Aussage, nicht Beiwerk.
  */
 export function selectForChange(changedFiles: string[], ctx: AuditContext, opts: { assumeModelComplete?: boolean } = {}): Selection {
-  const { graph, byFile, mods, importsByTest, allTests } = ctx;
+  const { graph, byFile, mods, loadedByTest: loaded, allTests } = ctx;
   const selected = new Set(changedFiles.filter((f) => allTests.includes(f)));
   const graphOnly = new Set<string>();
   const unresolvedFiles: string[] = [];
   const unresolvedTests = new Set<string>();
   const manuell = new Set<string>();
   const sources = changedFiles.filter((f) => isSourceFile(f) && !allTests.includes(f));
+  const measured = (f: string): string[] => [...loaded].filter(([, files]) => files.has(f)).map(([t]) => t);
+  // Eine Testdatei ohne Messung ist unsichtbar für die Auswahl: dann gibt es keine ehrliche Teilmenge.
+  const unmeasured = allTests.filter((t) => !loaded.has(t) && !selected.has(t));
 
   for (const file of changedFiles) {
-    if (allTests.includes(file) || !isSourceFile(file)) continue; // Doku/CR/Snapshot tragen keinen Test
+    if (allTests.includes(file)) continue;
+    // Jede Datei, die ein Lauf lädt — Quelle, Fixture, Skill-Text — wählt ihre gemessenen Leser.
+    const readers = measured(file);
+    for (const testFile of readers) selected.add(testFile);
+    if (!isSourceFile(file)) continue; // Doku/CR/Snapshot ohne Leser tragen keinen Test
     const nodes = nodesForFile(file, byFile, mods);
-    if (nodes.length === 0) unresolvedFiles.push(file);
-    else {
-      const resolved = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds);
-      for (const uid of resolved.unresolved) unresolvedTests.add(uid);
-      for (const uid of resolved.manuell) manuell.add(uid);
-      for (const testFile of resolved.files) {
-        graphOnly.add(testFile);
-        selected.add(testFile);
-      }
+    if (nodes.length === 0) {
+      if (readers.length === 0) unresolvedFiles.push(file);
+      continue;
     }
-    for (const [testFile, imports] of importsByTest) if (imports.has(file)) selected.add(testFile);
+    const resolved = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds);
+    for (const uid of resolved.unresolved) unresolvedTests.add(uid);
+    for (const uid of resolved.manuell) manuell.add(uid);
+    for (const testFile of resolved.files) {
+      graphOnly.add(testFile);
+      selected.add(testFile);
+    }
   }
 
   // `assumeModelComplete` beantwortet die Deckenfrage des Spikes: was WÄRE die Auswahl,
@@ -247,13 +278,17 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
   // Auswahl, also ist der Volllauf hier die einzige ehrliche Antwort.
   const emptyDespiteSources = sources.length > 0 && selected.size === 0;
   const bound = sources.length - unresolvedFiles.filter((f) => sources.includes(f)).length;
+  const ungemessen = sources.length > 0 && unmeasured.length > 0;
   const complete =
     trigger === undefined &&
     !emptyDespiteSources &&
+    !ungemessen &&
     (unresolvedFiles.length === 0 || opts.assumeModelComplete === true);
   const reason = trigger
     ? `full run: ${trigger}`
-    : unresolvedFiles.length > 0 && !complete
+    : ungemessen
+      ? `full run: ${unmeasured.length} Testdatei(en) ungemessen (npm run verify:model:messen)`
+      : unresolvedFiles.length > 0 && !complete
       ? `full run: ${unresolvedFiles.length} unbound file(s)`
       : emptyDespiteSources
         ? `full run: Auswahl leer bei ${sources.length} Quelldatei(en)`
@@ -303,14 +338,14 @@ export function planCodeLane(changedFiles: string[], ctx: AuditContext, opts: { 
 
   const lines = [
     `[verify:code] ChangeSet: ${changedFiles.length} Datei(en), davon ${sources.length} Quelldatei(en).`,
-    `[verify:code] Bindung: ${selection.binding.bound}/${selection.binding.sources} Quelldatei(en) im Modell ` +
+    `[verify:code] Bindung: ${selection.binding.bound}/${selection.binding.sources} Quelldatei(en) im Modell oder gemessen ` +
       `(${pct(selection.binding.bound, selection.binding.sources)}) — so weit reicht diese Auswahl.`,
   ];
   if (lane === 'CODE') {
     const viaImport = selection.files.filter((f) => !selection.graphOnly.includes(f)).length;
     lines.push(
       `[verify:code] Spur: CODE — ${selection.files.length} von ${ctx.allTests.length} Testdateien; ` +
-        `${selection.graphOnly.length} aus dem Graphen, ${viaImport - modellSatz.length} über den direkten Import` +
+        `${selection.graphOnly.length} aus dem Graphen, ${viaImport - modellSatz.length} über die Messung` +
         (modellSatz.length > 0 ? `, ${modellSatz.length} aus dem Modell-Satz (Snapshot im Diff).` : '.'),
     );
   } else if (lane === 'VOLL') {
@@ -457,7 +492,15 @@ export function buildContext(repoRoot: string, snapshotPath = snapshotPathOf(rep
   const graph = snapshotToGraph(JSON.parse(readFileSync(snapshotPath, 'utf8')) as Snapshot);
   const allSources = walk(join(repoRoot, 'src'), isSourceFile).map((p) => relative(repoRoot, p));
   const allTests = walk(join(repoRoot, 'tests'), isTestFile).map((p) => relative(repoRoot, p));
-  return { graph, byFile: fileToNodes(graph), mods: modPaths(graph), importsByTest: directImports(repoRoot, allTests), allSources, allTests };
+  return {
+    graph,
+    byFile: fileToNodes(graph),
+    mods: modPaths(graph),
+    importsByTest: directImports(repoRoot, allTests),
+    loadedByTest: loadedByTest(repoRoot),
+    allSources,
+    allTests,
+  };
 }
 
 /** Der ganze Bericht als Text — ein Aufruf, damit der Runner dünn bleibt. */
