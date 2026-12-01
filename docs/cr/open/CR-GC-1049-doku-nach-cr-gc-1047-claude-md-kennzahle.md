@@ -15,6 +15,14 @@ Abgespalten aus CR-GC-1047 (Dateigrenze 10). Nur Text, kein Code.
 
 Startet, wenn CR-GC-1047 in master ist.
 
+## Ergebnis (01.12.2026)
+
+- `CLAUDE.md`: Absatz „No full run per CR“ statt Probe-Regel; Spur VOLL = `npm test` in CI, vor dem Publish und beim Rückfall von `verify:code`; Rückmeldung nur noch durch `verify:code`.
+- `docs/messung/kennzahlen.md`: Zeile je CR aus `npm run schlupf:ci`; die Folge entscheidet nichts mehr.
+- `tests/aenderungsmeldung.test.ts`: Kopfkommentar nennt `verify:full` nur noch als früheren Aufrufer.
+- FAQ `welche-tests-fahren` (aise-bok 5038b10): Punkte 3 und 4, Stand, Variante 7.
+- Bewusst stehen gelassen: `tests/arch.optimization-dry-run.spike.test.ts` Zeile 539 und `tests/test-schlupf.test.ts` Zeile 130. Beide sind datierte Befunde (CR-GC-918, CR-GC-854) und beschreiben den damaligen Stand; sie umzuschreiben fälschte die Geschichte. Damit findet `grep` `verify:full` außerhalb von CR-/Archiv-Prosa, Messdaten und Fixtures nur in diesen zwei datierten Befunden und im Kopf von `aenderungsmeldung.test.ts`.
+
 ---
 
 ## Entscheidungen

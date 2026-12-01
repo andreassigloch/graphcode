@@ -112,28 +112,26 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   suite, repeatedly).
 - **The commitment behind the selection:** the tests of every blackbox and of its interfaces are
   bound 100 % (`testRefs`); what runs inside a blackbox (unit tests) the blackbox knows itself — in
-  the selection that is the direct import. `verify:full` prints both ratios (CR-GC-718).
-- **The full suite per CR is on probation, not a law** (CR-GC-718). Before closing a CR run
-  `npm run verify:full <CR-ID>`: it runs the whole suite and records in
-  `docs/messung/testauswahl.jsonl` whether a red test lay **outside** the selection `verify:code`
-  makes for that CR's change (Schlupf). After **10 consecutive CODE-lane CRs without Schlupf** the
-  per-CR full run is dropped; CI and publish keep it. One Schlupf resets the count.
-  Several CRs on the same commit share one run: `npm run verify:full <CR-ID> <CR-ID> …` writes
-  one line per CR (CR-GC-1046).
+  the selection that is the direct import. `npm run schlupf:ci` records both ratios per CR (CR-GC-718).
+- **No full run per CR** (CR-GC-1047). CI runs the whole suite on every push to master; the release
+  train runs it before publish. `npm run schlupf:ci` reads the CI reports and writes one line per CR to
+  `docs/messung/testauswahl.jsonl`: whether a red test lay **outside** the selection `verify:code`
+  makes for that CR's change (Schlupf). A Schlupf is a gap in the selection — fix the selection, not
+  the lane.
 - **Three lanes, one rule: the lane must fit the diff** (CR-GC-399/535/541). The `pre-commit` hook
-  names the lane for the staged diff; it runs only the model lane, CI runs the full suite.
+  names the lane for the staged diff and runs it; CI runs the full suite.
 
   | Lane | Verb | When | Scope |
   |---|---|---|---|
   | MODELL | `npm run verify:model` | only model, views, CRs or Markdown in the diff (`isModelLanePath`; skill texts under `.claude/` are CODE) | the tests that measurably read those files (`npm run verify:model:messen` writes `scripts/model-test-set.json`; a new or changed test turns `tests/verify-model.completeness.test.ts` red until measured) |
   | CODE | `npm run verify:code` | source files changed (`.ts`, and `.mjs/.cjs/.js` under `scripts/` and `bin/`), fixtures, skill texts | derived per changeset from the committed snapshot via `impactedTests()` — the same function `graph_tests` uses — plus every test whose measured run loads a changed file (`laedt` in `scripts/model-test-set.json`, CR-GC-1040; a test without measurement forces the FULL lane) |
-  | VOLL | `npm run verify:full <CR>` · `npm test` | before closing a CR (until 10 CRs without Schlupf), before publish, in CI | the whole suite — the only lane that catches the clean-machine class |
+  | VOLL | `npm test` | in CI on every push, before publish, and when `verify:code` falls back | the whole suite — the only lane that catches the clean-machine class |
 
 - **A derived set is only as good as its binding.** `verify:code` prints the binding ratio of the
   changeset and every impacted TEST without `testRefs`, and falls back to the FULL lane whenever a
   changed source file has no node, a build/dependency trigger is in the diff, or the selection would
   be empty. A lane that reports green because it saw less is worse than no lane.
-- **The lanes report back** (CR-GC-800). After the run, `verify:code` and `verify:full` send the changed
+- **The lanes report back** (CR-GC-800). After the run, `verify:code` sends the changed
   nodes and the run report to `graph_test_ingest`: an impacted TEST without a fresh result loses its
   result, so `passed` never outlives the change. The model moves — commit `docs/graph` and `docs/views`
   with the change. A failed report turns the lane red; `--plan` reports nothing.

@@ -21,7 +21,7 @@ Jede Größe beantwortet eine Frage des Nutzers. Der Verlauf kommt aus einer von
 | Quelle | Wo sie liegt | Wie weit sie zurückreicht |
 |---|---|---|
 | Git-Historie | `docs/graph/*.graph.json`; `graph_readiness({verlauf: n})` rechnet jeden committeten Stand mit denselben Funktionen wie der Live-Stand (CR-GC-946) | jeder Commit, der den Graphen änderte |
-| Zeile je CR | `docs/messung/testauswahl.jsonl`, geschrieben von `npm run verify:full <CR>` (CR-GC-718, CR-GC-947) | jeder CR, der den Volllauf fuhr |
+| Zeile je CR | `docs/messung/testauswahl.jsonl`, geschrieben von `npm run schlupf:ci` aus den CI-Läufen auf master (CR-GC-718, CR-GC-947, CR-GC-1047) | jeder CR, dessen Commit einen CI-Lauf mit beiden Berichten hat |
 | `audit_stats` | MCP-Werkzeug; Parameter `since` begrenzt das Fenster (CR-GC-943) | das Audit-Protokoll des Repos |
 | `.graphcode/cr-messung.jsonl` | lokal, nicht im Git; der Hook `post-commit` schreibt eine Zeile je CR und Sitzung | jeder CR, der auf dieser Maschine geschlossen wurde |
 
@@ -70,8 +70,8 @@ Jede Größe hat genau eine dieser Quellen.
 ### 6 · Schlupf, bereinigt
 
 - **Frage:** Spart der Graph Testzeit?
-- **Definition:** Schlupf ist ein roter Test im Volllauf, der außerhalb der Auswahl lag, die `verify:code` für dieselbe Änderung trifft. Bereinigt: Dateien, die im Link-Modus erwartet rot sind, zählen nicht (Feld `umgebung`). Gelesen wird die Folge der CRs der Spur CODE ohne Schlupf; bei `SCHLUPF_SCHWELLE` Folgegliedern entfällt der Volllauf je CR.
-- **Rechenstelle:** `schlupfVon` und `schlupfFreieFolge` in `src/projections/test-schlupf.ts`; geschrieben von `scripts/verify-full.mjs`.
+- **Definition:** Schlupf ist ein roter Test im Volllauf, der außerhalb der Auswahl lag, die `verify:code` für dieselbe Änderung trifft. Bereinigt: Dateien, die im Link-Modus erwartet rot sind, zählen nicht (Feld `umgebung`). Gelesen wird die Folge der CRs der Spur CODE ohne Schlupf; sie entscheidet nichts mehr (CR-GC-1047), sie zeigt, ob die Auswahl reicht.
+- **Rechenstelle:** `schlupfVon` und `schlupfFreieFolge` in `src/projections/test-schlupf.ts`; geschrieben von `scripts/schlupf-aus-ci.mjs`.
 - **Wer handelt:** Der Autor: er entscheidet über den Wegfall des Volllaufs je CR.
 - **Verlauf:** Zeile je CR.
 

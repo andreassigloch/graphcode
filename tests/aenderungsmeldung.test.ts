@@ -3,7 +3,7 @@
  *
  * CR-GC-799 baute die Rücknahme, aber nichts meldete die Änderung: der Aufrufer musste daran
  * denken. Hier steht die Meldung an der Stelle, die die Änderung ohnehin kennt — `verify:code`
- * und `verify:full`. Zwei Teile: (1) geänderte Dateien → Knoten-uids über dieselbe Abbildung
+ * (bis CR-GC-1047 auch `verify:full`). Zwei Teile: (1) geänderte Dateien → Knoten-uids über dieselbe Abbildung
  * wie die Testauswahl, (2) der Aufruf von `graph_test_ingest` über MCP-stdio gegen einen
  * echten Host und einen Store auf Platte. Keine Mocks. Teil 2 setzt einen Build voraus.
  *
