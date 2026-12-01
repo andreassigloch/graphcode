@@ -172,7 +172,7 @@ export function directImports(repoRoot: string, testFiles: string[]): Map<string
 
 /**
  * Die Messung `scripts/model-test-set.json` (CR-GC-1034, erweitert in CR-GC-1040): je Testdatei die
- * Dateien, die der Lauf lädt oder liest (`laedt`). Eine Testdatei ohne Eintrag oder ohne `laedt` fehlt
+ * Dateien, die der Lauf lädt oder liest, und Verzeichnisse, die Repo-Code listet (`dir/`) (`laedt`). Eine Testdatei ohne Eintrag oder ohne `laedt` fehlt
  * in der Map — die Auswahl behandelt sie als ungemessen.
  */
 export const MESSUNG_DATEI = 'scripts/model-test-set.json';
@@ -194,6 +194,8 @@ export interface AuditContext {
   importsByTest: Map<string, Set<string>>;
   /** Testdatei → Dateien, die ihr Lauf lädt (gemessen, CR-GC-1040). Die Quelle der Auswahl. */
   loadedByTest: Map<string, Set<string>>;
+  /** Ändert die Datei ein Verzeichnis-Listing, ist sie neu (nicht in HEAD) oder weg? Nur dann wählt ein gemessenes Listing (CR-GC-1048). */
+  listingChange: (file: string) => boolean;
   allSources: string[];
   allTests: string[];
 }
@@ -237,7 +239,7 @@ export interface Selection {
  * ChangeSet überhaupt im Modell hängt). Beides ist die Reichweite der Aussage, nicht Beiwerk.
  */
 export function selectForChange(changedFiles: string[], ctx: AuditContext, opts: { assumeModelComplete?: boolean } = {}): Selection {
-  const { graph, byFile, mods, loadedByTest: loaded, allTests } = ctx;
+  const { graph, byFile, mods, loadedByTest: loaded, allTests, listingChange } = ctx;
   const selected = new Set(changedFiles.filter((f) => allTests.includes(f)));
   const graphOnly = new Set<string>();
   const unresolvedFiles: string[] = [];
@@ -245,15 +247,19 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
   const manuell = new Set<string>();
   const sources = changedFiles.filter((f) => isSourceFile(f) && !allTests.includes(f));
   const measured = (f: string): string[] => [...loaded].filter(([, files]) => files.has(f)).map(([t]) => t);
+  // Ein Eintrag `dir/` ist ein gemessenes Verzeichnis-Listing (CR-GC-1048): jede Datei darunter, auch eine neue, wählt den Lister.
+  // Ein Listing liest die Datei nicht und bindet sie nicht: der Lister ist Auswahl, kein Leser für die Bindung.
+  // Eine geänderte, bestehende Datei ändert kein Listing: sonst wählte jede Änderung in `src/` die 168 Tests, die es listen.
+  const listers = (f: string): string[] =>
+    !listingChange(f) ? [] : [...loaded].filter(([, files]) => [...files].some((e) => e.endsWith('/') && f.startsWith(e))).map(([t]) => t);
   // Eine Testdatei ohne Messung ist unsichtbar für die Auswahl: dann gibt es keine ehrliche Teilmenge.
   const unmeasured = allTests.filter((t) => !loaded.has(t) && !selected.has(t));
 
   for (const file of changedFiles) {
-    if (allTests.includes(file)) continue;
-    // Jede Datei, die ein Lauf lädt — Quelle, Fixture, Skill-Text — wählt ihre gemessenen Leser.
+    // Jede Datei, die ein Lauf liest — Quelle, Fixture, Skill-Text, auch eine Testdatei (CR-GC-1048) — wählt ihre gemessenen Leser.
     const readers = measured(file);
-    for (const testFile of readers) selected.add(testFile);
-    if (!isSourceFile(file)) continue; // Doku/CR/Snapshot ohne Leser tragen keinen Test
+    for (const testFile of [...readers, ...listers(file)]) selected.add(testFile);
+    if (allTests.includes(file) || !isSourceFile(file)) continue; // Doku/CR/Snapshot ohne Leser tragen keinen Test
     const nodes = nodesForFile(file, byFile, mods);
     if (nodes.length === 0) {
       if (readers.length === 0) unresolvedFiles.push(file);
@@ -488,16 +494,27 @@ export function snapshotPathOf(repoRoot: string): string {
   return join(dir, own ?? files[0]);
 }
 
+/** Dateien im letzten Commit; ohne git oder ohne Commit leer, dann gilt jede Datei als neu (mehr Auswahl, nie weniger). */
+function headFiles(repoRoot: string): Set<string> {
+  try {
+    return new Set(execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean));
+  } catch {
+    return new Set();
+  }
+}
+
 export function buildContext(repoRoot: string, snapshotPath = snapshotPathOf(repoRoot)): AuditContext {
   const graph = snapshotToGraph(JSON.parse(readFileSync(snapshotPath, 'utf8')) as Snapshot);
   const allSources = walk(join(repoRoot, 'src'), isSourceFile).map((p) => relative(repoRoot, p));
   const allTests = walk(join(repoRoot, 'tests'), isTestFile).map((p) => relative(repoRoot, p));
+  const head = headFiles(repoRoot);
   return {
     graph,
     byFile: fileToNodes(graph),
     mods: modPaths(graph),
     importsByTest: directImports(repoRoot, allTests),
     loadedByTest: loadedByTest(repoRoot),
+    listingChange: (f) => !head.has(f) || !existsSync(join(repoRoot, f)),
     allSources,
     allTests,
   };

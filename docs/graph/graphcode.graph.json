@@ -19418,6 +19418,16 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1048",
+      "target": "FUNC-select-tests",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1048",
+      "target": "FUNC-verify-lane-code",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-105",
       "target": "MOD-surface",
       "type": "relation"
@@ -42137,5 +42147,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1690
+  "graphVersion": 1691
 }

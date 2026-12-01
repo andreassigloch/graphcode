@@ -97,6 +97,67 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
   });
 });
 
+describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listings (CR-GC-1048)', () => {
+  it('eine geänderte Testdatei wählt tests/verify-model.completeness.test.ts, das jede Testdatei liest', () => {
+    const plan = planCodeLane(['tests/auto-export.test.ts'], ctx);
+    expect(plan.lane).toBe('CODE');
+    expect(plan.files).toContain('tests/auto-export.test.ts');
+    expect(plan.files).toContain('tests/verify-model.completeness.test.ts');
+  });
+
+  it('eine NEUE Datei in einem Verzeichnis, das ein Test listet, wählt diesen Test', () => {
+    // Die Datei gibt es nicht: nur das gemessene Listing von tests/ kann sie dem Leser zuordnen.
+    const neu = 'tests/vertrag/zz-neu-cr-gc-1048.test.ts';
+    expect(ctx.allTests).not.toContain(neu);
+    const auswahl = selectForChange([neu], ctx);
+    expect(auswahl.files).toContain('tests/verify-model.completeness.test.ts');
+  });
+
+  it('eine Änderung an einer bestehenden Quelldatei wählt nicht jeden Test, der src/ listet', () => {
+    const auswahl = selectForChange(['src/projections/test-selection-audit.ts'], ctx);
+    expect(auswahl.files.length).toBeLessThan(ctx.allTests.length / 4);
+  });
+
+  it('nachgespielt CR-GC-1043: die Änderung an tests/auto-export.test.ts wählt den Schlupf-Test', () => {
+    const auswahl = selectForChange(['tests/auto-export.test.ts'], ctx);
+    expect(auswahl.complete, auswahl.reason).toBe(true);
+    expect(auswahl.files).toContain('tests/verify-model.completeness.test.ts');
+  });
+
+  it('nachgespielt CR-GC-1035: die Testdateien der Änderung wählen den Schlupf-Test', () => {
+    const auswahl = selectForChange(['tests/engpass-ein-leser.test.ts', 'tests/push-pruefung.test.ts'], ctx);
+    expect(auswahl.files).toContain('tests/verify-model.completeness.test.ts');
+  });
+
+  it('nachgespielt CR-GC-952: der Skill-Text allein wählt den Schlupf-Test', () => {
+    const auswahl = selectForChange(['.claude/commands/se-plan.md'], ctx);
+    expect(auswahl.files).toContain('tests/skill-se-plan-dateigrenze.test.ts');
+    expect(auswahl.files).toContain('tests/se-plan-r21-offen.test.ts');
+  });
+
+  it('Verzeichnis-Listing und Leser lokal: gelesene Datei, geänderte Testdatei, neue Datei im Verzeichnis', () => {
+    const c: AuditContext = {
+      graph: snapshotToGraph({ elements: [], traces: [] }),
+      byFile: new Map(),
+      mods: [],
+      importsByTest: new Map(),
+      listingChange: (f) => f.includes('neu'),
+      loadedByTest: new Map([
+        ['tests/liest.test.ts', new Set(['tests/a.test.ts'])],
+        ['tests/listet.test.ts', new Set(['fixtures/'])],
+        ['tests/a.test.ts', new Set()],
+      ]),
+      allSources: [],
+      allTests: ['tests/liest.test.ts', 'tests/listet.test.ts', 'tests/a.test.ts'],
+    };
+    expect(selectForChange(['tests/a.test.ts'], c).files).toEqual(['tests/a.test.ts', 'tests/liest.test.ts']);
+    expect(selectForChange(['fixtures/neu.json'], c).files).toContain('tests/listet.test.ts');
+    expect(selectForChange(['fixtures/neu.json'], c).files).not.toContain('tests/liest.test.ts');
+    expect(selectForChange(['fixtures/alt.json'], c).files, 'bestehende Datei ändert kein Listing').not.toContain('tests/listet.test.ts');
+    expect(selectForChange(['fixturesX/neu.json'], c).files).not.toContain('tests/listet.test.ts');
+  });
+});
+
 describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht grün', () => {
   const graph = snapshotToGraph({ elements: [], traces: [] });
   const lokal = (loaded: Record<string, string[]>, allTests: string[]): AuditContext => ({
@@ -104,6 +165,7 @@ describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet ni
     byFile: fileToNodes(graph),
     mods: modPaths(graph),
     importsByTest: new Map(),
+    listingChange: () => false,
     loadedByTest: new Map(Object.entries(loaded).map(([t, f]) => [t, new Set(f)])),
     allSources: [],
     allTests,

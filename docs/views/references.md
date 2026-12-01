@@ -211,6 +211,8 @@
 | `CR-GC-1045` | relation | `FUNC-zug-bericht` |
 | `CR-GC-1045` | relation | `MOD-kernel-measure` |
 | `CR-GC-1045` | relation | `SCHEMA-metrics-answer` |
+| `CR-GC-1048` | relation | `FUNC-select-tests` |
+| `CR-GC-1048` | relation | `FUNC-verify-lane-code` |
 | `CR-GC-105` | relation | `MOD-surface` |
 | `CR-GC-105` | relation | `MS-1-specification` |
 | `CR-GC-105` | relation | `REQ-impact-based-testing` |

@@ -9,6 +9,10 @@
  * git-Aufrufe im Repo selbst (`git show HEAD:docs/graph/...`) lesen am Dateisystem vorbei; sie
  * zaehlen mit den Pfaden ihrer Argumente.
  *
+ * Verzeichnis-Listings (`readdir`, `opendir`) zaehlen nur, wenn Repo-Code sie aufruft (CR-GC-1048): vitest listet
+ * `tests/` selbst, in jedem Lauf. Eine Zeile `dir/` sagt: dieser Test haengt davon ab, welche Dateien in `dir`
+ * liegen, eine NEUE Datei dort aendert sein Ergebnis.
+ *
  * Welche Pfade die Modell-Spur ausloesen, entscheidet nicht diese Datei, sondern
  * `isModelLanePath` in model-test-set.mjs — hier wird nur protokolliert.
  *
@@ -33,22 +37,36 @@ if (REPO && OUT) {
       /* Ziel verschwunden: der Lauf ist vorbei */
     }
   };
-  const noteAbs = (p) => {
+  const noteAbs = (p, dir) => {
     if (typeof p !== 'string' && !(p instanceof URL) && !Buffer.isBuffer(p)) return;
     const abs = path.resolve(p instanceof URL ? p.pathname : String(p));
     const rel = path.relative(REPO, abs);
-    if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) note(rel.split(path.sep).join('/'));
+    if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) note(rel.split(path.sep).join('/') + (dir ? '/' : ''));
   };
-  const wrap = (obj, name) => {
+  // Ruft Repo-Code (nicht nur node_modules) den Aufruf auf? Der Stapel ist zum Aufrufzeitpunkt vollstaendig.
+  const vonRepoCode = () => {
+    const limit = Error.stackTraceLimit;
+    Error.stackTraceLimit = 60;
+    const stack = String(new Error().stack);
+    Error.stackTraceLimit = limit;
+    const prefix = REPO.split(path.sep).join('/') + '/';
+    return stack.split('\n').some((l) => {
+      const m = l.match(/\(?(?:file:\/\/)?(\/[^():]+)/);
+      return m !== null && m[1].startsWith(prefix) && !m[1].includes('/node_modules/') && m[1] !== __filename;
+    });
+  };
+  const wrap = (obj, name, listing) => {
     const orig = obj[name];
     if (typeof orig !== 'function') return;
     obj[name] = function (p, ...rest) {
-      noteAbs(p);
+      if (!listing) noteAbs(p);
+      else if (vonRepoCode()) noteAbs(p, true);
       return orig.call(this, p, ...rest);
     };
   };
-  for (const n of ['readFileSync', 'readFile', 'openSync', 'open', 'createReadStream', 'readdirSync', 'readdir', 'opendirSync', 'copyFileSync', 'copyFile', 'cpSync', 'cp', 'existsSync']) wrap(fs, n);
-  for (const n of ['readFile', 'open', 'readdir', 'opendir', 'copyFile', 'cp']) wrap(fs.promises, n);
+  const LISTING = new Set(['readdirSync', 'readdir', 'opendirSync', 'opendir']);
+  for (const n of ['readFileSync', 'readFile', 'openSync', 'open', 'createReadStream', 'readdirSync', 'readdir', 'opendirSync', 'opendir', 'copyFileSync', 'copyFile', 'cpSync', 'cp', 'existsSync']) wrap(fs, n, LISTING.has(n));
+  for (const n of ['readFile', 'open', 'readdir', 'opendir', 'copyFile', 'cp']) wrap(fs.promises, n, LISTING.has(n));
 
   // git im Repo selbst: die Pfad-Argumente (auch `rev:pfad`) zaehlen als gelesen.
   const gitInRepo = (cmd, args, opts) => {

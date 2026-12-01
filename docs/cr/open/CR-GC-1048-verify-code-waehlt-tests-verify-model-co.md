@@ -15,9 +15,9 @@
 
 ## Akzeptanz
 
-- [ ] Eine geänderte Testdatei wählt `tests/verify-model.completeness.test.ts` (Test, rot gesehen).
-- [ ] Eine geänderte Datei unter `.claude/commands/se/` wählt die Skill-Tests, die sie lesen (Test, rot gesehen).
-- [ ] Nachgespielt: die Änderungen von CR-GC-1035, -1043 und -952 ergeben eine Auswahl, die den damaligen Schlupf-Test enthält.
+- [x] Eine geänderte Testdatei wählt `tests/verify-model.completeness.test.ts` (`tests/test-selection.geladen.test.ts`, rot gesehen). Ursache war `selectForChange`: es übersprang die gemessenen Leser einer geänderten Testdatei. Dazu wählt ein gemessenes Verzeichnis-Listing seinen Lister, wenn eine Datei darin neu oder gelöscht ist; ein Listing zählt nur, wenn Repo-Code es aufruft.
+- [x] Eine geänderte Skill-Datei wählt die Skill-Tests, die sie lesen. War seit CR-GC-1040 schon erfüllt (gemessene Lesezugriffe); der Test bleibt als Wächter, rot nicht möglich.
+- [x] Nachgespielt mit heutiger Messung: 1043 vorher 1 / nachher 15 Dateien, Schlupf-Test nachher enthalten; 1035 13 / 14, enthalten; 952 34 / 40, enthalten. Eine neue Datei unter `src/` wählt 199 Tests (168 Lister von `src/`, vor allem build-stamp) — gemessen, nur bei neuen oder gelöschten Dateien.
 
 ---
 

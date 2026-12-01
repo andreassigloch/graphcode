@@ -6,7 +6,8 @@
  * Je Testdatei ein eigener vitest-Lauf mit dem Lese-Protokoll (`model-test-set.trace.cjs`) in jedem
  * Node-Prozess. Ohne Argument misst es nur, was fehlt oder sich geändert hat (Fingerabdruck), und
  * streicht Einträge gelöschter Dateien — nach einem neuen Test sind das Sekunden. `--alle` misst
- * alles neu (~12 min); nötig, wenn sich `isModelLanePath` oder `isLoadedPath` ändert. Ein roter Test bricht ab: was er
+ * alles neu (~12 min); nötig, wenn sich `isModelLanePath`, `isLoadedPath` oder das Lese-Protokoll ändert. `laedt` führt auch
+ * Verzeichnisse, die Repo-Code listet, als `dir/` (CR-GC-1048): eine neue Datei darunter wählt den Lister. Ein roter Test bricht ab: was er
  * gelesen hätte, ist unbekannt, und eine unvollständige Messung würde ihn still aus der Spur nehmen.
  *
  * @author andreas@siglochconsulting
@@ -25,17 +26,23 @@ const alle = process.argv.includes('--alle');
 const files = allTestFiles(REPO);
 const old = MEASUREMENT.dateien;
 const hashes = Object.fromEntries(files.map((f) => [f, hashOf(readFileSync(join(REPO, f), 'utf8'))]));
-// Wer die Messung selbst liest (der Vollständigkeits-Test), läuft zuletzt — vorher wäre sie unvollständig.
+// Wer die Messung selbst liest, läuft nach den übrigen — vorher wäre sie unvollständig.
 // Das gilt auch für die CODE-Spur (CR-GC-1040): `buildContext` liest `model-test-set.json`, ein
 // Test darüber ist mit unvollständiger Messung rot (eine Testdatei ohne Messung erzwingt den Volllauf).
 const liestMessung = (f) => /model-test-set\.mjs|test-selection-audit|verify[-:](code|full)/.test(readFileSync(join(REPO, f), 'utf8'));
+// Reihenfolge der Leser (CR-GC-1048): zuerst, wer die Messung als Daten liest (`model-test-set.mjs`, der Vollständigkeits-Test),
+// zuletzt, wer sie zur Auswahl benutzt (`test-selection-audit`, `verify:code`) — dessen Aussagen über Leser stützen sich auf die
+// fertigen Einträge der ersten Gruppe.
+const stufe = (f) => (!liestMessung(f) ? 0 : /test-selection-audit|verify[-:](code|full)/.test(readFileSync(join(REPO, f), 'utf8')) ? 2 : 1);
 const todo = files
   .filter((f) => alle || old[f]?.hash !== hashes[f] || !Array.isArray(old[f]?.laedt))
-  .sort((a, b) => Number(liestMessung(a)) - Number(liestMessung(b)) || a.localeCompare(b));
+  .sort((a, b) => stufe(a) - stufe(b) || a.localeCompare(b));
 
+/** Datei, oder bei `dir/` ein Verzeichnis (gemessenes Listing, CR-GC-1048). */
 const istDatei = (rel) => {
   try {
-    return statSync(join(REPO, rel)).isFile();
+    const st = statSync(join(REPO, rel));
+    return rel.endsWith('/') ? st.isDirectory() : st.isFile();
   } catch {
     return false;
   }
