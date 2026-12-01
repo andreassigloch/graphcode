@@ -409,7 +409,8 @@
       "id": "CR-GC-1049",
       "type": "CR",
       "name": "Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full",
-      "description": "docs/cr/open/CR-GC-1049-doku-nach-cr-gc-1047-claude-md-kennzahle.md"
+      "description": "docs/cr/done/CR-GC-1049-doku-nach-cr-gc-1047-claude-md-kennzahle.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-105",
@@ -42088,5 +42089,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1695
+  "graphVersion": 1696
 }
