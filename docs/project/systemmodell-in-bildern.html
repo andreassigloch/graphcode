@@ -1007,6 +1007,79 @@ ol.steps .meta { font-size: 0.82rem; color: var(--muted); }
 </div>
 <p class="muted" style="margin-top:10px;font-size:0.9rem">Die Demo zeigt den interaktiven Zug, nicht den Automodus. Was laut Leitlinie offen ist, nennen wir offen.</p>
 </section>
+
+<!-- ───────────────────────── E8 Normen ───────────────────────── -->
+<section class="bs" data-bs="E8" id="normen">
+<h2>Welche Normen das Modell abdecken kann</h2>
+<div class="summary">
+  <div class="eyebrow">Kurz gesagt</div>
+  <p>Das Modell deckt den Teil einer Norm ab, der sich als Modell ausdrücken lässt: Anforderungen und ihre Gliederung, Zuordnung zu Funktionen und Modulen, Schnittstellen, Rückverfolgbarkeit und den Nachweis der Prüfung. Prozesspflichten wie Abstimmung, Planung oder Reifegrad belegt kein Dokument, auch kein erzeugtes. Drei Normen sind am Text geprüft; die übrigen sind im Prinzip zugeordnet. In den Sicherheitsnormen fehlt überall dasselbe: die Integritätsstufe (ASIL, SIL, DAL) und die Gefährdungsanalyse als Quelle der Anforderungen.</p>
+</div>
+<div class="example" style="margin-top:16px"><strong>An der Paketstation.</strong> „Fach öffnet höchstens 2 s nach gültigem Code“ ist eine Anforderung. Das Modell nennt, welche Funktion sie erfüllt, welchem Modul diese Funktion gehört und welcher Test sie belegt. Diese Kette verlangt jede Norm unten. Eine Sicherheitsnorm verlangt zusätzlich: „Fach öffnet nie ohne gültigen Code“ trägt eine Integritätsstufe, und jede abgeleitete Anforderung erbt sie. Dieses Merkmal kennt das Modell noch nicht.</div>
+
+<h3 style="margin-top:28px">Am Normtext geprüft</h3>
+<div class="tablewrap">
+<table class="design">
+  <thead><tr><th>Norm</th><th>Was das Modell liefert</th><th>Stand</th></tr></thead>
+  <tbody>
+    <tr><td>ISO/IEC/IEEE 29148:2018 (Anforderungen)</td><td>Anforderungsspezifikation mit der Gliederung der Norm, als Word und PDF; Rückverfolgbarkeit bis zum Test. Es fehlen die Attribute Verantwortlicher, Priorität, Risiko und Begründung.</td><td><span class="tag-part">teilweise</span></td></tr>
+    <tr><td>ISO/IEC/IEEE 15288:2023 mit 15289 (Lebenszyklus, Dokumentinhalte)</td><td>Anforderungen, Architektur, Schnittstellen und Prüfergebnisse als erzeugte Sichten</td><td><span class="tag-part">teilweise</span></td></tr>
+    <tr><td>Automotive SPICE 4.0 (SYS.1–5, SWE.1–6, SUP.10)</td><td>Rückverfolgbarkeit in beide Richtungen, über jede Ebene. Die inhaltliche Übereinstimmung zweier verbundener Texte bleibt Review.</td><td><span class="tag-part">teilweise</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="muted" style="margin-top:8px;font-size:0.9rem">Von zehn Arten dokument-belegbarer Anforderungen dieser drei Normen erfüllt das Modell 4 ganz und 5 teilweise. Eine Art, der Sinn einer Anforderung, braucht menschliches Urteil (Stand 2026-11-12).</p>
+
+<details class="details">
+<summary>Allgemeine Normen für System- und Anforderungsentwicklung, im Prinzip abdeckbar</summary>
+<div class="tablewrap">
+<table class="design">
+  <thead><tr><th>Norm</th><th>Was passt</th><th>Was fehlt</th></tr></thead>
+  <tbody>
+    <tr><td>ISO/IEC/IEEE 12207:2017 (Software-Lebenszyklus)</td><td>dieselbe Gliederung wie 15288</td><td>wie 15288</td></tr>
+    <tr><td>ISO/IEC/IEEE 42010:2022 (Architekturbeschreibung)</td><td>alle Sichten aus einem Modell; die Verbindungen belegen, dass die Sichten zueinander passen</td><td>Anliegen der Stakeholder und Sichtvorgaben sind keine Bausteine</td></tr>
+    <tr><td>ISO/IEC/IEEE 24748-1 und -4 (Anwendung des Lebenszyklus)</td><td>Reviews als Marken SRR, PDR, CDR und TRR; Meilensteine</td><td>Eingangs- und Ausgangskriterien der Reviews</td></tr>
+    <tr><td>ISO/IEC/IEEE 29119-3, IEEE 1012 (Testdokumentation, Verifikation)</td><td>Test mit Methode, Ebene und Ergebnis; Testkonzept und Integrationsplan</td><td>Testumgebung, Eingangs- und Ausgangskriterien</td></tr>
+    <tr><td>INCOSE Guide to Writing Requirements, EARS, IREB</td><td>Satzform und Prüfregeln für die Formulierung</td><td>nur die Form, nicht der Sinn; die Liste zu meidender Wörter ist nicht als Prüfregel umgesetzt</td></tr>
+    <tr><td>ISO/IEC 25010:2023 (Qualitätsmerkmale)</td><td>nicht-funktionale Anforderungen</td><td>keine Unterart wie Sicherheit oder Bedienbarkeit</td></tr>
+    <tr><td>ReqIF 1.2, SysML v2 (Austauschformate)</td><td>jeder Baustein hat ein Gegenstück, etwa Funktion zu Action und Modul zu Part</td><td>es gibt keinen Export</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<details class="details">
+<summary>Sicherheits- und Branchennormen, nur der Modellanteil</summary>
+<div class="tablewrap">
+<table class="design">
+  <thead><tr><th>Norm</th><th>Was passt</th><th>Was fehlt</th></tr></thead>
+  <tbody>
+    <tr><td>ISO 26262 (Fahrzeug, funktionale Sicherheit)</td><td>Sicherheitsziel, dann funktionale und technische Anforderung, Zuordnung zum Modul, Prüfung; FMEA nach AIAG-VDA</td><td>ASIL und seine Aufteilung, Gefährdungsanalyse (HARA), Fehlerbaum</td></tr>
+    <tr><td>ISO/SAE 21434 (Fahrzeug, Cybersecurity)</td><td>Schutzziel, Anforderung, Zuordnung, Test</td><td>Bedrohungsanalyse (TARA), Stufe CAL</td></tr>
+    <tr><td>ISO 21448 (SOTIF)</td><td>Anforderung und Test je auslösender Bedingung</td><td>die Analyse selbst</td></tr>
+    <tr><td>IEC 61508 (funktionale Sicherheit, allgemein)</td><td>Spezifikation der Sicherheitsanforderungen, Architektur, Rückverfolgbarkeit</td><td>SIL</td></tr>
+    <tr><td>EN 50716, EN 50126, EN 50129 (Bahn)</td><td>Anforderungsspezifikation, Architektur, Rückverfolgbarkeit, Prüfbericht</td><td>SIL, Sicherheitsnachweis</td></tr>
+    <tr><td>IEC 62304 mit ISO 14971 (Medizinprodukte)</td><td>Risikomaßnahme als Anforderung mit Prüfung</td><td>Software-Sicherheitsklasse A, B, C</td></tr>
+    <tr><td>ARP4754B, DO-178C, DO-254 (Luftfahrt)</td><td>Funktion, System- und Item-Anforderung; Anforderung über Code bis Test verfolgt</td><td>DAL, Abdeckung des Codes durch Tests</td></tr>
+    <tr><td>ECSS-E-ST-10-06C, -40C (Raumfahrt)</td><td>technische Anforderungsspezifikation, Prüfmatrix</td><td>die Attribute der ECSS</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<h3 style="margin-top:28px">Was offen ist</h3>
+<div class="tablewrap">
+<table class="design">
+  <thead><tr><th>Teil</th><th>Stand</th></tr></thead>
+  <tbody>
+    <tr><td>Normen außer 29148, 15288 und Automotive SPICE am Text prüfen</td><td><span class="tag-open">offen</span> die Zuordnung oben stammt aus der Kenntnis der Normen, nicht aus dem Volltext</td></tr>
+    <tr><td>Integritätsstufe an Anforderung, Funktion und Modul</td><td><span class="tag-open">offen</span> braucht einen neuen Baustein-Wert im gemeinsamen Katalog</td></tr>
+    <tr><td>Gefährdung und Bedrohung als Quelle einer Anforderung</td><td><span class="tag-open">offen</span> heute nur die FMEA-Rolle „Risiko“ und „Maßnahme“</td></tr>
+    <tr><td>Prozesspflichten: Abstimmung, Planung, Reifegrad (ISO 9001, CMMI, ISO/IEC 33000)</td><td>außerhalb des Modells; kein Dokument belegt sie</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
 </div>
 
 <script>
@@ -1349,9 +1422,9 @@ ol.steps .meta { font-size: 0.82rem; color: var(--muted); }
   // ── Schalter für die Zielgruppe (Bausteinkonzept docs/project/vorfuehrung-bausteinkonzept.md) ──
   // weg: der Pfad der Zielgruppe · auch: weitere ●-Bausteine · nachfrage: ○, eingeklappt. Der Rest ist ausgeblendet.
   const AUD = {
-    alle: { weg: ['I1', 'E3', 'E2', 'E4', 'E5', 'E6', 'E7', 'E1', 'D1', 'D2', 'D3', 'D4'], auch: [], nachfrage: [], hint: '' },
-    theorie: { weg: ['I1', 'E1', 'E2', 'E4', 'D1'], auch: ['E3', 'E6', 'D2'], nachfrage: ['E5'], hint: 'Einstieg: Begriffe' },
-    spez: { weg: ['I1', 'E2', 'E5', 'D1', 'D3'], auch: [], nachfrage: ['E1', 'E3', 'E7', 'D2'], hint: 'Einstieg: Anforderungsbaum' },
+    alle: { weg: ['I1', 'E3', 'E2', 'E4', 'E5', 'E6', 'E7', 'E1', 'D1', 'D2', 'D3', 'D4', 'E8'], auch: [], nachfrage: [], hint: '' },
+    theorie: { weg: ['I1', 'E1', 'E2', 'E4', 'D1'], auch: ['E3', 'E6', 'D2'], nachfrage: ['E5', 'E8'], hint: 'Einstieg: Begriffe' },
+    spez: { weg: ['I1', 'E2', 'E5', 'D1', 'D3'], auch: ['E8'], nachfrage: ['E1', 'E3', 'E7', 'D2'], hint: 'Einstieg: Anforderungsbaum' },
     code: { weg: ['I1', 'E7', 'E5', 'D2', 'D4'], auch: [], nachfrage: ['E2', 'E3', 'E4', 'E6', 'D1'], hint: 'Einstieg: Methode' }
   };
   const wrap = document.querySelector('.wrap');

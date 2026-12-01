@@ -52,6 +52,7 @@ die Zielgruppe (Theorie · Spezifikation · Code · Alle) und blendet die übrig
 | D2 | Eine Blackbox ein- und ausklappen, Anschlüsse am Rand | Viewer | ● | ○ | ● |
 | D3 | Bestand einlesen, verstreute Anforderungen zusammenführen | `se:import-doc`, `se:import-code`; Kapitel neu | – | ● | – |
 | D4 | Der Agent baut interaktiv eine Änderung durch das Gate, der Graph wählt die Tests | Agent | – | – | ● |
+| E8 | Welche Normen das Modell abdecken kann: Modellanteil je Norm, Lücke Integritätsstufe | `SPIKE-GC-norm-dokumentanteil-RESULTS`; Kapitel neu | ○ | ● | – |
 
 **Je Zielgruppe:**
 - **Theorie:** I1 → E1 → E2 → E4 → D1, danach E3, E6 und D2 (● laut Tabelle)
