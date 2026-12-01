@@ -858,9 +858,10 @@
       ]
     },
     "tests/auto-export.test.ts": {
-      "hash": "bbd4eb3bc472fe8c",
+      "hash": "2ad2f69e36a86aa1",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/build-stamp.ts",
         "src/kernel/call-edges.ts",
@@ -16896,9 +16897,15 @@
       ]
     },
     "tests/test-schlupf.test.ts": {
-      "hash": "6871d2461f77d88c",
+      "hash": "57e9dc2aabed7f71",
       "liest": [],
       "laedt": [
+        ".env",
+        "scripts/aenderung-melden.mjs",
+        "scripts/grenzmenge.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/verify-full.mjs",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -20973,14 +20980,6 @@
     },
     "tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts": {
       "hash": "674816b13f355204",
-      "liest": [],
-      "laedt": [
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
-    "tests/vertrag/SCHEMA-metric-vector.vertrag.test.ts": {
-      "hash": "0e38dae8da7241bd",
       "liest": [],
       "laedt": [
         "tests/setup/git-env.setup.ts",
