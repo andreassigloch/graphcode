@@ -59,6 +59,12 @@ export function steerAdvisoryIsSilent(a: SteerAdvisory): boolean {
   return a.before === 0 && a.after === 0 && a.improvement === 0 && !a.removesElements;
 }
 
+/**
+ * CR-GC-1044: der Steuerwert liest nur `STEER_RULES` (se-engine `steerScore`); nur diese Regeln laufen
+ * (`evaluateAllRules`-Filter, wie se-engine CR-SM-378). Das Ergebnis ist gleich dem des vollen Katalogs.
+ */
+const STEUERREGELN: ReadonlySet<string> = new Set(STEER_RULES);
+
 /** Der Steuerwert des Standes davor: Score und Elementzahl (CR-GC-1044: einmal je Stand gemessen). */
 export interface SteerDavor {
   readonly score: number;
@@ -67,7 +73,7 @@ export interface SteerDavor {
 
 export function measureSteer(before: Graph, policy: MetricPolicy): SteerDavor {
   const b = toOntologyGraph(before);
-  return { score: steerScore(evaluateAllRules(b, policy)).score, elements: b.elements.length };
+  return { score: steerScore(evaluateAllRules(b, policy, STEUERREGELN)).score, elements: b.elements.length };
 }
 
 /** Der Chebyshev-Score vor und nach dem Zug. Pure Messung, deterministisch. */
@@ -78,7 +84,7 @@ export function computeSteerAdvisory(before: Graph, after: Graph, policy: Metric
 /** Wie `computeSteerAdvisory`, mit dem schon gemessenen Stand davor (`measureSteer(before, policy)`). */
 export function steerAdvisoryFrom(davor: SteerDavor, after: Graph, policy: MetricPolicy): SteerAdvisory {
   const a = toOntologyGraph(after);
-  const sa = steerScore(evaluateAllRules(a, policy));
+  const sa = steerScore(evaluateAllRules(a, policy, STEUERREGELN));
   return {
     rules: STEER_RULES,
     before: davor.score,

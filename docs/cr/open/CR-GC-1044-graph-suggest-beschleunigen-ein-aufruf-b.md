@@ -56,7 +56,17 @@ Befund zu `suggestEdits` (CPU-Profil, `node --cpu-prof`, 6 Aufrufe, Werte je Auf
 - `GraphIndex.build`/`push` (`@sigloch/contracts` `graph-index.js`): rund 600 ms inklusive über alle Aufrufer, davon `push` 475 ms Eigenzeit; jede Kandidaten-Kopie baut den Index neu.
 - In den Regelauswertungen (Gate und se-engine gleichermaßen, Quelle `@sigloch/contracts`): `crShouldHaveMilestone` (`cr-quality-rules.js:136`) rund 440 ms und `similarity.build` (`similarity.js:56`) rund 420 ms je Aufruf, im Gate also je Probezug. Beides liegt in contracts, nicht in graphcode.
 
-Offener Befund in graphcode-Code (nicht gebaut, Auftrag verlangt Meldung): `steerAdvisoryFrom` (`src/kernel/measure/fit-advisory.ts:81`) wertet je Probezug den vollen Regelkatalog auf dem Stand danach aus (`evaluateAllRules(a, policy)`), rund 630 ms je Aufruf über 7 Edits. Der Steuerwert liest nur `STEER_RULES`; `evaluateAllRules` nimmt als dritten Parameter die Teilmenge (so rechnet `suggestEdits` selbst, CR-SM-378). Ein Umbau würde den Aufruf auf ungefähr 3,8 s senken; die Grenze 1,0 s bliebe unerreicht. Entscheidung des Autors, ob eigener CR.
+Umbau nach dem Befund (selber CR): `steerAdvisoryFrom` und `measureSteer` (`src/kernel/measure/fit-advisory.ts`) rufen `evaluateAllRules` mit der Teilmenge `STEER_RULES` (wie se-engine CR-SM-378). Der Bericht liefert nur `SteerAdvisory` (Score, worstAt), keinen Leser der vollen Violations-Liste; derselbe Bericht läuft auch in `graph_mutate` (`mitBericht`) und rechnet dort ebenso. Steuerwert gleich: `tests/steuerwert.gleich-nach-r6-entfernung.test.ts` und `tests/suggest.gleiche-vorschlaege.test.ts` grün; Rotkontrolle: ohne R-04 in der Teilmenge fällt der Steuerwert-Test.
+
+Nachmessung nach dem Umbau, gleiche Messung, zwei Durchgänge hintereinander im selben Zeitfenster (CPU-Zeit, ms):
+
+| Schritt | davor (6ab568b8) | danach (Teilmenge) |
+|---|---|---|
+| `suggestEdits` | 1597 / 1604 | 1634 / 1644 |
+| Trockenlauf im Gate | 1526 / 1513 | 1543 / 1542 |
+| `evaluateRules` | 138 / 135 | 206 / 180 |
+| Berichte und Rest | 1077 / 1198 | 280 / 310 |
+| Aufruf gesamt | 4338 / 4450 | 3663 / 3676 |
 
 Item für den Rest in se-engine: ITEM-2026-1774 (CR-SM-465, `suggestEdits` 1422 ms). Die Befunde oben (delta, `bestBySteer`, Index je Kopie) gehören dort hinein.
 
