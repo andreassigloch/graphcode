@@ -962,6 +962,10 @@
       "hash": "b510498917ff6f13",
       "liest": []
     },
+    "tests/suggest.gleiche-vorschlaege.test.ts": {
+      "hash": "d441a92e65be4074",
+      "liest": []
+    },
     "tests/suggest.merge.test.ts": {
       "hash": "0196d9d681bdc081",
       "liest": [

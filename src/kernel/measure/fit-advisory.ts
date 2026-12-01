@@ -50,13 +50,14 @@ export function archMetrics(graph: Graph): MetricVector {
   return metrics(toOntologyGraph(graph), { layer: 'arch' });
 }
 
-function measure(graph: Graph): number[] {
+/** Der ℝ⁶-Ist-Vektor als Zahlenreihe — der Stand davor, einmal gemessen (CR-GC-1044). */
+export function measure(graph: Graph): number[] {
   return toArray(archMetrics(graph));
 }
 
 /** Δm(before → after) auf layer:'arch'. Pure Messung, deterministisch. */
-export function computeFitAdvisory(before: Graph, after: Graph): FitAdvisory {
-  const b = measure(before);
+export function computeFitAdvisory(before: Graph, after: Graph, davor: number[] = measure(before)): FitAdvisory {
+  const b = davor;
   const a = measure(after);
   const delta = a.map((x, i) => x - b[i]);
   const advisory: FitAdvisory = {
@@ -123,18 +124,32 @@ export function steerAdvisoryIsSilent(a: SteerAdvisory): boolean {
   return a.before === 0 && a.after === 0 && a.improvement === 0 && !a.removesElements;
 }
 
+/** Der Steuerwert des Standes davor: Score und Elementzahl (CR-GC-1044: einmal je Stand gemessen). */
+export interface SteerDavor {
+  readonly score: number;
+  readonly elements: number;
+}
+
+export function measureSteer(before: Graph, policy: MetricPolicy): SteerDavor {
+  const b = toOntologyGraph(before);
+  return { score: steerScore(evaluateAllRules(b, policy)).score, elements: b.elements.length };
+}
+
 /** Der Chebyshev-Score vor und nach dem Zug. Pure Messung, deterministisch. */
 export function computeSteerAdvisory(before: Graph, after: Graph, policy: MetricPolicy): SteerAdvisory {
-  const b = toOntologyGraph(before);
+  return steerAdvisoryFrom(measureSteer(before, policy), after, policy);
+}
+
+/** Wie `computeSteerAdvisory`, mit dem schon gemessenen Stand davor (`measureSteer(before, policy)`). */
+export function steerAdvisoryFrom(davor: SteerDavor, after: Graph, policy: MetricPolicy): SteerAdvisory {
   const a = toOntologyGraph(after);
-  const sb = steerScore(evaluateAllRules(b, policy));
   const sa = steerScore(evaluateAllRules(a, policy));
   return {
     rules: STEER_RULES,
-    before: sb.score,
+    before: davor.score,
     after: sa.score,
-    improvement: sb.score - sa.score,
+    improvement: davor.score - sa.score,
     worstAt: sa.worstAt,
-    removesElements: a.elements.length < b.elements.length,
+    removesElements: a.elements.length < davor.elements,
   };
 }

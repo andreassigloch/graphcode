@@ -54,15 +54,37 @@ export function gateViolations(engine: DefaultRuleEngine, graph: Graph): RuleVio
   }));
 }
 
+/**
+ * Der Stand, gegen den ein Zug urteilt, samt den Funden, die schon in ihm stehen (CR-GC-1044).
+ * Die Funde zu berechnen kostet eine volle Regelauswertung; urteilen mehrere Probezüge über
+ * DENSELBEN Stand, entsteht sie einmal.
+ */
+export interface Basis {
+  readonly snapshot: Graph;
+  readonly baselineKeys: ReadonlySet<string>;
+}
+
 export class Gate {
   constructor(private readonly deps: GateDeps) {}
+
+  /** Der aktuelle Stand der Arbeitskopie mit seiner Regelbasis (eine Regelauswertung). */
+  basis(): Basis {
+    const snapshot = this.deps.store.current();
+    return { snapshot, baselineKeys: new Set(this.evaluate(snapshot).map(violationKey)) };
+  }
 
   /**
    * Urteilen und speichern (CR-GC-778). Neben dem Urteil gibt das Gate den Stand davor und danach
    * heraus — das Paar, aus dem ein Aufrufer berichten kann (`measure/zug-bericht.ts`). Ein
    * geblockter Zug hat kein Paar: der Kandidat ist verworfen, es gibt nichts zu berichten.
    */
-  async apply(commands: MutateCommand[], dryRun = false): Promise<GateOutcome> {
+  /**
+   * `basis` gesetzt (CR-GC-1044) = Probezug gegen diesen Stand: Stand und Regelbasis kommen von dort,
+   * die Arbeitskopie bleibt unberührt — es gibt nichts wiederherzustellen. Dasselbe Urteil wie ohne
+   * `basis`; nur die Regelbasis wird nicht je Zug neu gerechnet. Setzt `dryRun` voraus.
+   */
+  async apply(commands: MutateCommand[], dryRun = false, basis: Basis | null = null): Promise<GateOutcome> {
+    if (basis && !dryRun) throw new Error('Gate.apply: eine Basis gilt nur für einen Probezug (dryRun)');
     // Step 0 — shape validation (CR-GC-239). MCP transports hand commands over as
     // plain JSON; a shape typo (`op:"add_node"`, flat fields) must never pass the
     // gate as a silent no-op with success:true. Parse EVERY command against the
@@ -146,8 +168,7 @@ export class Gate {
     // violations stay visible via evaluateRules()/readiness; they just don't gate.
     // The store's working copy stays untouched until the gate accepts — a block has
     // nothing to roll back.
-    const snapshot = this.deps.store.current();
-    const baselineKeys = new Set(this.evaluate(snapshot).map(violationKey));
+    const { snapshot, baselineKeys } = basis ?? this.basis();
     const { graph: candidate, delta } = applyCommands(cloneGraph(snapshot), commands);
 
     // Step 3 — evaluate, then keep only the violations this mutation introduced.
@@ -191,7 +212,7 @@ export class Gate {
     // stops at the verdict: no persist, no drift marker — but the in-memory
     // working copy KEEPS the applied state for cumulative replay preview
     // (the caller restores it via loadGraph()).
-    await this.deps.store.commit(candidate, dryRun ? null : delta);
+    if (!basis) await this.deps.store.commit(candidate, dryRun ? null : delta);
     const mutations = delta.upsertNodes.length + delta.deleteNodes.length + delta.upsertEdges.length + delta.deleteEdges.length;
     // CR-GC-524: a batch that changed nothing leaves no drift — no marker, no re-export owed.
     if (!dryRun && mutations > 0) {

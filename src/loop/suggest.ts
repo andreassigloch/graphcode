@@ -46,7 +46,7 @@ import {
   persistIntentAnchors,
 } from './target-profile.js';
 import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
-import { mitBericht } from '../kernel/measure/zug-bericht.js';
+import { mitBericht, messeDavor } from '../kernel/measure/zug-bericht.js';
 import { gedaempft, merkeSuggestAufruf } from './umbau-ausloeser.js';
 
 // -------------------------------------------------------------------------
@@ -268,32 +268,34 @@ export function bindSuggestTools(ctx: ToolPort) {
       const suggestions = suggestEdits(og, { layer: input.layer });
 
       // dryRun-Preview der Template-Edits auf der Schreibkette (kein Interleaving
-      // mit echten Writes); nach jedem Preview zurück auf die Disk-Basis, damit
-      // jeder Edit gegen DENSELBEN Stand beurteilt wird und nichts liegen bleibt.
+      // mit echten Writes). Alle Edits werden gegen DENSELBEN Stand beurteilt (`probeMany`):
+      // die Probezüge schreiben nichts in die Arbeitskopie, es bleibt nichts liegen. CR-GC-1044:
+      // Regelbasis, ℝ⁶ und Steuerwert des Standes davor entstehen einmal je Aufruf, nicht je Edit.
       const verdicts = await serializeToolWrite(async () => {
-        const out: (SuggestVerdict | undefined)[] = [];
-        for (const s of suggestions) {
-          if (!s.edit) {
-            out.push(undefined);
-            continue;
-          }
-          // Der dryRun urteilt über den VOLLSTÄNDIGEN Verbund (CR-GC-435/444).
-          // Das Gate bewertet nur den Endzustand des Batches; Zwischenzustände
-          // („zwei Allokationen", „zwei SCHEMAs an einem FLOW") werden nie
-          // gemessen. Welche Kante weicht bzw. welcher Merge mitlaufen muss, hat
-          // se-engine hergeleitet — hier wird kein Grammatikwissen nachgebaut.
+        const mitEdit = suggestions.filter((s) => s.edit);
+        // Der Dry-Run urteilt über den VOLLSTÄNDIGEN Verbund (CR-GC-435/444).
+        // Das Gate bewertet nur den Endzustand des Batches; Zwischenzustände
+        // („zwei Allokationen", „zwei SCHEMAs an einem FLOW") werden nie
+        // gemessen. Welche Kante weicht bzw. welcher Merge mitlaufen muss, hat
+        // se-engine hergeleitet — hier wird kein Grammatikwissen nachgebaut.
+        const outcomes = await harness.probeMany(mitEdit.map((s) => batchFor(s.edit!)));
+        const policy = harness.getMetricPolicy();
+        const stand = outcomes.find((o) => o.states)?.states?.before;
+        const davor = stand ? messeDavor(stand, policy) : undefined;
+        const urteile: SuggestVerdict[] = [];
+        mitEdit.forEach((_s, i) => {
           // CR-GC-778: Architekturmass und Steuerwert rechnet das Werkzeug aus dem Paar des Gates.
-          const res = mitBericht(await harness.mutateWithStates(batchFor(s.edit), { dryRun: true }), harness.getMetricPolicy(), { fit: true });
-          await harness.loadGraph();
-          out.push({
+          const res = mitBericht(outcomes[i], policy, { fit: true }, davor);
+          urteile.push({
             tier: res.tier,
             success: res.success,
             violations: res.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
             fitDelta: res.fitAdvisory?.delta ?? [],
             steer: res.steerAdvisory,
           });
-        }
-        return out;
+        });
+        let n = 0;
+        return suggestions.map((s) => (s.edit ? urteile[n++] : undefined));
       });
 
       // CR-GC-431 — die publizierte Zahl misst das, was ausgeliefert wird:

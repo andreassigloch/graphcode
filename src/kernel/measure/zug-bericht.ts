@@ -34,7 +34,7 @@ import {
   type MetricPolicy,
 } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../conformance.js';
-import { computeFitAdvisory, computeSteerAdvisory, FitAdvisory, SteerAdvisory } from './fit-advisory.js';
+import { computeFitAdvisory, steerAdvisoryFrom, measure, measureSteer, FitAdvisory, SteerAdvisory, type SteerDavor } from './fit-advisory.js';
 import { congruenceWorkOrder, WorkOrder } from './work-order.js';
 
 const Kennungen = z.array(z.string());
@@ -113,12 +113,32 @@ export interface ZugStaende {
   after: Graph;
 }
 
-export function zugBericht(before: Graph, after: Graph, policy: MetricPolicy, opts: { fit: boolean }): ZugBericht | BerichtFehlt {
+/**
+ * Die Messwerte des Standes davor, die in jedem Bericht gebraucht werden (CR-GC-1044). Mehrere Züge
+ * über denselben Stand messen ihn einmal, nicht einmal je Zug.
+ */
+export interface Davor {
+  readonly graph: Graph;
+  readonly fit: number[];
+  readonly steer: SteerDavor;
+}
+
+export function messeDavor(graph: Graph, policy: MetricPolicy): Davor {
+  return { graph, fit: measure(graph), steer: measureSteer(graph, policy) };
+}
+
+export function zugBericht(
+  before: Graph,
+  after: Graph,
+  policy: MetricPolicy,
+  opts: { fit: boolean },
+  davor: Davor = messeDavor(before, policy),
+): ZugBericht | BerichtFehlt {
   try {
     const bericht: ZugBericht = {
       // `fit` ist der Probelauf: beide Berichte haben nur dort einen Leser (CR-GC-778, CR-GC-790).
-      ...(opts.fit ? { fitAdvisory: computeFitAdvisory(before, after), metricsAfter: computeMetricsAfter(before, after) } : {}),
-      steerAdvisory: computeSteerAdvisory(before, after, policy),
+      ...(opts.fit ? { fitAdvisory: computeFitAdvisory(before, after, davor.fit), metricsAfter: computeMetricsAfter(before, after) } : {}),
+      steerAdvisory: steerAdvisoryFrom(davor.steer, after, policy),
       workOrder: congruenceWorkOrder(before, after),
     };
     // CR-GC-982: der Bericht quert die Grenze zur Werkzeugschicht — der Erzeuger prueft ihn (RC-04).
@@ -135,7 +155,10 @@ export function mitBericht<R extends object>(
   outcome: { result: R; states: ZugStaende | null },
   policy: MetricPolicy,
   opts: { fit: boolean },
+  davor?: Davor,
 ): R & Partial<ZugBericht & BerichtFehlt> {
   if (!outcome.states) return outcome.result;
-  return { ...outcome.result, ...zugBericht(outcome.states.before, outcome.states.after, policy, opts) };
+  // Ein `davor` gilt nur für den Stand, den es gemessen hat (Identität), nie für einen anderen.
+  const passt = davor !== undefined && davor.graph === outcome.states.before ? davor : undefined;
+  return { ...outcome.result, ...zugBericht(outcome.states.before, outcome.states.after, policy, opts, passt) };
 }

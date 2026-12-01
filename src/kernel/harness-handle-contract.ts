@@ -47,6 +47,7 @@ const Mitglieder = {
   testImpact: z.function(),
   mutate: z.function(),
   mutateWithStates: z.function(),
+  probeMany: z.function(),
   evaluateRules: z.function(),
   importGraph: z.function(),
   seedFromJson: z.function(),

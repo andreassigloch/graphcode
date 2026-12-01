@@ -13,11 +13,32 @@ _(kein Text — Befund/Zielbild hier ausarbeiten, BEVOR die Arbeit startet)_
 - **Solution:** Erst messen, dann bauen. (1) Anteile je Schritt am Selbstmodell erheben (Regelauswertung, Kandidaten, Trockenlauf je Kandidat durchs Gate, Kennzahlen). (2) Den größten Anteil beheben; kein Cache, der einen alten Stand liefert, kein Timeout.
 - **Impact:** Jede Modelländerung mit offenem Architekturbefund kostet heute rund 4,5 s Wartezeit für alle Sitzungen am Host.
 
+## Messung (Umsetzer, 2026-12-01)
+
+Selbstmodell `docs/graph/graphcode.graph.json` (1869 Elemente, 4658 Traces), Wegwerf-Store über `openMeasured`, Median aus 10 Aufrufen nach einem Warmlauf, 11 Kandidaten, davon 7 mit Edit. Ein Aufruf des Handlers `graph_suggest` (Default k=5, layer arch).
+
+| Schritt | Ort | vorher ms | nachher ms |
+|---|---|---|---|
+| Kandidaten `suggestEdits` | `@sigloch/se-engine` (`node_modules/@sigloch/se-engine/dist/suggest.js:34`, aufgerufen `src/loop/suggest.ts` Zeile 268) | 1355 | 1422 |
+| Trockenlauf durchs Gate, 7 Edits | `src/kernel/gate.ts` `run` | 1726 | 1077 |
+| Berichte je Edit (Architekturmaß, Steuerwert, Kennzahlen, Arbeitsauftrag) | `src/kernel/measure/zug-bericht.ts` | 1993 | 1200 (davon 141 Stand davor einmal) |
+| `loadGraph` nach jedem Edit | `src/kernel/graph-store.ts` | 609 | 0 (entfallen) |
+| `evaluateRules` für `merkeSuggestAufruf` | `src/loop/suggest.ts` | 127 | 124 |
+| Aufruf gesamt | | 5939 | 4068 |
+
+Befund: Im Gate machen 14 volle Regelauswertungen (`Gate.evaluate`, je rund 140 ms) fast die ganze Zeit aus, davon 7 auf dem immer gleichen Stand davor. Die Berichte rechnen `evaluateAllRules`, ℝ⁶ und Kennzahlen des Stands davor ebenfalls je Edit neu.
+
+Root cause: Jeder der 7 Probezüge rechnet den unveränderten Stand davor (Regelbasis im Gate, ℝ⁶, Steuerwert) neu und stellt danach die Arbeitskopie mit `loadGraph` wieder her.
+
+Umbau: `Gate.basis()` und `Gate.probe()` (Regelbasis einmal, Arbeitskopie bleibt unberührt), `GraphCodeHarness.probeMany()`, `messeDavor()` in `zug-bericht.ts`. `graph_suggest` ruft sie einmal je Aufruf. Der Stand davor ist nur für genau den Graphen gültig, den er gemessen hat (Identitätsprüfung); es gibt keinen Cache über Aufrufe hinweg.
+
+Akzeptanz: Gleichheit der Vorschläge ist durch `tests/suggest.gleiche-vorschlaege.test.ts` belegt (Reihenfolge als Festwert vor dem Umbau, Urteil je Edit gegen den unveränderten Weg von `graph_mutate`, Positivkontrolle rot gesehen). Die Grenze 1,0 s ist NICHT erreicht (4068 ms). Der größte Rest ist `suggestEdits` in `@sigloch/se-engine` mit 1422 ms (35 %); allein er liegt über der Grenze. Dafür ist ein CR im Repo sigloch-modules nötig.
+
 ## Akzeptanz
 
-- [ ] Messung vorher/nachher am Selbstmodell, Median aus 10 Aufrufen, Anteile je Schritt im CR.
+- [x] Messung vorher/nachher am Selbstmodell, Median aus 10 Aufrufen, Anteile je Schritt im CR.
 - [ ] Host blockiert je Aufruf ≤ 1,0 s (Vorschlag, vom Autor zu bestätigen).
-- [ ] Gleiche Vorschläge in gleicher Reihenfolge vor und nach dem Umbau (Test).
+- [x] Gleiche Vorschläge in gleicher Reihenfolge vor und nach dem Umbau (Test).
 
 ---
 

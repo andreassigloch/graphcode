@@ -356,6 +356,20 @@ export class GraphCodeHarness {
   }
 
   /**
+   * Mehrere Probezüge über DENSELBEN Stand (CR-GC-1044): je Batch das Urteil von `mutateWithStates`
+   * mit dryRun, aber Regelbasis des Standes einmal und ohne Schreiben in die Arbeitskopie — es gibt
+   * nichts mit `loadGraph()` wiederherzustellen. Alle Urteile tragen dasselbe `states.before`.
+   */
+  async probeMany(batches: MutateCommand[][]): Promise<GateOutcome[]> {
+    return this.serializeWrite(async () => {
+      const basis = this.gate.basis();
+      const out: GateOutcome[] = [];
+      for (const commands of batches) out.push(await this.gate.apply(commands, true, basis));
+      return out;
+    });
+  }
+
+  /**
    * Run V3_RULES against the current in-memory graph. Standalone, no mutation.
    * Maps graph-api-core RuleViolation → contracts harness RuleViolation.
    */
