@@ -636,10 +636,6 @@
       "hash": "dc4650bfff592905",
       "liest": []
     },
-    "tests/push-pruefung.test.ts": {
-      "hash": "6a9279cab7ea2906",
-      "liest": []
-    },
     "tests/randbreiten.test.ts": {
       "hash": "55b788948ef2d500",
       "liest": [
