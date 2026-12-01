@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 651 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 652 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 651 CR · 636 done · 1 open.
+Total: 652 CR · 636 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -271,6 +271,7 @@ Total: 651 CR · 636 done · 1 open.
 | `CR-GC-1046` | done | verify:full nimmt mehrere CR-IDs: ein Suite-Lauf, eine Messzeile je CR |
 | `CR-GC-1047` | n/a | Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen |
 | `CR-GC-1048` | n/a | verify:code waehlt tests/verify-model.completeness.test.ts nicht, wenn sich eine Testdatei aendert — Schlupf im Volllauf CR-GC-1043 |
+| `CR-GC-1049` | n/a | Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

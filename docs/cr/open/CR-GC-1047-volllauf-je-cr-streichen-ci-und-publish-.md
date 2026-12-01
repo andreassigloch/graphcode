@@ -15,6 +15,10 @@
   4. CLAUDE.md (Test discipline, Tabelle der Spuren), `docs/messung/kennzahlen.md` und `scripts/messung.mjs` (Größe 9 liest `dauer`) nachziehen; FAQ `welche-tests-fahren` in aise-bok nachziehen (Koordinator).
 - **Impact:** Ein CR-Abschluss kostet lokal `verify:code` (Median 60 % eines Volllaufs) statt `verify:code` plus Volllauf. Die Messung des Schlupfs bleibt erhalten, aus CI statt lokal.
 
+## Schnitt (01.12.2026)
+
+Dateigrenze 10: CR-GC-1047 trägt den Code (verify-full.mjs löschen, package.json, ci.yml, scripts/schlupf-aus-ci.mjs, test-schlupf.ts, test-schlupf.test.ts, Fixture, Vertragstest SCHEMA-schlupf-zeile, messung.mjs, aenderungsmeldung.test.ts). Text in CLAUDE.md, kennzahlen.md und im Spike-Test geht an CR-GC-1049.
+
 ## Akzeptanz
 
 - [ ] `grep` findet `verify:full` und `verify-full` nur noch in CR-/Archiv-Prosa und in `testauswahl.jsonl`.
@@ -31,6 +35,8 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Bleibt der Volllauf je CR vor dem Abschluss? | Nein. CI auf master und der Publish-Lauf sind der Riegel | Autor 01.12.2026 nach Auswertung von testauswahl.jsonl (s. Root cause) |
+| Ruft die Messung aus CI `graph_test_ingest`? | Nein; sie schreibt nur `testauswahl.jsonl`. Ergebnisse ins Modell meldet weiter `verify:code` | Der CI-Bericht liegt nicht beim Store; das Modell schreibt nur der Koordinator |
+| Bleibt `SCHLUPF_SCHWELLE`? | Nein, gestrichen; Größe 6 in `messung.mjs` nennt die Folge ohne Schwelle | Folgt aus „Volllauf je CR gestrichen": die Schwelle entscheidet nichts mehr |
 | Wird Schlupf weiter gemessen? | Ja, aus den CI-Läufen, eine Zeile je CR | Autor 01.12.2026; ohne Messung entscheidet nichts mehr über die Auswahl |
 
 ---

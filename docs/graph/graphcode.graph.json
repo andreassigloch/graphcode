@@ -405,6 +405,12 @@
       "description": "docs/cr/open/CR-GC-1048-verify-code-waehlt-tests-verify-model-co.md"
     },
     {
+      "id": "CR-GC-1049",
+      "type": "CR",
+      "name": "Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full",
+      "description": "docs/cr/open/CR-GC-1049-doku-nach-cr-gc-1047-claude-md-kennzahle.md"
+    },
+    {
       "id": "CR-GC-105",
       "type": "CR",
       "name": "Architektur-Verfeinerung",
@@ -42131,5 +42137,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1689
+  "graphVersion": 1690
 }
