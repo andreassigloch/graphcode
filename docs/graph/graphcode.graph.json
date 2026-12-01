@@ -379,7 +379,8 @@
       "id": "CR-GC-1045",
       "type": "CR",
       "name": "R6-Anzeige entfernen: graph_metrics.fit, delta in graph_suggest, FitAdvisory und known-answer-set; Steuerwert bleibt",
-      "description": "docs/cr/open/CR-GC-1045-r6-anzeige-entfernen-graph-metrics-fit-d.md"
+      "description": "docs/cr/done/CR-GC-1045-r6-anzeige-entfernen-graph-metrics-fit-d.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1046",
@@ -42069,5 +42070,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1683
+  "graphVersion": 1684
 }
