@@ -23,6 +23,12 @@ Beobachtet 2026-09-25 (CR-GC-660): 'verify-code' fuer src/loop/preflight.ts waeh
 
 Abnahme: Jeder der fünf Fälle (565 und diese vier) wählt nach dem CR die genannten Testdateien.
 
+## Grenze
+
+Die Messung veraltet, wenn sich nur der Code unter Test ändert (Annahme 2 des Umsetzers). Offen in ITEM-2026-1775.
+
+Fall 565 selbst: `preflight.ts` und die Executor-Tests liegen seit CR-GC-775 nicht mehr in graphcode; belegt am Ersatzfall `focus-set.ts`.
+
 ---
 
 ## Entscheidungen
@@ -31,6 +37,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Gilt eine gemessene Ladung als Bindung? Eine geänderte Datei ohne Knoten im Modell, die laut Messung ein Test lädt, wählt diesen Test, statt die volle Suite auszulösen. | Ja | Autor 01.12.: sonst wählt ein Skript unter scripts/ nie seinen eigenen Test. Ändert die Regel aus CR-GC-134, -381, -541 (FAQ testauswahl-nie-leer); ohne Knoten UND ohne Leser bleibt der Volllauf. |
 
 ---
 
