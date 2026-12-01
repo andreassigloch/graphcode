@@ -33,7 +33,8 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 - `npm run verify:model`: 45 Dateien, 414 Tests grün.
 - `npm run verify:code`: keine Quelldatei im Änderungssatz, nichts zu fahren.
 - Auswahl aus dem Schnitt (`cli.scaffold`, `knowledge-binding`, `SCHEMA-cli-command.vertrag`): 88 Tests grün.
-- Smoke: siehe Abschluss.
+- `npm run verify:full CR-GC-1038`: 355 Dateien, 8858 Tests grün, Schlupf 0.
+- Smoke 2026-12-01: der echte Hook `scripts/githooks/pre-push` über den Commit dieses CR: läuft über `aise push-pruefung`, keine Befunde, Exit 0.
 
 ---
 
