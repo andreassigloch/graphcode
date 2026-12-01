@@ -367,7 +367,8 @@
       "id": "CR-GC-1043",
       "type": "CR",
       "name": "Modell-Spur haengt unter Last: Worker blockiert in nativem Warten bei offenem Kuzu-Store (rewind, metrics, auto-export); dazu zeitabhaengiger Test auto-export coalesced",
-      "description": "docs/cr/open/CR-GC-1043-modell-spur-haengt-unter-last-worker-blo.md"
+      "description": "docs/cr/done/CR-GC-1043-modell-spur-haengt-unter-last-worker-blo.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1044",
@@ -42071,5 +42072,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1685
+  "graphVersion": 1686
 }

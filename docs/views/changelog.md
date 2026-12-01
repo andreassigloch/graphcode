@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 651 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 651 CR · 633 done · 1 open.
+Total: 651 CR · 634 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -265,7 +265,7 @@ Total: 651 CR · 633 done · 1 open.
 | `CR-GC-1040` | n/a | Testauswahl folgt nur direkten Imports — preflight.ts waehlt die Executor-Tests nicht, die ihn ueber den Gate-Zugang pruefen |
 | `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code |
 | `CR-GC-1042` | n/a | Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang |
-| `CR-GC-1043` | n/a | Modell-Spur haengt unter Last: Worker blockiert in nativem Warten bei offenem Kuzu-Store (rewind, metrics, auto-export); dazu zeitabhaengiger Test auto-export coalesced |
+| `CR-GC-1043` | done | Modell-Spur haengt unter Last: Worker blockiert in nativem Warten bei offenem Kuzu-Store (rewind, metrics, auto-export); dazu zeitabhaengiger Test auto-export coalesced |
 | `CR-GC-1044` | n/a | graph_suggest beschleunigen: ein Aufruf blockiert den Host 4,3 bis 4,6 s (CR-GVE-401); der Agent ruft es bei offenem Befund von R-04, CR-01, BW-02, RD-04 nach jeder Modellaenderung (CR-GC-934) |
 | `CR-GC-1045` | done | R6-Anzeige entfernen: graph_metrics.fit, delta in graph_suggest, FitAdvisory und known-answer-set; Steuerwert bleibt |
 | `CR-GC-1046` | done | verify:full nimmt mehrere CR-IDs: ein Suite-Lauf, eine Messzeile je CR |
