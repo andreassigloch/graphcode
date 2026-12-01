@@ -118,6 +118,8 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   `docs/messung/testauswahl.jsonl` whether a red test lay **outside** the selection `verify:code`
   makes for that CR's change (Schlupf). After **10 consecutive CODE-lane CRs without Schlupf** the
   per-CR full run is dropped; CI and publish keep it. One Schlupf resets the count.
+  Several CRs on the same commit share one run: `npm run verify:full <CR-ID> <CR-ID> …` writes
+  one line per CR (CR-GC-1046).
 - **Three lanes, one rule: the lane must fit the diff** (CR-GC-399/535/541). The `pre-commit` hook
   names the lane for the staged diff; it runs only the model lane, CI runs the full suite.
 

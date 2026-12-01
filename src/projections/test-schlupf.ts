@@ -20,6 +20,19 @@ import { join } from 'node:path';
 import { z } from 'zod/v4';
 import type { Graph } from '@sigloch/graph-api-core';
 
+/** Form einer CR-Kennung, z. B. `CR-GC-718`. */
+const CR_ID = /^CR-[A-Z]+-\d+[A-Z]?$/;
+
+/**
+ * CR-GC-1046: die CR-Kennungen eines Volllaufs. Ein Lauf deckt alle CRs auf demselben Commit;
+ * je CR entsteht eine Messzeile. Leer oder eine ungültige Kennung ergibt `null` — der Runner
+ * bricht dann vor dem Lauf ab. Doppelte Kennungen zählen einmal.
+ */
+export function crIdsAus(argv: readonly string[]): string[] | null {
+  if (argv.length === 0 || argv.some((a) => !CR_ID.test(a))) return null;
+  return [...new Set(argv)];
+}
+
 /** So viele CRs der CODE-Spur ohne Schlupf in Folge, dann entfällt der Volllauf je CR. */
 export const SCHLUPF_SCHWELLE = 10;
 

@@ -10,6 +10,7 @@ import { join, relative } from 'node:path';
 import type { Graph } from '@sigloch/graph-api-core';
 import {
   blackboxBindung,
+  crIdsAus,
   dauerVon,
   laufUrteil,
   leseSchlupfZeilen as leseSchlupfZeilenSync,
@@ -245,4 +246,22 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
       rmSync(lauf.root, { recursive: true, force: true });
     }
   }, 60_000);
+});
+
+describe('CR-GC-1046: ein Volllauf für mehrere CRs', () => {
+  it('nimmt mehrere Kennungen, doppelte zählen einmal', () => {
+    expect(crIdsAus(['CR-GC-1044', 'CR-GC-1045', 'CR-GC-1044'])).toEqual(['CR-GC-1044', 'CR-GC-1045']);
+    expect(crIdsAus(['CR-GC-718'])).toEqual(['CR-GC-718']);
+  });
+
+  it('leer oder eine ungültige Kennung ergibt null', () => {
+    expect(crIdsAus([])).toBeNull();
+    expect(crIdsAus(['CR-GC-1044', '1045'])).toBeNull();
+  });
+
+  it('der Runner bricht bei einer ungültigen Kennung vor dem Lauf mit Exit 2 ab', () => {
+    const r = spawnSync('node', ['scripts/verify-full.mjs', 'CR-GC-1044', 'kein-cr'], { encoding: 'utf8' });
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain('<CR-ID> [<CR-ID> …]');
+  });
 });
