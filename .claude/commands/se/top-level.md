@@ -1,6 +1,6 @@
 ---
 name: se:top-level
-version: 14
+version: 15
 description: Cut the top level — SYS blackbox, use cases, architecture targets, then the triad (FUNC / FCHAIN + contracts / MOD + stack) at the width per level that RD-04 and RD-05 judge, recursing by blackbox decomposition until a FUNC carries a realRef
 ---
 
@@ -99,7 +99,7 @@ _Warum hier keine feste Zahl mehr steht (CR-GC-629): diese Seite nannte an zwei 
 
 1. **Every entry point is a FUNC.** That covers an MCP tool, a CLI verb, an npm script and a skill. An actor reaches only these. Wrong: the agent sends a flow to the kernel function that computes the impact. Right: agent → impact tool → kernel function.
 2. **One FLOW is one hop between caller and callee.** It has one producer (IO-02). The answer goes back to the caller, not to whoever reads it last. Wrong: the gate's report flows straight to the agent. Right: gate → tool → agent.
-3. **A store flow ends only at a function that reads the store.** A function that gets the graph as an argument receives it from its caller. Wrong: the store feeds the fit advisory, while in code the tool passes the graph in.
+3. **A store flow ends only at a function that reads the store.** A function that gets the graph as an argument receives it from its caller. Wrong: the store feeds the steer advisory, while in code the tool passes the graph in.
 4. **One entry node per chain.** The trigger is the entry from which every member of the chain is reached. Several actors may start the same chain only at that entry node and with the same contract (SCHEMA); who started it is then a field in the contract. A second entry node or a second contract is a second chain: start-up, shutdown, a host and a health check are separate chains, and so are an MCP tool and a CLI verb that start the same work. An actor in the middle is allowed: the approver who sees a proposal and approves it receives a `sync` flow from the chain and feeds the next member. That member splits the chain into segments; the chain stays one. FC-06 reports four cases: a chain with no trigger, triggers at different members or contracts, an actor that only delivers in advance (`[predelivery]`: the function reads the data itself, so it is no actor flow), and a flow without `sync`. A receipt (`async` hand-over, `sync` back) triggers nothing; the chain runs on. A chain counts its members per FUNC: a start-up flow on a shared function appears in every chain that contains the function.
 5. **A property is a functional REQ at the FUNC that carries it, not a chain.** "Runs without a model call" has no sequence. A chain for it lists functions that never call each other. Right: `REQ-gate-without-model-call` with `FUNC-apply-gate -satisfy->` it; a FUNC satisfies only functional REQs.
 6. **The `realRef` names the symbol on the path, not a wrapper around it.**
@@ -149,7 +149,7 @@ If the story is shorter than the model, the model has duplicates. If it is longe
 
 ### The rhythm: one story, three to five corrections
 
-Expect **iterations, not exploration**. The story is written once, then corrected by the person who knows the domain — three to five rounds is normal and healthy. Each correction produces exactly **one** model batch: correct the sentence, dry-run, apply, measure. Do not batch corrections together; the fit advisory is only readable one move at a time.
+Expect **iterations, not exploration**. The story is written once, then corrected by the person who knows the domain — three to five rounds is normal and healthy. Each correction produces exactly **one** model batch: correct the sentence, dry-run, apply, measure. Do not batch corrections together; the steer advisory is only readable one move at a time.
 
 What wasted rounds on the first run, measured:
 
