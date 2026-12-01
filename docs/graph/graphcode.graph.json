@@ -376,6 +376,12 @@
       "description": "docs/cr/open/CR-GC-1044-graph-suggest-beschleunigen-ein-aufruf-b.md"
     },
     {
+      "id": "CR-GC-1045",
+      "type": "CR",
+      "name": "R6-Anzeige entfernen: graph_metrics.fit, delta in graph_suggest, FitAdvisory und known-answer-set; Steuerwert bleibt",
+      "description": "docs/cr/open/CR-GC-1045-r6-anzeige-entfernen-graph-metrics-fit-d.md"
+    },
+    {
       "id": "CR-GC-105",
       "type": "CR",
       "name": "Architektur-Verfeinerung",
@@ -42297,5 +42303,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1674
+  "graphVersion": 1675
 }
