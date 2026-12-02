@@ -456,7 +456,8 @@
       "id": "CR-GC-1054",
       "type": "CR",
       "name": "Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag",
-      "description": "docs/cr/open/CR-GC-1054-antworten-von-graph-suggest-graph-help-g.md"
+      "description": "docs/cr/done/CR-GC-1054-antworten-von-graph-suggest-graph-help-g.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1055",
@@ -42406,5 +42407,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1724
+  "graphVersion": 1725
 }

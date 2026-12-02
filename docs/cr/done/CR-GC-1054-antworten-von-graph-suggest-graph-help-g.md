@@ -40,6 +40,21 @@ graphcode-Sitzung (der pre-commit-Hook blockt Code ohne Modell, RC-01/RC-12).
 
 keine
 
+## Ergebnis und Abweichungen
+
+- Code: Commits e5f27327 und a048f294 (Lane ITEM-2026-982). `GraphHelpAnswerSchema` in `src/projections/help.ts`,
+  `GraphGetNodeAnswerSchema` in `src/surface/read.ts`; beide Handler parsen die Antwort.
+- Modell (v1721 bis v1724): `SCHEMA-help-answer`, `SCHEMA-get-node-answer`, `FLOW-get-node-answer`;
+  `FLOW-help-answer` zeigt auf `SCHEMA-help-answer`.
+- Vertragstests erzeugt und grün: 85 Fälle für `SCHEMA-help-answer`, 32 für `SCHEMA-get-node-answer`.
+- Abweichung 1: Die erste Integration war rot. Die neue Testdatei war nicht gemessen
+  (`scripts/model-test-set.json`); `npm run verify:model:messen` in der Lane hat das behoben.
+- Abweichung 2: Ein dritter TEST-Knoten `TEST-antwort-help-get-node-am-handler` bindet
+  `tests/answer-contracts-help-get-node.test.ts` (Akzeptanz 1, Antwort der echten Handler).
+- Abweichung 3: `beispiele`, `gegenbeispiel` und `quelle` stehen im Schema ausgeschrieben. contracts führt
+  `ElementDefinition` nur als Interface, nicht als Zod-Schema.
+- Offen bleibt RC-04 an `SCHEMA-skill-text`; die Beschreibung des Knotens begründet ihn (CR-GC-1017).
+
 ---
 
 ## Umfang laut `graph_impact`
