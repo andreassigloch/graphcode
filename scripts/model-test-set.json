@@ -2929,7 +2929,7 @@
       ]
     },
     "tests/decision-texts.test.ts": {
-      "hash": "4250769e35c2c7a2",
+      "hash": "e547a30b3930ec17",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -2961,7 +2961,6 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -14707,12 +14706,11 @@
       ]
     },
     "tests/rewind.test.ts": {
-      "hash": "6ed928f3db9424d5",
+      "hash": "49654b622ef22bdf",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",

@@ -450,7 +450,6 @@ export function scriptedActor(focus: ParsedFocus, seq: number): unknown[] | null
 
     // A UC with no scenario chain: give it a chain and decompose the chain into steps.
     case 'UC-03':
-    case 'FC-02':
       for (const uc of elementIds) {
         const chain = `FCHAIN-${uc}-${seq}`;
         cmds.push(node(chain, 'FCHAIN', `Scenario of ${uc}`, `The ordered steps that carry out ${uc}.`));

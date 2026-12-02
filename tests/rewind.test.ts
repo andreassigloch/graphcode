@@ -283,7 +283,7 @@ describe('UC-graph-time-travel is modelled, not just built (CR-GC-311)', () => {
   });
 
   it('trips none of the UC/FCHAIN completeness rules any more', () => {
-    // UC-02 (error, no ACTOR), UC-03 and FC-02 (no scenario) all fired on this UC
+    // UC-02 (error, no ACTOR), and UC-03 (no scenario) all fired on this UC
     // before the CR — the exact rules that should have flagged it and never ran,
     // because SE_DESCRIPTOR wires only V3_RULES + MT_RULES (CR-GC-312).
     // Cast: the SSOT is the runtime shape the rules read; the exported TS type demands
@@ -294,7 +294,6 @@ describe('UC-graph-time-travel is modelled, not just built (CR-GC-311)', () => {
 
     expect(fired).not.toContain('UC-02');
     expect(fired).not.toContain('UC-03');
-    expect(fired).not.toContain('FC-02');
   });
 
   it('binds every new FUNC to a symbol that exists on disk (RC-01)', () => {

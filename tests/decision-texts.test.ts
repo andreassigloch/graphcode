@@ -114,7 +114,7 @@ describe('CR-GC-594: die Abnahme-Politik steht einmal und ueberall gleich', () =
   it('keine Architekturregel ist abnehmbar', async () => {
     const { ABNEHMBAR: alle } = await import('../src/loop/decisions.js');
     const { STEER_RULES } = await import('@sigloch/se-engine');
-    for (const id of [...STEER_RULES, 'R-02', 'R-10', 'R-15', 'R-22', 'RD-01', 'RD-05', 'UC-01', 'UC-02', 'FC-02', 'FC-04', 'IO-01']) {
+    for (const id of [...STEER_RULES, 'R-02', 'R-10', 'R-15', 'R-22', 'RD-01', 'RD-05', 'UC-01', 'UC-02', 'FC-04', 'IO-01']) {
       expect(alle.has(id), id).toBe(false);
     }
   });
