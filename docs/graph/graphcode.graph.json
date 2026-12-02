@@ -435,7 +435,8 @@
       "id": "CR-GC-1051",
       "type": "CR",
       "name": "REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko)",
-      "description": "docs/cr/open/CR-GC-1051-req-open-point-asked-hat-keine-eltern-ke.md"
+      "description": "docs/cr/done/CR-GC-1051-req-open-point-asked-hat-keine-eltern-ke.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1052",
@@ -10038,6 +10039,15 @@
       ]
     },
     {
+      "id": "REQ-generate-offener-punkt-als-annahme",
+      "type": "REQ",
+      "name": "se:generate legt offene Punkte als Annahme ab",
+      "description": "Der Skill se:generate muss eine offene Entscheidung des Auftraggebers als Annahme ins Modell legen und in der Schlussmeldung nennen und darf nur fragen, wenn ein Mensch antworten kann.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-graceful-degradation",
       "type": "REQ",
       "name": "Betrieb ohne LLM (Degraded-Modus)",
@@ -10098,7 +10108,7 @@
       "kinds": [
         "non-functional"
       ],
-      "role": "mitigation"
+      "role": null
     },
     {
       "id": "REQ-graph-state-recall",
@@ -14126,6 +14136,21 @@
       ]
     },
     {
+      "id": "TEST-decision-texts",
+      "type": "TEST",
+      "name": "Entscheidungstexte gegen das Register",
+      "description": "Die ausgelieferten Texte tragen jede Entscheidung des Registers woertlich und widersprechen ihr nicht; se:generate und GRAPHCODE.md tragen die Regel fuer offene Punkte.",
+      "testRefs": [
+        {
+          "file": "tests/decision-texts.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-02T15:15:06.410Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-deny-headless-question",
       "type": "TEST",
       "name": "Keine Rueckfrage ins Leere im headless-Lauf",
@@ -14136,7 +14161,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-02T15:15:06.410Z"
         }
       ]
     },
@@ -19582,6 +19607,21 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1051",
+      "target": "REQ-generate-offener-punkt-als-annahme",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1051",
+      "target": "REQ-open-point-asked",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1056",
+      "target": "REQ-graph-snapshot-per-commit",
+      "type": "relation"
     },
     {
       "source": "CR-GC-106",
@@ -36349,7 +36389,7 @@
     },
     {
       "source": "FUNC-se-generate",
-      "target": "REQ-open-point-asked",
+      "target": "REQ-generate-offener-punkt-als-annahme",
       "type": "satisfy"
     },
     {
@@ -37916,6 +37956,11 @@
       "created_at": "2026-06-18T00:00:00.000Z"
     },
     {
+      "source": "REQ-open-point-asked",
+      "target": "REQ-generate-offener-punkt-als-annahme",
+      "type": "compose"
+    },
+    {
       "source": "REQ-plan-gruppen",
       "target": "REQ-cr-gruppen-rechnen",
       "type": "compose"
@@ -39074,6 +39119,11 @@
       "type": "verify",
       "weight": 1,
       "created_at": "2026-06-19T00:00:00.000Z"
+    },
+    {
+      "source": "TEST-decision-texts",
+      "target": "REQ-generate-offener-punkt-als-annahme",
+      "type": "verify"
     },
     {
       "source": "TEST-deny-headless-question",
@@ -41995,6 +42045,11 @@
     },
     {
       "source": "UC-intent-to-code",
+      "target": "REQ-open-point-asked",
+      "type": "compose"
+    },
+    {
+      "source": "UC-intent-to-code",
       "target": "REQ-reduced-llm",
       "type": "compose"
     },
@@ -42205,5 +42260,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1714
+  "graphVersion": 1718
 }

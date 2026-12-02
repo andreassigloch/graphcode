@@ -38,7 +38,26 @@ Ein bis zwei Kanten im Selbstmodell. Kein Code, keine Testdatei.
 
 ## Entscheidungen
 
-keine
+| Frage | Festlegung | Begründung |
+|---|---|---|
+| Wer erfüllt eine funktionale REQ unter einem UC, wenn der Erfüller tiefer liegt? | Eine Kind-REQ an der Grenze des Erfüllers; kein Block der obersten Ebene. | FC-03 lehnt einen Block als Erfüller ab (Fehler): „FUNC-goal-steerer composes other FUNC and satisfies REQ-open-point-asked (a block carries no requirement)“. |
+
+## Verlauf
+
+1. RD-07 meldete nach dem compose-Zug den Sprung vom UC zu FUNC-se-generate (Trockenlauf, Modell v1714).
+2. Die Variante „FUNC-goal-steerer erfüllt“ fiel an FC-03.
+3. Angelegt ist `REQ-generate-offener-punkt-als-annahme` unter REQ-open-point-asked, erfüllt von
+   FUNC-se-generate. Ihr Text folgt der Entscheidung `openQuestions` in `src/loop/decisions.ts` (CR-GC-592).
+4. Den Nachweis trägt `TEST-decision-texts`, neu gebunden an `tests/decision-texts.test.ts`. Die Datei hatte
+   bisher keinen TEST-Knoten. TEST-deny-headless-question bleibt an REQ-open-point-asked.
+
+## Abweichungen vom CR-Text
+
+- Der Zug hat neun Kommandos statt ein bis zwei Kanten: zwei Knoten, vier neue Kanten, eine verlegte
+  satisfy-Kante, zwei relation-Kanten des CR.
+- Keine Testdatei geändert. Lauf vom 2026-12-02: beide Dateien grün, Ergebnis über `graph_test_ingest` eingetragen
+  (Modell v1717).
+- `rules_get_violations` meldet an beiden REQ keinen Befund.
 
 ---
 

@@ -227,6 +227,9 @@
 | `CR-GC-105` | relation | `REQ-impact-based-testing` |
 | `CR-GC-105` | relation | `REQ-interface-change-escalation` |
 | `CR-GC-105` | relation | `REQ-small-model-viable` |
+| `CR-GC-1051` | relation | `REQ-generate-offener-punkt-als-annahme` |
+| `CR-GC-1051` | relation | `REQ-open-point-asked` |
+| `CR-GC-1056` | relation | `REQ-graph-snapshot-per-commit` |
 | `CR-GC-106` | relation | `MOD-projections` |
 | `CR-GC-106` | relation | `MS-1-specification` |
 | `CR-GC-106` | relation | `REQ-interface-schema` |
@@ -3509,7 +3512,7 @@
 | `FUNC-se-fmea` | satisfy | `REQ-fmea-reads-places` |
 | `FUNC-se-generate` | allocate | `MOD-agent-surface` |
 | `FUNC-se-generate` | io | `FLOW-anleitung-se-generate` |
-| `FUNC-se-generate` | satisfy | `REQ-open-point-asked` |
+| `FUNC-se-generate` | satisfy | `REQ-generate-offener-punkt-als-annahme` |
 | `FUNC-se-help` | allocate | `MOD-agent-surface` |
 | `FUNC-se-help` | io | `FLOW-anleitung-se-help` |
 | `FUNC-se-help` | satisfy | `REQ-se-help-erklaert-aus-graph-help` |
@@ -3816,6 +3819,7 @@
 | `REQ-modellaustausch` | compose | `REQ-srs-29148` |
 | `REQ-npx-distribution` | compose | `REQ-status-sammeln` |
 | `REQ-one-gate-per-repo` | compose | `REQ-gate-only-writes` |
+| `REQ-open-point-asked` | compose | `REQ-generate-offener-punkt-als-annahme` |
 | `REQ-plan-gruppen` | compose | `REQ-cr-gruppen-rechnen` |
 | `REQ-plan-gruppen` | compose | `REQ-se-plan-nennt-gruppen` |
 | `REQ-real-health-check` | compose | `REQ-health-antwortet-stand` |
@@ -4036,6 +4040,7 @@
 | `TEST-dashboard-readonly` | verify | `REQ-artifact-freshness` |
 | `TEST-dashboard-readonly` | verify | `REQ-dashboard-readonly` |
 | `TEST-dashboard-readonly` | verify | `REQ-readiness-transparent` |
+| `TEST-decision-texts` | verify | `REQ-generate-offener-punkt-als-annahme` |
 | `TEST-deny-headless-question` | verify | `REQ-open-point-asked` |
 | `TEST-deny-stale-read` | verify | `REQ-graph-is-ssot` |
 | `TEST-distribution` | verify | `REQ-buildable-standalone` |
@@ -4604,6 +4609,7 @@
 | `UC-intent-to-code` | compose | `FCHAIN-typbindung` |
 | `UC-intent-to-code` | compose | `FCHAIN-verify-lane` |
 | `UC-intent-to-code` | compose | `REQ-code-quality` |
+| `UC-intent-to-code` | compose | `REQ-open-point-asked` |
 | `UC-intent-to-code` | compose | `REQ-reduced-llm` |
 | `UC-live-graph-view` | compose | `FCHAIN-dashboard-metrics` |
 | `UC-live-graph-view` | compose | `FCHAIN-health` |

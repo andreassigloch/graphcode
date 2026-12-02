@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 312 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 313 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 70 REQ
@@ -82,7 +82,7 @@
 | `REQ-versioned-cache` | `TEST-cache` | `MOD-surface` | — |
 | `REQ-werkzeuge-wirken-im-repo` | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` | — | — |
 
-### funktional (SWE.1 · HWE.1) — 209 REQ
+### funktional (SWE.1 · HWE.1) — 211 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -136,6 +136,7 @@
 | `REQ-gate-judges-and-stores` | `TEST-gate-urteilt-und-speichert` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-gate-only-writes` | `TEST-export-graph-guard` · `TEST-graph-realize` · `TEST-path-containment` · `TEST-single-write-door` | `SYS-graphcode` | — |
 | `REQ-gate-weist-vertragsfremd-ab` | `TEST-mutate-schema-guard` | `FUNC-mutate` | `MOD-kernel` |
+| `REQ-generate-offener-punkt-als-annahme` | `TEST-decision-texts` | `FUNC-se-generate` | `MOD-agent-surface` |
 | `REQ-graph-context-replaces-reading` | `TEST-graph-context-replaces-reading` | `MOD-surface` | — |
 | `REQ-graph-snapshot-per-commit` | `TEST-auto-export` · `TEST-graph-time-travel` | `FCHAIN-snapshot-freshness` | — |
 | `REQ-graph-state-recall` | `TEST-graph-time-travel` · `TEST-reseed` · `TEST-rewind` | — | — |
@@ -182,6 +183,7 @@
 | `REQ-no-extraction` | `TEST-capture` · `TEST-import-code-verb` | `FCHAIN-model-import` | — |
 | `REQ-npx-distribution` | `TEST-distribution` | `SYS-graphcode` | — |
 | `REQ-one-gate-per-repo` | `TEST-mcp-symmetry` · `TEST-mutate-gate` · `TEST-store-lock` | — | — |
+| `REQ-open-point-asked` | `TEST-deny-headless-question` | — | — |
 | `REQ-optimize-probes-and-presents` | `TEST-optimize-presents-impact` | `FUNC-se-optimize` | `MOD-agent-surface` |
 | `REQ-phase-gate-not-skippable` | `TEST-phase-gate-not-skippable` | `MOD-loop` | — |
 | `REQ-plan-gruppen` | `TEST-se-plan-groups` | — | — |
@@ -436,6 +438,7 @@
 | `REQ-gate-survives-rule-failure` | `TEST-gate-survives-rule-failure` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-gate-weist-vertragsfremd-ab` | `TEST-mutate-schema-guard` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-generate-nennt-suggest` | `TEST-umbau-ausloeser` | `FUNC-graph-generate-tool` | `MOD-loop` |
+| `REQ-generate-offener-punkt-als-annahme` | `TEST-decision-texts` | `FUNC-se-generate` | `MOD-agent-surface` |
 | `REQ-graph-code-conformance` | `TEST-code-conformance` | `FUNC-check-code-conformance` | `MOD-kernel` |
 | `REQ-graph-context-replaces-reading` | `TEST-graph-context-replaces-reading` | `MOD-surface` | — |
 | `REQ-graph-integrity` | `TEST-codec-validation` · `TEST-graph-integrity` · `TEST-import-sys-anchor` · `TEST-merge-no-duplicate-edge` | `MOD-projections` | — |
@@ -484,7 +487,6 @@
 | `REQ-modulkennzahlen-je-mod` | `TEST-graph-metrics` | `FUNC-module-metrics` | `MOD-projections` |
 | `REQ-mutate-befund-je-element` | `TEST-mutate-violations-leser` | `FUNC-import-doc` | `MOD-agent-surface` |
 | `REQ-near-duplicate-detection` | `TEST-nd-similarity` | `FUNC-evaluate-rules` | `MOD-kernel` |
-| `REQ-open-point-asked` | `TEST-deny-headless-question` | `FUNC-se-generate` | `MOD-agent-surface` |
 | `REQ-optimize-probes-and-presents` | `TEST-optimize-presents-impact` | `FUNC-se-optimize` | `MOD-agent-surface` |
 | `REQ-phase-gate-not-skippable` | `TEST-phase-gate-not-skippable` | `MOD-loop` | — |
 | `REQ-plan-stufe-null` | `TEST-skill-zugangsliste` | `FUNC-se-plan` | `MOD-agent-surface` |

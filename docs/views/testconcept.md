@@ -4,7 +4,7 @@
 
 # graphcode — Test Concept
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 308 TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 309 TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.
 
 ```
               ╱╲
@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|
 | Validation | UC (9) | validation (VAL.1) | 1 | 1 / 9 use cases played through | ⚠ 8 UC not played through |
 | System | SYS (1) | system verification (SYS.5) | 46 | 35 / 35 system requirements | ✓ |
-| Use-case | UC (9) | requirements verification (SWE.6 · HWE.4) | 62 | 9 / 9 use cases | ✓ |
+| Use-case | UC (9) | requirements verification (SWE.6 · HWE.4) | 63 | 9 / 9 use cases | ✓ |
 | Integration | FUNC↔FUNC (341 conn) | integration verification (SYS.4 · SWE.5) | 44 | 217 / 341 connections | ✗ 124 uncovered |
 | Interface | SCHEMA (105) | integration verification (SYS.4 · SWE.5) | 134 | 103 / 105 schemas | ⚠ 2 without a test |
 | Module | MOD (7) | component verification (SWE.5 · HWE.3) | 54 | 6 / 7 | ⚠ 1 without a verified requirement |

@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 661 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 661 CR · 643 done · 1 open.
+Total: 661 CR · 644 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -273,7 +273,7 @@ Total: 661 CR · 643 done · 1 open.
 | `CR-GC-1048` | done | verify:code waehlt tests/verify-model.completeness.test.ts nicht, wenn sich eine Testdatei aendert — Schlupf im Volllauf CR-GC-1043 |
 | `CR-GC-1049` | done | Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full |
 | `CR-GC-1050` | done | FC-02 entfaellt (CR-SM-412): generate.test.ts-Steuerfaelle, steering-graphs-Fixture, decision-texts/rewind-Tests auf UC-03 bzw. andere Stufe-2-Regel umstellen |
-| `CR-GC-1051` | n/a | REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko) |
+| `CR-GC-1051` | done | REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko) |
 | `CR-GC-1052` | done | graph_test_ingest meldet 'no TEST node carries a testRefs entry pointing at this file', obwohl der Knoten den Eintrag traegt - vermutlich still verworfen wegen ungueltigem result-Wert im Bestandseintrag |
 | `CR-GC-1053` | n/a | rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen |
 | `CR-GC-1054` | n/a | Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag |
