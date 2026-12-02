@@ -27,7 +27,9 @@ Zwei REQ statt einer, weil zwei Funktionen in zwei Modulen erfüllen:
 - `REQ-proxy-alter-code-keine-befoerderung`, `satisfy` von `FUNC-host-proxy`, `verify` von `TEST-host-shim`.
 - relation-Kanten von CR-GC-1041 auf beide REQ, `FUNC-claim-store-lock`, `FUNC-host-proxy`, `MOD-kernel`, `MOD-surface`.
 
-Schließen erst nach dem Lauf auf der Zielumgebung (Release von graphcode, Freigabe des Autors) und nach den Modellzügen.
+## Zielumgebung (02.12.2026)
+
+Release 0.42.1 (Freigabe des Autors), per `aise rollout` in alle Repos der Familie eingezogen. Smoke in sirail mit dem Registry-Paket: `graphcode status` meldet „Version OK, CLI 0.42.1 · Repo 0.42.1“; `dist/surface/host-shim.js` enthält `promoteNurMitAktuellemCode`. Ein Host, gestartet um 10:35:22, schreibt in `owner.lock` `boot.codeMtimeMs` = 07:51:10, den Stand des eingezogenen Builds, nicht die Zeit der Lock-Übernahme. Der Weg über die Beförderung eines Proxys ist auf der Zielumgebung nicht nachgestellt; er ist durch `TEST-host-shim` belegt.
 
 ---
 
