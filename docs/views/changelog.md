@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 661 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 661 CR · 645 done · 1 open.
+Total: 661 CR · 646 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -275,7 +275,7 @@ Total: 661 CR · 645 done · 1 open.
 | `CR-GC-1050` | done | FC-02 entfaellt (CR-SM-412): generate.test.ts-Steuerfaelle, steering-graphs-Fixture, decision-texts/rewind-Tests auf UC-03 bzw. andere Stufe-2-Regel umstellen |
 | `CR-GC-1051` | done | REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko) |
 | `CR-GC-1052` | done | graph_test_ingest meldet 'no TEST node carries a testRefs entry pointing at this file', obwohl der Knoten den Eintrag traegt - vermutlich still verworfen wegen ungueltigem result-Wert im Bestandseintrag |
-| `CR-GC-1053` | n/a | rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen |
+| `CR-GC-1053` | done | rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen |
 | `CR-GC-1054` | n/a | Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag |
 | `CR-GC-1055` | n/a | Aufrufvertrag als ein Objekt für zugBericht, Fehlerfall BerichtFehlt als eigenes SCHEMA (aus CR-GC-1024) |
 | `CR-GC-1056` | done | Rolle einer Anforderung laesst sich durch das Gate nicht zuruecknehmen (role null faellt an R-08); REQ-graph-snapshot-per-commit traegt mitigation ohne Risiko |

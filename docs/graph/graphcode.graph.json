@@ -449,7 +449,8 @@
       "id": "CR-GC-1053",
       "type": "CR",
       "name": "rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen",
-      "description": "docs/cr/open/CR-GC-1053-rules-evaluate-zeigt-abgenommene-funde-a.md"
+      "description": "docs/cr/done/CR-GC-1053-rules-evaluate-zeigt-abgenommene-funde-a.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1054",
@@ -42261,5 +42262,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1719
+  "graphVersion": 1720
 }
