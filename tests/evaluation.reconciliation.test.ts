@@ -93,13 +93,13 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
   });
 
   it('rules_evaluate ist dieselbe Grundgesamtheit wie rules_get_violations', async () => {
-    const evaluate = await tools.rules_evaluate.handler({});
+    const evaluate = await tools.rules_evaluate.handler({ detail: 'full' });
     const flat = await tools.rules_get_violations.handler({});
     expect(evaluate.violations.length).toBe(flat.total);
   });
 
   it('jedes Finding trägt seine Herkunft, und RC-Findings sind über ALLE Flächen sichtbar', async () => {
-    const evaluiert = await tools.rules_evaluate.handler({});
+    const evaluiert = await tools.rules_evaluate.handler({ detail: 'full' });
     const { skipped } = evaluiert;
     const violations = nurBefunde(evaluiert.violations);
     expect(skipped.filter((s) => !s.startsWith('rule:'))).toEqual([]);

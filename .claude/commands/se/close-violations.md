@@ -1,6 +1,6 @@
 ---
 name: se:close-violations
-version: 8
+version: 9
 description: Work the open findings of the governed graph down to zero — errors first, then warnings rule by rule; fix in the model, accept with a reason what the order leaves out, ask instead of inventing
 ---
 
@@ -19,7 +19,7 @@ Order — the groups arrive in it, take them from the top:
 
 ## Three ways out of a finding — pick one, never a fourth
 
-**1. Fix it in the model.** Follow the `fixHint`. For a missing trace, `rules_get_violations` `{ "ruleId": "<id>" }` carries `context.candidate_targets`, ranked by overlap — the top hit is usually right, but ranking is a hint, not truth: check that the edge makes semantic sense (does this TEST actually verify this REQ?).
+**1. Fix it in the model.** Follow the `fixHint`. For a missing trace, `rules_get_violations` `{ "ruleId": "<id>", "detail": "full" }` carries `context.candidate_targets`, ranked by overlap — the top hit is usually right, but ranking is a hint, not truth: check that the edge makes semantic sense (does this TEST actually verify this REQ?).
 
 ```
 ## Edges

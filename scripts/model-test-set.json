@@ -3844,7 +3844,7 @@
       ]
     },
     "tests/evaluation.reconciliation.test.ts": {
-      "hash": "0d9e9da2315f836d",
+      "hash": "3e8f27b2b6a1e1e9",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -3880,7 +3880,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -4039,6 +4039,7 @@
         "tests/contract.live-event.test.ts",
         "tests/contracts.kernel.test.ts",
         "tests/contracts.surface.test.ts",
+        "tests/decision-texts.test.ts",
         "tests/distribution.test.ts",
         "tests/export-graph-guard.test.ts",
         "tests/export.realref-materialize.test.ts",
@@ -4182,6 +4183,7 @@
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
         "tests/test-selection.audit.test.ts",
+        "tests/test-selection.geladen.test.ts",
         "tests/test-von-hand.test.ts",
         "tests/testreport.kopf-bindung.test.ts",
         "tests/testreport.ruecknahme.test.ts",
@@ -9609,10 +9611,9 @@
       ]
     },
     "tests/mcp.mutate-violations.test.ts": {
-      "hash": "c8df52cfa296f379",
+      "hash": "f50bf878f664775e",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11080,10 +11081,9 @@
       ]
     },
     "tests/mcp.violation-context.test.ts": {
-      "hash": "c19d5b3eb2fee2e3",
+      "hash": "b34c586f88f9c0df",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23879,10 +23879,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts": {
-      "hash": "e61afc9051fcb628",
+      "hash": "e0ae059be83cf8d6",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23924,10 +23923,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts": {
-      "hash": "6e2bed56699e7e46",
+      "hash": "c4a6b6a81e431174",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",

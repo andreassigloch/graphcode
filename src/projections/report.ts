@@ -64,14 +64,15 @@ import type { Verlauf } from './verlauf.js';
  */
 const detailField = z
   .enum(['summary', 'full', 'grouped'])
-  .default('full')
-  // CR-GC-722: der Text nennt die drei Formen, nicht ihre Herkunft. Der Default bleibt `full`
-  // (Zusage aus CR-GC-309, verankert in mcp.mutate-violations) — anders als bei graph_mutate.
+  .default('grouped')
+  // CR-GC-1057: Standard `grouped` (Entscheidung des Autors 2026-12-02; 98 von 100 Aufrufen hatten `full`
+  // überschrieben). Die frühere Zusage aus CR-GC-309 (Standard `full`) ist damit abgelöst.
   .describe(
-    'full (Default): jedes Finding ungekürzt inkl. `context` (candidate_targets) — auf großen ' +
-      'Modellen sehr groß. summary: ohne `context`, ein Eintrag je Verstoß. grouped: EINE Gruppe ' +
+    'grouped (Default): EINE Gruppe ' +
       'je ruleId mit stage, count, message, fixHint und bis zu 10 elementIds (`elementIdsOmitted` zählt ' +
-      'den Rest), in Arbeitsreihenfolge (Fehler, dann nach stage); `total` bleibt die Zahl der Verstöße.',
+      'den Rest), in Arbeitsreihenfolge (Fehler, dann nach stage); `total` bleibt die Zahl der Verstöße. ' +
+      'full: jedes Finding ungekürzt inkl. `context` (candidate_targets) — auf großen Modellen sehr groß. ' +
+      'summary: ohne `context`, ein Eintrag je Verstoß.',
   );
 
 /** Die drei Projektionen EINER Ergebnisliste (CR-GC-398 + CR-GC-411). */

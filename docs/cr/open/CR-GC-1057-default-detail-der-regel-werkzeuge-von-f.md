@@ -46,3 +46,23 @@ folgt danach dem Code (Pflege in aise-bok).
 
 Code: `src/projections/report.ts`, Skill `se:close-violations`, Tests. Läuft nach CR-GC-1053 (gleiche Datei) und vor
 CR-GC-1058 Teil 2 (Zusammenlegung der Werkzeuge).
+
+---
+
+## Umsetzung (Teil 1)
+
+**Dateien (10):** `src/projections/report.ts` (Standard `grouped`, Beschreibung, Zusage CR-GC-309 abgelöst), `.claude/commands/se/close-violations.md` (Version 8 auf 9, `candidate_targets` mit `detail: "full"`),
+`tests/mcp.mutate-violations.test.ts` (Anker umgeschrieben, neuer Test), `tests/mcp.violation-context.test.ts`, `tests/evaluation.reconciliation.test.ts`,
+`scripts/model-test-set.json` (neu gemessen), die zwei neu erzeugten Vertragstests `tests/vertrag/SCHEMA-rules-{evaluate,get-violations}-input.vertrag.test.ts` (parse({}) liefert `grouped`), diese Datei.
+
+**Testaufrufe ohne `detail`:** 16 per grep (Stand vor dem Bau). 6 auf `detail: 'full'` umgestellt (violation-context 3, reconciliation 2, mutate-violations 1 als neuer Test mit gruppiertem und vollem Aufruf);
+die übrigen 10 prüfen `total`, `skipped`, `umbau` oder Warnungsfilter und gelten für die gruppierte Form unverändert (grün).
+
+**Rot-Beleg:** Der neue Test in `mcp.mutate-violations` war vor der Änderung rot (Antwort ohne `detail` nicht gruppiert, `expected false to be true`), danach grün.
+Nach der Änderung waren violation-context (3) und reconciliation (2) rot, weil sie `context` bzw. Einzelbefunde lasen; mit `detail: 'full'` grün.
+
+**Läufe:** Skill- und betroffene Testdateien 34 Dateien, 388 Tests grün; `verify-model.completeness` nach `npm run verify:model:messen` grün.
+
+**Schnitt (FAQ cr-dateigrenze-ausnahme):** Hinweistexte (`src/projections/tool-help.ts`, `src/surface/write.ts`) gehen in einen Folge-CR.
+`tool-help.ts` formuliert die rules_evaluate-Hilfe um: Ohne `detail` kommt die gruppierte Form, `detail:'full'` liefert alle Befunde mit `context`. `write.ts` ergänzt im graph_mutate-Hinweis, dass candidate_targets nur mit `detail "full"` kommen.
+Die Vertragstests wurden mit `graphcode vertragstest` aus dem Zod-Symbol neu erzeugt; ein Modellzug war nicht nötig.

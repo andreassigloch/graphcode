@@ -12,9 +12,8 @@
  * own. That truncation is its own defect: a byte-slice cuts mid-JSON, so a local
  * model receives an unparseable blob instead of a violation it could act on.
  *
- * `rules_evaluate` / `rules_get_violations` keep full depth — they are the diagnosis
- * tools. That is query precision, not result compression: whoever needs
- * `candidate_targets` asks the tool whose job that is.
+ * `rules_evaluate` / `rules_get_violations` antworten seit CR-GC-1057 ohne `detail` gruppiert
+ * (eine Gruppe je Regel). Wer `candidate_targets` braucht, fragt dort mit `detail: 'full'`.
  *
  * Real disk Kuzu (temp dir, never :memory:). No mocks.
  *
@@ -229,9 +228,13 @@ describe('TEST-mutate-violations: the payload actually shrinks (CR-GC-309)', () 
     expect(summaryBytes).toBeLessThan(13_000);
   });
 
-  it('rules_get_violations still returns full depth — the diagnosis tool is untouched', async () => {
-    const res = (await tools.rules_get_violations.handler({})) as { violations: Violation[] };
-    expect(res.violations.some((v) => v.context !== undefined)).toBe(true);
+  it('rules_get_violations ohne detail antwortet gruppiert, mit detail full tief (CR-GC-1057)', async () => {
+    const gruppiert = (await tools.rules_get_violations.handler({})) as { violations: Array<Record<string, unknown>> };
+    expect(gruppiert.violations.length).toBeGreaterThan(0);
+    expect(gruppiert.violations.every((v) => typeof v.count === 'number' && Array.isArray(v.elementIds))).toBe(true);
+    expect(gruppiert.violations.some((v) => v.context !== undefined)).toBe(false);
+    const tief = (await tools.rules_get_violations.handler({ detail: 'full' })) as { violations: Violation[] };
+    expect(tief.violations.some((v) => v.context !== undefined)).toBe(true);
   });
 });
 

@@ -18,7 +18,7 @@ describe('Vertrag SCHEMA-rules-evaluate-input', () => {
     expect(S.safeParse("__falsch__").success).toBe(false);
   });
   it("nimmt an ohne detail (optional)", () => {
-    expect(S.parse({})).toEqual({"detail":"full"});
+    expect(S.parse({})).toEqual({"detail":"grouped"});
   });
   it("lehnt ab: detail mit falschem Typ", () => {
     expect(S.safeParse({"detail":12345}).success).toBe(false);

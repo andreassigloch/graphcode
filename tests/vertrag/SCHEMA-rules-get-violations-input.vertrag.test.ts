@@ -30,7 +30,7 @@ describe('Vertrag SCHEMA-rules-get-violations-input', () => {
     expect(Object.values(bei([["shape","severity"],["innerType"]])._zod.def.entries as Record<string, unknown>)).toEqual(["error","warning","info"]);
   });
   it("nimmt an ohne detail (optional)", () => {
-    expect(S.parse({"severity":"error"})).toEqual({"severity":"error","detail":"full"});
+    expect(S.parse({"severity":"error"})).toEqual({"severity":"error","detail":"grouped"});
   });
   it("lehnt ab: detail mit falschem Typ", () => {
     expect(S.safeParse({"severity":"error","detail":12345}).success).toBe(false);
