@@ -355,7 +355,8 @@
       "id": "CR-GC-1041",
       "type": "CR",
       "name": "Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code",
-      "description": "docs/cr/open/CR-GC-1041-boot-stempel-nimmt-den-plattenstand-bei-.md"
+      "description": "docs/cr/done/CR-GC-1041-boot-stempel-nimmt-den-plattenstand-bei-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1042",
@@ -42090,5 +42091,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1699
+  "graphVersion": 1700
 }

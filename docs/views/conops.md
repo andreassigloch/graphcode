@@ -227,7 +227,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1034` | done | Modell-Testspur: Ausschlussliste aus gemessenen Lesezugriffen ableiten statt von Hand pflegen | `FUNC-verify-lane-model` |
 | `CR-GC-1036` | done | Änderungs-Heatmap als Analyse-Tool nach graphanalyze | `MOD-dev-scripts` |
 | `CR-GC-104` | done | Skills/Prompts-Modul | `MOD-agent-surface` · `REQ-doc-export` |
-| `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code | `FUNC-claim-store-lock` · `FUNC-host-proxy` · `MOD-kernel` · `MOD-surface` · `REQ-boot-stempel-prozessstart` · `REQ-proxy-alter-code-keine-befoerderung` |
+| `CR-GC-1041` | done | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code | `FUNC-claim-store-lock` · `FUNC-host-proxy` · `MOD-kernel` · `MOD-surface` · `REQ-boot-stempel-prozessstart` · `REQ-proxy-alter-code-keine-befoerderung` |
 | `CR-GC-1042` | done | Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang | `FUNC-claim-store-lock` · `FUNC-graph-store` · `MOD-kernel` · `REQ-schreiben-nur-mit-lock` |
 | `CR-GC-1045` | done | R6-Anzeige entfernen: graph_metrics.fit, delta in graph_suggest, FitAdvisory und known-answer-set; Steuerwert bleibt | `FUNC-zug-bericht` · `MOD-kernel-measure` |
 | `CR-GC-1047` | done | Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen | `FUNC-measure-test-schlupf` · `FUNC-schlupf-aus-ci` · `MOD-dev-scripts` · `REQ-schlupf-aus-ci` |

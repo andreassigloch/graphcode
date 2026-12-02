@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 652 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 652 CR · 639 done · 1 open.
+Total: 652 CR · 640 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -263,7 +263,7 @@ Total: 652 CR · 639 done · 1 open.
 | `CR-GC-1038` | done | Push-Prüfung über aise statt eigener Kopie |
 | `CR-GC-1039` | done | Ausgelieferte Skills setzen aise voraus |
 | `CR-GC-1040` | n/a | Testauswahl folgt nur direkten Imports — preflight.ts waehlt die Executor-Tests nicht, die ihn ueber den Gate-Zugang pruefen |
-| `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code |
+| `CR-GC-1041` | done | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code |
 | `CR-GC-1042` | done | Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang |
 | `CR-GC-1043` | done | Modell-Spur haengt unter Last: Worker blockiert in nativem Warten bei offenem Kuzu-Store (rewind, metrics, auto-export); dazu zeitabhaengiger Test auto-export coalesced |
 | `CR-GC-1044` | done | graph_suggest beschleunigen: ein Aufruf blockiert den Host 4,3 bis 4,6 s (CR-GVE-401); der Agent ruft es bei offenem Befund von R-04, CR-01, BW-02, RD-04 nach jeder Modellaenderung (CR-GC-934) |
