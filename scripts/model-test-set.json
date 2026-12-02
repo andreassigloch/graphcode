@@ -5087,10 +5087,9 @@
       ]
     },
     "tests/gate.urteilt-und-speichert.test.ts": {
-      "hash": "325433fc0ef905cf",
+      "hash": "54de06f5acffc4b7",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
