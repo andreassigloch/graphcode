@@ -396,7 +396,8 @@
       "id": "CR-GC-1047",
       "type": "CR",
       "name": "Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen",
-      "description": "docs/cr/open/CR-GC-1047-volllauf-je-cr-streichen-ci-und-publish-.md"
+      "description": "docs/cr/done/CR-GC-1047-volllauf-je-cr-streichen-ci-und-publish-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1048",
@@ -42089,5 +42090,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1698
+  "graphVersion": 1699
 }

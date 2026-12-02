@@ -230,7 +230,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1041` | n/a | Boot-Stempel nimmt den Plattenstand bei Lock-Uebernahme — ein befoerderter Proxy meldet 'Version OK' mit altem Code | `FUNC-claim-store-lock` · `FUNC-host-proxy` · `MOD-kernel` · `MOD-surface` · `REQ-boot-stempel-prozessstart` · `REQ-proxy-alter-code-keine-befoerderung` |
 | `CR-GC-1042` | done | Kuzu KU_UNREACHABLE (csr_node_group.cpp:411) beim graph_mutate; Live-Graph verlor Kanten ohne auditierten Löschvorgang | `FUNC-claim-store-lock` · `FUNC-graph-store` · `MOD-kernel` · `REQ-schreiben-nur-mit-lock` |
 | `CR-GC-1045` | done | R6-Anzeige entfernen: graph_metrics.fit, delta in graph_suggest, FitAdvisory und known-answer-set; Steuerwert bleibt | `FUNC-zug-bericht` · `MOD-kernel-measure` |
-| `CR-GC-1047` | n/a | Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen | `FUNC-measure-test-schlupf` · `FUNC-schlupf-aus-ci` · `MOD-dev-scripts` · `REQ-schlupf-aus-ci` |
+| `CR-GC-1047` | done | Volllauf je CR streichen; CI und Publish bleiben Riegel; Schlupf aus CI-Laeufen messen | `FUNC-measure-test-schlupf` · `FUNC-schlupf-aus-ci` · `MOD-dev-scripts` · `REQ-schlupf-aus-ci` |
 | `CR-GC-1048` | done | verify:code waehlt tests/verify-model.completeness.test.ts nicht, wenn sich eine Testdatei aendert — Schlupf im Volllauf CR-GC-1043 | `FUNC-select-tests` · `FUNC-verify-lane-code` |
 | `CR-GC-1049` | done | Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full | `REQ-schlupf-aus-ci` · `UC-efficient-testing` |
 | `CR-GC-105` | done | Architektur-Verfeinerung | `MOD-surface` · `REQ-impact-based-testing` · `REQ-interface-change-escalation` · `REQ-small-model-viable` |
