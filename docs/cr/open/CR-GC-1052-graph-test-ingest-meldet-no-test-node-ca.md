@@ -46,3 +46,11 @@ keine
 
 Code: `src/projections/verification-report.ts`, `src/kernel/gate.ts`, ihre Tests. ITEM-2026-692 bleibt für die Teile 3
 und 4 offen (Regeltexte in contracts, Freigabe des Autors).
+
+## Umsetzung
+
+- **Dateien:** `src/projections/verification-report.ts` (planIngest: ungültige `testRefs` melden `<uid>: invalid testRefs: <Fehler>`), `src/kernel/gate.ts` (Ablehnung: `appliedCommands: 0`), neuer Test `tests/testreport.ungueltige-testrefs.test.ts`, `scripts/model-test-set.json` (Messung des neuen Tests).
+- **Leser geprüft:** grep `appliedCommands` in `src/` und `tests/`: kein Leser erwartet bei Ablehnung `commands.length`; die übrigen Treffer prüfen Erfolg oder `0`.
+- **Rot-Beleg:** vor dem Fix beide neuen Tests rot: Ingest meldete „no TEST node carries …“ statt uid und Fehler; Ablehnung meldete `appliedCommands` 2 statt 0.
+- **Läufe:** 13 Testdateien (Gate, Testreport, Schema-Guard, mvp-e2e, bootstrap, repository-style, neuer Test) grün; `verify-model.completeness` nach `verify:model:messen` grün.
+- **Offen:** Testspur `graph_tests({changeSet})` und volle Suite über `aise integrate` laufen beim Koordinator.

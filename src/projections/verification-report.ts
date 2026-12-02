@@ -170,6 +170,12 @@ export function planIngest(graph: Graph, files: RunnerFileResult[], kopf: KopfZu
   const assignments: TestResultAssignment[] = [];
   const bindings: TestRefBinding[] = [];
   const unresolved: IngestPlan['unresolved'] = [];
+  // CR-GC-1052: ein Knoten mit ungueltigen testRefs bindet keine Datei — das ist etwas anderes als
+  // "kein Knoten bindet sie". Wortlaut wie report.ts: `invalid testRefs: <Fehler>`, dazu die uid.
+  const ungueltig = tests.flatMap((t) => {
+    const read = readTestRefs(t.attributes);
+    return read.state === 'invalid' ? [`${t.uid}: invalid testRefs: ${read.error}`] : [];
+  });
 
   for (const entry of files) {
     // CR-GC-338: ein Knoten kann n Dateien binden — er passt, wenn IRGENDEINE davon
@@ -179,7 +185,7 @@ export function planIngest(graph: Graph, files: RunnerFileResult[], kopf: KopfZu
     if (matches.length === 0) {
       const b = bindeUeberKopf(tests, entry, kopf);
       if ('binding' in b) bindings.push(b.binding);
-      else unresolved.push({ file: entry.file, reason: b.reason });
+      else unresolved.push({ file: entry.file, reason: ungueltig.length > 0 ? ungueltig.join('; ') : b.reason });
       continue;
     }
     for (const t of matches) {

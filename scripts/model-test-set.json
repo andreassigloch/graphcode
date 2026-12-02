@@ -20155,6 +20155,43 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/testreport.ungueltige-testrefs.test.ts": {
+      "hash": "7ebb2e35fb0e1516",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/config.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/verification-report.ts",
+        "src/surface/",
+        "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/tool-context.test.ts": {
       "hash": "9b3c849d4781026b",
       "liest": [],

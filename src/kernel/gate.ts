@@ -198,7 +198,7 @@ export class Gate {
       ];
       const result: MutateResult = {
         success: false,
-        appliedCommands: commands.length,
+        appliedCommands: 0,
         mutations: 0,
         violations,
         confidence: 0,
