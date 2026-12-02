@@ -18,6 +18,7 @@
       "hash": "d8418e75dc154646",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -27,6 +28,7 @@
       "hash": "7c4e006d2da8c80e",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -127,6 +129,7 @@
         "docs/cr/open/"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/cli.ts",
@@ -260,6 +263,7 @@
       "hash": "e7fedd696515dab4",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -353,6 +357,7 @@
       "hash": "234cf4f312529782",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -447,6 +452,7 @@
       "hash": "92a3b5680edd26eb",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/surface/audit-stats.ts",
         "tests/setup/git-env.setup.ts",
@@ -457,6 +463,7 @@
       "hash": "177316181517be49",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -551,6 +558,7 @@
       "hash": "5169cbb375ad551a",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -645,6 +653,8 @@
       "hash": "c608f1634e08a417",
       "liest": [],
       "laedt": [
+        ".env",
+        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -739,6 +749,8 @@
       "hash": "2c0f5aa9be4e5ddd",
       "liest": [],
       "laedt": [
+        ".env",
+        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -833,6 +845,7 @@
       "hash": "c4511bb1e1f33bc9",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -929,6 +942,7 @@
       "hash": "2ad2f69e36a86aa1",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -1024,6 +1038,7 @@
       "hash": "ce377449ca7810b3",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/build-stamp.ts",
         "src/kernel/lock-owner-contract.ts",
@@ -1037,6 +1052,7 @@
       "hash": "4c43b85c47b100d1",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -1130,6 +1146,7 @@
       "hash": "6297a1852cd7ed4b",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
@@ -1144,6 +1161,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/loop/channel-rank.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -1153,6 +1171,7 @@
       "hash": "6c87c050162bc1e3",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -1187,6 +1206,7 @@
         "docs/articles/09-the-systems-engineer-view.md"
       ],
       "laedt": [
+        ".env",
         "docs/articles/",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1283,6 +1303,7 @@
         "CLAUDE.md"
       ],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -1293,6 +1314,7 @@
         "CLAUDE.md"
       ],
       "laedt": [
+        ".env",
         ".mcp.json",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1389,6 +1411,7 @@
       "hash": "2e6b108ea8849298",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/surface/cli-args.ts",
         "tests/setup/git-env.setup.ts",
@@ -1436,6 +1459,7 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1555,6 +1579,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/format-e-commands.ts",
         "tests/helpers/format-e.ts",
@@ -1566,6 +1591,7 @@
       "hash": "3904e14be0f0ae36",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/format-e-commands.ts",
         "tests/helpers/format-e.ts",
         "tests/setup/git-env.setup.ts",
@@ -1576,6 +1602,7 @@
       "hash": "f777b3e3a21ccac2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.json",
         "scripts/model-test-set.mjs",
@@ -1625,6 +1652,7 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
@@ -1643,6 +1671,7 @@
       "hash": "964e243258b85867",
       "liest": [],
       "laedt": [
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1793,13 +1822,13 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -2087,6 +2116,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -2255,13 +2285,13 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -2550,6 +2580,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -2687,6 +2718,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -2696,6 +2728,7 @@
       "hash": "793448c0bb8d39af",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -2705,6 +2738,7 @@
       "hash": "42b2429ca473ea86",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -2742,6 +2776,7 @@
       "hash": "7287b6e43ce6dd32",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -2778,6 +2813,7 @@
       "hash": "04e1de8794b1b9a5",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -2871,9 +2907,10 @@
     "tests/cr-done-kein-open-kopf.test.ts": {
       "hash": "14f0b1025987d430",
       "liest": [
-        "docs/cr/done/* (847 Dateien)"
+        "docs/cr/done/* (850 Dateien)"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -2883,6 +2920,7 @@
       "hash": "ae3d2de15ae40641",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/cr-messung.mjs",
         "scripts/model-test-set.trace.cjs",
         "scripts/retro-kpi.mjs",
@@ -2923,6 +2961,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -2990,6 +3029,7 @@
         ".claude/hooks/inject-knowledge.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".gitignore",
         ".opencode/plugin/graphcode-vorschlag.js",
         "LICENSE",
@@ -3119,6 +3159,7 @@
       "hash": "923fe8059784c937",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/cli.ts",
@@ -3467,6 +3508,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -3619,6 +3661,7 @@
       "hash": "188ace5bbdedb6c6",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -3745,14 +3788,14 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -4042,6 +4085,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -4177,6 +4221,7 @@
       "hash": "33efdeb36e9ee777",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4272,6 +4317,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
@@ -4291,6 +4337,7 @@
       "hash": "fbd44fe5b5095ea0",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4384,6 +4431,7 @@
       "hash": "fb9fdfe9ce054d44",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4479,6 +4527,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4525,6 +4574,7 @@
       "hash": "504c44bfc958c6d2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/githooks/pre-commit",
         "scripts/model-test-set.json",
         "scripts/model-test-set.mjs",
@@ -4539,6 +4589,7 @@
       "hash": "9660a1ab75b33715",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4649,6 +4700,7 @@
       "hash": "4038638f2e79ffc1",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -4766,6 +4818,7 @@
       "hash": "9a2f226fd55411a0",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4803,6 +4856,7 @@
       "hash": "d61c6e7956c41c3e",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4896,6 +4950,7 @@
       "hash": "387e3cfb0740bd97",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4943,6 +4998,7 @@
       "hash": "325433fc0ef905cf",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4985,6 +5041,7 @@
       "hash": "99665be8c29f4ca0",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.audit.jsonl",
         "beispielgraphen/sigllm-v98.graph.json",
         "beispielgraphen/todo-referenz/frontier/graph.json",
@@ -5015,6 +5072,7 @@
       "hash": "166a5d613151f2b9",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "beispielgraphen/todo-referenz/frontier/graph.json",
         "beispielgraphen/todo-referenz/lokal/graph.json",
@@ -5041,6 +5099,7 @@
       "hash": "b7a363cba0718643",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -5159,6 +5218,7 @@
       "hash": "1c6f4b3eda90229c",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5252,6 +5312,7 @@
       "hash": "f3de060f26ea84cd",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -5263,6 +5324,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -5271,6 +5333,7 @@
       "hash": "e53be9638dd18750",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/cli.ts",
@@ -5404,6 +5467,7 @@
       "hash": "dd39923c856f1722",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5498,6 +5562,7 @@
       "hash": "d5de192de4483de2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "src/surface/gve-session-contract.ts",
@@ -5512,6 +5577,7 @@
       "hash": "9f35333a54d8c3fd",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "src/surface/gve-session-contract.ts",
@@ -5526,6 +5592,7 @@
       "hash": "fb58c5d30dce9ade",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5566,6 +5633,7 @@
       "hash": "0cb325f2f67358b7",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5602,6 +5670,7 @@
       "hash": "e2d2e8d72159c809",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5638,6 +5707,7 @@
       "hash": "ed6c1ff7f537a3a7",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5732,6 +5802,7 @@
       "hash": "8a93e268552e8644",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5775,6 +5846,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5812,6 +5884,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/measure/readiness.ts",
         "src/projections/help-content.ts",
@@ -5826,6 +5899,7 @@
       "hash": "4a6d8f9aaa6578f0",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/readiness.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
@@ -5870,6 +5944,7 @@
         ".claude/commands/se/top-level.md",
         ".claude/hooks/",
         ".claude/settings.json",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
@@ -5884,6 +5959,7 @@
       "hash": "0e04c2ee3ef608c8",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -5893,6 +5969,7 @@
       "hash": "14aa7351dfe619b6",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5931,6 +6008,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6041,6 +6119,7 @@
       "hash": "9d266b12b14ee89b",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6135,6 +6214,7 @@
       "hash": "df7d4a03af7fa204",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6175,6 +6255,7 @@
         ".claude/hooks/",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6269,6 +6350,7 @@
       "hash": "06e4e1515f5be731",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "src/surface/gve-session-contract.ts",
@@ -6283,6 +6365,7 @@
       "hash": "854e8810f97c5485",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6378,6 +6461,7 @@
       "hash": "404f8f81065c1e4f",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -6494,6 +6578,7 @@
       "hash": "a9d689fad59bec2d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -6604,6 +6689,7 @@
       "hash": "4b44c25b82445f16",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/cli.ts",
@@ -6736,6 +6822,7 @@
       "hash": "7c4a27673c3d6d2d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -6853,6 +6940,7 @@
       "hash": "7d4a331a6048e60f",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -6970,6 +7058,7 @@
       "hash": "028ea3a64cb65c1a",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -7124,6 +7213,7 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
@@ -7144,6 +7234,7 @@
       "hash": "a11bf4a84fb93724",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/loop/generate-klauseln.ts",
         "src/loop/generate-step-core.ts",
@@ -7159,6 +7250,7 @@
       "hash": "45aa3dc7e630d4a8",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
         "tests/setup/git-env.setup.ts",
@@ -7207,6 +7299,7 @@
         ".claude/hooks/inject-knowledge.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
@@ -7225,6 +7318,7 @@
       "hash": "e9df41efb4dc0755",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -7341,6 +7435,7 @@
       "hash": "ec95713786d31a1f",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7437,6 +7532,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7536,6 +7632,7 @@
       "hash": "8a329c051771dc29",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -7544,6 +7641,7 @@
       "hash": "da6dafea987ccc26",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7656,6 +7754,7 @@
       "hash": "6318b27f24e80c13",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7749,6 +7848,7 @@
       "hash": "a476abc00239471d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7859,6 +7959,7 @@
       "hash": "7e15f31d73d504e3",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7952,6 +8053,7 @@
       "hash": "729796dbd1bc1a75",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8046,6 +8148,7 @@
       "hash": "64fbe6b974c3dbed",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8140,6 +8243,7 @@
       "hash": "d6c8e23dca2cbb8b",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8250,6 +8354,7 @@
       "hash": "2324c6e939bef512",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8376,11 +8481,12 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -8670,6 +8776,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -8805,6 +8912,7 @@
       "hash": "0d497e4358fd8c7c",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8915,6 +9023,7 @@
       "hash": "7a061fccbb7414f4",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9009,6 +9118,7 @@
       "hash": "55e6fbe1eb4d5ec6",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9102,6 +9212,7 @@
       "hash": "9c9595cc879ef238",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9196,6 +9307,7 @@
       "hash": "ab1e56f4eef007fd",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -9314,6 +9426,7 @@
       "hash": "49437be5962c9264",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9408,6 +9521,7 @@
       "hash": "c8df52cfa296f379",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9502,6 +9616,7 @@
       "hash": "197413e81febbcaf",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9596,6 +9711,7 @@
       "hash": "0e8f671a5dfee58d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9690,6 +9806,7 @@
       "hash": "c6e2c32da188ebc7",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9783,6 +9900,7 @@
       "hash": "1911064252a95860",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9878,6 +9996,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9971,6 +10090,7 @@
       "hash": "e63602a5102d03fc",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -10088,6 +10208,7 @@
       "hash": "97e0878ce44f8326",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10200,6 +10321,7 @@
       "hash": "0502fe11fe376ef8",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10293,6 +10415,7 @@
       "hash": "02c8451119f72490",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10388,6 +10511,7 @@
       "hash": "86bba4ad072090db",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10483,6 +10607,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10731,6 +10856,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -10866,6 +10992,7 @@
       "hash": "c19d5b3eb2fee2e3",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10962,6 +11089,7 @@
         "docs/graphcode_leitlinie.md"
       ],
       "laedt": [
+        ".env",
         "scripts/messung-stand.mjs",
         "scripts/messung.mjs",
         "tests/setup/git-env.setup.ts",
@@ -10974,7 +11102,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -11073,6 +11201,7 @@
       "hash": "827f552e7c67a105",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/migrate-req-kinds.mjs",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -11198,6 +11327,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -11216,9 +11346,9 @@
         "scripts/randbreiten.mjs",
         "scripts/regel-matrix.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/test-selection-audit.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "scripts/whitebox-messung.mjs",
         "src/",
@@ -11336,6 +11466,7 @@
       "hash": "3371dfa1054e90ed",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11430,6 +11561,7 @@
       "hash": "395bf384140fa521",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11523,6 +11655,7 @@
       "hash": "d62843c157b0e196",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11617,6 +11750,7 @@
       "hash": "ceb74179470c6a16",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11711,6 +11845,7 @@
       "hash": "333103e510f489c9",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11757,6 +11892,7 @@
       "hash": "4b350413be1d88b1",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -11888,6 +12024,7 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -12006,6 +12143,7 @@
       "hash": "d85b5f8026670f12",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -12029,6 +12167,7 @@
       "hash": "da3f3b5509d7a6c3",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/",
         "tests/aenderungsmeldung.test.ts",
@@ -12243,6 +12382,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -12326,6 +12466,7 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -12444,6 +12585,7 @@
       "hash": "d4afbc2c54419bab",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -12538,6 +12680,7 @@
       "hash": "2d28a58bf5a435b2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -12578,6 +12721,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -12625,6 +12769,7 @@
       "hash": "6a80300b2c30604b",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -12690,7 +12835,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "graphcode.config.jsonc",
         "scripts/",
@@ -12713,9 +12858,9 @@
         "scripts/randbreiten.mjs",
         "scripts/regel-matrix.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/test-selection-audit.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "scripts/whitebox-messung.mjs",
         "src/",
@@ -12851,6 +12996,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "beispielgraphen/",
         "beispielgraphen/dummy-slicer.graph.json",
         "beispielgraphen/gc-run-devstral-v14.graph.json",
@@ -12868,6 +13014,7 @@
       "hash": "9280b8f90e678c91",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -12892,6 +13039,7 @@
       "hash": "ea97f7b4be09b1e2",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -12905,6 +13053,7 @@
       "hash": "9caeae72d7076c6b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/cli-args.ts",
         "src/surface/emit.ts",
         "tests/setup/git-env.setup.ts",
@@ -12915,6 +13064,7 @@
       "hash": "77caf4047e279f26",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -13044,14 +13194,14 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -13341,6 +13491,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -13476,6 +13627,7 @@
       "hash": "b46a7047790c8fd9",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -13569,6 +13721,7 @@
       "hash": "485f203228f2d357",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -13583,6 +13736,7 @@
       "hash": "fd511ab11fc1e2f4",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/evaluation.ts",
@@ -13598,7 +13752,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -13698,7 +13852,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -13829,14 +13983,16 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
+        ".graphcode/prompts/",
+        ".graphcode/prompts/7b76b952-44e3-448e-ad74-d20a393a0fd2.json",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -14126,6 +14282,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -14261,6 +14418,7 @@
       "hash": "282abdac6bd0ab6d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14372,6 +14530,7 @@
       "hash": "cec8ec828b1c61bd",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14414,6 +14573,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14509,6 +14669,7 @@
       "hash": "6087e604c7e5a592",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/retro-kpi.mjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -14518,6 +14679,7 @@
       "hash": "01d81faf93615adf",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -14535,9 +14697,9 @@
         "scripts/randbreiten.mjs",
         "scripts/regel-matrix.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/test-selection-audit.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "scripts/whitebox-messung.mjs",
         "tests/setup/git-env.setup.ts",
@@ -14550,6 +14712,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -14669,7 +14832,8 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
+        ".graphcode/kuzu",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -14770,6 +14934,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14806,6 +14971,7 @@
       "hash": "0ca0b20ec8ff1e31",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14901,6 +15067,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/projections/se-author-uc.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -14911,6 +15078,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-plan.md",
+        ".env",
         "src/kernel/measure/focus-set.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -14922,6 +15090,7 @@
       "laedt": [
         ".claude/commands/se-conops.md",
         ".claude/commands/se-plan.md",
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -14940,6 +15109,7 @@
       "hash": "f59755650648a79f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/se-plan.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -14949,6 +15119,7 @@
       "hash": "ea6fa538c2344449",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -15061,6 +15232,7 @@
       "hash": "5bb6a42f85fd2ff5",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "tests/setup/git-env.setup.ts",
@@ -15100,6 +15272,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "scripts/retro-kpi.mjs",
         "src/kernel/config.ts",
@@ -15135,6 +15308,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -15233,6 +15407,7 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15242,6 +15417,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-cdr.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15251,6 +15427,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se/constraints.md",
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -15294,6 +15471,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -15309,6 +15487,7 @@
         ".claude/commands/se/generate.md",
         ".claude/commands/se/import-code.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15328,6 +15507,7 @@
         ".claude/commands/se/close-violations.md",
         ".claude/commands/se/generate.md",
         ".claude/commands/se/optimize.md",
+        ".env",
         "src/surface/write.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -15338,6 +15518,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
+        ".env",
         "src/projections/tool-help.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -15348,6 +15529,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se/import-code.md",
+        ".env",
         "src/surface/import-code-verb.ts",
         "src/surface/write.ts",
         "tests/setup/git-env.setup.ts",
@@ -15359,6 +15541,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se/import-code.md",
+        ".env",
         "src/cli.ts",
         "src/surface/import-code-verb.ts",
         "tests/setup/git-env.setup.ts",
@@ -15370,6 +15553,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se/import-doc.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -15380,6 +15564,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-irr.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15397,6 +15582,7 @@
         ".claude/commands/se/generate.md",
         ".claude/commands/se/import-code.md",
         ".claude/commands/se/optimize.md",
+        ".env",
         "src/kernel/measure/focus-set.ts",
         "src/loop/decisions.ts",
         "src/projections/authoring-example.ts",
@@ -15438,6 +15624,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/measure/focus-set.ts",
         "src/loop/decisions.ts",
@@ -15454,6 +15641,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-laufzeit.md",
+        ".env",
         "src/projections/tool-help.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -15494,7 +15682,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -15620,6 +15808,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
@@ -15636,7 +15825,7 @@
         ".claude/commands/se-fmea.md",
         ".claude/commands/se-laufzeit.md",
         ".claude/commands/se/optimize.md",
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -15735,6 +15924,7 @@
       "laedt": [
         ".claude/commands/se-test-ui.md",
         ".claude/commands/se-test.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15750,6 +15940,7 @@
         ".claude/commands/se-retro.md",
         ".claude/commands/se-review.md",
         ".claude/commands/se-status.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -15872,6 +16063,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -15989,6 +16181,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se/help.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -15998,6 +16191,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-plan.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16014,6 +16208,7 @@
         ".claude/commands/se/author-uc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16023,6 +16218,7 @@
       "liest": [],
       "laedt": [
         ".claude/commands/se-vorbereitung.md",
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -16041,6 +16237,7 @@
         ".claude/commands/se-laufzeit.md",
         ".claude/commands/se/author-req.md",
         ".claude/commands/se/close-violations.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16051,6 +16248,7 @@
       "laedt": [
         ".claude/commands/se-conops.md",
         ".claude/commands/se-plan.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16088,6 +16286,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16183,6 +16382,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -16302,6 +16502,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16395,6 +16596,7 @@
       "hash": "8df8e19aa032f6d2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -16512,6 +16714,7 @@
       "hash": "3e24476055a420dc",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16622,6 +16825,7 @@
       "hash": "94f103999d248899",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
@@ -16646,6 +16850,7 @@
       "hash": "ee11ab75d86c336f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -16666,6 +16871,7 @@
       "hash": "3bb82aa41838eae6",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16727,6 +16933,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16774,6 +16981,7 @@
       "hash": "58fdca51c704ca4a",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16869,6 +17077,7 @@
       "hash": "e3d2b10523dd8f39",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -16922,6 +17131,7 @@
       "hash": "e0542f70ed9471b0",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17017,6 +17227,7 @@
       "hash": "e9eb9164929e03c0",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17112,6 +17323,7 @@
       "hash": "c9aac2e3efce959f",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17225,6 +17437,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17261,6 +17474,10 @@
       "hash": "8542d7ca8fe8c1fc",
       "liest": [],
       "laedt": [
+        ".env",
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
         "src/kernel/build-stamp.ts",
         "src/kernel/config.ts",
@@ -17275,6 +17492,7 @@
         "src/kernel/harness.ts",
         "src/kernel/hooks.ts",
         "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
         "src/kernel/measure/test-selection.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
@@ -17283,6 +17501,9 @@
         "src/kernel/store-lock.ts",
         "src/kernel/store-rebuild-notice.ts",
         "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
         "src/surface/create-harness.ts",
         "src/surface/emit.ts",
         "tests/helpers/schreiber-prozess.mjs",
@@ -17294,6 +17515,7 @@
       "hash": "ce39319bbfa94685",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17389,6 +17611,7 @@
       "hash": "1f38a52153205668",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17486,6 +17709,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17580,6 +17804,7 @@
       "hash": "11fa7667e53c9912",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17677,6 +17902,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17772,6 +17998,7 @@
       "hash": "5e5fc9ea8b304561",
       "liest": [],
       "laedt": [
+        ".env",
         "docs/project/systemmodell-in-bildern.html",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -17781,6 +18008,7 @@
       "hash": "6dfa6aecf114172d",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17880,6 +18108,7 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-trade.md",
         ".claude/commands/se/optimize.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -17993,7 +18222,7 @@
       ]
     },
     "tests/test-schlupf.test.ts": {
-      "hash": "591e4e199154ffe3",
+      "hash": "c4fcf414d607cb9c",
       "liest": [
         "docs/graph/",
         "docs/graph/graphcode.graph.json"
@@ -18503,20 +18732,47 @@
     "tests/test-selection.audit.test.ts": {
       "hash": "f8d7488bb4e0dbfb",
       "liest": [
+        "CLAUDE.md",
+        "docs/cr/done/CR-GC-1042-kuzu-ku-unreachable-csr-node-group-cpp-4.md",
+        "docs/cr/done/CR-GC-1043-modell-spur-haengt-unter-last-worker-blo.md",
+        "docs/cr/done/CR-GC-1044-graph-suggest-beschleunigen-ein-aufruf-b.md",
+        "docs/cr/done/CR-GC-1045-r6-anzeige-entfernen-graph-metrics-fit-d.md",
+        "docs/cr/done/CR-GC-1046-verify-full-nimmt-mehrere-cr-ids-ein-sui.md",
+        "docs/cr/done/CR-GC-1048-verify-code-waehlt-tests-verify-model-co.md",
+        "docs/cr/done/CR-GC-1049-doku-nach-cr-gc-1047-claude-md-kennzahle.md",
+        "docs/cr/open/CR-GC-1047-volllauf-je-cr-streichen-ci-und-publish-.md",
         "docs/graph/",
-        "docs/graph/graphcode.graph.json"
+        "docs/graph/graphcode.graph.json",
+        "docs/messung/kennzahlen.md",
+        "docs/messung/stand.md",
+        "docs/views/architecture.md",
+        "docs/views/changelog.md",
+        "docs/views/conops.md",
+        "docs/views/fmea.md",
+        "docs/views/icd.md",
+        "docs/views/references.md",
+        "docs/views/rtm.md",
+        "docs/views/srs.md",
+        "docs/views/testconcept.md",
+        "docs/views/testmatrix.md"
       ],
       "laedt": [
+        ".env",
+        ".github/workflows/ci.yml",
+        "docs/messung/stand.json",
+        "docs/messung/testauswahl.jsonl",
         "scripts/aenderung-melden.mjs",
         "scripts/cr-messung.mjs",
         "scripts/messung-stand.mjs",
         "scripts/messung.mjs",
         "scripts/migrate-req-kinds.mjs",
         "scripts/model-test-set.json",
+        "scripts/model-test-set.measure.mjs",
         "scripts/model-test-set.mjs",
         "scripts/model-test-set.trace.cjs",
         "scripts/randbreiten.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/whitebox-messung.mjs",
         "src/",
         "src/cli.ts",
@@ -18690,6 +18946,7 @@
         "tests/export.testref-materialize.test.ts",
         "tests/exporter.test.ts",
         "tests/fixtures/",
+        "tests/fixtures/ci-bericht-vitest.json",
         "tests/fixtures/divergence-graph.ts",
         "tests/fixtures/steering-graphs.ts",
         "tests/flow-contracts.test.ts",
@@ -18721,6 +18978,7 @@
         "tests/helpers/antwort.ts",
         "tests/helpers/format-e.ts",
         "tests/helpers/nachspielen-rein.ts",
+        "tests/helpers/schreiber-prozess.mjs",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
         "tests/hooks.deny-headless-question.test.ts",
@@ -18866,6 +19124,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -19021,6 +19280,7 @@
       "laedt": [
         ".claude/commands/se-bau.md",
         ".claude/commands/se-plan.md",
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "scripts/aenderung-melden.mjs",
         "scripts/cr-messung.mjs",
@@ -19032,6 +19292,7 @@
         "scripts/model-test-set.trace.cjs",
         "scripts/randbreiten.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/whitebox-messung.mjs",
         "src/",
         "src/index.ts",
@@ -19372,6 +19633,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -19522,6 +19784,7 @@
       "hash": "cf8466d7e78ee04e",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19616,6 +19879,7 @@
       "hash": "4a0fa30bb5696116",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19709,6 +19973,7 @@
       "hash": "15e3eefed85d0571",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19802,6 +20067,7 @@
       "hash": "d89b25819120f627",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19895,6 +20161,7 @@
       "hash": "9b3c849d4781026b",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19937,6 +20204,7 @@
       "hash": "6a874fc867685d3a",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20030,6 +20298,7 @@
       "hash": "c11e3df4991b9566",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20123,6 +20392,7 @@
       "hash": "d0b5b45c802c42c5",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20217,6 +20487,7 @@
       "hash": "d1824d1fff224ca3",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20345,11 +20616,12 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
         "scripts/model-test-set.trace.cjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
-        "scripts/verify-full.mjs",
         "scripts/verify-model.mjs",
         "src/",
         "src/cli.ts",
@@ -20638,6 +20910,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/target-profile.test.ts",
         "tests/task-analysen.test.ts",
         "tests/test-schlupf.test.ts",
@@ -20774,6 +21047,7 @@
       "hash": "a2a4589b266361b1",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20896,6 +21170,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -21013,6 +21288,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/aenderung-melden.mjs",
         "scripts/cr-messung.mjs",
         "scripts/messung-stand.mjs",
@@ -21022,6 +21298,7 @@
         "scripts/model-test-set.mjs",
         "scripts/randbreiten.mjs",
         "scripts/retro-kpi.mjs",
+        "scripts/schlupf-aus-ci.mjs",
         "scripts/verify-code.mjs",
         "scripts/whitebox-messung.mjs",
         "src/",
@@ -21363,6 +21640,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -21513,6 +21791,7 @@
       "hash": "91f83f983e9cae74",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.json",
         "scripts/model-test-set.mjs",
         "scripts/model-test-set.trace.cjs",
@@ -21731,6 +22010,7 @@
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
         "tests/store-recovery.test.ts",
+        "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
         "tests/suggest.gleiche-vorschlaege.test.ts",
         "tests/suggest.merge.test.ts",
@@ -21879,6 +22159,7 @@
       "hash": "7a2e9469398c6178",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -21972,6 +22253,7 @@
       "hash": "088e0382491d3d8b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "tests/setup/git-env.setup.ts",
@@ -21982,6 +22264,7 @@
       "hash": "271a552bcd238f28",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -21991,6 +22274,7 @@
       "hash": "5eb95b22ef8e25d8",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -21999,6 +22283,7 @@
       "hash": "47286426beb1a483",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "tests/setup/git-env.setup.ts",
@@ -22009,6 +22294,7 @@
       "hash": "b57e2b057a27c630",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/audit-stats.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22018,6 +22304,7 @@
       "hash": "d4ae2d23ae120051",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "tests/setup/git-env.setup.ts",
@@ -22028,6 +22315,7 @@
       "hash": "beab6e24e42bd62d",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22037,6 +22325,7 @@
       "hash": "8fbf16e2b600d556",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -22081,6 +22370,7 @@
       "hash": "1f20738ff08adeef",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/merge.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22090,6 +22380,7 @@
       "hash": "22ebc4b06728d487",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22098,6 +22389,7 @@
       "hash": "b0cae9f1d5709353",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/cli-args.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22107,6 +22399,7 @@
       "hash": "8fc5a1fca7b787e2",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22116,6 +22409,7 @@
       "hash": "d4e2a08077ca68d4",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/kongruenz.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22125,6 +22419,7 @@
       "hash": "efacabdbdf925144",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22133,6 +22428,7 @@
       "hash": "451d5879d853ef98",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22142,6 +22438,7 @@
       "hash": "ebc01a8e30e343c1",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/se-plan.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22151,6 +22448,7 @@
       "hash": "fc949af91f4f2225",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/se-plan.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22160,6 +22458,7 @@
       "hash": "1f8393513f4aedbf",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22169,6 +22468,7 @@
       "hash": "173c78d50b0126bd",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22178,6 +22478,7 @@
       "hash": "6548745898a9a20f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22187,6 +22488,7 @@
       "hash": "68eb79c2710a560a",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
@@ -22213,6 +22515,7 @@
       "hash": "016ab800c6a8eb38",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
@@ -22239,6 +22542,7 @@
       "hash": "b5c4451d6712fa3b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/export-pending-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22248,6 +22552,7 @@
       "hash": "26d4dfc2164e3d3c",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22256,6 +22561,7 @@
       "hash": "5b592f6bf461a539",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22264,6 +22570,7 @@
       "hash": "ffe8fcd11710dd27",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -22291,6 +22598,7 @@
       "hash": "4dd7323c4cd5ea3f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -22314,6 +22622,7 @@
       "hash": "b49f9442ff506d8f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -22337,6 +22646,7 @@
       "hash": "7b2c52c80e302833",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22346,6 +22656,7 @@
       "hash": "c03dd5af37fcc7e1",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22355,6 +22666,7 @@
       "hash": "0efeaa2baa3094f6",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -22372,6 +22684,7 @@
       "hash": "91077896c89bf8a5",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22381,6 +22694,7 @@
       "hash": "5c1ef6115393bbb2",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22389,6 +22703,7 @@
       "hash": "e22a17ac162478cd",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/harness-handle-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22398,6 +22713,7 @@
       "hash": "2f718ebdfa0766c0",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/health.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22407,6 +22723,7 @@
       "hash": "a1e38cc55e63d34b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -22451,6 +22768,7 @@
       "hash": "e56b69307cfc47d5",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22460,6 +22778,7 @@
       "hash": "668f7bf3f1ef981d",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22468,6 +22787,7 @@
       "hash": "8e3219772dfe1a79",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22477,6 +22797,7 @@
       "hash": "59f7899b1a7969fb",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -22490,6 +22811,7 @@
       "hash": "56601a979d4c7c29",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -22601,6 +22923,7 @@
       "hash": "58a20ae5c05fb6ea",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -22618,6 +22941,7 @@
       "hash": "dd831f505de1a389",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -22634,6 +22958,7 @@
       "hash": "30551cdc2e458135",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22643,6 +22968,7 @@
       "hash": "73fc62aaf8d6afb4",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/lock-owner-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22652,6 +22978,7 @@
       "hash": "afe91b7c72a99a92",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -22670,6 +22997,7 @@
       "hash": "e632cf76ac8fe002",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -22688,6 +23016,7 @@
       "hash": "04749ac0129959fe",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/tool-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22697,6 +23026,7 @@
       "hash": "db7030abaa80bbb3",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/tool-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22706,6 +23036,7 @@
       "hash": "674816b13f355204",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22714,6 +23045,7 @@
       "hash": "979e3a49efb462f5",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -22727,6 +23059,7 @@
       "hash": "34218a3753aa0fce",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -22740,6 +23073,7 @@
       "hash": "3c02e389f9a7e0c3",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22748,6 +23082,7 @@
       "hash": "27d33eb97281d734",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/evaluation.ts",
@@ -22767,6 +23102,7 @@
       "hash": "01310c6fe835b6fb",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22775,6 +23111,7 @@
       "hash": "aca5bf166a419f59",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22783,6 +23120,7 @@
       "hash": "b91174af47e1f2ae",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22791,6 +23129,7 @@
       "hash": "ae028176d812d1ab",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -22804,6 +23143,7 @@
       "hash": "d27066912531238e",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/harness-handle-contract.ts",
         "src/kernel/own-kuzu.ts",
         "tests/setup/git-env.setup.ts",
@@ -22814,6 +23154,7 @@
       "hash": "0e391cac8ecaeb01",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -22858,6 +23199,7 @@
       "hash": "1d9ae37504c0c739",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22866,6 +23208,7 @@
       "hash": "575e93c7d13f3511",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -22874,6 +23217,7 @@
       "hash": "c68dfb2848e866eb",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -22887,6 +23231,7 @@
       "hash": "20b914dda1e49736",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -22998,6 +23343,7 @@
       "hash": "0164ed5af0148e28",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/repo-pfad-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23007,6 +23353,7 @@
       "hash": "f7604b0a14646a62",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23117,6 +23464,7 @@
       "hash": "4038827ea9bc999b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -23154,6 +23502,7 @@
       "hash": "2ebf0e175ba29991",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23265,6 +23614,7 @@
       "hash": "d4844a7fedb2742a",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -23273,6 +23623,7 @@
       "hash": "e61afc9051fcb628",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23317,6 +23668,7 @@
       "hash": "6e2bed56699e7e46",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23361,6 +23713,7 @@
       "hash": "a5bfd69fe6a069b1",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/schema-fingerprint-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23380,6 +23733,7 @@
       "hash": "266b00223f552ddb",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/gve-session-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23389,6 +23743,7 @@
       "hash": "f3aafea0591ec213",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -23397,6 +23752,7 @@
       "hash": "e4ada192c87b53c7",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/session-end-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23406,6 +23762,7 @@
       "hash": "c8c0f51a9c84be30",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -23422,6 +23779,7 @@
       "hash": "0681aa5eecbc0ad3",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/surface/scaffold-templates.ts",
@@ -23434,6 +23792,7 @@
       "hash": "038344233337ec5e",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -23447,6 +23806,7 @@
       "hash": "16621f1c5e9acbad",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -23460,6 +23820,7 @@
       "hash": "ec32fadc5d2c1475",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/store-rebuild-notice.ts",
         "tests/setup/git-env.setup.ts",
@@ -23470,6 +23831,7 @@
       "hash": "02b401114209528a",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -23497,6 +23859,7 @@
       "hash": "3b39b81bd3786996",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -23524,6 +23887,7 @@
       "hash": "babca25bd0312aa0",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/target-profile-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23533,6 +23897,7 @@
       "hash": "f3c25cde2086e837",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23542,6 +23907,7 @@
       "hash": "663b0116caccff93",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/working-set.ts",
         "src/projections/testreport.ts",
         "src/projections/verification-report.ts",
@@ -23553,6 +23919,7 @@
       "hash": "f602a636e1d7c14e",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/working-set.ts",
         "src/projections/testreport.ts",
         "src/projections/verification-report.ts",
@@ -23564,6 +23931,7 @@
       "hash": "6d615b8b3f3cbc7d",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -23572,6 +23940,7 @@
       "hash": "e0b369f73d58bbbf",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23581,6 +23950,7 @@
       "hash": "ada6f0d6a1e544b0",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23625,6 +23995,7 @@
       "hash": "185a44e199cf7b1f",
       "liest": [],
       "laedt": [
+        ".env",
         "src/surface/tool-context-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23634,6 +24005,7 @@
       "hash": "7c5d0c617661dc0c",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -23642,6 +24014,7 @@
       "hash": "927ab2ed831e8f7e",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/typbindung.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23651,6 +24024,7 @@
       "hash": "22a88dad26f976bc",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/typbindung.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23660,6 +24034,7 @@
       "hash": "4ec7c3f4f0ff7aca",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/test-selection.ts",
@@ -23675,6 +24050,7 @@
       "hash": "c9ae1fa319406ad0",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -23683,6 +24059,7 @@
       "hash": "8ab6ac817df27a04",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23797,6 +24174,7 @@
       "hash": "24db9b4d60edd878",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23821,6 +24199,7 @@
       "hash": "2ff6f9e5308360d6",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
@@ -23842,6 +24221,7 @@
       "hash": "709122d95e21b561",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "tests/setup/git-env.setup.ts",
@@ -23852,6 +24232,7 @@
       "hash": "e068b970c353889b",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "tests/setup/git-env.setup.ts",
@@ -23862,6 +24243,7 @@
       "hash": "3a927ab55f4f58d2",
       "liest": [],
       "laedt": [
+        ".env",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23871,6 +24253,7 @@
       "hash": "33080ea04f584ea0",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/working-set.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23880,6 +24263,7 @@
       "hash": "847eb2b30b6198a4",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -23894,6 +24278,7 @@
       "hash": "2915cd6c6c4011ab",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/measure/test-selection.ts",
         "src/projections/test-selection-audit.ts",
@@ -23908,6 +24293,7 @@
       "hash": "69a3dce51d59fecf",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -23928,6 +24314,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -23946,6 +24333,7 @@
       "hash": "77b64564ad27ef8e",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -23964,6 +24352,7 @@
       "hash": "2b8199c04c0198bb",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/cli.ts",
@@ -24120,6 +24509,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24216,6 +24606,7 @@
       "hash": "58456e1bcb9b5a48",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24309,6 +24700,7 @@
       "hash": "31864473222a2b54",
       "liest": [],
       "laedt": [
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -24319,7 +24711,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "beispielgraphen/dummy-slicer.graph.json",
         "scripts/model-test-set.trace.cjs",
         "scripts/whitebox-messung.mjs",
@@ -24331,7 +24723,7 @@
       "hash": "76a58f66424269ea",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24428,6 +24820,7 @@
       "hash": "f732e429217d0b3c",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -24523,6 +24916,7 @@
       "hash": "b340431add329269",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/measure/working-set.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -24532,7 +24926,7 @@
       "hash": "ab3e05abd3d9853a",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",

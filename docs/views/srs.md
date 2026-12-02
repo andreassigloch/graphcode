@@ -2252,13 +2252,13 @@ Der Entwickler faehrt npm run schlupf:ci auf aktuellem master; die Messung liest
 
 > auch in: `FCHAIN-verify-lane` · `FUNC-block-bedienung`
 
-Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und verify:full gemeinsam genutzt.
+Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.
 
 io ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full` · io ▶ `FLOW-lauf-urteil` · allocate ▶ `MOD-projections`
 
 ###### `REQ-lane-red-without-report` — Spur ohne Bericht ist rot
 
-Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und verify:full schreibt keine Messzeile. (CR-GC-854)
+Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)
 
 priority: must · status: n/a · kinds: functional
 
@@ -2274,7 +2274,7 @@ io ◀ `FLOW-cli-invocation` · `FLOW-code-lane-plan` · `FLOW-lauf-urteil` · `
 
 ###### `REQ-schlupf-ci-zeile` — schlupf:ci schreibt eine Zeile je CR und Lauf
 
-Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR der Commit-Nachricht eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.
+Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR, den ein Commit seit dem vorigen CI-Lauf mit Ergebnis nennt, eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.
 
 priority: must · status: n/a · kinds: functional
 
@@ -2562,13 +2562,13 @@ Verification ◀ `TEST-mvp-e2e` (e2e) · satisfy ◀ `FUNC-select-tests` · allo
 
 > auch in: `UC-intent-to-code`
 
-Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. verify:full ist ein eigener Einsprung und eine eigene Kette (CR-GC-874).
+Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. Die volle Suite faehrt CI bei jedem Push; npm run schlupf:ci liest deren Berichte (CR-GC-1047).
 
 ###### 3.3.1.3.5.1  `FUNC-aenderung-melden` — Aenderung melden
 
 > auch in: `FUNC-block-bedienung`
 
-Meldet nach einem Lauf die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest; von verify:code und verify:full gemeinsam genutzt.
+Meldet nach einem Lauf von verify:code die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest.
 
 io ◀ `FLOW-test-ingest-answer` · `FLOW-test-run-report-code` · io ▶ `FLOW-meldung` · `FLOW-test-ingest-call` · allocate ▶ `MOD-dev-scripts`
 
@@ -2808,13 +2808,13 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 > auch in: `FCHAIN-schlupf-aus-ci` · `FUNC-block-bedienung`
 
-Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und verify:full gemeinsam genutzt.
+Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.
 
 io ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full` · io ▶ `FLOW-lauf-urteil` · allocate ▶ `MOD-projections`
 
 ###### `REQ-lane-red-without-report` — Spur ohne Bericht ist rot
 
-Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und verify:full schreibt keine Messzeile. (CR-GC-854)
+Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)
 
 priority: must · status: n/a · kinds: functional
 
@@ -6304,13 +6304,13 @@ Verification ◀ `TEST-typbindung` (integration) · satisfy ◀ `FUNC-erzeuge-ty
 
 > auch in: `UC-efficient-testing`
 
-Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. verify:full ist ein eigener Einsprung und eine eigene Kette (CR-GC-874).
+Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. Die volle Suite faehrt CI bei jedem Push; npm run schlupf:ci liest deren Berichte (CR-GC-1047).
 
 ###### 3.3.1.5.14.1  `FUNC-aenderung-melden` — Aenderung melden
 
 > auch in: `FUNC-block-bedienung`
 
-Meldet nach einem Lauf die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest; von verify:code und verify:full gemeinsam genutzt.
+Meldet nach einem Lauf von verify:code die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest.
 
 io ◀ `FLOW-test-ingest-answer` · `FLOW-test-run-report-code` · io ▶ `FLOW-meldung` · `FLOW-test-ingest-call` · allocate ▶ `MOD-dev-scripts`
 
@@ -6550,13 +6550,13 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 > auch in: `FCHAIN-schlupf-aus-ci` · `FUNC-block-bedienung`
 
-Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und verify:full gemeinsam genutzt.
+Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.
 
 io ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full` · io ▶ `FLOW-lauf-urteil` · allocate ▶ `MOD-projections`
 
 ###### `REQ-lane-red-without-report` — Spur ohne Bericht ist rot
 
-Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und verify:full schreibt keine Messzeile. (CR-GC-854)
+Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)
 
 priority: must · status: n/a · kinds: functional
 
@@ -9710,7 +9710,7 @@ io ◀ — · io ▶ — · allocate ▶ —
 
 > auch in: `FCHAIN-verify-lane`
 
-Meldet nach einem Lauf die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest; von verify:code und verify:full gemeinsam genutzt.
+Meldet nach einem Lauf von verify:code die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest.
 
 io ◀ `FLOW-test-ingest-answer` · `FLOW-test-run-report-code` · io ▶ `FLOW-meldung` · `FLOW-test-ingest-call` · allocate ▶ `MOD-dev-scripts`
 
@@ -9926,13 +9926,13 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 > auch in: `FCHAIN-schlupf-aus-ci` · `FCHAIN-verify-lane`
 
-Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und verify:full gemeinsam genutzt.
+Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.
 
 io ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full` · io ▶ `FLOW-lauf-urteil` · allocate ▶ `MOD-projections`
 
 ###### `REQ-lane-red-without-report` — Spur ohne Bericht ist rot
 
-Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und verify:full schreibt keine Messzeile. (CR-GC-854)
+Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)
 
 priority: must · status: n/a · kinds: functional
 
@@ -10012,7 +10012,7 @@ io ◀ `FLOW-cli-invocation` · `FLOW-code-lane-plan` · `FLOW-lauf-urteil` · `
 
 ###### `REQ-schlupf-ci-zeile` — schlupf:ci schreibt eine Zeile je CR und Lauf
 
-Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR der Commit-Nachricht eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.
+Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR, den ein Commit seit dem vorigen CI-Lauf mit Ergebnis nennt, eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.
 
 priority: must · status: n/a · kinds: functional
 
@@ -12232,7 +12232,7 @@ Verification ◀ `TEST-interface-change-names-dependents` · satisfy ◀ — · 
 
 ###### `REQ-lane-reports-change` — Die Spur meldet Aenderung und Lauf zurueck
 
-Die CODE-Spur und der Volllauf melden nach jedem Lauf die betroffenen Knoten und den Laufbericht an graph_test_ingest; scheitert die Meldung, endet der Lauf rot; der Planmodus meldet nichts.
+Die CODE-Spur meldet nach jedem Lauf die betroffenen Knoten und den Laufbericht an graph_test_ingest; scheitert die Meldung, endet der Lauf rot; der Planmodus meldet nichts.
 
 priority: must · status: n/a · kinds: functional · role: mitigation
 
@@ -15144,7 +15144,7 @@ Verification ◀ `TEST-skill-red-first` (unit) · satisfy ◀ `MOD-agent-surface
 
 ##### 3.3.7.2  `MOD-dev-scripts` — dev-scripts — Entwicklerskripte
 
-Die Node-Skripte unter scripts/: die npm-Spuren verify:code und verify:full, der Export, die Messungen. Vom Entwickler oder vom pre-commit-Hook gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host.
+Die Node-Skripte unter scripts/: die npm-Spur verify:code, schlupf:ci, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder nach CI gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host.
 
 allocate ◀ `FUNC-aenderung-melden` · `FUNC-commit-check` · `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · `FUNC-verify-lane-model`
 

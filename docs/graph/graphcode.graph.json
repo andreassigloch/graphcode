@@ -5360,7 +5360,7 @@
       "id": "FCHAIN-verify-lane",
       "type": "FCHAIN",
       "name": "Code-Test-Spur fahren (npm)",
-      "description": "Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. verify:full ist ein eigener Einsprung und eine eigene Kette (CR-GC-874)."
+      "description": "Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. Die volle Suite faehrt CI bei jedem Push; npm run schlupf:ci liest deren Berichte (CR-GC-1047)."
     },
     {
       "id": "FLOW-adapter-befund",
@@ -7577,7 +7577,7 @@
       "id": "FUNC-aenderung-melden",
       "type": "FUNC",
       "name": "Aenderung melden",
-      "description": "Meldet nach einem Lauf die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest; von verify:code und verify:full gemeinsam genutzt.",
+      "description": "Meldet nach einem Lauf von verify:code die Knoten der geaenderten Dateien und den Laufbericht an graph_test_ingest.",
       "realRef": {
         "file": "scripts/aenderung-melden.mjs",
         "symbol": "meldeZurueck",
@@ -8441,7 +8441,7 @@
       "id": "FUNC-lauf-urteil",
       "type": "FUNC",
       "name": "Lauf beurteilen",
-      "description": "Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und verify:full gemeinsam genutzt.",
+      "description": "Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.",
       "realRef": {
         "file": "src/projections/test-schlupf.ts",
         "symbol": "laufUrteil",
@@ -9092,7 +9092,7 @@
       "id": "MOD-dev-scripts",
       "type": "MOD",
       "name": "dev-scripts — Entwicklerskripte",
-      "description": "Die Node-Skripte unter scripts/: die npm-Spuren verify:code und verify:full, der Export, die Messungen. Vom Entwickler oder vom pre-commit-Hook gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host."
+      "description": "Die Node-Skripte unter scripts/: die npm-Spur verify:code, schlupf:ci, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder nach CI gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host."
     },
     {
       "id": "MOD-kernel",
@@ -10373,7 +10373,7 @@
       "id": "REQ-lane-red-without-report",
       "type": "REQ",
       "name": "Spur ohne Bericht ist rot",
-      "description": "Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und verify:full schreibt keine Messzeile. (CR-GC-854)",
+      "description": "Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)",
       "kinds": [
         "functional"
       ]
@@ -10382,7 +10382,7 @@
       "id": "REQ-lane-reports-change",
       "type": "REQ",
       "name": "Die Spur meldet Aenderung und Lauf zurueck",
-      "description": "Die CODE-Spur und der Volllauf melden nach jedem Lauf die betroffenen Knoten und den Laufbericht an graph_test_ingest; scheitert die Meldung, endet der Lauf rot; der Planmodus meldet nichts.",
+      "description": "Die CODE-Spur meldet nach jedem Lauf die betroffenen Knoten und den Laufbericht an graph_test_ingest; scheitert die Meldung, endet der Lauf rot; der Planmodus meldet nichts.",
       "role": "mitigation",
       "kinds": [
         "functional"
@@ -11474,7 +11474,7 @@
       "id": "REQ-schlupf-ci-zeile",
       "type": "REQ",
       "name": "schlupf:ci schreibt eine Zeile je CR und Lauf",
-      "description": "Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR der Commit-Nachricht eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.",
+      "description": "Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR, den ein Commit seit dem vorigen CI-Lauf mit Ergebnis nennt, eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.",
       "kinds": [
         "functional"
       ]
@@ -42089,5 +42089,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1696
+  "graphVersion": 1698
 }

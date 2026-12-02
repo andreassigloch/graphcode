@@ -28,6 +28,9 @@ import { blackboxBindung, crIdsAusNachricht, dauerVon, laufUrteil, leseSchlupfZe
 import { INCLUDED as MODEL_TESTS } from './model-test-set.mjs';
 import { messeGrenzmenge } from './grenzmenge.mjs';
 
+/** So viele Läufe liest das Skript über `--limit` hinaus, um für den ältesten einen Vorlauf mit Urteil zu finden. */
+const VORLAUF = 10;
+
 /** Berichte nennen absolute Pfade des CI-Rechners; alle Testdateien liegen unter `tests/` (vitest.config include). */
 export const relativ = (abs) => abs.slice(abs.indexOf('/tests/') + 1);
 
@@ -72,6 +75,18 @@ export function zeilenAusLauf({ ciRun, at, code, nachricht, erfolg, berichte, da
   return { beleg: true, zeilen };
 }
 
+/**
+ * Basis eines CI-Laufs: headSha des vorigen Laufs auf master, der ein Urteil hat. Ein Push trägt oft
+ * mehrere CRs; ihre Kennungen stehen in den Commits basis..headSha, nicht nur im letzten. Ein abgebrochener
+ * Lauf hat nichts getestet, seine Commits prüft erst der nächste.
+ * @param {Array<{ headSha: string, conclusion: string }>} laeufe neueste zuerst
+ * @param {number} i
+ * @returns {string | undefined}
+ */
+export function basisVon(laeufe, i) {
+  return laeufe.slice(i + 1).find((l) => l.conclusion === 'success' || l.conclusion === 'failure')?.headSha;
+}
+
 function main(argv) {
   const li = argv.indexOf('--limit');
   const limit = li >= 0 ? Number(argv[li + 1]) : 20;
@@ -84,7 +99,7 @@ function main(argv) {
   const ziel = join(repoRoot, 'docs/messung/testauswahl.jsonl');
   const bekannt = new Set(leseSchlupfZeilen(readFileSync(ziel, 'utf8')).flatMap((z) => (z.ciRun === undefined ? [] : [z.ciRun])));
   const laeufe = JSON.parse(
-    execFileSync('gh', ['run', 'list', '--branch', 'master', '--workflow', 'CI', '--status', 'completed', '--limit', String(limit),
+    execFileSync('gh', ['run', 'list', '--branch', 'master', '--workflow', 'CI', '--status', 'completed', '--limit', String(limit + VORLAUF),
       '--json', 'databaseId,headSha,conclusion,createdAt'], { cwd: repoRoot, encoding: 'utf8' }),
   );
   const ctx = buildContext(repoRoot);
@@ -92,12 +107,15 @@ function main(argv) {
   const gm = messeGrenzmenge(repoRoot);
   const grenzmenge = Object.fromEntries(gm.r.map((x) => [x.typ, { pflicht: x.pflicht, da: x.da }]));
   let geschrieben = 0;
-  for (const l of laeufe.reverse()) {
+  for (let i = Math.min(limit, laeufe.length) - 1; i >= 0; i--) {
+    const l = laeufe[i];
     const id = l.databaseId;
     const sag = (t) => console.error(`[schlupf:ci] Lauf ${id} (${l.headSha.slice(0, 8)}): ${t}`);
     if (bekannt.has(id)) continue;
     if (l.conclusion !== 'success' && l.conclusion !== 'failure') { sag(`übersprungen, Ergebnis ${l.conclusion}.`); continue; }
-    try { git(['cat-file', '-e', `${l.headSha}^{commit}`]); } catch { sag('Commit fehlt lokal (git fetch) — übersprungen.'); continue; }
+    const basis = basisVon(laeufe, i);
+    if (!basis) { sag(`kein Vorlauf mit Urteil unter den ${laeufe.length} gelesenen Läufen — übersprungen.`); continue; }
+    try { for (const c of [basis, l.headSha]) git(['cat-file', '-e', `${c}^{commit}`]); } catch { sag('Commit fehlt lokal (git fetch) — übersprungen.'); continue; }
     const imBaum = new Set(git(['ls-tree', '-r', '--name-only', l.headSha]).split('\n').filter(Boolean));
     const dateienJeCr = (cr) => {
       const fassung = `${cr}([^0-9A-Z]|$)`;
@@ -111,7 +129,7 @@ function main(argv) {
       const fehlt = berichte.filter((p) => !existsSync(p));
       if (fehlt.length > 0) { sag(`${fehlt.length} von 2 Berichten fehlen — übersprungen.`); continue; }
       const r = zeilenAusLauf({
-        ciRun: id, at: l.createdAt, code: l.headSha.slice(0, 8), nachricht: git(['log', '-1', '--format=%B', l.headSha]),
+        ciRun: id, at: l.createdAt, code: l.headSha.slice(0, 8), nachricht: git(['log', '--format=%B', `${basis}..${l.headSha}`]),
         erfolg: l.conclusion === 'success', berichte: berichte.map((p) => readFileSync(p, 'utf8')),
         dateienJeCr, ctx, zusage, grenzmenge, modelTests: MODEL_TESTS,
       });

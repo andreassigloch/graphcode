@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { buildContext, planCodeLane } from '../src/projections/test-selection-audit.js';
-import { zeilenAusLauf } from '../scripts/schlupf-aus-ci.mjs';
+import { basisVon, zeilenAusLauf } from '../scripts/schlupf-aus-ci.mjs';
 import type { Graph } from '@sigloch/graph-api-core';
 import {
   blackboxBindung,
@@ -283,6 +283,22 @@ describe('CR-GC-1047: Schlupf aus CI-Läufen', () => {
     if (!r.beleg) throw new Error(r.grund);
     expect(r.zeilen[0].gesamt).toBe(3);
     expect(r.zeilen[0].schlupf).toEqual(['tests/messung.test.ts']);
+  });
+
+  it('ein Push mit mehreren CRs: je CR eine Zeile', () => {
+    const r = lauf([bericht], true, 'fix: a (CR-GC-1041)\n\nfeat: b (CR-GC-1042)\n\ndocs: CR-GC-1042 geschlossen');
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen.map((z) => z.cr)).toEqual(['CR-GC-1041', 'CR-GC-1042']);
+  });
+
+  it('basisVon: der Lauf davor mit Urteil; abgebrochene Läufe zählen nicht, ohne Vorgänger keine Basis', () => {
+    const laeufe = [
+      { headSha: 'c', conclusion: 'success' },
+      { headSha: 'b', conclusion: 'cancelled' },
+      { headSha: 'a', conclusion: 'failure' },
+    ];
+    expect(basisVon(laeufe, 0)).toBe('a');
+    expect(basisVon(laeufe, 2)).toBeUndefined();
   });
 
   it('kein Beleg: roter Lauf ohne rote Datei, und eine Nachricht ohne CR-Kennung', () => {
