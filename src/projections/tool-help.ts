@@ -163,6 +163,8 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'der Quellbaum nicht messbar war). Eine feuernde Regel steht NIE in `skipped`.\n' +
       '• `notInGate` — Regeln, die der Gate-Katalog nicht führt (ND-*, RC-*). Sie können hier feuern, ' +
       'blockieren aber nie eine Mutation.\n' +
+      '`open` und `accepted` zählen die Befunde ohne und mit Abnahme (abnehmbare Regel, vom Träger abgenommen); ' +
+      'ein abgenommener Befund trägt `accepted: true`, eine Gruppe `acceptedCount`.\n' +
       "Mit `detail:'grouped'` eine Gruppe je Regel, mit ihrer `stage` (1–12 oder `immer`) und in " +
       'Arbeitsreihenfolge: Fehler zuerst, dann die früheste Stufe, in einer Stufe die häufigste Regel.\n' +
       '`importCoverage` nennt die Reichweite der RC-Auflösung, `callCoverage` die von RC-12 ' +

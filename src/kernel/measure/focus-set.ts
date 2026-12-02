@@ -85,6 +85,20 @@ const STEERING_ONLY_KERN: ReadonlySet<string> = new Set(['ND-01', 'ND-02']);
 export const zaehlt = (ruleId: string): boolean => GATE_RULES.has(ruleId) || STEERING_ONLY_KERN.has(ruleId);
 
 /**
+ * Ist der Befund abgenommen? Die Regel ist abnehmbar (`ABNEHMBAR`) UND ihr Traeger fuehrt sie in
+ * `acceptedRuleIds`; ohne Traeger im Graphen gilt das SYS (CR-GC-1053). Die EINE Stelle dieser
+ * Bedingung — Fokusmenge und Antwort von rules_evaluate / rules_get_violations rufen sie.
+ */
+export function abgenommenIn(og: OntologyGraph): (ruleId: string, elementId: string) => boolean {
+  const byId = new Map(og.elements.map((e) => [e.id, e]));
+  const sys = og.elements.find((e) => e.type === 'SYS');
+  return (ruleId, elementId) => {
+    const traeger = byId.get(elementId) ?? sys;
+    return !!traeger && ABNEHMBAR.has(ruleId) && acceptedRuleIds(traeger).has(ruleId);
+  };
+}
+
+/**
  * Die Fokusmenge eines Graphen fuer einen Arbeitsschritt (CR-GC-600/601). Kern: die Regeln des
  * Gate-Katalogs (dazu ND), die kein Arbeitsschritt ihm abnimmt. Arbeitsschritt: seine Regeln (heute nur
  * die Textqualitaet der Anforderungen) und sein Eintrittspunkt (CR-GC-603) — eine Analyse ist erst
@@ -92,8 +106,7 @@ export const zaehlt = (ruleId: string): boolean => GATE_RULES.has(ruleId) || STE
  * abgenommene Funde.
  */
 export function focusViolations(og: OntologyGraph, violations: readonly RuleViolation[], task: RuleTask = 'kern'): RuleViolation[] {
-  const byId = new Map(og.elements.map((e) => [e.id, e]));
-  const sys = og.elements.find((e) => e.type === 'SYS');
+  const abgenommen = abgenommenIn(og);
   const eintritt = task === 'kern' ? null : TASK_ENTRY[task];
   const imTask = (id: string): boolean =>
     task === 'kern'
@@ -102,8 +115,7 @@ export function focusViolations(og: OntologyGraph, violations: readonly RuleViol
   return violations
     .filter((v) => {
       if (v.severity === 'info' || !imTask(v.rule_id)) return false;
-      const traeger = byId.get(v.element_id) ?? sys;
-      return !(traeger && ABNEHMBAR.has(v.rule_id) && acceptedRuleIds(traeger).has(v.rule_id));
+      return !abgenommen(v.rule_id, v.element_id);
     });
   // CR-SM-353 / CR-GC-605: kein error → warning-Mapping mehr. Seit `error` die Gate-Wirkung IST,
   // wird die Schwere durchgereicht, nicht umgeschrieben.

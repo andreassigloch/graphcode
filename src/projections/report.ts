@@ -38,6 +38,8 @@ import {
   type RuleCatalogs,
 } from '../kernel/evaluation.js';
 import { countByStage, groupViolations, type ViolationGroup } from '@sigloch/graphcode-client';
+import { abgenommenIn } from '../kernel/measure/focus-set.js';
+import { toOntologyGraph } from '../kernel/conformance.js';
 import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
 import { stufenRang } from '../loop/generate-step-core.js';
 import { helpEntry, type HelpEntry } from './help.js';
@@ -79,7 +81,9 @@ type Detail = 'summary' | 'full' | 'grouped';
  * Eine Gruppe mit der Stufe ihrer Regel (CR-GC-750) — `stage` aus `ALL_RULE_DEFS` (1–12 oder
  * `'immer'`), fehlt bei einer Regel, die der Katalog nicht kennt.
  */
-export type ViolationGroupWithStage = ViolationGroup & { stage?: RuleStage };
+export type ViolationGroupWithStage = ViolationGroup & { stage?: RuleStage; /** CR-GC-1053: abgenommene Befunde der Gruppe; fehlt bei 0. */ acceptedCount?: number };
+/** Ein Befund, dessen Regel abnehmbar ist und den sein Traeger abgenommen hat (CR-GC-1053): `accepted: true`. */
+export type MarkedFinding = Finding & { accepted?: true };
 const STAGE_OF = new Map(ALL_RULE_DEFS.map((r) => [r.id, r.stage]));
 const SCHWERE: Record<string, number> = { error: 0, warning: 1, info: 2 };
 
@@ -90,11 +94,12 @@ const SCHWERE: Record<string, number> = { error: 0, warning: 1, info: 2 };
  * stabil). `se:close-violations` arbeitet die Liste so ab, wie sie kommt; die Reihenfolge stand dort
  * als Prosa und wich damit vom Katalog ab, sobald eine Regel die Stufe wechselte.
  */
-function inArbeitsreihenfolge(groups: ViolationGroup[]): ViolationGroupWithStage[] {
+function inArbeitsreihenfolge(groups: ViolationGroup[], acceptedByRule: ReadonlyMap<string, number>): ViolationGroupWithStage[] {
   return groups
     .map((g): ViolationGroupWithStage => {
       const stage = STAGE_OF.get(g.ruleId);
-      return stage === undefined ? g : { ...g, stage };
+      const acceptedCount = acceptedByRule.get(g.ruleId);
+      return { ...g, ...(stage === undefined ? {} : { stage }), ...(acceptedCount ? { acceptedCount } : {}) };
     })
     .sort((a, b) => (SCHWERE[a.severity] ?? 3) - (SCHWERE[b.severity] ?? 3) || stufenRang(a.ruleId) - stufenRang(b.ruleId));
 }
@@ -166,16 +171,34 @@ export function bindReportTools(ctx: ToolPort) {
    * @sigloch/graphcode-client, dieselbe, die das gve-Dashboard rendert — kein
    * zweiter Gruppierungspfad in der Familie. Dazu je Gruppe die Stufe, in Arbeitsreihenfolge (CR-GC-750).
    */
-  const project = (findings: Finding[], detail: Detail): Finding[] | ViolationGroupWithStage[] => {
+  const project = (findings: MarkedFinding[], detail: Detail): MarkedFinding[] | ViolationGroupWithStage[] => {
     if (detail === 'full') return findings;
-    if (detail === 'grouped') return inArbeitsreihenfolge(groupViolations(findings));
-    return stripViolationContext(findings);
+    if (detail === 'grouped') {
+      const acceptedByRule = new Map<string, number>();
+      for (const f of findings) if (f.accepted) acceptedByRule.set(f.ruleId, (acceptedByRule.get(f.ruleId) ?? 0) + 1);
+      return inArbeitsreihenfolge(groupViolations(findings), acceptedByRule);
+    }
+    return stripViolationContext(findings).map((f, i) => (findings[i]!.accepted ? { ...f, accepted: true as const } : f));
+  };
+
+  /**
+   * CR-GC-1053: abgenommene Befunde markieren und getrennt zaehlen — dieselbe Bedingung wie die
+   * Fokusmenge (`abgenommenIn`). `open + accepted` ist die Zahl der gelieferten Befunde.
+   */
+  const trenne = (findings: Finding[]): { marked: MarkedFinding[]; open: number; accepted: number } => {
+    const abgenommen = abgenommenIn(toOntologyGraph(harness.getGraph()));
+    const marked = findings.map((f): MarkedFinding => (abgenommen(f.ruleId, f.elementId ?? '') ? { ...f, accepted: true } : f));
+    const accepted = marked.filter((f) => f.accepted).length;
+    return { marked, open: marked.length - accepted, accepted };
   };
 
   const rules_evaluate: MCPTool<
     typeof RulesEvaluateInputSchema,
     {
-      violations: Finding[] | ViolationGroupWithStage[];
+      violations: MarkedFinding[] | ViolationGroupWithStage[];
+      /** CR-GC-1053: Befunde ohne Abnahme / mit Abnahme; Summe = Zahl aller Befunde. */
+      open: number;
+      accepted: number;
       skipped: string[];
       notInGate: string[];
       importCoverage: ImportCoverage | null;
@@ -193,8 +216,11 @@ export function bindReportTools(ctx: ToolPort) {
     async handler(raw) {
       const input = RulesEvaluateInputSchema.parse(raw);
       const ev = evaluateAll(harness);
+      const t = trenne(ev.findings);
       return {
-        violations: project(ev.findings, input.detail),
+        violations: project(t.marked, input.detail),
+        open: t.open,
+        accepted: t.accepted,
         skipped: ev.skipped,
         notInGate: ev.notInGate,
         importCoverage: ev.importCoverage,
@@ -206,8 +232,11 @@ export function bindReportTools(ctx: ToolPort) {
   const rules_get_violations: MCPTool<
     typeof RulesGetViolationsInputSchema,
     {
-      violations: Finding[] | ViolationGroupWithStage[];
+      violations: MarkedFinding[] | ViolationGroupWithStage[];
       total: number;
+      /** CR-GC-1053: von den gelieferten Befunden ohne / mit Abnahme; Summe = `total`. */
+      open: number;
+      accepted: number;
       skipped: string[];
       notInGate: string[];
       umfang: Umfang;
@@ -246,9 +275,12 @@ export function bindReportTools(ctx: ToolPort) {
       // detail:'grouped' (CR-GC-411): die gefilterte Grundgesamtheit ist die
       // Aussage, die Projektion ändert nur ihre Darstellung. Seit CR-GC-613 zaehlt sie die
       // GELIEFERTEN — was ausserhalb liegt, steht in `umfang.ausserhalb`, nie doppelt.
+      const t = trenne(genommen);
       return {
-        violations: project(genommen, input.detail),
+        violations: project(t.marked, input.detail),
         total: genommen.length,
+        open: t.open,
+        accepted: t.accepted,
         umfang,
         skipped: ev.skipped,
         notInGate: ev.notInGate,
