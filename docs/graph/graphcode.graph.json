@@ -425,6 +425,62 @@
       "commitRef": "4fc7a6c"
     },
     {
+      "id": "CR-GC-1050",
+      "type": "CR",
+      "name": "FC-02 entfaellt (CR-SM-412): generate.test.ts-Steuerfaelle, steering-graphs-Fixture, decision-texts/rewind-Tests auf UC-03 bzw. andere Stufe-2-Regel umstellen",
+      "description": "docs/cr/done/CR-GC-1050-fc-02-entfaellt-cr-sm-412-generate-test-.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1051",
+      "type": "CR",
+      "name": "REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko)",
+      "description": "docs/cr/open/CR-GC-1051-req-open-point-asked-hat-keine-eltern-ke.md"
+    },
+    {
+      "id": "CR-GC-1052",
+      "type": "CR",
+      "name": "graph_test_ingest meldet 'no TEST node carries a testRefs entry pointing at this file', obwohl der Knoten den Eintrag traegt - vermutlich still verworfen wegen ungueltigem result-Wert im Bestandseintrag",
+      "description": "docs/cr/done/CR-GC-1052-graph-test-ingest-meldet-no-test-node-ca.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1053",
+      "type": "CR",
+      "name": "rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen",
+      "description": "docs/cr/open/CR-GC-1053-rules-evaluate-zeigt-abgenommene-funde-a.md"
+    },
+    {
+      "id": "CR-GC-1054",
+      "type": "CR",
+      "name": "Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag",
+      "description": "docs/cr/open/CR-GC-1054-antworten-von-graph-suggest-graph-help-g.md"
+    },
+    {
+      "id": "CR-GC-1055",
+      "type": "CR",
+      "name": "Aufrufvertrag als ein Objekt für zugBericht, Fehlerfall BerichtFehlt als eigenes SCHEMA (aus CR-GC-1024)",
+      "description": "docs/cr/open/CR-GC-1055-aufrufvertrag-als-ein-objekt-fu-r-zugber.md"
+    },
+    {
+      "id": "CR-GC-1056",
+      "type": "CR",
+      "name": "Rolle einer Anforderung laesst sich durch das Gate nicht zuruecknehmen (role null faellt an R-08); REQ-graph-snapshot-per-commit traegt mitigation ohne Risiko",
+      "description": "docs/cr/open/CR-GC-1056-rolle-einer-anforderung-laesst-sich-durc.md"
+    },
+    {
+      "id": "CR-GC-1057",
+      "type": "CR",
+      "name": "Default detail der Regel-Werkzeuge von full auf grouped: rules_get_violations wurde in 98 von 100 gemessenen Aufrufen ueberschrieben (2026-08-29..09-30), rules_evaluate in 33 von 34. Schnittstellenaenderung, kein Textschnitt: 16 Testaufrufe ohne detail, Skill se:close-violations liest context.candidate_targets (muss dann detail full nennen, Skill-Version heben), Zusage aus CR-GC-309 und ihr Anker in mcp.mutate-violations sind umzuschreiben. Herausgeloest aus ITEM-2026-687 / CR-GC-722",
+      "description": "docs/cr/open/CR-GC-1057-default-detail-der-regel-werkzeuge-von-f.md"
+    },
+    {
+      "id": "CR-GC-1058",
+      "type": "CR",
+      "name": "MCP-Werkzeugflaeche, Rest aus ITEM-2026-687: (1) Service-Operationen graph_merge, graph_reseed, audit_trail, audit_stats aus der MCP-Liste in CLI-Verben (zusammen 2 Aufrufe in 32 Tagen, -5.204 Zeichen; das Verb ruft denselben Tool-Handler ueber den laufenden Host, sonst fehlt die Audit-Spur; graph_merge hinter aise integrate). (2) rules_evaluate + rules_get_violations zu einem Werkzeug mit Umfang-Parameter; graph_expand streichen (Tiefe 1 = graph_get_edges(uid), 4 Aufrufe). (3) src/surface/write.ts hat keinen FUNC-Knoten (bindWriteTools), die Testauswahl loest die Datei nur grob ueber MOD-surface auf — Ursache des Schlupfs in CR-GC-722",
+      "description": "docs/cr/open/CR-GC-1058-mcp-werkzeugflaeche-rest-aus-item-2026-6.md"
+    },
+    {
       "id": "CR-GC-106",
       "type": "CR",
       "name": "Interface-Schemas",
@@ -42149,5 +42205,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1703
+  "graphVersion": 1714
 }
