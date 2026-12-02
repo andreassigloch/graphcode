@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 107 SCHEMA · 288 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 109 SCHEMA · 289 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -18,6 +18,7 @@
 | `SCHEMA-aufruf-ohne-daten` | src/surface/aufruf-ohne-daten-contract.ts#AufrufOhneDatenSchema | reviewed |
 | `SCHEMA-auftragstext` | ⚠ kein realRef (R-26) | n/a |
 | `SCHEMA-authoring-guide-input` | src/projections/report.ts#GraphAuthoringGuideInputSchema | n/a |
+| `SCHEMA-bericht-fehlt` | src/kernel/measure/zug-bericht.ts#BerichtFehlt | n/a |
 | `SCHEMA-branch-merge-report` | src/kernel/merge.ts#MergeReportSchema | n/a |
 | `SCHEMA-chain-metrics` | packages/contracts/src/se/chain-metrics.ts#ChainMetrics | reviewed |
 | `SCHEMA-cli-command` | src/surface/cli-args.ts#CliVerbSchema | reviewed |
@@ -116,6 +117,7 @@
 | `SCHEMA-vertragstest-satz` | src/projections/vertragstest.ts#VertragstestSatzSchema | n/a |
 | `SCHEMA-vitest-lauf` | src/projections/test-schlupf.ts#VitestLaufSchema | n/a |
 | `SCHEMA-work-set` | src/kernel/measure/working-set.ts#ArbeitsmengeSchema | n/a |
+| `SCHEMA-zug-anfrage` | src/kernel/measure/zug-bericht.ts#ZugAnfrage | n/a |
 | `SCHEMA-zug-bericht` | src/kernel/measure/zug-bericht.ts#ZugBericht | reviewed |
 
 ## Flows (producer → consumer)
@@ -409,4 +411,5 @@
 | `FLOW-zug-anfrage` | `FUNC-graph-mutate-tool` | `FUNC-zug-bericht` |
 | `FLOW-zug-anfrage-suggest` | `FUNC-graph-suggest` | `FUNC-zug-bericht` |
 | `FLOW-zug-bericht` | `FUNC-zug-bericht` | `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` |
+| `FLOW-zug-bericht-fehlt` | `FUNC-zug-bericht` | `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` |
 | `FLOW-zug-staende` | `FUNC-mutate` | `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` |

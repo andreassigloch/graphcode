@@ -22586,6 +22586,21 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts": {
+      "hash": "3cb67ce385286d5c",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts": {
       "hash": "1f20738ff08adeef",
       "liest": [],
@@ -24499,6 +24514,21 @@
       "laedt": [
         ".env",
         "src/kernel/measure/working-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts": {
+      "hash": "c6c2a52ff4cd06fe",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/source-roots.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

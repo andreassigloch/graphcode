@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 661 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 661 CR · 647 done · 1 open.
+Total: 661 CR · 648 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -277,7 +277,7 @@ Total: 661 CR · 647 done · 1 open.
 | `CR-GC-1052` | done | graph_test_ingest meldet 'no TEST node carries a testRefs entry pointing at this file', obwohl der Knoten den Eintrag traegt - vermutlich still verworfen wegen ungueltigem result-Wert im Bestandseintrag |
 | `CR-GC-1053` | done | rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen |
 | `CR-GC-1054` | done | Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag |
-| `CR-GC-1055` | n/a | Aufrufvertrag als ein Objekt für zugBericht, Fehlerfall BerichtFehlt als eigenes SCHEMA (aus CR-GC-1024) |
+| `CR-GC-1055` | done | Aufrufvertrag als ein Objekt für zugBericht, Fehlerfall BerichtFehlt als eigenes SCHEMA (aus CR-GC-1024) |
 | `CR-GC-1056` | done | Rolle einer Anforderung laesst sich durch das Gate nicht zuruecknehmen (role null faellt an R-08); REQ-graph-snapshot-per-commit traegt mitigation ohne Risiko |
 | `CR-GC-1057` | n/a | Default detail der Regel-Werkzeuge von full auf grouped: rules_get_violations wurde in 98 von 100 gemessenen Aufrufen ueberschrieben (2026-08-29..09-30), rules_evaluate in 33 von 34. Schnittstellenaenderung, kein Textschnitt: 16 Testaufrufe ohne detail, Skill se:close-violations liest context.candidate_targets (muss dann detail full nennen, Skill-Version heben), Zusage aus CR-GC-309 und ihr Anker in mcp.mutate-violations sind umzuschreiben. Herausgeloest aus ITEM-2026-687 / CR-GC-722 |
 | `CR-GC-1058` | n/a | MCP-Werkzeugflaeche, Rest aus ITEM-2026-687: (1) Service-Operationen graph_merge, graph_reseed, audit_trail, audit_stats aus der MCP-Liste in CLI-Verben (zusammen 2 Aufrufe in 32 Tagen, -5.204 Zeichen; das Verb ruft denselben Tool-Handler ueber den laufenden Host, sonst fehlt die Audit-Spur; graph_merge hinter aise integrate). (2) rules_evaluate + rules_get_violations zu einem Werkzeug mit Umfang-Parameter; graph_expand streichen (Tiefe 1 = graph_get_edges(uid), 4 Aufrufe). (3) src/surface/write.ts hat keinen FUNC-Knoten (bindWriteTools), die Testauswahl loest die Datei nur grob ueber MOD-surface auf — Ursache des Schlupfs in CR-GC-722 |

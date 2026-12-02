@@ -11,7 +11,7 @@ import { OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, Rejected
 import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EingangsBefund as EingangsBefund_SCHEMA_eingangs_befund, GrenzBefund as GrenzBefund_SCHEMA_grenz_befund, einAdapterJeAkteur as fn_FUNC_ein_adapter_je_akteur, eingaengeNurAus as fn_FUNC_eingaenge_nur_aus, grenzeNurMitSchema as fn_FUNC_grenze_nur_mit_schema } from '../../src/kernel/measure/constraints.js';
 import { SteeringDelta as SteeringDelta_SCHEMA_steering_delta, SteeringSnapshotSchema as SteeringSnapshotSchema_SCHEMA_steering_snapshot, computeSteeringDelta as fn_FUNC_compute_steering_delta, takeSteeringSnapshot as fn_FUNC_take_steering_snapshot } from '../../src/kernel/measure/steering-snapshot.js';
 import { CodeLanePlanSchema as CodeLanePlanSchema_SCHEMA_code_lane_plan, TestImpactAnfrageSchema as TestImpactAnfrageSchema_SCHEMA_test_impact_anfrage, TestImpactResultSchema as TestImpactResultSchema_SCHEMA_impacted_tests, impactedTests as fn_FUNC_select_tests } from '../../src/kernel/measure/test-selection.js';
-import { ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
+import { BerichtFehlt as BerichtFehlt_SCHEMA_bericht_fehlt, ZugAnfrage as ZugAnfrage_SCHEMA_zug_anfrage, ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
 import { MergeReportSchema as MergeReportSchema_SCHEMA_branch_merge_report, replayBranchLog as fn_FUNC_merge_nodes } from '../../src/kernel/merge.js';
 import { SchemaFingerprintSchema as SchemaFingerprintSchema_SCHEMA_schema_fingerprint } from '../../src/kernel/schema-fingerprint-contract.js';
 import { schemaFingerprint as fn_FUNC_schema_guard } from '../../src/kernel/schema-guard.js';
@@ -226,4 +226,4 @@ export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_c
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
 // FUNC-zug-bericht — src/kernel/measure/zug-bericht.ts#zugBericht
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_zug_bericht: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof ZugBericht_SCHEMA_zug_bericht>) | Promise<z.infer<typeof ZugBericht_SCHEMA_zug_bericht>> = fn_FUNC_zug_bericht;
+export const _FUNC_zug_bericht: (p1: z.infer<typeof ZugAnfrage_SCHEMA_zug_anfrage>) => (z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>) | Promise<z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>> = fn_FUNC_zug_bericht;

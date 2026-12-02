@@ -463,7 +463,8 @@
       "id": "CR-GC-1055",
       "type": "CR",
       "name": "Aufrufvertrag als ein Objekt für zugBericht, Fehlerfall BerichtFehlt als eigenes SCHEMA (aus CR-GC-1024)",
-      "description": "docs/cr/open/CR-GC-1055-aufrufvertrag-als-ein-objekt-fu-r-zugber.md"
+      "description": "docs/cr/done/CR-GC-1055-aufrufvertrag-als-ein-objekt-fu-r-zugber.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1056",
@@ -7637,6 +7638,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-zug-bericht-fehlt",
+      "type": "FLOW",
+      "name": "Bericht fehlt",
+      "description": "Der Fehlerfall statt der Berichte, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate und graph_suggest. Beleg: src/kernel/measure/zug-bericht.ts, zugBericht. (CR-GC-1055)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-zug-staende",
       "type": "FLOW",
       "name": "Stand davor und danach",
@@ -12497,6 +12505,17 @@
       }
     },
     {
+      "id": "SCHEMA-bericht-fehlt",
+      "type": "SCHEMA",
+      "name": "Bericht fehlt",
+      "description": "Der Fehlerfall von zugBericht: berichtFehlt nennt als Text, warum der Bericht zum Zug nicht berechenbar war. Der Zug bleibt, was das Gate aus ihm machte. (CR-GC-1055)",
+      "realRef": {
+        "file": "src/kernel/measure/zug-bericht.ts",
+        "symbol": "BerichtFehlt",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-branch-merge-report",
       "type": "SCHEMA",
       "name": "MergeReport",
@@ -13617,6 +13636,17 @@
       }
     },
     {
+      "id": "SCHEMA-zug-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage an zugBericht",
+      "description": "Der Aufruf von zugBericht als ein Objekt: before und after als Graph nach GraphSchema aus graph-api-core, policy nach MetricPolicySchema aus contracts, probe als Wahrheitswert und optional davor mit dem schon gemessenen Steuerwert. zugBericht parst die Anfrage und rechnet auf den Originalen. (CR-GC-1055)",
+      "realRef": {
+        "file": "src/kernel/measure/zug-bericht.ts",
+        "symbol": "ZugAnfrage",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-zug-bericht",
       "type": "SCHEMA",
       "name": "Bericht zum Zug",
@@ -14413,7 +14443,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-02T16:17:46.584Z"
         }
       ]
     },
@@ -16797,6 +16827,21 @@
       ]
     },
     {
+      "id": "TEST-vertrag-bericht-fehlt",
+      "type": "TEST",
+      "name": "Vertragstest Bericht fehlt",
+      "description": "Prueft BerichtFehlt gegen das Beispiel und das Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-02T16:17:46.584Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-branch-merge-report",
       "type": "TEST",
       "name": "Vertragstest Merge-Bericht",
@@ -18264,6 +18309,21 @@
       ]
     },
     {
+      "id": "TEST-vertrag-zug-anfrage",
+      "type": "TEST",
+      "name": "Vertragstest Anfrage an zugBericht",
+      "description": "Prueft ZugAnfrage gegen das Beispiel, jedes Pflichtfeld und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-02T16:17:46.584Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-zug-bericht",
       "type": "TEST",
       "name": "Vertragstest Bericht zum Zug",
@@ -18426,7 +18486,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-02T16:17:46.584Z"
         }
       ]
     },
@@ -19718,6 +19778,21 @@
     {
       "source": "CR-GC-1054",
       "target": "SCHEMA-help-answer",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1055",
+      "target": "FUNC-zug-bericht",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1055",
+      "target": "SCHEMA-bericht-fehlt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1055",
+      "target": "SCHEMA-zug-anfrage",
       "type": "relation"
     },
     {
@@ -33578,7 +33653,7 @@
     },
     {
       "source": "FLOW-zug-anfrage",
-      "target": "SCHEMA-ontology-graph",
+      "target": "SCHEMA-zug-anfrage",
       "type": "relation"
     },
     {
@@ -33588,7 +33663,7 @@
     },
     {
       "source": "FLOW-zug-anfrage-suggest",
-      "target": "SCHEMA-ontology-graph",
+      "target": "SCHEMA-zug-anfrage",
       "type": "relation"
     },
     {
@@ -33604,6 +33679,21 @@
     {
       "source": "FLOW-zug-bericht",
       "target": "SCHEMA-zug-bericht",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-zug-bericht-fehlt",
+      "target": "FUNC-graph-mutate-tool",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-zug-bericht-fehlt",
+      "target": "FUNC-graph-suggest",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-zug-bericht-fehlt",
+      "target": "SCHEMA-bericht-fehlt",
       "type": "relation"
     },
     {
@@ -37242,6 +37332,11 @@
     {
       "source": "FUNC-zug-bericht",
       "target": "FLOW-zug-bericht",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-zug-bericht",
+      "target": "FLOW-zug-bericht-fehlt",
       "type": "io"
     },
     {
@@ -41317,6 +41412,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-bericht-fehlt",
+      "target": "SCHEMA-bericht-fehlt",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-branch-merge-report",
       "target": "SCHEMA-branch-merge-report",
       "type": "verify"
@@ -41799,6 +41899,11 @@
     {
       "source": "TEST-vertrag-work-set",
       "target": "SCHEMA-work-set",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-zug-anfrage",
+      "target": "SCHEMA-zug-anfrage",
       "type": "verify"
     },
     {
@@ -42407,5 +42512,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1725
+  "graphVersion": 1730
 }

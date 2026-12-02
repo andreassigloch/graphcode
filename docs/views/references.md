@@ -234,6 +234,9 @@
 | `CR-GC-1054` | relation | `FUNC-read-tools` |
 | `CR-GC-1054` | relation | `SCHEMA-get-node-answer` |
 | `CR-GC-1054` | relation | `SCHEMA-help-answer` |
+| `CR-GC-1055` | relation | `FUNC-zug-bericht` |
+| `CR-GC-1055` | relation | `SCHEMA-bericht-fehlt` |
+| `CR-GC-1055` | relation | `SCHEMA-zug-anfrage` |
 | `CR-GC-1056` | relation | `REQ-graph-snapshot-per-commit` |
 | `CR-GC-1057` | relation | `FUNC-close-violations` |
 | `CR-GC-1057` | relation | `FUNC-rules-tool` |
@@ -2941,12 +2944,15 @@
 | `FLOW-write-slot` | io | `FUNC-tool-context` |
 | `FLOW-write-slot` | relation | `SCHEMA-mutate-command` |
 | `FLOW-zug-anfrage` | io | `FUNC-zug-bericht` |
-| `FLOW-zug-anfrage` | relation | `SCHEMA-ontology-graph` |
+| `FLOW-zug-anfrage` | relation | `SCHEMA-zug-anfrage` |
 | `FLOW-zug-anfrage-suggest` | io | `FUNC-zug-bericht` |
-| `FLOW-zug-anfrage-suggest` | relation | `SCHEMA-ontology-graph` |
+| `FLOW-zug-anfrage-suggest` | relation | `SCHEMA-zug-anfrage` |
 | `FLOW-zug-bericht` | io | `FUNC-graph-mutate-tool` |
 | `FLOW-zug-bericht` | io | `FUNC-graph-suggest` |
 | `FLOW-zug-bericht` | relation | `SCHEMA-zug-bericht` |
+| `FLOW-zug-bericht-fehlt` | io | `FUNC-graph-mutate-tool` |
+| `FLOW-zug-bericht-fehlt` | io | `FUNC-graph-suggest` |
+| `FLOW-zug-bericht-fehlt` | relation | `SCHEMA-bericht-fehlt` |
 | `FLOW-zug-staende` | io | `FUNC-graph-mutate-tool` |
 | `FLOW-zug-staende` | io | `FUNC-graph-suggest` |
 | `FLOW-zug-staende` | relation | `SCHEMA-ontology-graph` |
@@ -3668,6 +3674,7 @@
 | `FUNC-vorschlag` | satisfy | `REQ-recommend-next-step` |
 | `FUNC-zug-bericht` | allocate | `MOD-kernel-measure` |
 | `FUNC-zug-bericht` | io | `FLOW-zug-bericht` |
+| `FUNC-zug-bericht` | io | `FLOW-zug-bericht-fehlt` |
 | `FUNC-zug-bericht` | satisfy | `REQ-bericht-ist-kein-urteil` |
 | `FUNC-zug-bericht` | satisfy | `REQ-zug-zeigt-kennzahlen-danach` |
 | `MOD-agent-surface` | satisfy | `REQ-se-plan-stempel-ganz-schreiben` |
@@ -4449,6 +4456,7 @@
 | `TEST-vertrag-aufruf-ohne-daten` | verify | `SCHEMA-aufruf-ohne-daten` |
 | `TEST-vertrag-ausdruck` | verify | `REQ-contract-test-cases` |
 | `TEST-vertrag-authoring-guide-input` | verify | `SCHEMA-authoring-guide-input` |
+| `TEST-vertrag-bericht-fehlt` | verify | `SCHEMA-bericht-fehlt` |
 | `TEST-vertrag-branch-merge-report` | verify | `SCHEMA-branch-merge-report` |
 | `TEST-vertrag-chain-metrics` | verify | `SCHEMA-chain-metrics` |
 | `TEST-vertrag-cli-command` | verify | `SCHEMA-cli-command` |
@@ -4546,6 +4554,7 @@
 | `TEST-vertrag-vertragstest-satz` | verify | `SCHEMA-vertragstest-satz` |
 | `TEST-vertrag-vitest-lauf` | verify | `SCHEMA-vitest-lauf` |
 | `TEST-vertrag-work-set` | verify | `SCHEMA-work-set` |
+| `TEST-vertrag-zug-anfrage` | verify | `SCHEMA-zug-anfrage` |
 | `TEST-vertrag-zug-bericht` | verify | `SCHEMA-zug-bericht` |
 | `TEST-vertragstest-generator` | verify | `REQ-contract-test-cases` |
 | `TEST-vertragstest-generator` | verify | `REQ-contract-test-generation` |
