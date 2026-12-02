@@ -21,7 +21,7 @@ import { SE_DESCRIPTOR, type Graph } from '@sigloch/graph-api-core';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { zugBericht, mitBericht, ZugBericht } from '../src/kernel/measure/zug-bericht.js';
+import { zugBericht, mitBericht, ZugBericht, BerichtFehlt } from '../src/kernel/measure/zug-bericht.js';
 
 const FIXTURE = {
   elements: [
@@ -117,7 +117,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
 
   it('der Bericht traegt seinen Vertrag — ohne Dateiliste ist es keiner', async () => {
     const { states } = await harness.mutateWithStates(BRUECKE);
-    const bericht = zugBericht(states!.before, states!.after, DEFAULT_METRIC_POLICY, { probe: true });
+    const bericht = zugBericht({ before: states!.before, after: states!.after, policy: DEFAULT_METRIC_POLICY, probe: true });
     expect(ZugBericht.parse(bericht)).toEqual(bericht);
     const { workOrder: _ohne, ...rest } = bericht as ZugBericht;
     expect(ZugBericht.safeParse(rest).success).toBe(false);
@@ -137,8 +137,13 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
     const res = mitBericht(kaputt, DEFAULT_METRIC_POLICY, { probe: true }) as { success: boolean; berichtFehlt?: string };
     expect(res.success).toBe(true);
     expect(res.berichtFehlt).toMatch(/Bericht zum Zug nicht berechenbar/);
+    // CR-GC-1055: der Fehlerfall hat sein Schema und parst dagegen.
+    expect(BerichtFehlt.parse({ berichtFehlt: res.berichtFehlt })).toEqual({ berichtFehlt: res.berichtFehlt });
+    expect(BerichtFehlt.safeParse({}).success).toBe(false);
+    const direkt = zugBericht({ before: outcome.states!.before, after: { edges: [] } as unknown as Graph, policy: DEFAULT_METRIC_POLICY, probe: true });
+    expect(BerichtFehlt.parse(direkt)).toEqual(direkt);
     expect(res).not.toHaveProperty('steerAdvisory');
     expect(harness.getGraph().edges.length).toBe(FIXTURE.traces.length + 1);
-    expect(zugBericht(outcome.states!.before, outcome.states!.after, DEFAULT_METRIC_POLICY, { probe: false })).not.toHaveProperty('berichtFehlt');
+    expect(zugBericht({ before: outcome.states!.before, after: outcome.states!.after, policy: DEFAULT_METRIC_POLICY, probe: false })).not.toHaveProperty('berichtFehlt');
   });
 });

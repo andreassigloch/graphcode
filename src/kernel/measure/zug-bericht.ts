@@ -21,7 +21,7 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { Graph } from '@sigloch/graph-api-core';
+import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 import {
   chainMetrics,
   moduleMetrics,
@@ -31,6 +31,7 @@ import {
   ModuleMetrics,
   FunctionCriticality,
   RiskCarriers,
+  MetricPolicySchema,
   type MetricPolicy,
 } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../conformance.js';
@@ -101,9 +102,9 @@ export const ZugBericht = z.object({
 });
 export type ZugBericht = z.infer<typeof ZugBericht>;
 
-export interface BerichtFehlt {
-  berichtFehlt: string;
-}
+/** Der Fehlerfall: die Messung scheiterte, der Zug bleibt, was das Gate aus ihm machte. */
+export const BerichtFehlt = z.strictObject({ berichtFehlt: z.string() });
+export type BerichtFehlt = z.infer<typeof BerichtFehlt>;
 
 /** Was das Gate neben seinem Urteil herausgibt: das Paar, oder nichts bei einem geblockten Zug. */
 export interface ZugStaende {
@@ -124,17 +125,34 @@ export function messeDavor(graph: Graph, policy: MetricPolicy): Davor {
   return { graph, steer: measureSteer(graph, policy) };
 }
 
-export function zugBericht(
-  before: Graph,
-  after: Graph,
-  policy: MetricPolicy,
-  opts: { probe: boolean },
-  davor: Davor = messeDavor(before, policy),
-): ZugBericht | BerichtFehlt {
+/**
+ * Aufrufvertrag von `zugBericht` (CR-GC-1055): der Stand davor und danach, die Schwellen, ob es ein
+ * Probelauf ist, und optional der schon gemessene Stand davor (CR-GC-1044). Der Graph geht im selben
+ * Prozess zwischen Store, Gate und Messung; `davor` traegt nur den Messwert, den der Bericht liest.
+ */
+export const ZugAnfrage = z.strictObject({
+  before: GraphSchema,
+  after: GraphSchema,
+  policy: MetricPolicySchema,
+  probe: z.boolean(),
+  davor: z.looseObject({ steer: z.strictObject({ score: z.number(), elements: z.number().int().min(0) }) }).optional(),
+});
+/** Die Staende kommen als `Graph`, gerechnet wird auf ihnen. */
+export type ZugAnfrage = Omit<z.input<typeof ZugAnfrage>, 'before' | 'after' | 'davor'> & {
+  before: Graph;
+  after: Graph;
+  davor?: Davor;
+};
+
+export function zugBericht(anfrage: ZugAnfrage): ZugBericht | BerichtFehlt {
   try {
+    // Geprueft sind die Felder; gerechnet wird auf den Originalen, die Kopie des Schemas verloere Felder.
+    const { policy, probe } = ZugAnfrage.parse(anfrage);
+    const { before, after } = anfrage;
+    const davor = anfrage.davor ?? messeDavor(before, policy);
     const bericht: ZugBericht = {
       // `probe` ist der Probelauf: `metricsAfter` hat nur dort einen Leser (CR-GC-790).
-      ...(opts.probe ? { metricsAfter: computeMetricsAfter(before, after) } : {}),
+      ...(probe ? { metricsAfter: computeMetricsAfter(before, after) } : {}),
       steerAdvisory: steerAdvisoryFrom(davor.steer, after, policy),
       workOrder: congruenceWorkOrder(before, after),
     };
@@ -143,7 +161,7 @@ export function zugBericht(
     ZugBericht.parse(bericht);
     return bericht;
   } catch (err) {
-    return { berichtFehlt: `Bericht zum Zug nicht berechenbar: ${err instanceof Error ? err.message : String(err)}` };
+    return BerichtFehlt.parse({ berichtFehlt: `Bericht zum Zug nicht berechenbar: ${err instanceof Error ? err.message : String(err)}` });
   }
 }
 
@@ -157,5 +175,5 @@ export function mitBericht<R extends object>(
   if (!outcome.states) return outcome.result;
   // Ein `davor` gilt nur für den Stand, den es gemessen hat (Identität), nie für einen anderen.
   const passt = davor !== undefined && davor.graph === outcome.states.before ? davor : undefined;
-  return { ...outcome.result, ...zugBericht(outcome.states.before, outcome.states.after, policy, opts, passt) };
+  return { ...outcome.result, ...zugBericht({ before: outcome.states.before, after: outcome.states.after, policy, probe: opts.probe, davor: passt }) };
 }
