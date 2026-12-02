@@ -236,7 +236,10 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1049` | done | Doku nach CR-GC-1047: CLAUDE.md, kennzahlen.md und Spike-Kommentar ohne verify:full | `REQ-schlupf-aus-ci` · `UC-efficient-testing` |
 | `CR-GC-105` | done | Architektur-Verfeinerung | `MOD-surface` · `REQ-impact-based-testing` · `REQ-interface-change-escalation` · `REQ-small-model-viable` |
 | `CR-GC-1051` | done | REQ-open-point-asked hat keine Eltern (kein System, Anwendungsfall oder Risiko) | `REQ-generate-offener-punkt-als-annahme` · `REQ-open-point-asked` |
+| `CR-GC-1053` | done | rules_evaluate zeigt abgenommene Funde (acceptedFindings) identisch wie offene - Ziel keine Warnung nicht pruefbar; accepted je Fund markieren und getrennt zaehlen | `FUNC-rules-tool` |
+| `CR-GC-1054` | n/a | Antworten von graph_suggest, graph_help, graph_get_node ohne Fluss und ohne Zod-Vertrag | `FUNC-graph-help` · `FUNC-read-tools` |
 | `CR-GC-1056` | done | Rolle einer Anforderung laesst sich durch das Gate nicht zuruecknehmen (role null faellt an R-08); REQ-graph-snapshot-per-commit traegt mitigation ohne Risiko | `REQ-graph-snapshot-per-commit` |
+| `CR-GC-1057` | n/a | Default detail der Regel-Werkzeuge von full auf grouped: rules_get_violations wurde in 98 von 100 gemessenen Aufrufen ueberschrieben (2026-08-29..09-30), rules_evaluate in 33 von 34. Schnittstellenaenderung, kein Textschnitt: 16 Testaufrufe ohne detail, Skill se:close-violations liest context.candidate_targets (muss dann detail full nennen, Skill-Version heben), Zusage aus CR-GC-309 und ihr Anker in mcp.mutate-violations sind umzuschreiben. Herausgeloest aus ITEM-2026-687 / CR-GC-722 | `FUNC-close-violations` · `FUNC-rules-tool` |
 | `CR-GC-106` | done | Interface-Schemas | `MOD-projections` · `REQ-interface-schema` |
 | `CR-GC-107` | done | Dashboard auf SE-Ontologie | `MOD-kernel` · `REQ-dashboard-ontology-sync` |
 | `CR-GC-108` | done | Test-Konzept im Graph + Benchmark-REQ | `MOD-projections` · `REQ-benchmark-harness` · `REQ-quality-metric` |

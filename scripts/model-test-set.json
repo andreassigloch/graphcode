@@ -22873,6 +22873,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts": {
+      "hash": "1ce25af0148fb6c0",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/surface/read.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-get-node-input.vertrag.test.ts": {
       "hash": "c03dd5af37fcc7e1",
       "liest": [],
@@ -22936,6 +22946,20 @@
       "laedt": [
         ".env",
         "src/surface/health.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts": {
+      "hash": "855d49db55c372fc",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/readiness.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/panels.ts",
+        "src/projections/tool-help.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

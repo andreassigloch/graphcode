@@ -6256,6 +6256,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-get-node-answer",
+      "type": "FLOW",
+      "name": "Antwort graph_get_node",
+      "description": "Die Antwort von graph_get_node an die Ablaufsteuerung ueber MCP-stdio: der Knoten oder null und die Graphversion. Beleg: src/surface/read.ts. (CR-GC-1054)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-get-node-call",
       "type": "FLOW",
       "name": "Aufruf graph_get_node",
@@ -12731,6 +12738,17 @@
       }
     },
     {
+      "id": "SCHEMA-get-node-answer",
+      "type": "SCHEMA",
+      "name": "Antwort graph_get_node",
+      "description": "Die Antwort von graph_get_node: node als Knoten nach GraphNodeSchema aus graph-api-core oder null bei unbekannter uid, dazu graphVersion als ganze Zahl ab 0. Der Handler parst die Antwort, bevor sie den Prozess verlaesst. (CR-GC-1054)",
+      "realRef": {
+        "file": "src/surface/read.ts",
+        "symbol": "GraphGetNodeAnswerSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-get-node-input",
       "type": "SCHEMA",
       "name": "Eingabe graph_get_node",
@@ -12794,6 +12812,17 @@
       "realRef": {
         "file": "src/surface/health.ts",
         "symbol": "HealthPayloadSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-help-answer",
+      "type": "SCHEMA",
+      "name": "Antwort graph_help",
+      "description": "Die Antwort von graph_help: der Hilfeeintrag zu genau einem Token mit id, kind, title, plain, se und source, dazu je nach Art prompt, severity, stage, mark, measure, purpose, lever, scale, beispiele, gegenbeispiel, quelle und erlaubt. Der Handler parst die Antwort, bevor sie den Prozess verlaesst. (CR-GC-1054)",
+      "realRef": {
+        "file": "src/projections/help.ts",
+        "symbol": "GraphHelpAnswerSchema",
         "lang": "ts"
       }
     },
@@ -13672,6 +13701,21 @@
       "type": "TEST",
       "name": "Ablaufsteuerung fuehrt Anleitung aus (Messlauf)",
       "description": "Messlauf: die Ablaufsteuerung bekommt einen Auftrag, ruft den Skill auf und fuehrt ihn aus; geprueft wird am Audit, dass jede Aenderung ueber graph_mutate lief und die gerufenen Werkzeuge in der Anleitung stehen. Realisierungsunabhaengig: dieselbe Pruefung fuer LLM- und Code-Schleife."
+    },
+    {
+      "id": "TEST-antwort-help-get-node-am-handler",
+      "type": "TEST",
+      "name": "Antworten von graph_help und graph_get_node am Handler",
+      "description": "Die Antworten der echten Handler von graph_help und graph_get_node bestehen ihr Schema, auf einem Store auf Platte; eine kaputte Antwort faellt am Schema. (CR-GC-1054)",
+      "testRefs": [
+        {
+          "file": "tests/answer-contracts-help-get-node.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-02T16:04:46.954Z"
+        }
+      ]
     },
     {
       "id": "TEST-applied-suggestion-moves-target",
@@ -14616,7 +14660,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-02T16:04:46.954Z"
         }
       ]
     },
@@ -17068,6 +17112,21 @@
       ]
     },
     {
+      "id": "TEST-vertrag-get-node-answer",
+      "type": "TEST",
+      "name": "Vertragstest Antwort graph_get_node",
+      "description": "Prueft GraphGetNodeAnswerSchema gegen das Beispiel, jedes Pflichtfeld und den Fall null, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-02T16:04:46.954Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-get-node-input",
       "type": "TEST",
       "name": "Vertragstest Eingabe graph_get_node",
@@ -17154,6 +17213,21 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-01T18:34:23.801Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-help-answer",
+      "type": "TEST",
+      "name": "Vertragstest Antwort graph_help",
+      "description": "Prueft GraphHelpAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-02T16:04:46.954Z"
         }
       ]
     },
@@ -19621,8 +19695,43 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1053",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1054",
+      "target": "FUNC-graph-help",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1054",
+      "target": "FUNC-read-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1054",
+      "target": "SCHEMA-get-node-answer",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1054",
+      "target": "SCHEMA-help-answer",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-1056",
       "target": "REQ-graph-snapshot-per-commit",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1057",
+      "target": "FUNC-close-violations",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1057",
+      "target": "FUNC-rules-tool",
       "type": "relation"
     },
     {
@@ -31297,6 +31406,16 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-get-node-answer",
+      "target": "FUNC-agent-loop",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-get-node-answer",
+      "target": "SCHEMA-get-node-answer",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-get-node-call",
       "target": "FUNC-read-tools",
       "type": "io"
@@ -31640,7 +31759,7 @@
     },
     {
       "source": "FLOW-help-answer",
-      "target": "SCHEMA-skill-text",
+      "target": "SCHEMA-help-answer",
       "type": "relation"
     },
     {
@@ -36091,6 +36210,11 @@
     },
     {
       "source": "FUNC-read-tools",
+      "target": "FLOW-get-node-answer",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-read-tools",
       "target": "FLOW-read-request",
       "type": "io"
     },
@@ -38727,6 +38851,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-antwort-help-get-node-am-handler",
+      "target": "SCHEMA-get-node-answer",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-antwort-help-get-node-am-handler",
+      "target": "SCHEMA-help-answer",
+      "type": "verify"
+    },
+    {
       "source": "TEST-applied-suggestion-moves-target",
       "target": "REQ-applied-suggestion-moves-target",
       "type": "verify"
@@ -41287,6 +41421,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-get-node-answer",
+      "target": "SCHEMA-get-node-answer",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-get-node-input",
       "target": "SCHEMA-get-node-input",
       "type": "verify"
@@ -41314,6 +41453,11 @@
     {
       "source": "TEST-vertrag-health-report",
       "target": "SCHEMA-health-report",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-help-answer",
+      "target": "SCHEMA-help-answer",
       "type": "verify"
     },
     {
@@ -42262,5 +42406,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1720
+  "graphVersion": 1724
 }

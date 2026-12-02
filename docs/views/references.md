@@ -229,7 +229,14 @@
 | `CR-GC-105` | relation | `REQ-small-model-viable` |
 | `CR-GC-1051` | relation | `REQ-generate-offener-punkt-als-annahme` |
 | `CR-GC-1051` | relation | `REQ-open-point-asked` |
+| `CR-GC-1053` | relation | `FUNC-rules-tool` |
+| `CR-GC-1054` | relation | `FUNC-graph-help` |
+| `CR-GC-1054` | relation | `FUNC-read-tools` |
+| `CR-GC-1054` | relation | `SCHEMA-get-node-answer` |
+| `CR-GC-1054` | relation | `SCHEMA-help-answer` |
 | `CR-GC-1056` | relation | `REQ-graph-snapshot-per-commit` |
+| `CR-GC-1057` | relation | `FUNC-close-violations` |
+| `CR-GC-1057` | relation | `FUNC-rules-tool` |
 | `CR-GC-106` | relation | `MOD-projections` |
 | `CR-GC-106` | relation | `MS-1-specification` |
 | `CR-GC-106` | relation | `REQ-interface-schema` |
@@ -2503,6 +2510,8 @@
 | `FLOW-generation-step-vorschlag` | relation | `SCHEMA-generation-step` |
 | `FLOW-get-edges-call` | io | `FUNC-read-tools` |
 | `FLOW-get-edges-call` | relation | `SCHEMA-get-edges-input` |
+| `FLOW-get-node-answer` | io | `FUNC-agent-loop` |
+| `FLOW-get-node-answer` | relation | `SCHEMA-get-node-answer` |
 | `FLOW-get-node-call` | io | `FUNC-read-tools` |
 | `FLOW-get-node-call` | relation | `SCHEMA-get-node-input` |
 | `FLOW-graph-delta` | io | `FUNC-graph-store` |
@@ -2570,7 +2579,7 @@
 | `FLOW-held-back-traces` | io | `FUNC-graph-readiness` |
 | `FLOW-held-back-traces` | relation | `SCHEMA-rejected-trace` |
 | `FLOW-help-answer` | io | `FUNC-agent-loop` |
-| `FLOW-help-answer` | relation | `SCHEMA-skill-text` |
+| `FLOW-help-answer` | relation | `SCHEMA-help-answer` |
 | `FLOW-help-call` | io | `FUNC-graph-help` |
 | `FLOW-help-call` | relation | `SCHEMA-help-input` |
 | `FLOW-host-ready` | io | `FUNC-cli-dispatch` |
@@ -3452,6 +3461,7 @@
 | `FUNC-plan-code-lane` | satisfy | `REQ-test-von-hand-spur` |
 | `FUNC-read-tools` | allocate | `MOD-surface` |
 | `FUNC-read-tools` | io | `FLOW-formatE-artifact-read-tools` |
+| `FUNC-read-tools` | io | `FLOW-get-node-answer` |
 | `FUNC-read-tools` | io | `FLOW-read-request` |
 | `FUNC-read-tools` | satisfy | `REQ-post-agent-query` |
 | `FUNC-render-verb` | allocate | `MOD-surface` |
@@ -3966,6 +3976,8 @@
 | `TEST-advisory-roundtrip-latency` | verify | `REQ-advisory-roundtrip-latency` |
 | `TEST-agent-agnostic` | verify | `REQ-agent-agnostic` |
 | `TEST-agent-loop-executes-skill` | verify | `REQ-agent-loop-executes-skill` |
+| `TEST-antwort-help-get-node-am-handler` | verify | `SCHEMA-get-node-answer` |
+| `TEST-antwort-help-get-node-am-handler` | verify | `SCHEMA-help-answer` |
 | `TEST-applied-suggestion-moves-target` | verify | `REQ-applied-suggestion-moves-target` |
 | `TEST-applied-suggestion-moves-target` | verify | `REQ-umbau-haelt-vorhersage` |
 | `TEST-artifact-coupling` | verify | `REQ-steering-from-metrics` |
@@ -4458,12 +4470,14 @@
 | `TEST-vertrag-generation-request` | verify | `SCHEMA-generation-request` |
 | `TEST-vertrag-generation-step` | verify | `SCHEMA-generation-step` |
 | `TEST-vertrag-get-edges-input` | verify | `SCHEMA-get-edges-input` |
+| `TEST-vertrag-get-node-answer` | verify | `SCHEMA-get-node-answer` |
 | `TEST-vertrag-get-node-input` | verify | `SCHEMA-get-node-input` |
 | `TEST-vertrag-graph-delta` | verify | `SCHEMA-graph-delta` |
 | `TEST-vertrag-grenz-befund` | verify | `SCHEMA-grenz-befund` |
 | `TEST-vertrag-harness-config` | verify | `SCHEMA-harness-config` |
 | `TEST-vertrag-harness-handle` | verify | `SCHEMA-harness-handle` |
 | `TEST-vertrag-health-report` | verify | `SCHEMA-health-report` |
+| `TEST-vertrag-help-answer` | verify | `SCHEMA-help-answer` |
 | `TEST-vertrag-help-input` | verify | `SCHEMA-help-input` |
 | `TEST-vertrag-impact-input` | verify | `SCHEMA-impact-input` |
 | `TEST-vertrag-impact-slice` | verify | `SCHEMA-impact-slice` |

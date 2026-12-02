@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 105 SCHEMA · 287 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 107 SCHEMA · 288 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -39,12 +39,14 @@
 | `SCHEMA-generation-request` | src/loop/generate.ts#GenerationRequestSchema | n/a |
 | `SCHEMA-generation-step` | src/loop/generate.ts#GenerationStep | reviewed |
 | `SCHEMA-get-edges-input` | src/surface/read.ts#GraphGetEdgesInputSchema | n/a |
+| `SCHEMA-get-node-answer` | src/surface/read.ts#GraphGetNodeAnswerSchema | n/a |
 | `SCHEMA-get-node-input` | src/surface/read.ts#GraphGetNodeInputSchema | n/a |
 | `SCHEMA-graph-delta` | src/kernel/graph-store.ts#GraphDeltaSchema | n/a |
 | `SCHEMA-grenz-befund` | src/kernel/measure/constraints.ts#GrenzBefund | n/a |
 | `SCHEMA-harness-config` | packages/contracts/src/harness/index.ts#HarnessConfigSchema | n/a |
 | `SCHEMA-harness-handle` | src/kernel/harness-handle-contract.ts#HarnessHandle | n/a |
 | `SCHEMA-health-report` | src/surface/health.ts#HealthPayloadSchema | n/a |
+| `SCHEMA-help-answer` | src/projections/help.ts#GraphHelpAnswerSchema | n/a |
 | `SCHEMA-help-input` | src/projections/report.ts#GraphHelpInputSchema | n/a |
 | `SCHEMA-impact-input` | src/surface/read.ts#GraphImpactInputSchema | n/a |
 | `SCHEMA-impact-slice` | packages/graph-api-core/src/impact-slice.ts#ImpactSliceSchema | reviewed |
@@ -228,6 +230,7 @@
 | `FLOW-generation-request` | `FUNC-graph-generate-tool` | `FUNC-generation-step` |
 | `FLOW-generation-step-vorschlag` | `FUNC-generation-step` | `FUNC-vorschlag` |
 | `FLOW-get-edges-call` | `FUNC-agent-loop` | `FUNC-read-tools` |
+| `FLOW-get-node-answer` | `FUNC-read-tools` | `FUNC-agent-loop` |
 | `FLOW-get-node-call` | `FUNC-agent-loop` | `FUNC-read-tools` |
 | `FLOW-graph-delta` | `FUNC-mutate` | `FUNC-graph-store` |
 | `FLOW-graph-snapshot-file` | `FUNC-graph-export-snapshot` | `ACTOR-auftraggeber` · `FUNC-ein-adapter-je-akteur` · `FUNC-eingaenge-nur-aus` · `FUNC-grenze-nur-mit-schema` · `FUNC-held-back-traces` · `FUNC-plan-code-lane` · `FUNC-seed-from-json` |
