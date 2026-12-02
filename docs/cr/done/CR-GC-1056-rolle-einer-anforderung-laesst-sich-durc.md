@@ -32,6 +32,12 @@ Ein Attribut an einem Knoten. Kein Code.
 
 keine
 
+## Ergebnis
+
+Trockenlauf am 2026-12-02 (Modell v1703): `success: true`, keine Befunde, `tier: auto-apply`. Danach angewendet
+(Modell v1716), zusammen mit der relation-Kante des CR. `REQ-graph-snapshot-per-commit` trägt `role: null` (Grabstein, FAQ `attribut-aendern-entfernen`);
+`rules_get_violations` meldet am Knoten nichts. Das Gate nimmt `@role null` an; kein Folge-Item.
+
 ---
 
 ## Umfang laut `graph_impact`

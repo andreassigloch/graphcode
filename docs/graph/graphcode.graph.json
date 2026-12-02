@@ -467,7 +467,8 @@
       "id": "CR-GC-1056",
       "type": "CR",
       "name": "Rolle einer Anforderung laesst sich durch das Gate nicht zuruecknehmen (role null faellt an R-08); REQ-graph-snapshot-per-commit traegt mitigation ohne Risiko",
-      "description": "docs/cr/open/CR-GC-1056-rolle-einer-anforderung-laesst-sich-durc.md"
+      "description": "docs/cr/done/CR-GC-1056-rolle-einer-anforderung-laesst-sich-durc.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1057",
@@ -42260,5 +42261,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1718
+  "graphVersion": 1719
 }
