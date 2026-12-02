@@ -2,9 +2,10 @@
   "hinweis": "Erzeugt von scripts/model-test-set.measure.mjs (CR-GC-1034). Nicht von Hand ändern.",
   "dateien": {
     "tests/aenderungsmeldung.test.ts": {
-      "hash": "be99be4e7df34444",
+      "hash": "e49e52f6a24815b5",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/aenderung-melden.mjs",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/measure/test-selection.ts",
