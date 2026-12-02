@@ -15,6 +15,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import {
   ALL_RULE_DEFS,
@@ -24,51 +25,54 @@ import {
   TRACE_DEFINITIONS,
   TRACE_PATTERNS,
   TraceType,
-  type ElementDefinition,
 } from '@sigloch/contracts/se';
 import { MARK_LABELS } from '../kernel/measure/readiness.js';
 import { ARTIFACT_CATALOG } from './panels.js';
 import { HELP_CONTENT, HELP_VOCAB, HELP_PANEL_IDS, METRIC_HELP } from './help-content.js';
 import { TOOL_HELP } from './tool-help.js';
 
-/** A fully-assembled help item — all three layers + the derived skeleton. */
-export interface HelpEntry {
-  id: string;
-  kind: 'rule' | 'mark' | 'panel' | 'artifact' | 'token' | 'metric' | 'tool' | 'element' | 'trace';
+/**
+ * Die Antwort von graph_help (CR-GC-1054): ein vollständig zusammengesetzter Hilfeeintrag mit allen
+ * drei Schichten und dem abgeleiteten Gerüst. Der Handler parst sie, bevor sie den Prozess verlässt.
+ */
+export const GraphHelpAnswerSchema = z.strictObject({
+  id: z.string(),
+  kind: z.enum(['rule', 'mark', 'panel', 'artifact', 'token', 'metric', 'tool', 'element', 'trace']),
   /** Plain-language title — derived (rule/gate/artifact name) or the token. */
-  title: string;
+  title: z.string(),
   /** The raw on-screen token, if different from the title (e.g. `R-04`, `CDR`). */
-  token?: string;
+  token: z.string().optional(),
   /** Layer 0 — no SE jargon. */
-  plain: string;
+  plain: z.string(),
   /** Layer 1 — the standard SE concept. */
-  se: string;
+  se: z.string(),
   /** Layer 2 — the exact copy-prompt, where one applies. */
-  prompt?: string;
+  prompt: z.string().optional(),
   /** Rules only — severity, from V3_RULES (derived). */
-  severity?: string;
+  severity: z.string().optional(),
   /** Rules only — the stage the rule carries at its definition, 1–12 or `'immer'` (`ALL_RULE_DEFS[].stage`, derived). */
-  stage?: number | 'immer';
+  stage: z.union([z.number().int(), z.literal('immer')]).optional(),
   /** Rules only — the mark that stage lies before (`ALL_RULE_DEFS[].mark`, derived); absent for `'immer'`. */
-  mark?: string;
+  mark: z.string().optional(),
   /**
    * Metrics only (CR-GC-458) — the three questions a NUMBER raises, which are not the
    * ones a rule raises: what is counted, what it is for, what moves it. `plain`/`se`
    * stay filled alongside them, so a consumer reading only those two keeps working.
    */
-  measure?: string;
-  purpose?: string;
-  lever?: string;
+  measure: z.string().optional(),
+  purpose: z.string().optional(),
+  lever: z.string().optional(),
   /** Metrics only — the scale the value lives on, so nobody guesses at it. */
-  scale?: { min: number; max: number };
+  scale: z.strictObject({ min: z.number(), max: z.number() }).optional(),
   /** Element types only (CR-GC-932) — examples, counter-example and source from `ELEMENT_DEFINITIONS`. */
-  beispiele?: ElementDefinition['beispiele'];
-  gegenbeispiel?: ElementDefinition['gegenbeispiel'];
-  quelle?: ElementDefinition['quelle'];
+  beispiele: z.array(z.string()).optional(),
+  gegenbeispiel: z.strictObject({ text: z.string(), grund: z.string() }).optional(),
+  quelle: z.strictObject({ norm: z.string(), zitat: z.string() }).optional(),
   /** Trace types only (CR-GC-932) — the legal pairs `SOURCE→TARGET` from `TRACE_PATTERNS`. */
-  erlaubt?: string[];
-  source: 'derived' | 'authored';
-}
+  erlaubt: z.array(z.string()).optional(),
+  source: z.enum(['derived', 'authored']),
+});
+export type HelpEntry = z.infer<typeof GraphHelpAnswerSchema>;
 
 const RULE_BY_ID = new Map(
   (SE_DESCRIPTOR.rules as Array<{ id: string; name: string; severity: string }>).map((r) => [r.id, r]),

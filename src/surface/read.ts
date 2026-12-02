@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 // CR-GC-645: die Tuer der Familie direkt, nicht ueber den Kontext gereicht — eine gereichte Tuer
 // sieht keine Ratsche und kein RC-09.
-import { SE_FORMAT_E_CODEC } from '@sigloch/graph-api-core';
+import { SE_FORMAT_E_CODEC, GraphNodeSchema } from '@sigloch/graph-api-core';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import type { ToolContext } from './tool-context.js';
 
@@ -45,6 +45,13 @@ export const GraphElementsInputSchema = z.object({
 export const GraphGetNodeInputSchema = z.object({
   uid: z.string().describe('Node uid'),
 });
+
+/** Die Antwort von graph_get_node (CR-GC-1054): der Handler parst sie, bevor sie den Prozess verlaesst. */
+export const GraphGetNodeAnswerSchema = z.strictObject({
+  node: GraphNodeSchema.nullable(),
+  graphVersion: z.number().int().nonnegative(),
+});
+export type GraphGetNodeAnswer = z.infer<typeof GraphGetNodeAnswerSchema>;
 
 export const GraphGetEdgesInputSchema = z.object({
   uid: z.string().optional().describe('Filter edges incident to this node'),
@@ -421,17 +428,14 @@ export function bindReadTools(ctx: ToolContext) {
     },
   };
 
-  const graph_get_node: MCPTool<
-    typeof GraphGetNodeInputSchema,
-    { node: GraphNode | null; graphVersion: number }
-  > = {
+  const graph_get_node: MCPTool<typeof GraphGetNodeInputSchema, GraphGetNodeAnswer> = {
     name: 'graph_get_node',
     description: 'Get a single graph node by uid.',
     inputSchema: GraphGetNodeInputSchema,
     async handler(raw) {
       const input = GraphGetNodeInputSchema.parse(raw);
       const node = harness.getGraph().nodes.find((n) => n.uid === input.uid) ?? null;
-      return { node, graphVersion: graphVersion() };
+      return GraphGetNodeAnswerSchema.parse({ node, graphVersion: graphVersion() });
     },
   };
 

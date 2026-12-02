@@ -42,7 +42,7 @@ import { abgenommenIn } from '../kernel/measure/focus-set.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
 import { stufenRang } from '../loop/generate-step-core.js';
-import { helpEntry, type HelpEntry } from './help.js';
+import { helpEntry, GraphHelpAnswerSchema, type HelpEntry } from './help.js';
 import { attributesFor, formatEExampleFor, type AttributeHint } from './authoring-example.js';
 import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
 import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
@@ -523,7 +523,7 @@ export function bindReportTools(ctx: ToolPort) {
             `viability/scalability), an element type (e.g. REQ) or a trace type (e.g. satisfy).`,
         );
       }
-      return entry;
+      return GraphHelpAnswerSchema.parse(entry);
     },
   };
 
