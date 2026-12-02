@@ -9319,6 +9319,15 @@
       ]
     },
     {
+      "id": "REQ-auswahl-folgt-ladung",
+      "type": "REQ",
+      "name": "Auswahl folgt gemessener Ladung",
+      "description": "Wenn eine geaenderte Datei laut Messung in scripts/model-test-set.json von einer Testdatei geladen oder gelesen wird, waehlt die CODE-Spur diese Testdatei, auch ohne direkten Import und ohne Knoten im Modell. (CR-GC-1040)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-author-actor-kein-eigenes-teil",
       "type": "REQ",
       "name": "Eigenes Produktteil ist kein Akteur",
@@ -11584,7 +11593,7 @@
       "id": "REQ-selective-code-lane",
       "type": "REQ",
       "name": "Abgeleitete Code-Testspur mit ehrlicher Reichweite",
-      "description": "Die lokale Testspur einer Code-Aenderung wird aus dem Modell abgeleitet statt als volle Suite gefahren. Sie faellt auf die volle Suite zurueck, sobald eine geaenderte Quelldatei keinen Knoten hat, ein Volllauf-Ausloeser im Diff liegt oder die Auswahl leer bliebe, und sie nennt in jeder Ausgabe die Bindungsquote des Changesets sowie jeden betroffenen TEST ohne Laufadresse.",
+      "description": "Die lokale Testspur einer Code-Aenderung wird aus dem Modell und der Lademessung abgeleitet statt als volle Suite gefahren. Sie faellt auf die volle Suite zurueck, sobald eine geaenderte Quelldatei weder einen Knoten noch einen gemessenen Leser hat, ein Volllauf-Ausloeser im Diff liegt oder die Auswahl leer bliebe, und sie nennt in jeder Ausgabe die Bindungsquote des Changesets sowie jeden betroffenen TEST ohne Laufadresse. (CR-GC-1040)",
       "kinds": [
         "functional"
       ]
@@ -15674,6 +15683,19 @@
       ]
     },
     {
+      "id": "TEST-selection-measured-loads",
+      "type": "TEST",
+      "name": "Auswahl folgt gemessener Ladung, an echten Faellen",
+      "description": "Die fuenf Faelle aus CR-GC-1040 (transitiv geladene Datei, readiness.ts, Fixture, Skill-Text, .mjs-Skript) und die nachgespielten Schlupf-Faelle gegen das echte Repo und die echte Messung: jede geaenderte Datei waehlt die Testdatei, die sie laut Import-Text oder Quelltext laedt; eine Datei ohne Knoten und ohne Leser loest den Volllauf aus. Orakel unabhaengig von der Messung.",
+      "testRefs": [
+        {
+          "file": "tests/test-selection.geladen.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-selective-test-audit",
       "type": "TEST",
       "name": "Auswahl-Resolver und Messinstrument",
@@ -19350,6 +19372,21 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1040",
+      "target": "FUNC-plan-code-lane",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1040",
+      "target": "REQ-auswahl-folgt-ladung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1040",
+      "target": "REQ-selective-code-lane",
+      "type": "relation"
     },
     {
       "source": "CR-GC-1041",
@@ -35925,6 +35962,11 @@
     },
     {
       "source": "FUNC-plan-code-lane",
+      "target": "REQ-auswahl-folgt-ladung",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-plan-code-lane",
       "target": "REQ-planmodus-meldet-nichts",
       "type": "satisfy"
     },
@@ -38153,6 +38195,11 @@
     },
     {
       "source": "REQ-testspur-passt-zum-diff",
+      "target": "REQ-auswahl-folgt-ladung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-testspur-passt-zum-diff",
       "target": "REQ-model-lane-fixed-set",
       "type": "compose"
     },
@@ -40298,6 +40345,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-selection-measured-loads",
+      "target": "REQ-auswahl-folgt-ladung",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-selection-measured-loads",
+      "target": "REQ-selective-code-lane",
+      "type": "verify"
+    },
+    {
       "source": "TEST-selective-test-audit",
       "target": "REQ-graph-tests-operational",
       "type": "verify"
@@ -42091,5 +42148,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1700
+  "graphVersion": 1702
 }

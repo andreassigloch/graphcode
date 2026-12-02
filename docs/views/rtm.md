@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 311 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 312 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 70 REQ
@@ -82,7 +82,7 @@
 | `REQ-versioned-cache` | `TEST-cache` | `MOD-surface` | — |
 | `REQ-werkzeuge-wirken-im-repo` | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` | — | — |
 
-### funktional (SWE.1 · HWE.1) — 208 REQ
+### funktional (SWE.1 · HWE.1) — 209 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -95,6 +95,7 @@
 | `REQ-audit-eintrag-code-stand` | `TEST-audit-code-state` | `FUNC-tool-context` | `MOD-surface` |
 | `REQ-audit-trail` | `TEST-audit-code-state` · `TEST-audit-retention` · `TEST-audit-rules-passed` · `TEST-audit-trail-projection` · `TEST-mcp-stdio-server` · `TEST-operations-log` · `TEST-testreport` | — | — |
 | `REQ-audit-trail-liefert-zuege` | `TEST-audit-trail-projection` | `FUNC-audit-trail` | `MOD-surface` |
+| `REQ-auswahl-folgt-ladung` | `TEST-selection-measured-loads` | `FUNC-plan-code-lane` | `MOD-projections` |
 | `REQ-authoring-guide-nennt-kanten` | `TEST-graph-authoring-guide` | `FUNC-authoring-guide` | `MOD-projections` |
 | `REQ-auto-export-nach-zug` | `TEST-auto-export` | `FUNC-auto-export` | `MOD-projections` |
 | `REQ-auto-persist-merge` | `TEST-merge` · `TEST-occ` | — | — |
@@ -245,7 +246,7 @@
 | `REQ-se-plan-nennt-gruppen` | `TEST-se-plan-groups` | `FUNC-se-plan` | `MOD-agent-surface` |
 | `REQ-se-plan-stempel-ganz-schreiben` | `TEST-task-analysen` | `MOD-agent-surface` | — |
 | `REQ-seed-prueft-kanten` | `TEST-import-rejected-traces` | `FUNC-seed-from-json` | `MOD-kernel` |
-| `REQ-selective-code-lane` | `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
+| `REQ-selective-code-lane` | `TEST-selection-measured-loads` · `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
 | `REQ-single-measurement-path` | `TEST-graph-metrics` · `TEST-single-measurement-path` · `TEST-steering-snapshot` | `FUNC-take-steering-snapshot` | `MOD-kernel-measure` |
 | `REQ-single-write-door` | `TEST-host-shim` · `TEST-mutate-input-formate` · `TEST-occ` · `TEST-single-write-door` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-sitzung-einstieg` | `TEST-sitzung-kpi` | — | — |
@@ -366,7 +367,7 @@
 | `REQ-steering-promise-one-owner` | `TEST-steering-promise-one-owner` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-test-result-withdrawn-on-change` | `TEST-test-result-withdrawn-on-change` | `FUNC-test-ingest` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 230 REQ
+### Entwurf (SWE.3 · HWE.2) — 231 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -377,6 +378,7 @@
 | `REQ-artifact-freshness` | `TEST-dashboard-readonly` | `MOD-projections` | — |
 | `REQ-audit-eintrag-code-stand` | `TEST-audit-code-state` | `FUNC-tool-context` | `MOD-surface` |
 | `REQ-audit-trail-liefert-zuege` | `TEST-audit-trail-projection` | `FUNC-audit-trail` | `MOD-surface` |
+| `REQ-auswahl-folgt-ladung` | `TEST-selection-measured-loads` | `FUNC-plan-code-lane` | `MOD-projections` |
 | `REQ-author-actor-kein-eigenes-teil` | `TEST-skill-top-level-ausloeser` | `FUNC-author-actor` | `MOD-agent-surface` |
 | `REQ-author-req-eine-uid-je-testdatei` | `TEST-skill-faq-ergaenzung` | `FUNC-author-req` | `MOD-agent-surface` |
 | `REQ-author-uc-name-nennt-beduerfnis` | `TEST-skill-top-level-ausloeser` | `FUNC-author-uc` | `MOD-agent-surface` |
@@ -537,7 +539,7 @@
 | `REQ-se-test-red-first` | `TEST-skill-red-first` | `FUNC-test` | `MOD-agent-surface` |
 | `REQ-se-test-ui-red-first` | `TEST-skill-red-first` | `FUNC-test-ui` | `MOD-agent-surface` |
 | `REQ-seed-prueft-kanten` | `TEST-import-rejected-traces` | `FUNC-seed-from-json` | `MOD-kernel` |
-| `REQ-selective-code-lane` | `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
+| `REQ-selective-code-lane` | `TEST-selection-measured-loads` · `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
 | `REQ-self-contained-dist` | `TEST-distribution` | `MOD-surface` | — |
 | `REQ-session-leaves-nothing-behind` | `TEST-repo-lifecycle` · `TEST-session-lifecycle` | `FUNC-session-shutdown` | `MOD-surface` |
 | `REQ-shared-views-no-fork` | `TEST-shared-views-no-fork` · `TEST-views-conformance` | `MOD-projections` | — |

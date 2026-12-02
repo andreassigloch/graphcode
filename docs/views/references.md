@@ -198,6 +198,9 @@
 | `CR-GC-104` | relation | `MOD-agent-surface` |
 | `CR-GC-104` | relation | `MS-1-specification` |
 | `CR-GC-104` | relation | `REQ-doc-export` |
+| `CR-GC-1040` | relation | `FUNC-plan-code-lane` |
+| `CR-GC-1040` | relation | `REQ-auswahl-folgt-ladung` |
+| `CR-GC-1040` | relation | `REQ-selective-code-lane` |
 | `CR-GC-1041` | relation | `FUNC-claim-store-lock` |
 | `CR-GC-1041` | relation | `FUNC-host-proxy` |
 | `CR-GC-1041` | relation | `MOD-kernel` |
@@ -3440,6 +3443,7 @@
 | `FUNC-plan-code-lane` | allocate | `MOD-projections` |
 | `FUNC-plan-code-lane` | io | `FLOW-code-lane-plan` |
 | `FUNC-plan-code-lane` | io | `FLOW-select-request-lane` |
+| `FUNC-plan-code-lane` | satisfy | `REQ-auswahl-folgt-ladung` |
 | `FUNC-plan-code-lane` | satisfy | `REQ-planmodus-meldet-nichts` |
 | `FUNC-plan-code-lane` | satisfy | `REQ-selective-code-lane` |
 | `FUNC-plan-code-lane` | satisfy | `REQ-test-von-hand-spur` |
@@ -3879,6 +3883,7 @@
 | `REQ-steering-from-metrics` | compose | `REQ-thresholds-from-config` |
 | `REQ-test-runnable-binding` | compose | `REQ-ingest-je-testref` |
 | `REQ-test-runnable-binding` | compose | `REQ-tests-aufloesen` |
+| `REQ-testspur-passt-zum-diff` | compose | `REQ-auswahl-folgt-ladung` |
 | `REQ-testspur-passt-zum-diff` | compose | `REQ-model-lane-fixed-set` |
 | `REQ-testspur-passt-zum-diff` | compose | `REQ-selective-code-lane` |
 | `REQ-testspur-passt-zum-diff` | compose | `REQ-verify-code-plan-nennt-spur` |
@@ -4283,6 +4288,8 @@
 | `TEST-se-plan-groups` | verify | `REQ-se-plan-nennt-gruppen` |
 | `TEST-se-plan-groups` | verify | `SCHEMA-cr-groups` |
 | `TEST-se-plan-ordering` | verify | `REQ-structure-driven` |
+| `TEST-selection-measured-loads` | verify | `REQ-auswahl-folgt-ladung` |
+| `TEST-selection-measured-loads` | verify | `REQ-selective-code-lane` |
 | `TEST-selective-test-audit` | verify | `REQ-graph-tests-operational` |
 | `TEST-selective-test-audit` | verify | `REQ-impact-based-testing` |
 | `TEST-selective-test-audit` | verify | `REQ-selective-code-lane` |

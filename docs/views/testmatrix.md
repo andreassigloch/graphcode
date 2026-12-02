@@ -4,7 +4,7 @@
 
 # graphcode — Verification Cross-Reference Matrix (VCRM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 311 REQ rows. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 312 REQ rows. Deterministisch generiert.
 
 | REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |
 |---|---|---|---|
@@ -19,6 +19,7 @@
 | `REQ-audit-eintrag-code-stand` | ✓ | ✓ passed | `TEST-audit-code-state` |
 | `REQ-audit-trail` | ✓ | ✓ passed | `TEST-audit-code-state` · `TEST-audit-retention` · `TEST-audit-rules-passed` · `TEST-audit-trail-projection` · `TEST-mcp-stdio-server` · `TEST-operations-log` · `TEST-testreport` |
 | `REQ-audit-trail-liefert-zuege` | ✓ | ✓ passed | `TEST-audit-trail-projection` |
+| `REQ-auswahl-folgt-ladung` | ✓ | ⚠ nie gelaufen | `TEST-selection-measured-loads` |
 | `REQ-author-actor-kein-eigenes-teil` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
 | `REQ-author-req-eine-uid-je-testdatei` | ✓ | ✓ passed | `TEST-skill-faq-ergaenzung` |
 | `REQ-author-uc-name-nennt-beduerfnis` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
@@ -241,7 +242,7 @@
 | `REQ-se-test-red-first` | ✓ | ✓ passed | `TEST-skill-red-first` |
 | `REQ-se-test-ui-red-first` | ✓ | ✓ passed | `TEST-skill-red-first` |
 | `REQ-seed-prueft-kanten` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
-| `REQ-selective-code-lane` | ✓ | ✓ passed | `TEST-selective-test-audit` |
+| `REQ-selective-code-lane` | ✓ | ⚠ 1/2 passed | `TEST-selection-measured-loads` · `TEST-selective-test-audit` |
 | `REQ-self-contained-dist` | ✓ | ✓ passed | `TEST-distribution` |
 | `REQ-session-leaves-nothing-behind` | ✓ | ✓ passed | `TEST-repo-lifecycle` · `TEST-session-lifecycle` |
 | `REQ-shared-views-no-fork` | ✓ | ✓ passed | `TEST-shared-views-no-fork` · `TEST-views-conformance` |
@@ -320,8 +321,8 @@
 | `REQ-zug-zeigt-kennzahlen-danach` | ✓ | ✓ passed | `TEST-zug-kennzahlen-danach` |
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
-Coverage: 311/311 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 272/311 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Coverage: 312/312 REQ mit verify-Kante (100%) · 0 offen (R-01).
+Belegt: 271/312 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 

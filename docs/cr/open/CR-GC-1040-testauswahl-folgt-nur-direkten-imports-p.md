@@ -23,6 +23,13 @@ Beobachtet 2026-09-25 (CR-GC-660): 'verify-code' fuer src/loop/preflight.ts waeh
 
 Abnahme: Jeder der fünf Fälle (565 und diese vier) wählt nach dem CR die genannten Testdateien.
 
+## Modellzug und Zielumgebung (02.12.2026, Stand 1702)
+
+- Neu: `REQ-auswahl-folgt-ladung` (unter `REQ-testspur-passt-zum-diff`, `satisfy` von `FUNC-plan-code-lane`), `TEST-selection-measured-loads` (`testRefs` auf `tests/test-selection.geladen.test.ts`, die uid aus dem Kopf der Datei), `verify` auf das neue REQ und auf `REQ-selective-code-lane`.
+- Geändert: `REQ-selective-code-lane` — Rückfall auf die volle Suite erst, wenn eine geänderte Quelldatei weder Knoten noch gemessenen Leser hat (Entscheidung unten).
+- relation von CR-GC-1040 auf beide REQ und `FUNC-plan-code-lane`.
+- Zielumgebung: Die Auswahl läuft in der CODE-Spur dieses Repos und im Release 0.42.1. `npm run schlupf:ci` gegen CI-Lauf 46831976617 (enthält die Commits dieses CR): CR-GC-1040 Spur CODE, Auswahl 75 von 356, Schlupf 0. `tests/test-selection.geladen.test.ts` 16 von 16 grün.
+
 ## Grenze
 
 Die Messung veraltet, wenn sich nur der Code unter Test ändert (Annahme 2 des Umsetzers). Offen in ITEM-2026-1775.
