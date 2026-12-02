@@ -349,7 +349,8 @@
       "id": "CR-GC-1040",
       "type": "CR",
       "name": "Testauswahl folgt nur direkten Imports — preflight.ts waehlt die Executor-Tests nicht, die ihn ueber den Gate-Zugang pruefen",
-      "description": "docs/cr/open/CR-GC-1040-testauswahl-folgt-nur-direkten-imports-p.md"
+      "description": "docs/cr/done/CR-GC-1040-testauswahl-folgt-nur-direkten-imports-p.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1041",
@@ -42148,5 +42149,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1702
+  "graphVersion": 1703
 }
