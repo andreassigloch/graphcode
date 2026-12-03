@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 315 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 316 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 72 REQ
@@ -84,7 +84,7 @@
 | `REQ-versioned-cache` | `TEST-cache` | `MOD-surface` | — |
 | `REQ-werkzeuge-wirken-im-repo` | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` | — | — |
 
-### funktional (SWE.1 · HWE.1) — 212 REQ
+### funktional (SWE.1 · HWE.1) — 213 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -243,6 +243,7 @@
 | `REQ-roundtrip-conformance` | `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
 | `REQ-rule-enforcement` | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` | `FUNC-evaluate-rules` | `MOD-kernel` |
+| `REQ-rules-scope-all` | `TEST-rules-scope` | `FUNC-rules-tool` | `MOD-projections` |
 | `REQ-schlupf-aus-ci` | `TEST-test-schlupf` | — | — |
 | `REQ-schlupf-ci-zeile` | `TEST-test-schlupf` | `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
 | `REQ-schlupf-gegen-auswahl` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
@@ -372,7 +373,7 @@
 | `REQ-steering-promise-one-owner` | `TEST-steering-promise-one-owner` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-test-result-withdrawn-on-change` | `TEST-test-result-withdrawn-on-change` | `FUNC-test-ingest` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 233 REQ
+### Entwurf (SWE.3 · HWE.2) — 234 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -533,6 +534,7 @@
 | `REQ-roundtrip-conformance` | `TEST-roundtrip` | `FUNC-decode` | `MOD-kernel` |
 | `REQ-rule-calibration` | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` | `FUNC-audit-stats` | `MOD-surface` |
 | `REQ-rule-enforcement` | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` | `FUNC-evaluate-rules` | `MOD-kernel` |
+| `REQ-rules-scope-all` | `TEST-rules-scope` | `FUNC-rules-tool` | `MOD-projections` |
 | `REQ-schlupf-ci-zeile` | `TEST-test-schlupf` | `FUNC-schlupf-aus-ci` | `MOD-dev-scripts` |
 | `REQ-schlupf-gegen-auswahl` | `TEST-test-schlupf` | `FUNC-measure-test-schlupf` | `MOD-projections` |
 | `REQ-schreiben-nur-mit-lock` | `TEST-store-lock` · `TEST-store-zwei-schreiber` | `FUNC-graph-store` | `MOD-kernel` |

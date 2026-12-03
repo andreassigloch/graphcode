@@ -505,7 +505,7 @@
     {
       "id": "CR-GC-1060",
       "type": "CR",
-      "name": "CR-GC-1058 Teil 2: ein Regel-Werkzeug rules_get_violations mit Parameter für den Umfang (volles Bild mit skipped und notInGate), rules_evaluate entfällt; Aufrufer: 57 Dateien in graphcode, @sigloch/cr host.ts:252 (regelnEvaluieren, Familien-Zug), graph-view-edit; nimmt ITEM-2026-1824 mit; darf CLAUDE.md von graphcode ändern. Offen: Name und Werte des Parameters",
+      "name": "Ein Regel-Werkzeug — rules_get_violations mit scope, rules_evaluate entfällt (CR-GC-1058 Teil 2)",
       "description": "docs/cr/open/CR-GC-1060-cr-gc-1058-teil-2-ein-regel-werkzeug-rul.md"
     },
     {
@@ -11592,6 +11592,15 @@
       ]
     },
     {
+      "id": "REQ-rules-scope-all",
+      "type": "REQ",
+      "name": "rules_get_violations liefert mit scope all das ganze Bild",
+      "description": "Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-schema-version-migration",
       "type": "REQ",
       "name": "Store folgt dem Schema",
@@ -13302,7 +13311,7 @@
       "id": "SCHEMA-rules-evaluate-input",
       "type": "SCHEMA",
       "name": "Eingabe rules_evaluate",
-      "description": "Eingabe von rules_evaluate: detail (summary, full oder grouped, Vorgabe full). (CR-GC-1014)",
+      "description": "Eingabe von rules_evaluate: detail (summary, full oder grouped, Vorgabe grouped). (CR-GC-1014, CR-GC-1057)",
       "realRef": {
         "file": "src/projections/report.ts",
         "symbol": "RulesEvaluateInputSchema"
@@ -13312,7 +13321,7 @@
       "id": "SCHEMA-rules-get-violations-input",
       "type": "SCHEMA",
       "name": "Eingabe rules_get_violations",
-      "description": "Eingabe von rules_get_violations: severity (error, warning oder info, optional) und detail (summary, full oder grouped, Vorgabe full). (CR-GC-1014)",
+      "description": "Eingabe von rules_get_violations: severity (error, warning oder info, optional), detail (summary, full oder grouped, Vorgabe grouped) und scope (session oder all, Vorgabe session). (CR-GC-1014, CR-GC-1057, CR-GC-1060)",
       "realRef": {
         "file": "src/projections/report.ts",
         "symbol": "RulesGetViolationsInputSchema"
@@ -15829,6 +15838,21 @@
       ]
     },
     {
+      "id": "TEST-rules-scope",
+      "type": "TEST",
+      "name": "Umfang der Regelabfrage",
+      "description": "rules_get_violations mit scope all gleicht rules_evaluate je detail in Befunden, skipped, notInGate, open, accepted und Deckung; session und keine Angabe antworten gleich und ohne Deckung; ein ungueltiger scope wird abgelehnt. (CR-GC-1060)",
+      "testRefs": [
+        {
+          "file": "tests/rules-scope.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-03T11:38:25.666Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-schema-migration",
       "type": "TEST",
       "name": "Wache gegen Schema-Drift",
@@ -17890,7 +17914,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-03T11:38:25.666Z"
         }
       ]
     },
@@ -19938,6 +19962,21 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1060",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1060",
+      "target": "REQ-rules-scope-all",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1060",
+      "target": "SCHEMA-rules-get-violations-input",
+      "type": "relation"
     },
     {
       "source": "CR-GC-107",
@@ -36571,6 +36610,11 @@
     },
     {
       "source": "FUNC-rules-tool",
+      "target": "REQ-rules-scope-all",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-rules-tool",
       "target": "REQ-violations-nennt-suggest",
       "type": "satisfy"
     },
@@ -38298,6 +38342,11 @@
     {
       "source": "REQ-modell-befragen",
       "target": "REQ-retro-misst-modellfragen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modell-befragen",
+      "target": "REQ-rules-scope-all",
       "type": "compose"
     },
     {
@@ -40794,6 +40843,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-rules-scope",
+      "target": "REQ-rules-scope-all",
+      "type": "verify"
+    },
+    {
       "source": "TEST-schema-migration",
       "target": "REQ-fingerabdruck-bilden",
       "type": "verify"
@@ -42687,5 +42741,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1739
+  "graphVersion": 1741
 }

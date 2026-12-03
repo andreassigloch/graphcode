@@ -251,6 +251,9 @@
 | `CR-GC-106` | relation | `MOD-projections` |
 | `CR-GC-106` | relation | `MS-1-specification` |
 | `CR-GC-106` | relation | `REQ-interface-schema` |
+| `CR-GC-1060` | relation | `FUNC-rules-tool` |
+| `CR-GC-1060` | relation | `REQ-rules-scope-all` |
+| `CR-GC-1060` | relation | `SCHEMA-rules-get-violations-input` |
 | `CR-GC-107` | relation | `MOD-kernel` |
 | `CR-GC-107` | relation | `MS-2-coding-vv` |
 | `CR-GC-107` | relation | `REQ-dashboard-ontology-sync` |
@@ -3507,6 +3510,7 @@
 | `FUNC-rewind` | satisfy | `REQ-rewind-liest-snapshot` |
 | `FUNC-rules-tool` | allocate | `MOD-projections` |
 | `FUNC-rules-tool` | io | `FLOW-rules-answer` |
+| `FUNC-rules-tool` | satisfy | `REQ-rules-scope-all` |
 | `FUNC-rules-tool` | satisfy | `REQ-violations-nennt-suggest` |
 | `FUNC-schema-guard` | allocate | `MOD-kernel` |
 | `FUNC-schema-guard` | io | `FLOW-schema-fingerprint` |
@@ -3847,6 +3851,7 @@
 | `REQ-messstand-nachvollziehbar` | compose | `REQ-readiness-transparent` |
 | `REQ-modell-befragen` | compose | `REQ-graphcode-md-testauswahl` |
 | `REQ-modell-befragen` | compose | `REQ-retro-misst-modellfragen` |
+| `REQ-modell-befragen` | compose | `REQ-rules-scope-all` |
 | `REQ-modellaustausch` | compose | `REQ-model-exchange-pre` |
 | `REQ-modellaustausch` | compose | `REQ-mutate-befund-je-element` |
 | `REQ-modellaustausch` | compose | `REQ-render-document` |
@@ -4320,6 +4325,7 @@
 | `TEST-roundtrip` | verify | `REQ-formatE-parity` |
 | `TEST-roundtrip` | verify | `REQ-roundtrip-conformance` |
 | `TEST-rule-calibration` | verify | `REQ-rule-calibration` |
+| `TEST-rules-scope` | verify | `REQ-rules-scope-all` |
 | `TEST-schema-migration` | verify | `REQ-fingerabdruck-bilden` |
 | `TEST-schema-migration` | verify | `REQ-schema-version-migration` |
 | `TEST-schema-migration` | verify | `REQ-store-folgt-fingerabdruck` |
