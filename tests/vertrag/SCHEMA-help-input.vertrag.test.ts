@@ -1,8 +1,8 @@
-// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-help-input → src/projections/report.ts#GraphHelpInputSchema. Nicht von Hand ändern, neu erzeugen.
+// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-help-input → src/projections/report-help.ts#GraphHelpInputSchema. Nicht von Hand ändern, neu erzeugen.
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
-import { GraphHelpInputSchema as S } from '../../src/projections/report.js';
+import { GraphHelpInputSchema as S } from '../../src/projections/report-help.js';
 
 const INHALT_HASH = 'e13a2147abd1a8a6f82b4611640eadcfcdc0c22aae084f51a600210e37a50e06';
 

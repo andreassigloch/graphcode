@@ -7841,9 +7841,8 @@
       "description": "Die Kanten-Grammatik eines Elementtyps aus der SE-Ontologie: erlaubte ausgehende und eingehende Kanten samt Kardinalitaet, Pflicht-Attribute und ein Format-E-Beispiel. Abgeleitet aus TRACE_PATTERNS, nie eine zweite Liste daneben. Zwei Konsumenten: der Agent ruft sie, und die Runden-Injektion bettet den Ausschnitt der Fokus-Typen ein, damit das Modell nicht je Runde danach fragen muss. (Knoten nachgetragen CR-GC-573)",
       "status": "done",
       "realRef": {
-        "file": "src/projections/report.ts",
-        "symbol": "graph_authoring_guide",
-        "lang": "ts"
+        "file": "src/projections/report-help.ts",
+        "symbol": "graph_authoring_guide"
       }
     },
     {
@@ -8362,9 +8361,8 @@
       "name": "graph_help (Werkzeug)",
       "description": "Die Werkzeugschicht der Hilfe: erklaert genau ein Token (Regel, Marke, Panel, Artefakt, Metrik, Werkzeug, Vokabel) fuer beide Zielgruppen, ohne Auswertung. token ist Pflicht; ohne token lehnt das Eingabeschema den Aufruf ab und nennt rules_get_violations (CR-GC-847). Beleg: src/projections/report.ts, graph_help.",
       "realRef": {
-        "file": "src/projections/report.ts",
-        "symbol": "graph_help",
-        "lang": "ts"
+        "file": "src/projections/report-help.ts",
+        "symbol": "graph_help"
       }
     },
     {
@@ -12640,7 +12638,7 @@
       "name": "Eingabe graph_authoring_guide",
       "description": "Eingabe von graph_authoring_guide: type, der Elementtyp, fuer den die legalen Kanten und ein Beispiel kommen. (CR-GC-1014)",
       "realRef": {
-        "file": "src/projections/report.ts",
+        "file": "src/projections/report-help.ts",
         "symbol": "GraphAuthoringGuideInputSchema"
       }
     },
@@ -12992,7 +12990,7 @@
       "name": "Eingabe graph_help",
       "description": "Eingabe von graph_help: token (Pflicht), das zu erklaerende Wort, etwa eine Regel-ID, Marke, Tafel, Kennzahl, ein Werkzeug oder Elementtyp. (CR-GC-1014)",
       "realRef": {
-        "file": "src/projections/report.ts",
+        "file": "src/projections/report-help.ts",
         "symbol": "GraphHelpInputSchema"
       }
     },
@@ -42827,5 +42825,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1767
+  "graphVersion": 1
 }

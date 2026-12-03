@@ -17,7 +17,7 @@
 | `SCHEMA-audit-trail-input` | src/surface/audit.ts#AuditTrailInputSchema | n/a |
 | `SCHEMA-aufruf-ohne-daten` | src/surface/aufruf-ohne-daten-contract.ts#AufrufOhneDatenSchema | reviewed |
 | `SCHEMA-auftragstext` | ⚠ kein realRef (R-26) | n/a |
-| `SCHEMA-authoring-guide-input` | src/projections/report.ts#GraphAuthoringGuideInputSchema | n/a |
+| `SCHEMA-authoring-guide-input` | src/projections/report-help.ts#GraphAuthoringGuideInputSchema | n/a |
 | `SCHEMA-bericht-fehlt` | src/kernel/measure/zug-bericht.ts#BerichtFehlt | n/a |
 | `SCHEMA-branch-merge-report` | src/kernel/merge.ts#MergeReportSchema | n/a |
 | `SCHEMA-chain-metrics` | packages/contracts/src/se/chain-metrics.ts#ChainMetrics | reviewed |
@@ -48,7 +48,7 @@
 | `SCHEMA-harness-handle` | src/kernel/harness-handle-contract.ts#HarnessHandle | n/a |
 | `SCHEMA-health-report` | src/surface/health.ts#HealthPayloadSchema | n/a |
 | `SCHEMA-help-answer` | src/projections/help.ts#GraphHelpAnswerSchema | n/a |
-| `SCHEMA-help-input` | src/projections/report.ts#GraphHelpInputSchema | n/a |
+| `SCHEMA-help-input` | src/projections/report-help.ts#GraphHelpInputSchema | n/a |
 | `SCHEMA-impact-input` | src/surface/read.ts#GraphImpactInputSchema | n/a |
 | `SCHEMA-impact-slice` | packages/graph-api-core/src/impact-slice.ts#ImpactSliceSchema | reviewed |
 | `SCHEMA-impacted-tests` | src/kernel/measure/test-selection.ts#TestImpactResultSchema | n/a |

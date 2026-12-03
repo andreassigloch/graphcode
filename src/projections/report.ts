@@ -3,7 +3,7 @@
  *
  * The derived views on the governed graph: rules (rules_get_violations), audit (audit_trail /
  * audit_stats), readiness (graph_readiness), selective tests (graph_tests) and the authoring /
- * help surface (graph_help / graph_authoring_guide). All read-only — every number
+ * help surface (graph_help / graph_authoring_guide, in report-help.ts). All read-only — every number
  * here is derived from `harness.evaluateRules()` or the audit log, never stored.
  *
  * Size guard (CR-GC-256 §6): with nine tools this is the group that will hit the
@@ -15,11 +15,9 @@
 import { gedaempft, hinweisAus, type UmbauHinweis } from '../loop/umbau-ausloeser.js';
 import { z } from 'zod/v4';
 import type { GraphNode } from '@sigloch/graph-api-core';
-import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import {
   readTestRefs,
   type TestRef,
-  TRACE_PATTERNS,
   ALL_RULE_DEFS,
   type RuleStage,
   type ImportCoverage,
@@ -41,12 +39,11 @@ import { abgenommenIn } from '../kernel/measure/focus-set.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
 import { stufenRang } from '../loop/generate-step-core.js';
-import { helpEntry, GraphHelpAnswerSchema, type HelpEntry } from './help.js';
-import { attributesFor, formatEExampleFor, type AttributeHint } from './authoring-example.js';
 import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
 import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
 import { heldBackTraces, type RejectedTrace } from '../kernel/harness-import.js';
 import { schneide, type Umfang } from '../kernel/measure/working-set.js';
+import { bindHelpTools } from './report-help.js';
 import { verlaufAmRepo, VerlaufAmRepoEingabeSchema } from './verlauf-repo.js';
 import type { Verlauf } from './verlauf.js';
 
@@ -126,28 +123,6 @@ export const GraphReadinessInputSchema = z.object({
   verlauf: z.number().int().min(1).max(1000).optional().describe('Last N committed states, each measured (no RC).'),
 });
 
-/**
- * CR-GC-847: `token` ist Pflicht. Die Betriebsart ohne token rechnete eine volle Erhebung und
- * doppelte `rules_get_violations` — mit anderem Umfang und anderem Wortlaut. Der Fehler nennt
- * das Werkzeug, das die Frage nach dem naechsten Schritt beantwortet.
- */
-export const GRAPH_HELP_TOKEN_REQUIRED =
-  'graph_help needs a `token` — it explains one rule, mark, panel, artifact, metric, tool or vocabulary ' +
-  'token. For what to do next, take rules_get_violations({detail:"grouped"}).';
-
-export const GraphHelpInputSchema = z.object({
-  token: z
-    .string({ error: GRAPH_HELP_TOKEN_REQUIRED })
-    .describe(
-      'The token to explain: a ruleId (R-04), mark (CDR), panel id (recommendations), ' +
-        'artifact id (fmea), metric (coherence), tool (graph_mutate), element type (REQ) or trace type (satisfy).',
-    ),
-});
-
-/** Authoring-guide input (CR-GC-231) — which ElementType to surface legal edges for. */
-export const GraphAuthoringGuideInputSchema = z.object({
-  type: z.string().describe('The ElementType to author (e.g. UC, REQ, FUNC, TEST, MOD, ACTOR).'),
-});
 
 export const GraphTestsInputSchema = z.object({
   changeSet: z
@@ -478,126 +453,13 @@ export function bindReportTools(ctx: ToolPort) {
     },
   };
 
-  const graph_help: MCPTool<typeof GraphHelpInputSchema, HelpEntry> = {
-    name: 'graph_help',
-    description:
-      'What does this rule / gate / panel / metric / tool mean, and what do I do about it? Plain ' +
-      'language and the SE term for any on-screen token, plus the exact fix where one applies. Take it ' +
-      'instead of guessing from a rule id — and instead of asking a tool description to carry the ' +
-      'semantics. `token` is required; what to do next is rules_get_violations({detail:"grouped"}) (CR-GC-847).',
-    inputSchema: GraphHelpInputSchema,
-    async handler(raw) {
-      const input = GraphHelpInputSchema.parse(raw);
-      const entry = helpEntry(input.token);
-      if (!entry) {
-        throw new Error(
-          `graph_help: unknown token '${input.token}'. Try a ruleId (e.g. R-04), a mark (SRR/PDR/CDR/TRR/Bau), ` +
-            `a panel (readiness/recommendations/artifacts/impact/health), an artifact ` +
-            `(e.g. fmea), a metric dimension (coherence/modifiability/faultTolerance/flowEfficiency/` +
-            `viability/scalability), an element type (e.g. REQ) or a trace type (e.g. satisfy).`,
-        );
-      }
-      return GraphHelpAnswerSchema.parse(entry);
-    },
-  };
+  const hilfe = bindHelpTools();
 
-  /**
-   * CR-GC-622 — die Sitzung merkt sich, welcher Typ schon einen vollen Leitfaden bekommen hat.
-   *
-   * Der Satz "take it ONCE" stand seit CR-GC-612 in der Beschreibung; im Spezifikationslauf
-   * `opus5-0` (2026-09-22) fielen trotzdem 10 Aufrufe / 22.769 Zeichen an. Ein Satz in der
-   * Beschreibung ersetzt keine Idempotenz im Werkzeug — die Antwort haengt an `SE_DESCRIPTOR` und
-   * `TRACE_PATTERNS`, nicht am Graphen, sie ist je Typ konstant.
-   *
-   * Die Closure IST die Sitzung: `bindReportTools` wird einmal je Host gebunden (derselbe
-   * Lebensdauer-Grund, aus dem `tool-context.ts` seinen Zustand hinter eine Fabrik legt).
-   */
-  const leitfadenAufruf = new Map<string, number>();
-  let leitfadenZaehler = 0;
-
-  const graph_authoring_guide: MCPTool<
-    typeof GraphAuthoringGuideInputSchema,
-    {
-      type: string;
-      outgoing: Array<{ edgeType: string; targetType: string; cardinality?: string; description?: string }>;
-      incoming: Array<{ edgeType: string; sourceType: string; cardinality?: string; description?: string }>;
-      requiredAttrs: string[];
-      attributes?: AttributeHint[];
-      formatEExample?: string;
-      wiederholt?: string;
-    }
-  > = {
-    name: 'graph_authoring_guide',
-    description:
-      'How do I write THIS element type through the gate: the legal trace patterns, the attributes it ' +
-      'carries, and one Format-E example. Take it ONCE per type — a repeat call in the same session ' +
-      'returns the edge grammar only and says which call carried the rest (CR-GC-622).',
-    inputSchema: GraphAuthoringGuideInputSchema,
-    async handler(raw) {
-      const input = GraphAuthoringGuideInputSchema.parse(raw);
-      const descriptor = SE_DESCRIPTOR.nodeTypes[input.type as keyof typeof SE_DESCRIPTOR.nodeTypes];
-      if (!descriptor) {
-        throw new Error(
-          `graph_authoring_guide: unknown element type '${input.type}'. Valid types: ` +
-            `${Object.keys(SE_DESCRIPTOR.nodeTypes).join(', ')}.`,
-        );
-      }
-      const patterns = TRACE_PATTERNS as ReadonlyArray<{
-        source: string;
-        target: string;
-        type: string;
-        cardinality?: string;
-        description?: string;
-      }>;
-      const outgoing = patterns
-        .filter((p) => p.source === input.type)
-        .map((p) => ({ edgeType: p.type, targetType: p.target, cardinality: p.cardinality, description: p.description }));
-      const incoming = patterns
-        .filter((p) => p.target === input.type)
-        .map((p) => ({ edgeType: p.type, sourceType: p.source, cardinality: p.cardinality, description: p.description }));
-      const requiredAttrs = [...(descriptor.requiredAttrs ?? [])];
-      const ersterAufruf = leitfadenAufruf.get(input.type);
-      leitfadenZaehler += 1;
-      if (ersterAufruf !== undefined) {
-        // GEKUERZT, nicht leer: die Kanten-Grammatik bleibt vollstaendig. Der Executor bettet sie
-        // JEDE Runde neu in den Rundenprompt ein (`buildRoundChannels`) und liest dafuer genau
-        // `outgoing`/`incoming`/`requiredAttrs` — ein Stub haette ab Runde 2 den Block geleert,
-        // dessen Vorhandensein derselbe Prompt zusichert. Weg fallen die Attribut-Hinweise, das
-        // Format-E-Beispiel und die Kanten-Beschreibungen: 1.823 → 402 Zeichen im Mittel ueber
-        // alle 12 Elementtypen.
-        const ohneText = <T extends { description?: string }>(e: T): Omit<T, 'description'> => {
-          const { description: _weg, ...rest } = e;
-          return rest;
-        };
-        return {
-          type: input.type,
-          outgoing: outgoing.map(ohneText),
-          incoming: incoming.map(ohneText),
-          requiredAttrs,
-          wiederholt:
-            `Attribut-Hinweise und Format-E-Beispiel fuer ${input.type} standen in Aufruf ` +
-            `${ersterAufruf} dieser Sitzung; die Kanten-Grammatik steht hier vollstaendig.`,
-        };
-      }
-      leitfadenAufruf.set(input.type, leitfadenZaehler);
-      return {
-        type: input.type,
-        outgoing,
-        incoming,
-        requiredAttrs,
-        attributes: attributesFor(input.type),
-        // CR-GC-625: das Beispiel zeigt den Kanten-Fan-out an einem ECHTEN Muster dieses Typs —
-        // `outgoing` liegt hier schon, es wird gereicht statt neu abgeleitet.
-        formatEExample: formatEExampleFor(input.type, outgoing),
-      };
-    },
-  };
 
   return {
     rules_get_violations,
     graph_readiness,
     graph_tests,
-    graph_help,
-    graph_authoring_guide,
+    ...hilfe,
   } satisfies MCPToolRegistry;
 }
