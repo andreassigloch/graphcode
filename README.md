@@ -120,7 +120,7 @@ author-logged, blocked on new violations.
 
 ### MCP tools
 
-All 23 MCP tools, grouped by role — this table is complete, and a test asserts the count against the
+All 22 MCP tools, grouped by role — this table is complete, and a test asserts the count against the
 live registry so it cannot silently fall behind the code.
 
 | Role | Tool | What it does |

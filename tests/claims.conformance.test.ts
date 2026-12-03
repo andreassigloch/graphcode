@@ -213,7 +213,9 @@ describe('T-D1 (CR-GC-340): every published count matches the living source', ()
       // derselben Messung, ohne Konsument. Der Kanarienvogel hat die drei Textstellen gefunden.
       // CR-GC-685B: 24 -> 23. `graph_realize` ist weg — Binden ist ein Format-E-Patch
       // (`~ FUNC-x` + `@realRef`) ueber graph_mutate, der Bindungsreport steht in dessen Ergebnis.
-      'MCP tools=23',
+      // CR-GC-1074 (2026-12-03): 23 -> 22. `rules_evaluate` ist weg (CR-GC-1065); drei Textstellen
+      // (README, Artikel 03, Artikel 05) nachgezogen.
+      'MCP tools=22',
     ]);
   });
 });

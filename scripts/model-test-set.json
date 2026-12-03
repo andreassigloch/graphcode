@@ -1284,7 +1284,7 @@
       ]
     },
     "tests/claims.conformance.test.ts": {
-      "hash": "65e752b5f56ee38b",
+      "hash": "f27a5a92826c414e",
       "liest": [
         "README.md",
         "docs/articles/00-intro.md",
@@ -1298,7 +1298,6 @@
         "docs/articles/09-the-systems-engineer-view.md"
       ],
       "laedt": [
-        ".env",
         "docs/articles/",
         "scripts/model-test-set.trace.cjs",
         "src/",

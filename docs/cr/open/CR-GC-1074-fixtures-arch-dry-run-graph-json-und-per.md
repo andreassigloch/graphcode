@@ -10,16 +10,21 @@ CR-GC-1065 hat `rules_evaluate` gelöscht. Zwei eingefrorene Modellschnappschüs
 Messbasis von `tests/arch.optimization-dry-run.spike.test.ts`, `tests/perf.advisory-roundtrip.spike.test.ts` und
 `tests/steuerwert.gleich-nach-r6-entfernung.test.ts`.
 
+Dieselbe Ursache trifft die Werkzeugzahl: Die Quelle nennt seit CR-GC-1065 22 MCP-Werkzeuge. `README.md:123`,
+`docs/articles/03-graphcode-harness-goal-and-concept.md:34` und `docs/articles/05-the-advisory-roundtrip.md:156` sagen
+noch 23, der Kanarienwert in `tests/claims.conformance.test.ts:216` steht auf `MCP tools=23`.
+
 ## Solution
 
 1. In beiden Fixtures wird `rules_evaluate` durch `rules_get_violations` ersetzt, wo es einen Werkzeugnamen bezeichnet.
 2. Der Umsetzer prüft vorher, ob ein Test aus diesen Fixtures Zahlen ableitet, die vom Text abhängen (Namen, Längen,
    Ähnlichkeit). Ändert sich eine festgeschriebene Erwartung, misst er neu und vermerkt im Test Datum und Ursache; keine
    Erwartung wird gelockert (Vorbild CR-GC-989, Lauf A).
+3. Die drei Texte nennen 22; der Kanarienwert steht auf 22 mit Vermerk (Datum, Ursache CR-GC-1065).
 
 ## Impact
 
-Zwei Fixtures, höchstens drei Tests. Kein Code, kein Modellzug.
+Zwei Fixtures, drei Texte, höchstens vier Tests; 7 Dateien plus `scripts/model-test-set.json` (Grenze 10). Kein Code, kein Modellzug.
 
 ## Akzeptanz
 
