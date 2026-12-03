@@ -1,8 +1,8 @@
 /**
  * evaluation.ts — DIE Auswertungsfläche (CR-GC-398).
  *
- * Vorher beantworteten drei Werkzeuge dieselbe Frage verschieden: `rules_evaluate`
- * und `rules_get_violations` riefen nur `harness.evaluateRules()` (reiner Graph,
+ * Vorher beantworteten drei Werkzeuge dieselbe Frage verschieden: die Regel-Werkzeuge
+ * riefen nur `harness.evaluateRules()` (reiner Graph,
  * kein I/O), `graph_readiness` zusätzlich die RC-Konformanzregeln (Dateisystem).
  * Gemessen bei graphVersion 181: 128 gegen 137 Findings, Differenz exakt RC-04 (6)
  * und RC-05 (3). Die Trennung nach I/O ist begründet — falsch war, dass die
@@ -325,7 +325,7 @@ export function readinessOf(evaluation: Evaluation): ReadinessReport {
  *
  * `context` trägt `candidate_targets`/`existing_traces` — die Fix-Automations-Daten,
  * die den Löwenanteil der Antwortbytes ausmachen. Eine Implementierung für alle
- * Flächen (`graph_mutate`, `rules_evaluate`, `rules_get_violations`), damit die
+ * Flächen (`graph_mutate`, `rules_get_violations`), damit die
  * Projektion nicht dreimal leicht verschieden entsteht.
  */
 export function stripViolationContext<V extends { context?: unknown }>(violations: readonly V[]): V[] {

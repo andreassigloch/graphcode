@@ -219,10 +219,10 @@ function measure(h: GraphCodeHarness): Snapshot {
   };
 }
 
-/** Verstoß-Schlüssel ruleId@elementId über rules_evaluate — für die Bilanz
+/** Verstoß-Schlüssel ruleId@elementId über rules_get_violations (scope all) — für die Bilanz
  *  geschlossen/neu entstanden (Kill-Kriterium 3). */
 async function findingKeys(tools: MCPToolRegistry): Promise<Set<string>> {
-  const ev = (await tools.rules_evaluate.handler({ detail: 'summary' })) as {
+  const ev = (await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' })) as {
     violations: { ruleId: string; severity: string; elementId?: string }[];
   };
   return new Set(ev.violations.map((v) => `${v.ruleId}@${v.elementId ?? '-'}`));

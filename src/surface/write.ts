@@ -121,7 +121,7 @@ const GraphMutateInputSchema = z
       .describe(
         'summary (Default): EIN Eintrag je (Regel, Meldungsmuster) mit `elements: [uid, …]`; `{el}` ' +
           'in message/fixHint steht für die uid. Ohne `context`. full: ein Eintrag je Element, ' +
-          'ungekürzt. candidate_targets liefern rules_get_violations / rules_evaluate nur mit detail: "full".',
+          'ungekürzt. candidate_targets liefert rules_get_violations({scope:"all"}) nur mit detail: "full".',
       ),
   });
 
@@ -141,7 +141,7 @@ const GraphMutateInputSchema = z
 function summarizeViolations<T extends { violations: MutateResult['violations'] }>(
   result: T,
 ): Omit<T, 'violations'> & { violations: GroupedViolation[] } {
-  // CR-GC-398: EINE Implementierung der Projektion, geteilt mit rules_evaluate /
+  // CR-GC-398: EINE Implementierung der Projektion, geteilt mit
   // rules_get_violations — sonst entsteht sie dreimal leicht verschieden.
   // CR-GC-570: danach je Regel und Meldungsmuster falten statt je Element —
   // gemessen −64 % auf demselben Befundinhalt, weil in allen 487 Befunden des

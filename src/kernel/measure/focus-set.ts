@@ -87,7 +87,7 @@ export const zaehlt = (ruleId: string): boolean => GATE_RULES.has(ruleId) || STE
 /**
  * Ist der Befund abgenommen? Die Regel ist abnehmbar (`ABNEHMBAR`) UND ihr Traeger fuehrt sie in
  * `acceptedRuleIds`; ohne Traeger im Graphen gilt das SYS (CR-GC-1053). Die EINE Stelle dieser
- * Bedingung — Fokusmenge und Antwort von rules_evaluate / rules_get_violations rufen sie.
+ * Bedingung — Fokusmenge und Antwort von rules_get_violations({scope:"all"}) rufen sie.
  */
 export function abgenommenIn(og: OntologyGraph): (ruleId: string, elementId: string) => boolean {
   const byId = new Map(og.elements.map((e) => [e.id, e]));

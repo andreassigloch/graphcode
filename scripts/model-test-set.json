@@ -118,10 +118,9 @@
       ]
     },
     "tests/arch.optimization-dry-run.spike.test.ts": {
-      "hash": "7c4e006d2da8c80e",
+      "hash": "6778cbb71b43c6ba",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9610,7 +9609,7 @@
       ]
     },
     "tests/mcp.mutate-violations.test.ts": {
-      "hash": "f50bf878f664775e",
+      "hash": "a18c446c087561ed",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -11288,10 +11287,9 @@
       ]
     },
     "tests/migrate-req-kinds.test.ts": {
-      "hash": "827f552e7c67a105",
+      "hash": "c926aadc86593f44",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/migrate-req-kinds.mjs",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -20336,10 +20334,9 @@
       ]
     },
     "tests/testreport.ruecknahme.test.ts": {
-      "hash": "15e3eefed85d0571",
+      "hash": "c6fe34b17853ae35",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",

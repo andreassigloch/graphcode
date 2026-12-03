@@ -12,7 +12,7 @@
  * own. That truncation is its own defect: a byte-slice cuts mid-JSON, so a local
  * model receives an unparseable blob instead of a violation it could act on.
  *
- * `rules_evaluate` / `rules_get_violations` antworten seit CR-GC-1057 ohne `detail` gruppiert
+ * `rules_get_violations` antwortet seit CR-GC-1057 ohne `detail` gruppiert
  * (eine Gruppe je Regel). Wer `candidate_targets` braucht, fragt dort mit `detail: 'full'`.
  *
  * Real disk Kuzu (temp dir, never :memory:). No mocks.

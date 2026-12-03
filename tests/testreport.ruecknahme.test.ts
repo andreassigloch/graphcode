@@ -89,7 +89,7 @@ describe('TEST-test-result-withdrawn-on-change: Ruecknahme bei Aenderung (CR-GC-
   const refs = (uid: string): Array<Record<string, unknown>> =>
     harness.getGraph().nodes.find((n) => n.uid === uid)!.attributes!.testRefs as Array<Record<string, unknown>>;
   const fm03 = async (): Promise<string[]> => {
-    const res = (await tools.rules_evaluate.handler({ detail: 'summary' })) as {
+    const res = (await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' })) as {
       violations: Array<{ ruleId: string; elementId: string }>;
     };
     return res.violations.filter((v) => v.ruleId === 'FM-03').map((v) => v.elementId);

@@ -105,7 +105,7 @@ describe('TEST-migrate-req-kinds: Anwendung ueber den Tool-Layer (CR-GC-669)', (
   let harness: Awaited<ReturnType<typeof createHarness>>;
   let registry: ReturnType<typeof bindToolsToHarness>;
   const kindsBefunde = async () =>
-    ((await registry['rules_evaluate'].handler({ detail: 'full' })) as { violations: { ruleId: string; message: string }[] })
+    ((await registry['rules_get_violations'].handler({ scope: 'all', detail: 'full' })) as { violations: { ruleId: string; message: string }[] })
       .violations.filter((v) => v.ruleId === 'R-18' && /admits only kinds/.test(v.message));
 
   beforeAll(async () => {
