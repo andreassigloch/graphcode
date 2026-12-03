@@ -69,13 +69,13 @@ export function detectSnapshotDrift(repoRoot: string, snapshotRel: string): Snap
 /** Die Zeile fuer stderr, oder `null`, wenn nichts zu melden ist. */
 export function formatSnapshotDriftNotice(drift: SnapshotDrift, snapshotRel: string): string | null {
   if (drift === 'snapshot-newer') {
-    return `[graphcode] store: ${snapshotRel} changed since the last export — snapshot is newer than the store; graph_reseed pulls it in. Nothing was changed.\n`;
+    return `[graphcode] store: ${snapshotRel} changed since the last export — snapshot is newer than the store; graphcode reseed pulls it in. Nothing was changed.\n`;
   }
   if (drift === 'export-conflict') {
     return (
       `[graphcode] store: conflict — ${snapshotRel} changed since the last export AND an export is pending ` +
       `(${EXPORT_PENDING_REL}): the store holds changes the file lacks. Nothing was changed; ` +
-      `decide: graph_export keeps the store, graph_reseed keeps the file and drops the pending changes.\n`
+      `decide: graph_export keeps the store, graphcode reseed keeps the file and drops the pending changes.\n`
     );
   }
   return null;

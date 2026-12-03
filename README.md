@@ -132,8 +132,6 @@ live registry so it cannot silently fall behind the code.
 | | `graph_expand` | deepen one branch on demand |
 | | `graph_context` | the definition-of-done pack for ONE node — spec closure in one call |
 | **write** | `graph_mutate` | the write path — through the Apply-Gate (human or AI, same gate); also binds model to code: `~ FUNC-x` + `@realRef {…}`, `@testRefs [...]` on a TEST |
-| | `graph_merge` | replay a branch worktree's command log onto this store (semantic rebase); the node merge is Format-E `M source + target` via `graph_mutate` |
-| | `graph_reseed` | in-process reseed from the committed SSOT, with an automatic backup |
 | **measure** | `rules_evaluate`, `rules_get_violations` | run the SE rules read-only |
 | | `graph_readiness` | where the project stands: the marks SRR/PDR/CDR/TRR/Bau, findings per stage, blocking errors |
 | | `graph_metrics` | per-module architecture metrics **plus the thresholds they were judged against** |
@@ -144,8 +142,9 @@ live registry so it cannot silently fall behind the code.
 | | `graph_test_report` | the report over those results |
 | | `graph_tests` | which tests exist, and what they are bound to |
 | **export** | `graph_export` | re-export the live graph to `docs/graph` + `docs/views` |
-| **audit** | `audit_trail`, `audit_stats` | mutation history — every gate write logged |
 | **help** | `graph_help` | explain any rule ID, gate, or dashboard token (read-only) |
+
+Four service operations are CLI verbs, not MCP tools — they call the same handler through the running host, so the audit trail stays: `graphcode merge '<json>'` (replay a branch worktree's command log onto this store, semantic rebase; the node merge is Format-E `M source + target` via `graph_mutate`), `graphcode reseed '<json>'` (in-process reseed from the committed SSOT), `graphcode audit-trail '<json>'` (mutation history, every gate write logged) and `graphcode audit-stats '<json>'` (aggregate per rule, consumer, model and skill). `<json>` is the tool's input, `{}` if omitted; the result is JSON on stdout. Without a running host the verb exits 1 and says so.
 
 The `realRef`/`testRefs` binding and the three test-evidence tools answer the obvious objection that
 a model can drift from its code: the binding is an attribute the rules check (R-19, R-20), and

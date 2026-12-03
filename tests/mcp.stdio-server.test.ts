@@ -23,6 +23,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { buildMcpServer } from '../src/surface/mcp-server.js';
+import { CLI_ONLY_TOOLS } from '../src/surface/service-verbs.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { alsFormatE } from './helpers/format-e.js';
@@ -84,7 +85,8 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
     // Derived from the live in-process registry, NOT a hardcoded list — the MCP
     // surface must equal bindToolsToHarness() exactly (REQ-mcp-tool-registry). A new
     // tool extends both sides; no magic count to bump (CR-GC-205 Item 2).
-    const registryNames = Object.keys(bindToolsToHarness(twinHarness)).sort();
+    // CR-GC-1058: ausser den vier Service-Operationen, die CLI-Verben sind und im Register bleiben.
+    const registryNames = Object.keys(bindToolsToHarness(twinHarness)).filter((n) => !CLI_ONLY_TOOLS.has(n)).sort();
     expect(names).toEqual(registryNames);
     expect(names.length).toBeGreaterThan(0);
     // Schemas are advertised, not empty — the agent KNOWS the inputs.

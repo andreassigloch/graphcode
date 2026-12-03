@@ -4,7 +4,7 @@
  *
  * The mechanism existed (drift marker + deterministic snapshot per commit +
  * `harness.reseed`), the OPERATION did not: recall was a hand procedure —
- * `git checkout <sha>` → `graph_reseed` with the right snapshot path → back to the
+ * `git checkout <sha>` → `graphcode reseed` with the right snapshot path → back to the
  * original ref. Three steps a human has to get right, in order.
  *
  * Why this earns a verb rather than staying an FCHAIN of existing functions: the

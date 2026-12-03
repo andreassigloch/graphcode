@@ -44,6 +44,7 @@ import { executeUpgrade, formatUpgrade, UpgradeError } from './surface/upgrade.j
 import { checkVerbArgs, CliVerbSchema } from './surface/cli-args.js';
 import { executeVertragstest, VertragstestAufrufFehler } from './surface/vertragstest-verb.js';
 import { executeTypbindung, TypbindungAufrufFehler } from './surface/typbindung-verb.js';
+import { executeServiceVerb, ServiceVerbError, ServiceVerbSchema } from './surface/service-verbs.js';
 
 const USAGE = `graphcode — governed graph substrate (MCP-stdio)
 
@@ -72,6 +73,13 @@ Usage:
                     binden (CR-GC-1026), Ziel tests/typbindung/bindungen.ts;
                     npm run type-check meldet jede Abweichung. Altlast in
                     altlast.json daneben. Exit 2: Aufruf.
+  graphcode merge|reseed|audit-trail|audit-stats [<json>]
+                    Service-Operationen (CR-GC-1058): rufen den Handler des
+                    laufenden Hosts. <json> = die Eingabe des Werkzeugs
+                    (graph_merge, graph_reseed, audit_trail, audit_stats),
+                    fehlt sie: {}. Ergebnis als JSON auf stdout. Läuft kein
+                    Host: Meldung, Exit 1. Beispiel:
+                    graphcode merge '{"log":"<branch>/.graphcode/audit.jsonl","sinceVersion":12}'
   graphcode rewind <ref> [--force] [--snapshot <pfad>]
                     Recall the graph state committed at <ref> (CR-GC-311).
                     Reads the snapshot from git object storage — the working
@@ -270,6 +278,27 @@ async function main(): Promise<void> {
           process.exit(1);
         }
         throw err;
+      }
+    }
+    case 'merge':
+    case 'reseed':
+    case 'audit-trail':
+    case 'audit-stats': {
+      // Service-Operationen (CR-GC-1058): derselbe Handler wie im Register, ueber den laufenden Host.
+      try {
+        const result = await executeServiceVerb({
+          repoRoot: process.cwd(),
+          verb: ServiceVerbSchema.parse(verb),
+          input: process.argv[3],
+        });
+        // Ergebnis ist die Ausgabe: stdout, wie `status`; kein JSON-RPC-Transport laeuft hier.
+        process.stdout.write(`${JSON.stringify(result)}\n`);
+        process.exitCode = 0;
+        return;
+      } catch (err) {
+        if (!(err instanceof ServiceVerbError)) throw err;
+        process.stderr.write(`graphcode ${command}: ${err.message}\n`);
+        process.exit(1);
       }
     }
     case 'status': {

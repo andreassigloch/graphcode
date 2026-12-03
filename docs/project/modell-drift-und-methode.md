@@ -23,7 +23,7 @@ Das Gate prüft die Grammatik, die RC-Regeln prüfen, ob eine `realRef` existier
 | eine Kette mit mehreren Auslösern | repo-lifecycle: 5 Abläufe, 4 Auslöser |
 | `sync` geraten oder fehlend | 43 Flüsse ohne Wert, 6 als `async`, auf die gewartet wird |
 | `realRef` auf einem Wrapper | `harness.importGraph` statt `importOntologyGraph`; FUNC-check-code-conformance zeigte auf `conformanceViolations` |
-| Einstieg ohne FUNC | graph_generate, graph_merge, die npm-Spuren |
+| Einstieg ohne FUNC | graph_generate, `graphcode merge`, die npm-Spuren |
 | Eigenschaft als Kette modelliert | modelfree-gate, interface-escalation |
 | Anforderung verspricht mehr als ihr Test prüft | 10 REQ-Paare (CR-GC-838) |
 | ein Fluss mit mehreren Übergabestellen | FLOW-mutate-answer: drei Aufrufer, dreigeteilt |

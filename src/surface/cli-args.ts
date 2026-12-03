@@ -25,6 +25,10 @@ export const CliVerbSchema = z.enum([
   'skills',
   'vertragstest',
   'typbindung',
+  'merge',
+  'reseed',
+  'audit-trail',
+  'audit-stats',
 ]);
 export type CliVerb = z.infer<typeof CliVerbSchema>;
 
@@ -50,6 +54,11 @@ const VERBS: Readonly<Record<CliVerb, VerbArgs>> = {
   skills: { positionals: 1 },
   vertragstest: { valueFlags: ['--ziel'], positionals: Infinity },
   typbindung: { valueFlags: ['--ziel'], positionals: 0 },
+  // Service-Operationen (CR-GC-1058): ein Positionsargument, die Eingabe des Werkzeugs als JSON.
+  merge: { positionals: 1 },
+  reseed: { positionals: 1 },
+  'audit-trail': { positionals: 1 },
+  'audit-stats': { positionals: 1 },
 };
 
 export type ArgsVerdict = { kind: 'run' } | { kind: 'help' } | { kind: 'error'; message: string };

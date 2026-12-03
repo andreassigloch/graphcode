@@ -28,12 +28,12 @@ describe('TEST-skill-import-code-recovery (CR-GC-941)', () => {
     expect(recovery).not.toMatch(/Host stoppen/);
   });
 
-  it('die Wiederherstellung ruft graph_reseed mit dem Backup-Pfad und danach graph_export', () => {
-    expect(recovery).toMatch(/graph_reseed\(\{ path: "\.graphcode\/backup\/graph-<ts>\.json" \}\)/);
+  it('die Wiederherstellung ruft das Verb reseed mit dem Backup-Pfad und danach graph_export', () => {
+    expect(recovery).toMatch(/graphcode reseed '\{"path":"\.graphcode\/backup\/graph-<ts>\.json"\}'/);
     expect(recovery).toMatch(/graph_export/);
   });
 
-  it('die Skill-Version steht auf 5', () => {
-    expect(skill).toMatch(/^version: 5$/m);
+  it('die Skill-Version steht auf 6', () => {
+    expect(skill).toMatch(/^version: 6$/m);
   });
 });

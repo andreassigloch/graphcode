@@ -8,7 +8,7 @@
  * leaves a marker the hook reads without touching Kuzu:
  *   - mutate() persists a model delta            → setExportPending()   (snapshot stale)
  *   - graph_export writes the committed snapshot  → clearExportPending() (snapshot fresh)
- *   - graph_reseed re-syncs store ← snapshot      → clearExportPending() (back in sync)
+ *   - graphcode reseed (tool graph_reseed) re-syncs store ← snapshot      → clearExportPending() (back in sync)
  * The pre-commit hook blocks while the marker is present, so no commit can carry a
  * snapshot that lags the live model — REQ-graph-snapshot-per-commit ("each commit a
  * graph state that fits the code"). Recall is the inverse: `git checkout <sha>` +

@@ -2,9 +2,9 @@
 // retro-kpi — post-project KPI evaluator (CR-GC-212).
 //
 // Computes the 6 standard KPIs (docs/messung/kennzahlen.md) from a session-data JSON the agent
-// assembles during the retro: graph-vs-grep tool usage (transcript), audit_stats
+// assembles during the retro: graph-vs-grep tool usage (transcript), graphcode audit-stats
 // (applied/rejected), findings (graph_readiness stages) start→end, git net-LOC, plan conformance,
-// and R-19/R-20 binding coverage at close. The agent reads audit_* / graph_readiness
+// and R-19/R-20 binding coverage at close. The agent reads `graphcode audit-*` / graph_readiness
 // over MCP (no 2nd DB handle here — this runner only reads the JSON + git).
 //
 // Logic (computeKpis / renderKpiTable) is exported + unit-tested; the main block
@@ -435,7 +435,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
   if (!existsSync(path)) {
     console.error(
       `retro-kpi: no session file at ${path}.\n` +
-        'Assemble it during the retro (se-retro): toolUsage (transcript), audit (audit_stats), ' +
+        'Assemble it during the retro (se-retro): toolUsage (transcript), audit (graphcode audit-stats), ' +
         'findings {start,end} (graph_readiness: sum of stages[].findings), git {netLoc,tokens}, plan {dependsOnViolations}, binding {coveragePct}.',
     );
     process.exit(1);

@@ -106,12 +106,12 @@ describe('TEST-snapshot-drift: Start meldet einen neueren Snapshot (CR-GC-931)',
     return { err, count };
   }
 
-  it('(a) Snapshot nach dem Export geaendert: Start meldet es, nennt graph_reseed, Store bleibt', async () => {
+  it('(a) Snapshot nach dem Export geaendert: Start meldet es, nennt graphcode reseed, Store bleibt', async () => {
     await seededStore();
     changeSnapshot();
     const { err, count } = await start();
     expect(err).toContain(NOTICE);
-    expect(err).toContain('graph_reseed');
+    expect(err).toContain('graphcode reseed');
     expect(err).not.toContain('store rebuilt');
     expect(count).toBe(nodes);
     // Die Meldung wiederholt sich, solange der Snapshot abweicht, und aendert nichts.

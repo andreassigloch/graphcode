@@ -37,6 +37,7 @@ import { LiveFeed } from './live-feed.js';
 import { loadGraphcodeConfig } from '../kernel/config.js';
 import type { LiveUpdateEvent } from './emit.js';
 import { readPackageVersion } from '../kernel/package-version.js';
+import { CLI_ONLY_TOOLS } from './service-verbs.js';
 
 // Der Handshake nennt dieselbe Zahl wie Lock-Stempel und `status` — ein Leser für alle (CR-GC-376).
 export { readPackageVersion };
@@ -81,6 +82,8 @@ export function serializeToolResult(result: unknown): string {
 export function bindRegistryToMcpServer(registry: MCPToolRegistry): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
   for (const tool of Object.values(registry)) {
+    // CR-GC-1058: die Service-Operationen bleiben im Register (Host-Socket, Verben), aber nicht in tools/list.
+    if (CLI_ONLY_TOOLS.has(tool.name)) continue;
     server.registerTool(
       tool.name,
       { description: tool.description, inputSchema: strengesSchema(tool) },

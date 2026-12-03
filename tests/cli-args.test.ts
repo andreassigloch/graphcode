@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { checkVerbArgs, CliVerbSchema } from '../src/surface/cli-args.js';
 
 describe('checkVerbArgs: je Verb nur die Argumente, die es kennt (CR-GC-886)', () => {
-  it.each(['mcp', 'host', 'status', 'init', 'remove', 'upgrade', 'import-code', 'rewind', 'skills'])(
+  it.each(['mcp', 'host', 'status', 'init', 'remove', 'upgrade', 'import-code', 'rewind', 'skills', 'merge', 'reseed', 'audit-trail', 'audit-stats'])(
     '%s --help und -h sind Hilfe, nie Ausfuehrung',
     (verb) => {
       expect(checkVerbArgs(CliVerbSchema.parse(verb), ['--help'])).toEqual({ kind: 'help' });
@@ -34,6 +34,8 @@ describe('checkVerbArgs: je Verb nur die Argumente, die es kennt (CR-GC-886)', (
       ['import-code', ['src']],
       ['import-code', []],
       ['skills', ['sync']],
+      ['merge', ['{"log":"a.jsonl","sinceVersion":1}']],
+      ['audit-stats', []],
     ] as const) {
       expect(checkVerbArgs(verb, [...args]), `${verb} ${args.join(' ')}`).toEqual({ kind: 'run' });
     }
@@ -49,6 +51,8 @@ describe('checkVerbArgs: je Verb nur die Argumente, die es kennt (CR-GC-886)', (
     expect(checkVerbArgs('init', ['foo'])).toMatchObject({ kind: 'error' });
     expect(checkVerbArgs('upgrade', ['0.36.0'])).toMatchObject({ kind: 'error' });
     expect(checkVerbArgs('status', ['x'])).toMatchObject({ kind: 'error' });
+    expect(checkVerbArgs('reseed', ['{}', '{}'])).toMatchObject({ kind: 'error' });
+    expect(checkVerbArgs('audit-trail', ['--limit'])).toMatchObject({ kind: 'error' });
   });
 
   it('ein Flag ohne seinen Wert bricht ab', () => {

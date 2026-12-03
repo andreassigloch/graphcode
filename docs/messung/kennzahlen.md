@@ -22,7 +22,7 @@ Jede Größe beantwortet eine Frage des Nutzers. Der Verlauf kommt aus einer von
 |---|---|---|
 | Git-Historie | `docs/graph/*.graph.json`; `graph_readiness({verlauf: n})` rechnet jeden committeten Stand mit denselben Funktionen wie der Live-Stand (CR-GC-946) | jeder Commit, der den Graphen änderte |
 | Zeile je CR | `docs/messung/testauswahl.jsonl`, geschrieben von `npm run schlupf:ci` aus den CI-Läufen auf master (CR-GC-718, CR-GC-947, CR-GC-1047) | jeder CR, dessen Commit einen CI-Lauf mit beiden Berichten hat |
-| `audit_stats` | MCP-Werkzeug; Parameter `since` begrenzt das Fenster (CR-GC-943) | das Audit-Protokoll des Repos |
+| `graphcode audit-stats` | CLI-Verb; Eingabe `{"since":…}` begrenzt das Fenster (CR-GC-943) | das Audit-Protokoll des Repos |
 | `.graphcode/cr-messung.jsonl` | lokal, nicht im Git; der Hook `post-commit` schreibt eine Zeile je CR und Sitzung | jeder CR, der auf dieser Maschine geschlossen wurde |
 
 Jede Größe hat genau eine dieser Quellen.
@@ -111,9 +111,9 @@ Jede Größe hat genau eine dieser Quellen.
 
 - **Frage:** Helfen Regeln und Skills?
 - **Definition:** Abgelehnte Züge ÷ alle Züge, getrennt je Regel (`byRule`) und je Skill (`bySkill`). Das Feuerbild nennt je Regel `evaluatedIn` (Züge, in denen die Regel lief) und `firedIn` (Züge mit einem Fund). Die Lesart steht unten.
-- **Rechenstelle:** `audit_stats` (CR-GC-943).
+- **Rechenstelle:** `graphcode audit-stats` (CR-GC-943).
 - **Wer handelt:** Der Autor der Regel (contracts) oder der Autor des Skills, je nach Bild.
-- **Verlauf:** `audit_stats` mit `since`.
+- **Verlauf:** `graphcode audit-stats` mit `since`.
 
 **Was die Ablehnungsquote sagt.** Sie misst die Güte von Regeln und Skills, nicht die des Modells. Für beide
 gilt dieselbe Lesart, und nur die getrennte Zahl trägt sie:
@@ -125,12 +125,12 @@ gilt dieselbe Lesart, und nur die getrennte Zahl trägt sie:
 | Die Quote eines Skills fällt im Verlauf | der Skill wird besser | — |
 | Keine Ablehnung, die Warnungen steigen | die Regeln sind zu weich | Autor der Regel |
 
-Die Gesamtquote ohne Trennung (2026-11-15: 32 von 369 Zügen) trägt keine dieser Aussagen. `audit_stats` liefert
+Die Gesamtquote ohne Trennung (2026-11-15: 32 von 369 Zügen) trägt keine dieser Aussagen. `graphcode audit-stats` liefert
 beide Zahlen: je Regel unter `byRule`, je Skill unter `bySkill` (CR-GC-943). Den Skill nennt der Schreiber als
 Parameter `skill` von `graph_mutate`; die Angabe ist keine Messung. Ein Zug ohne Parameter steht unter
 `skill: null` und heißt „nicht erfasst", nicht „kein Skill". Das gilt für jeden Zug vor dem 2026-11-15.
 
-**Was das Feuerbild einer Regel sagt.** `audit_stats` nennt je Regel zwei Zahlen: `evaluatedIn`, die Zahl der
+**Was das Feuerbild einer Regel sagt.** `graphcode audit-stats` nennt je Regel zwei Zahlen: `evaluatedIn`, die Zahl der
 Züge, in denen die Regel lief, und `firedIn`, die Zahl der Züge, in denen sie einen Fund hatte. Mit `since`
 ergibt das den Verlauf. Die Messung urteilt nicht; die Lesart steht hier:
 
@@ -177,7 +177,7 @@ ist Größe 11, die Grenzmenge Größe 8, `graph_impact` bei Löschung Größe 1
 
 | KPI | Definition | Quelle | Kriterium |
 |---|---|---|---|
-| **2 Werkzeugnutzung** | Zahl der Aufrufe `graph_mutate` / `graph_impact` / `graph_expand` / `rules_evaluate` | `audit_trail`, Protokoll | — (Profil) |
+| **2 Werkzeugnutzung** | Zahl der Aufrufe `graph_mutate` / `graph_impact` / `graph_expand` / `rules_evaluate` | `graphcode audit-trail`, Protokoll | — (Profil) |
 | **3 Tokens je Netto-LOC** | Tokens ÷ (eingefügt − gelöscht) | Protokoll + `git diff` | ↓ |
 | **4 Plantreue** | Zahl der CRs, die ihre `depends-on`-Reihenfolge verletzen | Graph + CR-Daten (`deriveImplPlan`, CR-GC-209) | **0** |
 | **6 Bindung (Knoten)** | R-19 / R-20 (`testRefs` / `realRef`) zum Abschluss | `rules_evaluate` | **100 %** (T-V4: Bindungsquote) |

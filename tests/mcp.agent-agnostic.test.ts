@@ -35,6 +35,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { buildMcpServer } from '../src/surface/mcp-server.js';
+import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { alsFormatE } from './helpers/format-e.js';
 
@@ -115,8 +116,6 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
 
     // And it is the full bound registry (anchors the surface, not just "two equal empties").
     expect(claudeTools).toEqual([
-      'audit_stats',
-      'audit_trail',
       'graph_authoring_guide',
       'graph_context',
       'graph_elements',
@@ -127,11 +126,9 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
       'graph_get_node',
       'graph_help',
       'graph_impact',
-      'graph_merge',
       'graph_metrics',
       'graph_mutate',
       'graph_readiness',
-      'graph_reseed',
       'graph_suggest',
       'graph_test_ingest',
       'graph_test_report',
@@ -139,6 +136,10 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
       'rules_evaluate',
       'rules_get_violations',
     ]);
+    // CR-GC-1058: vier Service-Operationen sind CLI-Verben, nicht Teil der Liste, die ein Agent sieht.
+    for (const name of ['graph_merge', 'graph_reseed', 'audit_trail', 'audit_stats']) {
+      expect(claudeTools).not.toContain(name);
+    }
   });
 
   it('(b1) a valid mutation passes the gate identically for either agent (REQ-agent-agnostic)', async () => {
@@ -198,7 +199,8 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
   // CR-GC-686: what the agent READS in tools/list decides which tool it reaches for.
   it('(c) the write texts point at the right tool: graph_merge = branch replay, formatE leads with its sections', async () => {
     const tools = (await claudeCode.listTools()).tools;
-    const merge = tools.find((t) => t.name === 'graph_merge')!;
+    // graph_merge steht nicht mehr in tools/list (CR-GC-1058); sein Text steht im Register, das der Host dem Verb liefert.
+    const merge = bindToolsToHarness(harness).graph_merge;
     // graph_merge replays a branch's command log — it is NOT the node merge.
     expect(merge.description).toMatch(/replay/i);
     expect(merge.description).toContain('sinceVersion');
@@ -231,10 +233,10 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
 
   // CR-GC-722: ein Client ohne Nachlade-Mechanik (OpenCode) traegt die ganze Liste in JEDER
   // Anfrage. Die Schranke ist eine Sperrklinke — sie darf nur sinken. Vor der Kuerzung mass
-  // dieselbe Zaehlung 32.029 Zeichen, die Schranke haette also gefeuert.
+  // dieselbe Zaehlung 32.029 Zeichen, die Schranke haette also gefeuert. CR-GC-1058: ohne die vier Verben 23.544.
   it('(d) the tools/list payload stays under its budget (ratchet, may only shrink)', async () => {
     const tools = (await openCode.listTools()).tools;
     const zeichen = tools.reduce((summe, t) => summe + JSON.stringify(t).length, 0);
-    expect(zeichen).toBeLessThanOrEqual(28_300);
+    expect(zeichen).toBeLessThanOrEqual(23_600);
   });
 });
