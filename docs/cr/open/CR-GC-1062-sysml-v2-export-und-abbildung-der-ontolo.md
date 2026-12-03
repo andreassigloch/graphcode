@@ -39,6 +39,7 @@ Kunden und Werkzeuge im Systems Engineering erwarten SysML v2. graphcode soll ei
 | E1: Wie bilden sich SysML-Ports auf die Ontologie ab? | Ein FLOW mit seinem SCHEMA **ist** ein Paar konjugierter Ports derselben Port-Definition, verbunden über eine Connection. Quelle und Ziel des FLOW sind das linke und das rechte Ende, also `out` und `in`. Export erzeugt die Ports aus den beiden Enden; Import macht aus Port-Paar plus Connection einen FLOW mit SCHEMA. Rein deterministisch. | Autor 2026-12-03. Vorteil der Ontologie: Beide Enden sprechen per Konstruktion denselben Vertrag; in SysML muss die Kompatibilität erst geprüft werden. |
 | E2: Port an mehreren Connections | Wird zu mehreren FLOW mit demselben SCHEMA. | Folgt aus E1 und IO-02 (ein Erzeuger je FLOW). |
 | E3: Port ohne Connection | Hat kein Gegenstück; beim Import ein Befund, kein Element. | Ein FLOW hat immer zwei Enden. Frage der Modellreife, kein Verlust. |
+| E5: Einheiten eines PARAM | SI-Einheiten mit Größenart nach ISQ (ISO/IEC 80000), wie die Bibliotheken von SysML v2. Ersetzt den UCUM-Code aus der Festlegung zu CR-SM-419 vom 2026-11-22. Folgt in CR-SM-419 (sigloch-modules) und in den Skills `se:author-req`, `se-conops`, `se-bau` (CR-GC-997). | Autor 2026-12-03: noch nichts gebaut, es muss ein akzeptierter Standard sein. SI allein unterscheidet Drehmoment und Energie nicht, erst die Größenart aus ISQ; die Übersetzungstabelle zu SysML entfällt. |
 | E4: Physische Teile und Schnittstellen | MOD mit `realRef` auf CAD (CR-228); SCHEMA ohne `symbol` als Vertragsdatei der physischen oder elektrischen Schnittstelle (CR-SM-443). Einheiten stehen in der Vertragsdatei. | Liegt in contracts 14.0.0 schon vor. |
 
 ## Gegenrichtung (bewertet, nicht Umfang)
@@ -85,7 +86,7 @@ Gleicher Kern: benannter Wert mit Einschränkung, genau eine Definition, Verweis
 | `[limit ≤ 100]` im REQ-Satz | Attribut der Anforderung + `require constraint { limit <= 100 }` | deterministisch, die Klammer ist feste Syntax |
 | `[U_supply = 24 V (21.6 … 26.4 V)]` | Attribut mit Wert + Constraint als Bereich | deterministisch |
 | Verweis `[limit]` | Feature-Referenz | 1:1 |
-| Einheit als UCUM-Code | Einheit aus der SI-Bibliothek, Wertetyp aus ISQ | Übersetzungstabelle UCUM → SI |
+| Einheit (bisher UCUM-Code, nach E5 SI mit ISQ-Größenart) | Einheit aus der SI-Bibliothek, Wertetyp aus ISQ | nach E5 1:1, keine Übersetzungstabelle |
 | Quelle der Einschränkung: Zod-Schema | Quelle: das Modell | Export liest einfache Zod-Grenzen (min, max, enum, literal) |
 | Herkunft Invariante | Bindung mit `=` (fest) | ja |
 | Herkunft Start-Konfiguration, Laufzeit-Parameter | `default` (überschreibbar) | nur grob; Laufzeit mit Historie fehlt in SysML |
