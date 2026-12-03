@@ -528,7 +528,8 @@
       "id": "CR-GC-1063",
       "type": "CR",
       "name": "CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien)",
-      "description": "docs/cr/open/CR-GC-1063-cr-gc-1060-schritt-3c-tests-teil-1-von-r.md"
+      "description": "docs/cr/done/CR-GC-1063-cr-gc-1060-schritt-3c-tests-teil-1-von-r.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1064",
@@ -42849,5 +42850,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1755
+  "graphVersion": 1756
 }

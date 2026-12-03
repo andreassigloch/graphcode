@@ -31,3 +31,12 @@ Nur die genannten Dateien. Beide Werkzeuge leben bis CR-GC-1065; jeder Teil blei
 ## Entscheidungen
 
 keine
+
+## Ergebnis
+
+- Commit cbdfde87 (Lane ITEM-2026-1841). Ganze Suite über `aise integrate` grün.
+- 13 Aufrufe umgestellt, keine Erwartung geändert, keine Assertion entfallen. Je Datei mit Aufruf eine
+  Mutationsprobe rot gesehen.
+- Stehen geblieben: `tests/evaluation.rule-catalog.test.ts` prüft die Beschreibung von `rules_evaluate` selbst.
+  Geht an CR-GC-1065.
+- Abweichung: `scripts/model-test-set.json` (Messung) ist mit im Commit.
