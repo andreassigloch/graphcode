@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 673 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 673 CR · 659 done · 1 open.
+Total: 673 CR · 660 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -288,7 +288,7 @@ Total: 673 CR · 659 done · 1 open.
 | `CR-GC-1063` | done | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) |
 | `CR-GC-1064` | done | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
 | `CR-GC-1065` | n/a | CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410 |
-| `CR-GC-1066` | n/a | Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024) |
+| `CR-GC-1066` | done | Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024) |
 | `CR-GC-1067` | n/a | 52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell |
 | `CR-GC-1068` | done | Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt |
 | `CR-GC-1069` | done | se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen |

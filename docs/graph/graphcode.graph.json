@@ -548,7 +548,8 @@
       "id": "CR-GC-1066",
       "type": "CR",
       "name": "Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024)",
-      "description": "docs/cr/open/CR-GC-1066-schutz-des-vertragsinhalts-hash-je-gebun.md"
+      "description": "docs/cr/done/CR-GC-1066-schutz-des-vertragsinhalts-hash-je-gebun.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1067",
@@ -42860,5 +42861,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1761
+  "graphVersion": 1762
 }
