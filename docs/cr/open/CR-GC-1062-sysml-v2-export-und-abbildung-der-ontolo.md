@@ -1,4 +1,4 @@
-# CR-GC-1062: SysML-v2-Export und Abbildung der Ontologie (nur Schreiben)
+# CR-GC-1062: SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie
 
 **Typ:** Konzept mit Prototyp
 **Erstellt:** 2026-12-03
@@ -9,7 +9,8 @@
 ## Ausgangslage
 
 Kunden und Werkzeuge im Systems Engineering erwarten SysML v2. graphcode soll ein Modell als SysML-v2-Textnotation
-**schreiben** können. Ein Import ist nicht Teil dieses CR; die Gegenrichtung ist unten nur bewertet.
+**schreiben** und lesen können. Zuerst stand nur der Export im Umfang; mit den Entscheidungen E6–E9 vom 2026-12-03 kommt der
+Import dazu.
 
 ## Prototyp (Laufbeweis 2026-12-03)
 
@@ -41,8 +42,13 @@ Kunden und Werkzeuge im Systems Engineering erwarten SysML v2. graphcode soll ei
 | E3: Port ohne Connection | Hat kein Gegenstück; beim Import ein Befund, kein Element. | Ein FLOW hat immer zwei Enden. Frage der Modellreife, kein Verlust. |
 | E5: Einheiten eines PARAM | SI-Einheiten mit Größenart nach ISQ (ISO/IEC 80000), wie die Bibliotheken von SysML v2. Ersetzt den UCUM-Code aus der Festlegung zu CR-SM-419 vom 2026-11-22. Folgt in CR-SM-419 (sigloch-modules) und in den Skills `se:author-req`, `se-conops`, `se-bau` (CR-GC-997). | Autor 2026-12-03: noch nichts gebaut, es muss ein akzeptierter Standard sein. SI allein unterscheidet Drehmoment und Energie nicht, erst die Größenart aus ISQ; die Übersetzungstabelle zu SysML entfällt. |
 | E4: Physische Teile und Schnittstellen | MOD mit `realRef` auf CAD (CR-228); SCHEMA ohne `symbol` als Vertragsdatei der physischen oder elektrischen Schnittstelle (CR-SM-443). Einheiten stehen in der Vertragsdatei. | Liegt in contracts 14.0.0 schon vor. |
+| E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi als Zod-Enum in einem SCHEMA mit Markierung, Übergangstabelle als Zod-Vertrag, Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. |
+| E7: Use Case unter Use Case | Muster `UC compose UC` kommt in contracts (Bump), damit `include` und Sub-Use-Cases sich darstellen lassen. Keine Pflicht, es zu nutzen. | Autor 2026-12-03: war früher schon aktiv; „wir müssen es nur darstellen können“. |
+| E8: Varianten | Der Import übernimmt das 150-%-Modell vollständig. Variationspunkte, Varianten und Konfigurationsparameter bleiben als Daten (Markierung, Attribut) am Element; gefiltert wird per Abfrage. Konfigurationsmanagement als Funktion ist nicht Teil dieses CR und bleibt offen. Export schreibt die Markierungen als `variation`/`variant` zurück. | Autor 2026-12-03: „klassisches Config-Management, mit Absicht noch nicht gebaut“. |
+| E9: Spezialisierung | Der Import löst Spezialisierung und Redefinition auf: jedes Element trägt die geerbten Merkmale direkt; die Herkunft (`:>` Quelle) bleibt als Markierung, damit der Export sie wiederherstellt. | Vorschlag 2026-12-03, vom Autor im selben Zug bestätigt. |
+| E10: Ort des Konverters | Eigenes kleines Modul (Paket), abhängig nur von `@sigloch/contracts`, eigene Version und Tests. graphcode ruft es über ein Verb (`render sysml`, `import-sysml`). | Autor 2026-12-03, auf Vorschlag. Linie „Module als universelle kleine Tools“ (15.11.). |
 
-## Gegenrichtung (bewertet, nicht Umfang)
+## Gegenrichtung (Import, Umfang seit E6–E10)
 
 Abbildbar ohne Ausbau: Teile (auch physisch), Ports/Connections/Interfaces (E1), Aktionen und ihre Zerlegung, Item-Flüsse,
 Use Cases mit Akteuren, Anforderungen mit Zerlegung, satisfy/verify/allocate.
@@ -57,7 +63,7 @@ Ohne Gegenstück in contracts 14.0.0 (Ausbau nur über contracts, kein Adapter):
 5. **Varianten** — `variation`/`variant`.
 6. **Use-Case-Beziehungen** — `include`/`extend` (kein Muster UC→UC).
 
-### Nachmodellieren mit vorhandenen Mitteln (Prüfung 2026-12-03, Vorschlag, nicht entschieden)
+### Nachmodellieren mit vorhandenen Mitteln (Prüfung 2026-12-03; verbindlich mit E6–E9)
 
 Die meisten Lücken sind keine fehlenden Typen, sondern Konventionen auf vorhandenen Mustern (Struktur vor Properties):
 
@@ -102,7 +108,7 @@ Nur in SysML, fehlt bei PARAM:
 
 Nur bei PARAM, fehlt in SysML: die fünf Herkunftsklassen und der Prüfort, also die Verbindung zur Umsetzung.
 
-### Zustände: Datenzustand und Betriebsmodus (Prüfung 2026-12-03, Vorschlag, nicht entschieden)
+### Zustände: Datenzustand und Betriebsmodus (entschieden als E6)
 
 Zwei Arten von Zustand, die nicht verwechselt werden dürfen:
 
@@ -141,16 +147,29 @@ Mit der Tabelle als Daten laufen die klassischen Prüfungen deterministisch:
 Export: Tabelle → `state def` mit `transition first … accept … if … then …`, deterministisch. Ansicht: die Zustands-View von
 graph-view-edit könnte die Modi als obere Ebene zeigen, die Datenzustände darunter.
 
-## Umfang (wenn gebaut)
+## Umfang
 
-1. Verb `graphcode render sysml` neben `srs`, Ausgabe `docs/views/<name>.sysml`, deterministisch.
-2. Abbildung nach Tabelle und E1–E4; `kinds` und `sync` als Metadaten.
-3. Test: Export des eigenen Modells und eines Beispielgraphen, geprüft mit einem SysML-v2-Validator in der CI.
+Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
+
+1. **Modul anlegen** (E10): Paket mit Export und Import, abhängig nur von contracts. Verben in graphcode: `render sysml`
+   (Ausgabe `docs/views/<name>.sysml`) und `import-sysml <datei>` (durchs Gate, Merge, nie Reseed).
+2. **Export** nach Tabelle „Abbildung beim Export“ und E1–E9; `kinds`, `sync`, Varianten- und Spezialisierungs-Markierungen als
+   Metadaten. Modus-Automaten (E6) als `state def`.
+3. **Import** nach Abschnitt „Gegenrichtung“: Port-Paar + Connection → FLOW + SCHEMA (E1–E3), Teile → MOD (E4), Zustände
+   → Konvention E6, `include` → `UC compose UC` (E7), 150-%-Modell mit Markierungen (E8), Spezialisierung aufgelöst (E9).
+   Was keine Regel hat, wird Befund, nie stillschweigend verworfen.
+4. **contracts** (sigloch-modules): Muster `UC compose UC` (E7), Markierungen für Modus-Automat, Variante und
+   Spezialisierungs-Herkunft, Regeln aus E6. SI mit ISQ (E5).
+5. **Tests:** Rundreise graphcode → SysML → graphcode = Identität am eigenen Modell und am Beispielgraphen; Import der
+   Beispielmodelle aus dem Korpus ohne Absturz, jeder nicht abbildbare Teil als Befund; jede Ausgabe ohne Befund im Validator.
 
 ## Offen
 
-- Validator für die CI: `sysml-validate` (Lizenz „siehe LICENSE“, vor Einsatz prüfen) oder die OMG-Pilot-Implementierung.
-  SysIDE braucht eine Lizenz.
+- Validator für die CI: `sysml-validate` (npm, im Prototyp benutzt; Lizenz „siehe LICENSE“, vor Einsatz prüfen) oder die
+  OMG-Pilot-Implementierung. SysIDE braucht eine Lizenz und scheidet aus.
+- Testkorpus für den Import: noch nicht beschafft. Kandidat: die Beispielmodelle des offiziellen SysML-v2-Release (OMG,
+  GitHub `Systems-Modeling`). Lizenz prüfen, als Fixture ins Modul.
+- Name und Repo des Moduls (E10): eigenes Repo oder Paket in sigloch-modules.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
 - E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
 - E5 nachziehen in graphcode: Skills `se:author-req` (Absatz zu Quelle, Zod-Schema und UCUM), `se-conops` (Prüfliste) und
