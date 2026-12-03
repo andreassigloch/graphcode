@@ -274,6 +274,9 @@
 | `CR-GC-108` | relation | `MS-1-specification` |
 | `CR-GC-108` | relation | `REQ-benchmark-harness` |
 | `CR-GC-108` | relation | `REQ-quality-metric` |
+| `CR-GC-1083` | relation | `FUNC-author-req` |
+| `CR-GC-1083` | relation | `FUNC-se-bau` |
+| `CR-GC-1083` | relation | `FUNC-se-conops` |
 | `CR-GC-109` | relation | `FUNC-emit-trajectory` |
 | `CR-GC-109` | relation | `FUNC-emit-update-event` |
 | `CR-GC-109` | relation | `MS-4-mvp2` |

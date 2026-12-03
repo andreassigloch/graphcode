@@ -253,6 +253,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1075` | n/a | Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde | `MOD-agent-surface` · `MOD-surface` |
 | `CR-GC-1076` | n/a | SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie | `MOD-projections` |
 | `CR-GC-108` | done | Test-Konzept im Graph + Benchmark-REQ | `MOD-projections` · `REQ-benchmark-harness` · `REQ-quality-metric` |
+| `CR-GC-1083` | n/a | Skills: Einheit als SI mit ISQ-Größenart statt UCUM | `FUNC-author-req` · `FUNC-se-bau` · `FUNC-se-conops` |
 | `CR-GC-109` | done | Live-Event + View-Contract → contracts | `FUNC-emit-trajectory` · `FUNC-emit-update-event` · `REQ-live-event-in-contracts` · `REQ-versioned-broadcast` |
 | `CR-GC-110` | done | views.ts → graph-api-core; BQ-Fork retiren | `MOD-projections` · `REQ-shared-views-no-fork` |
 | `CR-GC-111` | done | MCP-stdio-Server + bin (graphcode mcp) | `FUNC-serve-stdio` · `MOD-surface` · `REQ-mcp-gate-symmetry` · `REQ-mcp-tool-registry` · `REQ-single-transport` |

@@ -182,7 +182,7 @@ Der Store ist nach einem Abbruch nicht lesbar oder beschaedigt. Keine Wirkkette 
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|
-| `TEST-store-recovery` | tests/store-recovery.test.ts | passed | 2026-12-01 |
+| `TEST-store-recovery` | tests/store-recovery.test.ts | passed | 2026-12-03 |
 
 ### 9. Risiko Auswertung ohne Verantwortlichen (`REQ-risk-audit-evaluation-unowned`)
 
@@ -277,7 +277,7 @@ Die Testauswahl laesst einen roten Test aus. Ein Fehler erreicht den Commit.
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|
-| `TEST-test-schlupf` | tests/test-schlupf.test.ts | passed | 2026-12-01 |
+| `TEST-test-schlupf` | tests/test-schlupf.test.ts | passed | 2026-12-03 |
 
 ### 14. Risiko Export scheitert still (`REQ-risk-auto-export-fails-silently`)
 
@@ -353,7 +353,7 @@ Ein abgebrochenes Wiederherstellen hinterlaesst einen teilweise gefuellten Store
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|
-| `TEST-export-graph-guard` | tests/export-graph-guard.test.ts | passed | 2026-12-01 |
+| `TEST-export-graph-guard` | tests/export-graph-guard.test.ts | passed | 2026-12-03 |
 
 ### 18. Risiko Regelauswertung faellt im Gate aus (`REQ-risk-gate-rule-eval-fails`)
 

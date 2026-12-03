@@ -15907,7 +15907,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "9e06f0a86c39a2d2",
+      "hash": "604e17482f7137cc",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -15915,6 +15915,7 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16731,7 +16732,7 @@
       ]
     },
     "tests/skill-wortlaut-angleich.test.ts": {
-      "hash": "b99be44856a2c74e",
+      "hash": "fdcb442acbf470b6",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",

@@ -19,7 +19,7 @@
 | `REQ-audit-eintrag-code-stand` | ✓ | ✓ passed | `TEST-audit-code-state` |
 | `REQ-audit-trail` | ✓ | ✓ passed | `TEST-audit-code-state` · `TEST-audit-retention` · `TEST-audit-rules-passed` · `TEST-audit-trail-projection` · `TEST-mcp-stdio-server` · `TEST-operations-log` · `TEST-testreport` |
 | `REQ-audit-trail-liefert-zuege` | ✓ | ✓ passed | `TEST-audit-trail-projection` |
-| `REQ-auswahl-folgt-ladung` | ✓ | ⚠ nie gelaufen | `TEST-selection-measured-loads` |
+| `REQ-auswahl-folgt-ladung` | ✓ | ✓ passed | `TEST-selection-measured-loads` |
 | `REQ-author-actor-kein-eigenes-teil` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
 | `REQ-author-req-eine-uid-je-testdatei` | ✓ | ✓ passed | `TEST-skill-faq-ergaenzung` |
 | `REQ-author-uc-name-nennt-beduerfnis` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
@@ -27,8 +27,8 @@
 | `REQ-auto-export-nach-zug` | ✓ | ✓ passed | `TEST-auto-export` |
 | `REQ-auto-persist-merge` | ✓ | ✓ passed | `TEST-merge` · `TEST-occ` |
 | `REQ-batch-seed-performance` | ✓ | ✓ passed | `TEST-batch-seed` |
-| `REQ-bau-nimmt-nichts-an` | ✓ | ✓ passed | `TEST-skill-bau` |
-| `REQ-bau-vertragstest-erzeugen` | ✓ | ✓ passed | `TEST-skill-bau` |
+| `REQ-bau-nimmt-nichts-an` | ✓ | ✗ failed | `TEST-skill-bau` |
+| `REQ-bau-vertragstest-erzeugen` | ✓ | ✗ failed | `TEST-skill-bau` |
 | `REQ-benchmark-harness` | ✓ | ⚠ nie gelaufen | `TEST-token-efficiency` |
 | `REQ-bericht-ist-kein-urteil` | ✓ | ✓ passed | `TEST-gate-urteilt-und-speichert` |
 | `REQ-boot-stempel-prozessstart` | ✓ | ✓ passed | `TEST-boot-stempel-prozess` |
@@ -245,7 +245,7 @@
 | `REQ-se-test-red-first` | ✓ | ✓ passed | `TEST-skill-red-first` |
 | `REQ-se-test-ui-red-first` | ✓ | ✓ passed | `TEST-skill-red-first` |
 | `REQ-seed-prueft-kanten` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
-| `REQ-selective-code-lane` | ✓ | ⚠ 1/2 passed | `TEST-selection-measured-loads` · `TEST-selective-test-audit` |
+| `REQ-selective-code-lane` | ✓ | ✓ passed | `TEST-selection-measured-loads` · `TEST-selective-test-audit` |
 | `REQ-self-contained-dist` | ✓ | ✓ passed | `TEST-distribution` |
 | `REQ-service-verb-ruft-host` | ✓ | ✓ passed | `TEST-service-verbs` |
 | `REQ-session-leaves-nothing-behind` | ✓ | ✓ passed | `TEST-repo-lifecycle` · `TEST-session-lifecycle` |

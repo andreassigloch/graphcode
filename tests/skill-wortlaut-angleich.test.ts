@@ -140,9 +140,9 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-979): Schreibweise und Designfreih
 /**
  * CR-GC-997 — Zod ist die Quelle der Einschränkung (CR-SM-419, Festlegung 2026-11-22). Invariante und
  * berechneter Wert bekommen ein eigenes Zod-Schema im Vertragspaket; der Test prüft das Ergebnis dagegen.
- * Die Einheit ist ein UCUM-Code.
+ * Die Einheit ist eine SI-Einheit mit Größenart nach ISQ (CR-GC-1083, Festlegung 2026-12-03, ersetzt UCUM).
  */
-describe('TEST-skill-wortlaut-angleich (CR-GC-997): Zod als Quelle, UCUM', () => {
+describe('TEST-skill-wortlaut-angleich (CR-GC-997, CR-GC-1083): Zod als Quelle, SI mit ISQ', () => {
   it('se:author-req: die Einschränkung steht im Zod-Schema, die Klammer wiederholt sie lesbar', () => {
     expect(authorReq).toMatch(/The Zod schema is the source of the restriction/);
     expect(authorReq).toMatch(/the bracket repeats it for the reader/);
@@ -154,25 +154,37 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-997): Zod als Quelle, UCUM', () =>
     expect(authorReq).toMatch(/the test parses the measured result against that schema/);
   });
 
-  it('se:author-req: die Einheit ist ein UCUM-Code', () => {
-    expect(authorReq).toMatch(/Write the unit as a UCUM code/);
-    expect(authorReq).toContain('`kW.h`');
+  it('se:author-req: die Einheit ist eine SI-Einheit mit ISQ-Größenart (CR-GC-1083)', () => {
+    expect(authorReq).toMatch(/Write the unit as an SI unit with its ISQ quantity kind \(ISO\/IEC 80000\)/);
+    expect(authorReq).toContain('`kW·h` energy');
   });
 
-  it('se-conops: die Einheit als UCUM-Code', () => {
-    expect(conops).toMatch(/each unit as a UCUM code/);
+  it('se-conops: die Einheit als SI-Einheit mit ISQ-Größenart (CR-GC-1083)', () => {
+    expect(conops).toMatch(/each unit as an SI unit with its ISQ quantity kind/);
+  });
+
+  it('kein Skill der drei nennt UCUM mehr (CR-GC-1083)', () => {
+    for (const t of [authorReq, conops, bau]) expect(t).not.toMatch(/UCUM/);
   });
 
   it('se-bau: die Einschränkung von Invariante und berechnetem Wert steht als Zod-Schema im Vertragspaket', () => {
     expect(bau).toMatch(/Die Einschränkung einer Invariante oder eines berechneten Werts steht als Zod-Schema im Vertragspaket/);
     expect(bau).toMatch(/Der Test prüft das gemessene Ergebnis gegen dieses Schema/);
     expect(bau).toMatch(/Kein Test trägt die Grenze als eigene Zahl/);
-    expect(bau).toMatch(/UCUM-Code/);
+    expect(bau).toMatch(/SI-Einheit mit Größenart nach ISQ \(ISO\/IEC 80000\)/);
   });
 
   it('die drei Skills tragen eine höhere Version als vor CR-GC-997', () => {
     expect(version(authorReq)).toBeGreaterThanOrEqual(10);
     expect(version(conops)).toBeGreaterThanOrEqual(13);
     expect(version(bau)).toBeGreaterThanOrEqual(7);
+  });
+});
+
+describe('TEST-skill-wortlaut-angleich (CR-GC-1083): Versionen nach SI mit ISQ', () => {
+  it('die drei Skills tragen eine höhere Version als vor CR-GC-1083', () => {
+    expect(version(authorReq)).toBeGreaterThanOrEqual(11);
+    expect(version(conops)).toBeGreaterThanOrEqual(15);
+    expect(version(bau)).toBeGreaterThanOrEqual(11);
   });
 });
