@@ -36,9 +36,9 @@ describe('TEST-skill-keine-eigene-rechnung (CR-GC-940)', () => {
     expect([...(a?.enumValues ?? [])].sort()).toEqual([...ABNEHMBAR].sort());
   });
 
-  it('Prämisse: rules_evaluate liefert die Arbeitsreihenfolge, graph_readiness die Deckung', () => {
-    expect(TOOL_HELP.rules_evaluate.se).toMatch(/grouped/);
-    expect(TOOL_HELP.rules_evaluate.se).toMatch(/Fehler zuerst/);
+  it('Prämisse: rules_get_violations liefert die Arbeitsreihenfolge, graph_readiness die Deckung', () => {
+    expect(TOOL_HELP.rules_get_violations.se).toMatch(/grouped/);
+    expect(TOOL_HELP.rules_get_violations.se).toMatch(/Fehler zuerst/);
     expect(TOOL_HELP.graph_readiness.se).toMatch(/importCoverage/);
   });
 

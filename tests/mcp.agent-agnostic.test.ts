@@ -133,7 +133,6 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
       'graph_test_ingest',
       'graph_test_report',
       'graph_tests',
-      'rules_evaluate',
       'rules_get_violations',
     ]);
     // CR-GC-1058: vier Service-Operationen sind CLI-Verben, nicht Teil der Liste, die ein Agent sieht.

@@ -105,7 +105,7 @@
 | `FUNC-reseed` | FUNC | reseed(relPath) |
 | `FUNC-resolve-tests-from-code` | FUNC | harness.testImpact(changeSet, depth) |
 | `FUNC-rewind` | FUNC | graphcode rewind <ref> |
-| `FUNC-rules-tool` | FUNC | rules_evaluate / rules_get_violations |
+| `FUNC-rules-tool` | FUNC | rules_get_violations |
 | `FUNC-schema-guard` | FUNC | schemaFingerprint |
 | `FUNC-schlupf-aus-ci` | FUNC | npm run schlupf:ci |
 | `FUNC-score-completeness` | FUNC | computeMarks(violations) |

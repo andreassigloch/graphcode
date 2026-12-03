@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 109 SCHEMA · 290 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 108 SCHEMA · 289 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -82,7 +82,6 @@
 | `SCHEMA-reseed-input` | src/surface/write.ts#GraphReseedInputSchema | n/a |
 | `SCHEMA-rewind-summary` | src/surface/rewind.ts#RewindSummarySchema | n/a |
 | `SCHEMA-rule-violation` | packages/contracts/src/harness/index.ts#RuleViolationSchema | n/a |
-| `SCHEMA-rules-evaluate-input` | src/projections/report.ts#RulesEvaluateInputSchema | n/a |
 | `SCHEMA-rules-get-violations-input` | src/projections/report.ts#RulesGetViolationsInputSchema | n/a |
 | `SCHEMA-schema-fingerprint` | src/kernel/schema-fingerprint-contract.ts#SchemaFingerprintSchema | n/a |
 | `SCHEMA-schlupf-zeile` | src/projections/test-schlupf.ts#SchlupfZeileSchema | n/a |
@@ -329,7 +328,6 @@
 | `FLOW-rewind-summary` | `FUNC-rewind` | `FUNC-cli-dispatch` |
 | `FLOW-rule-findings` | `FUNC-evaluate-rules` | `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · `FUNC-graph-suggest` · `FUNC-health-endpoint` · `FUNC-mutate` · `FUNC-rules-tool` |
 | `FLOW-rules-answer` | `FUNC-rules-tool` | `FUNC-agent-loop` |
-| `FLOW-rules-evaluate-call` | `FUNC-agent-loop` | `FUNC-rules-tool` |
 | `FLOW-rules-get-violations-call` | `FUNC-agent-loop` | `FUNC-rules-tool` |
 | `FLOW-schema-fingerprint` | `FUNC-schema-guard` | `FUNC-open-store` |
 | `FLOW-schlupf-ci-ausgabe` | `FUNC-schlupf-aus-ci` | `ACTOR-auftraggeber` |
@@ -407,7 +405,7 @@
 | `FLOW-vitest-lauf-code` | `FUNC-verify-lane-code` | `FUNC-lauf-urteil` |
 | `FLOW-vitest-lauf-full` | `FUNC-schlupf-aus-ci` | `FUNC-lauf-urteil` |
 | `FLOW-vorschlag` | `FUNC-vorschlag` | `FUNC-graph-mutate-tool` |
-| `FLOW-work-set` | `FUNC-tool-context` | `FUNC-graph-readiness` |
+| `FLOW-work-set` | `FUNC-tool-context` | `FUNC-graph-readiness` · `FUNC-rules-tool` |
 | `FLOW-write-slot` | `FUNC-graph-suggest` | `FUNC-tool-context` |
 | `FLOW-zug-anfrage` | `FUNC-graph-mutate-tool` | `FUNC-zug-bericht` |
 | `FLOW-zug-anfrage-suggest` | `FUNC-graph-suggest` | `FUNC-zug-bericht` |

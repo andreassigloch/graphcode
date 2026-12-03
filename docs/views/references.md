@@ -2772,8 +2772,6 @@
 | `FLOW-rule-findings` | relation | `SCHEMA-rule-violation` |
 | `FLOW-rules-answer` | io | `FUNC-agent-loop` |
 | `FLOW-rules-answer` | relation | `SCHEMA-rule-violation` |
-| `FLOW-rules-evaluate-call` | io | `FUNC-rules-tool` |
-| `FLOW-rules-evaluate-call` | relation | `SCHEMA-rules-evaluate-input` |
 | `FLOW-rules-get-violations-call` | io | `FUNC-rules-tool` |
 | `FLOW-rules-get-violations-call` | relation | `SCHEMA-rules-get-violations-input` |
 | `FLOW-schema-fingerprint` | io | `FUNC-open-store` |
@@ -2965,6 +2963,7 @@
 | `FLOW-vorschlag` | io | `FUNC-graph-mutate-tool` |
 | `FLOW-vorschlag` | relation | `SCHEMA-mutate-answer` |
 | `FLOW-work-set` | io | `FUNC-graph-readiness` |
+| `FLOW-work-set` | io | `FUNC-rules-tool` |
 | `FLOW-work-set` | relation | `SCHEMA-work-set` |
 | `FLOW-write-slot` | io | `FUNC-tool-context` |
 | `FLOW-write-slot` | relation | `SCHEMA-mutate-command` |
@@ -3004,7 +3003,6 @@
 | `FUNC-agent-loop` | io | `FLOW-metrics-call` |
 | `FUNC-agent-loop` | io | `FLOW-readiness-call` |
 | `FUNC-agent-loop` | io | `FLOW-reseed-call` |
-| `FUNC-agent-loop` | io | `FLOW-rules-evaluate-call` |
 | `FUNC-agent-loop` | io | `FLOW-rules-get-violations-call` |
 | `FUNC-agent-loop` | io | `FLOW-skill-request` |
 | `FUNC-agent-loop` | io | `FLOW-steering-trigger-agent` |
@@ -4557,7 +4555,6 @@
 | `TEST-vertrag-reseed-input` | verify | `SCHEMA-reseed-input` |
 | `TEST-vertrag-rewind-summary` | verify | `SCHEMA-rewind-summary` |
 | `TEST-vertrag-rule-violation` | verify | `SCHEMA-rule-violation` |
-| `TEST-vertrag-rules-evaluate-input` | verify | `SCHEMA-rules-evaluate-input` |
 | `TEST-vertrag-rules-get-violations-input` | verify | `SCHEMA-rules-get-violations-input` |
 | `TEST-vertrag-schema-fingerprint` | verify | `SCHEMA-schema-fingerprint` |
 | `TEST-vertrag-schlupf-zeile` | verify | `SCHEMA-schlupf-zeile` |

@@ -1,5 +1,5 @@
 /**
- * CR-GC-1053 — rules_evaluate und rules_get_violations trennen abgenommene Befunde: je Befund markiert
+ * CR-GC-1053 — rules_get_violations trennt abgenommene Befunde: je Befund markiert
  * (`accepted: true`), getrennt gezaehlt (`open` / `accepted`), in der Gruppe als `acceptedCount`.
  * Abgenommen = Regel abnehmbar UND beim Traeger in `acceptedFindings`. Echte Kuzu-Platte, keine Mocks.
  *
@@ -50,11 +50,11 @@ describe('CR-GC-1053: abgenommene Befunde getrennt in der Antwort', () => {
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  const tool = (name: 'rules_evaluate' | 'rules_get_violations') => tools[name];
+  const tool = (name: 'rules_get_violations') => tools[name];
 
-  for (const name of ['rules_evaluate', 'rules_get_violations'] as const) {
+  for (const name of ['rules_get_violations'] as const) {
     it(`${name} full: abnehmbarer abgenommener Befund markiert, nicht abnehmbarer bleibt offen`, async () => {
-      const r = (await tool(name).handler({ detail: 'full' })) as { violations: Array<{ ruleId: string; accepted?: true }>; open: number; accepted: number };
+      const r = (await tool(name).handler({ scope: 'all', detail: 'full' })) as { violations: Array<{ ruleId: string; accepted?: true }>; open: number; accepted: number };
       const af = r.violations.filter((v) => v.ruleId === EINTRITT);
       expect(af.length).toBeGreaterThan(0);
       expect(af.every((v) => v.accepted === true)).toBe(true);
@@ -66,9 +66,9 @@ describe('CR-GC-1053: abgenommene Befunde getrennt in der Antwort', () => {
     });
 
     it(`${name} summary und grouped tragen dieselbe Trennung`, async () => {
-      const s = (await tool(name).handler({ detail: 'summary' })) as { violations: Array<{ ruleId: string; accepted?: true }>; accepted: number };
+      const s = (await tool(name).handler({ scope: 'all', detail: 'summary' })) as { violations: Array<{ ruleId: string; accepted?: true }>; accepted: number };
       expect(s.violations.filter((v) => v.accepted).map((v) => v.ruleId)).toEqual(Array(s.accepted).fill(EINTRITT));
-      const g = (await tool(name).handler({ detail: 'grouped' })) as { violations: Array<{ ruleId: string; count: number; acceptedCount?: number }> };
+      const g = (await tool(name).handler({ scope: 'all', detail: 'grouped' })) as { violations: Array<{ ruleId: string; count: number; acceptedCount?: number }> };
       expect(g.violations.find((x) => x.ruleId === EINTRITT)!.acceptedCount).toBe(s.accepted);
       expect(g.violations.find((x) => x.ruleId === 'R-01')!.acceptedCount).toBeUndefined();
     });

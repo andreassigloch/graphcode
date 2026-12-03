@@ -4339,7 +4339,7 @@
       ]
     },
     "tests/evaluation.rule-catalog.test.ts": {
-      "hash": "22918dc3ea9fa145",
+      "hash": "c8dfe37b33ef94c4",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7757,7 +7757,7 @@
       ]
     },
     "tests/mcp.agent-agnostic.test.ts": {
-      "hash": "a7c0e54fb2d408e4",
+      "hash": "3e23a1e5095268ae",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15155,7 +15155,7 @@
       ]
     },
     "tests/rules-abgenommen-getrennt.test.ts": {
-      "hash": "04b0d2cb53784a24",
+      "hash": "dc4d045759b1f035",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15248,7 +15248,7 @@
       ]
     },
     "tests/rules-scope.test.ts": {
-      "hash": "190d08b687355803",
+      "hash": "e884ac80da84e593",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15908,7 +15908,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "014b84d34522b66f",
+      "hash": "9e06f0a86c39a2d2",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -15916,7 +15916,6 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16076,7 +16075,7 @@
       ]
     },
     "tests/skill-keine-eigene-rechnung.test.ts": {
-      "hash": "3abc3d8c62fcd32f",
+      "hash": "832602b3907e999d",
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
@@ -24126,50 +24125,6 @@
       "hash": "503fa3a395c09766",
       "liest": [],
       "laedt": [
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
-    "tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts": {
-      "hash": "38db9ade4e0dbb3a",
-      "liest": [],
-      "laedt": [
-        "src/kernel/apply-commands.ts",
-        "src/kernel/call-edges.ts",
-        "src/kernel/config.ts",
-        "src/kernel/conformance.ts",
-        "src/kernel/element-node.ts",
-        "src/kernel/evaluation.ts",
-        "src/kernel/export-marker.ts",
-        "src/kernel/export-pending-contract.ts",
-        "src/kernel/gate.ts",
-        "src/kernel/harness-import.ts",
-        "src/kernel/measure/focus-set.ts",
-        "src/kernel/measure/readiness.ts",
-        "src/kernel/measure/steering-snapshot.ts",
-        "src/kernel/measure/test-selection.ts",
-        "src/kernel/measure/working-set.ts",
-        "src/kernel/snapshot-stamp.ts",
-        "src/kernel/source-roots.ts",
-        "src/loop/channel-rank.ts",
-        "src/loop/decisions.ts",
-        "src/loop/generate-klauseln.ts",
-        "src/loop/generate-step-core.ts",
-        "src/loop/stagnation.ts",
-        "src/loop/target-profile-contract.ts",
-        "src/loop/target-profile.ts",
-        "src/loop/task-artifact.ts",
-        "src/loop/umbau-ausloeser.ts",
-        "src/projections/authoring-example.ts",
-        "src/projections/help-content.ts",
-        "src/projections/help.ts",
-        "src/projections/panels.ts",
-        "src/projections/report.ts",
-        "src/projections/tool-help.ts",
-        "src/projections/verification-report.ts",
-        "src/projections/verlauf-cache.ts",
-        "src/projections/verlauf-repo.ts",
-        "src/projections/verlauf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

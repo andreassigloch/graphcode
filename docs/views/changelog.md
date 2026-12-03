@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 674 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 675 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 674 CR · 661 done · 1 open.
+Total: 675 CR · 661 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -294,6 +294,7 @@ Total: 674 CR · 661 done · 1 open.
 | `CR-GC-1069` | done | se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen |
 | `CR-GC-1070` | done | se-fmea: jede bewertete Fehlerart als Risiko schreiben, Alter des Nachweises je Risiko lesen, Prioritaet aus dem Katalog statt eigener Abstufung |
 | `CR-GC-1071` | done | se-bau: nach npx cr close die graphVersion neu lesen (OCC) |
+| `CR-GC-1072` | n/a | OCC-Meldung: ohne Überschneidung mit currentVersion erneut senden; changedUids mit Nachbarn gelöschter Knoten |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

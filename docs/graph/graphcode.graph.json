@@ -596,6 +596,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1072",
+      "type": "CR",
+      "name": "OCC-Meldung: ohne Überschneidung mit currentVersion erneut senden; changedUids mit Nachbarn gelöschter Knoten",
+      "description": "docs/cr/open/CR-GC-1072-occ-meldung-ohne-u-berschneidung-mit-cur.md"
+    },
+    {
       "id": "CR-GC-108",
       "type": "CR",
       "name": "Test-Konzept im Graph + Benchmark-REQ",
@@ -7124,13 +7130,6 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-rules-evaluate-call",
-      "type": "FLOW",
-      "name": "Aufruf rules_evaluate",
-      "description": "Der Aufruf von rules_evaluate durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)",
-      "sync": "sync"
-    },
-    {
       "id": "FLOW-rules-get-violations-call",
       "type": "FLOW",
       "name": "Aufruf rules_get_violations",
@@ -7709,7 +7708,7 @@
       "id": "FLOW-work-set",
       "type": "FLOW",
       "name": "Arbeitsmenge der Sitzung",
-      "description": "Die Arbeitsmenge der Sitzung, die graph_readiness beim Werkzeug-Kontext abfragt, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849)",
+      "description": "Die Arbeitsmenge der Sitzung, die graph_readiness und rules_get_violations beim Werkzeug-Kontext abfragen, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849, CR-GC-1065)",
       "sync": "sync"
     },
     {
@@ -8806,11 +8805,11 @@
     {
       "id": "FUNC-rules-tool",
       "type": "FUNC",
-      "name": "rules_evaluate / rules_get_violations",
-      "description": "Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.",
+      "name": "rules_get_violations",
+      "description": "Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.",
       "realRef": {
         "file": "src/projections/report.ts",
-        "symbol": "rules_evaluate",
+        "symbol": "rules_get_violations",
         "lang": "ts"
       }
     },
@@ -11672,7 +11671,7 @@
       "id": "REQ-rules-scope-all",
       "type": "REQ",
       "name": "rules_get_violations liefert mit scope all das ganze Bild",
-      "description": "Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.",
+      "description": "Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.",
       "kinds": [
         "functional"
       ]
@@ -13382,16 +13381,6 @@
         "file": "packages/contracts/src/harness/index.ts",
         "symbol": "RuleViolationSchema",
         "lang": "ts"
-      }
-    },
-    {
-      "id": "SCHEMA-rules-evaluate-input",
-      "type": "SCHEMA",
-      "name": "Eingabe rules_evaluate",
-      "description": "Eingabe von rules_evaluate: detail (summary, full oder grouped, Vorgabe grouped). (CR-GC-1014, CR-GC-1057)",
-      "realRef": {
-        "file": "src/projections/report.ts",
-        "symbol": "RulesEvaluateInputSchema"
       }
     },
     {
@@ -17958,21 +17947,6 @@
       "testRefs": [
         {
           "file": "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
-          "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
-        }
-      ]
-    },
-    {
-      "id": "TEST-vertrag-rules-evaluate-input",
-      "type": "TEST",
-      "name": "Vertragstest Eingabe rules_evaluate",
-      "description": "Erzeugter Vertragstest SCHEMA-rules-evaluate-input: jede detail-Form, Vorgabe full, Ablehnung eines fremden Werts. (CR-GC-1014)",
-      "testRefs": [
-        {
-          "file": "tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
@@ -32959,16 +32933,6 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-rules-evaluate-call",
-      "target": "FUNC-rules-tool",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-rules-evaluate-call",
-      "target": "SCHEMA-rules-evaluate-input",
-      "type": "relation"
-    },
-    {
       "source": "FLOW-rules-get-violations-call",
       "target": "FUNC-rules-tool",
       "type": "io"
@@ -33929,6 +33893,11 @@
     },
     {
       "source": "FLOW-work-set",
+      "target": "FUNC-rules-tool",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-work-set",
       "target": "SCHEMA-work-set",
       "type": "relation"
     },
@@ -34120,11 +34089,6 @@
     {
       "source": "FUNC-agent-loop",
       "target": "FLOW-reseed-call",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-agent-loop",
-      "target": "FLOW-rules-evaluate-call",
       "type": "io"
     },
     {
@@ -42088,11 +42052,6 @@
       "type": "verify"
     },
     {
-      "source": "TEST-vertrag-rules-evaluate-input",
-      "target": "SCHEMA-rules-evaluate-input",
-      "type": "verify"
-    },
-    {
       "source": "TEST-vertrag-rules-get-violations-input",
       "target": "SCHEMA-rules-get-violations-input",
       "type": "verify"
@@ -42868,5 +42827,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1764
+  "graphVersion": 1767
 }

@@ -34,7 +34,7 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'Marke `reached` und `holding`: die Befunde, die sie halten (leer ⇔ erreicht). Eine Marke halten ' +
       'Fehler und offene Existenz-Befunde bis zu ihrer Stufe; die letzte zusätzlich alle Befunde von Plan, ' +
       'Bindung und Abgleich — ihre Arbeitsliste. Andere Warnungen halten keine Marke: „warnungsfrei" ist ' +
-      'die getrennte Aussage von `rules_evaluate`. Ohne `detail` ist `holding` leer und nur `reached` zählt. ' +
+      'die getrennte Aussage von `rules_get_violations` mit `scope:"all"`. Ohne `detail` ist `holding` leer und nur `reached` zählt. ' +
       'Welche Regel zu welcher Marke gehört: `graph_help({token:"<ruleId>"})` → `stage`, `mark`.\n' +
       '• `stages` — die Zahl der Befunde je Stufe (System bis Abgleich, dann `immer`), gezählt aus dem ' +
       'VOLLEN contracts-Katalog inkl. BQ-*/ND-*, also einer WEITEREN Grundgesamtheit als ' +
@@ -152,26 +152,6 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       '• `berichtFehlt` — die Berichte ließen sich nicht rechnen; der Zug bleibt, was das Gate aus ' +
       'ihm gemacht hat.',
   },
-  rules_evaluate: {
-    plain:
-      'Das ganze Bild: welche Regeln feuern, welche nicht ausgewertet werden konnten und welche der ' +
-      'Regelkatalog gar nicht am Gate führt. Die Diagnose, nicht der Arbeitsvorrat.',
-    se:
-      'Drei Schichten, die sich nicht überschneiden:\n' +
-      '• `violations` — die Befunde der AUSGEWERTETEN Regeln.\n' +
-      '• `skipped` — Regel-IDs, die in DIESER Antwort nicht ausgewertet wurden (BQ-*, und RC-*, wenn ' +
-      'der Quellbaum nicht messbar war). Eine feuernde Regel steht NIE in `skipped`.\n' +
-      '• `notInGate` — Regeln, die der Gate-Katalog nicht führt (ND-*, RC-*). Sie können hier feuern, ' +
-      'blockieren aber nie eine Mutation.\n' +
-      '`open` und `accepted` zählen die Befunde ohne und mit Abnahme (abnehmbare Regel, vom Träger abgenommen); ' +
-      'ein abgenommener Befund trägt `accepted: true`, eine Gruppe `acceptedCount`.\n' +
-      "Ohne `detail` gilt `grouped` (CR-GC-1057): eine Gruppe je Regel, mit ihrer `stage` (1–12 oder `immer`) und in " +
-      'Arbeitsreihenfolge: Fehler zuerst, dann die früheste Stufe, in einer Stufe die häufigste Regel. ' +
-      '`detail:"full"` liefert alle Befunde ungekürzt mit `context` (`candidate_targets`).\n' +
-      '`importCoverage` nennt die Reichweite der RC-Auflösung, `callCoverage` die von RC-12 ' +
-      '(Fluss-Paare je Grund). Ein Ergebnis ohne `skipped` zu lesen ' +
-      'heißt, eine Zahl für vollständig zu halten, die es nicht ist.',
-  },
   rules_get_violations: {
     plain:
       'Der Arbeitsvorrat: was kaputt ist und wie es zu reparieren ist. Ohne Angabe nur, was die ' +
@@ -180,11 +160,21 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       '`scope` (CR-GC-1060): `session` (Standard) antwortet über die Elemente, die diese Sitzung schrieb ' +
       '(CR-GC-613); `umfang` nennt den Schnitt und zählt, was außerhalb liegt. Vor dem ersten Schreibzug ' +
       'ist die Antwort das ganze Modell. `all` antwortet immer über das ganze Modell (`umfang.art` ' +
-      '`ganzes-modell`) und trägt dieselben Felder wie `rules_evaluate`: `skipped`, `notInGate`, ' +
-      '`importCoverage`, `callCoverage`. Bei `session` fehlen `importCoverage` und `callCoverage`. ' +
-      '`detail` gilt für beide: Standard `grouped`, `full` mit `context` (`candidate_targets`), ' +
-      '`summary` ohne `context`. `total` zählt die gelieferten Befunde, `open` und `accepted` ' +
-      'teilen sie nach Abnahme; `umbau` gilt immer über das ganze Modell.',
+      '`ganzes-modell`) und trägt zusätzlich drei Schichten, die sich nicht überschneiden:\n' +
+      '• `violations` — die Befunde der AUSGEWERTETEN Regeln.\n' +
+      '• `skipped` — Regel-IDs, die in DIESER Antwort nicht ausgewertet wurden (BQ-*, und RC-*, wenn ' +
+      'der Quellbaum nicht messbar war). Eine feuernde Regel steht NIE in `skipped`.\n' +
+      '• `notInGate` — Regeln, die der Gate-Katalog nicht führt (ND-*, RC-*). Sie können hier feuern, ' +
+      'blockieren aber nie eine Mutation.\n' +
+      '`importCoverage` nennt die Reichweite der RC-Auflösung, `callCoverage` die von RC-12 ' +
+      '(Fluss-Paare je Grund); bei `session` fehlen beide. Ein Ergebnis ohne `skipped` zu lesen ' +
+      'heißt, eine Zahl für vollständig zu halten, die es nicht ist.\n' +
+      '`open` und `accepted` zählen die Befunde ohne und mit Abnahme (abnehmbare Regel, vom Träger abgenommen); ' +
+      'ein abgenommener Befund trägt `accepted: true`, eine Gruppe `acceptedCount`.\n' +
+      "`detail` gilt für beide Bereiche: Standard `grouped` (CR-GC-1057): eine Gruppe je Regel, mit ihrer `stage` " +
+      '(1–12 oder `immer`) und in Arbeitsreihenfolge: Fehler zuerst, dann die früheste Stufe, in einer Stufe ' +
+      'die häufigste Regel. `full` liefert alle Befunde ungekürzt mit `context` (`candidate_targets`), ' +
+      '`summary` ohne `context`. `total` zählt die gelieferten Befunde; `umbau` gilt immer über das ganze Modell.',
   },
   graph_suggest: {
     plain:

@@ -452,7 +452,7 @@ Der Agent liest den Skill se:import-code und ruft danach das CLI-Verb import-cod
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -900,7 +900,7 @@ Verification ◀ `TEST-umbau-ausloeser` (integration) · satisfy ◀ `FUNC-graph
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -1074,17 +1074,17 @@ priority: must · status: done · kinds: functional
 
 Verification ◀ `TEST-code-conformance` (integration) · satisfy ◀ `FUNC-check-code-conformance` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.2.2.3  `FUNC-rules-tool` — rules_evaluate / rules_get_violations
+###### 3.3.1.2.2.3  `FUNC-rules-tool` — rules_get_violations
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-skill-authoring` · `FCHAIN-skill-report` · `FUNC-block-abfrage`
 
-Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.
+Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.
 
-io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-get-violations-call` · `FLOW-work-set` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
 
 ###### `REQ-rules-scope-all` — rules_get_violations liefert mit scope all das ganze Bild
 
-Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.
+Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.
 
 priority: must · status: n/a · kinds: functional
 
@@ -1104,7 +1104,7 @@ Verification ◀ `TEST-umbau-ausloeser` (integration) · satisfy ◀ `FUNC-rules
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -1276,7 +1276,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -1374,17 +1374,17 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-graph-metrics` (unit) · satisfy ◀ `FUNC-module-metrics` · allocate ▶ `MOD-projections`
 
-###### 3.3.1.2.3.10  `FUNC-rules-tool` — rules_evaluate / rules_get_violations
+###### 3.3.1.2.3.10  `FUNC-rules-tool` — rules_get_violations
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FUNC-block-abfrage`
 
-Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.
+Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.
 
-io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-get-violations-call` · `FLOW-work-set` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
 
 ###### `REQ-rules-scope-all` — rules_get_violations liefert mit scope all das ganze Bild
 
-Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.
+Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.
 
 priority: must · status: n/a · kinds: functional
 
@@ -1620,7 +1620,7 @@ Die Fuehrung von aussen, fuer beide Clients: messen, Fokus waehlen, vorschlagen,
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -2166,7 +2166,7 @@ Verification ◀ `TEST-test-runnable-binding` (unit) · satisfy ◀ `FUNC-deduce
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -2396,7 +2396,7 @@ Der Agent meldet einen Testlauf oder eine Aenderung an graph_test_ingest; das We
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -2866,7 +2866,7 @@ Agent gibt graph_merge den Pfad eines Branch-Logs und den Fork-Punkt; das Werkze
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -3266,7 +3266,7 @@ Der Agent schreibt ueber graph_mutate; das Gate setzt nach jeder angenommenen Mu
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -3622,7 +3622,7 @@ Der Agent exportiert ueber graph_export die committete Datei; spaeter laedt grap
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -3798,7 +3798,7 @@ Ein Runden-Durchlauf eines Chat-Turns: der Agent liest den Blast-Radius (graph_i
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -3848,17 +3848,17 @@ priority: must · status: open · kinds: functional
 
 Verification ◀ `TEST-impact-subgraph` (integration) · `TEST-inject-graph-slice` (integration) · satisfy ◀ `FUNC-graph-impact` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.5.1.4  `FUNC-rules-tool` — rules_evaluate / rules_get_violations
+###### 3.3.1.5.1.4  `FUNC-rules-tool` — rules_get_violations
 
 > auch in: `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FCHAIN-skill-report` · `FUNC-block-abfrage`
 
-Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.
+Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.
 
-io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-get-violations-call` · `FLOW-work-set` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
 
 ###### `REQ-rules-scope-all` — rules_get_violations liefert mit scope all das ganze Bild
 
-Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.
+Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.
 
 priority: must · status: n/a · kinds: functional
 
@@ -4090,7 +4090,7 @@ Verification ◀ `TEST-impact-subgraph` (integration) · satisfy ◀ `FUNC-read-
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4166,7 +4166,7 @@ Agent gibt Format-E an graph_mutate; das Werkzeug laesst es lesen (formatEToComm
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4418,7 +4418,7 @@ Agent erzeugt Format-E-Kandidaten aus Text (agent-seitig); graph_mutate laesst s
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4700,7 +4700,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4766,7 +4766,7 @@ Der Agent fragt die Kanten-Grammatik eines Elementtyps ab und bekommt sie zuruec
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4892,7 +4892,7 @@ Verification ◀ `TEST-test-runnable-binding` (unit) · satisfy ◀ `FUNC-deduce
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -4930,7 +4930,7 @@ Nach jeder Gate-Mutation ruft das Gate den Hook makeUpdateEventHook mit dem Urte
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -5516,7 +5516,7 @@ Ein Mensch beauftragt einen Autoren-Skill; der Skill legt Knoten und Kanten durc
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -5678,17 +5678,17 @@ priority: must · status: done · kinds: functional
 
 Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit) · `TEST-violation-context` (integration) · satisfy ◀ `FUNC-evaluate-rules` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.5.11.7  `FUNC-rules-tool` — rules_evaluate / rules_get_violations
+###### 3.3.1.5.11.7  `FUNC-rules-tool` — rules_get_violations
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-skill-help` · `FCHAIN-skill-report` · `FUNC-block-abfrage`
 
-Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.
+Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.
 
-io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-get-violations-call` · `FLOW-work-set` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
 
 ###### `REQ-rules-scope-all` — rules_get_violations liefert mit scope all das ganze Bild
 
-Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.
+Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.
 
 priority: must · status: n/a · kinds: functional
 
@@ -6114,7 +6114,7 @@ Der Agent meldet einen Testlauf oder eine Aenderung an graph_test_ingest; das We
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -7198,7 +7198,7 @@ Nach jeder Gate-Mutation ruft das Gate den Hook makeUpdateEventHook mit dem Urte
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -7454,7 +7454,7 @@ Verification ◀ `TEST-audit-rules-passed` (integration) · `TEST-audit-skill-un
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -7584,7 +7584,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -8086,7 +8086,7 @@ Der Agent liest den Skill se:import-code und ruft danach das CLI-Verb import-cod
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -8486,7 +8486,7 @@ Eine zweite Sitzung im selben Repo verliert die Store-Wahl und bedient ihre Abla
 
 Die Ablaufsteuerung des Agenten: nimmt einen Auftrag an, waehlt den naechsten Schritt, ruft einen Skill auf und fuehrt dessen Anleitung aus, indem sie die Werkzeuge ruft; ihre Ergebnisse gehen an den Auftraggeber zurueck. Eine Ereignisschleife, nicht deterministisch, wenn ein LLM sie ausfuehrt. Ob ein LLM oder klassischer Code die Schleife faehrt, ist Entwurf; realisiert im Agent-Host (Claude Code, OpenCode).
 
-io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
+io ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui` · `FLOW-audit-entries` · `FLOW-audit-report` · `FLOW-auftrag` · `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory` · `FLOW-export-answer` · `FLOW-formatE-artifact-read-tools` · `FLOW-generate-answer` · `FLOW-get-node-answer` · `FLOW-help-answer` · `FLOW-merge-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer` · `FLOW-readiness-report` · `FLOW-reseed-answer` · `FLOW-rules-answer` · `FLOW-suggest-answer` · `FLOW-test-ingest-answer` · `FLOW-test-selection` · `FLOW-tool-surface` · io ▶ `FLOW-audit-stats-call` · `FLOW-audit-trail-call` · `FLOW-authoring-guide-call` · `FLOW-branch-log` · `FLOW-cli-invocation-import-code` · `FLOW-context-call` · `FLOW-elements-call` · `FLOW-ergebnis` · `FLOW-expand-call` · `FLOW-export-call` · `FLOW-formatE-artifact-agent` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-help-call` · `FLOW-impact-call` · `FLOW-metrics-call` · `FLOW-readiness-call` · `FLOW-reseed-call` · `FLOW-rules-get-violations-call` · `FLOW-skill-request` · `FLOW-steering-trigger-agent` · `FLOW-suggest-call` · `FLOW-target-profile-file` · `FLOW-test-ingest-call-agent` · `FLOW-tests-call` · allocate ▶ `MOD-agent-surface`
 
 ###### `REQ-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung ueber Werkzeuge aus
 
@@ -10690,17 +10690,17 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-graph-tests-operational` (integration) · satisfy ◀ `FUNC-resolve-tests-from-code` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.10.2.1.13  `FUNC-rules-tool` — rules_evaluate / rules_get_violations
+###### 3.3.1.10.2.1.13  `FUNC-rules-tool` — rules_get_violations
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FCHAIN-skill-report`
 
-Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.
+Das Regelwerkzeug rules_get_violations: reicht die Befunde des Gate-Katalogs an die Ablaufsteuerung, mit scope all als ganzes Bild, ohne scope als Arbeitsliste der Sitzung. Rechnet nicht selbst.
 
-io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-evaluate-call` · `FLOW-rules-get-violations-call` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-conformance-findings` · `FLOW-graph-state` · `FLOW-rule-findings` · `FLOW-rules-get-violations-call` · `FLOW-work-set` · io ▶ `FLOW-rules-answer` · allocate ▶ `MOD-projections`
 
 ###### `REQ-rules-scope-all` — rules_get_violations liefert mit scope all das ganze Bild
 
-Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort dieselben Befunde, dasselbe skipped und dasselbe notInGate tragen wie rules_evaluate beim selben detail, dazu importCoverage und callCoverage; ohne scope muss das Werkzeug ueber die Arbeitsmenge der Sitzung antworten.
+Wenn der Agent rules_get_violations mit scope all aufruft, muss die Antwort alle Befunde des Katalogs, die ausgelassenen Regeln (skipped), die Regeln außerhalb des Gates (notInGate) sowie importCoverage und callCoverage tragen; ohne scope muss das Werkzeug über die Arbeitsmenge der Sitzung antworten.
 
 priority: must · status: n/a · kinds: functional
 
@@ -14118,511 +14118,505 @@ Die Regelbefunde, wie rules_evaluate oder rules_get_violations sie der Ablaufste
 
 io ◀ `FUNC-rules-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.206  `FLOW-rules-evaluate-call` — Aufruf rules_evaluate
-
-Der Aufruf von rules_evaluate durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
-
-io ◀ `FUNC-agent-loop` · io ▶ `FUNC-rules-tool` · schema ▶ `SCHEMA-rules-evaluate-input`
-
-###### 3.3.4.1.207  `FLOW-rules-get-violations-call` — Aufruf rules_get_violations
+###### 3.3.4.1.206  `FLOW-rules-get-violations-call` — Aufruf rules_get_violations
 
 Der Aufruf von rules_get_violations durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-rules-tool` · schema ▶ `SCHEMA-rules-get-violations-input`
 
-###### 3.3.4.1.208  `FLOW-schema-fingerprint` — Schema-Fingerabdruck
+###### 3.3.4.1.207  `FLOW-schema-fingerprint` — Schema-Fingerabdruck
 
 Der aktuelle und der gespeicherte Fingerabdruck der DDL, an GraphStore.open.
 
 io ◀ `FUNC-schema-guard` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-schema-fingerprint`
 
-###### 3.3.4.1.209  `FLOW-schlupf-ci-ausgabe` — Ausgabe (schlupf:ci)
+###### 3.3.4.1.208  `FLOW-schlupf-ci-ausgabe` — Ausgabe (schlupf:ci)
 
 Je CI-Lauf auf stderr: geschriebene Zeilen, Schlupf je CR und uebersprungene Laeufe mit Grund. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.210  `FLOW-schlupf-request` — Schlupf-Anfrage
+###### 3.3.4.1.209  `FLOW-schlupf-request` — Schlupf-Anfrage
 
 Rote Tests, Auswahl und reine Graph-Treffer, die schlupf:ci an schlupfVon gibt. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-measure-test-schlupf` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.211  `FLOW-schlupf-result` — Schlupf
+###### 3.3.4.1.210  `FLOW-schlupf-result` — Schlupf
 
 Der Schlupf, den schlupfVon an schlupf:ci zurueckgibt. Beleg: src/projections/test-schlupf.ts.
 
 io ◀ `FUNC-measure-test-schlupf` · io ▶ `FUNC-schlupf-aus-ci` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.212  `FLOW-schlupf-zeile` — Schlupf-Zeile
+###### 3.3.4.1.211  `FLOW-schlupf-zeile` — Schlupf-Zeile
 
 Die Zeile in docs/messung/testauswahl.jsonl und auf stderr, die schlupf:ci je CR und CI-Lauf schreibt.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.213  `FLOW-seed-request` — Erstbefuellung (Hoststart)
+###### 3.3.4.1.212  `FLOW-seed-request` — Erstbefuellung (Hoststart)
 
 Die Erstbefuellung eines leeren Stores beim Hoststart (harness.seedFromJson). Beleg: src/surface/mcp-server.ts, bootHost.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.214  `FLOW-seed-request-import-code` — Erstbefuellung (import-code)
+###### 3.3.4.1.213  `FLOW-seed-request-import-code` — Erstbefuellung (import-code)
 
 Die Erstbefuellung eines leeren Stores vor dem Code-Import. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.215  `FLOW-seed-request-render` — Erstbefuellung (render)
+###### 3.3.4.1.214  `FLOW-seed-request-render` — Erstbefuellung (render)
 
 Die Erstbefuellung eines leeren Stores, bevor graphcode render die Sicht rendert. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.216  `FLOW-select-request` — Auswahl-Anfrage (testImpact)
+###### 3.3.4.1.215  `FLOW-select-request` — Auswahl-Anfrage (testImpact)
 
 Graph und Aenderungsmenge, die testImpact an impactedTests gibt. Beleg: src/kernel/harness.ts.
 
 io ◀ `FUNC-resolve-tests-from-code` · io ▶ `FUNC-select-tests` · schema ▶ `SCHEMA-test-impact-anfrage`
 
-###### 3.3.4.1.217  `FLOW-select-request-lane` — Auswahl-Anfrage (Code-Spur)
+###### 3.3.4.1.216  `FLOW-select-request-lane` — Auswahl-Anfrage (Code-Spur)
 
 Committeter Graph und Knoten der Aenderung, die planCodeLane an impactedTests gibt. Beleg: src/projections/test-selection-audit.ts.
 
 io ◀ `FUNC-plan-code-lane` · io ▶ `FUNC-select-tests` · schema ▶ `SCHEMA-test-impact-anfrage`
 
-###### 3.3.4.1.218  `FLOW-selected-tests` — Gewaehlte Tests
+###### 3.3.4.1.217  `FLOW-selected-tests` — Gewaehlte Tests
 
 Die betroffenen TEST-Knoten, die impactedTests an den Aufrufer zurueckgibt. Beleg: src/kernel/measure/test-selection.ts.
 
 io ◀ `FUNC-select-tests` · io ▶ `FUNC-plan-code-lane` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-impacted-tests`
 
-###### 3.3.4.1.219  `FLOW-service-verb-aufruf` — Werkzeugaufruf eines Service-Verbs
+###### 3.3.4.1.218  `FLOW-service-verb-aufruf` — Werkzeugaufruf eines Service-Verbs
 
 Der Werkzeugaufruf eines Service-Verbs an den Host-Socket: Werkzeugname und Eingabe als eine JSON-Zeile. Beleg: src/surface/service-verbs.ts, executeServiceVerb ruft callHost. (CR-GC-1058)
 
 io ◀ `FUNC-service-verbs` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-shim-request`
 
-###### 3.3.4.1.220  `FLOW-session-end` — Sitzungsende
+###### 3.3.4.1.219  `FLOW-session-end` — Sitzungsende
 
 Das Ende der Sitzung: der stdio-Client schliesst, ein Signal kommt oder der Store-Lock geht verloren. Der Grund ist ein Wert aus SCHEMA-sitzungsende. Beleg: src/surface/session-lifecycle.ts, installTriggers und end. (CR-GC-989)
 
 io ◀ `ACTOR-auftraggeber` · io ▶ `FUNC-session-shutdown` · schema ▶ `SCHEMA-sitzungsende`
 
-###### 3.3.4.1.221  `FLOW-session-entry` — Sitzungseintrag
+###### 3.3.4.1.220  `FLOW-session-entry` — Sitzungseintrag
 
 Der Eintrag, den eine Sitzung beim Anhaengen unter .graphcode/sessions fuer sich selbst schreibt: PID, Rechner, Startzeit.
 
 io ◀ `FUNC-gve-supervise` · io ▶ `FUNC-gve-sessions` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.222  `FLOW-session-registry` — Sitzungsregister
+###### 3.3.4.1.221  `FLOW-session-registry` — Sitzungsregister
 
 Die noch lebenden Sitzungen eines Repos: aus den Eintraegen unter .graphcode/sessions gefiltert, tote PIDs entfernt. Darauf entscheidet das Anhaengen, ob noch ein Viewer gebraucht wird.
 
 io ◀ `FUNC-gve-sessions` · io ▶ `FUNC-gve-supervise` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.223  `FLOW-skill-request` — Skill-Aufruf
+###### 3.3.4.1.222  `FLOW-skill-request` — Skill-Aufruf
 
 Aufruf eines Skills durch den Menschen: Absicht, Zielausschnitt, Optionen. Autoren- und Berichts-Skills nehmen denselben Auftrag entgegen.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-author-actor` · `FUNC-author-req` · `FUNC-author-uc` · `FUNC-close-violations` · `FUNC-import-code` · `FUNC-import-doc` · `FUNC-se-bau` · `FUNC-se-cdr` · `FUNC-se-conops` · `FUNC-se-constraints` · `FUNC-se-fmea` · `FUNC-se-generate` · `FUNC-se-help` · `FUNC-se-irr` · `FUNC-se-laufzeit` · `FUNC-se-modulebene` · `FUNC-se-optimize` · `FUNC-se-plan` · `FUNC-se-retro` · `FUNC-se-review` · `FUNC-se-status` · `FUNC-se-top-level` · `FUNC-se-trade` · `FUNC-se-umbau` · `FUNC-se-vorbereitung` · `FUNC-test` · `FUNC-test-ui` · schema ▶ `SCHEMA-auftragstext`
 
-###### 3.3.4.1.224  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
+###### 3.3.4.1.223  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
 
 Der Bericht des Skill-Abgleichs an den Einsprung: Pfad der Repo-Wurzel und die Listen added, updated, unchanged, removed. Verbindung FUNC-sync-skills zu FUNC-cli-dispatch. Beleg: src/cli.ts, syncSkills(process.cwd()).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.225  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
+###### 3.3.4.1.224  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
 
 Der Bericht des Trockenlaufs von syncSkills an upgrade: added und removed werden zu missingSkills und staleSkills. Verbindung FUNC-sync-skills zu FUNC-upgrade. Beleg: src/surface/upgrade.ts, syncImpl(repoRoot, { dry: true }).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-upgrade` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.226  `FLOW-snapshot-request` — Messanfrage (generationStep)
+###### 3.3.4.1.225  `FLOW-snapshot-request` — Messanfrage (generationStep)
 
 Graph und Metrikpolitik, die generationStep an takeSteeringSnapshot gibt. Beleg: src/loop/generate.ts.
 
 io ◀ `FUNC-generation-step` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.227  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
+###### 3.3.4.1.226  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
 
 Graph und Metrikpolitik, die graph_mutate im Probelauf vor und nach dem Zug an takeSteeringSnapshot gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.228  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
+###### 3.3.4.1.227  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
 
 Graph und Metrikpolitik, die graph_readiness an takeSteeringSnapshot gibt. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.229  `FLOW-socket-close` — Host-Socket schliessen
+###### 3.3.4.1.228  `FLOW-socket-close` — Host-Socket schliessen
 
 Der Auftrag beim Sitzungsende, den Host-Socket zu schliessen und die Socket-Datei zu entfernen. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.230  `FLOW-socket-start` — Host-Socket starten
+###### 3.3.4.1.229  `FLOW-socket-start` — Host-Socket starten
 
 Die Werkzeug-Registry, mit der bootHost den Host-Socket startet. Beleg: src/surface/mcp-server.ts, bootHost.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.231  `FLOW-sse-frame` — SSE-Frame (versioniert)
+###### 3.3.4.1.230  `FLOW-sse-frame` — SSE-Frame (versioniert)
 
 Das Live-Update-Event auf der Leitung zum Viewer: broadcast vergibt die fortlaufende id, damit ein Viewer per Last-Event-ID wieder aufsetzen kann. Inhalt wie FLOW-live-event, plus Version. (CR-GC-501) BENANNTE OFFENE DIFFERENZ: graph-view-edit abonniert /events heute nicht, es beobachtet die Snapshot-Datei; das Abo ist Ziel von CR-GC-809. (CR-GC-822)
 
 io ◀ `FUNC-broadcast-diff` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.232  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
+###### 3.3.4.1.231  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
 
 Blockierende Fehler vorher und nachher plus Score-Delta je Dimension. Das erste Sachkriterium der Kandidaten-Rangfolge.
 
 io ◀ `FUNC-compute-steering-delta` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-steering-delta`
 
-###### 3.3.4.1.233  `FLOW-steering-pair` — Snapshot-Paar
+###### 3.3.4.1.232  `FLOW-steering-pair` — Snapshot-Paar
 
 Die zwei Steuerungs-Snapshots vor und nach dem Probelauf, die graph_mutate an computeSteeringDelta gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-compute-steering-delta` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.234  `FLOW-steering-snapshot` — Steering-Snapshot
+###### 3.3.4.1.233  `FLOW-steering-snapshot` — Steering-Snapshot
 
 Das Ergebnis der EINEN Messung: gemappter Graph, voller Regelstrom, blockierende Fehler, Readiness-Report. Alles Weitere ist Projektion davon.
 
 io ◀ `FUNC-take-steering-snapshot` · io ▶ `FUNC-generation-step` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.235  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
+###### 3.3.4.1.234  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
 
 Der Aufruf von graph_generate durch die Ablaufsteuerung: Intention, defer, task, peek.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-generate-tool` · schema ▶ `SCHEMA-generate-input`
 
-###### 3.3.4.1.236  `FLOW-store-build` — Store und Lock anlegen
+###### 3.3.4.1.235  `FLOW-store-build` — Store und Lock anlegen
 
 Store und Lock, die die Harness-Fabrik beim Bau des Harness anlegt. Beleg: src/kernel/harness.ts, GraphCodeHarness legt GraphStore und StoreLock an. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-claim-store-lock` · `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.237  `FLOW-store-close` — Store schliessen
+###### 3.3.4.1.236  `FLOW-store-close` — Store schliessen
 
 Das Schliessen des Stores am Sitzungsende: serveStdio ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.238  `FLOW-store-close-cli` — Store schliessen (CLI)
+###### 3.3.4.1.237  `FLOW-store-close-cli` — Store schliessen (CLI)
 
 Das Schliessen des Stores beim CLI-Abschluss: shutdown ruft harness.close, das GraphStore.close ruft. Beleg: src/cli.ts. (CR-GC-849)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.239  `FLOW-store-close-render` — Store schliessen (render)
+###### 3.3.4.1.238  `FLOW-store-close-render` — Store schliessen (render)
 
 Das Schliessen des Stores am Ende von graphcode render: harness.close ruft GraphStore.close. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.240  `FLOW-store-close-rewind` — Store schliessen (rewind)
+###### 3.3.4.1.239  `FLOW-store-close-rewind` — Store schliessen (rewind)
 
 Das Schliessen des Stores am Ende von rewind: executeRewind ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/rewind.ts. (CR-GC-849)
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.241  `FLOW-store-load` — Geladener Graph
+###### 3.3.4.1.240  `FLOW-store-load` — Geladener Graph
 
 Der aus Kuzu geladene Graph, den open() beim Oeffnen von load() bekommt. Beleg: src/kernel/graph-store.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.242  `FLOW-store-open` — Store oeffnen (serveStdio)
+###### 3.3.4.1.241  `FLOW-store-open` — Store oeffnen (serveStdio)
 
 Der Aufruf harness.initialize, der den Store oeffnet; serveStdio wartet darauf, er ist die Store-Wahl (CR-GC-218). Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.243  `FLOW-store-open-import-code` — Store oeffnen (import-code)
+###### 3.3.4.1.242  `FLOW-store-open-import-code` — Store oeffnen (import-code)
 
 Der Aufruf harness.initialize aus import-code. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.244  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
+###### 3.3.4.1.243  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
 
 Der Aufruf harness.initialize aus ownKuzu. Beleg: src/kernel/own-kuzu.ts.
 
 io ◀ `FUNC-own-kuzu-host` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.245  `FLOW-store-open-render` — Store oeffnen (render)
+###### 3.3.4.1.244  `FLOW-store-open-render` — Store oeffnen (render)
 
 Der Aufruf harness.initialize aus graphcode render. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.246  `FLOW-store-open-rewind` — Store oeffnen (rewind)
+###### 3.3.4.1.245  `FLOW-store-open-rewind` — Store oeffnen (rewind)
 
 Der Aufruf harness.initialize aus rewind. Beleg: src/surface/rewind.ts.
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.247  `FLOW-store-ownership` — Store-Besitzanspruch
+###### 3.3.4.1.246  `FLOW-store-ownership` — Store-Besitzanspruch
 
 Der zugesprochene Store-Besitz an GraphStore.open; ohne ihn wirft open StoreOwnershipError (Wahl verloren).
 
 io ◀ `FUNC-claim-store-lock` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.248  `FLOW-store-query` — Store-Abfrage
+###### 3.3.4.1.247  `FLOW-store-query` — Store-Abfrage
 
 Die Antwort des Kuzu-Adapters auf eine Leseanfrage: Teilgraph, Elementliste oder ganzer Graph aus dem persistierten Store. Die Lesewege des Harness fragen den Adapter direkt, nicht ueber GraphStore. Uebergabe: createHarness gibt denselben Adapter an GraphStore und an den Harness. (CR-GC-843)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-graph-expand` · `FUNC-graph-impact` · `FUNC-list-elements` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.249  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
+###### 3.3.4.1.248  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
 
 Der GraphStore meldet beim Start, dass er den Store nach einem Schemawechsel aus der SSOT neu befuellt hat; was vorher nur im Store stand und nicht exportiert war, ist fort. Beleg: src/kernel/graph-store.ts, open schreibt formatStoreRebuildNotice auf stderr (CR-GC-831).
 
 io ◀ `FUNC-open-store` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-store-rebuild-notice`
 
-###### 3.3.4.1.250  `FLOW-suggest-answer` — Antwort graph_suggest
+###### 3.3.4.1.249  `FLOW-suggest-answer` — Antwort graph_suggest
 
 Die Antwort von graph_suggest an die Ablaufsteuerung: die gerankten Kandidaten mit Urteil und Bericht je Probelauf. Beleg: src/loop/suggest.ts.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-suggest-answer`
 
-###### 3.3.4.1.251  `FLOW-suggest-call` — Aufruf graph_suggest
+###### 3.3.4.1.250  `FLOW-suggest-call` — Aufruf graph_suggest
 
 Der Aufruf von graph_suggest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/loop/suggest.ts. (CR-GC-1016)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-suggest` · schema ▶ `SCHEMA-suggest-input`
 
-###### 3.3.4.1.252  `FLOW-target-profile` — Zielprofil
+###### 3.3.4.1.251  `FLOW-target-profile` — Zielprofil
 
 Das geladene und gepruefte Profil: die 3-7 Themen der Intention. Erzeugt von target-profile-load aus der Rohform. (CR-GC-861: ohne Gewichte und Zielkonflikte)
 
 io ◀ `FUNC-target-profile-load` · io ▶ `FUNC-graph-generate-tool` · `FUNC-graph-readiness` · `FUNC-vorschlag` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.253  `FLOW-target-profile-file` — Zielprofil (Rohform)
+###### 3.3.4.1.252  `FLOW-target-profile-file` — Zielprofil (Rohform)
 
 Die Profildatei, wie der Skill se:target-profile oder ein Hand-Edit sie nach .graphcode/target-profile.json schreibt: ungeprueft, die Themen der Intention.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-target-profile-load` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.254  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
+###### 3.3.4.1.253  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
 
 Die Aenderungsmenge und Tiefe, mit denen graph_tests harness.testImpact ruft. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.255  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
+###### 3.3.4.1.254  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
 
 Die Aenderungsmenge, mit der graph_test_ingest harness.testImpact ruft. Beleg: src/projections/testreport.ts.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.256  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
+###### 3.3.4.1.255  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
 
 Die Antwort von graph_test_ingest: zugeordnete Ergebnisse, zurueckgenommene Ergebnisse, Knoten ohne Lauf.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-aenderung-melden` · `FUNC-agent-loop` · schema ▶ `SCHEMA-test-ingest-answer`
 
-###### 3.3.4.1.257  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
+###### 3.3.4.1.256  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
 
 Der Aufruf von graph_test_ingest ueber MCP-stdio mit Bericht und Changeset der Aenderung.
 
 io ◀ `FUNC-aenderung-melden` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.258  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
+###### 3.3.4.1.257  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
 
 Der Aufruf von graph_test_ingest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/testreport.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.259  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
+###### 3.3.4.1.258  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
 
 Der vitest-Bericht der Code-Spur mit der Aenderungsmenge, den verify:code ueber graph_test_ingest zurueckmeldet (meldeZurueck).
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-aenderung-melden` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.260  `FLOW-test-selection` — Selektive Testauswahl
+###### 3.3.4.1.259  `FLOW-test-selection` — Selektive Testauswahl
 
 Das minimale selektive Laufkommando mit den aufgeloesten TESTs, den Coverage-Zahlen und dem, was unaufloesbar blieb.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-test-selection`
 
-###### 3.3.4.1.261  `FLOW-tests-call` — Aufruf graph_tests
+###### 3.3.4.1.260  `FLOW-tests-call` — Aufruf graph_tests
 
 Der Aufruf von graph_tests durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-deduce-tests` · schema ▶ `SCHEMA-tests-input`
 
-###### 3.3.4.1.262  `FLOW-tool-context` — Werkzeug-Kontext
+###### 3.3.4.1.261  `FLOW-tool-context` — Werkzeug-Kontext
 
 Der je Prozess einmal gepraegte Kontext, den jeder Werkzeugaufruf liest: Graphversion, Sitzungskennung, Aufrufer, Repo-Wurzel.
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-tool-context`
 
-###### 3.3.4.1.263  `FLOW-tool-registry` — Werkzeug-Register
+###### 3.3.4.1.262  `FLOW-tool-registry` — Werkzeug-Register
 
 Das gebundene Werkzeugregister, das der Server ueber stdio anbietet: je Werkzeug Name, Eingabeschema und Handler.
 
 io ◀ `FUNC-bind-tools` · io ▶ `FUNC-serve-stdio` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.264  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
+###### 3.3.4.1.263  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
 
 Die gebundenen Werkzeuge, wie der Agent sie ueber stdio sieht und ruft. Beleg: src/surface/mcp-server.ts, serveStdio verbindet den Server mit dem stdio-Transport. (CR-GC-768)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.265  `FLOW-trajectory` — Trajectory/Outcome
+###### 3.3.4.1.264  `FLOW-trajectory` — Trajectory/Outcome
 
 append-only Lern-Emission.
 
 io ◀ `FUNC-emit-trajectory` · io ▶ `ACTOR-learning-engine` · schema ▶ `SCHEMA-trajectory`
 
-###### 3.3.4.1.266  `FLOW-trajectory-entry` — Trajektorie-Eintrag
+###### 3.3.4.1.265  `FLOW-trajectory-entry` — Trajektorie-Eintrag
 
 Der Audit-Eintrag, den recordAudit direkt an materializeTrajectory gibt; recordAudit wartet auf die Projektion. Beleg: src/surface/tool-context.ts. (CR-GC-849)
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-emit-trajectory` · schema ▶ `SCHEMA-audit-record`
 
-###### 3.3.4.1.267  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
+###### 3.3.4.1.266  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
 
 Repo und Ziel, mit denen der CLI-Dispatch das Verb typbindung ruft. Beleg: src/cli.ts, case typbindung. (CR-GC-1027)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-optionen`
 
-###### 3.3.4.1.268  `FLOW-typbindung-bericht` — Typbindung-Bericht
+###### 3.3.4.1.267  `FLOW-typbindung-bericht` — Typbindung-Bericht
 
 Bindungsdatei und Befunde, die das Verb an den CLI-Dispatch zurueckgibt. Beleg: src/surface/typbindung-verb.ts, executeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.269  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
+###### 3.3.4.1.268  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
 
 Snapshot als Graph, Aufrufe, Abstaende, Quelltexte und Altlast, die das Verb typbindung an den Erzeuger gibt. Beleg: src/surface/typbindung-verb.ts, erzeugeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-erzeuge-typbindung` · schema ▶ `SCHEMA-typbindung-eingabe`
 
-###### 3.3.4.1.270  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
+###### 3.3.4.1.269  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
 
 Bindungsdatei und Befunde, die der Erzeuger an das Verb zurueckgibt. Beleg: src/projections/typbindung.ts, typbindungen. (CR-GC-1027)
 
 io ◀ `FUNC-erzeuge-typbindung` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.271  `FLOW-update-hook` — Update-Hook anlegen
+###### 3.3.4.1.270  `FLOW-update-hook` — Update-Hook anlegen
 
 Der Update-Hook, den die Harness-Fabrik beim Bau registriert (registerEmitters ruft makeUpdateEventHook). Beleg: src/surface/create-harness.ts. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-emit-update-event` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.272  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
+###### 3.3.4.1.271  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
 
 Die Befunde eines alten Stands, die die Verlaufsrechnung an die Marken-Rechnung gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-compute-readiness` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.273  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
+###### 3.3.4.1.272  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an die Konformanz-Erhebung gibt; ohne Repo-Wurzel laufen die RC-Regeln nicht.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-check-code-conformance` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.274  `FLOW-verlauf-report` — Verlauf-Bericht
+###### 3.3.4.1.273  `FLOW-verlauf-report` — Verlauf-Bericht
 
 Die Reihe der Staende mit Marken, Befunden je Stufe, Steuerwert, Tests und Ketten, die graph_readiness bei verlauf antwortet.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-verlauf`
 
-###### 3.3.4.1.275  `FLOW-verlauf-request` — Verlauf-Anfrage
+###### 3.3.4.1.274  `FLOW-verlauf-request` — Verlauf-Anfrage
 
 Die Zahl der juengsten Staende, die graph_readiness an die Verlaufsrechnung gibt.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-stand-verlauf` · schema ▶ `SCHEMA-verlauf-request`
 
-###### 3.3.4.1.276  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
+###### 3.3.4.1.275  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an den Steuerungs-Snapshot gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.277  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
+###### 3.3.4.1.276  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
 
 Der Bericht je SCHEMA (Faelle und verworfene Faelle oder Fehler) vom Erzeuger an das Verb
 
 io ◀ `FUNC-erzeuge-vertragstests` · io ▶ `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-vertragstest-bericht`
 
-###### 3.3.4.1.278  `FLOW-vertragstest-satz` — Vertragstest-Satz
+###### 3.3.4.1.277  `FLOW-vertragstest-satz` — Vertragstest-Satz
 
 Die SCHEMA mit ihrem Zod-Symbol, im Repo oder im Paket, vom Verb an den Erzeuger
 
 io ◀ `FUNC-vertragstest-verb` · io ▶ `FUNC-erzeuge-vertragstests` · schema ▶ `SCHEMA-vertragstest-satz`
 
-###### 3.3.4.1.279  `FLOW-viewer-start` — Viewer starten
+###### 3.3.4.1.278  `FLOW-viewer-start` — Viewer starten
 
 Der Start des Viewer-Prozesses durch attachGve: spawn des Viewers mit --repo und dem Pfad der Repo-Wurzel, wenn die erste Sitzung des Repos ihn anhaengt. Das Beenden steht in FLOW-viewer-stop. Beleg: src/surface/gve.ts, ensureViewer und spawnViewer. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-repo-pfad`
 
-###### 3.3.4.1.280  `FLOW-viewer-stop` — Viewer beenden
+###### 3.3.4.1.279  `FLOW-viewer-stop` — Viewer beenden
 
 Das Beenden des Viewer-Prozesses durch attachGve: SIGTERM an die Prozessgruppe, wenn die letzte Sitzung des Repos sich abmeldet. Der Aufruf traegt keine Daten. Beleg: src/surface/gve.ts, stopViewerIfLastSession und killProcessGroup. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-aufruf-ohne-daten`
 
-###### 3.3.4.1.281  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
+###### 3.3.4.1.280  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
 
 Der beendete vitest-Lauf der Spur verify:code: Exit-Status, Signal und der JSON-Bericht, falls vitest ihn schrieb.
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.282  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
+###### 3.3.4.1.281  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
 
 Der beendete CI-Lauf: Ergebnis success oder failure und die zwei JSON-Berichte der Haelften, zusammengelegt. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.283  `FLOW-vorschlag` — Vorschlag an den Nutzer
+###### 3.3.4.1.282  `FLOW-vorschlag` — Vorschlag an den Nutzer
 
 Der eine Satz an den Nutzer, als Feld vorschlag in der Antwort auf eine angewandte Aenderung. Beleg: src/surface/write.ts, graph_mutate haengt vorschlagNachAnwendung an das Ergebnis; den Nutzer erreicht er mit FLOW-mutate-answer. (CR-GC-770, CR-GC-823)
 
 io ◀ `FUNC-vorschlag` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.284  `FLOW-work-set` — Arbeitsmenge der Sitzung
+###### 3.3.4.1.283  `FLOW-work-set` — Arbeitsmenge der Sitzung
 
-Die Arbeitsmenge der Sitzung, die graph_readiness beim Werkzeug-Kontext abfragt, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849)
+Die Arbeitsmenge der Sitzung, die graph_readiness und rules_get_violations beim Werkzeug-Kontext abfragen, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849, CR-GC-1065)
 
-io ◀ `FUNC-tool-context` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-work-set`
+io ◀ `FUNC-tool-context` · io ▶ `FUNC-graph-readiness` · `FUNC-rules-tool` · schema ▶ `SCHEMA-work-set`
 
-###### 3.3.4.1.285  `FLOW-write-slot` — Schreibzug einreihen
+###### 3.3.4.1.284  `FLOW-write-slot` — Schreibzug einreihen
 
 Der Schreibzug, den graph_suggest beim Anwenden in die Schreibreihenfolge des Werkzeug-Kontexts stellt (serializeToolWrite). Beleg: src/loop/suggest.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.286  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
+###### 3.3.4.1.285  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_mutate an mitBericht gibt. Beleg: src/surface/write.ts, graph_mutate.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.287  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
+###### 3.3.4.1.286  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_suggest je Kandidat an mitBericht gibt. Beleg: src/loop/suggest.ts, graph_suggest.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.288  `FLOW-zug-bericht` — Bericht zum Zug
+###### 3.3.4.1.287  `FLOW-zug-bericht` — Bericht zum Zug
 
 Die Berichte zum Zug, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate fuer seine Antwort an den Agenten, graph_suggest fuer seine Rangfolge. (CR-GC-778)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-zug-bericht`
 
-###### 3.3.4.1.289  `FLOW-zug-bericht-fehlt` — Bericht fehlt
+###### 3.3.4.1.288  `FLOW-zug-bericht-fehlt` — Bericht fehlt
 
 Der Fehlerfall statt der Berichte, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate und graph_suggest. Beleg: src/kernel/measure/zug-bericht.ts, zugBericht. (CR-GC-1055)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-bericht-fehlt`
 
-###### 3.3.4.1.290  `FLOW-zug-staende` — Stand davor und danach
+###### 3.3.4.1.289  `FLOW-zug-staende` — Stand davor und danach
 
 Der Stand vor und nach einem angenommenen Zug, wie das Gate ihn neben seinem Urteil an das aufrufende Werkzeug zurueckgibt (mutateWithStates). Ein geblockter Zug hat kein Paar. (CR-GC-778)
 
@@ -15060,221 +15054,215 @@ Ein Regelbefund: rule_id, severity, element_id, message, fix_hint, context. Ders
 
 schema ◀ `FLOW-commit-check-verdict` · `FLOW-completeness-request` · `FLOW-conformance-findings` · `FLOW-readiness-request` · `FLOW-rule-findings` · `FLOW-rules-answer` · `FLOW-verlauf-bereitschaft`
 
-###### 3.3.4.2.73  `SCHEMA-rules-evaluate-input` — Eingabe rules_evaluate
-
-Eingabe von rules_evaluate: detail (summary, full oder grouped, Vorgabe grouped). (CR-GC-1014, CR-GC-1057)
-
-schema ◀ `FLOW-rules-evaluate-call`
-
-###### 3.3.4.2.74  `SCHEMA-rules-get-violations-input` — Eingabe rules_get_violations
+###### 3.3.4.2.73  `SCHEMA-rules-get-violations-input` — Eingabe rules_get_violations
 
 Eingabe von rules_get_violations: severity (error, warning oder info, optional), detail (summary, full oder grouped, Vorgabe grouped) und scope (session oder all, Vorgabe session). (CR-GC-1014, CR-GC-1057, CR-GC-1060)
 
 schema ◀ `FLOW-rules-get-violations-call`
 
-###### 3.3.4.2.75  `SCHEMA-schema-fingerprint` — SchemaFingerprint
+###### 3.3.4.2.74  `SCHEMA-schema-fingerprint` — SchemaFingerprint
 
 Die ersten 16 Hex-Zeichen eines SHA-256 ueber die generierte DDL. Die Laenge ist Teil des Vertrags: sie unterscheidet einen aelteren Schemastand von einer kaputten Datei.
 
 schema ◀ `FLOW-fingerprint-request` · `FLOW-schema-fingerprint`
 
-###### 3.3.4.2.76  `SCHEMA-schlupf-zeile` — Schlupf-Zeile (Vertrag)
+###### 3.3.4.2.75  `SCHEMA-schlupf-zeile` — Schlupf-Zeile (Vertrag)
 
 Vertrag der Schlupf-Zeile: cr, at, code, spur, ausgewaehlt, ausGraph, gesamt, rot, schlupf, schlupfNurGraph, zusage (blackbox, schnittstelle). Optional, in alten Zeilen nicht erfasst (nie 0): linkModus, umgebung (rote Dateien, im Link-Modus erwartet, nicht im Schlupf), dauer (auswahlMs, vollMs), grenzmenge (FUNC und SCHEMA je pflicht und da). (CR-GC-947)
 
 schema ◀ `FLOW-schlupf-ci-ausgabe` · `FLOW-schlupf-request` · `FLOW-schlupf-result` · `FLOW-schlupf-zeile`
 
-###### 3.3.4.2.77  `SCHEMA-session-registry` — SessionEntry
+###### 3.3.4.2.76  `SCHEMA-session-registry` — SessionEntry
 
 pid, hostname, startedAt. Der Vertrag eines Sitzungseintrags, der eine Prozessgrenze quert.
 
 schema ◀ `FLOW-session-entry` · `FLOW-session-registry`
 
-###### 3.3.4.2.78  `SCHEMA-shim-request` — ShimRequest
+###### 3.3.4.2.77  `SCHEMA-shim-request` — ShimRequest
 
 Ein weitergeleiteter Werkzeugaufruf auf dem Host-Socket: id, Werkzeugname und Eingabe, eine JSON-Zeile je Aufruf. ShimRequestSchema aus graphcode-client, deshalb external. Der Host parst jede Zeile. (CR-GC-1020)
 
 schema ◀ `FLOW-dashboard-call` · `FLOW-proxy-call` · `FLOW-service-verb-aufruf`
 
-###### 3.3.4.2.79  `SCHEMA-sitzungsende` — Sitzungsende
+###### 3.3.4.2.78  `SCHEMA-sitzungsende` — Sitzungsende
 
 Die Ereignisse, die eine Host-Sitzung beenden: SIGINT, SIGTERM, SIGHUP, das Ende des stdio-Clients und der Verlust des Store-Locks. installTriggers bindet die Signale aus dieser Aufzaehlung, end parst jeden Grund dagegen. Es gibt keine zweite Liste. (CR-GC-989)
 
 schema ◀ `FLOW-session-end`
 
-###### 3.3.4.2.80  `SCHEMA-skill-sync-result` — Skill-Sync-Ergebnis
+###### 3.3.4.2.79  `SCHEMA-skill-sync-result` — Skill-Sync-Ergebnis
 
 Bericht von graphcode skills sync: repoRoot und die Listen added, updated, unchanged, removed (Pfade relativ zum Repo). syncSkills parst ihn an der Grenze. (CR-GC-999)
 
 schema ◀ `FLOW-cli-output-skills-sync` · `FLOW-skill-sync-result-sync-skills` · `FLOW-skill-sync-result-upgrade`
 
-###### 3.3.4.2.81  `SCHEMA-skill-text` — Skill-Text
+###### 3.3.4.2.80  `SCHEMA-skill-text` — Skill-Text
 
 Kopf einer Skill-Datei (Frontmatter name, description, version), wie graphcode ihn beim Ausliefern und Synchronisieren liest. Der Rumpf der Datei ist Prompt-Text; sein Format legt der Agent-Host fest, der Vertrag bindet ihn nicht. version ist ganzzahlig ab 0; version 0 heisst Entwurf und wird nicht ausgeliefert. Der Befund RC-04 bleibt bewusst stehen: die Fluesse fuehren von den Skill-Dateien (Markdown) zur Ablaufsteuerung im Agent-Host; keine Code-Funktion auf ihnen kann parsen. graphcode parst den Kopf in parseSkillFrontmatter beim Ausliefern (scaffold, syncSkills). (CR-GC-1013, CR-GC-1017)
 
 schema ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui`
 
-###### 3.3.4.2.82  `SCHEMA-steering-channel` — Kanalbeitrag zum Rundenprompt
+###### 3.3.4.2.81  `SCHEMA-steering-channel` — Kanalbeitrag zum Rundenprompt
 
 Der Beitrag EINES Steuerungskanals zu einer Runde: der Kanal — und damit sein Rang aus der Ordnung in src/loop/channel-rank.ts, am FLOW als Attribut channelRank gespiegelt — und sein Textblock. Ein Vertrag fuer alle Kanaele, weil sie sich genau darin gleichen und nur im Rang unterscheiden; ein Vertrag je Kanal waere neun Knoten fuer eine Unterscheidung, die kein Leser braucht. Der Rang steht deshalb am Knoten: ohne ihn sind zwei Kanaele mit gleichem Produzenten und Konsumenten im Graphen ununterscheidbar, und der Optimizer schlaegt sie zum Merge vor. Bewusst ohne Zod-Symbol und ohne Vertragstest: informationeller Prompt-Kontext, kein Wire-Format; im Code faehrt jeder Kanal auf einer bestehenden Antwort mit (mutate-Antwort, Generierungsschritt, Authoring Guide), deren Vertrag dort gebunden und getestet ist. Die Befunde R-26 und R-32 bleiben bewusst stehen (Entscheidung des Autors 2026-11-23). (CR-GC-573)
 
 schema ◀ `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory`
 
-###### 3.3.4.2.83  `SCHEMA-steering-delta` — SteeringDelta
+###### 3.3.4.2.82  `SCHEMA-steering-delta` — SteeringDelta
 
 blockingErrors vorher und nachher plus je Dimension before, after, delta.
 
 schema ◀ `FLOW-steering-delta`
 
-###### 3.3.4.2.84  `SCHEMA-steering-snapshot` — SteeringSnapshot
+###### 3.3.4.2.83  `SCHEMA-steering-snapshot` — SteeringSnapshot
 
 Gemappter OntologyGraph, Violations des vollen Katalogs, Fokusmenge, Zahl der blockierenden Fehler, Befunde je Stufe. Beschreibt die Form des Messpunkts; den Bestand prueft die Regel R-08, nicht dieses Schema. Der Befund RC-04 bleibt bewusst stehen: der Snapshot entsteht und wird gelesen im selben Prozess, je Messung neu; ein Parse hiesse, mehrere hundert Elemente je Messung erneut zu pruefen. (CR-GC-786, CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-steering-pair` · `FLOW-steering-snapshot`
 
-###### 3.3.4.2.85  `SCHEMA-store-rebuild-notice` — Store-Neuaufbau-Meldung
+###### 3.3.4.2.84  `SCHEMA-store-rebuild-notice` — Store-Neuaufbau-Meldung
 
 Meldung an den Nutzer nach einem Store-Neuaufbau, mit Grund: cause schema traegt alten und neuen Schema-Fingerabdruck, cause unreadable die Meldung, mit der das Oeffnen scheiterte (CR-GC-796); beide die SSOT-Datei, aus der neu befuellt wurde. Eine Zeile auf stderr beim Start (CR-GC-831).
 
 schema ◀ `FLOW-store-rebuild-notice`
 
-###### 3.3.4.2.86  `SCHEMA-suggest-answer` — Antwort graph_suggest
+###### 3.3.4.2.85  `SCHEMA-suggest-answer` — Antwort graph_suggest
 
 Die Antwort von graph_suggest: Ranking-Ebene, Advisory-Ebene, Hinweis bei abweichender Ebene und die gerankten Vorschlaege, je mit Urteil des Gates. Setzt sich aus SuggestionSchema von se-engine zusammen. Der Handler parst die Antwort, bevor sie den Prozess verlaesst. (CR-GC-1020)
 
 schema ◀ `FLOW-suggest-answer`
 
-###### 3.3.4.2.87  `SCHEMA-suggest-input` — Eingabe graph_suggest
+###### 3.3.4.2.86  `SCHEMA-suggest-input` — Eingabe graph_suggest
 
 Eingabe von graph_suggest: k (ganze Zahl 1 bis 20, Vorgabe 5) und layer (all oder arch, Vorgabe arch). (CR-GC-1016)
 
 schema ◀ `FLOW-suggest-call`
 
-###### 3.3.4.2.88  `SCHEMA-target-profile` — TargetProfile
+###### 3.3.4.2.87  `SCHEMA-target-profile` — TargetProfile
 
 intentAnchors (3-7 Strings), sonst kein Feld (strikt). Der Vertrag der Profildatei, die zwei Schreiber und einen Leser hat. Gewichte und Zielwerte sind zurueckgebaut (CR-GC-861); eine Datei, die sie noch traegt, scheitert laut beim Laden.
 
 schema ◀ `FLOW-target-profile` · `FLOW-target-profile-file`
 
-###### 3.3.4.2.89  `SCHEMA-test-impact-anfrage` — Testauswahl-Anfrage
+###### 3.3.4.2.88  `SCHEMA-test-impact-anfrage` — Testauswahl-Anfrage
 
 Aufrufvertrag von impactedTests: der ganze geladene Graph, die geaenderten Knoten und die Tiefe, Untergrenze 4 Schritte. Bindung statt Kopie. (CR-GC-1025)
 
 schema ◀ `FLOW-select-request` · `FLOW-select-request-lane`
 
-###### 3.3.4.2.90  `SCHEMA-test-ingest-answer` — GraphTestIngestAnswer
+###### 3.3.4.2.89  `SCHEMA-test-ingest-answer` — GraphTestIngestAnswer
 
 Antwort von graph_test_ingest: applied, assignments, bindings (neu gebundene Dateien), unresolved, withdrawn, success, tier, violations, graphVersion. Der Handler parst sie beim Erzeugen.
 
 schema ◀ `FLOW-meldung` · `FLOW-test-ingest-answer`
 
-###### 3.3.4.2.91  `SCHEMA-test-ingest-input` — GraphTestIngestInput
+###### 3.3.4.2.90  `SCHEMA-test-ingest-input` — GraphTestIngestInput
 
 Eingang von graph_test_ingest: ein Objekt mit consumerId, dryRun und dem Pflichtfeld ingest. ingest traegt genau eine von drei Varianten, gewaehlt ueber art: report (roher vitest-JSON, changeSet optional), results (Liste mit file, result, tool, evidence, changeSet optional) oder withdraw (nur changeSet, Pflicht). Zwei Quellen zugleich und keine Eingabe sind nicht ausdrueckbar. (CR-GC-992)
 
 schema ◀ `FLOW-test-ingest-call` · `FLOW-test-ingest-call-agent` · `FLOW-test-run-report-code`
 
-###### 3.3.4.2.92  `SCHEMA-test-refs` — testRefs (Laufdateien eines TEST)
+###### 3.3.4.2.91  `SCHEMA-test-refs` — testRefs (Laufdateien eines TEST)
 
 Attributvertrag testRefs am TEST: Liste der Laufdateien (file, case, tool, level, result). Ein Familienvertrag (contracts ontology.ts); gelesen ueber den einen dreiwertigen Leser readTestRefs (absent, invalid, bound; CR-SM-360).
 
-###### 3.3.4.2.93  `SCHEMA-test-selection` — TestSelection
+###### 3.3.4.2.92  `SCHEMA-test-selection` — TestSelection
 
 command, tests mit testRefs, coverage, unresolved. Der Vertrag der graph_tests-Antwort.
 
 schema ◀ `FLOW-test-selection`
 
-###### 3.3.4.2.94  `SCHEMA-tests-input` — Eingabe graph_tests
+###### 3.3.4.2.93  `SCHEMA-tests-input` — Eingabe graph_tests
 
 Eingabe von graph_tests: changeSet (mindestens eine uid) und depth (ganze Zahl ab 0, Vorgabe 1). (CR-GC-1014)
 
 schema ◀ `FLOW-tests-call`
 
-###### 3.3.4.2.95  `SCHEMA-tool-context` — Werkzeug-Kontext
+###### 3.3.4.2.94  `SCHEMA-tool-context` — Werkzeug-Kontext
 
 Was jeder Werkzeugaufruf mitbekommt: Griff, Audit-Log, Graphversion, Sitzung, Aufrufer. Zod-Vertrag der Form: Träger und Funktionen, geparst in createToolContext, zurück geht das Original. Die genauen Signaturen stehen an der Schnittstelle ToolContext, die ToolPort erweitert.
 
 schema ◀ `FLOW-read-bind` · `FLOW-tool-context`
 
-###### 3.3.4.2.96  `SCHEMA-trajectory` — Trajectory/Outcome
+###### 3.3.4.2.95  `SCHEMA-trajectory` — Trajectory/Outcome
 
 append-only Lern-Emission: ts, consumerId, consumerType, operation, opCounts, applied, outcome und die Violation-Zaehler. @sigloch/learning-core. materializeTrajectory parst jede Grundzeile, bevor sie nach trajectory.jsonl geht. (Kopie entfernt CR-GC-454; Parse CR-GC-1019)
 
 schema ◀ `FLOW-trajectory`
 
-###### 3.3.4.2.97  `SCHEMA-typbindung-eingabe` — Typbindung-Anfrage
+###### 3.3.4.2.96  `SCHEMA-typbindung-eingabe` — Typbindung-Anfrage
 
 Aufrufvertrag des Typbindungs-Erzeugers: Graph, gerichtete Aufrufe aus dem Code (funcCalls), je Kette die Abstaende vom Ausloeser (ChainRoles.depth), Quelltexte der realRef-Dateien, Altlast und Zielpfad. typbindungen parst ihn beim Eintritt. (CR-GC-1027)
 
 schema ◀ `FLOW-typbindung-eingabe`
 
-###### 3.3.4.2.98  `SCHEMA-typbindung-ergebnis` — Typbindung-Ergebnis
+###### 3.3.4.2.97  `SCHEMA-typbindung-ergebnis` — Typbindung-Ergebnis
 
 Text der Bindungsdatei und je Blatt-FUNC der Befund: gebunden, Altlast oder nicht pruefbar mit Grund. typbindungen parst ihn, bevor es ihn zurueckgibt. (CR-GC-1027)
 
 schema ◀ `FLOW-cli-output-typbindung` · `FLOW-typbindung-bericht` · `FLOW-typbindung-ergebnis`
 
-###### 3.3.4.2.99  `SCHEMA-typbindung-optionen` — Typbindung-Optionen
+###### 3.3.4.2.98  `SCHEMA-typbindung-optionen` — Typbindung-Optionen
 
 Aufrufvertrag des Verbs typbindung: das Repo und optional der Pfad der Bindungsdatei. executeTypbindung parst ihn beim Eintritt. (CR-GC-1027)
 
 schema ◀ `FLOW-typbindung-aufruf`
 
-###### 3.3.4.2.100  `SCHEMA-update-event` — UpdateEvent
+###### 3.3.4.2.99  `SCHEMA-update-event` — UpdateEvent
 
 SSE invalidate Event: type, domains (graph/rules/readiness/suggestions), ts und optional version. Einmal in contracts definiert, damit emittierender Harness und Viewer denselben Vertrag lesen. (Kopie entfernt CR-GC-454)
 
 schema ◀ `FLOW-broadcast-hook` · `FLOW-broadcast-hook-sse` · `FLOW-live-event` · `FLOW-sse-frame` · `FLOW-update-hook`
 
-###### 3.3.4.2.101  `SCHEMA-upgrade-report` — Upgrade-Bericht
+###### 3.3.4.2.100  `SCHEMA-upgrade-report` — Upgrade-Bericht
 
 Bericht von graphcode upgrade: Zielversion, Drift, fehlende und veraltete Skills und Policy-Felder, veraltete Familienpakete, Schritte. executeUpgrade parst ihn an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-cli-output-upgrade` · `FLOW-install-result-upgrade`
 
-###### 3.3.4.2.102  `SCHEMA-verlauf` — Verlauf
+###### 3.3.4.2.101  `SCHEMA-verlauf` — Verlauf
 
 Je committetem Stand Commit, Datum, Marken, Befunde je Stufe, Fehler, Steuerwert je Regel, Testergebnisse und bewertbare Ketten; dazu die nicht ausgewerteten Regeln und die Zahl der uebersprungenen Staende.
 
 schema ◀ `FLOW-verlauf-report`
 
-###### 3.3.4.2.103  `SCHEMA-verlauf-request` — Verlaufsauftrag
+###### 3.3.4.2.102  `SCHEMA-verlauf-request` — Verlaufsauftrag
 
 Der Auftrag des Hosts an die Verlaufsrechnung: repoRoot, storeDir (oder null ohne Zwischenspeicher), policy (MetricPolicy), policySource und window (die juengsten N Staende, null fuer alle). graph_readiness parst ihn vor dem Aufruf. (CR-GC-1018)
 
 schema ◀ `FLOW-verlauf-request`
 
-###### 3.3.4.2.104  `SCHEMA-vertragstest-bericht` — VertragstestBerichtSchema
+###### 3.3.4.2.103  `SCHEMA-vertragstest-bericht` — VertragstestBerichtSchema
 
 Je SCHEMA die erzeugte Datei mit Zahl der Faelle, den verworfenen Faellen und den Stellen, an denen die Tiefe oder ein z.lazy den Umfang begrenzte (begrenzt), oder der Fehler. erzeugeVertragstests parst ihn, bevor es ihn zurueckgibt. (CR-GC-962, CR-GC-980)
 
 schema ◀ `FLOW-cli-output-vertragstest` · `FLOW-vertragstest-bericht`
 
-###### 3.3.4.2.105  `SCHEMA-vertragstest-satz` — VertragstestSatzSchema
+###### 3.3.4.2.104  `SCHEMA-vertragstest-satz` — VertragstestSatzSchema
 
 Je SCHEMA uid, Datei und Zod-Symbol, oder uid, Datei unter packages/<name>/src, Symbol und Paket @sigloch/<name> (external), oder uid und Vertragsdatei (.md ohne Symbol). erzeugeVertragstests parst ihn an der Grenze. (CR-GC-962, CR-GC-965, CR-GC-981)
 
 schema ◀ `FLOW-vertragstest-satz`
 
-###### 3.3.4.2.106  `SCHEMA-vitest-lauf` — VitestLauf
+###### 3.3.4.2.105  `SCHEMA-vitest-lauf` — VitestLauf
 
 Vertrag des vitest-Laufs: status, signal, bericht (JSON-Text, optional).
 
 schema ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full`
 
-###### 3.3.4.2.107  `SCHEMA-work-set` — Arbeitsmenge
+###### 3.3.4.2.106  `SCHEMA-work-set` — Arbeitsmenge
 
 Die uids, die die laufende Sitzung geschrieben hat, abgeleitet aus dem Audit-Log; schneidet Befundlisten auf die Arbeit der Sitzung. Felder: uids (sortiert, leer heisst: noch kein Schreibzug) und zuege (Zahl der angewandten Stapel). Der Werkzeug-Kontext parst sie beim Erzeugen.
 
 schema ◀ `FLOW-work-set`
 
-###### 3.3.4.2.108  `SCHEMA-zug-anfrage` — Anfrage an zugBericht
+###### 3.3.4.2.107  `SCHEMA-zug-anfrage` — Anfrage an zugBericht
 
 Der Aufruf von zugBericht als ein Objekt: before und after als Graph nach GraphSchema aus graph-api-core, policy nach MetricPolicySchema aus contracts, probe als Wahrheitswert und optional davor mit dem schon gemessenen Steuerwert. zugBericht parst die Anfrage und rechnet auf den Originalen. (CR-GC-1055)
 
 schema ◀ `FLOW-zug-anfrage` · `FLOW-zug-anfrage-suggest`
 
-###### 3.3.4.2.109  `SCHEMA-zug-bericht` — Bericht zum Zug
+###### 3.3.4.2.108  `SCHEMA-zug-bericht` — Bericht zum Zug
 
 Die Berichte zu einem angenommenen Zug: Steuerwert und Dateiliste immer, das Architekturmass und metricsAfter nur im Probelauf. metricsAfter traegt die geaenderten Zeilen im Stand danach in chains, modules, functions und riskCarriers mit risks und surface, dazu removed mit den entfallenen Kennungen je Liste; leere Listen heissen keine Kennzahl geaendert. Quert die Grenze vom Messwerk zur Werkzeugschicht. (CR-GC-778, CR-GC-790)
 
@@ -17376,277 +17364,271 @@ Vertragstest SCHEMA-rule-violation gegen das Paket @sigloch/contracts/harness: d
 
 verify ▶ `SCHEMA-rule-violation` · testRefs: `tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts`
 
-#### 3.4.271  `TEST-vertrag-rules-evaluate-input` — Vertragstest Eingabe rules_evaluate
-
-Erzeugter Vertragstest SCHEMA-rules-evaluate-input: jede detail-Form, Vorgabe full, Ablehnung eines fremden Werts. (CR-GC-1014)
-
-verify ▶ `SCHEMA-rules-evaluate-input` · testRefs: `tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts`
-
-#### 3.4.272  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
+#### 3.4.271  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
 
 Erzeugter Vertragstest SCHEMA-rules-get-violations-input: jede severity und detail-Form, Ablehnung fremder Werte. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-get-violations-input` · testRefs: `tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts`
 
-#### 3.4.273  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
+#### 3.4.272  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
 
 Vertragstest SCHEMA-schema-fingerprint, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schema-fingerprint` · testRefs: `tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts`
 
-#### 3.4.274  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
+#### 3.4.273  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
 
 Vertragstest SCHEMA-schlupf-zeile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schlupf-zeile` · testRefs: `tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts`
 
-#### 3.4.275  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
+#### 3.4.274  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
 
 Vertragstest SCHEMA-session-registry, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-session-registry` · testRefs: `tests/vertrag/SCHEMA-session-registry.vertrag.test.ts`
 
-#### 3.4.276  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
+#### 3.4.275  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
 
 Prueft ShimRequestSchema gegen das Beispiel und jedes Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-shim-request` · testRefs: `tests/vertrag/SCHEMA-shim-request.vertrag.test.ts`
 
-#### 3.4.277  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
+#### 3.4.276  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
 
 Vertragstest SCHEMA-sitzungsende: erzeugt aus dem Zod-Schema (Werteliste eingefroren, jeder Wert angenommen, Fremdwert abgelehnt). Der Parse in end und die gebundenen Signale stehen in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-sitzungsende` · testRefs: `tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts`
 
-#### 3.4.278  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
+#### 3.4.277  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
 
 Vertragstest SCHEMA-skill-sync-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Grenzen. (CR-GC-999)
 
 verify ▶ `SCHEMA-skill-sync-result` · testRefs: `tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts`
 
-#### 3.4.279  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
+#### 3.4.278  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
 
 Erzeugter Vertragstest SCHEMA-skill-text: Beispiel mit name, description und version, Ablehnung je fehlendem Feld, je falschem Typ, version unter 0 und eines Zusatzfelds. (CR-GC-1013)
 
 verify ▶ `SCHEMA-skill-text` · testRefs: `tests/vertrag/SCHEMA-skill-text.vertrag.test.ts`
 
-#### 3.4.280  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
+#### 3.4.279  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
 
 Vertragstest SCHEMA-steering-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-delta` · testRefs: `tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts`
 
-#### 3.4.281  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
+#### 3.4.280  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
 
 Vertragstest SCHEMA-steering-snapshot, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-snapshot` · testRefs: `tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts`
 
-#### 3.4.282  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
+#### 3.4.281  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
 
 Vertragstest SCHEMA-store-rebuild-notice, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-store-rebuild-notice` · testRefs: `tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts`
 
-#### 3.4.283  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
+#### 3.4.282  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
 
 Prueft GraphSuggestAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-suggest-answer` · testRefs: `tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts`
 
-#### 3.4.284  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
+#### 3.4.283  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
 
 Erzeugter Vertragstest SCHEMA-suggest-input: k und layer, Ablehnung ausserhalb 1 bis 20 und einer fremden Ebene. (CR-GC-1016)
 
 verify ▶ `SCHEMA-suggest-input` · testRefs: `tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts`
 
-#### 3.4.285  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
+#### 3.4.284  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
 
 Vertragstest SCHEMA-target-profile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-target-profile` · testRefs: `tests/vertrag/SCHEMA-target-profile.vertrag.test.ts`
 
-#### 3.4.286  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
+#### 3.4.285  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
 
 Vertragstest SCHEMA-test-impact-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-test-impact-anfrage` · testRefs: `tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts`
 
-#### 3.4.287  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
+#### 3.4.286  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
 
 Vertragstest SCHEMA-test-ingest-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-test-ingest-answer` · testRefs: `tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts`
 
-#### 3.4.288  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
+#### 3.4.287  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
 
 Vertragstest SCHEMA-test-ingest-input, aus dem Schema erzeugt (graphcode vertragstest): je Variante die Annahme, je Pflichtfeld die Ablehnung, Typ, Enum, Mindestlaenge und Zusatzfeld, dazu die Werteliste des Art-Felds. (CR-GC-992)
 
 verify ▶ `SCHEMA-test-ingest-input` · testRefs: `tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts`
 
-#### 3.4.289  `TEST-vertrag-test-refs` — Vertragstest TestRefs
+#### 3.4.288  `TEST-vertrag-test-refs` — Vertragstest TestRefs
 
 Vertragstest SCHEMA-test-refs, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-refs` · testRefs: `tests/vertrag/SCHEMA-test-refs.vertrag.test.ts`
 
-#### 3.4.290  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
+#### 3.4.289  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
 
 Vertragstest SCHEMA-test-selection, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-selection` · testRefs: `tests/vertrag/SCHEMA-test-selection.vertrag.test.ts`
 
-#### 3.4.291  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
+#### 3.4.290  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
 
 Erzeugter Vertragstest SCHEMA-tests-input: changeSet und depth, Ablehnung einer leeren Liste und negativer Tiefe. (CR-GC-1014)
 
 verify ▶ `SCHEMA-tests-input` · testRefs: `tests/vertrag/SCHEMA-tests-input.vertrag.test.ts`
 
-#### 3.4.292  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
+#### 3.4.291  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
 
 Erzeugter Vertragstest SCHEMA-tool-context: Beispiel, Ablehnung je fehlendem Mitglied, fremder Schlüssel. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/vertrag/SCHEMA-tool-context.vertrag.test.ts`
 
-#### 3.4.293  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
+#### 3.4.292  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
 
 Vertragstest SCHEMA-trajectory gegen das Paket @sigloch/learning-core/interfaces: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-trajectory` · testRefs: `tests/vertrag/SCHEMA-trajectory.vertrag.test.ts`
 
-#### 3.4.294  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
+#### 3.4.293  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
 
 Vertragstest SCHEMA-typbindung-eingabe, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-eingabe` · testRefs: `tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts`
 
-#### 3.4.295  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
+#### 3.4.294  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
 
 Vertragstest SCHEMA-typbindung-ergebnis, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-ergebnis` · testRefs: `tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts`
 
-#### 3.4.296  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
+#### 3.4.295  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
 
 Vertragstest SCHEMA-typbindung-optionen, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-optionen` · testRefs: `tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts`
 
-#### 3.4.297  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
+#### 3.4.296  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
 
 Vertragstest SCHEMA-update-event, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-update-event` · testRefs: `tests/vertrag/SCHEMA-update-event.vertrag.test.ts`
 
-#### 3.4.298  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
+#### 3.4.297  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
 
 Vertragstest SCHEMA-upgrade-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-upgrade-report` · testRefs: `tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts`
 
-#### 3.4.299  `TEST-vertrag-verlauf` — Vertragstest Verlauf
+#### 3.4.298  `TEST-vertrag-verlauf` — Vertragstest Verlauf
 
 Vertragstest SCHEMA-verlauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-verlauf` · testRefs: `tests/vertrag/SCHEMA-verlauf.vertrag.test.ts`
 
-#### 3.4.300  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
+#### 3.4.299  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
 
 Erzeugter Vertragstest SCHEMA-verlauf-request: mit und ohne Zwischenspeicher und Fenster, Ablehnung eines Fensters unter 1 und einer ungueltigen Policy. (CR-GC-1018)
 
 verify ▶ `SCHEMA-verlauf-request` · testRefs: `tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts`
 
-#### 3.4.301  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
+#### 3.4.300  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
 
 Erzeugter Vertragstest SCHEMA-vertragstest-bericht
 
 verify ▶ `SCHEMA-vertragstest-bericht` · testRefs: `tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts`
 
-#### 3.4.302  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
+#### 3.4.301  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
 
 Erzeugter Vertragstest SCHEMA-vertragstest-satz
 
 verify ▶ `SCHEMA-vertragstest-satz` · testRefs: `tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts`
 
-#### 3.4.303  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
+#### 3.4.302  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
 
 Vertragstest SCHEMA-vitest-lauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-vitest-lauf` · testRefs: `tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts`
 
-#### 3.4.304  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
+#### 3.4.303  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
 
 Vertragstest SCHEMA-work-set: das erzeugte Beispiel und die Ablehnung je Pflichtfeld, dazu von Hand die leere Menge, negative und gebrochene Zugzahl, leere uid. (CR-GC-975)
 
 verify ▶ `SCHEMA-work-set` · testRefs: `tests/vertrag/SCHEMA-work-set.vertrag.test.ts`
 
-#### 3.4.305  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
+#### 3.4.304  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
 
 Prueft ZugAnfrage gegen das Beispiel, jedes Pflichtfeld und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)
 
 verify ▶ `SCHEMA-zug-anfrage` · testRefs: `tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts`
 
-#### 3.4.306  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
+#### 3.4.305  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
 
 Vertragstest SCHEMA-zug-bericht, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-zug-bericht` · testRefs: `tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts`
 
-#### 3.4.307  `TEST-vertragstest-generator` — Vertragstest-Generator
+#### 3.4.306  `TEST-vertragstest-generator` — Vertragstest-Generator
 
 Unit-Tests des Erzeugers (je Konstrukt ein kleines Schema: verschachteltes Objekt, Liste, Tupel, Record, Union, optional, Tiefengrenze, rekursives z.lazy) und das Verb gegen ein Temp-Repo mit Parameter-Property: Datei entsteht, fremde und ungebundene SCHEMA fehlen, fehlendes Symbol im Bericht, uid ohne realRef ist Aufruffehler
 
 verify ▶ `REQ-contract-test-cases` · `REQ-contract-test-generation` · `REQ-contract-test-manual` · testRefs: `tests/vertragstest.test.ts`
 
-#### 3.4.308  `TEST-view-fmea` — Sicht FMEA zeigt Ort
+#### 3.4.307  `TEST-view-fmea` — Sicht FMEA zeigt Ort
 
 Abnahme der Datei tests/view-fmea.test.ts: die Sicht fmea sortiert nach Prioritaet und nennt je Risiko Kette, Traeger, Gegenmassnahme mit Erfueller oder fehlender Funktion, Nachweis mit Datei, Ergebnis und Datum sowie den Analyse-CR.
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/view-fmea.test.ts`
 
-#### 3.4.309  `TEST-views-auditor` — Sichten fuer den Auditor
+#### 3.4.308  `TEST-views-auditor` — Sichten fuer den Auditor
 
 Abnahme der Datei tests/views.auditor.test.ts: die Nachweismatrix zeigt, auf welcher Ebene eine Anforderung sitzt, und die Verifikationsmatrix, welcher Test eine Schnittstelle zwischen zwei Funktionen abdeckt. Beides stand im Graphen und war ohne Lauf nicht lesbar.
 
 verify ▶ `REQ-doc-export` · `REQ-readiness-model` · testRefs: `tests/views.auditor.test.ts`
 
-#### 3.4.310  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
+#### 3.4.309  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
 
 Abnahme der Datei tests/views.conformance.test.ts: eine Sicht darf nur lesen, was Ontologie und Regeln deklarieren. Die Fehlerklasse dagegen ist die volle Konformitaet auf einer leeren Sicht, also ein gruener Bericht ueber nichts.
 
 verify ▶ `REQ-doc-export` · `REQ-shared-views-no-fork` · testRefs: `tests/views.conformance.test.ts`
 
-#### 3.4.311  `TEST-violation-context` — Reparatur-Kontext am Verstoss
+#### 3.4.310  `TEST-violation-context` — Reparatur-Kontext am Verstoss
 
 Abnahme der Datei tests/mcp.violation-context.test.ts: die Regel-Werkzeuge reichen den Reparatur-Kontext der Contracts durch, statt ihn flachzuklopfen. Wer einen Verstoss aufloest, bekommt Hinweis und Kandidaten aus derselben Antwort, ohne eine zweite Abfrage.
 
 verify ▶ `REQ-precise-context` · `REQ-rule-enforcement` · testRefs: `tests/mcp.violation-context.test.ts`
 
-#### 3.4.312  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
+#### 3.4.311  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
 
 Der Skill-Text nennt nur Felder, Gruende und Regeln, die die Vertraege RiskCarriers, RequirementScope, ChainMetrics und der Regelkatalog tragen, und keine Rechenvorschrift. Der dritte Schritt liest answerPath und answerPathBlockedBy so, wie chainMetrics sie rechnet: die Liste nennt nur die Hindernisse auf dem Weg.
 
 verify ▶ `REQ-vorbereitung-constraints` · `REQ-vorbereitung-reads-metrics` · testRefs: `tests/skill-vorbereitung-felder.test.ts`
 
-#### 3.4.313  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
+#### 3.4.312  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
 
 Ein direkter handler-Aufruf bekommt die Defaults des Schemas (graph_elements limit 100) und scheitert bei ungueltiger Eingabe an der Pruefung.
 
 verify ▶ `REQ-tool-input-parsed-once` · `REQ-werkzeuge-wirken-im-repo` · testRefs: `tests/werkzeug-eingang-geparst.test.ts`
 
-#### 3.4.314  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
+#### 3.4.313  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
 
 Typ-Test (expectTypeOf, geprueft von tsc): ein Werkzeug der Fabrik hat sein Ergebnis statt any, das Schema bleibt am Werkzeug, ein unbekannter Name ist kein Schluessel.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · testRefs: `tests/werkzeug-register-typ.test.ts`
 
-#### 3.4.315  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
+#### 3.4.314  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
 
 Ein Spezifikationslauf, der in einem Zug alle Knoten anfasst, bekommt einen Umfang-Ausweis konstanter Groesse: die Scheibe als Zahl statt als uid-Liste, in allen drei Lesewerkzeugen, auf echtem Kuzu-Store.
 
 verify ▶ `REQ-token-efficiency` · testRefs: `tests/working-set.spezlauf.test.ts`
 
-#### 3.4.316  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
+#### 3.4.315  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
 
 Faehrt an einem Modell auf Platte je Zug einen Probelauf und wendet denselben Zug danach echt an. Prueft, dass jede Zeile des Berichts die Zeile von graph_metrics nach dem Anwenden ist, dass jede nicht genannte Zeile die von davor ist und dass entfallene Kennungen stimmen. Dazu der Zug ohne Wirkung mit leeren Listen und der abgelehnte Zug ohne Bericht. (CR-GC-790)
 

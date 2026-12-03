@@ -1,9 +1,8 @@
 /**
  * tools/report.ts — read-only REPORTING tools (MOD-mcp-tools, CR-GC-256).
  *
- * The derived views on the governed graph: rules (rules_evaluate /
- * rules_get_violations), audit (audit_trail / audit_stats),
- * readiness (graph_readiness), selective tests (graph_tests) and the authoring /
+ * The derived views on the governed graph: rules (rules_get_violations), audit (audit_trail /
+ * audit_stats), readiness (graph_readiness), selective tests (graph_tests) and the authoring /
  * help surface (graph_help / graph_authoring_guide). All read-only — every number
  * here is derived from `harness.evaluateRules()` or the audit log, never stored.
  *
@@ -105,8 +104,6 @@ function inArbeitsreihenfolge(groups: ViolationGroup[], acceptedByRule: Readonly
     .sort((a, b) => (SCHWERE[a.severity] ?? 3) - (SCHWERE[b.severity] ?? 3) || stufenRang(a.ruleId) - stufenRang(b.ruleId));
 }
 
-export const RulesEvaluateInputSchema = z.object({ detail: detailField });
-
 export const RulesGetViolationsInputSchema = z.object({
   severity: z.enum(['error', 'warning', 'info']).optional(),
   detail: detailField,
@@ -199,43 +196,6 @@ export function bindReportTools(ctx: ToolPort) {
     return { marked, open: marked.length - accepted, accepted };
   };
 
-  const rules_evaluate: MCPTool<
-    typeof RulesEvaluateInputSchema,
-    {
-      violations: MarkedFinding[] | ViolationGroupWithStage[];
-      /** CR-GC-1053: Befunde ohne Abnahme / mit Abnahme; Summe = Zahl aller Befunde. */
-      open: number;
-      accepted: number;
-      skipped: string[];
-      notInGate: string[];
-      importCoverage: ImportCoverage | null;
-      callCoverage: CallCoverage | null;
-    }
-  > = {
-    name: 'rules_evaluate',
-    description:
-      'The whole rule picture in three non-overlapping layers: what FIRED, what was NOT evaluated ' +
-      '(`skipped`), and what the gate catalog does not carry at all (`notInGate`). Take it when you ' +
-      'want to know what the judgement could and could not see; take rules_get_violations when you want ' +
-      'the work list. Reading the result without `skipped` treats a partial figure as a complete one. ' +
-      '`graph_help({token:"rules_evaluate"})` explains the layers. Read-only.',
-    inputSchema: RulesEvaluateInputSchema,
-    async handler(raw) {
-      const input = RulesEvaluateInputSchema.parse(raw);
-      const ev = evaluateAll(harness);
-      const t = trenne(ev.findings);
-      return {
-        violations: project(t.marked, input.detail),
-        open: t.open,
-        accepted: t.accepted,
-        skipped: ev.skipped,
-        notInGate: ev.notInGate,
-        importCoverage: ev.importCoverage,
-        callCoverage: ev.callCoverage,
-      };
-    },
-  };
-
   const rules_get_violations: MCPTool<
     typeof RulesGetViolationsInputSchema,
     {
@@ -247,7 +207,7 @@ export function bindReportTools(ctx: ToolPort) {
       skipped: string[];
       notInGate: string[];
       umfang: Umfang;
-      /** CR-GC-1060: nur bei `scope: "all"`, dieselben Felder wie `rules_evaluate`. */
+      /** CR-GC-1060: nur bei `scope: "all"`. */
       importCoverage?: ImportCoverage | null;
       callCoverage?: CallCoverage | null;
       /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
@@ -257,9 +217,11 @@ export function bindReportTools(ctx: ToolPort) {
     name: 'rules_get_violations',
     description:
       'The work list: what is broken, each finding with its `fixHint` and candidate targets. Take it ' +
-      'to REPAIR; rules_evaluate shows what was not evaluated. `scope` session ' +
-      '(default): uids this session WROTE, `umfang` counts the rest; all: whole model. ' +
-      '`total` counts only the evaluated rules, so read it with `skipped`.',
+      'to REPAIR. `scope` session (default): uids this session WROTE, `umfang` counts the rest; ' +
+      'all: whole model, plus what the judgement could not see: `skipped` (not evaluated), ' +
+      '`notInGate` (not in the gate catalog), `importCoverage`, `callCoverage`. ' +
+      '`total` counts only the evaluated rules; reading it without `skipped` treats a partial ' +
+      'figure as a complete one. `graph_help({token:"rules_get_violations"})` explains the layers.',
     inputSchema: RulesGetViolationsInputSchema,
     async handler(raw) {
       const input = RulesGetViolationsInputSchema.parse(raw);
@@ -403,7 +365,7 @@ export function bindReportTools(ctx: ToolPort) {
         graphVersion: graphVersion(),
         intentCoverage: coverage,
         skipped: ev.skipped,
-        // CR-GC-489: die REICHWEITE gehoert neben das Urteil. `rules_evaluate` fuehrte sie
+        // CR-GC-489: die REICHWEITE gehoert neben das Urteil. `rules_get_violations({scope:"all"})` fuehrt sie
         // schon als Geschwister von `skipped`; hier fehlte sie — und genau hier liest jemand
         // „wie fertig bin ich?". Ohne sie sieht 0 % Bindung aus wie 0 Verstoesse (gemessen:
         // FUNC-realRef 100/92/81 % in drei Repos, 0 % in moneyflow).
@@ -632,7 +594,6 @@ export function bindReportTools(ctx: ToolPort) {
   };
 
   return {
-    rules_evaluate,
     rules_get_violations,
     graph_readiness,
     graph_tests,

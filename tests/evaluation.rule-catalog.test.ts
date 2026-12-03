@@ -254,7 +254,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
 
   it('die Beschreibungen behaupten keine Vollstaendigkeit, die sie nicht haben (CR-GC-428/519, gekuerzt CR-GC-612)', () => {
     /*
-     * CR-GC-612: die alte Fassung pruefte die Beschreibung von `rules_evaluate` WORTGLEICH — sie
+     * CR-GC-612: die alte Fassung pruefte die Beschreibung des zusammengelegten Werkzeugs WORTGLEICH — sie
      * trug 2.500 Zeichen Regelsemantik (welcher Block aus welchem Katalog, welche Praefixe in
      * `skipped` stehen), und diese Semantik steht jetzt in `graph_help`, wo sie auf Abruf geholt
      * wird statt in jeder Executor-Runde mitzureisen.
@@ -263,7 +263,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
      * Herleitung: dass das Ergebnis ohne `skipped` eine Teilzahl ist. Genau das wird hier geprueft;
      * die Herleitung prueft `graph_help` (tests/vorspann.test.ts).
      */
-    const description = tools.rules_evaluate.description;
+    const description = tools.rules_get_violations.description;
     expect(description).toMatch(/skipped/);
     expect(description).toMatch(/partial figure as a complete one/i);
     expect(description).toMatch(/notInGate/);

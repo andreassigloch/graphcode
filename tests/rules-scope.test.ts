@@ -1,7 +1,7 @@
 /**
  * CR-GC-1060 — `rules_get_violations({scope})`: `session` (Standard) antwortet ueber die Arbeitsmenge der
- * Sitzung, `all` ueber das ganze Modell und traegt dieselbe Antwort wie `rules_evaluate`
- * (Befunde, skipped, notInGate, open, accepted, importCoverage, callCoverage). Echter Kuzu-Store auf Platte.
+ * Sitzung, `all` ueber das ganze Modell und traegt zusaetzlich skipped, notInGate, importCoverage und
+ * callCoverage. CR-GC-1065: `rules_evaluate` ist nicht mehr registriert. Echter Kuzu-Store auf Platte.
  *
  * @author andreas@siglochconsulting
  */
@@ -14,6 +14,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { RulesGetViolationsInputSchema } from '../src/projections/report.js';
+import { TOOL_HELP } from '../src/projections/tool-help.js';
 import { TASK_ENTRY } from '@sigloch/contracts/se';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { alsFormatE } from './helpers/format-e.js';
@@ -50,9 +51,15 @@ afterAll(async () => {
   rmSync(tmp, { recursive: true, force: true });
 });
 
-const GLEICH = ['violations', 'skipped', 'notInGate', 'open', 'accepted', 'importCoverage', 'callCoverage'] as const;
+describe('CR-GC-1065: rules_evaluate ist weg', () => {
+  it('weder im Register noch in der Werkzeughilfe', () => {
+    expect(Object.keys(tools)).not.toContain('rules_evaluate');
+    expect(Object.keys(TOOL_HELP)).not.toContain('rules_evaluate');
+    expect(Object.keys(tools)).toContain('rules_get_violations');
+  });
+});
 
-describe('CR-GC-1060: scope all = rules_evaluate', () => {
+describe('CR-GC-1060: scope all', () => {
   it('vor dem ersten Schreibzug: session und Vorgabe liefern dieselbe Antwort ohne Reichweitenfelder', async () => {
     const vorgabe = await tools.rules_get_violations.handler({ detail: 'summary' });
     const session = await tools.rules_get_violations.handler({ scope: 'session', detail: 'summary' });
@@ -68,10 +75,13 @@ describe('CR-GC-1060: scope all = rules_evaluate', () => {
   });
 
   for (const detail of ['full', 'summary', 'grouped'] as const) {
-    it(`detail ${detail}: all traegt dieselben Felder wie rules_evaluate`, async () => {
+    it(`detail ${detail}: all traegt Befunde, skipped, notInGate, open, accepted und beide Reichweiten`, async () => {
       const all = (await tools.rules_get_violations.handler({ scope: 'all', detail })) as unknown as Record<string, unknown>;
-      const ev = (await tools.rules_evaluate.handler({ detail })) as unknown as Record<string, unknown>;
-      for (const k of GLEICH) expect(all[k], k).toEqual(ev[k]);
+      expect(Array.isArray(all.violations)).toBe(true);
+      expect(Array.isArray(all.skipped)).toBe(true);
+      expect(Array.isArray(all.notInGate)).toBe(true);
+      expect(typeof all.open).toBe('number');
+      expect(typeof all.accepted).toBe('number');
       expect((all.umfang as { art: string }).art).toBe('ganzes-modell');
       expect(all.callCoverage).not.toBeUndefined();
       expect(all.importCoverage).not.toBeUndefined();
