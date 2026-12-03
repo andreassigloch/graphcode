@@ -503,6 +503,12 @@
       "commitRef": "2db8275"
     },
     {
+      "id": "CR-GC-1060",
+      "type": "CR",
+      "name": "CR-GC-1058 Teil 2: ein Regel-Werkzeug rules_get_violations mit Parameter für den Umfang (volles Bild mit skipped und notInGate), rules_evaluate entfällt; Aufrufer: 57 Dateien in graphcode, @sigloch/cr host.ts:252 (regelnEvaluieren, Familien-Zug), graph-view-edit; nimmt ITEM-2026-1824 mit; darf CLAUDE.md von graphcode ändern. Offen: Name und Werte des Parameters",
+      "description": "docs/cr/open/CR-GC-1060-cr-gc-1058-teil-2-ein-regel-werkzeug-rul.md"
+    },
+    {
       "id": "CR-GC-107",
       "type": "CR",
       "name": "Dashboard auf SE-Ontologie",
@@ -42681,5 +42687,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1738
+  "graphVersion": 1739
 }

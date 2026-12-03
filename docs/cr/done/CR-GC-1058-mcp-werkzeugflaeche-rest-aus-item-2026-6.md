@@ -38,6 +38,8 @@ entfallenden Werkzeug-FUNCs und die neuen Verben. Danach: ITEM-2026-606 (ToolSea
 
 1. Die MCP-Liste nennt die vier Service-Operationen nicht mehr; die Verben laufen und schreiben die Audit-Spur.
 2. Es gibt ein Regel-Werkzeug; kein Skill, Test oder Hilfetext nennt die alten Namen (grep).
+   Nachtrag 2026-12-03: nicht in diesem CR eingelöst. Teil 2 baut CR-GC-1060 (graphcode), dazu CR-SM-466
+   (`@sigloch/cr`) und CR-GVE-410 (graph-view-edit).
 3. Volle Suite grün; RC-01 und RC-12 ohne neuen Befund.
 
 ## Entscheidungen

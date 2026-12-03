@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 662 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 663 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 662 CR · 650 done · 1 open.
+Total: 663 CR · 650 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -282,6 +282,7 @@ Total: 662 CR · 650 done · 1 open.
 | `CR-GC-1057` | done | Default detail der Regel-Werkzeuge von full auf grouped: rules_get_violations wurde in 98 von 100 gemessenen Aufrufen ueberschrieben (2026-08-29..09-30), rules_evaluate in 33 von 34. Schnittstellenaenderung, kein Textschnitt: 16 Testaufrufe ohne detail, Skill se:close-violations liest context.candidate_targets (muss dann detail full nennen, Skill-Version heben), Zusage aus CR-GC-309 und ihr Anker in mcp.mutate-violations sind umzuschreiben. Herausgeloest aus ITEM-2026-687 / CR-GC-722 |
 | `CR-GC-1058` | done | MCP-Werkzeugflaeche, Rest aus ITEM-2026-687: (1) Service-Operationen graph_merge, graph_reseed, audit_trail, audit_stats aus der MCP-Liste in CLI-Verben (zusammen 2 Aufrufe in 32 Tagen, -5.204 Zeichen; das Verb ruft denselben Tool-Handler ueber den laufenden Host, sonst fehlt die Audit-Spur; graph_merge hinter aise integrate). (2) rules_evaluate + rules_get_violations zu einem Werkzeug mit Umfang-Parameter; graph_expand streichen (Tiefe 1 = graph_get_edges(uid), 4 Aufrufe). (3) src/surface/write.ts hat keinen FUNC-Knoten (bindWriteTools), die Testauswahl loest die Datei nur grob ueber MOD-surface auf — Ursache des Schlupfs in CR-GC-722 |
 | `CR-GC-1059` | n/a | graph_elements meldet die Kantenzahl des Modells |
+| `CR-GC-1060` | n/a | CR-GC-1058 Teil 2: ein Regel-Werkzeug rules_get_violations mit Parameter für den Umfang (volles Bild mit skipped und notInGate), rules_evaluate entfällt; Aufrufer: 57 Dateien in graphcode, @sigloch/cr host.ts:252 (regelnEvaluieren, Familien-Zug), graph-view-edit; nimmt ITEM-2026-1824 mit; darf CLAUDE.md von graphcode ändern. Offen: Name und Werte des Parameters |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |
