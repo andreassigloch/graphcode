@@ -676,7 +676,8 @@
       "id": "CR-GC-1083",
       "type": "CR",
       "name": "Skills: Einheit als SI mit ISQ-Größenart statt UCUM",
-      "description": "docs/cr/open/CR-GC-1083-skills-einheit-als-si-mit-isq-gro-enart-.md"
+      "description": "docs/cr/done/CR-GC-1083-skills-einheit-als-si-mit-isq-gro-enart-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-109",
@@ -42925,5 +42926,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1785
+  "graphVersion": 1786
 }
