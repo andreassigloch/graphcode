@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 663 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 668 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 663 CR · 650 done · 1 open.
+Total: 668 CR · 650 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -283,6 +283,11 @@ Total: 663 CR · 650 done · 1 open.
 | `CR-GC-1058` | done | MCP-Werkzeugflaeche, Rest aus ITEM-2026-687: (1) Service-Operationen graph_merge, graph_reseed, audit_trail, audit_stats aus der MCP-Liste in CLI-Verben (zusammen 2 Aufrufe in 32 Tagen, -5.204 Zeichen; das Verb ruft denselben Tool-Handler ueber den laufenden Host, sonst fehlt die Audit-Spur; graph_merge hinter aise integrate). (2) rules_evaluate + rules_get_violations zu einem Werkzeug mit Umfang-Parameter; graph_expand streichen (Tiefe 1 = graph_get_edges(uid), 4 Aufrufe). (3) src/surface/write.ts hat keinen FUNC-Knoten (bindWriteTools), die Testauswahl loest die Datei nur grob ueber MOD-surface auf — Ursache des Schlupfs in CR-GC-722 |
 | `CR-GC-1059` | n/a | graph_elements meldet die Kantenzahl des Modells |
 | `CR-GC-1060` | n/a | Ein Regel-Werkzeug — rules_get_violations mit scope, rules_evaluate entfällt (CR-GC-1058 Teil 2) |
+| `CR-GC-1061` | n/a | CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
+| `CR-GC-1062` | n/a | CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors) |
+| `CR-GC-1063` | n/a | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) |
+| `CR-GC-1064` | n/a | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
+| `CR-GC-1065` | n/a | CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410 |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

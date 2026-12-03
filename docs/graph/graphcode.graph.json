@@ -509,6 +509,36 @@
       "description": "docs/cr/open/CR-GC-1060-cr-gc-1058-teil-2-ein-regel-werkzeug-rul.md"
     },
     {
+      "id": "CR-GC-1061",
+      "type": "CR",
+      "name": "CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien)",
+      "description": "docs/cr/open/CR-GC-1061-cr-gc-1060-schritt-3a-skills-und-skripte.md"
+    },
+    {
+      "id": "CR-GC-1062",
+      "type": "CR",
+      "name": "CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors)",
+      "description": "docs/cr/open/CR-GC-1062-cr-gc-1060-schritt-3b-doku-und-einstieg-.md"
+    },
+    {
+      "id": "CR-GC-1063",
+      "type": "CR",
+      "name": "CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien)",
+      "description": "docs/cr/open/CR-GC-1063-cr-gc-1060-schritt-3c-tests-teil-1-von-r.md"
+    },
+    {
+      "id": "CR-GC-1064",
+      "type": "CR",
+      "name": "CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien)",
+      "description": "docs/cr/open/CR-GC-1064-cr-gc-1060-schritt-3d-tests-teil-2-und-t.md"
+    },
+    {
+      "id": "CR-GC-1065",
+      "type": "CR",
+      "name": "CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410",
+      "description": "docs/cr/open/CR-GC-1065-cr-gc-1060-schritt-4-rules-evaluate-lo-s.md"
+    },
+    {
       "id": "CR-GC-107",
       "type": "CR",
       "name": "Dashboard auf SE-Ontologie",
@@ -42741,5 +42771,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1741
+  "graphVersion": 1746
 }
