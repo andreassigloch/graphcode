@@ -1119,7 +1119,7 @@
       "id": "CR-GC-287",
       "type": "CR",
       "name": "Near-Duplicate-Erkennung scharf geschaltet (ND-Matrix-Injektion)",
-      "description": "DONE 2026-08-01. Alle drei Endgraphen des Greenfield-Vergleichs enthielten sichtbare Duplikate, aber evaluateAllRules meldete 0 ND-Funde: ND-01/02 aus contracts brauchen eine injizierte Similarity-Matrix, und in graphcode wurde sie nirgends injiziert — die Regeln waren leere Huellen; zudem decken sie nur FUNC und SCHEMA ab, die realen Duplikate waren REQ und UC. Die Matrizen werden jetzt injiziert. Bewusste Teilabweichung: ND erscheint auf den Steering-Flaechen graph_generate und graph_next_step, NICHT in rules_evaluate oder graph_readiness — die laufen ueber die Gate-Engine, und ND dort einzuhaengen haette ND zum Gate-Blocker gemacht. (docs/cr/done/CR-GC-287)",
+      "description": "DONE 2026-08-01. Alle drei Endgraphen des Greenfield-Vergleichs enthielten sichtbare Duplikate, aber evaluateAllRules meldete 0 ND-Funde: ND-01/02 aus contracts brauchen eine injizierte Similarity-Matrix, und in graphcode wurde sie nirgends injiziert — die Regeln waren leere Huellen; zudem decken sie nur FUNC und SCHEMA ab, die realen Duplikate waren REQ und UC. Die Matrizen werden jetzt injiziert. Bewusste Teilabweichung: ND erscheint auf den Steering-Flaechen graph_generate und graph_next_step, NICHT in rules_get_violations oder graph_readiness — die laufen ueber die Gate-Engine, und ND dort einzuhaengen haette ND zum Gate-Blocker gemacht. (docs/cr/done/CR-GC-287)",
       "status": "done",
       "created_at": "2026-08-01T00:00:00.000Z",
       "commitRef": "e791192"
@@ -5309,7 +5309,7 @@
       "id": "REQ-mcp-tool-registry",
       "type": "REQ",
       "name": "MCP-Tool-Registry an Harness gebunden",
-      "description": "CR-GC-101: Registry graph_elements/get_node/get_edges (read), graph_mutate (write durchs Gate), rules_evaluate/get_violations, audit_trail/stats — via bindToolsToHarness.",
+      "description": "CR-GC-101: Registry graph_elements/get_node/get_edges (read), graph_mutate (write durchs Gate), rules_get_violations/get_violations, audit_trail/stats — via bindToolsToHarness.",
       "status": "done",
       "created_at": "2026-06-16T00:00:00.000Z",
       "kinds": [
@@ -6086,7 +6086,7 @@
       "id": "REQ-skill-reads-only",
       "type": "REQ",
       "name": "Lesender Skill liest und schreibt nicht",
-      "description": "Ein lesender Skill bezieht jede Aussage seiner Ausgabe aus mindestens einem lesenden Werkzeug der MCP-Registry (graph_readiness, rules_evaluate, rules_get_violations, graph_tests, audit_stats, graph_help, graph_elements) und ruft kein schreibendes Werkzeug auf.",
+      "description": "Ein lesender Skill bezieht jede Aussage seiner Ausgabe aus mindestens einem lesenden Werkzeug der MCP-Registry (graph_readiness, rules_get_violations, rules_get_violations, graph_tests, audit_stats, graph_help, graph_elements) und ruft kein schreibendes Werkzeug auf.",
       "kinds": [
         "functional"
       ]

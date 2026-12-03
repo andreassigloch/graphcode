@@ -1266,7 +1266,7 @@
       "id": "CR-GC-287",
       "type": "CR",
       "name": "Near-Duplicate-Erkennung scharf geschaltet (ND-Matrix-Injektion)",
-      "description": "DONE 2026-08-01. Alle drei Endgraphen des Greenfield-Vergleichs enthielten sichtbare Duplikate, aber evaluateAllRules meldete 0 ND-Funde: ND-01/02 aus contracts brauchen eine injizierte Similarity-Matrix, und in graphcode wurde sie nirgends injiziert — die Regeln waren leere Huellen; zudem decken sie nur FUNC und SCHEMA ab, die realen Duplikate waren REQ und UC. Die Matrizen werden jetzt injiziert. Bewusste Teilabweichung: ND erscheint auf den Steering-Flaechen graph_generate und graph_next_step, NICHT in rules_evaluate oder graph_readiness — die laufen ueber die Gate-Engine, und ND dort einzuhaengen haette ND zum Gate-Blocker gemacht. (docs/cr/done/CR-GC-287)",
+      "description": "DONE 2026-08-01. Alle drei Endgraphen des Greenfield-Vergleichs enthielten sichtbare Duplikate, aber evaluateAllRules meldete 0 ND-Funde: ND-01/02 aus contracts brauchen eine injizierte Similarity-Matrix, und in graphcode wurde sie nirgends injiziert — die Regeln waren leere Huellen; zudem decken sie nur FUNC und SCHEMA ab, die realen Duplikate waren REQ und UC. Die Matrizen werden jetzt injiziert. Bewusste Teilabweichung: ND erscheint auf den Steering-Flaechen graph_generate und graph_next_step, NICHT in rules_get_violations oder graph_readiness — die laufen ueber die Gate-Engine, und ND dort einzuhaengen haette ND zum Gate-Blocker gemacht. (docs/cr/done/CR-GC-287)",
       "status": "done",
       "created_at": "2026-08-01T00:00:00.000Z",
       "commitRef": "e791192"
@@ -2996,7 +2996,7 @@
     {
       "id": "CR-GC-722",
       "type": "CR",
-      "name": "MCP-Werkzeugflaeche verkleinern: 23 Tools = 32.029 Zeichen tools/list, die OpenCode je Anfrage laedt (fester Sockel lokal ca. 21.500 Tokens). Gemessen 2026-08-29..09-30: Claude Code 2.745 Aufrufe, OpenCode/qwen 196. (1) Service-Operationen aus der MCP-Liste in CLI-Verben: graph_merge (0 Aufrufe, kein Aufrufer, kein Skill), graph_reseed (1), audit_trail (1), audit_stats (0) = -5.204 Zeichen. (2) Spike Zusammenfuehrung: rules_evaluate + rules_get_violations sind ein Werkzeug mit Umfang-Parameter (gleiche Form, nur Arbeitsmenge vs. Modell); graph_expand Tiefe 1 liefert dieselben Kanten wie graph_get_edges(uid) und wurde 4x gerufen; graph_get_node bleibt (einziger Prosa-Kanal, meistgerufenes Tool in OpenCode 68/196); graph_help/graph_authoring_guide und graph_test_report/ingest nicht deckungsgleich. (3) Werkzeugprofil am MCP-Server nach Vorbild Executor-toolset authoring: Kern 10 Tools = 15.411 Zeichen (48 %). (4) Texte: graph_mutate 4.685 Zeichen (formatE-Sprachdoku 2.441), detail-Parameter 1.400 Zeichen doppelt, Default full in 98 von 100 Aufrufen ueberschrieben. Offen: Token-Zahl ist geschaetzt, A/B mit opencode gegen qwen fehlt",
+      "name": "MCP-Werkzeugflaeche verkleinern: 23 Tools = 32.029 Zeichen tools/list, die OpenCode je Anfrage laedt (fester Sockel lokal ca. 21.500 Tokens). Gemessen 2026-08-29..09-30: Claude Code 2.745 Aufrufe, OpenCode/qwen 196. (1) Service-Operationen aus der MCP-Liste in CLI-Verben: graph_merge (0 Aufrufe, kein Aufrufer, kein Skill), graph_reseed (1), audit_trail (1), audit_stats (0) = -5.204 Zeichen. (2) Spike Zusammenfuehrung: rules_get_violations + rules_get_violations sind ein Werkzeug mit Umfang-Parameter (gleiche Form, nur Arbeitsmenge vs. Modell); graph_expand Tiefe 1 liefert dieselben Kanten wie graph_get_edges(uid) und wurde 4x gerufen; graph_get_node bleibt (einziger Prosa-Kanal, meistgerufenes Tool in OpenCode 68/196); graph_help/graph_authoring_guide und graph_test_report/ingest nicht deckungsgleich. (3) Werkzeugprofil am MCP-Server nach Vorbild Executor-toolset authoring: Kern 10 Tools = 15.411 Zeichen (48 %). (4) Texte: graph_mutate 4.685 Zeichen (formatE-Sprachdoku 2.441), detail-Parameter 1.400 Zeichen doppelt, Default full in 98 von 100 Aufrufen ueberschrieben. Offen: Token-Zahl ist geschaetzt, A/B mit opencode gegen qwen fehlt",
       "description": "docs/cr/done/CR-GC-722-mcp-werkzeugflaeche-verkleinern-23-tools.md",
       "status": "done",
       "commitRef": "7185a07"
@@ -3228,7 +3228,7 @@
     {
       "id": "CR-GC-751",
       "type": "CR",
-      "name": "rules_evaluate liefert die Arbeitsreihenfolge nach Stufe",
+      "name": "rules_get_violations liefert die Arbeitsreihenfolge nach Stufe",
       "description": "docs/cr/done/CR-GC-751-rules-evaluate-liefert-die-arbeitsreihenfolge-nach-stufe.md",
       "status": "done",
       "commitRef": "c3466ca"
@@ -3729,7 +3729,7 @@
     {
       "id": "CR-GC-822",
       "type": "CR",
-      "name": "Dashboard-Wege rules_evaluate und graph_suggest ueber host.sock fehlen im Modell",
+      "name": "Dashboard-Wege rules_get_violations und graph_suggest ueber host.sock fehlen im Modell",
       "description": "docs/cr/done/CR-GC-822-dashboard-wege-rules-evaluate-und-graph-.md",
       "status": "done"
     },
@@ -4961,7 +4961,7 @@
       "id": "FCHAIN-advisory-roundtrip",
       "type": "FCHAIN",
       "name": "Advisory Roundtrip (Read -> Status -> Propose -> Apply)",
-      "description": "Ein Runden-Durchlauf eines Chat-Turns: der Agent liest den Blast-Radius (graph_impact), prueft offene Befunde (rules_evaluate) und laesst Umbauten ranken (graph_suggest: Probelauf je Kandidat durch das Gate, Bericht zum Zug). Das Anwenden ist FCHAIN-apply-gate.",
+      "description": "Ein Runden-Durchlauf eines Chat-Turns: der Agent liest den Blast-Radius (graph_impact), prueft offene Befunde (rules_get_violations) und laesst Umbauten ranken (graph_suggest: Probelauf je Kandidat durch das Gate, Bericht zum Zug). Das Anwenden ist FCHAIN-apply-gate.",
       "status": "reviewed",
       "created_at": "2026-08-05T00:00:00.000Z"
     },
@@ -5138,7 +5138,7 @@
       "id": "FCHAIN-skill-report",
       "type": "FCHAIN",
       "name": "Skill berichtet gemessenen Stand",
-      "description": "Ein Mensch ruft einen lesenden Skill; der Skill zieht die Messung aus den Lesewerkzeugen (graph_readiness, rules_evaluate, graph_metrics, audit_stats) und gibt sie als Bericht zurueck."
+      "description": "Ein Mensch ruft einen lesenden Skill; der Skill zieht die Messung aus den Lesewerkzeugen (graph_readiness, rules_get_violations, graph_metrics, audit_stats) und gibt sie als Bericht zurueck."
     },
     {
       "id": "FCHAIN-snapshot-freshness",
@@ -6803,14 +6803,14 @@
       "id": "FLOW-rules-answer",
       "type": "FLOW",
       "name": "Regelbefunde (Antwort)",
-      "description": "Die Regelbefunde, wie rules_evaluate oder rules_get_violations sie der Ablaufsteuerung geben.",
+      "description": "Die Regelbefunde, wie rules_get_violations oder rules_get_violations sie der Ablaufsteuerung geben.",
       "sync": "sync"
     },
     {
       "id": "FLOW-rules-evaluate-call",
       "type": "FLOW",
-      "name": "Aufruf rules_evaluate",
-      "description": "Der Aufruf von rules_evaluate durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)",
+      "name": "Aufruf rules_get_violations",
+      "description": "Der Aufruf von rules_get_violations durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)",
       "sync": "sync"
     },
     {
@@ -8456,11 +8456,11 @@
     {
       "id": "FUNC-rules-tool",
       "type": "FUNC",
-      "name": "rules_evaluate / rules_get_violations",
-      "description": "Die Regelwerkzeuge rules_evaluate und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.",
+      "name": "rules_get_violations / rules_get_violations",
+      "description": "Die Regelwerkzeuge rules_get_violations und rules_get_violations: reichen die Befunde des Gate-Katalogs an die Ablaufsteuerung, als ganzes Bild oder als Arbeitsliste. Rechnen nicht selbst.",
       "realRef": {
         "file": "src/projections/report.ts",
-        "symbol": "rules_evaluate",
+        "symbol": "rules_get_violations",
         "lang": "ts"
       }
     },
@@ -11337,7 +11337,7 @@
       "id": "REQ-se-status-reihenfolge-aus-werkzeug",
       "type": "REQ",
       "name": "Status liest die Reihenfolge",
-      "description": "Wenn der Skill se-status aufgerufen wird, gibt er eine Anleitung zurück, die die ersten Fixes aus den ersten drei Gruppen von rules_evaluate mit detail grouped liest und nicht selbst nach Schwere oder Zahl sortiert.",
+      "description": "Wenn der Skill se-status aufgerufen wird, gibt er eine Anleitung zurück, die die ersten Fixes aus den ersten drei Gruppen von rules_get_violations mit detail grouped liest und nicht selbst nach Schwere oder Zahl sortiert.",
       "kinds": [
         "functional"
       ]
@@ -11503,7 +11503,7 @@
       "id": "REQ-skill-reads-only",
       "type": "REQ",
       "name": "Lesender Skill liest und schreibt nicht",
-      "description": "Kein lesender Skill im Modul agent-surface ruft ein schreibendes Werkzeug auf; jede Aussage seiner Ausgabe stammt aus mindestens einem lesenden Werkzeug der MCP-Registry (graph_readiness, rules_evaluate, rules_get_violations, graph_tests, audit_stats, graph_help, graph_elements).",
+      "description": "Kein lesender Skill im Modul agent-surface ruft ein schreibendes Werkzeug auf; jede Aussage seiner Ausgabe stammt aus mindestens einem lesenden Werkzeug der MCP-Registry (graph_readiness, rules_get_violations, rules_get_violations, graph_tests, audit_stats, graph_help, graph_elements).",
       "kinds": [
         "non-functional"
       ]
@@ -12922,8 +12922,8 @@
     {
       "id": "SCHEMA-rules-evaluate-input",
       "type": "SCHEMA",
-      "name": "Eingabe rules_evaluate",
-      "description": "Eingabe von rules_evaluate: detail (summary, full oder grouped, Vorgabe full). (CR-GC-1014)",
+      "name": "Eingabe rules_get_violations",
+      "description": "Eingabe von rules_get_violations: detail (summary, full oder grouped, Vorgabe full). (CR-GC-1014)",
       "realRef": {
         "file": "src/projections/report.ts",
         "symbol": "RulesEvaluateInputSchema"
@@ -17314,7 +17314,7 @@
     {
       "id": "TEST-vertrag-rules-evaluate-input",
       "type": "TEST",
-      "name": "Vertragstest Eingabe rules_evaluate",
+      "name": "Vertragstest Eingabe rules_get_violations",
       "description": "Erzeugter Vertragstest SCHEMA-rules-evaluate-input: jede detail-Form, Vorgabe full, Ablehnung eines fremden Werts. (CR-GC-1014)",
       "testRefs": [
         {

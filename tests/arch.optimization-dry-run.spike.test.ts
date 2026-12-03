@@ -84,7 +84,10 @@ import { batchFor, type GraphSuggestResult } from '../src/loop/suggest.js';
  * gemessenen Erwartungen unten im selben Commit.
  */
 const REPO_GRAPH = join(__dirname, 'fixtures', 'arch-dry-run.graph.json');
-const FIXTURE_SHA256 = '6f1f086449daf43b4f6a711467400a5bbad2913a074c017d9b5247ee47207d50';
+// CR-GC-1074 (2026-12-03): Hash neu, weil die Fixture `rules_evaluate` (gelöscht in CR-GC-1065) durch
+// `rules_get_violations` ersetzt (20 Textstellen in zwei Dateien). Alle Erwartungen unten unverändert;
+// Lauf A gibt dieselben Zahlen aus wie vor der Änderung. Vorheriger Hash: 6f1f0864…7d50.
+const FIXTURE_SHA256 = '18760c86aff2daf14f695e04f47d91cec4d37bde837e04787d3dd355f85f4390';
 
 /** Das hinterlegte Zielprofil (.graphcode/target-profile.json) — hier fest im
  *  Test, damit der Lauf nicht von einer Config im Temp-repoRoot abhängt. */
