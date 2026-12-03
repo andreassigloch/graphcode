@@ -1,4 +1,4 @@
-# CR-GC-1062: SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie
+# CR-GC-1076: SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie
 
 **Typ:** Konzept mit Prototyp
 **Erstellt:** 2026-12-03
@@ -14,7 +14,7 @@ Import dazu.
 
 ## Prototyp (Laufbeweis 2026-12-03)
 
-- Eingang: das Modell aus dem Frischlauf von CR-GC-1061 (89 Knoten, 164 Kanten, contracts 14.0.0).
+- Eingang: das Modell aus dem Frischlauf von CR-GC-1075 (89 Knoten, 164 Kanten, contracts 14.0.0).
 - Ein Skript (rund 120 Zeilen, deterministisch, kein LLM) erzeugt daraus rund 415 Zeilen SysML-v2-Text.
 - Geprüft mit `sysml-validate` 0.59.2 (npm, Validator ohne Oberfläche): erster Lauf 26 Fehler, alle an `require requirement`
   im Use Case. Nach Umstellung auf `objective { requirement … }`: **keine Befunde**.
@@ -22,7 +22,7 @@ Import dazu.
 
 ## Textmenge: Format-E gegen SysML v2 (Messung 2026-12-03)
 
-Dasselbe Modell (Frischlauf CR-GC-1061, ohne die 4 CR-Knoten), gezählt mit `@anthropic-ai/tokenizer` (Näherung):
+Dasselbe Modell (Frischlauf CR-GC-1075, ohne die 4 CR-Knoten), gezählt mit `@anthropic-ai/tokenizer` (Näherung):
 
 | Fassung | Zeichen | Zeilen | Token |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-# CR-GC-1061: Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde
+# CR-GC-1075: Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde
 
 **Typ:** Review (Laufbeweis Kundensicht)
 **Erstellt:** 2026-12-03
