@@ -491,7 +491,8 @@
       "id": "CR-GC-1059",
       "type": "CR",
       "name": "graph_elements meldet die Kantenzahl des Modells",
-      "description": "docs/cr/open/CR-GC-1059-graph-elements-meldet-die-kantenzahl-des.md"
+      "description": "docs/cr/done/CR-GC-1059-graph-elements-meldet-die-kantenzahl-des.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-106",
@@ -20031,6 +20032,56 @@
     {
       "source": "CR-GC-1060",
       "target": "SCHEMA-rules-get-violations-input",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-close-violations",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-import-code",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-se-retro",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-se-status",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1061",
+      "target": "FUNC-se-vorbereitung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1062",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1063",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1064",
+      "target": "FUNC-graph-mutate-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1064",
+      "target": "FUNC-rules-tool",
       "type": "relation"
     },
     {
@@ -42796,5 +42847,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1751
+  "graphVersion": 1753
 }

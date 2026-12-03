@@ -254,6 +254,16 @@
 | `CR-GC-1060` | relation | `FUNC-rules-tool` |
 | `CR-GC-1060` | relation | `REQ-rules-scope-all` |
 | `CR-GC-1060` | relation | `SCHEMA-rules-get-violations-input` |
+| `CR-GC-1061` | relation | `FUNC-close-violations` |
+| `CR-GC-1061` | relation | `FUNC-import-code` |
+| `CR-GC-1061` | relation | `FUNC-rules-tool` |
+| `CR-GC-1061` | relation | `FUNC-se-retro` |
+| `CR-GC-1061` | relation | `FUNC-se-status` |
+| `CR-GC-1061` | relation | `FUNC-se-vorbereitung` |
+| `CR-GC-1062` | relation | `FUNC-rules-tool` |
+| `CR-GC-1063` | relation | `FUNC-rules-tool` |
+| `CR-GC-1064` | relation | `FUNC-graph-mutate-tool` |
+| `CR-GC-1064` | relation | `FUNC-rules-tool` |
 | `CR-GC-107` | relation | `MOD-kernel` |
 | `CR-GC-107` | relation | `MS-2-coding-vv` |
 | `CR-GC-107` | relation | `REQ-dashboard-ontology-sync` |

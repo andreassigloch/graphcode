@@ -41,14 +41,17 @@ kommt eine Testdatei. `graph_get_edges` bleibt unverändert.
 4. Ein Test prüft 1 bis 3 gegen einen Store auf der Platte und ist an der neuen REQ gebunden (`testRefs`).
 5. `npm run verify:code` ist grün.
 
+## Verworfen (2026-12-03)
+
+Nicht gebaut. Die Kantenzahl wird zu selten gefragt, um ein Antwortfeld zu tragen; der Snapshot `docs/graph/graphcode.graph.json` beantwortet die Frage. Entschieden vom Autor am Tag des Schnitts.
+
 ---
 
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ---
 
