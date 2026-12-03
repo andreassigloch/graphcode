@@ -118,7 +118,7 @@
       ]
     },
     "tests/arch.optimization-dry-run.spike.test.ts": {
-      "hash": "6778cbb71b43c6ba",
+      "hash": "c2bc68769ba34943",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
