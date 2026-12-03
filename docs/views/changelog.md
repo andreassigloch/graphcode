@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 672 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 672 CR · 655 done · 1 open.
+Total: 672 CR · 656 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -286,7 +286,7 @@ Total: 672 CR · 655 done · 1 open.
 | `CR-GC-1061` | done | CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
 | `CR-GC-1062` | done | CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors) |
 | `CR-GC-1063` | done | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) |
-| `CR-GC-1064` | n/a | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
+| `CR-GC-1064` | done | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
 | `CR-GC-1065` | n/a | CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410 |
 | `CR-GC-1066` | n/a | Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024) |
 | `CR-GC-1067` | n/a | 52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell |

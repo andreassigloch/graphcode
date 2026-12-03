@@ -31,3 +31,13 @@ Nur die genannten Dateien. Beide Werkzeuge leben bis CR-GC-1065; jeder Teil blei
 ## Entscheidungen
 
 keine
+
+## Ergebnis
+
+- Commit 8ce0ed48 (Lane ITEM-2026-1842). Ganze Suite über `aise integrate` grün.
+- Drei Testaufrufe umgestellt, keine Erwartung geändert. In vier Quelldateien nur Texte und Kommentare.
+- Stehen geblieben: `tests/mcp.agent-agnostic.test.ts` (Name in der Werkzeugliste) und
+  `tests/rules-abgenommen-getrennt.test.ts` (prüft beide Werkzeuge nebeneinander). Gehen an CR-GC-1065.
+- Befund: Der umgestellte Aufruf in `tests/arch.optimization-dry-run.spike.test.ts` speist nur eine Ausgabe;
+  keine Assertion prüft sein Ergebnis.
+- Abweichung: `scripts/model-test-set.json` (Messung) ist mit im Commit.

@@ -248,7 +248,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1061` | done | CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien) | `FUNC-close-violations` · `FUNC-import-code` · `FUNC-rules-tool` · `FUNC-se-retro` · `FUNC-se-status` · `FUNC-se-vorbereitung` |
 | `CR-GC-1062` | done | CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors) | `FUNC-rules-tool` |
 | `CR-GC-1063` | done | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) | `FUNC-rules-tool` |
-| `CR-GC-1064` | n/a | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) | `FUNC-graph-mutate-tool` · `FUNC-rules-tool` |
+| `CR-GC-1064` | done | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) | `FUNC-graph-mutate-tool` · `FUNC-rules-tool` |
 | `CR-GC-107` | done | Dashboard auf SE-Ontologie | `MOD-kernel` · `REQ-dashboard-ontology-sync` |
 | `CR-GC-108` | done | Test-Konzept im Graph + Benchmark-REQ | `MOD-projections` · `REQ-benchmark-harness` · `REQ-quality-metric` |
 | `CR-GC-109` | done | Live-Event + View-Contract → contracts | `FUNC-emit-trajectory` · `FUNC-emit-update-event` · `REQ-live-event-in-contracts` · `REQ-versioned-broadcast` |

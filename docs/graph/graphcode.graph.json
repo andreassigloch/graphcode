@@ -535,7 +535,8 @@
       "id": "CR-GC-1064",
       "type": "CR",
       "name": "CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien)",
-      "description": "docs/cr/open/CR-GC-1064-cr-gc-1060-schritt-3d-tests-teil-2-und-t.md"
+      "description": "docs/cr/done/CR-GC-1064-cr-gc-1060-schritt-3d-tests-teil-2-und-t.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1065",
@@ -42850,5 +42851,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1756
+  "graphVersion": 1757
 }
