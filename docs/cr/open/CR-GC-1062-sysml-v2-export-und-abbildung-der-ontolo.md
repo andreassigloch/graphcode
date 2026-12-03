@@ -56,6 +56,26 @@ Ohne Gegenstück in contracts 14.0.0 (Ausbau nur über contracts, kein Adapter):
 5. **Varianten** — `variation`/`variant`.
 6. **Use-Case-Beziehungen** — `include`/`extend` (kein Muster UC→UC).
 
+### Nachmodellieren mit vorhandenen Mitteln (Prüfung 2026-12-03, Vorschlag, nicht entschieden)
+
+Die meisten Lücken sind keine fehlenden Typen, sondern Konventionen auf vorhandenen Mustern (Struktur vor Properties):
+
+| SysML | Nachbildung in contracts 14.0.0 | Rest |
+|---|---|---|
+| Reihenfolge (`first`/`then`) | folgt aus dem Datenfluss: B braucht den FLOW von A; reine Steuerung als FLOW mit Auslöser-SCHEMA | keiner |
+| Entscheidung / Merge | FUNC „entscheiden“ mit je einem Ausgangs-FLOW pro Zweig; Wächter als Variante eines Zod-Unions im SCHEMA | Wächter nur als Vertrag, nicht als Ausdruck |
+| Fork / Join | FUNC mit mehreren Ausgangs- bzw. Eingangs-FLOW; `sync` heißt „wartet auf alle“ | keiner |
+| Zustand, Übergang | Zustand = gehaltene Daten: SCHEMA als Zod-Enum, gelesen per FLOW (`sync`, Abruf eines gehaltenen Zustands). Übergang = FUNC, liest Zustand und Ereignis, schreibt neuen Zustand. Ereignis = FLOW von ACTOR oder FUNC. entry/exit/do = FUNC `compose` FUNC | Rückweg zum `state def` braucht eine Markierung |
+| `calc def` | FUNC mit Eingangs- und Ausgangs-FLOW | keiner |
+| `constraint`, formale Anforderung | REQ mit Formel im Text (Konzeptstand CR-SM-419: „Formel steht im REQ“) | Formel nicht maschinell auswertbar |
+| Attribut mit Einheit am Teil | Budget: REQ (non-functional) mit `MOD satisfy REQ`; Einheit im SCHEMA bzw. in der Vertragsdatei | Ist-Wert nur als freies Attribut |
+| `include` | gemeinsame FCHAIN unter mehreren UC (`UC compose FCHAIN`) | keiner |
+| Sub-Use-Case, `extend` | **kein Muster UC→UC** in 14.0.0; braucht ein Muster in contracts (es gibt ein Item zur Frage „UC unter UC“) | bis dahin über SYS `compose` SYS |
+| Spezialisierung, Varianten | kein Gegenstück | echter Ausbau |
+
+Folge: Für einen Import braucht es je Zeile eine feste, deterministische Regel und eine Markierung am Element, damit der Export
+den ursprünglichen SysML-Typ wiederherstellt. Ontologie-Ausbau nur für UC→UC sowie Spezialisierung und Varianten.
+
 ## Umfang (wenn gebaut)
 
 1. Verb `graphcode render sysml` neben `srs`, Ausgabe `docs/views/<name>.sysml`, deterministisch.
