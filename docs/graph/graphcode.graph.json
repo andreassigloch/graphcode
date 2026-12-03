@@ -584,7 +584,8 @@
       "id": "CR-GC-1070",
       "type": "CR",
       "name": "se-fmea: jede bewertete Fehlerart als Risiko schreiben, Alter des Nachweises je Risiko lesen, Prioritaet aus dem Katalog statt eigener Abstufung",
-      "description": "docs/cr/open/CR-GC-1070-se-fmea-jede-bewertete-fehlerart-als-ris.md"
+      "description": "docs/cr/done/CR-GC-1070-se-fmea-jede-bewertete-fehlerart-als-ris.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-108",
@@ -42859,5 +42860,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1760
+  "graphVersion": 1761
 }

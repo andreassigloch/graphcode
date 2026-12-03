@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 673 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 673 CR · 658 done · 1 open.
+Total: 673 CR · 659 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -292,7 +292,7 @@ Total: 673 CR · 658 done · 1 open.
 | `CR-GC-1067` | n/a | 52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell |
 | `CR-GC-1068` | done | Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt |
 | `CR-GC-1069` | done | se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen |
-| `CR-GC-1070` | n/a | se-fmea: jede bewertete Fehlerart als Risiko schreiben, Alter des Nachweises je Risiko lesen, Prioritaet aus dem Katalog statt eigener Abstufung |
+| `CR-GC-1070` | done | se-fmea: jede bewertete Fehlerart als Risiko schreiben, Alter des Nachweises je Risiko lesen, Prioritaet aus dem Katalog statt eigener Abstufung |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |
