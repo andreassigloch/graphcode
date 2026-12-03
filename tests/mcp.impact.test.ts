@@ -138,11 +138,11 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
     expect(total).toBeGreaterThan(0);
   });
 
-  it('rules_evaluate returns an array of violations (read-only, no mutation)', async () => {
+  it('rules_get_violations (scope all) returns an array of violations (read-only, no mutation)', async () => {
     const registry = bindToolsToHarness(harness);
     const before = harness.getGraph().nodes.length;
 
-    const { violations } = await registry['rules_evaluate'].handler({});
+    const { violations } = await registry['rules_get_violations'].handler({ scope: 'all' });
 
     expect(Array.isArray(violations)).toBe(true);
     // Evaluate must not mutate the graph

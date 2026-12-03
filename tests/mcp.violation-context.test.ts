@@ -1,5 +1,5 @@
 /**
- * TEST-violation-context (CR-GC-203 item 1) — rules_get_violations / rules_evaluate
+ * TEST-violation-context (CR-GC-203 item 1) — rules_get_violations (scope session und all)
  * surface the contracts fix-context (fixHint + context.candidate_targets +
  * existing_traces) instead of flattening it away. An agent resolving an R-01
  * gets the hint AND the candidate TESTs to link FROM THE PAYLOAD — no extra
@@ -73,9 +73,9 @@ describe('TEST-violation-context: rules tools surface fix_hint + candidate_targe
     expect(candidateIds).toContain('TEST-beta');
   });
 
-  it('rules_evaluate carries the same fix-context (not just rules_get_violations)', async () => {
+  it('rules_get_violations scope all carries the same fix-context (not just scope session)', async () => {
     const tools = bindToolsToHarness(harness);
-    const violations = nurBefunde((await tools.rules_evaluate.handler({ detail: 'full' })).violations);
+    const violations = nurBefunde((await tools.rules_get_violations.handler({ scope: 'all', detail: 'full' })).violations);
     const r01 = violations.find((v) => v.ruleId === 'R-01' && v.elementId === 'REQ-uncovered');
     expect(r01?.fixHint).toBeTruthy();
     expect((r01?.context as Ctx)?.candidate_targets?.length).toBeGreaterThan(0);

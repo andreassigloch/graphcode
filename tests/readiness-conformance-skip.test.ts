@@ -158,13 +158,13 @@ describe('CR-GC-489: ausgewertet heisst nicht ausgelassen', () => {
   /**
    * CR-GC-519: die Invariante gilt an JEDER Lese-Flaeche, nicht nur am Kern — und die zwei
    * Lagen „nicht ausgewertet" (`skipped`) und „nicht im Gate" (`notInGate`, CR-GC-442) stehen
-   * auf allen dreien nebeneinander. Vorher fuehrte nur graph_readiness beide; rules_evaluate
-   * und rules_get_violations gaben `skipped` allein, und ein Leser konnte „RC-02 nie gefahren"
+   * auf allen dreien nebeneinander. Vorher fuehrte nur graph_readiness beide; rules_get_violations
+   * gab `skipped` allein, und ein Leser konnte „RC-02 nie gefahren"
    * von „RC-02 gefahren, blockiert nur nicht" nicht unterscheiden.
    */
   it('CR-GC-519: auf allen drei Flaechen ist skipped ∩ gefeuert leer', async () => {
     const tools = bindToolsToHarness(harness);
-    const evaluate = await tools.rules_evaluate.handler({ detail: 'summary' });
+    const evaluate = await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' });
     const flat = await tools.rules_get_violations.handler({ detail: 'summary' });
     const readiness = await tools.graph_readiness.handler({ detail: true });
 
@@ -178,9 +178,9 @@ describe('CR-GC-489: ausgewertet heisst nicht ausgelassen', () => {
     }
   });
 
-  it('CR-GC-519: rules_evaluate und rules_get_violations fuehren notInGate — dieselbe Menge wie graph_readiness', async () => {
+  it('CR-GC-519: rules_get_violations scope all und session fuehren notInGate — dieselbe Menge wie graph_readiness', async () => {
     const tools = bindToolsToHarness(harness);
-    const evaluate = await tools.rules_evaluate.handler({});
+    const evaluate = await tools.rules_get_violations.handler({ scope: 'all' });
     const flat = await tools.rules_get_violations.handler({});
     const readiness = await tools.graph_readiness.handler({ detail: false });
 

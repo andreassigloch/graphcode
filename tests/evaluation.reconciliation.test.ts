@@ -92,14 +92,14 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
     expect(readiness.skipped).toEqual(flat.skipped);
   });
 
-  it('rules_evaluate ist dieselbe Grundgesamtheit wie rules_get_violations', async () => {
-    const evaluate = await tools.rules_evaluate.handler({ detail: 'full' });
+  it('rules_get_violations scope all ist dieselbe Grundgesamtheit wie scope session', async () => {
+    const evaluate = await tools.rules_get_violations.handler({ scope: 'all', detail: 'full' });
     const flat = await tools.rules_get_violations.handler({});
     expect(evaluate.violations.length).toBe(flat.total);
   });
 
   it('jedes Finding trägt seine Herkunft, und RC-Findings sind über ALLE Flächen sichtbar', async () => {
-    const evaluiert = await tools.rules_evaluate.handler({ detail: 'full' });
+    const evaluiert = await tools.rules_get_violations.handler({ scope: 'all', detail: 'full' });
     const { skipped } = evaluiert;
     const violations = nurBefunde(evaluiert.violations);
     expect(skipped.filter((s) => !s.startsWith('rule:'))).toEqual([]);
@@ -175,8 +175,8 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
     const nachRegel = <T extends { ruleId: string }>(xs: T[]): T[] => [...xs].sort((a, b) => a.ruleId.localeCompare(b.ruleId));
     expect(nachRegel(groups.map(({ stage: _stage, ...g }) => g))).toEqual(nachRegel(groupViolations(evaluateAll(harness).findings)));
 
-    // Dieselbe Grundgesamtheit auch über rules_evaluate.
-    const evaluated = await tools.rules_evaluate.handler({ detail: 'grouped' });
+    // Dieselbe Grundgesamtheit auch über scope all.
+    const evaluated = await tools.rules_get_violations.handler({ scope: 'all', detail: 'grouped' });
     expect(nurGruppen(evaluated.violations).map((g) => g.ruleId)).toEqual(
       groups.map((g) => g.ruleId),
     );
@@ -185,7 +185,7 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
   it('importCoverage reist neben `skipped` — getrennt, nie zusammengelegt (CR-GC-429 §2)', async () => {
     // `skipped` = „Quelle gar nicht ausgewertet"; `importCoverage` = „ausgewertet,
     // und ein Teil fällt trotzdem durch". Zwei Zustände, zwei Felder (CR-SM-268).
-    const { importCoverage, skipped } = await tools.rules_evaluate.handler({ detail: 'summary' });
+    const { importCoverage, skipped } = await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' });
     expect(skipped.filter((s) => !s.startsWith('rule:'))).toEqual([]); // Quelle lief
     expect(importCoverage).not.toBeNull();
     expect(importCoverage!.endpoints).toBeGreaterThan(0);
@@ -214,7 +214,7 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
   it('detail:"grouped" traegt je Gruppe die Stufe der Regel und kommt in Arbeitsreihenfolge: Fehler zuerst, dann nach Stufe, dann die haeufigste', async () => {
     const { ALL_RULE_DEFS } = await import('@sigloch/contracts/se');
     const def = new Map(ALL_RULE_DEFS.map((r) => [r.id, r]));
-    const groups = nurGruppen((await tools.rules_evaluate.handler({ detail: 'grouped' })).violations);
+    const groups = nurGruppen((await tools.rules_get_violations.handler({ scope: 'all', detail: 'grouped' })).violations);
     expect(groups.length).toBeGreaterThan(3);
     for (const g of groups) expect(g.stage, g.ruleId).toBe(def.get(g.ruleId)?.stage);
     const schwere = (g: ViolationGroup): number => (g.severity === 'error' ? 0 : g.severity === 'warning' ? 1 : 2);
@@ -227,13 +227,13 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
     // Nicht leer geprueft: der Graph traegt Gruppen an mindestens drei verschiedenen Stufen.
     expect(new Set(groups.map((g) => g.stage)).size).toBeGreaterThanOrEqual(3);
     // Die anderen Detailstufen bleiben, wie sie sind — keine Stufe am einzelnen Befund.
-    const voll = (await tools.rules_evaluate.handler({ detail: 'summary' })).violations as Array<Record<string, unknown>>;
+    const voll = (await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' })).violations as Array<Record<string, unknown>>;
     expect(voll.every((v) => !('stage' in v))).toBe(true);
   });
 
   it('Antwortgröße auf dem REALEN Graphen: grouped ≪ summary ≪ full', async () => {
     const bytes = async (detail: 'full' | 'summary' | 'grouped'): Promise<number> =>
-      Buffer.byteLength(JSON.stringify(await tools.rules_evaluate.handler({ detail })), 'utf8');
+      Buffer.byteLength(JSON.stringify(await tools.rules_get_violations.handler({ scope: 'all', detail })), 'utf8');
 
     const [fullBytes, summaryBytes, groupedBytes] = [
       await bytes('full'),

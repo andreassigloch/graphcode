@@ -4,7 +4,7 @@
  *
  * Befund am siconizer-Modell: `graph_readiness` und `graph_generate` brachen mit einem ZodError ab
  * (`SteeringSnapshotSchema.parse`), weil 12 Anforderungen Art-Werte aus der Zeit vor contracts 10
- * tragen (`risk`, `mitigation`). `rules_evaluate` und `graph_metrics` liefen am selben Modell durch.
+ * tragen (`risk`, `mitigation`). `rules_get_violations` (scope all) und `graph_metrics` liefen am selben Modell durch.
  * Entscheidung des Autors (2026-10-12): der Stand ist ein Fehler, den eine Regel meldet (R-08,
  * CR-SM-411); das Modell wird nicht beim Laden abgelehnt, die Werkzeuge berichten mit dem Befund.
  *

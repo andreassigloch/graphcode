@@ -4,13 +4,13 @@
  *
  * Vorher: ND-01/ND-02 leben in `@sigloch/contracts/se` und brauchen eine injizierte
  * Similarity-Matrix. Injiziert hat sie NUR `takeSteeringSnapshot`. `evaluateAll` —
- * die Grundgesamtheit von `rules_evaluate`, `rules_get_violations`, `graph_readiness`
+ * die Grundgesamtheit von `rules_get_violations` (scope all und session), `graph_readiness`
  * und damit des Dashboards — injizierte nicht und wertete ND auch gar nicht aus. Ein
  * Beinahe-Duplikat war dort strukturell unsichtbar, und `skipped` wies das zwar aus
  * (`rule:ND-02`), aber niemand holte es nach.
  *
  * Zwei Aussagen, die zusammen gehören:
- *   1. ND-Funde erscheinen in `rules_evaluate` (rot vor CR-GC-442: kein Fund).
+ *   1. ND-Funde erscheinen in `rules_get_violations` (scope all) (rot vor CR-GC-442: kein Fund).
  *   2. Das Gate blockiert daran NIE — `SE_DESCRIPTOR.rules` trägt ND nicht.
  *
  * CR-SM-286 / CR-GC-488: **die Injektionsnaht ist ersatzlos entfallen.** ND-01/ND-02 rechnen
@@ -107,8 +107,8 @@ describe('TEST-nd-im-report: ND-Funde erscheinen im Report-Pfad (CR-GC-442)', ()
     expect((SE_DESCRIPTOR.rules ?? []).filter((r) => r.id.startsWith('ND-'))).toEqual([]);
   });
 
-  it('ROT vor CR-GC-442: rules_evaluate meldet den ND-02-Fund für das feld-identische Paar', async () => {
-    const evaluated = await tools.rules_evaluate.handler({ detail: 'full' });
+  it('ROT vor CR-GC-442: rules_get_violations (scope all) meldet den ND-02-Fund für das feld-identische Paar', async () => {
+    const evaluated = await tools.rules_get_violations.handler({ scope: 'all', detail: 'full' });
     const nd02 = (evaluated.violations as Finding[]).filter((v) => v.ruleId === 'ND-02');
 
     expect(nd02).toHaveLength(1);

@@ -5,7 +5,7 @@
  * Katalog, der Steering-Pfad wertet den vollen contracts-Katalog aus (BQ + ND
  * zusätzlich). Die unterschiedliche Blockier-Semantik ist eine Entscheidung
  * (CR-GC-287: ND bleibt Steering, nie Gate-Blocker) und bleibt. Der Fehler war,
- * dass `rules_evaluate` daneben `skipped: []` lieferte und damit eine
+ * dass `rules_get_violations` (scope all) daneben `skipped: []` lieferte und damit eine
  * Vollständigkeit behauptete, die es nicht gibt — dieselbe Klasse wie CR-GC-398:
  * eine Compliance-Zahl ohne ihre Grundgesamtheit ist nicht interpretierbar.
  *
@@ -215,7 +215,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
   });
 
   it('alle drei Lese-Flächen weisen dieselbe Auslassung aus', async () => {
-    const evaluate = await tools.rules_evaluate.handler({});
+    const evaluate = await tools.rules_get_violations.handler({ scope: 'all' });
     const flat = await tools.rules_get_violations.handler({});
     const readiness = await tools.graph_readiness.handler({ detail: false });
 

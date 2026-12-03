@@ -17,7 +17,7 @@ export function mitFeld<T extends object, K extends PropertyKey>(antwort: T, fel
 /**
  * Die Befundliste einer Regel-Antwort als Einzelbefunde (CR-GC-869).
  *
- * `rules_evaluate` und `rules_get_violations` liefern je nach `detail` Befunde ODER Gruppen
+ * `rules_get_violations` (scope all und session) liefert je nach `detail` Befunde ODER Gruppen
  * (eine Gruppe trägt `count`). Der Test weiß, was er bestellt hat; steht trotzdem eine Gruppe in
  * der Liste, ist das ein Befund.
  */
