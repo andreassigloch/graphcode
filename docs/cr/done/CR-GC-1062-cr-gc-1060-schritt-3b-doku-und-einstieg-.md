@@ -40,6 +40,7 @@ keine
 - Akzeptanz 1 ist an drei Stellen nicht erfüllt, alle benannt:
   - `CLAUDE.md` Zeile 82 („surface as warnings in `rules_evaluate` / `readiness`“) lag außerhalb der Zustimmung
     des Autors (Tabelle und ToolSearch-Zeile). Offen für den Autor; spätestens mit CR-GC-1065 falsch.
+    Nachtrag 2026-12-03: Der Autor hat die Zeile freigegeben; sie nennt jetzt `rules_get_violations`.
   - `docs/project/architekturregeln-abgleich.md` Zeile 236 und `docs/project/modell-drift-und-methode.md` Zeile 93
     beschreiben Messungen eines vergangenen Stands und bleiben wörtlich. Die Datei architekturregeln-abgleich.md
     ist deshalb unverändert.

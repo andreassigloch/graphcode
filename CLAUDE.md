@@ -79,7 +79,7 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
 - **Structural validity** — trace-pair legality against `TRACE_PATTERNS` is engine rule **R-18**
   (`@sigloch/contracts/se`); the gate does not call a separate `codec.validate()`.
 - **Binding completeness** — a runnable TEST carries `testRef` (**R-19**), a realized FUNC carries
-  `codeRef` (**R-20**); both surface as warnings in `rules_evaluate` / `readiness`. Export
+  `codeRef` (**R-20**); both surface as warnings in `rules_get_violations` / `readiness`. Export
   materializes missing testRef stubs (`it.todo`, no phantom path).
 - **Dependency direction** — `tests/import-boundaries.test.ts`: an import pointing up the layer
   order fails the suite unless it is listed as known debt, and listed debt that no longer exists
