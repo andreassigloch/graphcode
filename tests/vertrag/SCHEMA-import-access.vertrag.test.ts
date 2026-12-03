@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-import-access → src/kernel/harness-import.ts#ImportTargetSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ImportTargetSchema as S } from '../../src/kernel/harness-import.js';
+
+const INHALT_HASH = 'd94c84327dbb0d35a03aa9911dc64a95c42ed027e2eedd9507e029fe6626625f';
 
 const fn = (): number => 1;
 
@@ -49,5 +53,8 @@ describe('Vertrag SCHEMA-import-access', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"repoRoot":"beispiel","systemId":"beispiel","replace":fn,"clear":fn,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

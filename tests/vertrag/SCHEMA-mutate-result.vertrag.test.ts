@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-mutate-result → packages/contracts/src/harness/index.ts#MutateResultSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MutateResultSchema as S } from '@sigloch/contracts/harness';
+
+const INHALT_HASH = '3d2f4cccd14a7d0a4273ab4645e15592808682d0338897198d576ed0719ca417';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -277,5 +281,8 @@ describe('Vertrag SCHEMA-mutate-result', () => {
   });
   it("staleDelta.changedUids: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"success":true,"appliedCommands":0,"mutations":0,"violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}],"confidence":0,"tier":"auto-apply","trajectoryId":"beispiel","graphVersion":0,"stale":true,"staleDelta":{"sinceVersion":0,"currentVersion":0,"entries":[{"graphVersion":0,"ts":"beispiel","changedUids":["beispiel"]}],"changedUids":[]}})).toEqual({"success":true,"appliedCommands":0,"mutations":0,"violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}],"confidence":0,"tier":"auto-apply","trajectoryId":"beispiel","graphVersion":0,"stale":true,"staleDelta":{"sinceVersion":0,"currentVersion":0,"entries":[{"graphVersion":0,"ts":"beispiel","changedUids":["beispiel"]}],"changedUids":[]}});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

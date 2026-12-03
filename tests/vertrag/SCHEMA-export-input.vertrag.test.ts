@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-export-input → src/projections/export.ts#GraphExportInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphExportInputSchema as S } from '../../src/projections/export.js';
+
+const INHALT_HASH = '3d8f315d947e3d7343070fc7744421e09c0a9099222aa1e453e3bad496d0639e';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -85,5 +89,8 @@ describe('Vertrag SCHEMA-export-input', () => {
   });
   it("lehnt ab: force mit falschem Typ", () => {
     expect(S.safeParse({"name":"A","views":["architecture"],"force":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

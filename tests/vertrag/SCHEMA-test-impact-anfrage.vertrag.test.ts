@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-test-impact-anfrage → src/kernel/measure/test-selection.ts#TestImpactAnfrageSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TestImpactAnfrageSchema as S } from '../../src/kernel/measure/test-selection.js';
+
+const INHALT_HASH = 'a233c27a232b0715998525a22ce5cc43aed67d55923b695c38c774687dacffa2';
 
 describe('Vertrag SCHEMA-test-impact-anfrage', () => {
   it("nimmt das Beispiel an", () => {
@@ -170,5 +174,8 @@ describe('Vertrag SCHEMA-test-impact-anfrage', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"graph":{"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"edges":[{"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","attributes":{"beispiel":"beliebig"}}]},"changeSet":["beispiel"],"depth":0,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

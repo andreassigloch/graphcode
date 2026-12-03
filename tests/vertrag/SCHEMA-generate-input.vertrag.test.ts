@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-generate-input → src/loop/suggest.ts#GraphGenerateInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphGenerateInputSchema as S } from '../../src/loop/suggest.js';
+
+const INHALT_HASH = 'c64d5103b5e1acc16e1b6b299a92bfa25b721ab13cbcb6d5ec8c7369f4fbb19a';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -76,5 +80,8 @@ describe('Vertrag SCHEMA-generate-input', () => {
   });
   it("lehnt ab: peek mit falschem Typ", () => {
     expect(S.safeParse({"intent":"beispiel","threshold":0,"task":"kern","defer":["beispiel"],"peek":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

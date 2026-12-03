@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-skill-sync-result → src/surface/scaffold.ts#SkillSyncResultSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SkillSyncResultSchema as S } from '../../src/surface/scaffold.js';
+
+const INHALT_HASH = '19ea3a727bd1b7f840d5d7cb5c92b99a6f49e2a9e5e4393522185d75960f8024';
 
 describe('Vertrag SCHEMA-skill-sync-result', () => {
   it("nimmt das Beispiel an", () => {
@@ -77,5 +81,8 @@ describe('Vertrag SCHEMA-skill-sync-result', () => {
   });
   it("removed: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"repoRoot":"beispiel","added":["beispiel"],"updated":["beispiel"],"unchanged":["beispiel"],"removed":[]})).toEqual({"repoRoot":"beispiel","added":["beispiel"],"updated":["beispiel"],"unchanged":["beispiel"],"removed":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

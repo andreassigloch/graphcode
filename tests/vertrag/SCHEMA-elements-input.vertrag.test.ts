@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-elements-input → src/surface/read.ts#GraphElementsInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphElementsInputSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = 'f16d0c70399f0f42c660ab32575516f48f2672cb987e7b37acc3b1f22d8d6ff8';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -67,5 +71,8 @@ describe('Vertrag SCHEMA-elements-input', () => {
   });
   it("lehnt ab: prosa mit falschem Typ", () => {
     expect(S.safeParse({"type":"beispiel","search":"beispiel","limit":1,"format":"json","prosa":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

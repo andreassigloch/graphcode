@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
-import { beispiel, erzeugeFaelle, MAX_EBENE, pruefpunkte, testDatei, testVonHand } from '../src/projections/vertragstest.js';
+import { beispiel, erzeugeFaelle, inhaltHash, MAX_EBENE, pruefpunkte, testDatei, testVonHand } from '../src/projections/vertragstest.js';
 import { executeVertragstest, VertragstestAufrufFehler } from '../src/surface/vertragstest-verb.js';
 
 const S = z.strictObject({
@@ -236,12 +236,12 @@ describe('erzeugeFaelle: Wertregeln (CR-GC-987)', () => {
       { weg: [['options', 1], ['shape', 'art']], liste: ['b'], feld: 'values' },
     ]);
     expect(namen(f)).toEqual(expect.arrayContaining(['Variante 1: lehnt ab: art außerhalb des Enums']));
-    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', f);
+    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', f, inhaltHash(U));
     expect(text).toContain('_zod.def.values');
   });
   it('die erzeugte Datei bestätigt die Werteliste und lässt sich gegen ein um einen Wert erweitertes Enum rot sehen', async () => {
     const E = z.strictObject({ art: z.enum(['a', 'b']) });
-    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', erzeugeFaelle(E).aufgenommen);
+    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', erzeugeFaelle(E).aufgenommen, inhaltHash(E));
     expect(text).toContain(`.toEqual(["a","b"])`);
     expect(text).toContain(`"shape","art"`);
   });
@@ -293,10 +293,10 @@ describe('testVonHand', () => {
 describe('testDatei', () => {
   it('schreibt einen vitest-Rumpf je Fall mit dem Kopf des Verbs', () => {
     const { aufgenommen } = erzeugeFaelle(S);
-    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', aufgenommen);
+    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', aufgenommen, inhaltHash(S));
     expect(t.split('\n')[0]).toContain('erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-x → src/x.ts#S');
     expect(t).toContain("import { S as S } from '../src/x.js';");
-    expect(t.match(/ {2}it\(/g)).toHaveLength(aufgenommen.length);
+    expect(t.match(/ {2}it\(/g)).toHaveLength(aufgenommen.length + 1); // + „Inhalt unverändert“ (CR-GC-1066)
   });
 });
 
@@ -473,7 +473,7 @@ describe('erzeugeFaelle: Wurzel ohne Objekt (CR-GC-989)', () => {
   });
   it('z.void als Wurzel erzeugt eine Testdatei, die undefined parst', () => {
     const { aufgenommen } = erzeugeFaelle(z.void());
-    const text = testDatei({ id: 'SCHEMA-void', file: 'src/x.ts', symbol: 'VoidSchema' }, '../../src/x.js', aufgenommen);
+    const text = testDatei({ id: 'SCHEMA-void', file: 'src/x.ts', symbol: 'VoidSchema' }, '../../src/x.js', aufgenommen, inhaltHash(z.void()));
     expect(text).toContain('S.parse(undefined)');
     expect(text).toContain('toBe(false)');
   });
@@ -511,14 +511,14 @@ describe('erzeugeFaelle: Funktionen und offene Objekte (CR-GC-990)', () => {
     expect(n).toContain('lehnt ab: unbekanntes Zusatzfeld');
   });
   it('die Datei schreibt die Funktion als `fn` und erwartet `expect.any(Function)` statt der Parse-Kopie', () => {
-    const t = testDatei({ id: 'SCHEMA-f', file: 'src/f.ts', symbol: 'S' }, '../../src/f.js', aufgenommen);
+    const t = testDatei({ id: 'SCHEMA-f', file: 'src/f.ts', symbol: 'S' }, '../../src/f.js', aufgenommen, inhaltHash(F));
     expect(t).toContain('const fn = ');
     expect(t).toContain('S.parse({"aufruf":fn,"name":"beispiel"})).toEqual({"aufruf":expect.any(Function),"name":"beispiel"})');
     expect(t).toContain('S.safeParse({"aufruf":"__falsch__","name":"beispiel"}).success');
     expect(t).not.toContain('undefined');
   });
   it('eine Datei ohne Funktion bekommt kein `fn`', () => {
-    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', erzeugeFaelle(S).aufgenommen);
+    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', erzeugeFaelle(S).aufgenommen, inhaltHash(S));
     expect(t).not.toContain('const fn');
   });
   it('eine Klasseninstanz mit Methoden am Prototyp erfüllt das Objekt mit Funktionsfeldern', () => {
@@ -576,4 +576,57 @@ describe('Bedingung im Vertrag bricht den Erzeuger ab (CR-GC-993)', () => {
       expect(lauf.stderr).toMatch(/refine/);
     });
   });
+});
+
+describe('Fall „Inhalt unverändert“ (CR-GC-1066)', () => {
+  let repo: string;
+  const vertrag = (werte: string): string => `import { z } from 'zod';\nexport const PruefSchema = z.strictObject({ name: z.string(), art: z.enum([${werte}]) });\n`;
+  const zeile = (text: string): string => text.split('\n').find((l) => l.startsWith('const INHALT_HASH = ')) ?? '';
+  const fahre = (): { status: number | null; rot: string[] } => {
+    const lauf = spawnSync(
+      process.execPath,
+      [resolve('node_modules/vitest/vitest.mjs'), 'run', '--root', repo, '--reporter=json', 'tests/vertrag/SCHEMA-pruef.vertrag.test.ts'],
+      { encoding: 'utf8' },
+    );
+    const json = JSON.parse(lauf.stdout.slice(lauf.stdout.indexOf('{'))) as { testResults: Array<{ assertionResults: Array<{ title: string; status: string }> }> };
+    return { status: lauf.status, rot: json.testResults.flatMap((t) => t.assertionResults).filter((a) => a.status === 'failed').map((a) => a.title) };
+  };
+  beforeAll(() => {
+    repo = mkdtempSync(join(tmpdir(), 'gc-inhalt-'));
+    symlinkSync(resolve('node_modules'), join(repo, 'node_modules'));
+    mkdirSync(join(repo, 'src'));
+    mkdirSync(join(repo, 'docs/graph'), { recursive: true });
+    writeFileSync(join(repo, 'src/vertrag.ts'), vertrag(`'x', 'y'`));
+    writeFileSync(
+      join(repo, 'docs/graph', `${repo.split('/').pop()}.graph.json`),
+      JSON.stringify({ elements: [{ id: 'SCHEMA-pruef', type: 'SCHEMA', realRef: { file: 'src/vertrag.ts', symbol: 'PruefSchema' } }], traces: [] }),
+    );
+  });
+  afterAll(() => rmSync(repo, { recursive: true, force: true }));
+
+  it('der erzeugte Test trägt den Hash als eigene Zeile und den Fall „Inhalt unverändert“', () => {
+    executeVertragstest({ repoRoot: repo });
+    const text = readFileSync(join(repo, 'tests/vertrag/SCHEMA-pruef.vertrag.test.ts'), 'utf8');
+    expect(zeile(text)).toMatch(/^const INHALT_HASH = '[0-9a-f]{64}';$/);
+    expect(text).toContain('it("Inhalt unverändert"');
+  });
+
+  it('unverändertes Schema: der Test ist grün', () => {
+    expect(fahre()).toEqual({ status: 0, rot: [] });
+  }, 60_000);
+
+  it('ein um einen Wert erweitertes z.enum macht „Inhalt unverändert“ rot', () => {
+    writeFileSync(join(repo, 'src/vertrag.ts'), vertrag(`'x', 'y', 'z'`));
+    const r = fahre();
+    expect(r.status).toBe(1);
+    expect(r.rot).toContain('Inhalt unverändert');
+  }, 60_000);
+
+  it('neu erzeugt ist der Test wieder grün und die Hash-Zeile hat sich geändert', () => {
+    const pfad = join(repo, 'tests/vertrag/SCHEMA-pruef.vertrag.test.ts');
+    const alt = zeile(readFileSync(pfad, 'utf8'));
+    executeVertragstest({ repoRoot: repo });
+    expect(zeile(readFileSync(pfad, 'utf8'))).not.toBe(alt);
+    expect(fahre()).toEqual({ status: 0, rot: [] });
+  }, 60_000);
 });

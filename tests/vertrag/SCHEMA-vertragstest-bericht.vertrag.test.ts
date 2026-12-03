@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-vertragstest-bericht → src/projections/vertragstest.ts#VertragstestBerichtSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { VertragstestBerichtSchema as S } from '../../src/projections/vertragstest.js';
+
+const INHALT_HASH = 'b6256d997f4575c14634bf7b9ef61089aa8380e3ad720499f7083feeadd1f94c';
 
 describe('Vertrag SCHEMA-vertragstest-bericht', () => {
   it("nimmt das Beispiel an", () => {
@@ -104,5 +108,8 @@ describe('Vertrag SCHEMA-vertragstest-bericht', () => {
   });
   it("nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse([])).toEqual([]);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

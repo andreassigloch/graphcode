@@ -1,0 +1,16 @@
+#!/bin/bash
+# CR-GC-1066 — Vertragsinhalt schützen. Ändert der Commit die Hash-Zeile (INHALT_HASH) einer Datei unter
+# tests/vertrag/, muss die Nachricht einen CR-GC-… nennen. Die Nachricht kennt erst dieser Hook; die Prüfung
+# selbst steht in scripts/commit-pruefung.mjs (--nachricht). Ohne gestagte Datei unter tests/vertrag/ tut er nichts.
+set -eu
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+if git diff --cached --name-only --no-renames | grep -q '^tests/vertrag/'; then
+  gc_root=$(cd "$(dirname "$0")/../.." && pwd)
+  if [ ! -f "$gc_root/dist/kernel/call-edges.js" ]; then
+    echo "BLOCKED (CR-GC-1066): $gc_root/dist fehlt — npm run build, dann erneut committen." >&2
+    exit 1
+  fi
+  node "$gc_root/scripts/commit-pruefung.mjs" --nachricht "$1"
+fi
+exit 0

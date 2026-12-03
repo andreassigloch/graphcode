@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-branch-merge-report → src/kernel/merge.ts#MergeReportSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MergeReportSchema as S } from '../../src/kernel/merge.js';
+
+const INHALT_HASH = '06b71db0105809d61576acad432085ebc456efbd78fb06bade74e300da677160';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -1408,5 +1412,8 @@ describe('Vertrag SCHEMA-branch-merge-report', () => {
   });
   it("skipped: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"sinceVersion":1,"dryRun":true,"replayed":1,"applied":[{"id":"beispiel","branchVersion":1,"consumerId":"beispiel","commands":[{"op":"add-node","node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"}}}]}],"conflicted":[{"id":"beispiel","branchVersion":1,"consumerId":"beispiel","commands":[{"op":"add-node","node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"}}}],"violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}]}],"skipped":[]})).toEqual({"sinceVersion":1,"dryRun":true,"replayed":1,"applied":[{"id":"beispiel","branchVersion":1,"consumerId":"beispiel","commands":[{"op":"add-node","node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"}}}]}],"conflicted":[{"id":"beispiel","branchVersion":1,"consumerId":"beispiel","commands":[{"op":"add-node","node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"}}}],"violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}]}],"skipped":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

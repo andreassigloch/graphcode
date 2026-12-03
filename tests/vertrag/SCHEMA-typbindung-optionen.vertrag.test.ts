@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-typbindung-optionen → src/surface/typbindung-verb.ts#TypbindungOptionenSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TypbindungOptionenSchema as S } from '../../src/surface/typbindung-verb.js';
+
+const INHALT_HASH = 'e6df9a0c9608ea289b24e953df5535358c3573a60f956a8718751d6cca00f372';
 
 describe('Vertrag SCHEMA-typbindung-optionen', () => {
   it("nimmt das Beispiel an", () => {
@@ -29,5 +33,8 @@ describe('Vertrag SCHEMA-typbindung-optionen', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"repoRoot":"beispiel","ziel":"beispiel","__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

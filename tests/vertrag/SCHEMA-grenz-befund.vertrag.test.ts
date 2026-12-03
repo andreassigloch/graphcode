@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-grenz-befund → src/kernel/measure/constraints.ts#GrenzBefund. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GrenzBefund as S } from '../../src/kernel/measure/constraints.js';
+
+const INHALT_HASH = '8f7900919d639277a15ce2f91030cbf3732c6f65cabac9b3f67bc068f49ea0e6';
 
 describe('Vertrag SCHEMA-grenz-befund', () => {
   it("nimmt das Beispiel an", () => {
@@ -65,5 +69,8 @@ describe('Vertrag SCHEMA-grenz-befund', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"ohneSchema":[{"fluss":"beispiel","module":["beispiel"],"schemas":["beispiel"]}],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

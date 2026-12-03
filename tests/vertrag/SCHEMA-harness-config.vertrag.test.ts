@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-harness-config → packages/contracts/src/harness/index.ts#HarnessConfigSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { HarnessConfigSchema as S } from '@sigloch/contracts/harness';
+
+const INHALT_HASH = '314aa16f2be16e230e082804e925e74192c289b0a6c1342bb3b74d49d40c4972';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -76,5 +80,8 @@ describe('Vertrag SCHEMA-harness-config', () => {
   });
   it("preCommitTimeout: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"repoRoot":"beispiel","scope":{"workspaceId":"beispiel","systemId":"beispiel"},"consumerType":"human","preCommitTimeout":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

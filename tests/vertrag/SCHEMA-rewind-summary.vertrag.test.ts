@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-rewind-summary → src/surface/rewind.ts#RewindSummarySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RewindSummarySchema as S } from '../../src/surface/rewind.js';
+
+const INHALT_HASH = '78dbede70a6aa70a761c9c2f59e25b6cfb39f8fcc853ffb2a5593d78fdf5951c';
 
 describe('Vertrag SCHEMA-rewind-summary', () => {
   it("nimmt das Beispiel an", () => {
@@ -65,5 +69,8 @@ describe('Vertrag SCHEMA-rewind-summary', () => {
   });
   it("lehnt ab: forced mit falschem Typ", () => {
     expect(S.safeParse({"ref":"beispiel","commit":"beispiel","snapshot":"beispiel","restored":{"nodes":1,"edges":1},"forced":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

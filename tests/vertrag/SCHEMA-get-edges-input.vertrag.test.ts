@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-get-edges-input → src/surface/read.ts#GraphGetEdgesInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphGetEdgesInputSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = 'db6544660ea75f8773370d9888223521f7a2d11e54a3c57dee41173857728761';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -58,5 +62,8 @@ describe('Vertrag SCHEMA-get-edges-input', () => {
   });
   it("format: Werteliste unverändert", () => {
     expect(Object.values(bei([["shape","format"],["innerType"]])._zod.def.entries as Record<string, unknown>)).toEqual(["json","formatE"]);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

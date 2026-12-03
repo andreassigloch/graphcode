@@ -1689,6 +1689,18 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/commit-pruefung-vertrag.test.ts": {
+      "hash": "7f4b75a9f59aeab6",
+      "liest": [],
+      "laedt": [
+        "scripts/commit-pruefung.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/commit-pruefung.test.ts": {
       "hash": "f777b3e3a21ccac2",
       "liest": [],
@@ -22788,29 +22800,26 @@
       ]
     },
     "tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts": {
-      "hash": "271a552bcd238f28",
+      "hash": "af576b4d3b08d564",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts": {
-      "hash": "5eb95b22ef8e25d8",
+      "hash": "a62d7127e4cf6062",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts": {
-      "hash": "47286426beb1a483",
+      "hash": "2a5a1776fb79b279",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "tests/setup/git-env.setup.ts",
@@ -22818,20 +22827,18 @@
       ]
     },
     "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts": {
-      "hash": "b57e2b057a27c630",
+      "hash": "e9a8e6f621bd2e93",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/audit-stats.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts": {
-      "hash": "d4ae2d23ae120051",
+      "hash": "eabc05b8fcfca1fe",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "tests/setup/git-env.setup.ts",
@@ -22839,20 +22846,18 @@
       ]
     },
     "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts": {
-      "hash": "beab6e24e42bd62d",
+      "hash": "5d155e447ddfd419",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts": {
-      "hash": "8fbf16e2b600d556",
+      "hash": "f0a1ce8772e4a136",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -22894,10 +22899,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts": {
-      "hash": "3cb67ce385286d5c",
+      "hash": "6212fde3004df51c",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -22909,26 +22913,24 @@
       ]
     },
     "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts": {
-      "hash": "1f20738ff08adeef",
+      "hash": "a65669da9aaf1d19",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/merge.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts": {
-      "hash": "22ebc4b06728d487",
+      "hash": "65a312ba31280504",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts": {
-      "hash": "5e25c070d6f98685",
+      "hash": "51809370f225e3b1",
       "liest": [],
       "laedt": [
         "src/surface/cli-args.ts",
@@ -22937,99 +22939,89 @@
       ]
     },
     "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts": {
-      "hash": "8fc5a1fca7b787e2",
+      "hash": "4aaede09398969ac",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts": {
-      "hash": "d4e2a08077ca68d4",
+      "hash": "03a17c9f9e908018",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/kongruenz.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-completeness.vertrag.test.ts": {
-      "hash": "efacabdbdf925144",
+      "hash": "fe723b2a37da101a",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-context-input.vertrag.test.ts": {
-      "hash": "451d5879d853ef98",
+      "hash": "7069849e4c2006ea",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts": {
-      "hash": "ebc01a8e30e343c1",
+      "hash": "8ec14fb0ba8d0b46",
       "liest": [],
       "laedt": [
-        ".env",
         "src/loop/se-plan.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts": {
-      "hash": "fc949af91f4f2225",
+      "hash": "fb79ae6120765f08",
       "liest": [],
       "laedt": [
-        ".env",
         "src/loop/se-plan.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts": {
-      "hash": "1f8393513f4aedbf",
+      "hash": "edcd551488eaca9f",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts": {
-      "hash": "173c78d50b0126bd",
+      "hash": "5446198310d84d28",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts": {
-      "hash": "6548745898a9a20f",
+      "hash": "1cc9652ed3df0083",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-export-answer.vertrag.test.ts": {
-      "hash": "68eb79c2710a560a",
+      "hash": "253c720f3d54626c",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
@@ -23053,10 +23045,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-export-input.vertrag.test.ts": {
-      "hash": "016ab800c6a8eb38",
+      "hash": "f861b36aaa75ed03",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
@@ -23080,38 +23071,34 @@
       ]
     },
     "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts": {
-      "hash": "b5c4451d6712fa3b",
+      "hash": "a30d0784f51c8c95",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/export-pending-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-format-e.vertrag.test.ts": {
-      "hash": "26d4dfc2164e3d3c",
+      "hash": "67e00e6670c4db40",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts": {
-      "hash": "5b592f6bf461a539",
+      "hash": "fc2b10885776dc07",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-generate-input.vertrag.test.ts": {
-      "hash": "ffe8fcd11710dd27",
+      "hash": "d4fc656f5268202b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -23136,10 +23123,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-generation-request.vertrag.test.ts": {
-      "hash": "4dd7323c4cd5ea3f",
+      "hash": "725a5b5dbeb906a5",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -23160,10 +23146,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-generation-step.vertrag.test.ts": {
-      "hash": "b49f9442ff506d8f",
+      "hash": "5ac774739729756f",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -23184,40 +23169,36 @@
       ]
     },
     "tests/vertrag/SCHEMA-get-edges-input.vertrag.test.ts": {
-      "hash": "7b2c52c80e302833",
+      "hash": "b7ea4dcdf48713b7",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts": {
-      "hash": "1ce25af0148fb6c0",
+      "hash": "86b6f5ccd7e1b446",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-get-node-input.vertrag.test.ts": {
-      "hash": "c03dd5af37fcc7e1",
+      "hash": "fb4b3fd113844e8a",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-graph-delta.vertrag.test.ts": {
-      "hash": "0efeaa2baa3094f6",
+      "hash": "4cf66a9586dec0cc",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -23232,49 +23213,44 @@
       ]
     },
     "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts": {
-      "hash": "91077896c89bf8a5",
+      "hash": "517b4fac04afdcb3",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts": {
-      "hash": "5c1ef6115393bbb2",
+      "hash": "2e9cddb4f1d8f75a",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts": {
-      "hash": "e22a17ac162478cd",
+      "hash": "888fec1964348811",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/harness-handle-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-health-report.vertrag.test.ts": {
-      "hash": "2f718ebdfa0766c0",
+      "hash": "359e70e41b4554db",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/health.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts": {
-      "hash": "855d49db55c372fc",
+      "hash": "1ae4bb1fda944999",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/readiness.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
@@ -23285,10 +23261,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-help-input.vertrag.test.ts": {
-      "hash": "a1e38cc55e63d34b",
+      "hash": "c423b782f03df720",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23330,39 +23305,35 @@
       ]
     },
     "tests/vertrag/SCHEMA-impact-input.vertrag.test.ts": {
-      "hash": "e56b69307cfc47d5",
+      "hash": "dcafe9a330bf5db9",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts": {
-      "hash": "668f7bf3f1ef981d",
+      "hash": "942bfdf534fe106c",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts": {
-      "hash": "8e3219772dfe1a79",
+      "hash": "407e0e56e90af8c5",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-import-access.vertrag.test.ts": {
-      "hash": "59f7899b1a7969fb",
+      "hash": "486232427e47d5a5",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -23373,10 +23344,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-import-summary.vertrag.test.ts": {
-      "hash": "56601a979d4c7c29",
+      "hash": "6f5bbaa14e8e582b",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23473,6 +23443,7 @@
         "src/surface/read.ts",
         "src/surface/repo-pfad-contract.ts",
         "src/surface/scaffold-templates.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -23485,10 +23456,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-init-report.vertrag.test.ts": {
-      "hash": "58a20ae5c05fb6ea",
+      "hash": "de6aa091d477ee4b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -23503,10 +23473,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-install-result.vertrag.test.ts": {
-      "hash": "dd831f505de1a389",
+      "hash": "f0f8edbeb68b3e1f",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -23520,30 +23489,27 @@
       ]
     },
     "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts": {
-      "hash": "30551cdc2e458135",
+      "hash": "a99ec7263fd3c40a",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts": {
-      "hash": "73fc62aaf8d6afb4",
+      "hash": "d2eb7f1cc64f89e2",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/lock-owner-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts": {
-      "hash": "afe91b7c72a99a92",
+      "hash": "bbce629c9f6b0148",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -23559,10 +23525,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts": {
-      "hash": "e632cf76ac8fe002",
+      "hash": "56b2f086b27c3aae",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
@@ -23578,39 +23543,35 @@
       ]
     },
     "tests/vertrag/SCHEMA-mcp-tool-registry.vertrag.test.ts": {
-      "hash": "04749ac0129959fe",
+      "hash": "a3c0ce5edd868335",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/tool-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-mcp-tool.vertrag.test.ts": {
-      "hash": "db7030abaa80bbb3",
+      "hash": "21a15e45431268e5",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/tool-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts": {
-      "hash": "674816b13f355204",
+      "hash": "43cb643c0ade9a61",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-metrics-answer.vertrag.test.ts": {
-      "hash": "979e3a49efb462f5",
+      "hash": "5dfad931845c121b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -23621,10 +23582,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-metrics-input.vertrag.test.ts": {
-      "hash": "34218a3753aa0fce",
+      "hash": "0b543a1a3a42b75f",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -23635,19 +23595,17 @@
       ]
     },
     "tests/vertrag/SCHEMA-module-metrics.vertrag.test.ts": {
-      "hash": "3c02e389f9a7e0c3",
+      "hash": "922d5a2abd684665",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts": {
-      "hash": "27d33eb97281d734",
+      "hash": "006aa87dd48504b9",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/evaluation.ts",
@@ -23664,37 +23622,33 @@
       ]
     },
     "tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts": {
-      "hash": "01310c6fe835b6fb",
+      "hash": "0d7c3224bb209a49",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-mutate-result.vertrag.test.ts": {
-      "hash": "aca5bf166a419f59",
+      "hash": "a0dd13d051e6dba0",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts": {
-      "hash": "b91174af47e1f2ae",
+      "hash": "ad730797f3f67c62",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts": {
-      "hash": "ae028176d812d1ab",
+      "hash": "c6ae9299861ba97d",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -23705,10 +23659,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-own-kuzu-options.vertrag.test.ts": {
-      "hash": "d27066912531238e",
+      "hash": "b8547d906fd41d30",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/harness-handle-contract.ts",
         "src/kernel/own-kuzu.ts",
         "tests/setup/git-env.setup.ts",
@@ -23716,10 +23669,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-readiness-input.vertrag.test.ts": {
-      "hash": "0e391cac8ecaeb01",
+      "hash": "a0c503af5e7c9b75",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -23761,28 +23713,25 @@
       ]
     },
     "tests/vertrag/SCHEMA-readiness-report.vertrag.test.ts": {
-      "hash": "1d9ae37504c0c739",
+      "hash": "f1cdb4cf7993b356",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-real-ref.vertrag.test.ts": {
-      "hash": "575e93c7d13f3511",
+      "hash": "4a5da20d8431764c",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-rejected-trace.vertrag.test.ts": {
-      "hash": "c68dfb2848e866eb",
+      "hash": "04ac64ffbfc20076",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
@@ -23793,10 +23742,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts": {
-      "hash": "20b914dda1e49736",
+      "hash": "49929545134db9a8",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -23893,6 +23841,7 @@
         "src/surface/render-verb.ts",
         "src/surface/repo-pfad-contract.ts",
         "src/surface/scaffold-templates.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -23905,20 +23854,18 @@
       ]
     },
     "tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts": {
-      "hash": "0164ed5af0148e28",
+      "hash": "e3b451cf98bf2795",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/repo-pfad-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-repo-status.vertrag.test.ts": {
-      "hash": "f7604b0a14646a62",
+      "hash": "4a641e2bec94e68d",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24014,6 +23961,7 @@
         "src/surface/read.ts",
         "src/surface/repo-pfad-contract.ts",
         "src/surface/scaffold-templates.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -24026,10 +23974,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts": {
-      "hash": "4038827ea9bc999b",
+      "hash": "1a46173348941d26",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -24064,10 +24011,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts": {
-      "hash": "2ebf0e175ba29991",
+      "hash": "75ab52e908b93dbd",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24164,6 +24110,7 @@
         "src/surface/repo-pfad-contract.ts",
         "src/surface/rewind.ts",
         "src/surface/scaffold-templates.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -24176,16 +24123,15 @@
       ]
     },
     "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts": {
-      "hash": "d4844a7fedb2742a",
+      "hash": "503fa3a395c09766",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts": {
-      "hash": "e0ae059be83cf8d6",
+      "hash": "38db9ade4e0dbb3a",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -24229,7 +24175,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts": {
-      "hash": "0ca377d3fbff40df",
+      "hash": "dbe5287d5afca944",
       "liest": [],
       "laedt": [
         "src/kernel/apply-commands.ts",
@@ -24273,59 +24219,53 @@
       ]
     },
     "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts": {
-      "hash": "a5bfd69fe6a069b1",
+      "hash": "832cc06b3d00d816",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/schema-fingerprint-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts": {
-      "hash": "cbd002f94222f87c",
+      "hash": "330b34b93780e0fd",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-session-registry.vertrag.test.ts": {
-      "hash": "266b00223f552ddb",
+      "hash": "9669245ca5c60873",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/gve-session-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-shim-request.vertrag.test.ts": {
-      "hash": "f3aafea0591ec213",
+      "hash": "869024b09c6d3c43",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts": {
-      "hash": "e4ada192c87b53c7",
+      "hash": "20ca442c7c0055e7",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/session-end-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts": {
-      "hash": "c8c0f51a9c84be30",
+      "hash": "f3574afde28413fe",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
@@ -24339,10 +24279,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-skill-text.vertrag.test.ts": {
-      "hash": "0681aa5eecbc0ad3",
+      "hash": "63d127a8a916aa6e",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
         "src/surface/scaffold-templates.ts",
@@ -24352,10 +24291,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts": {
-      "hash": "038344233337ec5e",
+      "hash": "a72b5dfc030d7f8a",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -24366,10 +24304,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts": {
-      "hash": "16621f1c5e9acbad",
+      "hash": "a70d75db97798212",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -24380,10 +24317,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts": {
-      "hash": "ec32fadc5d2c1475",
+      "hash": "8362f6efe63e145c",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/store-rebuild-notice.ts",
         "tests/setup/git-env.setup.ts",
@@ -24391,10 +24327,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts": {
-      "hash": "02b401114209528a",
+      "hash": "d24a12e4b296f0b0",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -24419,10 +24354,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts": {
-      "hash": "3b39b81bd3786996",
+      "hash": "814c9309b9e2117d",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -24447,30 +24381,27 @@
       ]
     },
     "tests/vertrag/SCHEMA-target-profile.vertrag.test.ts": {
-      "hash": "babca25bd0312aa0",
+      "hash": "da713ae18f4891a7",
       "liest": [],
       "laedt": [
-        ".env",
         "src/loop/target-profile-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts": {
-      "hash": "f3c25cde2086e837",
+      "hash": "af98e159a76c1c6c",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts": {
-      "hash": "663b0116caccff93",
+      "hash": "6c98a2078bb77c7e",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/working-set.ts",
         "src/projections/testreport.ts",
         "src/projections/verification-report.ts",
@@ -24479,10 +24410,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts": {
-      "hash": "f602a636e1d7c14e",
+      "hash": "6663023b01ce35c9",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/working-set.ts",
         "src/projections/testreport.ts",
         "src/projections/verification-report.ts",
@@ -24491,29 +24421,26 @@
       ]
     },
     "tests/vertrag/SCHEMA-test-refs.vertrag.test.ts": {
-      "hash": "6d615b8b3f3cbc7d",
+      "hash": "9581dc39f202ad2c",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-test-selection.vertrag.test.ts": {
-      "hash": "e0b369f73d58bbbf",
+      "hash": "3440ebe8e61ebc32",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/test-selection.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-tests-input.vertrag.test.ts": {
-      "hash": "ada6f0d6a1e544b0",
+      "hash": "4897e3489b87ffd6",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -24555,49 +24482,44 @@
       ]
     },
     "tests/vertrag/SCHEMA-tool-context.vertrag.test.ts": {
-      "hash": "185a44e199cf7b1f",
+      "hash": "72a8dd90408ae24a",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/tool-context-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts": {
-      "hash": "7c5d0c617661dc0c",
+      "hash": "5fa431994bb2dc91",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts": {
-      "hash": "927ab2ed831e8f7e",
+      "hash": "1a97295b11bbed82",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/typbindung.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts": {
-      "hash": "22a88dad26f976bc",
+      "hash": "c28f51f03c9a6ffb",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/typbindung.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts": {
-      "hash": "4ec7c3f4f0ff7aca",
+      "hash": "de793127e116d67b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/test-selection.ts",
@@ -24610,19 +24532,17 @@
       ]
     },
     "tests/vertrag/SCHEMA-update-event.vertrag.test.ts": {
-      "hash": "c9ae1fa319406ad0",
+      "hash": "2616b4fcf73d2c48",
       "liest": [],
       "laedt": [
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts": {
-      "hash": "8ab6ac817df27a04",
+      "hash": "c1b58568f3610138",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -24721,6 +24641,7 @@
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -24734,10 +24655,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts": {
-      "hash": "24db9b4d60edd878",
+      "hash": "a5e7fc5ef9536fea",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
@@ -24759,10 +24679,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts": {
-      "hash": "2ff6f9e5308360d6",
+      "hash": "519d777edbd473ca",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/apply-commands.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
@@ -24781,10 +24700,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts": {
-      "hash": "709122d95e21b561",
+      "hash": "95ab57fc2baf37af",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "tests/setup/git-env.setup.ts",
@@ -24792,10 +24710,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts": {
-      "hash": "e068b970c353889b",
+      "hash": "4546872b658de876",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "tests/setup/git-env.setup.ts",
@@ -24803,30 +24720,27 @@
       ]
     },
     "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts": {
-      "hash": "3a927ab55f4f58d2",
+      "hash": "d333010379721ade",
       "liest": [],
       "laedt": [
-        ".env",
         "src/projections/test-schlupf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-work-set.vertrag.test.ts": {
-      "hash": "33080ea04f584ea0",
+      "hash": "0c9a6d6dbaf8829b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/measure/working-set.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts": {
-      "hash": "c6c2a52ff4cd06fe",
+      "hash": "cd63e7f91ecaf12b",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -24838,10 +24752,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts": {
-      "hash": "847eb2b30b6198a4",
+      "hash": "c8c5254e89f3eca7",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/fit-advisory.ts",
@@ -24853,10 +24766,9 @@
       ]
     },
     "tests/vertragstest.test.ts": {
-      "hash": "2915cd6c6c4011ab",
+      "hash": "67414bc4c2b84c80",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/measure/test-selection.ts",
         "src/projections/test-selection-audit.ts",

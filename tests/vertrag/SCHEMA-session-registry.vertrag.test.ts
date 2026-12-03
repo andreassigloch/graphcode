@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-session-registry → src/surface/gve-session-contract.ts#SessionEntrySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SessionEntrySchema as S } from '../../src/surface/gve-session-contract.js';
+
+const INHALT_HASH = '0755fb5294e80a3f3cd6537b1fdac0121e84002fe42fe1a62f2ff8c73dbfe246';
 
 describe('Vertrag SCHEMA-session-registry', () => {
   it("nimmt das Beispiel an", () => {
@@ -47,5 +51,8 @@ describe('Vertrag SCHEMA-session-registry', () => {
   });
   it("startedAt: nimmt Text mit 1 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"pid":1,"hostname":"beispiel","startedAt":"x"})).toEqual({"pid":1,"hostname":"beispiel","startedAt":"x"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-format-e → packages/graph-api-core/src/format-e-door.ts#FormatEInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { FormatEInputSchema as S } from '@sigloch/graph-api-core';
+
+const INHALT_HASH = '86c0c5c80ba15b8f1999b46b89202ad31e59ebe41b32359cc8d447ee71bec93c';
 
 describe('Vertrag SCHEMA-format-e', () => {
   it("nimmt das Beispiel an", () => {
@@ -146,5 +150,8 @@ describe('Vertrag SCHEMA-format-e', () => {
   });
   it("bestand.edges: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"text":"beispiel","bestand":{"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"edges":[]}})).toEqual({"text":"beispiel","bestand":{"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"edges":[]}});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-store-rebuild-notice → src/kernel/store-rebuild-notice.ts#StoreRebuildNoticeSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { StoreRebuildNoticeSchema as S } from '../../src/kernel/store-rebuild-notice.js';
+
+const INHALT_HASH = '3c03d7a5077cbade6589efcb9a0b97dd92138e7457f32ca957aa3ab28c71d753';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -94,5 +98,8 @@ describe('Vertrag SCHEMA-store-rebuild-notice', () => {
   });
   it("Variante 2.source: nimmt Text mit 1 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"cause":"unreadable","error":"beispiel","source":"x"})).toEqual({"cause":"unreadable","error":"beispiel","source":"x"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

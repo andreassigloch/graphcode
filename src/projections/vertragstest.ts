@@ -24,6 +24,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, posix, relative } from 'node:path';
 import { z } from 'zod';
@@ -842,17 +843,31 @@ function quelltext(v: unknown, erwartung: boolean): string {
   return `{${Object.entries(v as object).map(([k, x]) => `${JSON.stringify(k)}:${quelltext(x, erwartung)}`).join(',')}}`;
 }
 
-/** Der Text der vitest-Datei fuer ein SCHEMA. */
-export function testDatei(eintrag: CodeVertrag, importPfad: string, faelle: Fall[]): string {
+/**
+ * Hash der Form eines Schemas (CR-GC-1066): sha256 ueber `z.toJSONSchema`. Wertelisten (enum, literal, Varianten)
+ * gehoeren zur Form. Was JSON-Schema nicht darstellt (Funktionen), steht als `{}` in der Form (`unrepresentable: 'any'`).
+ * Der erzeugte Test rechnet mit demselben Ausdruck; beide muessen identisch bleiben.
+ */
+export function inhaltHash(schema: unknown): string {
+  return createHash('sha256').update(JSON.stringify(z.toJSONSchema(schema as z.ZodType, { unrepresentable: 'any' }))).digest('hex');
+}
+
+/** Der Text der vitest-Datei fuer ein SCHEMA; `hash` ist `inhaltHash` des Schemas beim Erzeugen. */
+export function testDatei(eintrag: CodeVertrag, importPfad: string, faelle: Fall[], hash: string): string {
   const zeilen = [
     `// erzeugt aus dem Modell (graphcode vertragstest) — ${eintrag.id} → ${eintrag.file}#${eintrag.symbol}. Nicht von Hand ändern, neu erzeugen.`,
+    `import { createHash } from 'node:crypto';`,
     `import { describe, it, expect } from 'vitest';`,
+    `import { z } from 'zod';`,
     `import { ${eintrag.symbol} as S } from '${importPfad}';`,
+    ``,
+    `const INHALT_HASH = '${hash}';`,
     ``,
     `describe('Vertrag ${eintrag.id}', () => {`,
   ];
-  if (faelle.some((f) => f.enumWerte)) zeilen.splice(4, 0, ...ENUM_HELFER, ``);
-  if (faelle.some((f) => hatFunktion(f.eingabe))) zeilen.splice(4, 0, `const fn = (): number => 1;`, ``);
+  const kopf = zeilen.length - 1;
+  if (faelle.some((f) => f.enumWerte)) zeilen.splice(kopf, 0, ...ENUM_HELFER, ``);
+  if (faelle.some((f) => hatFunktion(f.eingabe))) zeilen.splice(kopf, 0, `const fn = (): number => 1;`, ``);
   for (const f of faelle) {
     zeilen.push(`  it(${JSON.stringify(f.name)}, () => {`);
     if (f.enumWerte) zeilen.push(`    expect(Object.values(bei(${JSON.stringify(f.enumWerte.weg)})._zod.def.${f.enumWerte.feld ?? 'entries'} as Record<string, unknown>)).toEqual(${JSON.stringify(f.enumWerte.liste)});`);
@@ -860,7 +875,13 @@ export function testDatei(eintrag: CodeVertrag, importPfad: string, faelle: Fall
     else zeilen.push(`    expect(S.safeParse(${quelltext(f.eingabe, false)}).success).toBe(false);`);
     zeilen.push(`  });`);
   }
-  zeilen.push(`});`, ``);
+  zeilen.push(
+    `  it("Inhalt unverändert", () => {`,
+    `    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);`,
+    `  });`,
+    `});`,
+    ``,
+  );
   return zeilen.join('\n');
 }
 
@@ -949,7 +970,7 @@ export async function erzeugeVertragstests(
       const datei = join(zielDir, `${e.id}.vertrag.test.ts`);
       const imp = relative(zielDir, join(root, e.file)).replace(/\.ts$/, '.js');
       const importPfad = aufgeloest ? aufgeloest.spezifikator : imp.startsWith('.') ? imp : './' + imp;
-      writeFileSync(datei, testDatei(e, importPfad, aufgenommen));
+      writeFileSync(datei, testDatei(e, importPfad, aufgenommen, inhaltHash(S)));
       bericht.push({ schema: e.id, datei: relative(root, datei), faelle: aufgenommen.length, verworfen, begrenzt });
     } catch (err) {
       bericht.push({ schema: e.id, fehler: err instanceof Error ? err.message : String(err) });

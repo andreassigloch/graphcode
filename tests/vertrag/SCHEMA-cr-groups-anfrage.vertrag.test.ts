@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-cr-groups-anfrage → src/loop/se-plan.ts#CrGroupsAnfrageSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { CrGroupsAnfrageSchema as S } from '../../src/loop/se-plan.js';
+
+const INHALT_HASH = '68beacb7a4fc0bd145cff278d2675d3fe625077f7473c1affddb14f5a568c043';
 
 describe('Vertrag SCHEMA-cr-groups-anfrage', () => {
   it("nimmt das Beispiel an", () => {
@@ -155,5 +159,8 @@ describe('Vertrag SCHEMA-cr-groups-anfrage', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"graph":{"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"edges":[{"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","attributes":{"beispiel":"beliebig"}}]},"crIds":["beispiel"],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

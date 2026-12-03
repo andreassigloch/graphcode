@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-graph-delta → src/kernel/graph-store.ts#GraphDeltaSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphDeltaSchema as S } from '../../src/kernel/graph-store.js';
+
+const INHALT_HASH = 'b91a66a6ba4d775334182428b547648a01c0a7155595000984a82711b16c70fb';
 
 describe('Vertrag SCHEMA-graph-delta', () => {
   it("nimmt das Beispiel an", () => {
@@ -185,5 +189,8 @@ describe('Vertrag SCHEMA-graph-delta', () => {
   });
   it("deleteEdges: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"upsertNodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"deleteNodes":["beispiel"],"upsertEdges":[{"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","attributes":{"beispiel":"beliebig"}}],"deleteEdges":[]})).toEqual({"upsertNodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"deleteNodes":["beispiel"],"upsertEdges":[{"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","attributes":{"beispiel":"beliebig"}}],"deleteEdges":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

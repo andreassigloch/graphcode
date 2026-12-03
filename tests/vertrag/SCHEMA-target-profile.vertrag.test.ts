@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-target-profile → src/loop/target-profile-contract.ts#TargetProfileSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TargetProfileSchema as S } from '../../src/loop/target-profile-contract.js';
+
+const INHALT_HASH = '16c5af8dedcb7de75b5ef00c2899d11fcd95e65171d16e70a65b8c246c1ad83f';
 
 describe('Vertrag SCHEMA-target-profile', () => {
   it("nimmt das Beispiel an", () => {
@@ -38,5 +42,8 @@ describe('Vertrag SCHEMA-target-profile', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"intentAnchors":["beispiel","beispiel","beispiel"],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

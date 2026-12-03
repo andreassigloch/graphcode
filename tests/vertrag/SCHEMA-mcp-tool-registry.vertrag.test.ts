@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-mcp-tool-registry → src/kernel/tool-contract.ts#MCPToolRegistrySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MCPToolRegistrySchema as S } from '../../src/kernel/tool-contract.js';
+
+const INHALT_HASH = '9bc33a47cc88496f1c22c56d44f2a4c342e399d54ac24753777a87d6b542aad2';
 
 const fn = (): number => 1;
 
@@ -61,5 +65,8 @@ describe('Vertrag SCHEMA-mcp-tool-registry', () => {
   });
   it("{}: lehnt ab: handler mit falschem Typ", () => {
     expect(S.safeParse({"beispiel":{"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":fn},"handler":"__falsch__"}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

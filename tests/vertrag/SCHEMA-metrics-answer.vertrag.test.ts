@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-metrics-answer → src/projections/metrics.ts#GraphMetricsAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphMetricsAnswerSchema as S } from '../../src/projections/metrics.js';
+
+const INHALT_HASH = 'f9ef8129866575b8e5af4f5e1ce63ea54a6234db8949066071277782a386aa1b';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -1465,5 +1469,8 @@ describe('Vertrag SCHEMA-metrics-answer', () => {
   });
   it("graphVersion: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"modules":[{"moduleId":"beispiel","moduleName":"beispiel","allocatedFuncs":1,"fanIn":1,"fanOut":1,"instability":1,"lcom4":1,"lcom4Boxes":1,"rollupContainer":true,"cohesion":{"internal":1,"external":1,"ratio":1},"uphillDependencies":1}],"functions":[{"funcId":"beispiel","funcName":"beispiel","chains":0,"useCases":0}],"chains":[{"chainId":"beispiel","chainName":"beispiel","measurable":true,"length":0,"branching":0,"moduleBoundaries":0,"feedbackLoops":0,"sharedFuncs":0,"bottlenecks":0,"syncDepth":null,"errorPathDepth":null,"memberCount":0,"fanIn":0,"loops":[{"id":"beispiel","members":["beispiel","beispiel"]}],"shared":["beispiel"],"boundaries":[{"from":"beispiel","to":"beispiel","edges":1,"contracts":["beispiel"]}],"imports":[{"flow":"beispiel","func":"beispiel"}],"handovers":[{"flow":"beispiel","func":"beispiel"}],"answerPath":["beispiel"],"answerPathBlockedBy":["beispiel"],"answerPathSkipped":["beispiel"]}],"measurability":{"chains":0,"measurable":0,"ratio":0},"riskCarriers":{"risks":[{"riskId":"beispiel","carriers":["beispiel"],"satisfiers":[{"mitigation":"beispiel","by":"beispiel"}]}],"surface":[{"funcId":"beispiel","risks":["beispiel"]}]},"scope":{"modules":["beispiel"],"chains":["beispiel"],"requirements":["beispiel"]},"constraintCarriers":[{"reqId":"beispiel","carriers":["beispiel"],"by":["beispiel"]}],"policy":{"instability":0,"lcom4":{"info":2,"warning":2},"crossingFlows":{"warning":1},"decompositionBreadth":{"min":1,"warning":2},"boundaryWidth":{"warning":1},"criticality":{"infrastructure":2},"riskRpn":1,"apTable":{"severityBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"occurrenceBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"detectionBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"cells":[[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]]]},"needNameTerms":["beispiel"]},"policySource":"config","graphVersion":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

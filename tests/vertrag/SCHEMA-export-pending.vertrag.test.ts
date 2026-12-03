@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-export-pending → src/kernel/export-pending-contract.ts#ExportPending. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ExportPending as S } from '../../src/kernel/export-pending-contract.js';
+
+const INHALT_HASH = '16883fe0173876450c6442aee1f7d1010097b0dfea62f04943f0226ebbad9d75';
 
 describe('Vertrag SCHEMA-export-pending', () => {
   it("nimmt das Beispiel an", () => {
@@ -35,5 +39,8 @@ describe('Vertrag SCHEMA-export-pending', () => {
   });
   it("versionsBehind: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"since":"beispiel","versionsBehind":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

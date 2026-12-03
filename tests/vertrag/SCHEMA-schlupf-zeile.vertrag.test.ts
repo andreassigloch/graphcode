@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-schlupf-zeile → src/projections/test-schlupf.ts#SchlupfZeileSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SchlupfZeileSchema as S } from '../../src/projections/test-schlupf.js';
+
+const INHALT_HASH = 'e975c8dcbe8e8a9878669452aea9ab097837c390e4ff7f9bb217328e326b3c1f';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -343,5 +347,8 @@ describe('Vertrag SCHEMA-schlupf-zeile', () => {
   });
   it("grenzmenge.SCHEMA.da: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":{"FUNC":{"pflicht":1,"da":1},"SCHEMA":{"pflicht":1,"da":1.5}}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-help-answer → src/projections/help.ts#GraphHelpAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphHelpAnswerSchema as S } from '../../src/projections/help.js';
+
+const INHALT_HASH = '7389278e77fcd892b959eff0d57c753f791c10827534de5ce60da90951a1f71d';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -265,5 +269,8 @@ describe('Vertrag SCHEMA-help-answer', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"id":"beispiel","kind":"rule","title":"beispiel","token":"beispiel","plain":"beispiel","se":"beispiel","prompt":"beispiel","severity":"beispiel","stage":1,"mark":"beispiel","measure":"beispiel","purpose":"beispiel","lever":"beispiel","scale":{"min":1,"max":1},"beispiele":["beispiel"],"gegenbeispiel":{"text":"beispiel","grund":"beispiel"},"quelle":{"norm":"beispiel","zitat":"beispiel"},"erlaubt":["beispiel"],"source":"derived","__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-vitest-lauf → src/projections/test-schlupf.ts#VitestLaufSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { VitestLaufSchema as S } from '../../src/projections/test-schlupf.js';
+
+const INHALT_HASH = '5f15eae7eb82bebd40a6b8c7e71cb5d014577c94a72198e90e8f9ebfe8d3bb62';
 
 describe('Vertrag SCHEMA-vitest-lauf', () => {
   it("nimmt das Beispiel an", () => {
@@ -38,5 +42,8 @@ describe('Vertrag SCHEMA-vitest-lauf', () => {
   });
   it("bericht: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"status":1,"signal":"beispiel","bericht":""})).toEqual({"status":1,"signal":"beispiel","bericht":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

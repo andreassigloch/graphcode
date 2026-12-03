@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-typbindung-eingabe → src/projections/typbindung.ts#TypbindungEingabeSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TypbindungEingabeSchema as S } from '../../src/projections/typbindung.js';
+
+const INHALT_HASH = '1d788f6b9eba92198dfeee42d4817110203e17a75fcd8dcf0e47e4dce8e7bed5';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -331,5 +335,8 @@ describe('Vertrag SCHEMA-typbindung-eingabe', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"graph":{"elements":[{"id":"beispiel","type":"SYS","name":"beispiel","description":"beispiel","method":"test","kinds":["functional"],"attributes":{"beispiel":"beliebig"},"status":"draft","created_at":"beispiel","updated_at":"beispiel"}],"traces":[{"source":"beispiel","target":"beispiel","type":"compose","label":"beispiel","weight":1,"attributes":{"beispiel":"beliebig"},"created_at":"beispiel","verified_at":"beispiel"}]},"rufe":[{"from":"beispiel","to":"beispiel"}],"tiefen":[{"beispiel":0}],"quellen":{"beispiel":"beispiel"},"altlast":["beispiel"],"ziel":"beispiel","__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

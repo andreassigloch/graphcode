@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-mutate-answer → src/surface/mutate-answer.ts#GraphMutateAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphMutateAnswerSchema as S } from '../../src/surface/mutate-answer.js';
+
+const INHALT_HASH = '205a4f2029ac4520c630e734faaee866a8313c63033f64a7aa90a7bee5ebb644';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -1522,5 +1526,8 @@ describe('Vertrag SCHEMA-mutate-answer', () => {
   });
   it("refs.openRefs: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"success":true,"appliedCommands":0,"mutations":0,"confidence":0,"tier":"auto-apply","trajectoryId":"beispiel","stale":true,"staleDelta":{"sinceVersion":0,"currentVersion":0,"entries":[{"graphVersion":0,"ts":"beispiel","changedUids":["beispiel"]}],"changedUids":["beispiel"]},"steerAdvisory":{"rules":["beispiel"],"before":1,"after":1,"improvement":1,"worstAt":{"ruleId":"beispiel","elementId":"beispiel"},"removesElements":true},"workOrder":{"moves":[{"file":"beispiel","funcId":"beispiel","fromMod":"beispiel","toMod":"beispiel"}],"blind":[{"funcId":"beispiel","reason":"beispiel"}]},"metricsAfter":{"chains":[{"chainId":"beispiel","chainName":"beispiel","measurable":true,"length":0,"branching":0,"moduleBoundaries":0,"feedbackLoops":0,"sharedFuncs":0,"bottlenecks":0,"syncDepth":null,"errorPathDepth":null,"memberCount":0,"fanIn":0,"loops":[{"id":"beispiel","members":["beispiel","beispiel"]}],"shared":["beispiel"],"boundaries":[{"from":"beispiel","to":"beispiel","edges":1,"contracts":["beispiel"]}],"imports":[{"flow":"beispiel","func":"beispiel"}],"handovers":[{"flow":"beispiel","func":"beispiel"}],"answerPath":["beispiel"],"answerPathBlockedBy":["beispiel"],"answerPathSkipped":["beispiel"]}],"modules":[{"moduleId":"beispiel","moduleName":"beispiel","allocatedFuncs":1,"fanIn":1,"fanOut":1,"instability":1,"lcom4":1,"lcom4Boxes":1,"rollupContainer":true,"cohesion":{"internal":1,"external":1,"ratio":1},"uphillDependencies":1}],"functions":[{"funcId":"beispiel","funcName":"beispiel","chains":0,"useCases":0}],"riskCarriers":{"risks":[{"riskId":"beispiel","carriers":["beispiel"],"satisfiers":[{"mitigation":"beispiel","by":"beispiel"}]}],"surface":[{"funcId":"beispiel","risks":["beispiel"]}]},"removed":{"chains":["beispiel"],"modules":["beispiel"],"functions":["beispiel"],"risks":["beispiel"],"surface":["beispiel"]}},"berichtFehlt":"beispiel","violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","fixHint":"beispiel","elements":["beispiel"]}],"graphVersion":0,"occWarning":"beispiel","nameWarning":"beispiel","steeringDelta":{"blockingErrors":{"before":1,"after":1},"stages":{"beispiel":{"before":1,"after":1,"delta":1}}},"vorschlag":"beispiel","refs":{"resolved":["beispiel"],"introduced":["beispiel"],"openRefs":0.5}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

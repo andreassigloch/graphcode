@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-render-summary → src/surface/render-verb.ts#RenderSummarySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RenderSummarySchema as S } from '../../src/surface/render-verb.js';
+
+const INHALT_HASH = '156577e50440a833d394fa03e3a9a9c418614aa752b6590579c522356d9fe42c';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -82,5 +86,8 @@ describe('Vertrag SCHEMA-render-summary', () => {
   });
   it("vorlage: nimmt Text mit 1 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"view":"architecture","format":"md","out":"beispiel","bytes":0,"vorlage":"x"})).toEqual({"view":"architecture","format":"md","out":"beispiel","bytes":0,"vorlage":"x"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

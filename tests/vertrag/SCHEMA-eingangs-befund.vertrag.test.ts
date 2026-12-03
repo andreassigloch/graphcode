@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-eingangs-befund → src/kernel/measure/constraints.ts#EingangsBefund. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { EingangsBefund as S } from '../../src/kernel/measure/constraints.js';
+
+const INHALT_HASH = '140b86b377aa480f40b9ae06d6183f9061fa24e000c224d7323885e8f0ba87aa';
 
 describe('Vertrag SCHEMA-eingangs-befund', () => {
   it("nimmt das Beispiel an", () => {
@@ -65,5 +69,8 @@ describe('Vertrag SCHEMA-eingangs-befund', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"fremd":[{"fluss":"beispiel","absender":["beispiel"]}],"fehlend":["beispiel"],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

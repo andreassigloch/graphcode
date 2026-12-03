@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-cli-command → src/surface/cli-args.ts#CliVerbSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { CliVerbSchema as S } from '../../src/surface/cli-args.js';
+
+const INHALT_HASH = '0169b7c6fea6918fd48c0ef6f50120e32c8189841516b212e9dbf1a97b8b5bd3';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -67,5 +71,8 @@ describe('Vertrag SCHEMA-cli-command', () => {
   });
   it("lehnt einen Wert außerhalb ab", () => {
     expect(S.safeParse("__ausserhalb__").success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

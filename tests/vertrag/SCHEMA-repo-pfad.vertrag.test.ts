@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-repo-pfad → src/surface/repo-pfad-contract.ts#RepoPfadSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RepoPfadSchema as S } from '../../src/surface/repo-pfad-contract.js';
+
+const INHALT_HASH = 'c6ecdcaed424f77e9abb3cc72374ff7a269c0d9383dcf0f00cb6132d87e908a5';
 
 describe('Vertrag SCHEMA-repo-pfad', () => {
   it("nimmt das Beispiel an", () => {
@@ -14,5 +18,8 @@ describe('Vertrag SCHEMA-repo-pfad', () => {
   });
   it("nimmt Text mit 1 Zeichen an (Untergrenze)", () => {
     expect(S.parse("x")).toEqual("x");
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

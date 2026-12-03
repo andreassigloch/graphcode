@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-export-answer → src/projections/export.ts#GraphExportAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphExportAnswerSchema as S } from '../../src/projections/export.js';
+
+const INHALT_HASH = '37cf304a83a87b4610c985cef85a183893ea352b40a2910458e86a0195947815';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -163,5 +167,8 @@ describe('Vertrag SCHEMA-export-answer', () => {
   });
   it("unfedMutations: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"graphJson":{"path":"beispiel","bytes":0,"nodes":0,"edges":0},"views":[{"view":"architecture","path":"beispiel","bytes":0}],"stubs":["beispiel"],"unfedMutations":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

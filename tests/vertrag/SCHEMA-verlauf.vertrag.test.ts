@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-verlauf → src/projections/verlauf.ts#VerlaufSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { VerlaufSchema as S } from '../../src/projections/verlauf.js';
+
+const INHALT_HASH = '638f35da82a8fc011b7572ab6ecfe5652e035e7342d96ea072700047b694cb9d';
 
 describe('Vertrag SCHEMA-verlauf', () => {
   it("nimmt das Beispiel an", () => {
@@ -416,5 +420,8 @@ describe('Vertrag SCHEMA-verlauf', () => {
   });
   it("lehnt ab: measureMs mit falschem Typ", () => {
     expect(S.safeParse({"window":1,"rulesVersion":"beispiel","policySource":"beispiel","skippedRules":["beispiel"],"states":[{"hash":"beispiel","short":"beispiel","ts":"beispiel","elements":1,"marks":[{"id":"beispiel","reached":true}],"stages":[{"name":"beispiel","findings":1}],"errors":1,"warnings":1,"open":1,"steer":{"worst":0,"worstAt":{"ruleId":"beispiel","elementId":"beispiel"},"mean":0,"score":0,"measured":0,"byRule":[{"ruleId":"beispiel","terms":1,"over":1}]},"tests":{"requirements":1,"withVerifyTrace":1,"passed":1,"failed":1,"neverRun":1},"chains":{"total":1,"measurable":1}}],"skipped":1,"measured":1,"fromCache":1,"measureMs":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

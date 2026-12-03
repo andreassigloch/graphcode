@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-test-ingest-input → src/projections/testreport.ts#GraphTestIngestInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphTestIngestInputSchema as S } from '../../src/projections/testreport.js';
+
+const INHALT_HASH = 'e2eab39e548fc9b183aab1b3bf4464b0954c8c0f7a6cd17dee4391382d4803c3';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -229,5 +233,8 @@ describe('Vertrag SCHEMA-test-ingest-input', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"ingest":{"art":"report","report":"beispiel","changeSet":["beispiel"]},"consumerId":"beispiel","dryRun":true,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

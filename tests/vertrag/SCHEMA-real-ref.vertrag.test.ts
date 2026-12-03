@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-real-ref → packages/contracts/src/se/ontology.ts#RealRefSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RealRefSchema as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = 'e9b1f7aca8813ecdadaaf8a94be09ef57db927f658880ea04a4866c8c6d86077';
 
 describe('Vertrag SCHEMA-real-ref', () => {
   it("nimmt das Beispiel an", () => {
@@ -50,5 +54,8 @@ describe('Vertrag SCHEMA-real-ref', () => {
   });
   it("lang: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"file":"beispiel","symbol":"beispiel","lang":""})).toEqual({"file":"beispiel","symbol":"beispiel","lang":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-update-event → packages/contracts/src/harness/index.ts#LiveUpdateEventSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { LiveUpdateEventSchema as S } from '@sigloch/contracts/harness';
+
+const INHALT_HASH = 'df0c3e375db5c903705928a26b9d846e1beb4dbef61596270c9c324d2c98d6df';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -88,5 +92,8 @@ describe('Vertrag SCHEMA-update-event', () => {
   });
   it("formatE: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"type":"invalidate","domains":["graph"],"ts":"beispiel","version":0,"formatE":""})).toEqual({"type":"invalidate","domains":["graph"],"ts":"beispiel","version":0,"formatE":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

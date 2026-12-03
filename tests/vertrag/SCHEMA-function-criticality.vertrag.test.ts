@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-function-criticality → packages/contracts/src/se/function-criticality.ts#FunctionCriticality. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { FunctionCriticality as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = '9f7fc7b859e77beae7c8c6e9ee781722624dbf6bf51abd01c4d14c71e5de8e84';
 
 describe('Vertrag SCHEMA-function-criticality', () => {
   it("nimmt das Beispiel an", () => {
@@ -56,5 +60,8 @@ describe('Vertrag SCHEMA-function-criticality', () => {
   });
   it("useCases: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"funcId":"beispiel","funcName":"beispiel","chains":0,"useCases":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-mutate-command → packages/contracts/src/harness/index.ts#MutateCommandSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MutateCommandSchema as S } from '@sigloch/contracts/harness';
+
+const INHALT_HASH = '35a2215f7a3cc685dad489c39def68a60409fb38a4f87bc789096d5aa26dd4ec';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -394,5 +398,8 @@ describe('Vertrag SCHEMA-mutate-command', () => {
   });
   it("Variante 7.targetUid: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"op":"merge-nodes","sourceUid":"beispiel","targetUid":""})).toEqual({"op":"merge-nodes","sourceUid":"beispiel","targetUid":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

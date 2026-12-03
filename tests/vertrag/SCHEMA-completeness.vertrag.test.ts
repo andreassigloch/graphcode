@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-completeness → packages/graphcode-client/src/readiness.ts#ReadinessMarkSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ReadinessMarkSchema as S } from '@sigloch/graphcode-client';
+
+const INHALT_HASH = '15b44cbed1f267aa0492cc6d8ab544120a09f5d8e5fca6936fac23affbd7ca5c';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -106,5 +110,8 @@ describe('Vertrag SCHEMA-completeness', () => {
   });
   it("holding: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"id":"SRR","label":"beispiel","reached":true,"holding":[]})).toEqual({"id":"SRR","label":"beispiel","reached":true,"holding":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

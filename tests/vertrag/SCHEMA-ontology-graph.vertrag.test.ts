@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-ontology-graph → packages/contracts/src/se/ontology.ts#OntologyGraph. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { OntologyGraph as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = '6e898f5df4a15989d43087dd245e3fa0e43eae7d0016510b0931a9c3782a2495';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -223,5 +227,8 @@ describe('Vertrag SCHEMA-ontology-graph', () => {
   });
   it("traces: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"elements":[{"id":"beispiel","type":"SYS","name":"beispiel","description":"beispiel","method":"test","kinds":["functional"],"attributes":{"beispiel":"beliebig"},"status":"draft","created_at":"beispiel","updated_at":"beispiel"}],"traces":[]})).toEqual({"elements":[{"id":"beispiel","type":"SYS","name":"beispiel","description":"beispiel","method":"test","kinds":["functional"],"attributes":{"beispiel":"beliebig"},"status":"draft","created_at":"beispiel","updated_at":"beispiel"}],"traces":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

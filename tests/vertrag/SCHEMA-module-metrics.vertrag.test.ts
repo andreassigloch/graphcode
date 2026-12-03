@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-module-metrics → packages/contracts/src/se/metric-rules.ts#ModuleMetrics. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ModuleMetrics as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = 'b0f8f4a67282dab32265c115c1a7b79a0f5437fcf981f1a998b23be591c16145';
 
 describe('Vertrag SCHEMA-module-metrics', () => {
   it("nimmt das Beispiel an", () => {
@@ -110,5 +114,8 @@ describe('Vertrag SCHEMA-module-metrics', () => {
   });
   it("uphillDependencies: nimmt null an", () => {
     expect(S.parse({"moduleId":"beispiel","moduleName":"beispiel","allocatedFuncs":1,"fanIn":1,"fanOut":1,"instability":1,"lcom4":1,"lcom4Boxes":1,"rollupContainer":true,"cohesion":{"internal":1,"external":1,"ratio":1},"uphillDependencies":null})).toEqual({"moduleId":"beispiel","moduleName":"beispiel","allocatedFuncs":1,"fanIn":1,"fanOut":1,"instability":1,"lcom4":1,"lcom4Boxes":1,"rollupContainer":true,"cohesion":{"internal":1,"external":1,"ratio":1},"uphillDependencies":null});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

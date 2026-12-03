@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-test-ingest-answer → src/projections/testreport.ts#GraphTestIngestAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphTestIngestAnswerSchema as S } from '../../src/projections/testreport.js';
+
+const INHALT_HASH = '9eab141029070f3c592d2f22ebce322b35be497790954e770bf10220b9322b82';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -328,5 +332,8 @@ describe('Vertrag SCHEMA-test-ingest-answer', () => {
   });
   it("graphVersion: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"applied":0,"assignments":[{"testUid":"beispiel","file":"beispiel","result":"passed","evidence":"beispiel"}],"bindings":[{"testUid":"beispiel","file":"beispiel","result":"passed","evidence":"beispiel","tool":"beispiel"}],"unresolved":[{"file":"beispiel","reason":"beispiel"}],"withdrawn":[{"testUid":"beispiel","file":"beispiel"}],"success":true,"tier":"auto-apply","violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}],"graphVersion":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

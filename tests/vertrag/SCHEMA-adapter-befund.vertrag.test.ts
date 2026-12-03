@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-adapter-befund → src/kernel/measure/constraints.ts#AdapterBefund. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { AdapterBefund as S } from '../../src/kernel/measure/constraints.js';
+
+const INHALT_HASH = '729ff41b46ed48518224bd5e1b202120899fae49863c55c1baaa51b97f7f7b6d';
 
 describe('Vertrag SCHEMA-adapter-befund', () => {
   it("nimmt das Beispiel an", () => {
@@ -113,5 +117,8 @@ describe('Vertrag SCHEMA-adapter-befund', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"flussOhneEinModul":[{"akteur":"beispiel","fluss":"beispiel","module":["beispiel"]}],"moduleOhneEinenAkteur":[{"modul":"beispiel","akteure":["beispiel"]}],"akteurOhneAdapter":["beispiel"],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

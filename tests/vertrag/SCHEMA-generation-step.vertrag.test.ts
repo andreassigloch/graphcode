@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-generation-step → src/loop/generate.ts#GenerationStep. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GenerationStep as S } from '../../src/loop/generate.js';
+
+const INHALT_HASH = 'd1374d6aef4901cab9c8b397be0058a552636dd94d53a02458d334db2e2380fa';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -271,5 +275,8 @@ describe('Vertrag SCHEMA-generation-step', () => {
   });
   it("umbau: lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"phase":"seed","done":true,"prompt":"beispiel","readiness":[{"stage":"beispiel","findings":1}],"threshold":1,"blockingErrors":1,"focusKey":"beispiel","focusTypes":["beispiel"],"focusElements":["beispiel"],"focusStage":"beispiel","skill":"beispiel","steer":{"key":"beispiel","sum":1,"terms":["beispiel"]},"offeneTasks":["beispiel"],"offeneFunde":["beispiel"],"umbau":{"werkzeug":"graph_suggest","befunde":[{"ruleId":"beispiel","elementId":"beispiel"}],"__zusatz__":1}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

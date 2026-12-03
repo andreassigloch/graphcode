@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-sitzungsende → src/surface/session-end-contract.ts#SitzungsendeSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SitzungsendeSchema as S } from '../../src/surface/session-end-contract.js';
+
+const INHALT_HASH = 'd2e7847c3581c1ccb129fd8e381e11c641c890f6dc4066209c9aa31c7c00dc4e';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -34,5 +38,8 @@ describe('Vertrag SCHEMA-sitzungsende', () => {
   });
   it("lehnt einen Wert außerhalb ab", () => {
     expect(S.safeParse("__ausserhalb__").success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

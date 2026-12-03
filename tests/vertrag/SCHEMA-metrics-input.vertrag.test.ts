@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-metrics-input → src/projections/metrics.ts#GraphMetricsInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphMetricsInputSchema as S } from '../../src/projections/metrics.js';
+
+const INHALT_HASH = 'd8fa62dd65cdc5583635d74886210a6f059d0bddf20f1e03c439cb132a1ce9d1';
 
 describe('Vertrag SCHEMA-metrics-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -35,5 +39,8 @@ describe('Vertrag SCHEMA-metrics-input', () => {
   });
   it("nimmt an: unbekanntes Zusatzfeld (offenes Objekt)", () => {
     expect(S.parse({"scope":["beispiel"],"constraintCarriers":true,"__zusatz__":1})).toEqual({"scope":["beispiel"],"constraintCarriers":true,"__zusatz__":1});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

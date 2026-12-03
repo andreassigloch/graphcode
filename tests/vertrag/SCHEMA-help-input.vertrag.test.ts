@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-help-input → src/projections/report.ts#GraphHelpInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphHelpInputSchema as S } from '../../src/projections/report.js';
+
+const INHALT_HASH = 'e13a2147abd1a8a6f82b4611640eadcfcdc0c22aae084f51a600210e37a50e06';
 
 describe('Vertrag SCHEMA-help-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -17,5 +21,8 @@ describe('Vertrag SCHEMA-help-input', () => {
   });
   it("token: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"token":""})).toEqual({"token":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

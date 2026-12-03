@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-audit-record → packages/graph-api-core/src/audit.ts#AuditEntrySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { AuditEntrySchema as S } from '@sigloch/graph-api-core';
+
+const INHALT_HASH = '22ed2422b1cfdf2f8e4c6d64bb8f2103cfdeb5ceff10e0a8661100c0ab3b7f11';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -751,5 +755,8 @@ describe('Vertrag SCHEMA-audit-record', () => {
   });
   it("lehnt ab: intentTruncated mit falschem Typ", () => {
     expect(S.safeParse({"id":"beispiel","timestamp":"beispiel","consumerId":"beispiel","consumerType":"frontend","operation":"mutate","diff":{"operations":[{"type":"add_node","semanticId":"beispiel","elementType":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","sourceIds":["beispiel"],"set":{"edgeType":"beispiel","flip":true,"attributes":{"beispiel":"beliebig"}}}],"errors":["beispiel"]},"commands":[{"op":"add-node","node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"}}}],"result":"applied","violations":[{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}],"graphVersion":1,"rulesPassed":["beispiel"],"rulesetVersion":"beispiel","sessionId":"beispiel","model":"beispiel","intent":"beispiel","intentTruncated":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-harness-handle → src/kernel/harness-handle-contract.ts#HarnessHandle. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { HarnessHandle as S } from '../../src/kernel/harness-handle-contract.js';
+
+const INHALT_HASH = 'da3093501c26a96f0f547efdefe8a81a344bdf8c950989ad96e063717334b7ad';
 
 const fn = (): number => 1;
 
@@ -157,5 +161,8 @@ describe('Vertrag SCHEMA-harness-handle', () => {
   });
   it("nimmt an: unbekanntes Zusatzfeld (offenes Objekt)", () => {
     expect(S.parse({"initialize":fn,"close":fn,"loadGraph":fn,"getGraph":fn,"getStore":fn,"getHooks":fn,"getRepoRoot":fn,"getStoreDir":fn,"getScope":fn,"getGraphcodeConfig":fn,"getMetricPolicy":fn,"getLoadedRuleIds":fn,"getFocusThreshold":fn,"impact":fn,"subgraph":fn,"listElements":fn,"testImpact":fn,"mutate":fn,"mutateWithStates":fn,"probeMany":fn,"evaluateRules":fn,"importGraph":fn,"seedFromJson":fn,"reseed":fn,"__zusatz__":1})).toEqual({"initialize":expect.any(Function),"close":expect.any(Function),"loadGraph":expect.any(Function),"getGraph":expect.any(Function),"getStore":expect.any(Function),"getHooks":expect.any(Function),"getRepoRoot":expect.any(Function),"getStoreDir":expect.any(Function),"getScope":expect.any(Function),"getGraphcodeConfig":expect.any(Function),"getMetricPolicy":expect.any(Function),"getLoadedRuleIds":expect.any(Function),"getFocusThreshold":expect.any(Function),"impact":expect.any(Function),"subgraph":expect.any(Function),"listElements":expect.any(Function),"testImpact":expect.any(Function),"mutate":expect.any(Function),"mutateWithStates":expect.any(Function),"probeMany":expect.any(Function),"evaluateRules":expect.any(Function),"importGraph":expect.any(Function),"seedFromJson":expect.any(Function),"reseed":expect.any(Function),"__zusatz__":1});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

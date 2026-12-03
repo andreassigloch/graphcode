@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-impact-input → src/surface/read.ts#GraphImpactInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphImpactInputSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = '95e9a6b885965a2dc3885eaca5b4314dea412d8f13dd5b740e02dd10051856f2';
 
 describe('Vertrag SCHEMA-impact-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -32,5 +36,8 @@ describe('Vertrag SCHEMA-impact-input', () => {
   });
   it("depth: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"id":"beispiel","depth":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

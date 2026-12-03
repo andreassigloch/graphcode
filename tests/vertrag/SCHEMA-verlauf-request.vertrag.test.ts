@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-verlauf-request → src/projections/verlauf-repo.ts#VerlaufAmRepoEingabeSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { VerlaufAmRepoEingabeSchema as S } from '../../src/projections/verlauf-repo.js';
+
+const INHALT_HASH = 'be9d2839dc575ab632e2edf4fb047fde736e51a2683f3c1d84c1d303f2bed90e';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -550,5 +554,8 @@ describe('Vertrag SCHEMA-verlauf-request', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"repoRoot":"beispiel","storeDir":"beispiel","policy":{"instability":0,"lcom4":{"info":2,"warning":2},"crossingFlows":{"warning":1},"decompositionBreadth":{"min":1,"warning":2},"boundaryWidth":{"warning":1},"criticality":{"infrastructure":2},"riskRpn":1,"apTable":{"severityBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"occurrenceBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"detectionBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"cells":[[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]]]},"needNameTerms":["beispiel"]},"policySource":"beispiel","window":1,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-ontology-json → src/kernel/harness-import.ts#OntologyJsonSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { OntologyJsonSchema as S } from '../../src/kernel/harness-import.js';
+
+const INHALT_HASH = '1a97cca16c2c42c8eaef04f5a3f1ef33d8c69bcec322f34da25ef236a107bbd2';
 
 describe('Vertrag SCHEMA-ontology-json', () => {
   it("nimmt das Beispiel an", () => {
@@ -101,5 +105,8 @@ describe('Vertrag SCHEMA-ontology-json', () => {
   });
   it("traces: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"elements":[{"id":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel"}],"traces":[]})).toEqual({"elements":[{"id":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel"}],"traces":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

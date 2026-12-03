@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-test-selection → src/kernel/measure/test-selection.ts#TestSelectionSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TestSelectionSchema as S } from '../../src/kernel/measure/test-selection.js';
+
+const INHALT_HASH = '36685a45916ad1dcadbe8ce7c9e9dc26e6c747200c15e4d32cb92d6aa5041ac6';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -325,5 +329,8 @@ describe('Vertrag SCHEMA-test-selection', () => {
   });
   it("manuell: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"command":"beispiel","tests":[{"id":"beispiel","name":"beispiel","testRefs":[{"file":"beispiel","case":"beispiel","tool":"beispiel","level":"beispiel","result":"passed","ranAt":"2026-01-01T00:00:00.000Z","evidence":"beispiel"}]}],"coverage":{"changeSet":["beispiel"],"impactedNodes":0,"impactedTests":0,"resolved":0,"files":["beispiel"]},"unresolved":[{"id":"beispiel","name":"beispiel","reason":"beispiel"}],"manuell":[]})).toEqual({"command":"beispiel","tests":[{"id":"beispiel","name":"beispiel","testRefs":[{"file":"beispiel","case":"beispiel","tool":"beispiel","level":"beispiel","result":"passed","ranAt":"2026-01-01T00:00:00.000Z","evidence":"beispiel"}]}],"coverage":{"changeSet":["beispiel"],"impactedNodes":0,"impactedTests":0,"resolved":0,"files":["beispiel"]},"unresolved":[{"id":"beispiel","name":"beispiel","reason":"beispiel"}],"manuell":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

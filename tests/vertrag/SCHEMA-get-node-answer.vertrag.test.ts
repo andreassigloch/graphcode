@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-get-node-answer → src/surface/read.ts#GraphGetNodeAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphGetNodeAnswerSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = 'f38f2978216bcdb82fbeaaa835e9bae7a268f910792578271325f126f0412ece';
 
 describe('Vertrag SCHEMA-get-node-answer', () => {
   it("nimmt das Beispiel an", () => {
@@ -98,5 +102,8 @@ describe('Vertrag SCHEMA-get-node-answer', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"node":{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"},"graphVersion":0,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

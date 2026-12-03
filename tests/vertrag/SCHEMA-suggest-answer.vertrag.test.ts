@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-suggest-answer → src/loop/suggest.ts#GraphSuggestAnswerSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphSuggestAnswerSchema as S } from '../../src/loop/suggest.js';
+
+const INHALT_HASH = '6b9c6625d026d526e5c9f439cd9f7077aca68e1c14fdbca3be2153cc524693b6';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -586,5 +590,8 @@ describe('Vertrag SCHEMA-suggest-answer', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"suggestions":[{"ruleId":"beispiel","elementId":"beispiel","message":"beispiel","fixHint":"beispiel","score":1,"steer":{"worst":1,"worstAt":{"ruleId":"beispiel","elementId":"beispiel"},"mean":1,"score":1,"measured":1},"removesElements":true,"edit":{"op":"add-trace","source":"beispiel","target":"beispiel","type":"compose","rationale":"beispiel","retire":{"source":"beispiel","target":"beispiel","type":"compose","rationale":"beispiel"},"codeImpact":{"file":"beispiel","targetModule":"beispiel"},"merges":[{"source":"beispiel","target":"beispiel","rationale":"beispiel"}],"node":{"uid":"beispiel","type":"SYS","name":"beispiel","description":"beispiel"},"edges":[{"source":"beispiel","target":"beispiel","type":"compose"}],"retires":[{"source":"beispiel","target":"beispiel","type":"compose","rationale":"beispiel"}]},"applicable":true,"verdict":{"tier":"auto-apply","success":true,"violations":[{"ruleId":"beispiel","severity":"beispiel","message":"beispiel"}],"steer":{"rules":["beispiel"],"before":1,"after":1,"improvement":1,"worstAt":{"ruleId":"beispiel","elementId":"beispiel"},"removesElements":true}}}],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

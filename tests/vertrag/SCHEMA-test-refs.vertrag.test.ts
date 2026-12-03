@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-test-refs → packages/contracts/src/se/ontology.ts#TestRefsSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TestRefsSchema as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = '19affb003c8a0993c5ba8fe65b89adf1ac670a3a98f8536ee31d5a2cf774e5e5';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -121,5 +125,8 @@ describe('Vertrag SCHEMA-test-refs', () => {
   });
   it("nimmt Liste mit 1 Elementen an (Untergrenze)", () => {
     expect(S.parse([{"file":"beispiel","case":"beispiel","tool":"beispiel","level":"beispiel","result":"passed","ranAt":"2026-01-01T00:00:00.000Z","evidence":"beispiel"}])).toEqual([{"file":"beispiel","case":"beispiel","tool":"beispiel","level":"beispiel","result":"passed","ranAt":"2026-01-01T00:00:00.000Z","evidence":"beispiel"}]);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

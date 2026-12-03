@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-context-input → src/surface/read.ts#GraphContextInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphContextInputSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = '63cb0a81e4aa42ad93b8c8abfea5272b5a5a545800f37418857c8128c43f5f4e';
 
 describe('Vertrag SCHEMA-context-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -32,5 +36,8 @@ describe('Vertrag SCHEMA-context-input', () => {
   });
   it("depth: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"id":"beispiel","depth":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-steering-delta → src/kernel/measure/steering-snapshot.ts#SteeringDelta. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SteeringDelta as S } from '../../src/kernel/measure/steering-snapshot.js';
+
+const INHALT_HASH = '1a84b660526d6d53bedfe7daf45a9c0fd5dbc9ae577d80767b9dc989f8593aea';
 
 describe('Vertrag SCHEMA-steering-delta', () => {
   it("nimmt das Beispiel an", () => {
@@ -56,5 +60,8 @@ describe('Vertrag SCHEMA-steering-delta', () => {
   });
   it("stages{}: lehnt ab: delta mit falschem Typ", () => {
     expect(S.safeParse({"blockingErrors":{"before":1,"after":1},"stages":{"beispiel":{"before":1,"after":1,"delta":"__falsch__"}}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

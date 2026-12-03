@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-rule-violation → packages/contracts/src/harness/index.ts#RuleViolationSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RuleViolationSchema as S } from '@sigloch/contracts/harness';
+
+const INHALT_HASH = 'c5f827e9081973b6af88c74b6703f1607da445472890aef187b69cc9f74d17a7';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -67,5 +71,8 @@ describe('Vertrag SCHEMA-rule-violation', () => {
   });
   it("nimmt an ohne context (optional)", () => {
     expect(S.parse({"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel"})).toEqual({"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-audit-trail-input → src/surface/audit.ts#AuditTrailInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { AuditTrailInputSchema as S } from '../../src/surface/audit.js';
+
+const INHALT_HASH = '42c699b27b8ec0de5c5c0c9145535308e7a7afdc3ec60cdb375f2b27d0becae2';
 
 describe('Vertrag SCHEMA-audit-trail-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -59,5 +63,8 @@ describe('Vertrag SCHEMA-audit-trail-input', () => {
   });
   it("lehnt ab: includeIntent mit falschem Typ", () => {
     expect(S.safeParse({"consumerId":"beispiel","since":"beispiel","limit":1,"includeRulesPassed":true,"includeCommands":true,"includeIntent":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

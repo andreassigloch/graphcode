@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-rejected-trace → src/kernel/harness-import.ts#RejectedTraceSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RejectedTraceSchema as S } from '../../src/kernel/harness-import.js';
+
+const INHALT_HASH = '2bbcb963473a103c5ea1fcfeab7d0c83904ea53f0353145c43591ca2fd2fdb13';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -55,5 +59,8 @@ describe('Vertrag SCHEMA-rejected-trace', () => {
   });
   it("reason: Werteliste unverändert", () => {
     expect(Object.values(bei([["shape","reason"]])._zod.def.values as Record<string, unknown>)).toEqual(["no-pattern"]);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

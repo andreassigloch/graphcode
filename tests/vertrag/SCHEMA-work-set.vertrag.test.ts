@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-work-set → src/kernel/measure/working-set.ts#ArbeitsmengeSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ArbeitsmengeSchema as S } from '../../src/kernel/measure/working-set.js';
+
+const INHALT_HASH = '913c3ef70e929a0f85be47d59d91aac79e73ff1c4c69d33430314e53b0364ba6';
 
 describe('Vertrag SCHEMA-work-set', () => {
   it("nimmt das Beispiel an", () => {
@@ -41,5 +45,8 @@ describe('Vertrag SCHEMA-work-set', () => {
   });
   it("zuege: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"uids":["beispiel"],"zuege":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

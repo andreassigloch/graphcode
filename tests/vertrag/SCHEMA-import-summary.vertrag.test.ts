@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-import-summary → src/surface/import-code-verb.ts#ImportCodeSummarySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ImportCodeSummarySchema as S } from '../../src/surface/import-code-verb.js';
+
+const INHALT_HASH = 'f8730956757ed952a025c4b0485877074e42eb6fb1fc7069fe726de3bbf2ba68';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -196,5 +200,8 @@ describe('Vertrag SCHEMA-import-summary', () => {
   });
   it("exportError: nimmt Text mit 1 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"files":1,"extracted":{"beispiel":1},"status":"success","applied":{"nodes":0,"edges":0},"violations":[{"ruleId":"beispiel","severity":"error","elementId":"beispiel","message":"beispiel","fixHint":"beispiel"}],"backupPath":"beispiel","exportPath":"beispiel","exportError":"x"})).toEqual({"files":1,"extracted":{"beispiel":1},"status":"success","applied":{"nodes":0,"edges":0},"violations":[{"ruleId":"beispiel","severity":"error","elementId":"beispiel","message":"beispiel","fixHint":"beispiel"}],"backupPath":"beispiel","exportPath":"beispiel","exportError":"x"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-generation-request → src/loop/generate.ts#GenerationRequestSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GenerationRequestSchema as S } from '../../src/loop/generate.js';
+
+const INHALT_HASH = '0e7b72e0e104e4e62e50ae06868301878c73e6ac8cf08563d21bba2e57b50396';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -757,5 +761,8 @@ describe('Vertrag SCHEMA-generation-request', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"graph":{"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel"}],"edges":[{"sourceId":"beispiel","targetId":"beispiel","edgeType":"beispiel","attributes":{"beispiel":"beliebig"}}]},"policy":{"instability":0,"lcom4":{"info":2,"warning":2},"crossingFlows":{"warning":1},"decompositionBreadth":{"min":1,"warning":2},"boundaryWidth":{"warning":1},"criticality":{"infrastructure":2},"riskRpn":1,"apTable":{"severityBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"occurrenceBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"detectionBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"cells":[[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]]]},"needNameTerms":["beispiel"]},"intent":"beispiel","threshold":1,"defer":["beispiel"],"profile":{"profile":{"intentAnchors":["beispiel","beispiel","beispiel"]}},"task":"kern","steerOptimum":{"grund":"kreis","sum":1,"terms":["beispiel"]},"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

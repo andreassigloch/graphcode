@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-audit-stats → src/surface/audit-stats.ts#AuditStatsSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { AuditStatsSchema as S } from '../../src/surface/audit-stats.js';
+
+const INHALT_HASH = 'f44945551adf9a02cc43f277100e2441f1b4b21ddef5a8e6dceb7299599a5a21';
 
 describe('Vertrag SCHEMA-audit-stats', () => {
   it("nimmt das Beispiel an", () => {
@@ -317,5 +321,8 @@ describe('Vertrag SCHEMA-audit-stats', () => {
   });
   it("lehnt ab: graphVersion mit falschem Typ", () => {
     expect(S.safeParse({"window":{"since":"beispiel","until":"beispiel","entries":1,"archives":1,"checkpointVersion":1},"totals":{"applied":1,"rejected":1,"partial":1},"byRule":[{"ruleId":"beispiel","blocked":1,"occurrences":1,"bySeverity":{"error":1,"warning":1,"info":1},"passed":1,"passRate":1,"firedIn":1,"evaluatedIn":1}],"byConsumer":[{"consumerId":"beispiel","applied":1,"rejected":1,"topBlockingRule":"beispiel"}],"byModel":[{"model":"beispiel","applied":1,"rejected":1,"topBlockingRule":"beispiel"}],"bySkill":[{"skill":"beispiel","applied":1,"rejected":1,"topBlockingRule":"beispiel"}],"graphVersion":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

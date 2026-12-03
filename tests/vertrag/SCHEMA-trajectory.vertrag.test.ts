@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-trajectory → packages/learning-core/src/interfaces/trajectory.ts#TrajectorySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TrajectorySchema as S } from '@sigloch/learning-core/interfaces';
+
+const INHALT_HASH = '88e166e438a94cefb7170c678f9efbdafb17d7f07927c2a32aa0373eabd66380';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -157,5 +161,8 @@ describe('Vertrag SCHEMA-trajectory', () => {
   });
   it("graphVersion: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"ts":"beispiel","consumerId":"beispiel","consumerType":"frontend","operation":"mutate","opCounts":0,"applied":true,"outcome":"applied","violations":{"error":0,"warning":0,"info":0},"graphVersion":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-shim-request → packages/graphcode-client/src/host-client.ts#ShimRequestSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ShimRequestSchema as S } from '@sigloch/graphcode-client';
+
+const INHALT_HASH = '97bc66857808b516593bb026f6333aa78de071410bb2f5805122dd03b4820168';
 
 describe('Vertrag SCHEMA-shim-request', () => {
   it("nimmt das Beispiel an", () => {
@@ -26,5 +30,8 @@ describe('Vertrag SCHEMA-shim-request', () => {
   });
   it("nimmt an ohne input (optional)", () => {
     expect(S.parse({"id":1,"tool":"beispiel"})).toEqual({"id":1,"tool":"beispiel"});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

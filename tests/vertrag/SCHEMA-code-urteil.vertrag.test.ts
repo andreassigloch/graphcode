@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-code-urteil → src/projections/kongruenz.ts#CodeVerdictSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { CodeVerdictSchema as S } from '../../src/projections/kongruenz.js';
+
+const INHALT_HASH = '35b0e59b92122f2529fe2c8ad0c61283dafd0c216f7d028d39f4e3667439b26a';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -115,5 +119,8 @@ describe('Vertrag SCHEMA-code-urteil', () => {
   });
   it("rcViolations{}: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"verdict":"kongruent","why":"beispiel","reach":{"endpoints":1,"assigned":1,"pct":1},"binding":{"leafFuncs":1,"bound":1,"pct":1},"rcViolations":{"beispiel":1.5}}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

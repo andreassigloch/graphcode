@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-impacted-tests → src/kernel/measure/test-selection.ts#TestImpactResultSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TestImpactResultSchema as S } from '../../src/kernel/measure/test-selection.js';
+
+const INHALT_HASH = '87d710dc26ad93256ade9d382802eba2bce7837bce22fd234760183391138952';
 
 describe('Vertrag SCHEMA-impacted-tests', () => {
   it("nimmt das Beispiel an", () => {
@@ -56,5 +60,8 @@ describe('Vertrag SCHEMA-impacted-tests', () => {
   });
   it("testIds: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"nodes":["beliebig"],"edges":["beliebig"],"anchors":["beispiel"],"testIds":[]})).toEqual({"nodes":["beliebig"],"edges":["beliebig"],"anchors":["beispiel"],"testIds":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-cr-groups → src/loop/se-plan.ts#CrGroupsSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { CrGroupsSchema as S } from '../../src/loop/se-plan.js';
+
+const INHALT_HASH = '19da23bf495ec7a5b7bf8e452162ad0418a0da3266f10455e070e71af20509f3';
 
 describe('Vertrag SCHEMA-cr-groups', () => {
   it("nimmt das Beispiel an", () => {
@@ -47,5 +51,8 @@ describe('Vertrag SCHEMA-cr-groups', () => {
   });
   it("cyclic: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"groups":[["beispiel"]],"cyclic":[]})).toEqual({"groups":[["beispiel"]],"cyclic":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

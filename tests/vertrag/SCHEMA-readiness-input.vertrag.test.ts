@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-readiness-input → src/projections/report.ts#GraphReadinessInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphReadinessInputSchema as S } from '../../src/projections/report.js';
+
+const INHALT_HASH = '9a6ab5ee601872c8cea6835cfc848e268e1bb27489197a6ea60138b4c3b2dfdf';
 
 describe('Vertrag SCHEMA-readiness-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -35,5 +39,8 @@ describe('Vertrag SCHEMA-readiness-input', () => {
   });
   it("verlauf: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"detail":true,"verlauf":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

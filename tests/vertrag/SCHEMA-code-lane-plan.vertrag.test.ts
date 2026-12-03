@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-code-lane-plan → src/kernel/measure/test-selection.ts#CodeLanePlanSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { CodeLanePlanSchema as S } from '../../src/kernel/measure/test-selection.js';
+
+const INHALT_HASH = 'fa39bb41cf87d2ede7701bbbbf3c553c688c0945f13ef1c6988850c66cff74b1';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -145,5 +149,8 @@ describe('Vertrag SCHEMA-code-lane-plan', () => {
   });
   it("lines: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"lane":"CODE","files":["beispiel"],"command":"beispiel","reason":"beispiel","binding":{"sources":0,"bound":0},"unresolvedTests":["beispiel"],"manuell":["beispiel"],"lines":[]})).toEqual({"lane":"CODE","files":["beispiel"],"command":"beispiel","reason":"beispiel","binding":{"sources":0,"bound":0},"unresolvedTests":["beispiel"],"manuell":["beispiel"],"lines":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

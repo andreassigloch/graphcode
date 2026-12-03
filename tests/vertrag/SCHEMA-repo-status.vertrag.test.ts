@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-repo-status → src/surface/status.ts#RepoStatusSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RepoStatusSchema as S } from '../../src/surface/status.js';
+
+const INHALT_HASH = '8eed97fb68649bfc68d78ea792af59220c99ae83441fc8cd89ce9455ed26e1d7';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -226,5 +230,8 @@ describe('Vertrag SCHEMA-repo-status', () => {
   });
   it("version.action: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"repoRoot":"beispiel","member":"beispiel","host":{"state":"running","pid":1,"hostname":"beispiel","startedAt":"beispiel","version":"beispiel","boot":{"codeRoot":"beispiel","codeMtimeMs":1,"contracts":"beispiel"}},"dashboard":{"state":"running","url":"beispiel","pid":1,"servedRepo":"beispiel"},"version":{"cli":"beispiel","host":"beispiel","repo":"beispiel","start":"repo","state":"ok","action":""}})).toEqual({"repoRoot":"beispiel","member":"beispiel","host":{"state":"running","pid":1,"hostname":"beispiel","startedAt":"beispiel","version":"beispiel","boot":{"codeRoot":"beispiel","codeMtimeMs":1,"contracts":"beispiel"}},"dashboard":{"state":"running","url":"beispiel","pid":1,"servedRepo":"beispiel"},"version":{"cli":"beispiel","host":"beispiel","repo":"beispiel","start":"repo","state":"ok","action":""}});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

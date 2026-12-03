@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-upgrade-report → src/surface/upgrade.ts#UpgradeReportSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { UpgradeReportSchema as S } from '../../src/surface/upgrade.js';
+
+const INHALT_HASH = '12d10903fe0412798ef315df87286b88cf41647e6b4e6430d1f0091dadfdfc72';
 
 describe('Vertrag SCHEMA-upgrade-report', () => {
   it("nimmt das Beispiel an", () => {
@@ -170,5 +174,8 @@ describe('Vertrag SCHEMA-upgrade-report', () => {
   });
   it("lehnt ab: hostStopped mit falschem Typ", () => {
     expect(S.safeParse({"target":"beispiel","cli":"beispiel","repoBefore":"beispiel","repoAfter":"beispiel","hostBefore":"beispiel","drift":true,"missingSkills":["beispiel"],"staleSkills":["beispiel"],"missingPolicy":["beispiel"],"staleDeps":[{"name":"beispiel","current":"beispiel","wanted":"beispiel"}],"depsChecked":true,"steps":["beispiel"],"hostStopped":"__falsch__"}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

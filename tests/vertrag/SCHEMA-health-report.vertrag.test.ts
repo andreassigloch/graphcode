@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-health-report → src/surface/health.ts#HealthPayloadSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { HealthPayloadSchema as S } from '../../src/surface/health.js';
+
+const INHALT_HASH = 'cd23091bbd386b5ed728a6e8c554abab838893920f93f9b3710095c0c08f0db2';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -130,5 +134,8 @@ describe('Vertrag SCHEMA-health-report', () => {
   });
   it("sseClients: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"status":"ok","store":"reachable","gate":"functional","nodeCount":0,"versions":{"ontology":"beispiel","rules":"beispiel","metaModel":"beispiel","ruleCount":0},"sseClients":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

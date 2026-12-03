@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-skill-text → src/surface/scaffold-templates.ts#SkillMetaSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SkillMetaSchema as S } from '../../src/surface/scaffold-templates.js';
+
+const INHALT_HASH = '98478580a61181d17b5b09f355878770881cd5e934e8ae119644b78558b0fe99';
 
 describe('Vertrag SCHEMA-skill-text', () => {
   it("nimmt das Beispiel an", () => {
@@ -44,5 +48,8 @@ describe('Vertrag SCHEMA-skill-text', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"name":"beispiel","description":"beispiel","version":0,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

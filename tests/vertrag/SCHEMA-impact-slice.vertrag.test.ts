@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-impact-slice → packages/graph-api-core/src/impact-slice.ts#ImpactSliceSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ImpactSliceSchema as S } from '@sigloch/graph-api-core';
+
+const INHALT_HASH = '843067c0bf68e2d4843c78a42e947f9c0a211df75f4e7f4ab519e4f62a8c4b4d';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -178,5 +182,8 @@ describe('Vertrag SCHEMA-impact-slice', () => {
   });
   it("edges: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"seeds":["beispiel"],"depth":1,"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel","role":"seed","distance":1}],"edges":[]})).toEqual({"seeds":["beispiel"],"depth":1,"nodes":[{"uid":"beispiel","type":"beispiel","name":"beispiel","description":"beispiel","attributes":{"beispiel":"beliebig"},"createdAt":"beispiel","updatedAt":"beispiel","role":"seed","distance":1}],"edges":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

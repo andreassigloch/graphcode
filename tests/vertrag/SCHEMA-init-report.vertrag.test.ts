@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-init-report → src/surface/init-verb.ts#InitReportSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { InitReportSchema as S } from '../../src/surface/init-verb.js';
+
+const INHALT_HASH = 'b0be23845b3e473839c46771bc638a8a5c7a285813ad317d1e386d32f8bc1518';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -142,5 +146,8 @@ describe('Vertrag SCHEMA-init-report', () => {
   });
   it("agentHosts: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"result":{"action":"init","repoRoot":"beispiel","created":["beispiel"],"updated":["beispiel"],"removed":["beispiel"],"preserved":["beispiel"]},"installCommand":"beispiel","installOk":true,"installError":"beispiel","agentHosts":[]})).toEqual({"result":{"action":"init","repoRoot":"beispiel","created":["beispiel"],"updated":["beispiel"],"removed":["beispiel"],"preserved":["beispiel"]},"installCommand":"beispiel","installOk":true,"installError":"beispiel","agentHosts":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

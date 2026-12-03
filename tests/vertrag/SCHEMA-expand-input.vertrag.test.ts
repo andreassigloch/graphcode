@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-expand-input → src/surface/read.ts#GraphExpandInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphExpandInputSchema as S } from '../../src/surface/read.js';
+
+const INHALT_HASH = '331c509d3f2cdce18809d0751a308bafd975c56c97d39e764f3017a3397fde55';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -52,5 +56,8 @@ describe('Vertrag SCHEMA-expand-input', () => {
   });
   it("depth: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"handle":"beispiel","branch":"callers","depth":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-lock-owner → src/kernel/lock-owner-contract.ts#LockOwner. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { LockOwner as S } from '../../src/kernel/lock-owner-contract.js';
+
+const INHALT_HASH = '2f84700eb72570ce335dbaf471c3a5cf129a33180e97e294dd517a16dcddafc8';
 
 describe('Vertrag SCHEMA-lock-owner', () => {
   it("nimmt das Beispiel an", () => {
@@ -89,5 +93,8 @@ describe('Vertrag SCHEMA-lock-owner', () => {
   });
   it("boot.contracts: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"pid":1,"hostname":"beispiel","startedAt":"beispiel","version":"beispiel","boot":{"codeRoot":"beispiel","codeMtimeMs":1,"contracts":""}})).toEqual({"pid":1,"hostname":"beispiel","startedAt":"beispiel","version":"beispiel","boot":{"codeRoot":"beispiel","codeMtimeMs":1,"contracts":""}});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

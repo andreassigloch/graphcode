@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-typbindung-ergebnis → src/projections/typbindung.ts#TypbindungErgebnisSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { TypbindungErgebnisSchema as S } from '../../src/projections/typbindung.js';
+
+const INHALT_HASH = '8a112f1896b02595321b0ab2c988818f299b01986d489844568d1f7a305cad68';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -73,5 +77,8 @@ describe('Vertrag SCHEMA-typbindung-ergebnis', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"text":"beispiel","befunde":[{"func":"beispiel","klasse":"gebunden","grund":"beispiel"}],"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -10,11 +10,15 @@
  * Die Regeln urteilt contracts, die Aufrufe liefert `extractCallFacts` — dieselbe `conformanceEvaluation`, die
  * `rules_get_violations` mit `scope: "all"` fährt. Das Skript liest nur den Index und filtert.
  *
+ * Mit `--nachricht <Datei>` (Hook commit-msg, CR-GC-1066) prüft sie nur den Vertragsinhalt: Ändert der Commit die Zeile
+ * `const INHALT_HASH = '…';` einer Datei unter `tests/vertrag/`, muss die Nachricht einen `CR-GC-…` nennen.
+ *
  * Exit 0: nichts zu melden. Exit 1: Befunde an gestagten Dateien, oder die Prüfung konnte nicht laufen.
  *
  * @author andreas@siglochconsulting
  */
 import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { readCallScope } from '../dist/kernel/call-edges.js';
 import { conformanceEvaluation, extractCodeFacts } from '../dist/kernel/conformance.js';
@@ -27,6 +31,36 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', ma
 const lines = (s) => s.split('\n').filter(Boolean);
 
 const repoRoot = git(['rev-parse', '--show-toplevel']).trim();
+
+/** Die Zeile, die der erzeugte Vertragstest als Hash des Schemas trägt (src/projections/vertragstest.ts). */
+const HASH_ZEILE = /^[+-]const INHALT_HASH = /;
+/** Dateien unter `tests/vertrag/`, deren Hash-Zeile der gestagte Diff hinzufügt, ändert oder entfernt. */
+function geaenderteHashZeilen() {
+  const dateien = new Set();
+  let datei;
+  for (const l of git(['diff', '--cached', '-U0', '--no-renames', '--', 'tests/vertrag/'], repoRoot).split('\n')) {
+    if (l.startsWith('+++ ')) datei = l.slice(6);
+    else if (!l.startsWith('--- ') && HASH_ZEILE.test(l) && datei) dateien.add(datei);
+  }
+  return [...dateien];
+}
+const argNachricht = process.argv.indexOf('--nachricht');
+if (argNachricht >= 0) {
+  const text = readFileSync(process.argv[argNachricht + 1], 'utf8')
+    .split('\n')
+    .filter((l) => !l.startsWith('#'))
+    .join('\n');
+  const dateien = geaenderteHashZeilen();
+  if (dateien.length > 0 && !/CR-GC-\d+/.test(text)) {
+    process.stderr.write(
+      `BLOCKED (CR-GC-1066): der Commit ändert die Hash-Zeile (INHALT_HASH) von ${dateien.length} Vertragstest(s), die Nachricht nennt keinen CR-GC-…:\n` +
+        dateien.map((f) => `  ${f}\n`).join('') +
+        `Eine Vertragsänderung geht über einen CR. Nachricht ergänzen, z. B. "fix: … (CR-GC-123)".\n`,
+    );
+    process.exit(1);
+  }
+  process.exit(0);
+}
 const staged = new Set(lines(git(['diff', '--cached', '--name-only', '--no-renames'], repoRoot)));
 const deleted = new Set(lines(git(['diff', '--cached', '--name-only', '--no-renames', '--diff-filter=D'], repoRoot)));
 const scope = new Set(readCallScope(repoRoot) ?? []);

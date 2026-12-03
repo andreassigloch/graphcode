@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-tool-context → src/surface/tool-context-contract.ts#ToolContext. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ToolContext as S } from '../../src/surface/tool-context-contract.js';
+
+const INHALT_HASH = '0493c10576fe67b6aa17df91e5d59fec44d0c9e63dd98a010001cb794178f8ab';
 
 const fn = (): number => 1;
 
@@ -115,5 +119,8 @@ describe('Vertrag SCHEMA-tool-context', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"harness":{},"auditLog":{"record":fn,"query":fn},"graphVersion":fn,"recordAudit":fn,"recordPreview":fn,"noteConsulted":fn,"noteTemplateEdits":fn,"classifyEditSource":fn,"setOrigin":fn,"sessionId":fn,"ownerPid":fn,"serializeToolWrite":fn,"arbeitsmenge":fn,"occReject":fn,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

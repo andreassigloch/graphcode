@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-markdown-view → src/projections/exporter.ts#MarkdownViewSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MarkdownViewSchema as S } from '../../src/projections/exporter.js';
+
+const INHALT_HASH = 'e87050969c79b60578ca02328de350c7f4544ee2d679677254fa81b162de1677';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -58,5 +62,8 @@ describe('Vertrag SCHEMA-markdown-view', () => {
   });
   it("lehnt einen Wert außerhalb ab", () => {
     expect(S.safeParse("__ausserhalb__").success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

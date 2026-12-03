@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-install-result → src/surface/scaffold.ts#InstallResultSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { InstallResultSchema as S } from '../../src/surface/scaffold.js';
+
+const INHALT_HASH = '429f8607ba89d0367389749756641c36ff48032b02258167efa4603ed42165d3';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -97,5 +101,8 @@ describe('Vertrag SCHEMA-install-result', () => {
   });
   it("preserved: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"action":"init","repoRoot":"beispiel","created":["beispiel"],"updated":["beispiel"],"removed":["beispiel"],"preserved":[]})).toEqual({"action":"init","repoRoot":"beispiel","created":["beispiel"],"updated":["beispiel"],"removed":["beispiel"],"preserved":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-suggest-input → src/loop/suggest.ts#GraphSuggestInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphSuggestInputSchema as S } from '../../src/loop/suggest.js';
+
+const INHALT_HASH = 'bc368c6d40b8ae9db7388d61849ff67cc3c14470b3e68e6d9d1527e56f417d71';
 
 describe('Vertrag SCHEMA-suggest-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -29,5 +33,8 @@ describe('Vertrag SCHEMA-suggest-input', () => {
   });
   it("k: lehnt ab: 1.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"k":1.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

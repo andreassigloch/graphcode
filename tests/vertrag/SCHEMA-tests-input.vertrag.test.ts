@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-tests-input → src/projections/report.ts#GraphTestsInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphTestsInputSchema as S } from '../../src/projections/report.js';
+
+const INHALT_HASH = '9ced00ef43b557b42d1d200565bf00cebbee66d55c1f822f1dba8086fc77f901';
 
 describe('Vertrag SCHEMA-tests-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -41,5 +45,8 @@ describe('Vertrag SCHEMA-tests-input', () => {
   });
   it("depth: lehnt ab: 0.5 ist keine ganze Zahl", () => {
     expect(S.safeParse({"changeSet":["beispiel"],"depth":0.5}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-own-kuzu-options → src/kernel/own-kuzu.ts#OwnKuzuOptionsSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { OwnKuzuOptionsSchema as S } from '../../src/kernel/own-kuzu.js';
+
+const INHALT_HASH = '78328f14713a89edc8f87b62c394bca16fdf862fb6adb888edc37279cb53c58d';
 
 const fn = (): number => 1;
 
@@ -214,5 +218,8 @@ describe('Vertrag SCHEMA-own-kuzu-options', () => {
   });
   it("lehnt ab: unbekanntes Zusatzfeld", () => {
     expect(S.safeParse({"open":fn,"repoRoot":"beispiel","scope":{"workspaceId":"beispiel","systemId":"beispiel"},"harness":{"initialize":fn,"close":fn,"loadGraph":fn,"getGraph":fn,"getStore":fn,"getHooks":fn,"getRepoRoot":fn,"getStoreDir":fn,"getScope":fn,"getGraphcodeConfig":fn,"getMetricPolicy":fn,"getLoadedRuleIds":fn,"getFocusThreshold":fn,"impact":fn,"subgraph":fn,"listElements":fn,"testImpact":fn,"mutate":fn,"mutateWithStates":fn,"probeMany":fn,"evaluateRules":fn,"importGraph":fn,"seedFromJson":fn,"reseed":fn},"onUpdateEvent":fn,"__zusatz__":1}).success).toBe(false);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

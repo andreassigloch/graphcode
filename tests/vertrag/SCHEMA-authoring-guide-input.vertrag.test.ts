@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-authoring-guide-input → src/projections/report.ts#GraphAuthoringGuideInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { GraphAuthoringGuideInputSchema as S } from '../../src/projections/report.js';
+
+const INHALT_HASH = '68fb0d8d0f4eb7bd575ffc9636fd926190ae340fc944c2abdbdb86722d40e418';
 
 describe('Vertrag SCHEMA-authoring-guide-input', () => {
   it("nimmt das Beispiel an", () => {
@@ -17,5 +21,8 @@ describe('Vertrag SCHEMA-authoring-guide-input', () => {
   });
   it("type: nimmt Text mit 0 Zeichen an (Untergrenze)", () => {
     expect(S.parse({"type":""})).toEqual({"type":""});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

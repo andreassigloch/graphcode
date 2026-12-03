@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-metric-policy → packages/contracts/src/se/policy.ts#MetricPolicySchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { MetricPolicySchema as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = '9c5e960b74a0df708efb114c2d4a8a2f07e616d72b024ef01e45f487470c686f';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -484,5 +488,8 @@ describe('Vertrag SCHEMA-metric-policy', () => {
   });
   it("needNameTerms: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"instability":0,"lcom4":{"info":2,"warning":2},"crossingFlows":{"warning":1},"decompositionBreadth":{"min":1,"warning":2},"boundaryWidth":{"warning":1},"criticality":{"infrastructure":2},"riskRpn":1,"apTable":{"severityBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"occurrenceBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"detectionBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"cells":[[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]]]},"needNameTerms":[]})).toEqual({"instability":0,"lcom4":{"info":2,"warning":2},"crossingFlows":{"warning":1},"decompositionBreadth":{"min":1,"warning":2},"boundaryWidth":{"warning":1},"criticality":{"infrastructure":2},"riskRpn":1,"apTable":{"severityBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"occurrenceBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"detectionBands":[{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1},{"from":1,"to":1}],"cells":[[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]],[["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"],["High","High","High","High"]]]},"needNameTerms":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-steering-snapshot → src/kernel/measure/steering-snapshot.ts#SteeringSnapshotSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { SteeringSnapshotSchema as S } from '../../src/kernel/measure/steering-snapshot.js';
+
+const INHALT_HASH = 'b371b80f63340fd04f34e2c2671f71e4c3dcd31f3dc7d54f0742f72bdc799b06';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -1174,5 +1178,8 @@ describe('Vertrag SCHEMA-steering-snapshot', () => {
   });
   it("focus: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"og":{"elements":[{"id":"beispiel","type":"SYS","name":"beispiel","description":"beispiel","method":"test","kinds":["functional"],"attributes":{"beispiel":"beliebig"},"status":"draft","created_at":"beispiel","updated_at":"beispiel"}],"traces":[{"source":"beispiel","target":"beispiel","type":"compose","label":"beispiel","weight":1,"attributes":{"beispiel":"beliebig"},"created_at":"beispiel","verified_at":"beispiel"}]},"violations":[{"rule_id":"beispiel","severity":"error","element_id":"beispiel","message":"beispiel","fix_hint":"beispiel","context":{"element_type":"SYS","element_name":"beispiel","candidate_targets":[{"id":"beispiel","type":"SYS","name":"beispiel"}],"existing_traces":[{"target":"beispiel","type":"compose"}],"parent_module":"beispiel","current_description":"beispiel","also_affects":["beispiel"],"side_components":[{"members":["beispiel"],"cause":"missing-link","via":["beispiel"]}],"trace_rejection":{"reason":"no-pattern","source_type":"SYS","target_type":"SYS","trace_type":"compose","target_id":"beispiel","field":"beispiel","allowed":["beispiel"],"declared":["beispiel"],"candidate_sources":["SYS"],"candidate_trace_types":["compose"]},"value":1,"threshold":1,"file":"beispiel"}}],"blockingErrors":1,"stages":[{"name":"beispiel","findings":1}],"focus":[]})).toEqual({"og":{"elements":[{"id":"beispiel","type":"SYS","name":"beispiel","description":"beispiel","method":"test","kinds":["functional"],"attributes":{"beispiel":"beliebig"},"status":"draft","created_at":"beispiel","updated_at":"beispiel"}],"traces":[{"source":"beispiel","target":"beispiel","type":"compose","label":"beispiel","weight":1,"attributes":{"beispiel":"beliebig"},"created_at":"beispiel","verified_at":"beispiel"}]},"violations":[{"rule_id":"beispiel","severity":"error","element_id":"beispiel","message":"beispiel","fix_hint":"beispiel","context":{"element_type":"SYS","element_name":"beispiel","candidate_targets":[{"id":"beispiel","type":"SYS","name":"beispiel"}],"existing_traces":[{"target":"beispiel","type":"compose"}],"parent_module":"beispiel","current_description":"beispiel","also_affects":["beispiel"],"side_components":[{"members":["beispiel"],"cause":"missing-link","via":["beispiel"]}],"trace_rejection":{"reason":"no-pattern","source_type":"SYS","target_type":"SYS","trace_type":"compose","target_id":"beispiel","field":"beispiel","allowed":["beispiel"],"declared":["beispiel"],"candidate_sources":["SYS"],"candidate_trace_types":["compose"]},"value":1,"threshold":1,"file":"beispiel"}}],"blockingErrors":1,"stages":[{"name":"beispiel","findings":1}],"focus":[]});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

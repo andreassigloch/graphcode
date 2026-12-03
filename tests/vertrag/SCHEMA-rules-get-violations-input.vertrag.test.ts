@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-rules-get-violations-input → src/projections/report.ts#RulesGetViolationsInputSchema. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { RulesGetViolationsInputSchema as S } from '../../src/projections/report.js';
+
+const INHALT_HASH = 'ed39714f76bef4891eba646fc431d891aaa3082a8d33b1ea249fb9468b6668f0';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -52,5 +56,8 @@ describe('Vertrag SCHEMA-rules-get-violations-input', () => {
   });
   it("scope: Werteliste unverändert", () => {
     expect(Object.values(bei([["shape","scope"],["innerType"]])._zod.def.entries as Record<string, unknown>)).toEqual(["session","all"]);
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });

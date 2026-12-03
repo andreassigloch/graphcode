@@ -1,6 +1,10 @@
 // erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-chain-metrics → packages/contracts/src/se/chain-metrics.ts#ChainMetrics. Nicht von Hand ändern, neu erzeugen.
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
 import { ChainMetrics as S } from '@sigloch/contracts/se';
+
+const INHALT_HASH = '425319f0e931421f9f6431bdbacb951503594eec1c5c90058130c3ab7385f01e';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -562,5 +566,8 @@ describe('Vertrag SCHEMA-chain-metrics', () => {
   });
   it("measurability.ratio: nimmt 1 an (größter erlaubter Wert, Obergrenze 1)", () => {
     expect(S.parse({"chains":[{"chainId":"beispiel","chainName":"beispiel","measurable":true,"length":0,"branching":0,"moduleBoundaries":0,"feedbackLoops":0,"sharedFuncs":0,"bottlenecks":0,"syncDepth":null,"errorPathDepth":null,"memberCount":0,"fanIn":0,"loops":[{"id":"beispiel","members":["beispiel","beispiel"]}],"shared":["beispiel"],"boundaries":[{"from":"beispiel","to":"beispiel","edges":1,"contracts":["beispiel"]}],"imports":[{"flow":"beispiel","func":"beispiel"}],"handovers":[{"flow":"beispiel","func":"beispiel"}],"answerPath":["beispiel"],"answerPathBlockedBy":["beispiel"],"answerPathSkipped":["beispiel"]}],"measurability":{"chains":0,"measurable":0,"ratio":1}})).toEqual({"chains":[{"chainId":"beispiel","chainName":"beispiel","measurable":true,"length":0,"branching":0,"moduleBoundaries":0,"feedbackLoops":0,"sharedFuncs":0,"bottlenecks":0,"syncDepth":null,"errorPathDepth":null,"memberCount":0,"fanIn":0,"loops":[{"id":"beispiel","members":["beispiel","beispiel"]}],"shared":["beispiel"],"boundaries":[{"from":"beispiel","to":"beispiel","edges":1,"contracts":["beispiel"]}],"imports":[{"flow":"beispiel","func":"beispiel"}],"handovers":[{"flow":"beispiel","func":"beispiel"}],"answerPath":["beispiel"],"answerPathBlockedBy":["beispiel"],"answerPathSkipped":["beispiel"]}],"measurability":{"chains":0,"measurable":0,"ratio":1}});
+  });
+  it("Inhalt unverändert", () => {
+    expect(createHash('sha256').update(JSON.stringify(z.toJSONSchema(S, { unrepresentable: 'any' }))).digest('hex')).toBe(INHALT_HASH);
   });
 });
