@@ -48,3 +48,20 @@ Modellzug für den neuen Parameter am SCHEMA der Eingabe und den Vertragstest (`
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Wie heißt der Umfang-Parameter am einen Regel-Werkzeug? | `scope: "session" \| "all"`, Standard `session`. | Entscheidung des Autors am 2026-12-03 (ITEM-2026-1825); nicht `open`, weil die Antwort schon ein Feld `open` (offene statt abgenommene Befunde, CR-GC-1053) trägt. |
+
+## Ergebnis Schritt 1 und 2
+
+- Code: Commits fe9b051f und 3d27c2a9 (Lane ITEM-2026-1825); Modell 9b727f74. Ganze Suite über `aise integrate` grün.
+- `rules_get_violations` nimmt `scope: "session" | "all"`, Standard `session`. Bei `all` ist `umfang.art`
+  `ganzes-modell`.
+- Festlegung beim Bau: Bei `scope: "all"` trägt die Antwort zusätzlich `importCoverage` und `callCoverage`, wie
+  `rules_evaluate`. `@sigloch/cr` (`host.ts`, `EvaluateSchema`) und der Skill se-vorbereitung lesen `callCoverage`.
+  Bei `session` fehlen beide Felder; die Standardantwort wächst nicht.
+- Akzeptanz 1 und 2: `tests/rules-scope.test.ts` (TEST-rules-scope an REQ-rules-scope-all). Vertragstest
+  `SCHEMA-rules-get-violations-input` neu erzeugt, 14 Fälle.
+- ITEM-2026-1824 erledigt: `tool-help.ts` (neuer Eintrag zu `rules_get_violations`, Standard `grouped` bei
+  `rules_evaluate`), `write.ts` (`candidate_targets` nur mit `detail: "full"`).
+- Offen, mit eigenen CRs: Schritt 3 in CR-GC-1061 (Skills, Skripte), CR-GC-1062 (Doku, `CLAUDE.md`, README),
+  CR-GC-1063 und CR-GC-1064 (Tests, Texte im Code). Schritt 4 und Akzeptanz 3 in CR-GC-1065, nach CR-SM-466 und
+  CR-GVE-410.
+- Befund: `src/projections/report.ts` hat 642 Zeilen (vorher 631, Grenze 500).
