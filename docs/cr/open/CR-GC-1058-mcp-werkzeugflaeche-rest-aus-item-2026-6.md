@@ -45,6 +45,18 @@ entfallenden Werkzeug-FUNCs und die neuen Verben. Danach: ITEM-2026-606 (ToolSea
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Bleiben selten gerufene Service-Operationen MCP-Werkzeuge? | Nein: `graph_merge`, `graph_reseed`, `audit_trail`, `audit_stats` werden CLI-Verben; `rules_evaluate` und `rules_get_violations` werden ein Werkzeug. `graph_expand` wird getrennt geklärt (ITEM-2026-1822). | Entscheidung des Autors am 2026-12-02 (ITEM-2026-690). |
+| Wie schneidet sich dieser CR? | Dieser CR baut nur Teil 1 (Service-Operationen als Verben). Teil 2 (ein Regel-Werkzeug) wird ein eigener CR. | Entscheidung des Autors am 2026-12-02. Gezählt: 37 Dateien in graphcode nennen die vier Service-Werkzeuge, 57 die zwei Regel-Werkzeuge; dazu ruft `@sigloch/cr` `rules_evaluate` über den Host-Socket. |
+| Wie heißen die Verben? | `graphcode merge`, `graphcode reseed`, `graphcode audit-trail`, `graphcode audit-stats`. | Entscheidung des Autors am 2026-12-02. |
+| Wie heißt das eine Regel-Werkzeug (Teil 2)? | `rules_get_violations`; ein Parameter für den Umfang liefert das volle Bild. `rules_evaluate` entfällt. | Entscheidung des Autors am 2026-12-02: der Name mit 98 von 132 gemessenen Aufrufen bleibt. |
+| Darf Teil 2 `CLAUDE.md` ändern? | Ja, Tabelle und ToolSearch-Zeile, im CR von Teil 2. | Zustimmung des Autors am 2026-12-02. |
+
+## Schnitt Teil 1
+
+- **Design** (im Budget von 10 Dateien): Die vier Handler bleiben im Werkzeug-Register und über den Host-Socket
+  erreichbar; die MCP-Liste nennt sie nicht mehr. Vier Verben im CLI rufen sie über den laufenden Host.
+- **Fan-out** (mechanisch, mit Zahl im Abschluss): Texte in Skills, README und Doku, die ein Werkzeug als
+  MCP-Aufruf nennen, nennen das Verb. Tests, die den Handler im Prozess rufen, bleiben unverändert.
+- Nicht in diesem CR: `aise integrate` ruft `graphcode merge` (bok), die Skill-Kopien in anderen Repos (Rollout).
 
 ---
 
