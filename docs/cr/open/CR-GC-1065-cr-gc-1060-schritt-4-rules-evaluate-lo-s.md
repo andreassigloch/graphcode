@@ -28,6 +28,16 @@ Nur die genannten Dateien. Beide Werkzeuge leben bis CR-GC-1065; jeder Teil blei
 1. Keine der genannten Dateien nennt `rules_evaluate` mehr, außer CR-GC-1065 sagt es ausdrücklich (grep).
 2. Volle Suite grün über `aise integrate`.
 
+
+## Ergebnis (2026-12-03)
+
+Gebaut von der graphcode-Sitzung (Code und Modell in 43f72baf): `FUNC-rules-tool` zeigt auf `rules_get_violations`; FLOW, SCHEMA und
+TEST von `rules_evaluate` sind gelöscht; `FLOW-work-set` hängt zusätzlich an `FUNC-rules-tool` (RC-13). Zwei Punkte gehen in
+Folge-CRs (FAQ `cr-schliessen-offene-kriterien`):
+- `src/projections/report.ts` hat 603 Zeilen (Grenze 500): CR-GC-1073.
+- Akzeptanz 1: zwei Fixtures nennen `rules_evaluate` noch; der Autor entschied am 2026-12-03, sie nachzuziehen: CR-GC-1074.
+
+
 ---
 
 ## Entscheidungen
