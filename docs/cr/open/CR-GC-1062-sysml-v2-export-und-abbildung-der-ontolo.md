@@ -46,7 +46,7 @@ Import dazu.
 | E7: Use Case unter Use Case | Muster `UC compose UC` kommt in contracts (Bump), damit `include` und Sub-Use-Cases sich darstellen lassen. Keine Pflicht, es zu nutzen. | Autor 2026-12-03: war früher schon aktiv; „wir müssen es nur darstellen können“. |
 | E8: Varianten | Der Import übernimmt das 150-%-Modell vollständig. Variationspunkte, Varianten und Konfigurationsparameter bleiben als Daten (Markierung, Attribut) am Element; gefiltert wird per Abfrage. Konfigurationsmanagement als Funktion ist nicht Teil dieses CR und bleibt offen. Export schreibt die Markierungen als `variation`/`variant` zurück. | Autor 2026-12-03: „klassisches Config-Management, mit Absicht noch nicht gebaut“. |
 | E9: Spezialisierung | Der Import löst Spezialisierung und Redefinition auf: jedes Element trägt die geerbten Merkmale direkt; die Herkunft (`:>` Quelle) bleibt als Markierung, damit der Export sie wiederherstellt. | Vorschlag 2026-12-03, vom Autor im selben Zug bestätigt. |
-| E10: Ort des Konverters | Eigenes kleines Modul (Paket), abhängig nur von `@sigloch/contracts`, eigene Version und Tests. graphcode ruft es über ein Verb (`render sysml`, `import-sysml`). | Autor 2026-12-03, auf Vorschlag. Linie „Module als universelle kleine Tools“ (15.11.). |
+| E10: Ort des Konverters | Eigenes kleines Paket in **sigloch-modules**, neben contracts, graph-api-core, se-engine und graphcode-client; abhängig nur von `@sigloch/contracts` (und dem Format-E-Codec aus graph-api-core, falls nötig), eigene Version und Tests, veröffentlicht im npm-Registry wie die übrigen `@sigloch/*`. graphcode ruft es über ein Verb (`render sysml`, `import-sysml`). Der Umsetzungs-CR lebt in sigloch-modules (Präfix CR-SM-). | Autor 2026-12-03, auf Vorschlag. Linie „Module als universelle kleine Tools“ (15.11.); contracts liegt im selben Repo. |
 
 ## Gegenrichtung (Import, Umfang seit E6–E10)
 
@@ -169,7 +169,7 @@ Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
   OMG-Pilot-Implementierung. SysIDE braucht eine Lizenz und scheidet aus.
 - Testkorpus für den Import: noch nicht beschafft. Kandidat: die Beispielmodelle des offiziellen SysML-v2-Release (OMG,
   GitHub `Systems-Modeling`). Lizenz prüfen, als Fixture ins Modul.
-- Name und Repo des Moduls (E10): eigenes Repo oder Paket in sigloch-modules.
+- Paketname des Moduls (E10), beim Anlegen in sigloch-modules festlegen.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
 - E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
 - E5 nachziehen in graphcode: Skills `se:author-req` (Absatz zu Quelle, Zod-Schema und UCUM), `se-conops` (Prüfliste) und
