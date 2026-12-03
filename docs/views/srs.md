@@ -4,7 +4,7 @@
 
 # graphcode — System Requirements Specification · SRS-graphcode
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 313 REQ. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 315 REQ. Deterministisch generiert.
 
 ## 1  Business Requirements (BRS)
 
@@ -6648,7 +6648,7 @@ Verification ◀ `TEST-umbau-ausloeser` (integration) · satisfy ◀ `FUNC-graph
 
 Der Socket, ueber den eine angedockte Sitzung jeden Werkzeugaufruf an den Besitzer des Stores weiterreicht, statt ein zweites Datenbank-Handle zu oeffnen; beide Seiten in host-shim.ts (startHostSocket, buildProxyRegistry). Endet der Besitzer, versucht die Sitzung genau einmal, selbst Besitzer zu werden, und arbeitet danach lokal weiter.
 
-io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-service-verb-aufruf` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
 
 ###### `REQ-docked-session-reelects-once` — Angedockte Sitzung versucht genau eine Neuwahl
 
@@ -8526,7 +8526,7 @@ Verification ◀ `TEST-roundtrip` (conformance) · satisfy ◀ `FUNC-decode` · 
 
 Der Socket, ueber den eine angedockte Sitzung jeden Werkzeugaufruf an den Besitzer des Stores weiterreicht, statt ein zweites Datenbank-Handle zu oeffnen; beide Seiten in host-shim.ts (startHostSocket, buildProxyRegistry). Endet der Besitzer, versucht die Sitzung genau einmal, selbst Besitzer zu werden, und arbeitet danach lokal weiter.
 
-io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-service-verb-aufruf` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
 
 ###### `REQ-docked-session-reelects-once` — Angedockte Sitzung versucht genau eine Neuwahl
 
@@ -8712,6 +8712,14 @@ Bindet die MCP-Tool-Registry headless an einen stdio-Transport; jeder Agent (Cla
 
 io ◀ `FLOW-cli-command` · `FLOW-harness-handle` · `FLOW-tool-registry` · io ▶ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-broadcast-hook` · `FLOW-gve-attach` · `FLOW-harness-request` · `FLOW-lifecycle-create` · `FLOW-own-kuzu-request-stdio` · `FLOW-proxy-build` · `FLOW-seed-request` · `FLOW-socket-start` · `FLOW-store-close` · `FLOW-store-open` · `FLOW-tool-surface` · allocate ▶ `MOD-surface`
 
+###### `REQ-mcp-liste-ohne-service-operationen` — MCP-Liste ohne Service-Operationen
+
+Die Werkzeugliste, die der MCP-Server einem Agenten nennt, darf graph_merge, graph_reseed, audit_trail und audit_stats nicht enthalten; ihre Handler bleiben im Register.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-agent-agnostic` (integration) · satisfy ◀ `FUNC-serve-stdio` · allocate ▶ `MOD-surface`
+
 ###### `REQ-stdio-fuehrt-im-repo-aus` — Stdio führt den Aufruf im Repo aus
 
 Wenn ein MCP-Client über stdio ein Werkzeug aufruft, führt serveStdio das Werkzeug auf dem Store des Repos aus, in dem der Host läuft, und schickt das Ergebnis als Antwort zurück.
@@ -8747,6 +8755,14 @@ Verification ◀ `TEST-cli-args` (integration) · satisfy ◀ `FUNC-cli-dispatch
 Bindet die MCP-Tool-Registry headless an einen stdio-Transport; jeder Agent (Claude Code oder OpenCode, BYOK) ist ein gleichwertiger Client. Beweist agent-agnostisch + headless. (CR-GC-124)
 
 io ◀ `FLOW-cli-command` · `FLOW-harness-handle` · `FLOW-tool-registry` · io ▶ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-broadcast-hook` · `FLOW-gve-attach` · `FLOW-harness-request` · `FLOW-lifecycle-create` · `FLOW-own-kuzu-request-stdio` · `FLOW-proxy-build` · `FLOW-seed-request` · `FLOW-socket-start` · `FLOW-store-close` · `FLOW-store-open` · `FLOW-tool-surface` · allocate ▶ `MOD-surface`
+
+###### `REQ-mcp-liste-ohne-service-operationen` — MCP-Liste ohne Service-Operationen
+
+Die Werkzeugliste, die der MCP-Server einem Agenten nennt, darf graph_merge, graph_reseed, audit_trail und audit_stats nicht enthalten; ihre Handler bleiben im Register.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-agent-agnostic` (integration) · satisfy ◀ `FUNC-serve-stdio` · allocate ▶ `MOD-surface`
 
 ###### `REQ-stdio-fuehrt-im-repo-aus` — Stdio führt den Aufruf im Repo aus
 
@@ -9106,7 +9122,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Der Socket, ueber den eine angedockte Sitzung jeden Werkzeugaufruf an den Besitzer des Stores weiterreicht, statt ein zweites Datenbank-Handle zu oeffnen; beide Seiten in host-shim.ts (startHostSocket, buildProxyRegistry). Endet der Besitzer, versucht die Sitzung genau einmal, selbst Besitzer zu werden, und arbeitet danach lokal weiter.
 
-io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-service-verb-aufruf` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
 
 ###### `REQ-docked-session-reelects-once` — Angedockte Sitzung versucht genau eine Neuwahl
 
@@ -9254,7 +9270,23 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-init-verb` (integration) · satisfy ◀ `FUNC-init-verb` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.9.3.5  `FUNC-sync-skills` — syncSkills
+###### 3.3.1.9.3.5  `FUNC-service-verbs` — Service-Verben
+
+> auch in: `FUNC-block-bedienung`
+
+Die Verben graphcode merge, reseed, audit-trail und audit-stats: jedes ruft den Handler seines Werkzeugs ueber den Host-Socket des laufenden Hosts und gibt das Ergebnis als JSON aus. Oeffnet keinen Store. Laeuft kein Host, endet das Verb mit einer Meldung. (CR-GC-1058)
+
+io ◀ `FLOW-cli-command` · io ▶ `FLOW-service-verb-aufruf` · allocate ▶ `MOD-surface`
+
+###### `REQ-service-verb-ruft-host` — Service-Verb ruft den Handler des laufenden Hosts
+
+Wenn der Auftraggeber graphcode merge, reseed, audit-trail oder audit-stats aufruft, muss das Verb den Handler des zugehoerigen Werkzeugs ueber den laufenden Host rufen und das Ergebnis als JSON auf stdout ausgeben; laeuft kein Host, muss es mit einer Meldung und Exit 1 enden.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-service-verbs` (integration) · satisfy ◀ `FUNC-service-verbs` · allocate ▶ `MOD-surface`
+
+###### 3.3.1.9.3.6  `FUNC-sync-skills` — syncSkills
 
 Gleicht die ausgelieferten se-Skills mit dem Repo ab: fehlende schreibt es, ältere überschreibt es nach Version, gleiche lässt es, Skills, die das Paket nicht mehr kennt, entfernt es; im Trockenlauf schreibt es nichts und berichtet nur. Beleg: src/surface/scaffold.ts, syncSkills.
 
@@ -9276,7 +9308,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-cli-scaffold` (integration) · satisfy ◀ `FUNC-sync-skills` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.9.3.6  `FUNC-upgrade` — executeUpgrade(opts)
+###### 3.3.1.9.3.7  `FUNC-upgrade` — executeUpgrade(opts)
 
 > auch in: `FUNC-block-bedienung`
 
@@ -9327,6 +9359,14 @@ Verification ◀ `TEST-cli-args` (integration) · satisfy ◀ `FUNC-cli-dispatch
 Bindet die MCP-Tool-Registry headless an einen stdio-Transport; jeder Agent (Claude Code oder OpenCode, BYOK) ist ein gleichwertiger Client. Beweist agent-agnostisch + headless. (CR-GC-124)
 
 io ◀ `FLOW-cli-command` · `FLOW-harness-handle` · `FLOW-tool-registry` · io ▶ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-broadcast-hook` · `FLOW-gve-attach` · `FLOW-harness-request` · `FLOW-lifecycle-create` · `FLOW-own-kuzu-request-stdio` · `FLOW-proxy-build` · `FLOW-seed-request` · `FLOW-socket-start` · `FLOW-store-close` · `FLOW-store-open` · `FLOW-tool-surface` · allocate ▶ `MOD-surface`
+
+###### `REQ-mcp-liste-ohne-service-operationen` — MCP-Liste ohne Service-Operationen
+
+Die Werkzeugliste, die der MCP-Server einem Agenten nennt, darf graph_merge, graph_reseed, audit_trail und audit_stats nicht enthalten; ihre Handler bleiben im Register.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-agent-agnostic` (integration) · satisfy ◀ `FUNC-serve-stdio` · allocate ▶ `MOD-surface`
 
 ###### `REQ-stdio-fuehrt-im-repo-aus` — Stdio führt den Aufruf im Repo aus
 
@@ -9698,7 +9738,7 @@ Verification ◀ `TEST-gve-supervision` (integration) · satisfy ◀ `FUNC-gve-s
 
 Der Socket, ueber den eine angedockte Sitzung jeden Werkzeugaufruf an den Besitzer des Stores weiterreicht, statt ein zweites Datenbank-Handle zu oeffnen; beide Seiten in host-shim.ts (startHostSocket, buildProxyRegistry). Endet der Besitzer, versucht die Sitzung genau einmal, selbst Besitzer zu werden, und arbeitet danach lokal weiter.
 
-io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-service-verb-aufruf` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
 
 ###### `REQ-docked-session-reelects-once` — Angedockte Sitzung versucht genau eine Neuwahl
 
@@ -10050,7 +10090,23 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-test-schlupf` (unit) · satisfy ◀ `FUNC-schlupf-aus-ci` · allocate ▶ `MOD-dev-scripts`
 
-###### 3.3.1.10.1.1.15  `FUNC-upgrade` — executeUpgrade(opts)
+###### 3.3.1.10.1.1.15  `FUNC-service-verbs` — Service-Verben
+
+> auch in: `FCHAIN-repo-lifecycle`
+
+Die Verben graphcode merge, reseed, audit-trail und audit-stats: jedes ruft den Handler seines Werkzeugs ueber den Host-Socket des laufenden Hosts und gibt das Ergebnis als JSON aus. Oeffnet keinen Store. Laeuft kein Host, endet das Verb mit einer Meldung. (CR-GC-1058)
+
+io ◀ `FLOW-cli-command` · io ▶ `FLOW-service-verb-aufruf` · allocate ▶ `MOD-surface`
+
+###### `REQ-service-verb-ruft-host` — Service-Verb ruft den Handler des laufenden Hosts
+
+Wenn der Auftraggeber graphcode merge, reseed, audit-trail oder audit-stats aufruft, muss das Verb den Handler des zugehoerigen Werkzeugs ueber den laufenden Host rufen und das Ergebnis als JSON auf stdout ausgeben; laeuft kein Host, muss es mit einer Meldung und Exit 1 enden.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-service-verbs` (integration) · satisfy ◀ `FUNC-service-verbs` · allocate ▶ `MOD-surface`
+
+###### 3.3.1.10.1.1.16  `FUNC-upgrade` — executeUpgrade(opts)
 
 > auch in: `FCHAIN-repo-lifecycle`
 
@@ -10074,7 +10130,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-upgrade` (integration) · satisfy ◀ `FUNC-upgrade` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.10.1.1.16  `FUNC-verify-lane-code` — npm run verify:code
+###### 3.3.1.10.1.1.17  `FUNC-verify-lane-code` — npm run verify:code
 
 > auch in: `FCHAIN-verify-lane`
 
@@ -10090,7 +10146,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-verify-code-plan` (integration) · satisfy ◀ `FUNC-verify-lane-code` · allocate ▶ `MOD-dev-scripts`
 
-###### 3.3.1.10.1.1.17  `FUNC-verify-lane-model` — npm run verify:model
+###### 3.3.1.10.1.1.18  `FUNC-verify-lane-model` — npm run verify:model
 
 > auch in: `FCHAIN-model-lane`
 
@@ -10106,7 +10162,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-verify-model-set` (unit) · satisfy ◀ `FUNC-verify-lane-model` · allocate ▶ `MOD-dev-scripts`
 
-###### 3.3.1.10.1.1.18  `FUNC-vertragstest-verb` — executeVertragstest
+###### 3.3.1.10.1.1.19  `FUNC-vertragstest-verb` — executeVertragstest
 
 > auch in: `FCHAIN-contract-test-generation`
 
@@ -10214,7 +10270,7 @@ Verification ◀ `TEST-host-shim` (integration) · satisfy ◀ `FUNC-host-proxy`
 
 Der Socket, ueber den eine angedockte Sitzung jeden Werkzeugaufruf an den Besitzer des Stores weiterreicht, statt ein zweites Datenbank-Handle zu oeffnen; beide Seiten in host-shim.ts (startHostSocket, buildProxyRegistry). Endet der Besitzer, versucht die Sitzung genau einmal, selbst Besitzer zu werden, und arbeitet danach lokal weiter.
 
-io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-dashboard-call` · `FLOW-generate-answer` · `FLOW-metrics-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-proxy-call` · `FLOW-readiness-report` · `FLOW-service-verb-aufruf` · `FLOW-socket-close` · `FLOW-socket-start` · io ▶ `FLOW-dashboard-answer` · `FLOW-dashboard-generate-call` · `FLOW-dashboard-metrics-call` · `FLOW-dashboard-readiness-call` · `FLOW-mutate-cmd-host-socket` · allocate ▶ `MOD-surface`
 
 ###### `REQ-docked-session-reelects-once` — Angedockte Sitzung versucht genau eine Neuwahl
 
@@ -10239,6 +10295,14 @@ Verification ◀ `TEST-host-shim` (integration) · satisfy ◀ `FUNC-host-socket
 Bindet die MCP-Tool-Registry headless an einen stdio-Transport; jeder Agent (Claude Code oder OpenCode, BYOK) ist ein gleichwertiger Client. Beweist agent-agnostisch + headless. (CR-GC-124)
 
 io ◀ `FLOW-cli-command` · `FLOW-harness-handle` · `FLOW-tool-registry` · io ▶ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-broadcast-hook` · `FLOW-gve-attach` · `FLOW-harness-request` · `FLOW-lifecycle-create` · `FLOW-own-kuzu-request-stdio` · `FLOW-proxy-build` · `FLOW-seed-request` · `FLOW-socket-start` · `FLOW-store-close` · `FLOW-store-open` · `FLOW-tool-surface` · allocate ▶ `MOD-surface`
+
+###### `REQ-mcp-liste-ohne-service-operationen` — MCP-Liste ohne Service-Operationen
+
+Die Werkzeugliste, die der MCP-Server einem Agenten nennt, darf graph_merge, graph_reseed, audit_trail und audit_stats nicht enthalten; ihre Handler bleiben im Register.
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-agent-agnostic` (integration) · satisfy ◀ `FUNC-serve-stdio` · allocate ▶ `MOD-surface`
 
 ###### `REQ-stdio-fuehrt-im-repo-aus` — Stdio führt den Aufruf im Repo aus
 
@@ -13112,7 +13176,7 @@ io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEM
 
 Das aufgeloeste Kommando, das der Einsprung an den zustaendigen Handler weitergibt: mcp / host / run / import-code / rewind / init / update / remove / skills sync.
 
-io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-cli-command`
+io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-cli-command`
 
 ###### 3.3.4.1.56  `FLOW-cli-invocation` — CLI-Aufruf (Rohform)
 
@@ -14092,427 +14156,433 @@ Die betroffenen TEST-Knoten, die impactedTests an den Aufrufer zurueckgibt. Bele
 
 io ◀ `FUNC-select-tests` · io ▶ `FUNC-plan-code-lane` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-impacted-tests`
 
-###### 3.3.4.1.219  `FLOW-session-end` — Sitzungsende
+###### 3.3.4.1.219  `FLOW-service-verb-aufruf` — Werkzeugaufruf eines Service-Verbs
+
+Der Werkzeugaufruf eines Service-Verbs an den Host-Socket: Werkzeugname und Eingabe als eine JSON-Zeile. Beleg: src/surface/service-verbs.ts, executeServiceVerb ruft callHost. (CR-GC-1058)
+
+io ◀ `FUNC-service-verbs` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-shim-request`
+
+###### 3.3.4.1.220  `FLOW-session-end` — Sitzungsende
 
 Das Ende der Sitzung: der stdio-Client schliesst, ein Signal kommt oder der Store-Lock geht verloren. Der Grund ist ein Wert aus SCHEMA-sitzungsende. Beleg: src/surface/session-lifecycle.ts, installTriggers und end. (CR-GC-989)
 
 io ◀ `ACTOR-auftraggeber` · io ▶ `FUNC-session-shutdown` · schema ▶ `SCHEMA-sitzungsende`
 
-###### 3.3.4.1.220  `FLOW-session-entry` — Sitzungseintrag
+###### 3.3.4.1.221  `FLOW-session-entry` — Sitzungseintrag
 
 Der Eintrag, den eine Sitzung beim Anhaengen unter .graphcode/sessions fuer sich selbst schreibt: PID, Rechner, Startzeit.
 
 io ◀ `FUNC-gve-supervise` · io ▶ `FUNC-gve-sessions` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.221  `FLOW-session-registry` — Sitzungsregister
+###### 3.3.4.1.222  `FLOW-session-registry` — Sitzungsregister
 
 Die noch lebenden Sitzungen eines Repos: aus den Eintraegen unter .graphcode/sessions gefiltert, tote PIDs entfernt. Darauf entscheidet das Anhaengen, ob noch ein Viewer gebraucht wird.
 
 io ◀ `FUNC-gve-sessions` · io ▶ `FUNC-gve-supervise` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.222  `FLOW-skill-request` — Skill-Aufruf
+###### 3.3.4.1.223  `FLOW-skill-request` — Skill-Aufruf
 
 Aufruf eines Skills durch den Menschen: Absicht, Zielausschnitt, Optionen. Autoren- und Berichts-Skills nehmen denselben Auftrag entgegen.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-author-actor` · `FUNC-author-req` · `FUNC-author-uc` · `FUNC-close-violations` · `FUNC-import-code` · `FUNC-import-doc` · `FUNC-se-bau` · `FUNC-se-cdr` · `FUNC-se-conops` · `FUNC-se-constraints` · `FUNC-se-fmea` · `FUNC-se-generate` · `FUNC-se-help` · `FUNC-se-irr` · `FUNC-se-laufzeit` · `FUNC-se-modulebene` · `FUNC-se-optimize` · `FUNC-se-plan` · `FUNC-se-retro` · `FUNC-se-review` · `FUNC-se-status` · `FUNC-se-top-level` · `FUNC-se-trade` · `FUNC-se-umbau` · `FUNC-se-vorbereitung` · `FUNC-test` · `FUNC-test-ui` · schema ▶ `SCHEMA-auftragstext`
 
-###### 3.3.4.1.223  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
+###### 3.3.4.1.224  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
 
 Der Bericht des Skill-Abgleichs an den Einsprung: Pfad der Repo-Wurzel und die Listen added, updated, unchanged, removed. Verbindung FUNC-sync-skills zu FUNC-cli-dispatch. Beleg: src/cli.ts, syncSkills(process.cwd()).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.224  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
+###### 3.3.4.1.225  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
 
 Der Bericht des Trockenlaufs von syncSkills an upgrade: added und removed werden zu missingSkills und staleSkills. Verbindung FUNC-sync-skills zu FUNC-upgrade. Beleg: src/surface/upgrade.ts, syncImpl(repoRoot, { dry: true }).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-upgrade` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.225  `FLOW-snapshot-request` — Messanfrage (generationStep)
+###### 3.3.4.1.226  `FLOW-snapshot-request` — Messanfrage (generationStep)
 
 Graph und Metrikpolitik, die generationStep an takeSteeringSnapshot gibt. Beleg: src/loop/generate.ts.
 
 io ◀ `FUNC-generation-step` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.226  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
+###### 3.3.4.1.227  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
 
 Graph und Metrikpolitik, die graph_mutate im Probelauf vor und nach dem Zug an takeSteeringSnapshot gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.227  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
+###### 3.3.4.1.228  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
 
 Graph und Metrikpolitik, die graph_readiness an takeSteeringSnapshot gibt. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.228  `FLOW-socket-close` — Host-Socket schliessen
+###### 3.3.4.1.229  `FLOW-socket-close` — Host-Socket schliessen
 
 Der Auftrag beim Sitzungsende, den Host-Socket zu schliessen und die Socket-Datei zu entfernen. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.229  `FLOW-socket-start` — Host-Socket starten
+###### 3.3.4.1.230  `FLOW-socket-start` — Host-Socket starten
 
 Die Werkzeug-Registry, mit der bootHost den Host-Socket startet. Beleg: src/surface/mcp-server.ts, bootHost.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.230  `FLOW-sse-frame` — SSE-Frame (versioniert)
+###### 3.3.4.1.231  `FLOW-sse-frame` — SSE-Frame (versioniert)
 
 Das Live-Update-Event auf der Leitung zum Viewer: broadcast vergibt die fortlaufende id, damit ein Viewer per Last-Event-ID wieder aufsetzen kann. Inhalt wie FLOW-live-event, plus Version. (CR-GC-501) BENANNTE OFFENE DIFFERENZ: graph-view-edit abonniert /events heute nicht, es beobachtet die Snapshot-Datei; das Abo ist Ziel von CR-GC-809. (CR-GC-822)
 
 io ◀ `FUNC-broadcast-diff` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.231  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
+###### 3.3.4.1.232  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
 
 Blockierende Fehler vorher und nachher plus Score-Delta je Dimension. Das erste Sachkriterium der Kandidaten-Rangfolge.
 
 io ◀ `FUNC-compute-steering-delta` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-steering-delta`
 
-###### 3.3.4.1.232  `FLOW-steering-pair` — Snapshot-Paar
+###### 3.3.4.1.233  `FLOW-steering-pair` — Snapshot-Paar
 
 Die zwei Steuerungs-Snapshots vor und nach dem Probelauf, die graph_mutate an computeSteeringDelta gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-compute-steering-delta` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.233  `FLOW-steering-snapshot` — Steering-Snapshot
+###### 3.3.4.1.234  `FLOW-steering-snapshot` — Steering-Snapshot
 
 Das Ergebnis der EINEN Messung: gemappter Graph, voller Regelstrom, blockierende Fehler, Readiness-Report. Alles Weitere ist Projektion davon.
 
 io ◀ `FUNC-take-steering-snapshot` · io ▶ `FUNC-generation-step` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.234  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
+###### 3.3.4.1.235  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
 
 Der Aufruf von graph_generate durch die Ablaufsteuerung: Intention, defer, task, peek.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-generate-tool` · schema ▶ `SCHEMA-generate-input`
 
-###### 3.3.4.1.235  `FLOW-store-build` — Store und Lock anlegen
+###### 3.3.4.1.236  `FLOW-store-build` — Store und Lock anlegen
 
 Store und Lock, die die Harness-Fabrik beim Bau des Harness anlegt. Beleg: src/kernel/harness.ts, GraphCodeHarness legt GraphStore und StoreLock an. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-claim-store-lock` · `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.236  `FLOW-store-close` — Store schliessen
+###### 3.3.4.1.237  `FLOW-store-close` — Store schliessen
 
 Das Schliessen des Stores am Sitzungsende: serveStdio ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.237  `FLOW-store-close-cli` — Store schliessen (CLI)
+###### 3.3.4.1.238  `FLOW-store-close-cli` — Store schliessen (CLI)
 
 Das Schliessen des Stores beim CLI-Abschluss: shutdown ruft harness.close, das GraphStore.close ruft. Beleg: src/cli.ts. (CR-GC-849)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.238  `FLOW-store-close-render` — Store schliessen (render)
+###### 3.3.4.1.239  `FLOW-store-close-render` — Store schliessen (render)
 
 Das Schliessen des Stores am Ende von graphcode render: harness.close ruft GraphStore.close. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.239  `FLOW-store-close-rewind` — Store schliessen (rewind)
+###### 3.3.4.1.240  `FLOW-store-close-rewind` — Store schliessen (rewind)
 
 Das Schliessen des Stores am Ende von rewind: executeRewind ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/rewind.ts. (CR-GC-849)
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.240  `FLOW-store-load` — Geladener Graph
+###### 3.3.4.1.241  `FLOW-store-load` — Geladener Graph
 
 Der aus Kuzu geladene Graph, den open() beim Oeffnen von load() bekommt. Beleg: src/kernel/graph-store.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.241  `FLOW-store-open` — Store oeffnen (serveStdio)
+###### 3.3.4.1.242  `FLOW-store-open` — Store oeffnen (serveStdio)
 
 Der Aufruf harness.initialize, der den Store oeffnet; serveStdio wartet darauf, er ist die Store-Wahl (CR-GC-218). Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.242  `FLOW-store-open-import-code` — Store oeffnen (import-code)
+###### 3.3.4.1.243  `FLOW-store-open-import-code` — Store oeffnen (import-code)
 
 Der Aufruf harness.initialize aus import-code. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.243  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
+###### 3.3.4.1.244  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
 
 Der Aufruf harness.initialize aus ownKuzu. Beleg: src/kernel/own-kuzu.ts.
 
 io ◀ `FUNC-own-kuzu-host` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.244  `FLOW-store-open-render` — Store oeffnen (render)
+###### 3.3.4.1.245  `FLOW-store-open-render` — Store oeffnen (render)
 
 Der Aufruf harness.initialize aus graphcode render. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.245  `FLOW-store-open-rewind` — Store oeffnen (rewind)
+###### 3.3.4.1.246  `FLOW-store-open-rewind` — Store oeffnen (rewind)
 
 Der Aufruf harness.initialize aus rewind. Beleg: src/surface/rewind.ts.
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.246  `FLOW-store-ownership` — Store-Besitzanspruch
+###### 3.3.4.1.247  `FLOW-store-ownership` — Store-Besitzanspruch
 
 Der zugesprochene Store-Besitz an GraphStore.open; ohne ihn wirft open StoreOwnershipError (Wahl verloren).
 
 io ◀ `FUNC-claim-store-lock` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.247  `FLOW-store-query` — Store-Abfrage
+###### 3.3.4.1.248  `FLOW-store-query` — Store-Abfrage
 
 Die Antwort des Kuzu-Adapters auf eine Leseanfrage: Teilgraph, Elementliste oder ganzer Graph aus dem persistierten Store. Die Lesewege des Harness fragen den Adapter direkt, nicht ueber GraphStore. Uebergabe: createHarness gibt denselben Adapter an GraphStore und an den Harness. (CR-GC-843)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-graph-expand` · `FUNC-graph-impact` · `FUNC-list-elements` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.248  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
+###### 3.3.4.1.249  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
 
 Der GraphStore meldet beim Start, dass er den Store nach einem Schemawechsel aus der SSOT neu befuellt hat; was vorher nur im Store stand und nicht exportiert war, ist fort. Beleg: src/kernel/graph-store.ts, open schreibt formatStoreRebuildNotice auf stderr (CR-GC-831).
 
 io ◀ `FUNC-open-store` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-store-rebuild-notice`
 
-###### 3.3.4.1.249  `FLOW-suggest-answer` — Antwort graph_suggest
+###### 3.3.4.1.250  `FLOW-suggest-answer` — Antwort graph_suggest
 
 Die Antwort von graph_suggest an die Ablaufsteuerung: die gerankten Kandidaten mit Urteil und Bericht je Probelauf. Beleg: src/loop/suggest.ts.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-suggest-answer`
 
-###### 3.3.4.1.250  `FLOW-suggest-call` — Aufruf graph_suggest
+###### 3.3.4.1.251  `FLOW-suggest-call` — Aufruf graph_suggest
 
 Der Aufruf von graph_suggest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/loop/suggest.ts. (CR-GC-1016)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-suggest` · schema ▶ `SCHEMA-suggest-input`
 
-###### 3.3.4.1.251  `FLOW-target-profile` — Zielprofil
+###### 3.3.4.1.252  `FLOW-target-profile` — Zielprofil
 
 Das geladene und gepruefte Profil: die 3-7 Themen der Intention. Erzeugt von target-profile-load aus der Rohform. (CR-GC-861: ohne Gewichte und Zielkonflikte)
 
 io ◀ `FUNC-target-profile-load` · io ▶ `FUNC-graph-generate-tool` · `FUNC-graph-readiness` · `FUNC-vorschlag` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.252  `FLOW-target-profile-file` — Zielprofil (Rohform)
+###### 3.3.4.1.253  `FLOW-target-profile-file` — Zielprofil (Rohform)
 
 Die Profildatei, wie der Skill se:target-profile oder ein Hand-Edit sie nach .graphcode/target-profile.json schreibt: ungeprueft, die Themen der Intention.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-target-profile-load` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.253  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
+###### 3.3.4.1.254  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
 
 Die Aenderungsmenge und Tiefe, mit denen graph_tests harness.testImpact ruft. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.254  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
+###### 3.3.4.1.255  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
 
 Die Aenderungsmenge, mit der graph_test_ingest harness.testImpact ruft. Beleg: src/projections/testreport.ts.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.255  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
+###### 3.3.4.1.256  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
 
 Die Antwort von graph_test_ingest: zugeordnete Ergebnisse, zurueckgenommene Ergebnisse, Knoten ohne Lauf.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-aenderung-melden` · `FUNC-agent-loop` · schema ▶ `SCHEMA-test-ingest-answer`
 
-###### 3.3.4.1.256  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
+###### 3.3.4.1.257  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
 
 Der Aufruf von graph_test_ingest ueber MCP-stdio mit Bericht und Changeset der Aenderung.
 
 io ◀ `FUNC-aenderung-melden` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.257  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
+###### 3.3.4.1.258  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
 
 Der Aufruf von graph_test_ingest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/testreport.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.258  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
+###### 3.3.4.1.259  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
 
 Der vitest-Bericht der Code-Spur mit der Aenderungsmenge, den verify:code ueber graph_test_ingest zurueckmeldet (meldeZurueck).
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-aenderung-melden` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.259  `FLOW-test-selection` — Selektive Testauswahl
+###### 3.3.4.1.260  `FLOW-test-selection` — Selektive Testauswahl
 
 Das minimale selektive Laufkommando mit den aufgeloesten TESTs, den Coverage-Zahlen und dem, was unaufloesbar blieb.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-test-selection`
 
-###### 3.3.4.1.260  `FLOW-tests-call` — Aufruf graph_tests
+###### 3.3.4.1.261  `FLOW-tests-call` — Aufruf graph_tests
 
 Der Aufruf von graph_tests durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-deduce-tests` · schema ▶ `SCHEMA-tests-input`
 
-###### 3.3.4.1.261  `FLOW-tool-context` — Werkzeug-Kontext
+###### 3.3.4.1.262  `FLOW-tool-context` — Werkzeug-Kontext
 
 Der je Prozess einmal gepraegte Kontext, den jeder Werkzeugaufruf liest: Graphversion, Sitzungskennung, Aufrufer, Repo-Wurzel.
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-tool-context`
 
-###### 3.3.4.1.262  `FLOW-tool-registry` — Werkzeug-Register
+###### 3.3.4.1.263  `FLOW-tool-registry` — Werkzeug-Register
 
 Das gebundene Werkzeugregister, das der Server ueber stdio anbietet: je Werkzeug Name, Eingabeschema und Handler.
 
 io ◀ `FUNC-bind-tools` · io ▶ `FUNC-serve-stdio` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.263  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
+###### 3.3.4.1.264  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
 
 Die gebundenen Werkzeuge, wie der Agent sie ueber stdio sieht und ruft. Beleg: src/surface/mcp-server.ts, serveStdio verbindet den Server mit dem stdio-Transport. (CR-GC-768)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.264  `FLOW-trajectory` — Trajectory/Outcome
+###### 3.3.4.1.265  `FLOW-trajectory` — Trajectory/Outcome
 
 append-only Lern-Emission.
 
 io ◀ `FUNC-emit-trajectory` · io ▶ `ACTOR-learning-engine` · schema ▶ `SCHEMA-trajectory`
 
-###### 3.3.4.1.265  `FLOW-trajectory-entry` — Trajektorie-Eintrag
+###### 3.3.4.1.266  `FLOW-trajectory-entry` — Trajektorie-Eintrag
 
 Der Audit-Eintrag, den recordAudit direkt an materializeTrajectory gibt; recordAudit wartet auf die Projektion. Beleg: src/surface/tool-context.ts. (CR-GC-849)
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-emit-trajectory` · schema ▶ `SCHEMA-audit-record`
 
-###### 3.3.4.1.266  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
+###### 3.3.4.1.267  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
 
 Repo und Ziel, mit denen der CLI-Dispatch das Verb typbindung ruft. Beleg: src/cli.ts, case typbindung. (CR-GC-1027)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-optionen`
 
-###### 3.3.4.1.267  `FLOW-typbindung-bericht` — Typbindung-Bericht
+###### 3.3.4.1.268  `FLOW-typbindung-bericht` — Typbindung-Bericht
 
 Bindungsdatei und Befunde, die das Verb an den CLI-Dispatch zurueckgibt. Beleg: src/surface/typbindung-verb.ts, executeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.268  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
+###### 3.3.4.1.269  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
 
 Snapshot als Graph, Aufrufe, Abstaende, Quelltexte und Altlast, die das Verb typbindung an den Erzeuger gibt. Beleg: src/surface/typbindung-verb.ts, erzeugeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-erzeuge-typbindung` · schema ▶ `SCHEMA-typbindung-eingabe`
 
-###### 3.3.4.1.269  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
+###### 3.3.4.1.270  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
 
 Bindungsdatei und Befunde, die der Erzeuger an das Verb zurueckgibt. Beleg: src/projections/typbindung.ts, typbindungen. (CR-GC-1027)
 
 io ◀ `FUNC-erzeuge-typbindung` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.270  `FLOW-update-hook` — Update-Hook anlegen
+###### 3.3.4.1.271  `FLOW-update-hook` — Update-Hook anlegen
 
 Der Update-Hook, den die Harness-Fabrik beim Bau registriert (registerEmitters ruft makeUpdateEventHook). Beleg: src/surface/create-harness.ts. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-emit-update-event` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.271  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
+###### 3.3.4.1.272  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
 
 Die Befunde eines alten Stands, die die Verlaufsrechnung an die Marken-Rechnung gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-compute-readiness` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.272  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
+###### 3.3.4.1.273  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an die Konformanz-Erhebung gibt; ohne Repo-Wurzel laufen die RC-Regeln nicht.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-check-code-conformance` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.273  `FLOW-verlauf-report` — Verlauf-Bericht
+###### 3.3.4.1.274  `FLOW-verlauf-report` — Verlauf-Bericht
 
 Die Reihe der Staende mit Marken, Befunden je Stufe, Steuerwert, Tests und Ketten, die graph_readiness bei verlauf antwortet.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-verlauf`
 
-###### 3.3.4.1.274  `FLOW-verlauf-request` — Verlauf-Anfrage
+###### 3.3.4.1.275  `FLOW-verlauf-request` — Verlauf-Anfrage
 
 Die Zahl der juengsten Staende, die graph_readiness an die Verlaufsrechnung gibt.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-stand-verlauf` · schema ▶ `SCHEMA-verlauf-request`
 
-###### 3.3.4.1.275  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
+###### 3.3.4.1.276  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an den Steuerungs-Snapshot gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.276  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
+###### 3.3.4.1.277  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
 
 Der Bericht je SCHEMA (Faelle und verworfene Faelle oder Fehler) vom Erzeuger an das Verb
 
 io ◀ `FUNC-erzeuge-vertragstests` · io ▶ `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-vertragstest-bericht`
 
-###### 3.3.4.1.277  `FLOW-vertragstest-satz` — Vertragstest-Satz
+###### 3.3.4.1.278  `FLOW-vertragstest-satz` — Vertragstest-Satz
 
 Die SCHEMA mit ihrem Zod-Symbol, im Repo oder im Paket, vom Verb an den Erzeuger
 
 io ◀ `FUNC-vertragstest-verb` · io ▶ `FUNC-erzeuge-vertragstests` · schema ▶ `SCHEMA-vertragstest-satz`
 
-###### 3.3.4.1.278  `FLOW-viewer-start` — Viewer starten
+###### 3.3.4.1.279  `FLOW-viewer-start` — Viewer starten
 
 Der Start des Viewer-Prozesses durch attachGve: spawn des Viewers mit --repo und dem Pfad der Repo-Wurzel, wenn die erste Sitzung des Repos ihn anhaengt. Das Beenden steht in FLOW-viewer-stop. Beleg: src/surface/gve.ts, ensureViewer und spawnViewer. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-repo-pfad`
 
-###### 3.3.4.1.279  `FLOW-viewer-stop` — Viewer beenden
+###### 3.3.4.1.280  `FLOW-viewer-stop` — Viewer beenden
 
 Das Beenden des Viewer-Prozesses durch attachGve: SIGTERM an die Prozessgruppe, wenn die letzte Sitzung des Repos sich abmeldet. Der Aufruf traegt keine Daten. Beleg: src/surface/gve.ts, stopViewerIfLastSession und killProcessGroup. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-aufruf-ohne-daten`
 
-###### 3.3.4.1.280  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
+###### 3.3.4.1.281  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
 
 Der beendete vitest-Lauf der Spur verify:code: Exit-Status, Signal und der JSON-Bericht, falls vitest ihn schrieb.
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.281  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
+###### 3.3.4.1.282  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
 
 Der beendete CI-Lauf: Ergebnis success oder failure und die zwei JSON-Berichte der Haelften, zusammengelegt. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.282  `FLOW-vorschlag` — Vorschlag an den Nutzer
+###### 3.3.4.1.283  `FLOW-vorschlag` — Vorschlag an den Nutzer
 
 Der eine Satz an den Nutzer, als Feld vorschlag in der Antwort auf eine angewandte Aenderung. Beleg: src/surface/write.ts, graph_mutate haengt vorschlagNachAnwendung an das Ergebnis; den Nutzer erreicht er mit FLOW-mutate-answer. (CR-GC-770, CR-GC-823)
 
 io ◀ `FUNC-vorschlag` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.283  `FLOW-work-set` — Arbeitsmenge der Sitzung
+###### 3.3.4.1.284  `FLOW-work-set` — Arbeitsmenge der Sitzung
 
 Die Arbeitsmenge der Sitzung, die graph_readiness beim Werkzeug-Kontext abfragt, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849)
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-work-set`
 
-###### 3.3.4.1.284  `FLOW-write-slot` — Schreibzug einreihen
+###### 3.3.4.1.285  `FLOW-write-slot` — Schreibzug einreihen
 
 Der Schreibzug, den graph_suggest beim Anwenden in die Schreibreihenfolge des Werkzeug-Kontexts stellt (serializeToolWrite). Beleg: src/loop/suggest.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.285  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
+###### 3.3.4.1.286  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_mutate an mitBericht gibt. Beleg: src/surface/write.ts, graph_mutate.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.286  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
+###### 3.3.4.1.287  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_suggest je Kandidat an mitBericht gibt. Beleg: src/loop/suggest.ts, graph_suggest.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.287  `FLOW-zug-bericht` — Bericht zum Zug
+###### 3.3.4.1.288  `FLOW-zug-bericht` — Bericht zum Zug
 
 Die Berichte zum Zug, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate fuer seine Antwort an den Agenten, graph_suggest fuer seine Rangfolge. (CR-GC-778)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-zug-bericht`
 
-###### 3.3.4.1.288  `FLOW-zug-bericht-fehlt` — Bericht fehlt
+###### 3.3.4.1.289  `FLOW-zug-bericht-fehlt` — Bericht fehlt
 
 Der Fehlerfall statt der Berichte, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate und graph_suggest. Beleg: src/kernel/measure/zug-bericht.ts, zugBericht. (CR-GC-1055)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-bericht-fehlt`
 
-###### 3.3.4.1.289  `FLOW-zug-staende` — Stand davor und danach
+###### 3.3.4.1.290  `FLOW-zug-staende` — Stand davor und danach
 
 Der Stand vor und nach einem angenommenen Zug, wie das Gate ihn neben seinem Urteil an das aufrufende Werkzeug zurueckgibt (mutateWithStates). Ein geblockter Zug hat kein Paar. (CR-GC-778)
 
@@ -14588,7 +14658,7 @@ schema ◀ `FLOW-chain-metrics`
 
 ###### 3.3.4.2.12  `SCHEMA-cli-command` — CliCommand
 
-Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, render, rewind, upgrade, skills, vertragstest. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984)
+Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, render, rewind, upgrade, skills, vertragstest, typbindung, merge, reseed, audit-trail, audit-stats. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984, CR-GC-1058)
 
 schema ◀ `FLOW-cli-command` · `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render`
 
@@ -14984,7 +15054,7 @@ schema ◀ `FLOW-session-entry` · `FLOW-session-registry`
 
 Ein weitergeleiteter Werkzeugaufruf auf dem Host-Socket: id, Werkzeugname und Eingabe, eine JSON-Zeile je Aufruf. ShimRequestSchema aus graphcode-client, deshalb external. Der Host parst jede Zeile. (CR-GC-1020)
 
-schema ◀ `FLOW-dashboard-call` · `FLOW-proxy-call`
+schema ◀ `FLOW-dashboard-call` · `FLOW-proxy-call` · `FLOW-service-verb-aufruf`
 
 ###### 3.3.4.2.79  `SCHEMA-sitzungsende` — Sitzungsende
 
@@ -15452,7 +15522,7 @@ Verification ◀ `TEST-realref-materialize` (integration) · `TEST-testref-mater
 
 Adapter ohne eigene Logik: MCP-stdio-Registry, CLI-Verben und Distribution, Host-Socket zum Store-Besitzer, read-only SSE-Bruecke an den Live-Viewer. Uebersetzt Protokoll in kernel-Aufrufe, mehr nicht. (CR-GC-446)
 
-allocate ◀ `FUNC-audit-stats` · `FUNC-audit-trail` · `FUNC-bind-tools` · `FUNC-broadcast-diff` · `FUNC-cli-dispatch` · `FUNC-collect-status` · `FUNC-create-harness` · `FUNC-emit-update-event` · `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-reseed-tool` · `FUNC-gve-sessions` · `FUNC-gve-supervise` · `FUNC-harness-cli` · `FUNC-health-endpoint` · `FUNC-host-proxy` · `FUNC-host-socket` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-read-tools` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-session-shutdown` · `FUNC-sync-skills` · `FUNC-tool-context` · `FUNC-typbindung-verb` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · satisfy ▶ `REQ-agent-agnostic` · `REQ-buildable-standalone` · `REQ-cache-layering` · `REQ-dashboard-readonly` · `REQ-graph-context-replaces-reading` · `REQ-install-idempotent` · `REQ-live-event-in-contracts` · `REQ-readonly-bridge` · `REQ-self-contained-dist` · `REQ-single-transport` · `REQ-versioned-cache`
+allocate ◀ `FUNC-audit-stats` · `FUNC-audit-trail` · `FUNC-bind-tools` · `FUNC-broadcast-diff` · `FUNC-cli-dispatch` · `FUNC-collect-status` · `FUNC-create-harness` · `FUNC-emit-update-event` · `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-reseed-tool` · `FUNC-gve-sessions` · `FUNC-gve-supervise` · `FUNC-harness-cli` · `FUNC-health-endpoint` · `FUNC-host-proxy` · `FUNC-host-socket` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-read-tools` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-session-shutdown` · `FUNC-sync-skills` · `FUNC-tool-context` · `FUNC-typbindung-verb` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · satisfy ▶ `REQ-agent-agnostic` · `REQ-buildable-standalone` · `REQ-cache-layering` · `REQ-dashboard-readonly` · `REQ-graph-context-replaces-reading` · `REQ-install-idempotent` · `REQ-live-event-in-contracts` · `REQ-readonly-bridge` · `REQ-self-contained-dist` · `REQ-single-transport` · `REQ-versioned-cache`
 
 ###### `REQ-agent-agnostic` — Agent-agnostische MCP-Surface
 
@@ -15662,7 +15732,7 @@ verify ▶ `REQ-advisory-roundtrip-latency` · testRefs: `tests/perf.advisory-ro
 
 Dieselbe MCP-Registry wird von zwei Clients (Claude Code und OpenCode headless BYOK) ueber stdio identisch bedient; gleiche Tools, gleiche Gate-Semantik. (REQ-agent-agnostic)
 
-verify ▶ `REQ-agent-agnostic` · testRefs: `tests/mcp.agent-agnostic.test.ts`
+verify ▶ `REQ-agent-agnostic` · `REQ-mcp-liste-ohne-service-operationen` · testRefs: `tests/mcp.agent-agnostic.test.ts`
 
 #### 3.4.4  `TEST-agent-loop-executes-skill` — Ablaufsteuerung fuehrt Anleitung aus (Messlauf)
 
@@ -16480,1057 +16550,1063 @@ Abnahme der Datei tests/test-selection.audit.test.ts: die Kantensemantik der Aus
 
 verify ▶ `REQ-graph-tests-operational` · `REQ-impact-based-testing` · `REQ-selective-code-lane` · `REQ-testspur-passt-zum-diff` · `SCHEMA-code-lane-plan` · `SCHEMA-impacted-tests` · `SCHEMA-test-selection` · testRefs: `tests/test-selection.audit.test.ts`
 
-#### 3.4.140  `TEST-session-lifecycle` — Host stirbt mit seiner Sitzung
+#### 3.4.140  `TEST-service-verbs` — Service-Verben gegen echten Host
+
+Jedes der vier Verben liefert gegen einen echten Host mit Store auf Platte das Ergebnis seines Werkzeugs; merge hinterlaesst den Audit-Eintrag; kein JSON, Schemafehler und fehlender Host enden mit Meldung und Exit 1; der gebaute Einstieg dist/cli.js verhaelt sich gleich. (CR-GC-1058)
+
+verify ▶ `REQ-service-verb-ruft-host` · testRefs: `tests/service-verbs.test.ts`
+
+#### 3.4.141  `TEST-session-lifecycle` — Host stirbt mit seiner Sitzung
 
 Abnahme der Datei tests/session-lifecycle.test.ts: der Abbau laeuft in umgekehrter Reihenfolge mit dem Store-Lock zuletzt und laeuft nach einem Fehlschlag weiter. Ohne diese Eigenschaften kehrt der Zombie-Host zurueck.
 
 verify ▶ `REQ-host-abbau-3s` · `REQ-host-end-visible` · `REQ-session-leaves-nothing-behind` · `REQ-single-kuzu-owner` · testRefs: `tests/session-lifecycle.test.ts`
 
-#### 3.4.141  `TEST-shared-views-no-fork` — Shared-Views-No-Fork-Test
+#### 3.4.142  `TEST-shared-views-no-fork` — Shared-Views-No-Fork-Test
 
 Die View-Berechnung liegt in @sigloch/graph-api-core; kein lokaler BQ-Regel-Fork (aimpro/src/contracts/se) mehr referenziert. (REQ-shared-views-no-fork)
 
 verify ▶ `REQ-shared-views-no-fork` · testRefs: `tests/views.no-fork.test.ts`
 
-#### 3.4.142  `TEST-single-measurement-path` — Messpfad-Konsistenz ueber drei Oberflaechen
+#### 3.4.143  `TEST-single-measurement-path` — Messpfad-Konsistenz ueber drei Oberflaechen
 
 Fixture mit attributgetragenen Bindungen; assertiert identische Violations und Scores ueber alle drei Oberflaechen und faellt rot, sobald eine auf das flache Export-Encoding zurueckfaellt.
 
 verify ▶ `REQ-risk-stale-measurement` · `REQ-single-measurement-path` · `REQ-steering-post` · `REQ-steering-pre` · testRefs: `tests/steering.measurement-path.test.ts`
 
-#### 3.4.143  `TEST-single-write-door` — Die eine Tuer, in einem Nachweis
+#### 3.4.144  `TEST-single-write-door` — Die eine Tuer, in einem Nachweis
 
 Drei Assertionen in Folge: legale Mutation landet, illegale laesst den deterministischen Export identisch, Direktschreib-Versuch wird mit Exit-Code und Meldung abgewiesen.
 
 verify ▶ `REQ-gate-only-writes` · `REQ-single-write-door` · testRefs: `tests/gate.single-door.test.ts`
 
-#### 3.4.144  `TEST-sitzung-kpi` — Kennzahlen je Sitzung
+#### 3.4.145  `TEST-sitzung-kpi` — Kennzahlen je Sitzung
 
 Kennzahlen je Sitzung an einem von Hand gebauten Protokoll (Zuege je message.id, Subagenten ausgenommen) und die Hausregeln dazu in der GRAPHCODE.md-Vorlage.
 
 verify ▶ `REQ-graphcode-md-einstieg` · `REQ-graphcode-md-testauswahl` · `REQ-graphcode-md-zuege` · `REQ-modell-befragen` · `REQ-retro-misst-einstieg` · `REQ-retro-misst-modellfragen` · `REQ-retro-misst-zuege` · `REQ-sitzung-einstieg` · `REQ-zuege-sparen` · testRefs: `tests/sitzung-kpi.test.ts`
 
-#### 3.4.145  `TEST-skill-authors-through-gate` — Autoren-Skill nennt das Gate und keinen Seitenweg
+#### 3.4.146  `TEST-skill-authors-through-gate` — Autoren-Skill nennt das Gate und keinen Seitenweg
 
 Fuer jede FUNC der Kette FCHAIN-skill-authoring: die per realRef gebundene Command-Datei nennt ein Schreibwerkzeug der LIVE-Registry und weist keinen direkten Schreibzugriff auf docs/graph an. Die Atomizitaet eines abgelehnten Batches deckt harness.gate.test.ts ab, nicht dieser Test.
 
 verify ▶ `REQ-skill-authors-through-gate` · testRefs: `tests/skill-authoring-gate.test.ts`
 
-#### 3.4.146  `TEST-skill-bau` — se-bau Skilltext
+#### 3.4.147  `TEST-skill-bau` — se-bau Skilltext
 
 Liest se-bau.md und prueft beide Rollen, die acht Punkte des Umsetzers, die Pflichten des Koordinators, die Werteklassen und den Weg ohne Mensch.
 
 verify ▶ `REQ-bau-nimmt-nichts-an` · `REQ-bau-vertragstest-erzeugen` · testRefs: `tests/skill-bau.test.ts`
 
-#### 3.4.147  `TEST-skill-cdr` — se-cdr Skilltext
+#### 3.4.148  `TEST-skill-cdr` — se-cdr Skilltext
 
 Liest se-cdr.md und prueft beide Schichten, den Stopp an den geprueften Funktionen, die fuenf Fragearten, schreibt nichts ins Modell und den Weg ohne Mensch.
 
 verify ▶ `REQ-cdr-fragen-vor-dem-bau` · testRefs: `tests/skill-cdr.test.ts`
 
-#### 3.4.148  `TEST-skill-constraints` — se:constraints an die Vertraege gebunden
+#### 3.4.149  `TEST-skill-constraints` — se:constraints an die Vertraege gebunden
 
 Abnahme der Datei tests/skill-constraints.test.ts: der Skill heisst se:constraints, die Tabelle traegt je Dimension Frage, Beispiel, Adressat, Pruefung und Prueffunktion; jeder Adressat darf nach R-18 eine nicht-funktionale REQ erfuellen; jede genannte Prueffunktion, Regel und jedes Feld existiert, mit Positivkontrolle.
 
 verify ▶ `REQ-constraints-skill-vertrag` · testRefs: `tests/skill-constraints.test.ts`
 
-#### 3.4.149  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von cr führen
+#### 3.4.150  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von cr führen
 
 Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von cr und vom Gate bestimmen und nennen aise nicht.
 
 verify ▶ `REQ-trade-cr-ueber-aise` · testRefs: `tests/skill-cr-ueber-aise.test.ts`
 
-#### 3.4.150  `TEST-skill-faq-angleich` — Skills folgen den entschiedenen Modellfragen
+#### 3.4.151  `TEST-skill-faq-angleich` — Skills folgen den entschiedenen Modellfragen
 
 Abnahme der Datei tests/skill-faq-angleich.test.ts: die Skill-Texte folgen den entschiedenen Modellfragen, darunter der Modellzug vor dem Löschen der Dateien.
 
 verify ▶ `REQ-umbau-modellzug-vor-loeschen` · testRefs: `tests/skill-faq-angleich.test.ts`
 
-#### 3.4.151  `TEST-skill-faq-ergaenzung` — Skills tragen entschiedene FAQ-Sätze
+#### 3.4.152  `TEST-skill-faq-ergaenzung` — Skills tragen entschiedene FAQ-Sätze
 
 Abnahme der Datei tests/skill-faq-ergaenzung.test.ts: die Skill-Texte enthalten die entschiedenen FAQ-Sätze zu Testbindung, Umbau-Reihenfolge und Befunden.
 
 verify ▶ `REQ-author-req-eine-uid-je-testdatei` · `REQ-umbau-modellzug-vor-loeschen` · testRefs: `tests/skill-faq-ergaenzung.test.ts`
 
-#### 3.4.152  `TEST-skill-import-code-nennt-verb` — Skill nennt das registrierte Verb und graph_export
+#### 3.4.153  `TEST-skill-import-code-nennt-verb` — Skill nennt das registrierte Verb und graph_export
 
 Ziel: .claude/commands/se/import-code.md. Werkzeug: vitest liest Datei, src/cli.ts und src/surface/import-code-verb.ts. Bestanden, wenn das Verb im Aufruf der Datei als case in main steht und graph_export in der Datei vorkommt; rot gegen eine Datei ohne beides.
 
 verify ▶ `REQ-skill-import-code-nennt-verb` · testRefs: `tests/skill-import-code.test.ts`
 
-#### 3.4.153  `TEST-skill-irr-fremde-quellen` — se-irr fremde Quellen
+#### 3.4.154  `TEST-skill-irr-fremde-quellen` — se-irr fremde Quellen
 
 Liest se-irr.md und prueft im Schritt Foreign sources die vier Zaehlgroessen, das Verbot von Inhalten, den Weg ohne Zugang und die Uebergabe an die Liste in §2.
 
 verify ▶ `REQ-irr-fremde-quellen` · testRefs: `tests/skill-irr-fremde-quellen.test.ts`
 
-#### 3.4.154  `TEST-skill-keine-eigene-rechnung` — Skills führen keine eigene Rechnung
+#### 3.4.155  `TEST-skill-keine-eigene-rechnung` — Skills führen keine eigene Rechnung
 
 Abnahme der Datei tests/skill-keine-eigene-rechnung.test.ts: die Skill-Texte nennen Regeln, Reihenfolge und Deckung aus dem Werkzeug statt aus einer eigenen Liste.
 
 verify ▶ `REQ-close-violations-nimmt-nur-guide-regeln` · `REQ-se-review-bindung-mit-deckung` · `REQ-se-status-reihenfolge-aus-werkzeug` · testRefs: `tests/skill-keine-eigene-rechnung.test.ts`
 
-#### 3.4.155  `TEST-skill-kinds-werte` — Genannte kinds-Werte sind legal
+#### 3.4.156  `TEST-skill-kinds-werte` — Genannte kinds-Werte sind legal
 
 Jeder in Skills, Help und Executor-Vorbild genannte kinds-Wert liegt im Wertebereich der Ontologie, und jedes dort gezeigte satisfy-Paar mit kinds ist nach den Trace-Mustern legal; ein kuenstlich illegales Beispiel wird gemeldet.
 
 verify ▶ `REQ-published-counts-match-code` · testRefs: `tests/skill-kinds-werte.test.ts`
 
-#### 3.4.156  `TEST-skill-moves-are-legal` — Skills weisen nur zulaessige Zuege an
+#### 3.4.157  `TEST-skill-moves-are-legal` — Skills weisen nur zulaessige Zuege an
 
 Prueft, dass kein Skilltext einen Zug anweist, den die Grammatik nicht zulaesst.
 
 verify ▶ `REQ-risk-skill-instructs-rejected-move`
 
-#### 3.4.157  `TEST-skill-nennt-parameter` — Skills nennen den Parameter skill
+#### 3.4.158  `TEST-skill-nennt-parameter` — Skills nennen den Parameter skill
 
 Jede Skill-Datei unter .claude/commands, deren Text graph_mutate nennt, nennt skill mit dem eigenen Namen aus dem Dateikopf; der Name passt zu skillNames. Ohne diesen Satz zählt audit_stats den Zug unter null.
 
 verify ▶ `REQ-rule-calibration` · testRefs: `tests/skill-nennt-parameter.test.ts`
 
-#### 3.4.158  `TEST-skill-red-first` — Test-Skills lehren Red-First
+#### 3.4.159  `TEST-skill-red-first` — Test-Skills lehren Red-First
 
 Abnahme der Datei tests/skill-red-first.test.ts: se-test und se-test-ui enthalten die Red-First-Regel mit ihren drei Teilen (rot sehen, aus genau diesem Grund, gegen kaputten Code), mit Positivkontrolle. (CR-GC-697)
 
 verify ▶ `REQ-se-test-red-first` · `REQ-se-test-ui-red-first` · `REQ-test-skill-red-first` · testRefs: `tests/skill-red-first.test.ts`
 
-#### 3.4.159  `TEST-skill-reports-measured-values` — Lesender Skill misst statt zu schaetzen
+#### 3.4.160  `TEST-skill-reports-measured-values` — Lesender Skill misst statt zu schaetzen
 
 Fuer jede FUNC der Kette FCHAIN-skill-report: die per realRef gebundene Command-Datei nennt mindestens ein Messwerkzeug aus der LIVE-Registry und kein schreibendes. Grundgesamtheit und Werkzeugnamen kommen aus Graph und Registry, nicht aus einer Liste im Test.
 
 verify ▶ `REQ-skill-reads-only` · testRefs: `tests/skill-report-measured.test.ts`
 
-#### 3.4.160  `TEST-skill-rule-ids` — Abnahme: keine erfundenen Regel-IDs in Skills und Prompts
+#### 3.4.161  `TEST-skill-rule-ids` — Abnahme: keine erfundenen Regel-IDs in Skills und Prompts
 
 Prueft, dass jede Regel-ID, die ein Skill oder der Rundenprompt nennt, im Katalog ALL_RULE_DEFS steht — Skill-Dateien, RULE_CLAUSE-Schluessel, gerenderte Klauseltexte, Dimensions-Vorlagen, System-Prompt und Nachfass-Text. Praefixe und IDs kommen aus dem Katalog, nicht aus einer gepflegten Liste. Gefunden hat der erste Lauf drei erfundene Nennungen gestrichener Regeln. Prueft die EXISTENZ, nicht die Wahrheit der Aussage ueber die Regel. (CR-GC-571)
 
 verify ▶ `REQ-published-counts-match-code` · testRefs: `tests/skill-rule-ids.test.ts`
 
-#### 3.4.161  `TEST-skill-se-help` — se:help erklärt aus graph_help
+#### 3.4.162  `TEST-skill-se-help` — se:help erklärt aus graph_help
 
 Abnahme der Datei tests/skill-se-help.test.ts: die Anleitung von se:help ruft graph_help mit token und rules_get_violations mit detail grouped, mit Positivkontrolle.
 
 verify ▶ `REQ-se-help-erklaert-aus-graph-help` · testRefs: `tests/skill-se-help.test.ts`
 
-#### 3.4.162  `TEST-skill-top-level-ausloeser` — Ausloeser-, Akteur- und Namensregeln in den Schnitt-Skills
+#### 3.4.163  `TEST-skill-top-level-ausloeser` — Ausloeser-, Akteur- und Namensregeln in den Schnitt-Skills
 
 Abnahme der Datei tests/skill-top-level-ausloeser.test.ts: die Anleitungen von se:top-level, se:author-actor und se:author-uc tragen die entschiedenen Regeln zu Eingangsknoten, Akteuren und Namen.
 
 verify ▶ `REQ-author-actor-kein-eigenes-teil` · `REQ-author-uc-name-nennt-beduerfnis` · `REQ-top-level-ein-eingangsknoten-je-kette` · testRefs: `tests/skill-top-level-ausloeser.test.ts`
 
-#### 3.4.163  `TEST-skill-zugangsliste` — Zugangsliste und Stufe 0
+#### 3.4.164  `TEST-skill-zugangsliste` — Zugangsliste und Stufe 0
 
 Liest se-conops.md und se-plan.md: Spalten und Quellen der Zugangsliste, Pflicht-Stufe 0 mit CR Provide access und Pruefskript, Sperre fuer Stufe 1.
 
 verify ▶ `REQ-conops-zugangsliste` · `REQ-plan-stufe-null` · `REQ-zugangsliste-vor-bau` · testRefs: `tests/skill-zugangsliste.test.ts`
 
-#### 3.4.164  `TEST-skills-mcp` — Skills-MCP-Conformance-Test
+#### 3.4.165  `TEST-skills-mcp` — Skills-MCP-Conformance-Test
 
 Alle mitgelieferten .claude/commands/se*-Dateien sind MCP-getrieben: 0 Treffer fuer die abgeschaltete localhost:3001-API (/api/graph, /api/dashboard, GRAPH_API) und jedes Skill referenziert mindestens ein Tool aus der Live-Registry. (CR-GC-132, CR-GC-876)
 
 verify ▶ `REQ-agent-loop-executes-skill` · testRefs: `tests/skills.mcp-conformance.test.ts`
 
-#### 3.4.165  `TEST-snapshot-drift` — Snapshot-Abweichung-Test
+#### 3.4.166  `TEST-snapshot-drift` — Snapshot-Abweichung-Test
 
 Start-Meldung bei neuerem Snapshot: abweichender Snapshot, stehender Export, unveränderter Snapshot, fehlender Stempel, Stempel durch graph_export.
 
 verify ▶ `REQ-snapshot-drift-notice` · testRefs: `tests/snapshot-drift.test.ts`
 
-#### 3.4.166  `TEST-stage-names-enumerated` — Stufennamen sind aufgezaehlt
+#### 3.4.167  `TEST-stage-names-enumerated` — Stufennamen sind aufgezaehlt
 
 Prueft, dass ein unbekannter Stufenname beim Bilden des Steuerungs-Snapshots abgewiesen wird.
 
 verify ▶ `REQ-risk-stage-name-free-text` · `REQ-stage-names-enumerated`
 
-#### 3.4.167  `TEST-stand-verlauf` — Verlauf je Stand
+#### 3.4.168  `TEST-stand-verlauf` — Verlauf je Stand
 
 Drei Staende in einem Wegwerf-Git-Repo: Marken, Befunde je Stufe und Tests je Stand, der juengste gleicht graph_readiness ohne Code-Abgleich; zweiter Aufruf aus dem Zwischenspeicher, andere Policy misst neu, unlesbarer Stand zaehlt unter skipped.
 
 verify ▶ `REQ-stand-verlauf` · `SCHEMA-verlauf` · testRefs: `tests/verlauf.test.ts`
 
-#### 3.4.168  `TEST-status-verb` — Abnahme des status-Verbs
+#### 3.4.169  `TEST-status-verb` — Abnahme des status-Verbs
 
 Abnahme der Datei tests/status.test.ts: eine antwortende URL zaehlt nur, wenn die Instanz dieses Repo bedient. Alle Effekte sind injiziert, damit der Befund nicht davon abhaengt, was zufaellig lokal laeuft.
 
 verify ▶ `REQ-single-kuzu-owner` · `REQ-status-sammeln` · testRefs: `tests/status.test.ts`
 
-#### 3.4.169  `TEST-steering-delta-in-answer` — Delta steht in der Antwort
+#### 3.4.170  `TEST-steering-delta-in-answer` — Delta steht in der Antwort
 
 Prueft, dass die Antwort auf einen angenommenen Zug das Delta aus dem Stand vor und nach genau diesem Zug traegt.
 
 verify ▶ `REQ-risk-steering-delta-missing` · `REQ-steering-delta-in-answer-tested`
 
-#### 3.4.170  `TEST-steering-promise-one-owner` — Steuerungszusage hat einen Verantwortlichen
+#### 3.4.171  `TEST-steering-promise-one-owner` — Steuerungszusage hat einen Verantwortlichen
 
 Prueft am Modell, dass REQ-steering-from-metrics genau einen Erfueller vom Typ FUNC hat und dass jede zuliefernde Funktion der Steuerungsschleife eine eigene Anforderung erfuellt.
 
 verify ▶ `REQ-risk-shared-steering-promise` · `REQ-steering-promise-one-owner`
 
-#### 3.4.171  `TEST-steering-snapshot` — Steuerung sieht die flachen Attribute
+#### 3.4.172  `TEST-steering-snapshot` — Steuerung sieht die flachen Attribute
 
 Abnahme der Datei tests/steering-snapshot.test.ts: der Steuerungs- und Generierungspfad baut seine Sicht nicht mehr ueber den Umweg der Serialisierung, die die Attribute abflacht. Genau dieser Umweg machte Bindungen fuer die Regeln unsichtbar.
 
 verify ▶ `REQ-single-measurement-path` · testRefs: `tests/steering-snapshot.test.ts`
 
-#### 3.4.172  `TEST-store-lock` — Store-Besitz und Schreib-Serialisierung
+#### 3.4.173  `TEST-store-lock` — Store-Besitz und Schreib-Serialisierung
 
 Abnahme der Datei tests/store-lock.test.ts: ein zweiter Schreiber auf demselben Store wird laut abgewiesen statt still ueberschrieben, ein verwaister Lock wird zurueckgeholt, und ein lebender bleibt unangetastet. Dazu die Serialisierung, damit sich Reseed und Mutation nie verschraenken.
 
 verify ▶ `REQ-first-session-claims-store-lock` · `REQ-harness-factory-returns-one-owner` · `REQ-one-gate-per-repo` · `REQ-reseed-ohne-verschraenkung` · `REQ-schreiben-nur-mit-lock` · `REQ-single-kuzu-owner` · `REQ-store-lock-uebernahme` · `SCHEMA-lock-owner` · testRefs: `tests/store-lock.test.ts`
 
-#### 3.4.173  `TEST-store-recovery` — Store-Recovery-Test
+#### 3.4.174  `TEST-store-recovery` — Store-Recovery-Test
 
 Abnahme der Datei tests/store-recovery.test.ts: eine Store-Datei mit ueberschriebenem Kopf oder auf die Haelfte gekuerzt wird beim Oeffnen aus dem committeten Snapshot neu aufgebaut und gemeldet, und der neue Store liegt auf Platte; ohne Snapshot bleibt der Lesefehler ein Fehler und die Sperre frei. Lock-Konflikt und beendeter Besitzer: TEST-store-lock. (CR-GC-796)
 
 verify ▶ `REQ-risk-store-unreadable` · `REQ-store-recovery` · testRefs: `tests/store-recovery.test.ts`
 
-#### 3.4.174  `TEST-store-zwei-schreiber` — Zwei Schreiber auf einem Store
+#### 3.4.175  `TEST-store-zwei-schreiber` — Zwei Schreiber auf einem Store
 
 Abnahme der Datei tests/store-zwei-schreiber.test.ts: zwei echte Prozesse auf einem Store im Wegwerf-Repo; A schreibt, verliert den Lock an B, B schreibt, A versucht erneut zu schreiben. Bestanden, wenn A abgewiesen wird und der Store genau die Kanten traegt, die mit Erfolg gemeldet wurden.
 
 verify ▶ `REQ-schreiben-nur-mit-lock` · testRefs: `tests/store-zwei-schreiber.test.ts`
 
-#### 3.4.175  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
+#### 3.4.176  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
 
 Abnahme der Datei tests/target-profile.test.ts: Schema nur mit Themen, eine Datei mit Gewichten oder Zielwerten scheitert laut, Laden der Themen; graph_suggest nimmt kein target und graph_metrics traegt keine Zielmarke, gegen einen echten Disk-Kuzu. (CR-GC-861)
 
 verify ▶ `REQ-profil-laden` · `REQ-target-shifts-ranking` · `REQ-thresholds-from-config` · `SCHEMA-target-profile` · testRefs: `tests/target-profile.test.ts`
 
-#### 3.4.176  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
+#### 3.4.177  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
 
 Zwei Laeufe auf identischem Graphen, verschieden nur im Vorzeichen des Ziels; assertiert Score-Negation, Spitzenwechsel und Magnituden-Invarianz.
 
 verify ▶ `REQ-target-shifts-ranking` · `REQ-umbau-haelt-vorhersage` · testRefs: `tests/mcp.suggest.test.ts`
 
-#### 3.4.177  `TEST-target-state` — Abnahme Zielbild
+#### 3.4.178  `TEST-target-state` — Abnahme Zielbild
 
 Konzept: moneyflow und sirail werden allein ueber Regeln und Steuerung strukturiert; der Autor nimmt FUNC- und MOD-View ab; die Vertraege je Modulrand sind ohne Aussageverlust nicht weiter reduzierbar.
 
 verify ▶ `REQ-target-state`
 
-#### 3.4.178  `TEST-task-analysen` — Analyse-Tasks
+#### 3.4.179  `TEST-task-analysen` — Analyse-Tasks
 
 Am Task-Eintritt verweist der Schritt auf den Skill des Tasks; ein Bauplan-Stempel von Hand schliesst den Eintritt nicht; ein Patch ersetzt die Stempel ganz, und jeder Analyse-Skill schliesst mit Lesen, Uebernehmen, ganz Schreiben.
 
 verify ▶ `REQ-analyse-artefakt-vor-stempel` · `REQ-analyse-zaehlt-mit-auftrag` · `REQ-se-plan-stempel-ganz-schreiben` · testRefs: `tests/task-analysen.test.ts`
 
-#### 3.4.179  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
+#### 3.4.180  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
 
 Abnahme der Datei tests/testreport.ruecknahme.test.ts: nach einer gemeldeten Aenderung traegt der Eintrag des betroffenen Tests kein Ergebnis mehr und FM-03 meldet das Risiko; ein nicht betroffener Test behaelt sein Ergebnis; ein frisches Ergebnis im selben Aufruf bleibt; eine unbekannte uid wird abgewiesen.
 
 verify ▶ `REQ-risk-stale-test-result` · `REQ-test-result-withdrawn-on-change` · testRefs: `tests/testreport.ruecknahme.test.ts`
 
-#### 3.4.180  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
+#### 3.4.181  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
 
 Abnahme der Datei tests/mcp.tests-deduction.test.ts: ein impacted TEST-Knoten wird ueber testRefs eindeutig auf eine lauffaehige Datei aufgeloest, graph_tests erzeugt daraus ein selektives Run-Kommando ueber genau diese Dateien, und ein TEST ohne testRefs erscheint unter unresolved statt zu verschwinden. Synthetische Disk-Kuzu-Fixture.
 
 verify ▶ `REQ-test-runnable-binding` · `REQ-tests-aufloesen` · `REQ-vitest-aufruf-aus-tests` · testRefs: `tests/mcp.tests-deduction.test.ts`
 
-#### 3.4.181  `TEST-test-schlupf` — Schlupf und Zusage
+#### 3.4.182  `TEST-test-schlupf` — Schlupf und Zusage
 
 Schlupf gegen Auswahl und Graph-Anteil, Folge rueckwaerts (VOLL neutral, Schlupf bricht ab, je CR die juengste Zeile), Blackbox- und Schnittstellenbindung am synthetischen Graphen, gepruefte JSONL-Zeilen.
 
 verify ▶ `REQ-lane-red-without-report` · `REQ-risk-selection-misses-red-test` · `REQ-schlupf-aus-ci` · `REQ-schlupf-ci-zeile` · `REQ-schlupf-gegen-auswahl` · `SCHEMA-lauf-urteil` · `SCHEMA-schlupf-zeile` · `SCHEMA-vitest-lauf` · testRefs: `tests/test-schlupf.test.ts`
 
-#### 3.4.182  `TEST-test-von-hand` — Test von Hand
+#### 3.4.183  `TEST-test-von-hand` — Test von Hand
 
 Testbeschreibung von Hand im tmp-Repo mit Disk-Kuzu: Bindung ueber die Ueberschrift, Ergebnis mit Protokoll, kein vitest-Befehl, Ruecknahme bei geaendertem SCHEMA
 
 verify ▶ `REQ-test-von-hand-auswahl` · `REQ-test-von-hand-ergebnis` · `REQ-test-von-hand-spur` · testRefs: `tests/test-von-hand.test.ts`
 
-#### 3.4.183  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
+#### 3.4.184  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
 
 Abnahme der Datei tests/testreport.kopf-bindung.test.ts: echtes Disk-Kuzu und echte Dateien; Bindung mit Ergebnis, kein Doppel beim zweiten Lauf, Anhaengen an eine bestehende Bindung, und je ein benannter Grund fuer keine, zwei, fremde uid, fehlendes Werkzeug, fehlende und repo-fremde Datei.
 
 verify ▶ `REQ-testref-kopf-bindung` · testRefs: `tests/testreport.kopf-bindung.test.ts`
 
-#### 3.4.184  `TEST-testref-materialize` — Export stub-materialization test
+#### 3.4.185  `TEST-testref-materialize` — Export stub-materialization test
 
 graph_export scaffoldt einen lauffaehigen it.todo-Stub fuer eine fehlende testRef-Datei, ueberschreibt nie eine existierende, ueberspringt concept-only; danach loest graph_tests auf die materialisierte Datei auf. (CR-GC-205 Item 4)
 
 verify ▶ `REQ-testref-materialized` · testRefs: `tests/export.testref-materialize.test.ts`
 
-#### 3.4.185  `TEST-testreport` — Rueckweg des Testergebnisses
+#### 3.4.186  `TEST-testreport` — Rueckweg des Testergebnisses
 
 Abnahme der Datei tests/testreport.test.ts: das Ergebnis eines Laufs kommt in den Graphen und der Pruefreport wieder heraus. Vorher meldete die Ergebnis-Regel jeden TEST-Knoten als ergebnislos, waehrend die Suite vollstaendig gruen lief.
 
 verify ▶ `REQ-audit-trail` · `REQ-ingest-je-testref` · `REQ-test-runnable-binding` · testRefs: `tests/testreport.test.ts`
 
-#### 3.4.186  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
+#### 3.4.187  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
 
 Zwei Repos, identischer Graph, verschieden nur in graphcode.config.jsonc; assertiert das gekippte Urteil bei identischer Messung.
 
 verify ▶ `REQ-thresholds-from-config` · `SCHEMA-metric-policy` · testRefs: `tests/config.test.ts`
 
-#### 3.4.187  `TEST-token-efficiency` — Token-Budget-Test
+#### 3.4.188  `TEST-token-efficiency` — Token-Budget-Test
 
 graph_impact-Kontext ist messbar kleiner als ein Volltext-/grep-Dump desselben Scopes (Token-Count-Assertion).
 
 verify ▶ `REQ-benchmark-harness` · `REQ-precise-context` · `REQ-token-efficiency`
 
-#### 3.4.188  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
+#### 3.4.189  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
 
 Zugriffe des Werkzeug-Kontexts am echten Kontext: Graphversion, Sitzungskennung, Besitzer-PID; createToolContext gibt das Original zurück. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/tool-context.test.ts`
 
-#### 3.4.189  `TEST-tool-contract` — Werkzeug-Vertrags-Test
+#### 3.4.190  `TEST-tool-contract` — Werkzeug-Vertrags-Test
 
 Parst die ECHTE Registry aus acht Fabriken an einem echten Harness gegen MCPToolRegistrySchema und den Kontext gegen ToolContext; Ablehnung prüfen die erzeugten Vertragstests.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · `SCHEMA-tool-context` · testRefs: `tests/tool-contract.test.ts`
 
-#### 3.4.190  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
+#### 3.4.191  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
 
 Prueft, dass eine laufende Sitzung eine geaenderte Werkzeugliste des Hosts erfaehrt.
 
 verify ▶ `REQ-risk-client-holds-stale-tool-list`
 
-#### 3.4.191  `TEST-typbindung` — Typbindung-Test
+#### 3.4.192  `TEST-typbindung` — Typbindung-Test
 
 Regeln des Erzeugers an einer Kette mit Aufrufer, gerufener FUNC und Helfer; Code vor Kette; Gleichstand der committeten Bindungsdatei mit der neu erzeugten. (CR-GC-1026, CR-GC-1027)
 
 verify ▶ `REQ-typbindung` · `REQ-typbindung-regeln` · testRefs: `tests/typbindung.test.ts`
 
-#### 3.4.192  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
+#### 3.4.193  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
 
 Abnahme der Datei tests/se-author-uc.test.ts: die Stilregel ist ausfuehrbar statt Prosa. Hoechstens 25 Woerter, hoechstens zwei Fachbegriffe, jeder davon an einem Knoten geerdet, geprueft auch gegen den committeten Graphen.
 
 verify ▶ `REQ-interactive-capture-suggest` · testRefs: `tests/se-author-uc.test.ts`
 
-#### 3.4.193  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
+#### 3.4.194  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
 
 Je auslösender Regel nennt der Hinweis graph_suggest; MT-02 ohne Zug nicht. An einer echten Kuzu-Arbeitskopie mit RD-04-Befund nennen beide Werkzeuge graph_suggest, schweigen nach dem Aufruf und melden neu, sobald Stand und Befundmenge sich geändert haben.
 
 verify ▶ `REQ-generate-nennt-suggest` · `REQ-violations-nennt-suggest` · testRefs: `tests/umbau-ausloeser.test.ts`
 
-#### 3.4.194  `TEST-upgrade` — Abnahme des upgrade-Verbs
+#### 3.4.195  `TEST-upgrade` — Abnahme des upgrade-Verbs
 
 Abnahme der Datei tests/upgrade.test.ts: die Reihenfolge macht den Befehl aus. Erst installieren, dann die Artefakte vom NEU installierten Build schreiben lassen, dann den alten Host beenden. Bleibt ein Schritt aus, steht das im Bericht statt als stiller Erfolg. npm und Signale sind injiziert, kein Netz.
 
 verify ▶ `REQ-install-idempotent` · `REQ-repo-update` · `REQ-update-traegt-policy-ein` · `REQ-upgrade-check-zaehlt-fremde-skills` · `REQ-upgrade-entfernt-fremde-skills` · testRefs: `tests/upgrade.test.ts`, `tests/config-nachziehen.test.ts`
 
-#### 3.4.195  `TEST-verify-code-plan` — verify:code --plan fährt nichts
+#### 3.4.196  `TEST-verify-code-plan` — verify:code --plan fährt nichts
 
 Startet scripts/verify-code.mjs als Prozess mit --plan: eine gebundene Quelldatei ergibt Spur CODE und ein Kommando mit den Testdateien der Auswahl, eine Quelldatei ohne Knoten ergibt Spur VOLL und das Kommando ohne Dateiargument; beide enden mit Exit 0 innerhalb von 20 s, ohne Rückmeldung und ohne vitest-Bericht. (CR-GC-972)
 
 verify ▶ `REQ-verify-code-plan-nennt-spur` · testRefs: `tests/verify-code-plan.test.ts`
 
-#### 3.4.196  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
+#### 3.4.197  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
 
 Prueft, dass jede Testdatei unter tests/ mit ihrem heutigen Inhalt gemessen ist, dass jede Ausnahme ein gemessener Leser mit Grund ist und dass kein Test der Spur den Repo-Store oeffnet.
 
 verify ▶ `REQ-model-lane-fixed-set` · `REQ-testspur-passt-zum-diff` · testRefs: `tests/verify-model.completeness.test.ts`
 
-#### 3.4.197  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
+#### 3.4.198  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
 
 Vertragstest SCHEMA-adapter-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-adapter-befund` · testRefs: `tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts`
 
-#### 3.4.198  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
+#### 3.4.199  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
 
 Prueft AuditEntrySchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-audit-record` · testRefs: `tests/vertrag/SCHEMA-audit-record.vertrag.test.ts`
 
-#### 3.4.199  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
+#### 3.4.200  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
 
 Vertragstest SCHEMA-audit-stats, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-audit-stats` · testRefs: `tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts`
 
-#### 3.4.200  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
+#### 3.4.201  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
 
 Erzeugter Vertragstest SCHEMA-audit-stats-input: since und consumerId, Ablehnung falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-stats-input` · testRefs: `tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts`
 
-#### 3.4.201  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
+#### 3.4.202  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
 
 Erzeugter Vertragstest SCHEMA-audit-trail-input: alle Felder mit Vorgaben, Ablehnung nicht positiver Grenze und falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-trail-input` · testRefs: `tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts`
 
-#### 3.4.202  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
+#### 3.4.203  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
 
 Vertragstest SCHEMA-aufruf-ohne-daten: erzeugt aus z.void (undefined angenommen, jeder Wert abgelehnt). Der Parse in stop steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-aufruf-ohne-daten` · testRefs: `tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts`
 
-#### 3.4.203  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
+#### 3.4.204  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
 
 Unit-Tests des Lesers von refine (drei feste Formen als Datenform), der Fallbildung daraus und des Abbruchs bei jeder anderen Bedingung, dazu Mutanten: Operator, Check, Oder-Kette, Muster. (CR-GC-1000)
 
 verify ▶ `REQ-contract-test-cases` · testRefs: `tests/vertrag-ausdruck.test.ts`
 
-#### 3.4.204  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
+#### 3.4.205  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
 
 Erzeugter Vertragstest SCHEMA-authoring-guide-input: type als Pflicht, Ablehnung ohne type und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-authoring-guide-input` · testRefs: `tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts`
 
-#### 3.4.205  `TEST-vertrag-bericht-fehlt` — Vertragstest Bericht fehlt
+#### 3.4.206  `TEST-vertrag-bericht-fehlt` — Vertragstest Bericht fehlt
 
 Prueft BerichtFehlt gegen das Beispiel und das Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)
 
 verify ▶ `SCHEMA-bericht-fehlt` · testRefs: `tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts`
 
-#### 3.4.206  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
+#### 3.4.207  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
 
 Vertragstest SCHEMA-branch-merge-report, erzeugt aus dem Zod-Schema, einschliesslich seiner Bedingung. (CR-GC-1000)
 
 verify ▶ `SCHEMA-branch-merge-report` · testRefs: `tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts`
 
-#### 3.4.207  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
+#### 3.4.208  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
 
 Vertragstest SCHEMA-chain-metrics, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-chain-metrics` · testRefs: `tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts`
 
-#### 3.4.208  `TEST-vertrag-cli-command` — Vertragstest CliCommand
+#### 3.4.209  `TEST-vertrag-cli-command` — Vertragstest CliCommand
 
 Vertragstest SCHEMA-cli-command, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cli-command` · testRefs: `tests/vertrag/SCHEMA-cli-command.vertrag.test.ts`
 
-#### 3.4.209  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
+#### 3.4.210  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
 
 Vertragstest SCHEMA-code-lane-plan, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-code-lane-plan` · testRefs: `tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts`
 
-#### 3.4.210  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
+#### 3.4.211  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
 
 Erzeugter Vertragstest aus SCHEMA-code-urteil (graphcode vertragstest): nimmt das Beispiel an, lehnt jedes fehlende Pflichtfeld, jeden falschen Typ und jeden Wert außerhalb der Werteliste ab.
 
 verify ▶ `SCHEMA-code-urteil` · testRefs: `tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts`
 
-#### 3.4.211  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
+#### 3.4.212  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
 
 Vertragstest SCHEMA-completeness, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-completeness` · testRefs: `tests/vertrag/SCHEMA-completeness.vertrag.test.ts`
 
-#### 3.4.212  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
+#### 3.4.213  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
 
 Erzeugter Vertragstest SCHEMA-context-input: id und depth, Ablehnung nicht positiver und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-context-input` · testRefs: `tests/vertrag/SCHEMA-context-input.vertrag.test.ts`
 
-#### 3.4.213  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
+#### 3.4.214  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
 
 Vertragstest SCHEMA-cr-groups, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cr-groups` · testRefs: `tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts`
 
-#### 3.4.214  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
+#### 3.4.215  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
 
 Vertragstest SCHEMA-cr-groups-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-cr-groups-anfrage` · testRefs: `tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts`
 
-#### 3.4.215  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
+#### 3.4.216  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
 
 Vertragstest SCHEMA-eingangs-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-eingangs-befund` · testRefs: `tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts`
 
-#### 3.4.216  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
+#### 3.4.217  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
 
 Erzeugter Vertragstest SCHEMA-elements-input: alle Felder mit Vorgaben, Ablehnung je falschem Typ, nicht positiver Grenze und fremdem Format. (CR-GC-1015)
 
 verify ▶ `SCHEMA-elements-input` · testRefs: `tests/vertrag/SCHEMA-elements-input.vertrag.test.ts`
 
-#### 3.4.217  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
+#### 3.4.218  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
 
 Erzeugter Vertragstest SCHEMA-expand-input: jeder Zweig, Ablehnung eines fremden Zweigs und nicht positiver Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-expand-input` · testRefs: `tests/vertrag/SCHEMA-expand-input.vertrag.test.ts`
 
-#### 3.4.218  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
+#### 3.4.219  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
 
 Vertragstest SCHEMA-export-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-export-answer` · testRefs: `tests/vertrag/SCHEMA-export-answer.vertrag.test.ts`
 
-#### 3.4.219  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
+#### 3.4.220  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
 
 Erzeugter Vertragstest SCHEMA-export-input: name, views und force, Ablehnung eines Namens mit Pfadtrenner, einer fremden Sicht und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-export-input` · testRefs: `tests/vertrag/SCHEMA-export-input.vertrag.test.ts`
 
-#### 3.4.220  `TEST-vertrag-export-pending` — Vertragstest ExportPending
+#### 3.4.221  `TEST-vertrag-export-pending` — Vertragstest ExportPending
 
 Vertragstest SCHEMA-export-pending, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-export-pending` · testRefs: `tests/vertrag/SCHEMA-export-pending.vertrag.test.ts`
 
-#### 3.4.221  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
+#### 3.4.222  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
 
 Vertragstest SCHEMA-format-e, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-format-e` · testRefs: `tests/vertrag/SCHEMA-format-e.vertrag.test.ts`
 
-#### 3.4.222  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
+#### 3.4.223  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
 
 Vertragstest SCHEMA-function-criticality gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-function-criticality` · testRefs: `tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts`
 
-#### 3.4.223  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
+#### 3.4.224  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
 
 Erzeugter Vertragstest SCHEMA-generate-input: jedes Feld und jeder Task, Ablehnung einer Schwelle ausserhalb 0 bis 1 und eines fremden Tasks. (CR-GC-1016)
 
 verify ▶ `SCHEMA-generate-input` · testRefs: `tests/vertrag/SCHEMA-generate-input.vertrag.test.ts`
 
-#### 3.4.224  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
+#### 3.4.225  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
 
 Prueft GenerationRequestSchema gegen das Beispiel, jedes Pflichtfeld, jede Werteliste und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1022)
 
 verify ▶ `SCHEMA-generation-request` · testRefs: `tests/vertrag/SCHEMA-generation-request.vertrag.test.ts`
 
-#### 3.4.225  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
+#### 3.4.226  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
 
 Vertragstest SCHEMA-generation-step, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-generation-step` · testRefs: `tests/vertrag/SCHEMA-generation-step.vertrag.test.ts`
 
-#### 3.4.226  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
+#### 3.4.227  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
 
 Erzeugter Vertragstest SCHEMA-get-edges-input: jede Richtung und jedes Format, Ablehnung fremder Werte. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-edges-input` · testRefs: `tests/vertrag/SCHEMA-get-edges-input.vertrag.test.ts`
 
-#### 3.4.227  `TEST-vertrag-get-node-answer` — Vertragstest Antwort graph_get_node
+#### 3.4.228  `TEST-vertrag-get-node-answer` — Vertragstest Antwort graph_get_node
 
 Prueft GraphGetNodeAnswerSchema gegen das Beispiel, jedes Pflichtfeld und den Fall null, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)
 
 verify ▶ `SCHEMA-get-node-answer` · testRefs: `tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts`
 
-#### 3.4.228  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
+#### 3.4.229  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
 
 Erzeugter Vertragstest SCHEMA-get-node-input: uid als Pflicht, Ablehnung ohne uid und mit falschem Typ. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-node-input` · testRefs: `tests/vertrag/SCHEMA-get-node-input.vertrag.test.ts`
 
-#### 3.4.229  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
+#### 3.4.230  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
 
 Vertragstest SCHEMA-graph-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-graph-delta` · testRefs: `tests/vertrag/SCHEMA-graph-delta.vertrag.test.ts`
 
-#### 3.4.230  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
+#### 3.4.231  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
 
 Vertragstest SCHEMA-grenz-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-grenz-befund` · testRefs: `tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts`
 
-#### 3.4.231  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
+#### 3.4.232  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
 
 Erzeugter Vertragstest SCHEMA-harness-config: repoRoot und scope in jeder Form, Ablehnung je fehlendem Feld und falschem Typ. (CR-GC-1018)
 
 verify ▶ `SCHEMA-harness-config` · testRefs: `tests/vertrag/SCHEMA-harness-config.vertrag.test.ts`
 
-#### 3.4.232  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
+#### 3.4.233  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
 
 Erzeugter Vertragstest SCHEMA-harness-handle: Beispiel mit allen Funktionen, Ablehnung je fehlendem Mitglied und je Nicht-Funktion. (CR-GC-991)
 
 verify ▶ `SCHEMA-harness-handle` · testRefs: `tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts`
 
-#### 3.4.233  `TEST-vertrag-health-report` — Vertragstest HealthPayload
+#### 3.4.234  `TEST-vertrag-health-report` — Vertragstest HealthPayload
 
 Vertragstest SCHEMA-health-report, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-health-report` · testRefs: `tests/vertrag/SCHEMA-health-report.vertrag.test.ts`
 
-#### 3.4.234  `TEST-vertrag-help-answer` — Vertragstest Antwort graph_help
+#### 3.4.235  `TEST-vertrag-help-answer` — Vertragstest Antwort graph_help
 
 Prueft GraphHelpAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)
 
 verify ▶ `SCHEMA-help-answer` · testRefs: `tests/vertrag/SCHEMA-help-answer.vertrag.test.ts`
 
-#### 3.4.235  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
+#### 3.4.236  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
 
 Erzeugter Vertragstest SCHEMA-help-input: token als Pflicht, Ablehnung ohne token und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-help-input` · testRefs: `tests/vertrag/SCHEMA-help-input.vertrag.test.ts`
 
-#### 3.4.236  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
+#### 3.4.237  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
 
 Erzeugter Vertragstest SCHEMA-impact-input: id und depth, Ablehnung negativer und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-impact-input` · testRefs: `tests/vertrag/SCHEMA-impact-input.vertrag.test.ts`
 
-#### 3.4.237  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
+#### 3.4.238  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
 
 Vertragstest SCHEMA-impact-slice gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-impact-slice` · testRefs: `tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts`
 
-#### 3.4.238  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
+#### 3.4.239  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
 
 Vertragstest SCHEMA-impacted-tests, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-impacted-tests` · testRefs: `tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts`
 
-#### 3.4.239  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
+#### 3.4.240  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
 
 Erzeugter Vertragstest SCHEMA-import-access: Beispiel mit beiden Texten und beiden Funktionen, Ablehnung je fehlendem Mitglied, je falschem Typ, je leerem Text und eines Zusatzfelds. (CR-GC-1012)
 
 verify ▶ `SCHEMA-import-access` · testRefs: `tests/vertrag/SCHEMA-import-access.vertrag.test.ts`
 
-#### 3.4.240  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
+#### 3.4.241  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
 
 Vertragstest SCHEMA-import-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Zähler, Zählung je Typ, Status, Befund je Element, leere Pfade). (CR-GC-986)
 
 verify ▶ `SCHEMA-import-summary` · testRefs: `tests/vertrag/SCHEMA-import-summary.vertrag.test.ts`
 
-#### 3.4.241  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
+#### 3.4.242  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
 
 Vertragstest SCHEMA-init-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-init-report` · testRefs: `tests/vertrag/SCHEMA-init-report.vertrag.test.ts`
 
-#### 3.4.242  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
+#### 3.4.243  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
 
 Vertragstest SCHEMA-install-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-install-result` · testRefs: `tests/vertrag/SCHEMA-install-result.vertrag.test.ts`
 
-#### 3.4.243  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
+#### 3.4.244  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
 
 Vertragstest SCHEMA-lauf-urteil, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lauf-urteil` · testRefs: `tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts`
 
-#### 3.4.244  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
+#### 3.4.245  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
 
 Vertragstest SCHEMA-lock-owner, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lock-owner` · testRefs: `tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts`
 
-#### 3.4.245  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
+#### 3.4.246  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
 
 Vertragstest SCHEMA-markdown-text, erzeugt aus dem Zod-Schema: Text angenommen, Nicht-Text abgelehnt. (CR-GC-959)
 
 verify ▶ `SCHEMA-markdown-text` · testRefs: `tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts`
 
-#### 3.4.246  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
+#### 3.4.247  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
 
 Vertragstest SCHEMA-markdown-view, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-markdown-view` · testRefs: `tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts`
 
-#### 3.4.247  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
+#### 3.4.248  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
 
 Erzeugter Vertragstest SCHEMA-mcp-tool: Beispiel mit Funktionen, Ablehnung je Pflichtfeld, safeParse und handler als Funktion. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool` · testRefs: `tests/vertrag/SCHEMA-mcp-tool.vertrag.test.ts`
 
-#### 3.4.248  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
+#### 3.4.249  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
 
 Erzeugter Vertragstest SCHEMA-mcp-tool-registry: leere Registry, Werkzeug je Name, Ablehnung eines Werts, der kein Werkzeug ist. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool-registry` · testRefs: `tests/vertrag/SCHEMA-mcp-tool-registry.vertrag.test.ts`
 
-#### 3.4.249  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
+#### 3.4.250  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
 
 Vertragstest SCHEMA-metric-policy, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung Vergleich zweier Zahlfelder. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metric-policy` · testRefs: `tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts`
 
-#### 3.4.250  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
+#### 3.4.251  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
 
 Vertragstest SCHEMA-metrics-answer, erzeugt aus dem Zod-Schema, einschliesslich der Policy. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metrics-answer` · testRefs: `tests/vertrag/SCHEMA-metrics-answer.vertrag.test.ts`
 
-#### 3.4.251  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
+#### 3.4.252  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
 
 Erzeugter Vertragstest SCHEMA-metrics-input: scope und constraintCarriers, Ablehnung einer leeren scope-Liste und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-metrics-input` · testRefs: `tests/vertrag/SCHEMA-metrics-input.vertrag.test.ts`
 
-#### 3.4.252  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
+#### 3.4.253  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
 
 Vertragstest SCHEMA-module-metrics gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-module-metrics` · testRefs: `tests/vertrag/SCHEMA-module-metrics.vertrag.test.ts`
 
-#### 3.4.253  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
+#### 3.4.254  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
 
 Vertragstest SCHEMA-mutate-answer: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Union-Varianten), von Hand die Wertregeln (Zähler, graphVersion, confidence, Listen, Bindungsreport, Steuerdelta, OCC) und am echten Werkzeug jede Antwortvariante von graph_mutate (Probelauf und Anwendung, summary und full, Ablehnungen, OCC, unbekannter Skill, Format-Fehler, Warnungen, refs). (CR-GC-985)
 
 verify ▶ `SCHEMA-mutate-answer` · testRefs: `tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts`, `tests/mcp.mutate-answer.test.ts`
 
-#### 3.4.254  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
+#### 3.4.255  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
 
 Vertragstest SCHEMA-mutate-command, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung mindestens eines von N Feldern. (CR-GC-1000)
 
 verify ▶ `SCHEMA-mutate-command` · testRefs: `tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts`
 
-#### 3.4.255  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
+#### 3.4.256  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
 
 Vertragstest SCHEMA-mutate-result, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-mutate-result` · testRefs: `tests/vertrag/SCHEMA-mutate-result.vertrag.test.ts`
 
-#### 3.4.256  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
+#### 3.4.257  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
 
 Vertragstest SCHEMA-ontology-graph gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-ontology-graph` · testRefs: `tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts`
 
-#### 3.4.257  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
+#### 3.4.258  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
 
 Vertragstest SCHEMA-ontology-json, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-ontology-json` · testRefs: `tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts`
 
-#### 3.4.258  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
+#### 3.4.259  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
 
 Erzeugter Vertragstest SCHEMA-own-kuzu-options: OWN- und ATTACH-Auftrag, Ablehnung je fehlender Funktion, leerem Text und Zusatzfeld. (CR-GC-1018)
 
 verify ▶ `SCHEMA-own-kuzu-options` · testRefs: `tests/vertrag/SCHEMA-own-kuzu-options.vertrag.test.ts`
 
-#### 3.4.259  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
+#### 3.4.260  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
 
 Erzeugter Vertragstest SCHEMA-readiness-input: detail und verlauf, Ablehnung ausserhalb 1 bis 1000 und gebrochener Zahlen. (CR-GC-1014)
 
 verify ▶ `SCHEMA-readiness-input` · testRefs: `tests/vertrag/SCHEMA-readiness-input.vertrag.test.ts`
 
-#### 3.4.260  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
+#### 3.4.261  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
 
 Vertragstest SCHEMA-readiness-report, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-readiness-report` · testRefs: `tests/vertrag/SCHEMA-readiness-report.vertrag.test.ts`
 
-#### 3.4.261  `TEST-vertrag-real-ref` — Vertragstest RealRef
+#### 3.4.262  `TEST-vertrag-real-ref` — Vertragstest RealRef
 
 Vertragstest SCHEMA-real-ref, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-real-ref` · testRefs: `tests/vertrag/SCHEMA-real-ref.vertrag.test.ts`
 
-#### 3.4.262  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
+#### 3.4.263  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
 
 Vertragstest SCHEMA-rejected-trace, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-rejected-trace` · testRefs: `tests/vertrag/SCHEMA-rejected-trace.vertrag.test.ts`
 
-#### 3.4.263  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
+#### 3.4.264  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
 
 Vertragstest SCHEMA-render-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Format, Sicht, Größe, Pfad, Vorlage null). (CR-GC-986)
 
 verify ▶ `SCHEMA-render-summary` · testRefs: `tests/vertrag/SCHEMA-render-summary.vertrag.test.ts`
 
-#### 3.4.264  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
+#### 3.4.265  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
 
 Vertragstest SCHEMA-repo-pfad: erzeugt aus dem Zod-Schema (nicht leerer Text, leerer Text abgelehnt, falscher Typ). Der Parse an den Grenzen steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-repo-pfad` · testRefs: `tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts`
 
-#### 3.4.265  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
+#### 3.4.266  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
 
 Vertragstest SCHEMA-repo-status, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-repo-status` · testRefs: `tests/vertrag/SCHEMA-repo-status.vertrag.test.ts`
 
-#### 3.4.266  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
+#### 3.4.267  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
 
 Erzeugter Vertragstest SCHEMA-reseed-input: mit und ohne path, Ablehnung eines falschen Typs. (CR-GC-1017)
 
 verify ▶ `SCHEMA-reseed-input` · testRefs: `tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts`
 
-#### 3.4.267  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
+#### 3.4.268  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
 
 Vertragstest SCHEMA-rewind-summary, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-971)
 
 verify ▶ `SCHEMA-rewind-summary` · testRefs: `tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts`
 
-#### 3.4.268  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
+#### 3.4.269  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
 
 Vertragstest SCHEMA-rule-violation gegen das Paket @sigloch/contracts/harness: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-rule-violation` · testRefs: `tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts`
 
-#### 3.4.269  `TEST-vertrag-rules-evaluate-input` — Vertragstest Eingabe rules_evaluate
+#### 3.4.270  `TEST-vertrag-rules-evaluate-input` — Vertragstest Eingabe rules_evaluate
 
 Erzeugter Vertragstest SCHEMA-rules-evaluate-input: jede detail-Form, Vorgabe full, Ablehnung eines fremden Werts. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-evaluate-input` · testRefs: `tests/vertrag/SCHEMA-rules-evaluate-input.vertrag.test.ts`
 
-#### 3.4.270  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
+#### 3.4.271  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
 
 Erzeugter Vertragstest SCHEMA-rules-get-violations-input: jede severity und detail-Form, Ablehnung fremder Werte. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-get-violations-input` · testRefs: `tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts`
 
-#### 3.4.271  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
+#### 3.4.272  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
 
 Vertragstest SCHEMA-schema-fingerprint, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schema-fingerprint` · testRefs: `tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts`
 
-#### 3.4.272  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
+#### 3.4.273  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
 
 Vertragstest SCHEMA-schlupf-zeile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schlupf-zeile` · testRefs: `tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts`
 
-#### 3.4.273  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
+#### 3.4.274  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
 
 Vertragstest SCHEMA-session-registry, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-session-registry` · testRefs: `tests/vertrag/SCHEMA-session-registry.vertrag.test.ts`
 
-#### 3.4.274  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
+#### 3.4.275  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
 
 Prueft ShimRequestSchema gegen das Beispiel und jedes Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-shim-request` · testRefs: `tests/vertrag/SCHEMA-shim-request.vertrag.test.ts`
 
-#### 3.4.275  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
+#### 3.4.276  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
 
 Vertragstest SCHEMA-sitzungsende: erzeugt aus dem Zod-Schema (Werteliste eingefroren, jeder Wert angenommen, Fremdwert abgelehnt). Der Parse in end und die gebundenen Signale stehen in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-sitzungsende` · testRefs: `tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts`
 
-#### 3.4.276  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
+#### 3.4.277  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
 
 Vertragstest SCHEMA-skill-sync-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Grenzen. (CR-GC-999)
 
 verify ▶ `SCHEMA-skill-sync-result` · testRefs: `tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts`
 
-#### 3.4.277  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
+#### 3.4.278  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
 
 Erzeugter Vertragstest SCHEMA-skill-text: Beispiel mit name, description und version, Ablehnung je fehlendem Feld, je falschem Typ, version unter 0 und eines Zusatzfelds. (CR-GC-1013)
 
 verify ▶ `SCHEMA-skill-text` · testRefs: `tests/vertrag/SCHEMA-skill-text.vertrag.test.ts`
 
-#### 3.4.278  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
+#### 3.4.279  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
 
 Vertragstest SCHEMA-steering-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-delta` · testRefs: `tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts`
 
-#### 3.4.279  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
+#### 3.4.280  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
 
 Vertragstest SCHEMA-steering-snapshot, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-snapshot` · testRefs: `tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts`
 
-#### 3.4.280  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
+#### 3.4.281  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
 
 Vertragstest SCHEMA-store-rebuild-notice, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-store-rebuild-notice` · testRefs: `tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts`
 
-#### 3.4.281  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
+#### 3.4.282  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
 
 Prueft GraphSuggestAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-suggest-answer` · testRefs: `tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts`
 
-#### 3.4.282  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
+#### 3.4.283  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
 
 Erzeugter Vertragstest SCHEMA-suggest-input: k und layer, Ablehnung ausserhalb 1 bis 20 und einer fremden Ebene. (CR-GC-1016)
 
 verify ▶ `SCHEMA-suggest-input` · testRefs: `tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts`
 
-#### 3.4.283  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
+#### 3.4.284  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
 
 Vertragstest SCHEMA-target-profile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-target-profile` · testRefs: `tests/vertrag/SCHEMA-target-profile.vertrag.test.ts`
 
-#### 3.4.284  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
+#### 3.4.285  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
 
 Vertragstest SCHEMA-test-impact-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-test-impact-anfrage` · testRefs: `tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts`
 
-#### 3.4.285  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
+#### 3.4.286  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
 
 Vertragstest SCHEMA-test-ingest-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-test-ingest-answer` · testRefs: `tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts`
 
-#### 3.4.286  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
+#### 3.4.287  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
 
 Vertragstest SCHEMA-test-ingest-input, aus dem Schema erzeugt (graphcode vertragstest): je Variante die Annahme, je Pflichtfeld die Ablehnung, Typ, Enum, Mindestlaenge und Zusatzfeld, dazu die Werteliste des Art-Felds. (CR-GC-992)
 
 verify ▶ `SCHEMA-test-ingest-input` · testRefs: `tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts`
 
-#### 3.4.287  `TEST-vertrag-test-refs` — Vertragstest TestRefs
+#### 3.4.288  `TEST-vertrag-test-refs` — Vertragstest TestRefs
 
 Vertragstest SCHEMA-test-refs, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-refs` · testRefs: `tests/vertrag/SCHEMA-test-refs.vertrag.test.ts`
 
-#### 3.4.288  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
+#### 3.4.289  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
 
 Vertragstest SCHEMA-test-selection, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-selection` · testRefs: `tests/vertrag/SCHEMA-test-selection.vertrag.test.ts`
 
-#### 3.4.289  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
+#### 3.4.290  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
 
 Erzeugter Vertragstest SCHEMA-tests-input: changeSet und depth, Ablehnung einer leeren Liste und negativer Tiefe. (CR-GC-1014)
 
 verify ▶ `SCHEMA-tests-input` · testRefs: `tests/vertrag/SCHEMA-tests-input.vertrag.test.ts`
 
-#### 3.4.290  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
+#### 3.4.291  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
 
 Erzeugter Vertragstest SCHEMA-tool-context: Beispiel, Ablehnung je fehlendem Mitglied, fremder Schlüssel. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/vertrag/SCHEMA-tool-context.vertrag.test.ts`
 
-#### 3.4.291  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
+#### 3.4.292  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
 
 Vertragstest SCHEMA-trajectory gegen das Paket @sigloch/learning-core/interfaces: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-trajectory` · testRefs: `tests/vertrag/SCHEMA-trajectory.vertrag.test.ts`
 
-#### 3.4.292  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
+#### 3.4.293  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
 
 Vertragstest SCHEMA-typbindung-eingabe, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-eingabe` · testRefs: `tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts`
 
-#### 3.4.293  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
+#### 3.4.294  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
 
 Vertragstest SCHEMA-typbindung-ergebnis, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-ergebnis` · testRefs: `tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts`
 
-#### 3.4.294  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
+#### 3.4.295  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
 
 Vertragstest SCHEMA-typbindung-optionen, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-optionen` · testRefs: `tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts`
 
-#### 3.4.295  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
+#### 3.4.296  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
 
 Vertragstest SCHEMA-update-event, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-update-event` · testRefs: `tests/vertrag/SCHEMA-update-event.vertrag.test.ts`
 
-#### 3.4.296  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
+#### 3.4.297  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
 
 Vertragstest SCHEMA-upgrade-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-upgrade-report` · testRefs: `tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts`
 
-#### 3.4.297  `TEST-vertrag-verlauf` — Vertragstest Verlauf
+#### 3.4.298  `TEST-vertrag-verlauf` — Vertragstest Verlauf
 
 Vertragstest SCHEMA-verlauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-verlauf` · testRefs: `tests/vertrag/SCHEMA-verlauf.vertrag.test.ts`
 
-#### 3.4.298  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
+#### 3.4.299  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
 
 Erzeugter Vertragstest SCHEMA-verlauf-request: mit und ohne Zwischenspeicher und Fenster, Ablehnung eines Fensters unter 1 und einer ungueltigen Policy. (CR-GC-1018)
 
 verify ▶ `SCHEMA-verlauf-request` · testRefs: `tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts`
 
-#### 3.4.299  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
+#### 3.4.300  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
 
 Erzeugter Vertragstest SCHEMA-vertragstest-bericht
 
 verify ▶ `SCHEMA-vertragstest-bericht` · testRefs: `tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts`
 
-#### 3.4.300  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
+#### 3.4.301  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
 
 Erzeugter Vertragstest SCHEMA-vertragstest-satz
 
 verify ▶ `SCHEMA-vertragstest-satz` · testRefs: `tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts`
 
-#### 3.4.301  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
+#### 3.4.302  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
 
 Vertragstest SCHEMA-vitest-lauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-vitest-lauf` · testRefs: `tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts`
 
-#### 3.4.302  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
+#### 3.4.303  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
 
 Vertragstest SCHEMA-work-set: das erzeugte Beispiel und die Ablehnung je Pflichtfeld, dazu von Hand die leere Menge, negative und gebrochene Zugzahl, leere uid. (CR-GC-975)
 
 verify ▶ `SCHEMA-work-set` · testRefs: `tests/vertrag/SCHEMA-work-set.vertrag.test.ts`
 
-#### 3.4.303  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
+#### 3.4.304  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
 
 Prueft ZugAnfrage gegen das Beispiel, jedes Pflichtfeld und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)
 
 verify ▶ `SCHEMA-zug-anfrage` · testRefs: `tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts`
 
-#### 3.4.304  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
+#### 3.4.305  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
 
 Vertragstest SCHEMA-zug-bericht, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-zug-bericht` · testRefs: `tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts`
 
-#### 3.4.305  `TEST-vertragstest-generator` — Vertragstest-Generator
+#### 3.4.306  `TEST-vertragstest-generator` — Vertragstest-Generator
 
 Unit-Tests des Erzeugers (je Konstrukt ein kleines Schema: verschachteltes Objekt, Liste, Tupel, Record, Union, optional, Tiefengrenze, rekursives z.lazy) und das Verb gegen ein Temp-Repo mit Parameter-Property: Datei entsteht, fremde und ungebundene SCHEMA fehlen, fehlendes Symbol im Bericht, uid ohne realRef ist Aufruffehler
 
 verify ▶ `REQ-contract-test-cases` · `REQ-contract-test-generation` · `REQ-contract-test-manual` · testRefs: `tests/vertragstest.test.ts`
 
-#### 3.4.306  `TEST-view-fmea` — Sicht FMEA zeigt Ort
+#### 3.4.307  `TEST-view-fmea` — Sicht FMEA zeigt Ort
 
 Abnahme der Datei tests/view-fmea.test.ts: die Sicht fmea sortiert nach Prioritaet und nennt je Risiko Kette, Traeger, Gegenmassnahme mit Erfueller oder fehlender Funktion, Nachweis mit Datei, Ergebnis und Datum sowie den Analyse-CR.
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/view-fmea.test.ts`
 
-#### 3.4.307  `TEST-views-auditor` — Sichten fuer den Auditor
+#### 3.4.308  `TEST-views-auditor` — Sichten fuer den Auditor
 
 Abnahme der Datei tests/views.auditor.test.ts: die Nachweismatrix zeigt, auf welcher Ebene eine Anforderung sitzt, und die Verifikationsmatrix, welcher Test eine Schnittstelle zwischen zwei Funktionen abdeckt. Beides stand im Graphen und war ohne Lauf nicht lesbar.
 
 verify ▶ `REQ-doc-export` · `REQ-readiness-model` · testRefs: `tests/views.auditor.test.ts`
 
-#### 3.4.308  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
+#### 3.4.309  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
 
 Abnahme der Datei tests/views.conformance.test.ts: eine Sicht darf nur lesen, was Ontologie und Regeln deklarieren. Die Fehlerklasse dagegen ist die volle Konformitaet auf einer leeren Sicht, also ein gruener Bericht ueber nichts.
 
 verify ▶ `REQ-doc-export` · `REQ-shared-views-no-fork` · testRefs: `tests/views.conformance.test.ts`
 
-#### 3.4.309  `TEST-violation-context` — Reparatur-Kontext am Verstoss
+#### 3.4.310  `TEST-violation-context` — Reparatur-Kontext am Verstoss
 
 Abnahme der Datei tests/mcp.violation-context.test.ts: die Regel-Werkzeuge reichen den Reparatur-Kontext der Contracts durch, statt ihn flachzuklopfen. Wer einen Verstoss aufloest, bekommt Hinweis und Kandidaten aus derselben Antwort, ohne eine zweite Abfrage.
 
 verify ▶ `REQ-precise-context` · `REQ-rule-enforcement` · testRefs: `tests/mcp.violation-context.test.ts`
 
-#### 3.4.310  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
+#### 3.4.311  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
 
 Der Skill-Text nennt nur Felder, Gruende und Regeln, die die Vertraege RiskCarriers, RequirementScope, ChainMetrics und der Regelkatalog tragen, und keine Rechenvorschrift. Der dritte Schritt liest answerPath und answerPathBlockedBy so, wie chainMetrics sie rechnet: die Liste nennt nur die Hindernisse auf dem Weg.
 
 verify ▶ `REQ-vorbereitung-constraints` · `REQ-vorbereitung-reads-metrics` · testRefs: `tests/skill-vorbereitung-felder.test.ts`
 
-#### 3.4.311  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
+#### 3.4.312  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
 
 Ein direkter handler-Aufruf bekommt die Defaults des Schemas (graph_elements limit 100) und scheitert bei ungueltiger Eingabe an der Pruefung.
 
 verify ▶ `REQ-tool-input-parsed-once` · `REQ-werkzeuge-wirken-im-repo` · testRefs: `tests/werkzeug-eingang-geparst.test.ts`
 
-#### 3.4.312  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
+#### 3.4.313  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
 
 Typ-Test (expectTypeOf, geprueft von tsc): ein Werkzeug der Fabrik hat sein Ergebnis statt any, das Schema bleibt am Werkzeug, ein unbekannter Name ist kein Schluessel.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · testRefs: `tests/werkzeug-register-typ.test.ts`
 
-#### 3.4.313  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
+#### 3.4.314  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
 
 Ein Spezifikationslauf, der in einem Zug alle Knoten anfasst, bekommt einen Umfang-Ausweis konstanter Groesse: die Scheibe als Zahl statt als uid-Liste, in allen drei Lesewerkzeugen, auf echtem Kuzu-Store.
 
 verify ▶ `REQ-token-efficiency` · testRefs: `tests/working-set.spezlauf.test.ts`
 
-#### 3.4.314  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
+#### 3.4.315  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
 
 Faehrt an einem Modell auf Platte je Zug einen Probelauf und wendet denselben Zug danach echt an. Prueft, dass jede Zeile des Berichts die Zeile von graph_metrics nach dem Anwenden ist, dass jede nicht genannte Zeile die von davor ist und dass entfallene Kennungen stimmen. Dazu der Zug ohne Wirkung mit leeren Listen und der abgelehnte Zug ohne Bericht. (CR-GC-790)
 
 verify ▶ `REQ-zug-zeigt-kennzahlen-danach` · testRefs: `tests/zug-kennzahlen-danach.test.ts`
 
-Traceability: 313 REQ · 313 verified · 0 without a verifying TEST (R-01).
+Traceability: 315 REQ · 315 verified · 0 without a verifying TEST (R-01).
 
 ### 3.5  Appendices
 

@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 109 SCHEMA · 289 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 109 SCHEMA · 290 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -178,7 +178,7 @@
 | `FLOW-channel-next-step` | `FUNC-graph-generate-tool` | `FUNC-agent-loop` |
 | `FLOW-channel-skill-reference` | `FUNC-graph-generate-tool` | `FUNC-agent-loop` |
 | `FLOW-channel-steer-advisory` | `FUNC-graph-mutate-tool` | `FUNC-agent-loop` |
-| `FLOW-cli-command` | `FUNC-cli-dispatch` | `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` |
+| `FLOW-cli-command` | `FUNC-cli-dispatch` | `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` |
 | `FLOW-cli-invocation` | `ACTOR-auftraggeber` | `FUNC-cli-dispatch` · `FUNC-commit-check` · `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · `FUNC-verify-lane-model` |
 | `FLOW-cli-invocation-import-code` | `FUNC-agent-loop` | `FUNC-cli-dispatch` |
 | `FLOW-cli-invocation-render` | `ACTOR-auftraggeber` | `FUNC-cli-dispatch` |
@@ -342,6 +342,7 @@
 | `FLOW-select-request` | `FUNC-resolve-tests-from-code` | `FUNC-select-tests` |
 | `FLOW-select-request-lane` | `FUNC-plan-code-lane` | `FUNC-select-tests` |
 | `FLOW-selected-tests` | `FUNC-select-tests` | `FUNC-plan-code-lane` · `FUNC-resolve-tests-from-code` |
+| `FLOW-service-verb-aufruf` | `FUNC-service-verbs` | `FUNC-host-socket` |
 | `FLOW-session-end` | `ACTOR-auftraggeber` | `FUNC-session-shutdown` |
 | `FLOW-session-entry` | `FUNC-gve-supervise` | `FUNC-gve-sessions` |
 | `FLOW-session-registry` | `FUNC-gve-sessions` | `FUNC-gve-supervise` |

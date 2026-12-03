@@ -240,6 +240,13 @@
 | `CR-GC-1056` | relation | `REQ-graph-snapshot-per-commit` |
 | `CR-GC-1057` | relation | `FUNC-close-violations` |
 | `CR-GC-1057` | relation | `FUNC-rules-tool` |
+| `CR-GC-1058` | relation | `FUNC-audit-stats` |
+| `CR-GC-1058` | relation | `FUNC-audit-trail` |
+| `CR-GC-1058` | relation | `FUNC-graph-merge-tool` |
+| `CR-GC-1058` | relation | `FUNC-graph-reseed-tool` |
+| `CR-GC-1058` | relation | `FUNC-serve-stdio` |
+| `CR-GC-1058` | relation | `FUNC-service-verbs` |
+| `CR-GC-1058` | relation | `SCHEMA-cli-command` |
 | `CR-GC-106` | relation | `MOD-projections` |
 | `CR-GC-106` | relation | `MS-1-specification` |
 | `CR-GC-106` | relation | `REQ-interface-schema` |
@@ -2098,6 +2105,7 @@
 | `FCHAIN-repo-lifecycle` | compose | `FUNC-collect-status` |
 | `FCHAIN-repo-lifecycle` | compose | `FUNC-harness-cli` |
 | `FCHAIN-repo-lifecycle` | compose | `FUNC-init-verb` |
+| `FCHAIN-repo-lifecycle` | compose | `FUNC-service-verbs` |
 | `FCHAIN-repo-lifecycle` | compose | `FUNC-sync-skills` |
 | `FCHAIN-repo-lifecycle` | compose | `FUNC-upgrade` |
 | `FCHAIN-schema-migration` | compose | `FUNC-apply-reseed` |
@@ -2388,6 +2396,7 @@
 | `FLOW-cli-command` | io | `FUNC-rewind` |
 | `FLOW-cli-command` | io | `FUNC-serve-sse` |
 | `FLOW-cli-command` | io | `FUNC-serve-stdio` |
+| `FLOW-cli-command` | io | `FUNC-service-verbs` |
 | `FLOW-cli-command` | io | `FUNC-sync-skills` |
 | `FLOW-cli-command` | io | `FUNC-upgrade` |
 | `FLOW-cli-command` | io | `FUNC-vertragstest-verb` |
@@ -2776,6 +2785,8 @@
 | `FLOW-selected-tests` | io | `FUNC-plan-code-lane` |
 | `FLOW-selected-tests` | io | `FUNC-resolve-tests-from-code` |
 | `FLOW-selected-tests` | relation | `SCHEMA-impacted-tests` |
+| `FLOW-service-verb-aufruf` | io | `FUNC-host-socket` |
+| `FLOW-service-verb-aufruf` | relation | `SCHEMA-shim-request` |
 | `FLOW-session-end` | io | `FUNC-session-shutdown` |
 | `FLOW-session-end` | relation | `SCHEMA-sitzungsende` |
 | `FLOW-session-entry` | io | `FUNC-gve-sessions` |
@@ -3064,6 +3075,7 @@
 | `FUNC-block-bedienung` | compose | `FUNC-plan-code-lane` |
 | `FUNC-block-bedienung` | compose | `FUNC-render-verb` |
 | `FUNC-block-bedienung` | compose | `FUNC-schlupf-aus-ci` |
+| `FUNC-block-bedienung` | compose | `FUNC-service-verbs` |
 | `FUNC-block-bedienung` | compose | `FUNC-upgrade` |
 | `FUNC-block-bedienung` | compose | `FUNC-verify-lane-code` |
 | `FUNC-block-bedienung` | compose | `FUNC-verify-lane-model` |
@@ -3599,7 +3611,11 @@
 | `FUNC-serve-stdio` | io | `FLOW-store-close` |
 | `FUNC-serve-stdio` | io | `FLOW-store-open` |
 | `FUNC-serve-stdio` | io | `FLOW-tool-surface` |
+| `FUNC-serve-stdio` | satisfy | `REQ-mcp-liste-ohne-service-operationen` |
 | `FUNC-serve-stdio` | satisfy | `REQ-stdio-fuehrt-im-repo-aus` |
+| `FUNC-service-verbs` | allocate | `MOD-surface` |
+| `FUNC-service-verbs` | io | `FLOW-service-verb-aufruf` |
+| `FUNC-service-verbs` | satisfy | `REQ-service-verb-ruft-host` |
 | `FUNC-session-shutdown` | allocate | `MOD-surface` |
 | `FUNC-session-shutdown` | io | `FLOW-export-flush` |
 | `FUNC-session-shutdown` | io | `FLOW-gve-stop` |
@@ -3735,6 +3751,7 @@
 | `MS-6-adoption` | compose | `UC-graph-time-travel` |
 | `MS-8-hardening` | relation | `MS-7-concurrency` |
 | `MS-9-generation` | relation | `MS-8-hardening` |
+| `REQ-agent-agnostic` | compose | `REQ-mcp-liste-ohne-service-operationen` |
 | `REQ-analyse-artefakt-vor-stempel` | compose | `REQ-analyse-zaehlt-mit-auftrag` |
 | `REQ-analyse-artefakt-vor-stempel` | compose | `REQ-se-plan-stempel-ganz-schreiben` |
 | `REQ-audit-trail` | compose | `REQ-audit-eintrag-code-stand` |
@@ -3834,6 +3851,7 @@
 | `REQ-modellaustausch` | compose | `REQ-render-document` |
 | `REQ-modellaustausch` | compose | `REQ-skill-import-code-nennt-verb` |
 | `REQ-modellaustausch` | compose | `REQ-srs-29148` |
+| `REQ-npx-distribution` | compose | `REQ-service-verb-ruft-host` |
 | `REQ-npx-distribution` | compose | `REQ-status-sammeln` |
 | `REQ-one-gate-per-repo` | compose | `REQ-gate-only-writes` |
 | `REQ-open-point-asked` | compose | `REQ-generate-offener-punkt-als-annahme` |
@@ -3982,6 +4000,7 @@
 | `TEST-abstraction` | verify | `REQ-abstraction` |
 | `TEST-advisory-roundtrip-latency` | verify | `REQ-advisory-roundtrip-latency` |
 | `TEST-agent-agnostic` | verify | `REQ-agent-agnostic` |
+| `TEST-agent-agnostic` | verify | `REQ-mcp-liste-ohne-service-operationen` |
 | `TEST-agent-loop-executes-skill` | verify | `REQ-agent-loop-executes-skill` |
 | `TEST-antwort-help-get-node-am-handler` | verify | `SCHEMA-get-node-answer` |
 | `TEST-antwort-help-get-node-am-handler` | verify | `SCHEMA-help-answer` |
@@ -4321,6 +4340,7 @@
 | `TEST-selective-test-audit` | verify | `SCHEMA-code-lane-plan` |
 | `TEST-selective-test-audit` | verify | `SCHEMA-impacted-tests` |
 | `TEST-selective-test-audit` | verify | `SCHEMA-test-selection` |
+| `TEST-service-verbs` | verify | `REQ-service-verb-ruft-host` |
 | `TEST-session-lifecycle` | verify | `REQ-host-abbau-3s` |
 | `TEST-session-lifecycle` | verify | `REQ-host-end-visible` |
 | `TEST-session-lifecycle` | verify | `REQ-session-leaves-nothing-behind` |

@@ -145,7 +145,7 @@ export const _FUNC_harness_cli: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_com
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_held_back_traces: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>) | Promise<z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>> = fn_FUNC_held_back_traces;
 // FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mcp-tool-registry
-// FUNC-host-socket: nicht prüfbar — mehrere Operationen: SCHEMA-mcp-tool-registry, SCHEMA-shim-request
+// FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-code, FLOW-mutate-answer-import-code-verb, FLOW-mutate-cmd-import-code-verb
 // FUNC-init-verb — src/surface/init-verb.ts#executeInit
@@ -200,6 +200,7 @@ export const _FUNC_serve_sse: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_comma
 // FUNC-serve-stdio — src/surface/mcp-server.ts#serveStdio
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_serve_stdio: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_serve_stdio;
+// FUNC-service-verbs: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-session-shutdown — src/surface/session-lifecycle.ts#SessionLifecycle
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_session_shutdown: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (void) | Promise<void> = fn_FUNC_session_shutdown;

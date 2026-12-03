@@ -132,6 +132,7 @@
 | `FUNC-select-tests` | FUNC | impactedTests(anfrage) |
 | `FUNC-serve-sse` | FUNC | serveSSE() |
 | `FUNC-serve-stdio` | FUNC | serveStdio() |
+| `FUNC-service-verbs` | FUNC | Service-Verben |
 | `FUNC-session-shutdown` | FUNC | SessionLifecycle |
 | `FUNC-stand-verlauf` | FUNC | Verlauf je Stand rechnen |
 | `FUNC-sync-skills` | FUNC | syncSkills |
@@ -283,6 +284,7 @@
 | `FUNC-select-tests` | `MOD-kernel-measure` |
 | `FUNC-serve-sse` | `MOD-surface` |
 | `FUNC-serve-stdio` | `MOD-surface` |
+| `FUNC-service-verbs` | `MOD-surface` |
 | `FUNC-session-shutdown` | `MOD-surface` |
 | `FUNC-stand-verlauf` | `MOD-projections` |
 | `FUNC-sync-skills` | `MOD-surface` |

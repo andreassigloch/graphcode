@@ -4,10 +4,10 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 313 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 315 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
-### System (SYS.2) — 70 REQ
+### System (SYS.2) — 72 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -42,6 +42,7 @@
 | `REQ-init-nennt-schritte` | `TEST-init-verb` | `FUNC-init-verb` | `MOD-surface` |
 | `REQ-install-idempotent` | `TEST-cli-scaffold` · `TEST-upgrade` | `MOD-surface` | — |
 | `REQ-interface-schema` | `TEST-readiness-completeness` | `MOD-projections` | — |
+| `REQ-mcp-liste-ohne-service-operationen` | `TEST-agent-agnostic` | `FUNC-serve-stdio` | `MOD-surface` |
 | `REQ-mcp-tool-registry` | `TEST-formate-ops` · `TEST-help-tool` · `TEST-mcp-readiness` · `TEST-mcp-stdio-server` | `FUNC-bind-tools` | `MOD-surface` |
 | `REQ-no-extraction` | `TEST-capture` · `TEST-import-code-verb` | `FCHAIN-model-import` | — |
 | `REQ-npx-distribution` | `TEST-distribution` | `SYS-graphcode` | — |
@@ -60,6 +61,7 @@
 | `REQ-risk-store-unreadable` | `TEST-store-recovery` | `MOD-kernel` | — |
 | `REQ-schema-version-migration` | `TEST-schema-migration` | — | — |
 | `REQ-self-contained-dist` | `TEST-distribution` | `MOD-surface` | — |
+| `REQ-service-verb-ruft-host` | `TEST-service-verbs` | `FUNC-service-verbs` | `MOD-surface` |
 | `REQ-session-leaves-nothing-behind` | `TEST-repo-lifecycle` · `TEST-session-lifecycle` | `FUNC-session-shutdown` | `MOD-surface` |
 | `REQ-single-kuzu-owner` | `TEST-bridge-follows-lock` · `TEST-gve-autostart` · `TEST-host-shim` · `TEST-mvp-e2e` · `TEST-session-lifecycle` · `TEST-status-verb` · `TEST-store-lock` | `MOD-kernel` | — |
 | `REQ-single-store` | `TEST-mvp-e2e` | `MOD-kernel` | — |
@@ -82,7 +84,7 @@
 | `REQ-versioned-cache` | `TEST-cache` | `MOD-surface` | — |
 | `REQ-werkzeuge-wirken-im-repo` | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` | — | — |
 
-### funktional (SWE.1 · HWE.1) — 211 REQ
+### funktional (SWE.1 · HWE.1) — 212 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -249,6 +251,7 @@
 | `REQ-se-plan-stempel-ganz-schreiben` | `TEST-task-analysen` | `MOD-agent-surface` | — |
 | `REQ-seed-prueft-kanten` | `TEST-import-rejected-traces` | `FUNC-seed-from-json` | `MOD-kernel` |
 | `REQ-selective-code-lane` | `TEST-selection-measured-loads` · `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
+| `REQ-service-verb-ruft-host` | `TEST-service-verbs` | `FUNC-service-verbs` | `MOD-surface` |
 | `REQ-single-measurement-path` | `TEST-graph-metrics` · `TEST-single-measurement-path` · `TEST-steering-snapshot` | `FUNC-take-steering-snapshot` | `MOD-kernel-measure` |
 | `REQ-single-write-door` | `TEST-host-shim` · `TEST-mutate-input-formate` · `TEST-occ` · `TEST-single-write-door` | `FUNC-mutate` | `MOD-kernel` |
 | `REQ-sitzung-einstieg` | `TEST-sitzung-kpi` | — | — |
@@ -369,7 +372,7 @@
 | `REQ-steering-promise-one-owner` | `TEST-steering-promise-one-owner` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-test-result-withdrawn-on-change` | `TEST-test-result-withdrawn-on-change` | `FUNC-test-ingest` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 231 REQ
+### Entwurf (SWE.3 · HWE.2) — 233 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -475,6 +478,7 @@
 | `REQ-live-event-in-contracts` | `TEST-live-event-contract` | `MOD-surface` | — |
 | `REQ-llm-modell-aus-konfiguration` | `TEST-import-doc-modell` | `FUNC-import-doc` | `MOD-agent-surface` |
 | `REQ-loop-round-log` | `TEST-loop-round-log` | `FUNC-generation-step` | `MOD-loop` |
+| `REQ-mcp-liste-ohne-service-operationen` | `TEST-agent-agnostic` | `FUNC-serve-stdio` | `MOD-surface` |
 | `REQ-mcp-tool-registry` | `TEST-formate-ops` · `TEST-help-tool` · `TEST-mcp-readiness` · `TEST-mcp-stdio-server` | `FUNC-bind-tools` | `MOD-surface` |
 | `REQ-measurement-vector-contract-tested` | `TEST-measurement-vector-contract` | `FUNC-take-steering-snapshot` | `MOD-kernel-measure` |
 | `REQ-merge-ohne-konflikt` | `TEST-merge` | `FUNC-merge-nodes` | `MOD-kernel` |
@@ -543,6 +547,7 @@
 | `REQ-seed-prueft-kanten` | `TEST-import-rejected-traces` | `FUNC-seed-from-json` | `MOD-kernel` |
 | `REQ-selective-code-lane` | `TEST-selection-measured-loads` · `TEST-selective-test-audit` | `FUNC-plan-code-lane` | `MOD-projections` |
 | `REQ-self-contained-dist` | `TEST-distribution` | `MOD-surface` | — |
+| `REQ-service-verb-ruft-host` | `TEST-service-verbs` | `FUNC-service-verbs` | `MOD-surface` |
 | `REQ-session-leaves-nothing-behind` | `TEST-repo-lifecycle` · `TEST-session-lifecycle` | `FUNC-session-shutdown` | `MOD-surface` |
 | `REQ-shared-views-no-fork` | `TEST-shared-views-no-fork` · `TEST-views-conformance` | `MOD-projections` | — |
 | `REQ-single-kuzu-owner` | `TEST-bridge-follows-lock` · `TEST-gve-autostart` · `TEST-host-shim` · `TEST-mvp-e2e` · `TEST-session-lifecycle` · `TEST-status-verb` · `TEST-store-lock` | `MOD-kernel` | — |

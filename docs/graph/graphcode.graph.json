@@ -7125,6 +7125,18 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-service-verb-aufruf",
+      "type": "FLOW",
+      "name": "Werkzeugaufruf eines Service-Verbs",
+      "description": "Der Werkzeugaufruf eines Service-Verbs an den Host-Socket: Werkzeugname und Eingabe als eine JSON-Zeile. Beleg: src/surface/service-verbs.ts, executeServiceVerb ruft callHost. (CR-GC-1058)",
+      "sync": "sync",
+      "realRef": {
+        "file": "src/surface/host-shim.ts",
+        "symbol": "handleLine",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "FLOW-session-end",
       "type": "FLOW",
       "name": "Sitzungsende",
@@ -8972,6 +8984,17 @@
       }
     },
     {
+      "id": "FUNC-service-verbs",
+      "type": "FUNC",
+      "name": "Service-Verben",
+      "description": "Die Verben graphcode merge, reseed, audit-trail und audit-stats: jedes ruft den Handler seines Werkzeugs ueber den Host-Socket des laufenden Hosts und gibt das Ergebnis als JSON aus. Oeffnet keinen Store. Laeuft kein Host, endet das Verb mit einer Meldung. (CR-GC-1058)",
+      "realRef": {
+        "file": "src/surface/service-verbs.ts",
+        "symbol": "executeServiceVerb",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "FUNC-session-shutdown",
       "type": "FUNC",
       "name": "SessionLifecycle",
@@ -10547,6 +10570,15 @@
       "updated_at": "2026-06-18T00:00:00.000Z"
     },
     {
+      "id": "REQ-mcp-liste-ohne-service-operationen",
+      "type": "REQ",
+      "name": "MCP-Liste ohne Service-Operationen",
+      "description": "Die Werkzeugliste, die der MCP-Server einem Agenten nennt, darf graph_merge, graph_reseed, audit_trail und audit_stats nicht enthalten; ihre Handler bleiben im Register.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-mcp-tool-registry",
       "type": "REQ",
       "name": "MCP-Tool-Registry an Harness gebunden",
@@ -11697,6 +11729,15 @@
       "updated_at": "2026-06-18T00:00:00.000Z"
     },
     {
+      "id": "REQ-service-verb-ruft-host",
+      "type": "REQ",
+      "name": "Service-Verb ruft den Handler des laufenden Hosts",
+      "description": "Wenn der Auftraggeber graphcode merge, reseed, audit-trail oder audit-stats aufruft, muss das Verb den Handler des zugehoerigen Werkzeugs ueber den laufenden Host rufen und das Ergebnis als JSON auf stdout ausgeben; laeuft kein Host, muss es mit einer Meldung und Exit 1 enden.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-session-leaves-nothing-behind",
       "type": "REQ",
       "name": "Sitzungsende hinterlaesst nichts",
@@ -12545,7 +12586,7 @@
       "id": "SCHEMA-cli-command",
       "type": "SCHEMA",
       "name": "CliCommand",
-      "description": "Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, render, rewind, upgrade, skills, vertragstest. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984)",
+      "description": "Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, render, rewind, upgrade, skills, vertragstest, typbindung, merge, reseed, audit-trail, audit-stats. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984, CR-GC-1058)",
       "status": "reviewed",
       "created_at": "2026-06-16T00:00:00.000Z",
       "zodDefinition": null,
@@ -13724,7 +13765,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-03T09:39:58.221Z"
         }
       ]
     },
@@ -15145,7 +15186,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-03T09:39:58.221Z"
         }
       ]
     },
@@ -15867,6 +15908,21 @@
           "level": "integration",
           "result": "passed",
           "ranAt": "2026-12-01T18:34:23.801Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-service-verbs",
+      "type": "TEST",
+      "name": "Service-Verben gegen echten Host",
+      "description": "Jedes der vier Verben liefert gegen einen echten Host mit Store auf Platte das Ergebnis seines Werkzeugs; merge hinterlaesst den Audit-Eintrag; kein JSON, Schemafehler und fehlender Host enden mit Meldung und Exit 1; der gebaute Einstieg dist/cli.js verhaelt sich gleich. (CR-GC-1058)",
+      "testRefs": [
+        {
+          "file": "tests/service-verbs.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-03T09:39:58.221Z"
         }
       ]
     },
@@ -16883,7 +16939,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-01T18:34:23.801Z"
+          "ranAt": "2026-12-03T09:39:58.221Z"
         }
       ]
     },
@@ -19809,6 +19865,41 @@
     {
       "source": "CR-GC-1057",
       "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-audit-stats",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-audit-trail",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-graph-merge-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-graph-reseed-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-serve-stdio",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "FUNC-service-verbs",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1058",
+      "target": "SCHEMA-cli-command",
       "type": "relation"
     },
     {
@@ -29398,6 +29489,11 @@
     },
     {
       "source": "FCHAIN-repo-lifecycle",
+      "target": "FUNC-service-verbs",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-repo-lifecycle",
       "target": "FUNC-sync-skills",
       "type": "compose"
     },
@@ -30853,6 +30949,11 @@
     {
       "source": "FLOW-cli-command",
       "target": "FUNC-serve-stdio",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-cli-command",
+      "target": "FUNC-service-verbs",
       "type": "io"
     },
     {
@@ -32809,6 +32910,16 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-service-verb-aufruf",
+      "target": "FUNC-host-socket",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-service-verb-aufruf",
+      "target": "SCHEMA-shim-request",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-session-end",
       "target": "FUNC-session-shutdown",
       "type": "io"
@@ -34250,6 +34361,11 @@
     {
       "source": "FUNC-block-bedienung",
       "target": "FUNC-schlupf-aus-ci",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-service-verbs",
       "type": "compose"
     },
     {
@@ -36962,7 +37078,27 @@
     },
     {
       "source": "FUNC-serve-stdio",
+      "target": "REQ-mcp-liste-ohne-service-operationen",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-serve-stdio",
       "target": "REQ-stdio-fuehrt-im-repo-aus",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-service-verbs",
+      "target": "MOD-surface",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-service-verbs",
+      "target": "FLOW-service-verb-aufruf",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-service-verbs",
+      "target": "REQ-service-verb-ruft-host",
       "type": "satisfy"
     },
     {
@@ -37666,6 +37802,11 @@
       "weight": "1"
     },
     {
+      "source": "REQ-agent-agnostic",
+      "target": "REQ-mcp-liste-ohne-service-operationen",
+      "type": "compose"
+    },
+    {
       "source": "REQ-analyse-artefakt-vor-stempel",
       "target": "REQ-analyse-zaehlt-mit-auftrag",
       "type": "compose"
@@ -38164,6 +38305,11 @@
     {
       "source": "REQ-modellaustausch",
       "target": "REQ-srs-29148",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-npx-distribution",
+      "target": "REQ-service-verb-ruft-host",
       "type": "compose"
     },
     {
@@ -38941,6 +39087,11 @@
       "type": "verify",
       "weight": 1,
       "created_at": "2026-06-19T00:00:00.000Z"
+    },
+    {
+      "source": "TEST-agent-agnostic",
+      "target": "REQ-mcp-liste-ohne-service-operationen",
+      "type": "verify"
     },
     {
       "source": "TEST-agent-loop-executes-skill",
@@ -40730,6 +40881,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-service-verbs",
+      "target": "REQ-service-verb-ruft-host",
+      "type": "verify"
+    },
+    {
       "source": "TEST-session-lifecycle",
       "target": "REQ-host-abbau-3s",
       "type": "verify"
@@ -42513,5 +42669,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1731
+  "graphVersion": 1735
 }
