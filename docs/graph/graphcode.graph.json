@@ -616,6 +616,24 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1077",
+      "type": "CR",
+      "name": "Namenskonvention als Boot-Info: semantischer Slug + klar definierter Knotentyp",
+      "description": "docs/cr/open/CR-GC-1077-namenskonvention-als-boot-info-semantisc.md"
+    },
+    {
+      "id": "CR-GC-1078",
+      "type": "CR",
+      "name": "Sichten bekommen keine Repo-Konfiguration: fmea.md nimmt die Schwelle aus DEFAULT_METRIC_POLICY",
+      "description": "docs/cr/open/CR-GC-1078-sichten-bekommen-keine-repo-konfiguratio.md"
+    },
+    {
+      "id": "CR-GC-1079",
+      "type": "CR",
+      "name": "scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden",
+      "description": "docs/cr/open/CR-GC-1079-scaffold-ts-649-zeilen-144-seit-sept-ent.md"
+    },
+    {
       "id": "CR-GC-108",
       "type": "CR",
       "name": "Test-Konzept im Graph + Benchmark-REQ",
@@ -623,6 +641,24 @@
       "status": "done",
       "created_at": "2026-06-16T00:00:00.000Z",
       "commitRef": "0193f67"
+    },
+    {
+      "id": "CR-GC-1080",
+      "type": "CR",
+      "name": "se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen",
+      "description": "docs/cr/open/CR-GC-1080-se-bau-version-9-sechs-anweisungen-aus-p.md"
+    },
+    {
+      "id": "CR-GC-1081",
+      "type": "CR",
+      "name": "Deutsche Sätze in generierten Dokumenten eines englischen Modells",
+      "description": "docs/cr/open/CR-GC-1081-deutsche-sa-tze-in-generierten-dokumente.md"
+    },
+    {
+      "id": "CR-GC-1082",
+      "type": "CR",
+      "name": "Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest",
+      "description": "docs/cr/open/CR-GC-1082-kein-zwang-zur-rueckmeldung-ein-commit-o.md"
     },
     {
       "id": "CR-GC-109",
@@ -42839,5 +42875,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1774
+  "graphVersion": 1780
 }

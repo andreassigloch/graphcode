@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 677 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 683 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 677 CR · 663 done · 1 open.
+Total: 683 CR · 663 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -297,6 +297,12 @@ Total: 677 CR · 663 done · 1 open.
 | `CR-GC-1072` | n/a | OCC-Meldung: ohne Überschneidung mit currentVersion erneut senden; changedUids mit Nachbarn gelöschter Knoten |
 | `CR-GC-1073` | done | report.ts unter 500 Zeilen — graph_help und graph_authoring_guide in report-help.ts |
 | `CR-GC-1074` | done | Fixtures nennen rules_get_violations statt rules_evaluate |
+| `CR-GC-1077` | n/a | Namenskonvention als Boot-Info: semantischer Slug + klar definierter Knotentyp |
+| `CR-GC-1078` | n/a | Sichten bekommen keine Repo-Konfiguration: fmea.md nimmt die Schwelle aus DEFAULT_METRIC_POLICY |
+| `CR-GC-1079` | n/a | scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden |
+| `CR-GC-1080` | n/a | se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen |
+| `CR-GC-1081` | n/a | Deutsche Sätze in generierten Dokumenten eines englischen Modells |
+| `CR-GC-1082` | n/a | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |
