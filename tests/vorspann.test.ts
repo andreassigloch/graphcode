@@ -71,7 +71,7 @@ describe('CR-GC-612: eine Werkzeugbeschreibung sagt WANN, nicht WAS ES BEDEUTET'
   it('die vier Umgezogenen sind ueber graph_help erreichbar — verschoben, nicht geloescht', () => {
     // Ohne diese Gegenprobe waere "kuerzer" einfach "weniger". Die Hilfe muss die Genauigkeit
     // tragen, die aus der Beschreibung verschwunden ist.
-    for (const id of ['graph_readiness', 'graph_metrics', 'rules_evaluate', 'graph_suggest']) {
+    for (const id of ['graph_readiness', 'graph_metrics', 'rules_get_violations', 'graph_suggest']) {
       const e = helpEntry(id);
       expect(e, `${id} hat keinen Hilfe-Eintrag`).toBeDefined();
       expect(e!.kind).toBe('tool');

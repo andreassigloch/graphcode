@@ -174,7 +174,7 @@ export function werkzeugNutzung(saetze) {
       if (k === 'graph_mutate') n.mutate++;
       if (k === 'graph_impact') n.impact++;
       if (k === 'graph_expand') n.expand++;
-      if (k === 'rules_evaluate') n.rulesEvaluate++;
+      if (k === 'rules_evaluate' || k === 'rules_get_violations') n.rulesEvaluate++; // alte Transkripte nennen rules_evaluate
       continue;
     }
     if (name === 'Grep' || name === 'Glob') { n.grepGlobDocReads++; continue; }

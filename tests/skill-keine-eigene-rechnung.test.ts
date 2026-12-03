@@ -68,9 +68,9 @@ describe('TEST-skill-keine-eigene-rechnung (CR-GC-940)', () => {
     expect(optimize).toMatch(/\| Befunde \| je Regel die Zahl aus `rules_get_violations\(\{ detail: "grouped" \}\)`, ohne die Stufen Bindung und Abgleich/);
   });
 
-  it('Nr. 17: se-status liest die Reihenfolge aus rules_evaluate grouped, es zählt nicht selbst', () => {
+  it('Nr. 17: se-status liest die Reihenfolge aus rules_get_violations grouped, es zählt nicht selbst', () => {
     expect(status).not.toContain('carrying the most error-severity violations');
-    expect(status).toMatch(/first three groups of `rules_evaluate\(\{ detail: "grouped" \}\)`/);
+    expect(status).toMatch(/first three groups of `rules_get_violations\(\{ scope: "all", detail: "grouped" \}\)`/);
     expect(status).not.toMatch(/rank the fixes by violation severity\/count/);
   });
 

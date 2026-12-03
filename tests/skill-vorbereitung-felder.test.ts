@@ -103,7 +103,7 @@ describe('se-vorbereitung liest Kennzahlen und Befunde, er rechnet nichts (CR-GC
   });
 
   it('er liest aus graph_metrics und den Regelbefunden und schreibt nur durchs Gate', () => {
-    for (const werkzeug of ['graph_metrics', 'rules_evaluate', 'rules_get_violations', 'graph_mutate']) {
+    for (const werkzeug of ['graph_metrics', 'rules_get_violations', 'graph_mutate']) {
       expect(skill, werkzeug).toContain(`\`${werkzeug}\``);
     }
   });

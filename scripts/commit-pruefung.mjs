@@ -8,7 +8,7 @@
  * solcher Befund bricht den Commit ab. Befunde an Dateien, die der Commit nicht anfasst, nennt die Prüfung als Zahl.
  *
  * Die Regeln urteilt contracts, die Aufrufe liefert `extractCallFacts` — dieselbe `conformanceEvaluation`, die
- * `rules_evaluate` fährt. Das Skript liest nur den Index und filtert.
+ * `rules_get_violations` mit `scope: "all"` fährt. Das Skript liest nur den Index und filtert.
  *
  * Exit 0: nichts zu melden. Exit 1: Befunde an gestagten Dateien, oder die Prüfung konnte nicht laufen.
  *

@@ -1,14 +1,14 @@
 ---
 name: se:close-violations
-version: 9
+version: 10
 description: Work the open findings of the governed graph down to zero — errors first, then warnings rule by rule; fix in the model, accept with a reason what the order leaves out, ask instead of inventing
 ---
 
-Work the open findings of the live governed graph down to zero. graphcode computes the work list and the fix-context; you decide the semantic fit. **Done** means: `rules_evaluate` reports no error and no open warning. A finding that its carrier has accepted with a reason is not open.
+Work the open findings of the live governed graph down to zero. graphcode computes the work list and the fix-context; you decide the semantic fit. **Done** means: `rules_get_violations` with `scope: "all"` reports no error and no open warning. A finding that its carrier has accepted with a reason is not open.
 
 ## The work list
 
-`rules_evaluate` `{ "detail": "grouped" }` — one group per rule: `stage`, `count`, `message`, `fixHint`, `elementIds`. Read `skipped` as well: a rule that was not evaluated has not passed.
+`rules_get_violations` `{ "scope": "all", "detail": "grouped" }` — one group per rule: `stage`, `count`, `message`, `fixHint`, `elementIds`. Read `skipped` as well: a rule that was not evaluated has not passed.
 
 Order — the groups arrive in it, take them from the top:
 1. **Errors first** — they block every further write.
@@ -19,7 +19,7 @@ Order — the groups arrive in it, take them from the top:
 
 ## Three ways out of a finding — pick one, never a fourth
 
-**1. Fix it in the model.** Follow the `fixHint`. For a missing trace, `rules_get_violations` `{ "ruleId": "<id>", "detail": "full" }` carries `context.candidate_targets`, ranked by overlap — the top hit is usually right, but ranking is a hint, not truth: check that the edge makes semantic sense (does this TEST actually verify this REQ?).
+**1. Fix it in the model.** Follow the `fixHint`. For a missing trace, `rules_get_violations` `{ "scope": "all", "ruleId": "<id>", "detail": "full" }` carries `context.candidate_targets`, ranked by overlap — the top hit is usually right, but ranking is a hint, not truth: check that the edge makes semantic sense (does this TEST actually verify this REQ?).
 
 ```
 ## Edges
@@ -38,7 +38,7 @@ A duplicate (ND-01, ND-02) is a candidate, not a verdict. Check each pair. Merge
 @acceptedFindings [{"ruleId":"AF-04","reason":"Fehlerbetrachtung ist in diesem Auftrag nicht beauftragt"}]
 ```
 
-An accepted finding keeps showing in `rules_evaluate`; compare against `acceptedFindings` yourself before you call something open. The mark still counts an accepted finding — report it as accepted, not as gone. Architecture rules are never accepted — solve them in the model. If such a finding stays standing, write the reason into the `description` of its element; the warning keeps firing, and the next report need not explain it anew.
+An accepted finding keeps showing in `rules_get_violations`; compare against `acceptedFindings` yourself before you call something open. The mark still counts an accepted finding — report it as accepted, not as gone. Architecture rules are never accepted — solve them in the model. If such a finding stays standing, write the reason into the `description` of its element; the warning keeps firing, and the next report need not explain it anew.
 
 **3. Ask the user** — when the fix needs a value or a decision the order does not contain: a limit, a format, which of two structures is meant. One question, the options, what each one changes. Then continue with the next rule while you wait.
 

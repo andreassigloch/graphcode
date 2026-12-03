@@ -1,6 +1,6 @@
 ---
 name: se-vorbereitung
-version: 13
+version: 14
 description: Modell vor den Kettenanalysen vorbereiten — Wirkketten schließen, Gegenmaßnahmen und Constraints dem tiefsten Träger zuordnen, das Merkmal synchron/asynchron der Flüsse nachprüfen, jeden Fluss am Code prüfen. Am Abschluss der Modulstufe (Marke PDR), vor se-fmea. Schlägt Züge vor, baut nicht selbst um.
 ---
 
@@ -17,7 +17,7 @@ Du führst durch fünf Schritte. Je Lücke schlägst vor, was sie schließt, und
 Die gewählten Züge sind ein gewöhnlicher CR im Repo des Modells und gehen durch `graph_mutate`.
 Nenne bei jedem `graph_mutate` dieses Skills `skill: "se-vorbereitung"`; so zählt das Audit den Zug unter diesem Skill.
 Du rechnest keine Kennzahl: was du brauchst, liest du aus `graph_metrics` und aus den Befunden
-(`rules_evaluate`, `rules_get_violations`). Du beurteilst kein Risiko und keine Laufzeit.
+(`rules_get_violations`). Du beurteilst kein Risiko und keine Laufzeit.
 
 **Einheit ist eine Wirkkette.** Ohne benannte Kette gehst du die Ketten des Umfangs einzeln durch
 (`graph_elements({ type: "FCHAIN" })`). Ein späterer Schritt beginnt erst, wenn der frühere nichts
@@ -183,7 +183,7 @@ graphcodes eigenem Modell nannten etwa 4 von 10 Flüssen einen Weg, den kein Cod
 (CR-GC-832..838). RC-12 und RC-13 prüfen die Flüsse gegen die Aufrufe im Code.
 
 ```
-rules_evaluate({ detail: "grouped" })   # RC-12, RC-13 und callCoverage
+rules_get_violations({ scope: "all", detail: "grouped" })   # RC-12, RC-13 und callCoverage
 ```
 
 - `RC-12`: zwischen den Funktionen eines Flusses mit `sync: sync` liegt kein Weg von höchstens 3 Aufrufen, in keiner Richtung.

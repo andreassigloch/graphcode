@@ -15849,7 +15849,7 @@
       ]
     },
     "tests/skill-faq-angleich.test.ts": {
-      "hash": "5cf38f6160c10ca2",
+      "hash": "608bf938fc61017c",
       "liest": [],
       "laedt": [
         ".claude/commands/se-umbau.md",
@@ -15895,7 +15895,7 @@
       ]
     },
     "tests/skill-import-code-recovery.test.ts": {
-      "hash": "c63926a3fd208dd5",
+      "hash": "763d60a6801fee60",
       "liest": [],
       "laedt": [
         ".claude/commands/se/import-code.md",
@@ -15939,7 +15939,7 @@
       ]
     },
     "tests/skill-keine-eigene-rechnung.test.ts": {
-      "hash": "8767dc7d27954bce",
+      "hash": "3abc3d8c62fcd32f",
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
@@ -15951,7 +15951,6 @@
         ".claude/commands/se/generate.md",
         ".claude/commands/se/import-code.md",
         ".claude/commands/se/optimize.md",
-        ".env",
         "src/kernel/measure/focus-set.ts",
         "src/loop/decisions.ts",
         "src/projections/authoring-example.ts",
@@ -16583,11 +16582,10 @@
       ]
     },
     "tests/skill-vorbereitung-felder.test.ts": {
-      "hash": "95d3e556d2d238ca",
+      "hash": "bf16bb89fe6e90c5",
       "liest": [],
       "laedt": [
         ".claude/commands/se-vorbereitung.md",
-        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
         "src/kernel/conformance.ts",
@@ -24933,7 +24931,7 @@
       ]
     },
     "tests/vorspann.test.ts": {
-      "hash": "a6da23ec6348b307",
+      "hash": "b7db5242e7539dad",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -24965,7 +24963,6 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
