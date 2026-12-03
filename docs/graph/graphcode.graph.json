@@ -567,7 +567,8 @@
       "id": "CR-GC-1069",
       "type": "CR",
       "name": "se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen",
-      "description": "docs/cr/open/CR-GC-1069-se-author-req-verbot-der-klammer-am-zeil.md"
+      "description": "docs/cr/done/CR-GC-1069-se-author-req-verbot-der-klammer-am-zeil.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-107",
@@ -42858,5 +42859,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1759
+  "graphVersion": 1760
 }
