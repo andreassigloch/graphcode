@@ -32,3 +32,16 @@ Nur die genannten Dateien. Beide Werkzeuge leben bis CR-GC-1065; jeder Teil blei
 ## Entscheidungen
 
 keine
+
+## Ergebnis
+
+- Code: Commit b4caa6db (Lane ITEM-2026-1839). Ganze Suite über `aise integrate` grün.
+- Skill-Versionen: se-retro 9 auf 10, se-status 4 auf 5, se-vorbereitung 13 auf 14, se:close-violations 9 auf 10,
+  se:import-code 6 auf 7.
+- Abweichung 1: zwei Testdateien außerhalb der Liste nachgezogen, weil sie die Version von se:import-code fest
+  erwarten (`tests/skill-faq-angleich.test.ts`, `tests/skill-import-code-recovery.test.ts`); dazu
+  `scripts/model-test-set.json` (Messung).
+- Stehen geblieben 1: `scripts/retro-kpi.mjs` zählt beide Namen; alte Transkripte nennen `rules_evaluate`.
+- Stehen geblieben 2: `tests/skill-keine-eigene-rechnung.test.ts` prüft den Hilfetext von `rules_evaluate`
+  (Reihenfolge „Fehler zuerst“). Der Hilfetext von `rules_get_violations` nennt die Reihenfolge nicht. Geht an
+  CR-GC-1065.

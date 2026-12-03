@@ -514,7 +514,8 @@
       "id": "CR-GC-1061",
       "type": "CR",
       "name": "CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien)",
-      "description": "docs/cr/open/CR-GC-1061-cr-gc-1060-schritt-3a-skills-und-skripte.md"
+      "description": "docs/cr/done/CR-GC-1061-cr-gc-1060-schritt-3a-skills-und-skripte.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1062",
@@ -42847,5 +42848,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1753
+  "graphVersion": 1754
 }
