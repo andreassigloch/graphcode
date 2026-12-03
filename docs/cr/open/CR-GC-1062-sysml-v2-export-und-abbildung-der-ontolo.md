@@ -37,6 +37,28 @@ Token, 43 % mehr Zeichen. Der Prototyp lässt Name, `realRef`, `kinds` und `sync
 Die Masse eines Modells liegt in den Beschreibungstexten, nicht in der Notation. Der Unterschied liegt in der Lesbarkeit für ein
 Modell (eine Kante je Zeile mit Liste der Ziele gegen verschachtelte Blöcke), nicht in einer Größenordnung.
 
+## Korpus-Prüfung OMG-Beispiele (2026-12-03)
+
+Korpus: `Systems-Modeling/SysML-v2-Release`, Tag 2026-09.1, `sysml/src/examples`, 96 Dateien, EPL-2.0.
+
+**Validator am Korpus:** `sysml-validate` 0.59.2 mit mitgelieferter Standardbibliothek: 3 Fehler in 96 Dateien, alle
+Einheiten-Dimensionsprüfungen (UNIT001/UNIT002 in `Dynamics.sysml`, `Turbojet Stage Analysis.sysml`). Das Werkzeug trägt den
+Korpus; die drei Stellen sind vor Nutzung als Fixture zu klären (Beispiel oder Validator).
+
+**Abdeckung nach E1–E11** (Schlüsselwort-Zählung ohne Kommentare, Näherung; `then`, `if`, `do`, `ref` zählen auch
+Nebenbedeutungen):
+
+| Klasse | Vorkommen | Anteil | häufigste |
+|---|---|---|---|
+| direkt abbildbar (E1–E4, E7) | 2 332 | 49 % | part 482, part def 213, action 162, port 159, item 93, requirement 72, flow 67, perform 65 |
+| per Konvention (E5, E6, E8) | 1 293 | 27 % | attribute 500, then 163, Metadaten-# 85, state 62, constraint 53, first 51, accept 37, variant 27, calc def 25 |
+| per Auflösung (E9) | 668 | 14 % | Redefinition `:>>` 465, redefines 158, subsets 31, abstract 14 |
+| Befund, kein Gegenstück | 448 | 9 % | ref 91, event 89, occurrence 64, individual 50, snapshot/timeslice 42, analysis 27, send 24, assign 15, view/viewpoint 14 |
+
+Folge: Rund 90 % der Vorkommen haben eine Regel. Der Rest betrifft Individuen und Zeitscheiben, Analysis Cases, Views und
+Ablaufsprache (`send`, `assign`, Schleifen); der Import meldet sie als Befund. Der größte Posten der Konvention sind Attribute:
+Der Import braucht für sie die PARAM-Abbildung (E5) als erstes.
+
 ## Abbildung beim Export
 
 | graphcode | SysML v2 |
@@ -190,7 +212,7 @@ Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
   (Lizenzschlüssel).
 - Testkorpus für den Import: Beispielmodelle und Bibliothek des offiziellen SysML-v2-Release (GitHub `Systems-Modeling`)
   stehen unter **EPL-2.0** (Lizenz geprüft 2026-12-03). Als Fixture ins Modul übernehmbar, unverändert und mit Lizenzdatei und
-  Copyright-Vermerk; eine geänderte Datei bleibt EPL-2.0. Noch nicht heruntergeladen.
+  Copyright-Vermerk; eine geänderte Datei bleibt EPL-2.0. Geprüft am Tag 2026-09.1 (Abschnitt Korpus-Prüfung).
 - Paketname des Moduls (E10), beim Anlegen in sigloch-modules festlegen.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
 - E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
