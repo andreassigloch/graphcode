@@ -226,3 +226,28 @@ describe('se-fmea Version 9: Eingang pruefen, Umfang und Traeger lesen, Ergebnis
     expect(skill).toContain('AIAG-VDA');
   });
 });
+
+describe('se-fmea Version 17: jede bewertete Fehlerart wird Risiko-REQ (CR-GC-1070)', () => {
+  it('der Kopf traegt Version 17', () => {
+    expect(Number(skill.match(/^version: (\d+)$/m)![1])).toBeGreaterThanOrEqual(17);
+  });
+
+  it('der Abschluss fragt nicht je Fehlerart und kennt keine Empfehlung leave', () => {
+    expect(skill).not.toMatch(/`leave`/);
+    expect(skill).not.toMatch(/recommendation per line/);
+    expect(skill).not.toMatch(/Ask which of them to write/);
+  });
+
+  it('Schritt 1 schreibt jede bewertete Fehlerart, auch Low-AP, als Risiko-REQ mit severity, occurrence, detection', () => {
+    const schritt1 = skill.split('\n').find((z) => z.startsWith('1. **Write every rated failure mode'))!;
+    expect(schritt1, 'Schritt 1 fehlt').toBeDefined();
+    expect(schritt1).toMatch(/every rated failure mode[^\n]*risk `REQ`/);
+    expect(schritt1).toMatch(/Low AP included/);
+    for (const f of ['severity', 'occurrence', 'detection']) expect(schritt1).toContain(`\`${f}\``);
+    expect(schritt1, 'der Nutzer waehlt nur Gegenmassnahmen').toMatch(/only which countermeasures become/);
+  });
+
+  it('eine am Code widerlegte Fehlerart wird nicht geschrieben und im Bericht mit Beleg genannt', () => {
+    expect(skill).toMatch(/refuted by the code[^\n]*not written[^\n]*closing report[^\n]*evidence/);
+  });
+});

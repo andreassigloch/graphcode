@@ -16010,11 +16010,10 @@
       ]
     },
     "tests/skill-fmea-orte.test.ts": {
-      "hash": "7c3d4fd603ecc442",
+      "hash": "83be6362c8662830",
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
-        ".env",
         "src/projections/tool-help.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
