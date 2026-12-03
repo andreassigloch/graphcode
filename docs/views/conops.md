@@ -250,6 +250,8 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1063` | done | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) | `FUNC-rules-tool` |
 | `CR-GC-1064` | done | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) | `FUNC-graph-mutate-tool` · `FUNC-rules-tool` |
 | `CR-GC-107` | done | Dashboard auf SE-Ontologie | `MOD-kernel` · `REQ-dashboard-ontology-sync` |
+| `CR-GC-1075` | n/a | Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde | `MOD-agent-surface` · `MOD-surface` |
+| `CR-GC-1076` | n/a | SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie | `MOD-projections` |
 | `CR-GC-108` | done | Test-Konzept im Graph + Benchmark-REQ | `MOD-projections` · `REQ-benchmark-harness` · `REQ-quality-metric` |
 | `CR-GC-109` | done | Live-Event + View-Contract → contracts | `FUNC-emit-trajectory` · `FUNC-emit-update-event` · `REQ-live-event-in-contracts` · `REQ-versioned-broadcast` |
 | `CR-GC-110` | done | views.ts → graph-api-core; BQ-Fork retiren | `MOD-projections` · `REQ-shared-views-no-fork` |

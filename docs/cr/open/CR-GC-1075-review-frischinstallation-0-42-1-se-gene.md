@@ -88,6 +88,8 @@ eines Teams mit PRs.
 
 Je Befund B2, B3, B4 ein Item (Lane code). B1 als Item (Lane docs/scaffold). Der Nebenbefund nur bei Gelegenheit.
 
+Angelegt 2026-12-03: B1 ITEM-2026-1860 · B2 ITEM-2026-1861 (sigloch-modules, graphcode) · B3 ITEM-2026-1862 · B4 ITEM-2026-1863.
+
 ---
 
 ## Entscheidungen

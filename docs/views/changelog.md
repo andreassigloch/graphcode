@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 683 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 685 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 683 CR · 663 done · 1 open.
+Total: 685 CR · 663 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -297,6 +297,8 @@ Total: 683 CR · 663 done · 1 open.
 | `CR-GC-1072` | n/a | OCC-Meldung: ohne Überschneidung mit currentVersion erneut senden; changedUids mit Nachbarn gelöschter Knoten |
 | `CR-GC-1073` | done | report.ts unter 500 Zeilen — graph_help und graph_authoring_guide in report-help.ts |
 | `CR-GC-1074` | done | Fixtures nennen rules_get_violations statt rules_evaluate |
+| `CR-GC-1075` | n/a | Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde |
+| `CR-GC-1076` | n/a | SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie |
 | `CR-GC-1077` | n/a | Namenskonvention als Boot-Info: semantischer Slug + klar definierter Knotentyp |
 | `CR-GC-1078` | n/a | Sichten bekommen keine Repo-Konfiguration: fmea.md nimmt die Schwelle aus DEFAULT_METRIC_POLICY |
 | `CR-GC-1079` | n/a | scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden |

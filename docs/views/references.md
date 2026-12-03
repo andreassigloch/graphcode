@@ -267,6 +267,9 @@
 | `CR-GC-107` | relation | `MOD-kernel` |
 | `CR-GC-107` | relation | `MS-2-coding-vv` |
 | `CR-GC-107` | relation | `REQ-dashboard-ontology-sync` |
+| `CR-GC-1075` | relation | `MOD-agent-surface` |
+| `CR-GC-1075` | relation | `MOD-surface` |
+| `CR-GC-1076` | relation | `MOD-projections` |
 | `CR-GC-108` | relation | `MOD-projections` |
 | `CR-GC-108` | relation | `MS-1-specification` |
 | `CR-GC-108` | relation | `REQ-benchmark-harness` |
