@@ -247,6 +247,7 @@
 | `CR-GC-1058` | relation | `FUNC-serve-stdio` |
 | `CR-GC-1058` | relation | `FUNC-service-verbs` |
 | `CR-GC-1058` | relation | `SCHEMA-cli-command` |
+| `CR-GC-1059` | relation | `FUNC-read-tools` |
 | `CR-GC-106` | relation | `MOD-projections` |
 | `CR-GC-106` | relation | `MS-1-specification` |
 | `CR-GC-106` | relation | `REQ-interface-schema` |

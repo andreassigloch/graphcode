@@ -484,7 +484,14 @@
       "id": "CR-GC-1058",
       "type": "CR",
       "name": "MCP-Werkzeugflaeche, Rest aus ITEM-2026-687: (1) Service-Operationen graph_merge, graph_reseed, audit_trail, audit_stats aus der MCP-Liste in CLI-Verben (zusammen 2 Aufrufe in 32 Tagen, -5.204 Zeichen; das Verb ruft denselben Tool-Handler ueber den laufenden Host, sonst fehlt die Audit-Spur; graph_merge hinter aise integrate). (2) rules_evaluate + rules_get_violations zu einem Werkzeug mit Umfang-Parameter; graph_expand streichen (Tiefe 1 = graph_get_edges(uid), 4 Aufrufe). (3) src/surface/write.ts hat keinen FUNC-Knoten (bindWriteTools), die Testauswahl loest die Datei nur grob ueber MOD-surface auf — Ursache des Schlupfs in CR-GC-722",
-      "description": "docs/cr/open/CR-GC-1058-mcp-werkzeugflaeche-rest-aus-item-2026-6.md"
+      "description": "docs/cr/done/CR-GC-1058-mcp-werkzeugflaeche-rest-aus-item-2026-6.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1059",
+      "type": "CR",
+      "name": "graph_elements meldet die Kantenzahl des Modells",
+      "description": "docs/cr/open/CR-GC-1059-graph-elements-meldet-die-kantenzahl-des.md"
     },
     {
       "id": "CR-GC-106",
@@ -19900,6 +19907,11 @@
     {
       "source": "CR-GC-1058",
       "target": "SCHEMA-cli-command",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1059",
+      "target": "FUNC-read-tools",
       "type": "relation"
     },
     {
@@ -42669,5 +42681,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1735
+  "graphVersion": 1738
 }

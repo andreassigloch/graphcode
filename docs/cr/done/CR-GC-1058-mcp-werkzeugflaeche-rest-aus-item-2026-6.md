@@ -20,7 +20,7 @@ Stand 02.12.: `graph_merge`, `graph_reseed` in `src/surface/write.ts:401,448`; `
 Zwei Teile, je ein CR-Schnitt beim Bau (Grenze 10 Dateien):
 1. **Service-Operationen als Verben:** `graph_merge`, `graph_reseed`, `audit_trail`, `audit_stats` verlassen die MCP-Liste
    und werden CLI-Verben. Das Verb ruft denselben Handler über den laufenden Host, damit die Audit-Spur bleibt.
-   `graph_merge` läuft danach hinter `aise integrate`. Skills und Doku, die die Werkzeuge nennen, werden umgestellt
+   Skills und Doku, die die Werkzeuge nennen, werden umgestellt
    (per grep), der alte Pfad wird gelöscht.
 2. **Ein Regel-Werkzeug:** `rules_evaluate` und `rules_get_violations` werden ein Werkzeug mit Parameter für den Umfang;
    Standard für `detail` ist `grouped` (CR-GC-1057). Alle Aufrufer in Skills, Tests und Hilfe werden umgestellt.
@@ -56,7 +56,29 @@ entfallenden Werkzeug-FUNCs und die neuen Verben. Danach: ITEM-2026-606 (ToolSea
   erreichbar; die MCP-Liste nennt sie nicht mehr. Vier Verben im CLI rufen sie über den laufenden Host.
 - **Fan-out** (mechanisch, mit Zahl im Abschluss): Texte in Skills, README und Doku, die ein Werkzeug als
   MCP-Aufruf nennen, nennen das Verb. Tests, die den Handler im Prozess rufen, bleiben unverändert.
-- Nicht in diesem CR: `aise integrate` ruft `graphcode merge` (bok), die Skill-Kopien in anderen Repos (Rollout).
+- Nicht in diesem CR: die Skill-Kopien in anderen Repos (Rollout). `aise integrate` ruft kein `graph_merge`
+  (es integriert per git ff-merge); der frühere Satz dazu war falsch und ist gestrichen.
+
+## Ergebnis Teil 1
+
+- Code: Commits 6b7ab3f4, 241a5db3, 23ce7705 (Lane ITEM-2026-690). Design in vier Dateien:
+  `src/surface/service-verbs.ts` (neu), `mcp-server.ts`, `cli-args.ts`, `src/cli.ts`.
+- Fan-out: 12 Dateien mit Texten (Skills, README, Doku, Hinweise im Code, zwei Tests dazu), dazu fünf
+  Testdateien und der neu erzeugte Vertragstest `SCHEMA-cli-command`. Tests, die den Handler im Prozess
+  rufen, sind unverändert.
+- Aufrufform: `graphcode <verb> ['<json>']`, Ergebnis als JSON auf stdout, Fehler auf stderr mit Exit 1.
+- Läuft kein Host, endet das Verb mit Meldung und Exit 1. Einen Weg ohne Host, der die Audit-Spur hält,
+  gibt es im Code nicht.
+- Modell (v1733 bis v1735): `FUNC-service-verbs`, `FLOW-service-verb-aufruf`,
+  `REQ-service-verb-ruft-host` mit `TEST-service-verbs`, `REQ-mcp-liste-ohne-service-operationen` an
+  `TEST-agent-agnostic`; Knoten CR-GC-1059 entfernt (Datei war versehentlich angelegt und gelöscht).
+- Akzeptanz 2 (ein Regel-Werkzeug) gehört zu Teil 2 (ITEM-2026-1825).
+- Abweichung 1: Die erste Integration war rot an zwei Tests mit fester Erwartung (Zahl der Verben, Version des
+  Skills se:import-code); beide nachgezogen.
+- Abweichung 2: `aise integrate` baut vor `npm test` nicht; der Test gegen `dist/cli.js` braucht den Build
+  des neuen Codes. Für die Integration lag der Build der Lane im Hauptordner.
+- Befund, nicht behoben: `graph_reseed` schreibt keinen Audit-Eintrag, und `graphcode rewind` ruft
+  `harness.reseed` ohne die Werkzeug-Schicht. Beides bestand vor diesem CR.
 
 ---
 
