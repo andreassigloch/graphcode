@@ -102,6 +102,45 @@ Nur in SysML, fehlt bei PARAM:
 
 Nur bei PARAM, fehlt in SysML: die fünf Herkunftsklassen und der Prüfort, also die Verbindung zur Umsetzung.
 
+### Zustände: Datenzustand und Betriebsmodus (Prüfung 2026-12-03, Vorschlag, nicht entschieden)
+
+Zwei Arten von Zustand, die nicht verwechselt werden dürfen:
+
+**1. Datenzustand (heute vorhanden).** Die Zustands-View von graph-view-edit (CR-GVE-306) setzt FLOW = Zustand, FUNC = Übergang,
+aufgerollte FCHAIN = ein Übergang. Fachlich ein Petrinetz: welche Daten vorliegen, nicht in welchem Modus das System ist.
+Darauf gehen strukturelle Prüfungen deterministisch:
+
+| Prüfung | heute |
+|---|---|
+| Kette hat Auslöser und Abnehmer | FC-04 |
+| Kette zusammenhängend | FC-05 |
+| genau ein Auslöser | FC-06 |
+| genau ein Erzeuger je FLOW | IO-02 |
+| FLOW vollständig | R-10 |
+| jeder Zustand von einem Akteur-Eingang erreichbar, **über die ganze Systemsicht** | fehlt (nur je Kette) |
+| keine Sackgasse: jeder Zustand wird verarbeitet oder an einen Akteur geliefert, **systemweit** | fehlt |
+| Konflikt: zwei Übergänge lesen denselben Zustand → Entscheidungsregel nötig | fehlt |
+
+**2. Betriebsmodus (fehlt).** Ein SysML-`state def` beschreibt Modi eines Teils (z. B. Aus, Standby, Heizen, Fehler) mit
+Ereignissen, Wächtern und Startzustand. Aus FLOW lässt sich das nicht ableiten. Konvention ohne neuen Elementtyp:
+
+1. Die Modi stehen in einem SCHEMA als Zod-Enum, mit Startmodus und, wo gefordert, sicherem Zustand.
+2. Die Übergangstabelle steht als Vertrag (Zod) daneben: Startmodus, Ereignis, Wächter, Zielmodus.
+3. Übergänge sind FUNC, die Modus und Ereignis lesen und den neuen Modus schreiben; der Modus ist gehaltener Zustand
+   (FLOW `sync`), das Ereignis ein FLOW von ACTOR oder FUNC.
+4. Markierung am SCHEMA, dass es ein Modus-Automat ist (für Export und Prüfregeln).
+
+Mit der Tabelle als Daten laufen die klassischen Prüfungen deterministisch:
+
+- **Vollständigkeit:** jedes Paar aus Modus und Ereignis ist definiert (oder ausdrücklich „ignoriert“).
+- **Determinismus:** kein Paar aus Modus und Ereignis mit zwei Übergängen, deren Wächter sich überlappen.
+- **Erreichbarkeit:** jeder Modus vom Startmodus aus erreichbar.
+- **Sicherer Zustand:** von jedem Modus aus erreichbar (ISO 26262).
+- **Bindung:** jeder Übergang der Tabelle hat eine FUNC, jede Übergangs-FUNC steht in der Tabelle.
+
+Export: Tabelle → `state def` mit `transition first … accept … if … then …`, deterministisch. Ansicht: die Zustands-View von
+graph-view-edit könnte die Modi als obere Ebene zeigen, die Datenzustände darunter.
+
 ## Umfang (wenn gebaut)
 
 1. Verb `graphcode render sysml` neben `srs`, Ausgabe `docs/views/<name>.sysml`, deterministisch.
