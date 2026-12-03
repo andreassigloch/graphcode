@@ -83,10 +83,10 @@ Der Import braucht für sie die PARAM-Abbildung (E5) als erstes.
 | E11: Validator und Korpus | `sysml-validate` als Prüfschritt in der CI, aus npm je Lauf installiert, nicht mitgeliefert. Korpus: OMG-Beispiele (EPL-2.0) als Fixture mit Lizenzdatei. Vor einem Verkauf des Moduls Validator neu bewerten (offene Alternative: OMG-Pilot, EPL-2.0). | Autor 2026-12-03: „solange ich das intern nutze und nicht verkaufe, ist das egal; wir nehmen, was wir finden.“ |
 | E12: Paketname | `@sigloch/sysml` in sigloch-modules (Verzeichnis `packages/sysml`). Verben in graphcode: `render sysml`, `import-sysml`. | Autor 2026-12-03: „SysML wird er heißen.“ |
 | E4: Physische Teile und Schnittstellen | MOD mit `realRef` auf CAD (CR-228); SCHEMA ohne `symbol` als Vertragsdatei der physischen oder elektrischen Schnittstelle (CR-SM-443). Einheiten stehen in der Vertragsdatei. | Liegt in contracts 14.0.0 schon vor. |
-| E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi als Zod-Enum in einem SCHEMA mit Markierung, Übergangstabelle als Zod-Vertrag, Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. |
-| E7: Use Case unter Use Case | Muster `UC compose UC` kommt in contracts (Bump), damit `include` und Sub-Use-Cases sich darstellen lassen. Keine Pflicht, es zu nutzen. | Autor 2026-12-03: war früher schon aktiv; „wir müssen es nur darstellen können“. |
-| E8: Varianten | Der Import übernimmt das 150-%-Modell vollständig. Variationspunkte, Varianten und Konfigurationsparameter bleiben als Daten (Markierung, Attribut) am Element; gefiltert wird per Abfrage. Konfigurationsmanagement als Funktion ist nicht Teil dieses CR und bleibt offen. Export schreibt die Markierungen als `variation`/`variant` zurück. | Autor 2026-12-03: „klassisches Config-Management, mit Absicht noch nicht gebaut“. |
-| E9: Spezialisierung | Der Import löst Spezialisierung und Redefinition auf: jedes Element trägt die geerbten Merkmale direkt; die Herkunft (`:>` Quelle) bleibt als Markierung, damit der Export sie wiederherstellt. | Vorschlag 2026-12-03, vom Autor im selben Zug bestätigt. |
+| E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi als Zod-Enum in einem SCHEMA mit Markierung, Übergangstabelle als Zod-Vertrag, Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. Nach Grammatik-Review (CR-SM-471, 2.2–2.4): Markierung Modus-Automat und die Regeln auf Modi und Datenzuständen werden ein Spike nach dem Paket; bis dahin meldet der Import `state def` als Befund. |
+| E7: Use Case unter Use Case | Kein Muster `UC compose UC`. Der Import bildet `include` auf eine gemeinsame FCHAIN unter beiden UC ab (`UC compose FCHAIN`) und setzt `sysml.origin = 'include'` für den Rückweg. `extend` wird Befund. | Autor 2026-12-03 nach Grammatik-Review (CR-SM-471, 2.1): CR-GC-806 hat `UC compose UC` verworfen; Korpus: `include` 6 Stellen in 2 Dateien, `extend` 0. Ersetzt die erste Fassung von E7 (Muster in contracts). |
+| E8: Varianten | Der Import übernimmt das 150-%-Modell vollständig. Variationspunkte, Varianten und Konfigurationsparameter bleiben als Daten (Markierung, Attribut) am Element; gefiltert wird per Abfrage. Konfigurationsmanagement als Funktion ist nicht Teil dieses CR und bleibt offen. Export schreibt die Markierungen als `variation`/`variant` zurück. Markierung: Attribut `sysml` mit `variationPoint` und `variant` (CR-SM-471, 2.5). | Autor 2026-12-03: „klassisches Config-Management, mit Absicht noch nicht gebaut“. |
+| E9: Spezialisierung | Der Import löst Spezialisierung und Redefinition auf: jedes Element trägt die geerbten Merkmale direkt; die Herkunft (`:>` Quelle) bleibt als Markierung `sysml.specializes`, damit der Export sie wiederherstellt. | Vorschlag 2026-12-03, vom Autor im selben Zug bestätigt. |
 | E10: Ort des Konverters | Eigenes kleines Paket in **sigloch-modules**, neben contracts, graph-api-core, se-engine und graphcode-client; abhängig nur von `@sigloch/contracts` (und dem Format-E-Codec aus graph-api-core, falls nötig), eigene Version und Tests, veröffentlicht im npm-Registry wie die übrigen `@sigloch/*`. graphcode ruft es über ein Verb (`render sysml`, `import-sysml`). Der Umsetzungs-CR lebt in sigloch-modules (Präfix CR-SM-). | Autor 2026-12-03, auf Vorschlag. Linie „Module als universelle kleine Tools“ (15.11.); contracts liegt im selben Repo. |
 
 ## Gegenrichtung (Import, Umfang seit E6–E10)
@@ -102,7 +102,8 @@ Ohne Gegenstück in contracts 14.0.0 (Ausbau nur über contracts, kein Adapter):
    Werte am Element (berührt den Konzeptstand „Parameter im Datenmodell“, CR-SM-419).
 4. **Wiederverwendung** — Spezialisierung (`:>`), Redefinition, Multiplizität.
 5. **Varianten** — `variation`/`variant`.
-6. **Use-Case-Beziehungen** — `include`/`extend` (kein Muster UC→UC).
+6. **Use-Case-Beziehungen** — `include`/`extend` (kein Muster UC→UC, bleibt so nach E7): `include` wird gemeinsame FCHAIN mit
+   `sysml.origin = 'include'`, `extend` wird Befund.
 
 ### Nachmodellieren mit vorhandenen Mitteln (Prüfung 2026-12-03; verbindlich mit E6–E9)
 
@@ -194,13 +195,15 @@ Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
 
 1. **Modul anlegen** (E10): Paket mit Export und Import, abhängig nur von contracts. Verben in graphcode: `render sysml`
    (Ausgabe `docs/views/<name>.sysml`) und `import-sysml <datei>` (durchs Gate, Merge, nie Reseed).
-2. **Export** nach Tabelle „Abbildung beim Export“ und E1–E9; `kinds`, `sync`, Varianten- und Spezialisierungs-Markierungen als
-   Metadaten. Modus-Automaten (E6) als `state def`.
+2. **Export** nach Tabelle „Abbildung beim Export“ und E1–E9; `kinds`, `sync` und das Attribut `sysml` als Metadaten;
+   `sysml.origin = 'include'` wird wieder zu `include`. Modus-Automaten (E6) erst nach dem Spike.
 3. **Import** nach Abschnitt „Gegenrichtung“: Port-Paar + Connection → FLOW + SCHEMA (E1–E3), Teile → MOD (E4), Zustände
-   → Konvention E6, `include` → `UC compose UC` (E7), 150-%-Modell mit Markierungen (E8), Spezialisierung aufgelöst (E9).
+   → Befund bis zum Spike (E6), `include` → gemeinsame FCHAIN mit `sysml.origin = 'include'` (E7), 150-%-Modell mit
+   Attribut `sysml` (E8), Spezialisierung aufgelöst (E9).
    Was keine Regel hat, wird Befund, nie stillschweigend verworfen.
-4. **contracts** (sigloch-modules): Muster `UC compose UC` (E7), Markierungen für Modus-Automat, Variante und
-   Spezialisierungs-Herkunft, Regeln aus E6. SI mit ISQ (E5).
+4. **contracts** (sigloch-modules): Attribut `sysml` (`SysmlMarkSchema`: `origin`, `specializes`, `variationPoint`,
+   `variant`) an jedem exportierbaren Elementtyp, ONTOLOGY_VERSION 14.1.0. SI mit ISQ (E5). Kein Muster `UC compose UC`
+   (E7). Modus-Automat und Regeln aus E6: Spike nach dem Paket.
 5. **Tests:** Rundreise graphcode → SysML → graphcode = Identität am eigenen Modell und am Beispielgraphen; Import der
    Beispielmodelle aus dem Korpus ohne Absturz, jeder nicht abbildbare Teil als Befund; jede Ausgabe ohne Befund im Validator.
 
