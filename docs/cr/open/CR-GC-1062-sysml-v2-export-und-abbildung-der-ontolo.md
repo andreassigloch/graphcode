@@ -81,6 +81,7 @@ Der Import braucht für sie die PARAM-Abbildung (E5) als erstes.
 | E3: Port ohne Connection | Hat kein Gegenstück; beim Import ein Befund, kein Element. | Ein FLOW hat immer zwei Enden. Frage der Modellreife, kein Verlust. |
 | E5: Einheiten eines PARAM | SI-Einheiten mit Größenart nach ISQ (ISO/IEC 80000), wie die Bibliotheken von SysML v2. Ersetzt den UCUM-Code aus der Festlegung zu CR-SM-419 vom 2026-11-22. Folgt in CR-SM-419 (sigloch-modules) und in den Skills `se:author-req`, `se-conops`, `se-bau` (CR-GC-997). | Autor 2026-12-03: noch nichts gebaut, es muss ein akzeptierter Standard sein. SI allein unterscheidet Drehmoment und Energie nicht, erst die Größenart aus ISQ; die Übersetzungstabelle zu SysML entfällt. |
 | E11: Validator und Korpus | `sysml-validate` als Prüfschritt in der CI, aus npm je Lauf installiert, nicht mitgeliefert. Korpus: OMG-Beispiele (EPL-2.0) als Fixture mit Lizenzdatei. Vor einem Verkauf des Moduls Validator neu bewerten (offene Alternative: OMG-Pilot, EPL-2.0). | Autor 2026-12-03: „solange ich das intern nutze und nicht verkaufe, ist das egal; wir nehmen, was wir finden.“ |
+| E12: Paketname | `@sigloch/sysml-bridge` in sigloch-modules (Verzeichnis `packages/sysml-bridge`). Verben in graphcode: `render sysml`, `import-sysml`. | Autor 2026-12-03 („erfinde einen Paketnamen“); Name sagt Richtung beider Wege, nicht nur Export. |
 | E4: Physische Teile und Schnittstellen | MOD mit `realRef` auf CAD (CR-228); SCHEMA ohne `symbol` als Vertragsdatei der physischen oder elektrischen Schnittstelle (CR-SM-443). Einheiten stehen in der Vertragsdatei. | Liegt in contracts 14.0.0 schon vor. |
 | E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi als Zod-Enum in einem SCHEMA mit Markierung, Übergangstabelle als Zod-Vertrag, Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. |
 | E7: Use Case unter Use Case | Muster `UC compose UC` kommt in contracts (Bump), damit `include` und Sub-Use-Cases sich darstellen lassen. Keine Pflicht, es zu nutzen. | Autor 2026-12-03: war früher schon aktiv; „wir müssen es nur darstellen können“. |
@@ -213,7 +214,6 @@ Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
 - Testkorpus für den Import: Beispielmodelle und Bibliothek des offiziellen SysML-v2-Release (GitHub `Systems-Modeling`)
   stehen unter **EPL-2.0** (Lizenz geprüft 2026-12-03). Als Fixture ins Modul übernehmbar, unverändert und mit Lizenzdatei und
   Copyright-Vermerk; eine geänderte Datei bleibt EPL-2.0. Geprüft am Tag 2026-09.1 (Abschnitt Korpus-Prüfung).
-- Paketname des Moduls (E10), beim Anlegen in sigloch-modules festlegen.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
 - E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
 - E5 nachziehen in graphcode: Skills `se:author-req` (Absatz zu Quelle, Zod-Schema und UCUM), `se-conops` (Prüfliste) und
