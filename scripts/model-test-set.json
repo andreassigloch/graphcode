@@ -13140,10 +13140,9 @@
       ]
     },
     "tests/rc04.surface-erzeuger-parst.test.ts": {
-      "hash": "9caeae72d7076c6b",
+      "hash": "bca739d5cdeb4e35",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/cli-args.ts",
         "src/surface/emit.ts",
         "tests/setup/git-env.setup.ts",
@@ -15756,7 +15755,7 @@
       ]
     },
     "tests/skill-faq-angleich.test.ts": {
-      "hash": "1cd2637f1f36a3a3",
+      "hash": "5cf38f6160c10ca2",
       "liest": [],
       "laedt": [
         ".claude/commands/se-umbau.md",
@@ -15765,7 +15764,6 @@
         ".claude/commands/se/generate.md",
         ".claude/commands/se/import-code.md",
         ".claude/commands/se/top-level.md",
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
