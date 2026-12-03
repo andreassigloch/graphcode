@@ -580,6 +580,12 @@
       "commitRef": "78bd008"
     },
     {
+      "id": "CR-GC-1070",
+      "type": "CR",
+      "name": "se-fmea: jede bewertete Fehlerart als Risiko schreiben, Alter des Nachweises je Risiko lesen, Prioritaet aus dem Katalog statt eigener Abstufung",
+      "description": "docs/cr/open/CR-GC-1070-se-fmea-jede-bewertete-fehlerart-als-ris.md"
+    },
+    {
       "id": "CR-GC-108",
       "type": "CR",
       "name": "Test-Konzept im Graph + Benchmark-REQ",
@@ -42852,5 +42858,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1758
+  "graphVersion": 1759
 }
