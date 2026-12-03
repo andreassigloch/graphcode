@@ -121,7 +121,7 @@ const GraphMutateInputSchema = z
       .describe(
         'summary (Default): EIN Eintrag je (Regel, Meldungsmuster) mit `elements: [uid, …]`; `{el}` ' +
           'in message/fixHint steht für die uid. Ohne `context`. full: ein Eintrag je Element, ' +
-          'ungekürzt. candidate_targets liefern rules_get_violations / rules_evaluate.',
+          'ungekürzt. candidate_targets liefern rules_get_violations / rules_evaluate nur mit detail: "full".',
       ),
   });
 

@@ -165,11 +165,26 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'blockieren aber nie eine Mutation.\n' +
       '`open` und `accepted` zählen die Befunde ohne und mit Abnahme (abnehmbare Regel, vom Träger abgenommen); ' +
       'ein abgenommener Befund trägt `accepted: true`, eine Gruppe `acceptedCount`.\n' +
-      "Mit `detail:'grouped'` eine Gruppe je Regel, mit ihrer `stage` (1–12 oder `immer`) und in " +
-      'Arbeitsreihenfolge: Fehler zuerst, dann die früheste Stufe, in einer Stufe die häufigste Regel.\n' +
+      "Ohne `detail` gilt `grouped` (CR-GC-1057): eine Gruppe je Regel, mit ihrer `stage` (1–12 oder `immer`) und in " +
+      'Arbeitsreihenfolge: Fehler zuerst, dann die früheste Stufe, in einer Stufe die häufigste Regel. ' +
+      '`detail:"full"` liefert alle Befunde ungekürzt mit `context` (`candidate_targets`).\n' +
       '`importCoverage` nennt die Reichweite der RC-Auflösung, `callCoverage` die von RC-12 ' +
       '(Fluss-Paare je Grund). Ein Ergebnis ohne `skipped` zu lesen ' +
       'heißt, eine Zahl für vollständig zu halten, die es nicht ist.',
+  },
+  rules_get_violations: {
+    plain:
+      'Der Arbeitsvorrat: was kaputt ist und wie es zu reparieren ist. Ohne Angabe nur, was die ' +
+      'Sitzung selbst angefasst hat; mit `scope:"all"` das ganze Modell.',
+    se:
+      '`scope` (CR-GC-1060): `session` (Standard) antwortet über die Elemente, die diese Sitzung schrieb ' +
+      '(CR-GC-613); `umfang` nennt den Schnitt und zählt, was außerhalb liegt. Vor dem ersten Schreibzug ' +
+      'ist die Antwort das ganze Modell. `all` antwortet immer über das ganze Modell (`umfang.art` ' +
+      '`ganzes-modell`) und trägt dieselben Felder wie `rules_evaluate`: `skipped`, `notInGate`, ' +
+      '`importCoverage`, `callCoverage`. Bei `session` fehlen `importCoverage` und `callCoverage`. ' +
+      '`detail` gilt für beide: Standard `grouped`, `full` mit `context` (`candidate_targets`), ' +
+      '`summary` ohne `context`. `total` zählt die gelieferten Befunde, `open` und `accepted` ' +
+      'teilen sie nach Abnahme; `umbau` gilt immer über das ganze Modell.',
   },
   graph_suggest: {
     plain:

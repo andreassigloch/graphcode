@@ -110,6 +110,12 @@ export const RulesEvaluateInputSchema = z.object({ detail: detailField });
 export const RulesGetViolationsInputSchema = z.object({
   severity: z.enum(['error', 'warning', 'info']).optional(),
   detail: detailField,
+  scope: z
+    .enum(['session', 'all'])
+    .default('session')
+    .describe(
+      'session: was diese Sitzung schrieb. all: ganzes Modell plus import-/callCoverage.',
+    ),
 });
 
 export const GraphReadinessInputSchema = z.object({
@@ -241,17 +247,19 @@ export function bindReportTools(ctx: ToolPort) {
       skipped: string[];
       notInGate: string[];
       umfang: Umfang;
+      /** CR-GC-1060: nur bei `scope: "all"`, dieselben Felder wie `rules_evaluate`. */
+      importCoverage?: ImportCoverage | null;
+      callCoverage?: CallCoverage | null;
       /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
       umbau: UmbauHinweis | null;
     }
   > = {
     name: 'rules_get_violations',
     description:
-      'The work list: what is broken and how to fix it. Every finding carries its `fixHint` and its ' +
-      'candidate targets, so the repair needs no follow-up query. Take it to REPAIR; take ' +
-      'rules_evaluate to see what the judgement could not evaluate. Scope (CR-GC-613): answers over ' +
-      'the uids this session WROTE — `umfang` sizes the slice and counts what lies outside; no write ' +
-      'moves yet = whole model. `total` counts only the evaluated rules, so read it with `skipped`.',
+      'The work list: what is broken, each finding with its `fixHint` and candidate targets. Take it ' +
+      'to REPAIR; rules_evaluate shows what was not evaluated. `scope` session ' +
+      '(default): uids this session WROTE, `umfang` counts the rest; all: whole model. ' +
+      '`total` counts only the evaluated rules, so read it with `skipped`.',
     inputSchema: RulesGetViolationsInputSchema,
     async handler(raw) {
       const input = RulesGetViolationsInputSchema.parse(raw);
@@ -271,7 +279,9 @@ export function bindReportTools(ctx: ToolPort) {
        * Der Rest faellt nicht weg, er wird zur ZAHL (`umfang.ausserhalb`). Ein Gate, das ohne
        * Abdeckung gruen meldet, ist schlimmer als keins.
        */
-      const { genommen, umfang } = schneide(matched, await arbeitsmenge(), (v) => v.elementId);
+      // CR-GC-1060: `all` schneidet mit der leeren Arbeitsmenge — derselbe Weg, `umfang` = ganzes Modell.
+      const menge = input.scope === 'all' ? { uids: [], zuege: 0 } : await arbeitsmenge();
+      const { genommen, umfang } = schneide(matched, menge, (v) => v.elementId);
       // `total` ist die Zahl der VERSTÖSSE, nie der Gruppen — auch bei
       // detail:'grouped' (CR-GC-411): die gefilterte Grundgesamtheit ist die
       // Aussage, die Projektion ändert nur ihre Darstellung. Seit CR-GC-613 zaehlt sie die
@@ -285,6 +295,7 @@ export function bindReportTools(ctx: ToolPort) {
         umfang,
         skipped: ev.skipped,
         notInGate: ev.notInGate,
+        ...(input.scope === 'all' ? { importCoverage: ev.importCoverage, callCoverage: ev.callCoverage } : {}),
         // CR-GC-934: ueber das ganze Modell, nicht die Arbeitsmenge — ein Umbau-Zug ist nie lokal.
         umbau: gedaempft(harness, graphVersion(), hinweisAus(ev.findings)),
       };
