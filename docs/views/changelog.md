@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 672 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 672 CR · 656 done · 1 open.
+Total: 672 CR · 657 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -290,7 +290,7 @@ Total: 672 CR · 656 done · 1 open.
 | `CR-GC-1065` | n/a | CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410 |
 | `CR-GC-1066` | n/a | Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024) |
 | `CR-GC-1067` | n/a | 52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell |
-| `CR-GC-1068` | n/a | Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt |
+| `CR-GC-1068` | done | Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt |
 | `CR-GC-1069` | n/a | se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |

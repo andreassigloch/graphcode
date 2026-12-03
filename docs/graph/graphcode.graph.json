@@ -560,7 +560,8 @@
       "id": "CR-GC-1068",
       "type": "CR",
       "name": "Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt",
-      "description": "docs/cr/open/CR-GC-1068-kanal-attribut-am-flow-nachricht-datei-f.md"
+      "description": "docs/cr/done/CR-GC-1068-kanal-attribut-am-flow-nachricht-datei-f.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1069",
@@ -42851,5 +42852,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1757
+  "graphVersion": 1758
 }
