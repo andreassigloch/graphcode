@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 9
+version: 10
 description: Bau eines CR in zwei Rollen — Koordinator (Hauptsitzung) startet je CR einen Agenten, schreibt das Modell allein und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -26,6 +26,7 @@ Die Hauptsitzung koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `sk
    selektiv (`git commit -- <Pfade>`).
 3. **Das Modell schreibst du allein**, nur im Haupt-Arbeitsordner: Kanten und `testRefs` über `graph_mutate`,
    den Status über `npx cr close`. Agenten schreiben nichts davon.
+   Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst, sonst lehnt das Gate die alte `baseVersion` ab.
 4. **Erst ausrollen, dann schließen:** Du rollst je CR nacheinander aus. `npx cr close` läuft erst nach
    dem Testlauf auf der Zielumgebung. Sechs CRs in immo-infra wurden ohne diesen Lauf geschlossen und nachgeholt.
    Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug.

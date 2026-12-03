@@ -32,8 +32,12 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 9$/m);
+    expect(text).toMatch(/^version: 10$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
+  });
+
+  it('CR-GC-1071: der Koordinator liest die graphVersion nach npx cr new und npx cr close neu', () => {
+    expect(koordinator()).toMatch(/Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst/);
   });
 
   it('beide Rollen haben einen eigenen Abschnitt', () => {

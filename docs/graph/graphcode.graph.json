@@ -589,6 +589,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1071",
+      "type": "CR",
+      "name": "se-bau: nach npx cr close die graphVersion neu lesen (OCC)",
+      "description": "docs/cr/open/CR-GC-1071-se-bau-nach-npx-cr-close-die-graphversio.md"
+    },
+    {
       "id": "CR-GC-108",
       "type": "CR",
       "name": "Test-Konzept im Graph + Benchmark-REQ",
@@ -42861,5 +42867,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1762
+  "graphVersion": 1763
 }
