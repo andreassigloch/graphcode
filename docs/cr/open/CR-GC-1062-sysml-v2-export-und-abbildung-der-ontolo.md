@@ -113,3 +113,6 @@ Nur bei PARAM, fehlt in SysML: die fünf Herkunftsklassen und der Prüfort, also
 - Validator für die CI: `sysml-validate` (Lizenz „siehe LICENSE“, vor Einsatz prüfen) oder die OMG-Pilot-Implementierung.
   SysIDE braucht eine Lizenz.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
+- E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
+- E5 nachziehen in graphcode: Skills `se:author-req` (Absatz zu Quelle, Zod-Schema und UCUM), `se-conops` (Prüfliste) und
+  `se-bau` (Absatz unter „Geprüft im“) auf SI mit ISQ-Größenart; die Wortlaut-Tests aus CR-GC-997 mitziehen.
