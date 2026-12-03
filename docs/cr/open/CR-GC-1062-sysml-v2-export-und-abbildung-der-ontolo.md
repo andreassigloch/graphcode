@@ -76,6 +76,31 @@ Die meisten Lücken sind keine fehlenden Typen, sondern Konventionen auf vorhand
 Folge: Für einen Import braucht es je Zeile eine feste, deterministische Regel und eine Markierung am Element, damit der Export
 den ursprünglichen SysML-Typ wiederherstellt. Ontologie-Ausbau nur für UC→UC sowie Spezialisierung und Varianten.
 
+### PARAM (CR-GC-974/997, CR-SM-419) gegen SysML v2 (Prüfung 2026-12-03)
+
+Gleicher Kern: benannter Wert mit Einschränkung, genau eine Definition, Verweise nur per Name, Einheit.
+
+| PARAM | SysML v2 | Abbildung |
+|---|---|---|
+| `[limit ≤ 100]` im REQ-Satz | Attribut der Anforderung + `require constraint { limit <= 100 }` | deterministisch, die Klammer ist feste Syntax |
+| `[U_supply = 24 V (21.6 … 26.4 V)]` | Attribut mit Wert + Constraint als Bereich | deterministisch |
+| Verweis `[limit]` | Feature-Referenz | 1:1 |
+| Einheit als UCUM-Code | Einheit aus der SI-Bibliothek, Wertetyp aus ISQ | Übersetzungstabelle UCUM → SI |
+| Quelle der Einschränkung: Zod-Schema | Quelle: das Modell | Export liest einfache Zod-Grenzen (min, max, enum, literal) |
+| Herkunft Invariante | Bindung mit `=` (fest) | ja |
+| Herkunft Start-Konfiguration, Laufzeit-Parameter | `default` (überschreibbar) | nur grob; Laufzeit mit Historie fehlt in SysML |
+| Herkunft Aufrufwert | `in`-Parameter einer Aktion | ja |
+| Herkunft berechnet | `calc def` bzw. `derived` | ja |
+| Prüfort (Code, Vertrag, Test) | kein Gegenstück | bleibt Kommentar oder Metadaten |
+
+Nur in SysML, fehlt bei PARAM:
+- **Größenart (ISQ):** UCUM unterscheidet z. B. Drehmoment und Energie (beide N.m bzw. J) nicht. Für Automotive relevant.
+- **Trennung Soll-Grenze und Entwurfswert:** SysML führt den Ist-Wert am Teil und die Grenze in der Anforderung getrennt;
+  PARAM fasst beides in einer Klammer.
+- **Werte je Variante** (Redefinition).
+
+Nur bei PARAM, fehlt in SysML: die fünf Herkunftsklassen und der Prüfort, also die Verbindung zur Umsetzung.
+
 ## Umfang (wenn gebaut)
 
 1. Verb `graphcode render sysml` neben `srs`, Ausgabe `docs/views/<name>.sysml`, deterministisch.
