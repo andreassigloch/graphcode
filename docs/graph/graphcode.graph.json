@@ -506,7 +506,8 @@
       "id": "CR-GC-1060",
       "type": "CR",
       "name": "Ein Regel-Werkzeug — rules_get_violations mit scope, rules_evaluate entfällt (CR-GC-1058 Teil 2)",
-      "description": "docs/cr/open/CR-GC-1060-cr-gc-1058-teil-2-ein-regel-werkzeug-rul.md"
+      "description": "docs/cr/done/CR-GC-1060-cr-gc-1058-teil-2-ein-regel-werkzeug-rul.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1061",
@@ -537,6 +538,30 @@
       "type": "CR",
       "name": "CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410",
       "description": "docs/cr/open/CR-GC-1065-cr-gc-1060-schritt-4-rules-evaluate-lo-s.md"
+    },
+    {
+      "id": "CR-GC-1066",
+      "type": "CR",
+      "name": "Schutz des Vertragsinhalts: Hash je gebundenem SCHEMA, Änderung nur über CR am Modell (aus CR-GC-1024)",
+      "description": "docs/cr/open/CR-GC-1066-schutz-des-vertragsinhalts-hash-je-gebun.md"
+    },
+    {
+      "id": "CR-GC-1067",
+      "type": "CR",
+      "name": "52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell",
+      "description": "docs/cr/open/CR-GC-1067-52-testdateien-ohne-test-knoten-tragen-k.md"
+    },
+    {
+      "id": "CR-GC-1068",
+      "type": "CR",
+      "name": "Kanal-Attribut am FLOW (nachricht, datei) für die Prüfung SCHEMA gegen Codebeleg — aus CR-GC-961 F2 zurückgestellt",
+      "description": "docs/cr/open/CR-GC-1068-kanal-attribut-am-flow-nachricht-datei-f.md"
+    },
+    {
+      "id": "CR-GC-1069",
+      "type": "CR",
+      "name": "se:author-req: Verbot der Klammer am Zeilenende nach CR-SM-446 prüfen",
+      "description": "docs/cr/open/CR-GC-1069-se-author-req-verbot-der-klammer-am-zeil.md"
     },
     {
       "id": "CR-GC-107",
@@ -42771,5 +42796,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1746
+  "graphVersion": 1751
 }
