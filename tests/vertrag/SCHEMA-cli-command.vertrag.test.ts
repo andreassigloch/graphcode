@@ -15,7 +15,7 @@ describe('Vertrag SCHEMA-cli-command', () => {
     expect(S.parse("mcp")).toEqual("mcp");
   });
   it("Werteliste unverändert", () => {
-    expect(Object.values(bei([])._zod.def.entries as Record<string, unknown>)).toEqual(["mcp","host","status","init","remove","import-code","render","rewind","upgrade","skills","vertragstest","typbindung"]);
+    expect(Object.values(bei([])._zod.def.entries as Record<string, unknown>)).toEqual(["mcp","host","status","init","remove","import-code","render","rewind","upgrade","skills","vertragstest","typbindung","merge","reseed","audit-trail","audit-stats"]);
   });
   it("nimmt mcp an", () => {
     expect(S.parse("mcp")).toEqual("mcp");
@@ -52,6 +52,18 @@ describe('Vertrag SCHEMA-cli-command', () => {
   });
   it("nimmt typbindung an", () => {
     expect(S.parse("typbindung")).toEqual("typbindung");
+  });
+  it("nimmt merge an", () => {
+    expect(S.parse("merge")).toEqual("merge");
+  });
+  it("nimmt reseed an", () => {
+    expect(S.parse("reseed")).toEqual("reseed");
+  });
+  it("nimmt audit-trail an", () => {
+    expect(S.parse("audit-trail")).toEqual("audit-trail");
+  });
+  it("nimmt audit-stats an", () => {
+    expect(S.parse("audit-stats")).toEqual("audit-stats");
   });
   it("lehnt einen Wert außerhalb ab", () => {
     expect(S.safeParse("__ausserhalb__").success).toBe(false);

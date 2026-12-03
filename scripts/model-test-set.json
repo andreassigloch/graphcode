@@ -22714,10 +22714,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts": {
-      "hash": "b0cae9f1d5709353",
+      "hash": "5e25c070d6f98685",
       "liest": [],
       "laedt": [
-        ".env",
         "src/surface/cli-args.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
