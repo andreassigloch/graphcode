@@ -521,7 +521,8 @@
       "id": "CR-GC-1062",
       "type": "CR",
       "name": "CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors)",
-      "description": "docs/cr/open/CR-GC-1062-cr-gc-1060-schritt-3b-doku-und-einstieg-.md"
+      "description": "docs/cr/done/CR-GC-1062-cr-gc-1060-schritt-3b-doku-und-einstieg-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1063",
@@ -42848,5 +42849,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1754
+  "graphVersion": 1755
 }

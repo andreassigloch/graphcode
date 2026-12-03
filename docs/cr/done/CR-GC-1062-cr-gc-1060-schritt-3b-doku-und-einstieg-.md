@@ -32,3 +32,16 @@ Nur die genannten Dateien. Beide Werkzeuge leben bis CR-GC-1065; jeder Teil blei
 ## Entscheidungen
 
 keine
+
+## Ergebnis
+
+- Commit f2c20908 (Lane ITEM-2026-1840). Ganze Suite über `aise integrate` grün.
+- `CLAUDE.md`: nur die Tabellenzeile und die ToolSearch-Zeile geändert.
+- Akzeptanz 1 ist an drei Stellen nicht erfüllt, alle benannt:
+  - `CLAUDE.md` Zeile 82 („surface as warnings in `rules_evaluate` / `readiness`“) lag außerhalb der Zustimmung
+    des Autors (Tabelle und ToolSearch-Zeile). Offen für den Autor; spätestens mit CR-GC-1065 falsch.
+  - `docs/project/architekturregeln-abgleich.md` Zeile 236 und `docs/project/modell-drift-und-methode.md` Zeile 93
+    beschreiben Messungen eines vergangenen Stands und bleiben wörtlich. Die Datei architekturregeln-abgleich.md
+    ist deshalb unverändert.
+- `docs/messung/kennzahlen.md`: drei Sätze zum heutigen Stand nennen jetzt `rules_get_violations` mit
+  `scope: "all"`; Datumsangaben bleiben.

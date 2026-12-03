@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 672 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 672 CR · 653 done · 1 open.
+Total: 672 CR · 654 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -284,7 +284,7 @@ Total: 672 CR · 653 done · 1 open.
 | `CR-GC-1059` | done | graph_elements meldet die Kantenzahl des Modells |
 | `CR-GC-1060` | done | Ein Regel-Werkzeug — rules_get_violations mit scope, rules_evaluate entfällt (CR-GC-1058 Teil 2) |
 | `CR-GC-1061` | done | CR-GC-1060 Schritt 3A: Skills und Skripte von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
-| `CR-GC-1062` | n/a | CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors) |
+| `CR-GC-1062` | done | CR-GC-1060 Schritt 3B: Doku und Einstieg von rules_evaluate auf rules_get_violations umstellen (8 Dateien, CLAUDE.md mit Zustimmung des Autors) |
 | `CR-GC-1063` | n/a | CR-GC-1060 Schritt 3C: Tests Teil 1 von rules_evaluate auf rules_get_violations umstellen (9 Dateien) |
 | `CR-GC-1064` | n/a | CR-GC-1060 Schritt 3D: Tests Teil 2 und Texte im Code von rules_evaluate auf rules_get_violations umstellen (10 Dateien) |
 | `CR-GC-1065` | n/a | CR-GC-1060 Schritt 4: rules_evaluate löschen, nach CR-SM-466 und CR-GVE-410 |
