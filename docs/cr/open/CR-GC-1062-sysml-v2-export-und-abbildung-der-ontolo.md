@@ -20,6 +20,23 @@ Import dazu.
   im Use Case. Nach Umstellung auf `objective { requirement … }`: **keine Befunde**.
 - Nicht exportiert: CR, MS, SESSION (Prozess, nicht Modell).
 
+## Textmenge: Format-E gegen SysML v2 (Messung 2026-12-03)
+
+Dasselbe Modell (Frischlauf CR-GC-1061, ohne die 4 CR-Knoten), gezählt mit `@anthropic-ai/tokenizer` (Näherung):
+
+| Fassung | Zeichen | Zeilen | Token |
+|---|---|---|---|
+| Format-E, gleicher Inhalt wie der SysML-Export (uid, Typ, Beschreibung, Kanten) | 19 999 | 184 | 7 505 |
+| SysML v2 (Prototyp) | 25 004 | 422 | 8 044 |
+| Format-E, nur Struktur | 8 511 | 184 | 3 641 |
+| SysML v2, nur Struktur | 12 169 | 311 | 4 065 |
+| JSON (`graph.json`, alles) | 49 113 | 1 554 | 16 214 |
+
+Bei gleichem Inhalt ist SysML rund 7 % mehr Token, 25 % mehr Zeichen und 2,3-mal so viele Zeilen; nur die Struktur: 12 % mehr
+Token, 43 % mehr Zeichen. Der Prototyp lässt Name, `realRef`, `kinds` und `sync` weg; mit diesen Metadaten wächst SysML weiter.
+Die Masse eines Modells liegt in den Beschreibungstexten, nicht in der Notation. Der Unterschied liegt in der Lesbarkeit für ein
+Modell (eine Kante je Zeile mit Liste der Ziele gegen verschachtelte Blöcke), nicht in einer Größenordnung.
+
 ## Abbildung beim Export
 
 | graphcode | SysML v2 |
@@ -165,10 +182,14 @@ Schnitt in mehrere CRs beim Dispatch (je ≤10 Dateien):
 
 ## Offen
 
-- Validator für die CI: `sysml-validate` (npm, im Prototyp benutzt; Lizenz „siehe LICENSE“, vor Einsatz prüfen) oder die
-  OMG-Pilot-Implementierung. SysIDE braucht eine Lizenz und scheidet aus.
-- Testkorpus für den Import: noch nicht beschafft. Kandidat: die Beispielmodelle des offiziellen SysML-v2-Release (OMG,
-  GitHub `Systems-Modeling`). Lizenz prüfen, als Fixture ins Modul.
+- Validator für die CI (Lizenz geprüft 2026-12-03): `sysml-validate` ist **Freeware, geschlossen** (Copyright C. Ilie):
+  Nutzung auch kommerziell erlaubt, aber keine Änderung, keine Weitergabe, keine abgeleiteten Werke. Taugt als Prüfschritt in
+  der CI (Installation aus npm je Lauf), nicht als Abhängigkeit des Moduls und nicht zum Mitliefern. Offene Alternative: die
+  OMG-Pilot-Implementierung (EPL-2.0), aber ohne fertiges Kommandozeilenwerkzeug (Maven/Eclipse/Jupyter). SysIDE scheidet aus
+  (Lizenzschlüssel).
+- Testkorpus für den Import: Beispielmodelle und Bibliothek des offiziellen SysML-v2-Release (GitHub `Systems-Modeling`)
+  stehen unter **EPL-2.0** (Lizenz geprüft 2026-12-03). Als Fixture ins Modul übernehmbar, unverändert und mit Lizenzdatei und
+  Copyright-Vermerk; eine geänderte Datei bleibt EPL-2.0. Noch nicht heruntergeladen.
 - Paketname des Moduls (E10), beim Anlegen in sigloch-modules festlegen.
 - Wo E1 als Regel festgehalten wird: hier oder als FAQ im aise-bok.
 - E5 nachziehen in sigloch-modules: Festlegung in CR-SM-419 von UCUM auf SI mit ISQ-Größenart ändern.
