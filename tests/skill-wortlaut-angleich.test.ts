@@ -113,8 +113,10 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-979): Schreibweise und Designfreih
     expect(authorReq).toMatch(/One name has exactly one definition/);
   });
 
-  it('se:author-req: kein Text endet mit einer Klammer', () => {
-    expect(authorReq).toMatch(/Never end a description with a bracket/);
+  it('se:author-req: nur eine Klammer der Form [schluessel:wert] am Ende ist verboten (CR-GC-1069)', () => {
+    expect(authorReq).toMatch(/does not end with a bracket of the form `\[key:value\]`/);
+    expect(authorReq).toMatch(/A parameter bracket such as `\[limit ≤ 100\]` at the end of the sentence is allowed/);
+    expect(authorReq).not.toMatch(/Never end a description with a bracket/);
   });
 
   it('se:author-req: eine fehlende Angabe ist Designfreiheit, keine Annahme', () => {
@@ -169,7 +171,7 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-997): Zod als Quelle, UCUM', () =>
   });
 
   it('die drei Skills tragen eine höhere Version als vor CR-GC-997', () => {
-    expect(version(authorReq)).toBeGreaterThanOrEqual(9);
+    expect(version(authorReq)).toBeGreaterThanOrEqual(10);
     expect(version(conops)).toBeGreaterThanOrEqual(13);
     expect(version(bau)).toBeGreaterThanOrEqual(7);
   });
