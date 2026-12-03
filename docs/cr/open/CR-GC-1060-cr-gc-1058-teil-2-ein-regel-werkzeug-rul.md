@@ -13,7 +13,7 @@ Sitzung Kontext und lassen den Agenten wählen, wo ein Parameter reicht (ITEM-20
 
 ## Solution
 
-1. `rules_get_violations` bekommt `scope: "open" | "all"`. Ohne Angabe gilt heute wie bisher die Arbeitsmenge der Sitzung;
+1. `rules_get_violations` bekommt `scope: "session" | "all"`. Ohne Angabe gilt wie bisher (`session`) die Arbeitsmenge der Sitzung;
    `scope: "all"` antwortet über das ganze Modell, so wie heute `rules_evaluate`. `detail` bleibt, Standard `grouped`
    (CR-GC-1057). Beschreibung des Werkzeugs und `graph_help` werden angeglichen.
 2. Die zwei Hinweistexte aus ITEM-2026-1824 (`tool-help.ts`, `write.ts`) nennen den neuen Standard.
@@ -47,4 +47,4 @@ Modellzug für den neuen Parameter am SCHEMA der Eingabe und den Vertragstest (`
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
-| Wie heißt der Umfang-Parameter am einen Regel-Werkzeug? | `scope: "open" \| "all"`. | Entscheidung des Autors am 2026-12-03 (ITEM-2026-1825). |
+| Wie heißt der Umfang-Parameter am einen Regel-Werkzeug? | `scope: "session" \| "all"`, Standard `session`. | Entscheidung des Autors am 2026-12-03 (ITEM-2026-1825); nicht `open`, weil die Antwort schon ein Feld `open` (offene statt abgenommene Befunde, CR-GC-1053) trägt. |
