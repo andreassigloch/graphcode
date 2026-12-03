@@ -79,14 +79,14 @@ Kosten: etwa 1 s je Durchlauf im Prozess.
 | Regel RC-12, Warnung | prüft jeden synchronen Fluss in jeder vollen Auswertung | offen: CR-SM-415 (contracts, Smeagol), danach CR-GC-846 (graphcode liefert die Aufrufkanten, Skript wird gelöscht) |
 | `aise cr close` | meldet eine FUNC, deren Datei der CR änderte, ohne dass eine `io`-Kante mitkam | offen: BOK-CR-072 |
 
-`se-vorbereitung` Schritt 4 („Flüsse am Code prüfen") nutzt bis RC-12 das Skript, danach `rules_evaluate`.
+`se-vorbereitung` Schritt 4 („Flüsse am Code prüfen") nutzt bis RC-12 das Skript, danach `rules_get_violations` mit `scope: "all"`.
 
 ### Entschieden für RC-12
 
 - Schwere `warning`.
 - Urteilt nur über Paare mit Code-Bindung auf beiden Seiten innerhalb der Dateien, die der Lieferant abdeckt (`callScope`). Physische Flüsse, Akteure und fremde Sprachen bleiben still, werden aber gezählt (`callCoverage`).
 - Aufrufkanten in `CodeFacts` sind sprachneutral. Ein Rust-Lieferant (rust-analyzer, dieselbe Aufrufhierarchie über LSP) liefert dieselbe Form, die Regel bleibt unverändert.
-- Antwortlänge: `rules_evaluate`, `rules_get_violations`, `graph_readiness` wachsen um höchstens eine Zeile.
+- Antwortlänge: `rules_get_violations`, `graph_readiness` wachsen um höchstens eine Zeile.
 
 ### Häufigkeit der Kosten
 

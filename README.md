@@ -132,7 +132,7 @@ live registry so it cannot silently fall behind the code.
 | | `graph_expand` | deepen one branch on demand |
 | | `graph_context` | the definition-of-done pack for ONE node — spec closure in one call |
 | **write** | `graph_mutate` | the write path — through the Apply-Gate (human or AI, same gate); also binds model to code: `~ FUNC-x` + `@realRef {…}`, `@testRefs [...]` on a TEST |
-| **measure** | `rules_evaluate`, `rules_get_violations` | run the SE rules read-only |
+| **measure** | `rules_get_violations` | run the SE rules read-only; `scope: "all"` for the whole model, with `skipped` and `notInGate` |
 | | `graph_readiness` | where the project stands: the marks SRR/PDR/CDR/TRR/Bau, findings per stage, blocking errors |
 | | `graph_metrics` | per-module architecture metrics **plus the thresholds they were judged against** |
 | **generate** | `graph_generate` | the cold-start driver: seed → expand → handoff, as a state machine |

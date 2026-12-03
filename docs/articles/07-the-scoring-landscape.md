@@ -99,7 +99,7 @@ would have judged do not exist yet.
 analysis-freshness legs shipped after CR-SM-227's family review as rules AF-01…AF-05, mapped to the
 gates shown below — ConOps, trade study and assumption review to PDR, FMEA to CDR, implementation
 plan to TRR. They carry `warning` severity by design: a stale analysis names itself in
-`rules_evaluate` and in the readiness report, it does not block the gate.)*
+`rules_get_violations` and in the readiness report, it does not block the gate.)*
 
 A review gate (SRR, PDR, CDR, TRR) answers "may we move to the next stage?" — and it turns out that
 question needs three different kinds of check, because each catches a failure the others are blind to:

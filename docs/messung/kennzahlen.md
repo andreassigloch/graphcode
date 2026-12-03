@@ -136,7 +136,7 @@ ergibt das den Verlauf. Die Messung urteilt nicht; die Lesart steht hier:
 
 | Bild | Zahlen | Befund | Wer handelt |
 |---|---|---|---|
-| Nie gelaufen | `firedIn: null` | das Gate führt die Regel nicht (am 2026-11-15: RC, ND, BQ); sie läuft nur in `rules_evaluate` | — |
+| Nie gelaufen | `firedIn: null` | das Gate führt die Regel nicht (am 2026-11-15: RC, ND, BQ); sie läuft nur in der vollen Auswertung (`rules_get_violations` mit `scope: "all"`) | — |
 | Lief, nie ein Fund | `firedIn: 0` | die Regel prüft etwas, das in diesem Repo nicht vorkommt, oder ihre Schwelle ist abgeschaltet (MT-01: `null`) | Autor der Regel oder der Policy, erst nach dem Blick über mehrere Repos |
 | Fund in fast jedem Zug | `firedIn` nahe `evaluatedIn`, über Wochen | Warnung ohne Wirkung: Schwelle falsch, oder niemand handelt | Autor der Regel oder der Policy |
 | Blockt oft | `blocked` hoch | siehe Ablehnungsquote | Autor der Regel |
@@ -177,10 +177,10 @@ ist Größe 11, die Grenzmenge Größe 8, `graph_impact` bei Löschung Größe 1
 
 | KPI | Definition | Quelle | Kriterium |
 |---|---|---|---|
-| **2 Werkzeugnutzung** | Zahl der Aufrufe `graph_mutate` / `graph_impact` / `graph_expand` / `rules_evaluate` | `graphcode audit-trail`, Protokoll | — (Profil) |
+| **2 Werkzeugnutzung** | Zahl der Aufrufe `graph_mutate` / `graph_impact` / `graph_expand` / `rules_get_violations` | `graphcode audit-trail`, Protokoll | — (Profil) |
 | **3 Tokens je Netto-LOC** | Tokens ÷ (eingefügt − gelöscht) | Protokoll + `git diff` | ↓ |
 | **4 Plantreue** | Zahl der CRs, die ihre `depends-on`-Reihenfolge verletzen | Graph + CR-Daten (`deriveImplPlan`, CR-GC-209) | **0** |
-| **6 Bindung (Knoten)** | R-19 / R-20 (`testRefs` / `realRef`) zum Abschluss | `rules_evaluate` | **100 %** (T-V4: Bindungsquote) |
+| **6 Bindung (Knoten)** | R-19 / R-20 (`testRefs` / `realRef`) zum Abschluss | `rules_get_violations` (`scope: "all"`) | **100 %** (T-V4: Bindungsquote) |
 
 **Warum Bindung zweimal.** R-19/R-20 sind Regeln je Element: sie prüfen die Knoten, die es gibt, und
 sehen nicht, was nie modelliert wurde. Am eigenen Repo lasen sie 0 Befunde (KPI 6 = 100 %), während

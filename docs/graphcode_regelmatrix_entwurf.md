@@ -215,7 +215,7 @@ Die Zahl der Rückmeldungen ändert der Entwurf nicht. Was heute gilt, ist gemes
 | Schritt von `graph_generate` | ein Fenster: höchstens drei Befunde **einer** Regel | CR-GC-290. Gemischte Fenster ergaben widersprüchliche Anweisungen; qwen verbrauchte daran 4347 Denk-Token ohne Werkzeugaufruf |
 | Wiederholung | dasselbe Fenster zweimal ohne Fortschritt → zurückgestellt; drei Steuerzüge ohne Verbesserung → Stillstand, Übergabe an den Menschen | CR-GC-281, CR-GC-596 |
 | Antwort einer Schreiboperation | ein Eintrag je Regel mit allen betroffenen Elementen; dazu ein Satz Vorschlag an den Nutzer | CR-GC-570, 64 % weniger Antwortbytes |
-| Ganze Liste (`rules_evaluate`) | alles, auf Anfrage | |
+| Ganze Liste (`rules_get_violations` mit `scope: "all"`) | alles, auf Anfrage | |
 
 Erfahrung aus den Läufen vom 2026-10-05:
 - Der eine Satz Vorschlag wird von beiden Armen befolgt.

@@ -330,7 +330,7 @@ Den Stand der S1-Tests nennt `docs/messung/stand.md`, erzeugt von `npm run messu
 
 | Test | Frage | Aufbau | Kriterium |
 |---|---|---|---|
-| **T-V1** Blackbox-Breite | Hat jede Ebene 7 ± 2 Kinder? | `rules_evaluate` RD-04/RD-05, Band 3–9 | 0 Befunde auf allen Ebenen |
+| **T-V1** Blackbox-Breite | Hat jede Ebene 7 ± 2 Kinder? | `rules_get_violations` RD-04/RD-05, Band 3–9 | 0 Befunde auf allen Ebenen |
 | **T-V2** Vertragsrand | Ist der Rand jeder Blackbox schmal? | BW-02, R-04, CR-01; `scripts/randbreiten.mjs` | 0 Befunde über Schwelle |
 | **T-V3** Vier Fragen | Ist jede der vier Fragen beantwortet? | `graph_readiness`: Stufen und Marken; im Rig am Nachbau aus dem Audit | die Marken SRR, PDR, CDR und TRR sind erreicht |
 | **T-V4** Kopplung Modell ↔ Code | Ist das Modell zu 100 % gekoppelt, ohne ein Abbild des ganzen Codes zu sein? | RC-01…RC-09, R-19/R-20/R-26/R-32; `scripts/grenzmenge.mjs` | Marke Bau erreicht, Bindungsquote 100 %, Grenzmenge 100 % modelliert |
@@ -408,7 +408,7 @@ Readiness trennt die Arme nicht.
 
 | Test | Frage | Aufbau | Kriterium |
 |---|---|---|---|
-| **T-H1** Verdiente Null | Sind 0 Errors echt, oder wurde die Regel gar nicht gefragt? | `rules_evaluate` + Liste der nicht ausgewerteten Regeln | 0 Errors **und** alle vorgesehenen Regeln ausgewertet |
+| **T-H1** Verdiente Null | Sind 0 Errors echt, oder wurde die Regel gar nicht gefragt? | `rules_get_violations` mit `scope: "all"` (Liste der nicht ausgewerteten Regeln: `skipped`, `notInGate`) | 0 Errors **und** alle vorgesehenen Regeln ausgewertet |
 | **T-H2** Regel-Matrix | Stimmt die Grammatik-SSOT mit dem Katalog? | `scripts/regel-matrix.mjs`; `tests/skill-rule-ids.test.ts` | jede Regel steht in der Matrix, jede genannte ID existiert |
 | **T-H3** Messinstrumente | Messen die Instrumente selbst richtig? | `tests/rig-measured.test.ts`, `claims.conformance.test.ts`, `import-boundaries.test.ts` | grün in der VOLL-Lane |
 
