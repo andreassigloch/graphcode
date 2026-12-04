@@ -1718,7 +1718,7 @@
       ]
     },
     "tests/commit-ruecknahme.test.ts": {
-      "hash": "e0dfeae0a5c2574e",
+      "hash": "1828885238aeb02d",
       "liest": [],
       "laedt": [
         "scripts/commit-pruefung.mjs",

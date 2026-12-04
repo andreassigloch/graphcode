@@ -9,6 +9,8 @@
  * Weg: der Unix-Socket des laufenden Hosts (`.graphcode/host.sock`), ein Aufruf. Es startet nie einen Host: ein zweiter
  * Prozess am Store waere der zweite Schreiber (REQ-single-kuzu-owner).
  *
+ * Hat die Ruecknahme etwas geaendert, exportiert der Hook den Snapshot und staget `docs/graph` und `docs/views`: sonst trueg der Commit den alten Stand.
+ *
  * Exit immer 0. Ein Hook ohne Deny-Auftrag blockiert nie (FAQ hook-blockiert-nicht): Ohne Host, bei Fehler oder ohne Aenderung
  * am Modell steht die Meldung auf stderr und der Commit laeuft.
  *
@@ -37,7 +39,15 @@ export async function nimmZurueck({ repoRoot, files }) {
   try {
     const res = await callHost(socketPath, 'graph_test_ingest', { ingest: { art: 'withdraw', changeSet }, consumerId: 'pre-commit' });
     const withdrawn = res.withdrawn.map((w) => w.testUid);
-    return `${changeSet.length} Knoten gemeldet, zurueckgenommen: ${withdrawn.length > 0 ? withdrawn.join(', ') : 'keines'} (${ms()}).`;
+    const bericht = `${changeSet.length} Knoten gemeldet, zurueckgenommen: ${withdrawn.length > 0 ? withdrawn.join(', ') : 'keines'}`;
+    if (withdrawn.length === 0) return `${bericht} (${ms()}).`;
+    // Die Ruecknahme aendert den Store. Der Auto-Export des Hosts schriebe den Snapshot erst nach 250 ms, also nach diesem
+    // Commit: der Commit truege den alten Snapshot, der Baum waere danach schmutzig und EXPORT_PENDING sperrte den naechsten
+    // Commit. Darum exportiert der Hook jetzt selbst (derselbe Host, dasselbe graph_export) und staget das Ergebnis.
+    await callHost(socketPath, 'graph_export', {});
+    const dirs = ['docs/graph', 'docs/views'].filter((d) => existsSync(join(repoRoot, d)));
+    execFileSync('git', ['add', '--', ...dirs], { cwd: repoRoot });
+    return `${bericht}; Snapshot exportiert und gestaget (${ms()}).`;
   } catch (err) {
     const code = err.code;
     if (code === 'ENOENT' || code === 'ECONNREFUSED') return `kein Host fuer ${repoRoot} (Socket tot) — Ergebnisse bleiben stehen.`;

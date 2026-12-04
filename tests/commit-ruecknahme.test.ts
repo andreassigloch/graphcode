@@ -8,7 +8,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -103,5 +103,41 @@ describe('TEST-commit-withdraws-results: der Hook nimmt Ergebnisse zurück (CR-G
 
     expect((await ergebnisse('TEST-a'))[0].result).toBeUndefined();
     expect((await ergebnisse('TEST-b'))[0].result).toBe('passed');
+  }, 120_000);
+
+  it('der Commit traegt die Ruecknahme im Snapshot, der Baum bleibt sauber und der naechste Commit geht sofort', async () => {
+    const marke = join(repo, '.graphcode', 'EXPORT_PENDING');
+    // Stand nach dem vorigen Test: TEST-a ist zurueckgenommen. Ein neues Ergebnis kommt ueber den Host, wie nach einem Lauf.
+    const bericht = join(repo, 'vitest.json');
+    writeFileSync(
+      bericht,
+      JSON.stringify({ testResults: [{ name: join(repo, 'tests/a.test.ts'), status: 'passed', assertionResults: [{ status: 'passed' }] }] }),
+    );
+    await client!.callTool({ name: 'graph_test_ingest', arguments: { ingest: { art: 'report', report: readFileSync(bericht, 'utf8') }, consumerId: 'test' } });
+    await client!.callTool({ name: 'graph_export', arguments: {} });
+    git(repo, 'add', '-A');
+    git(repo, '-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', 'chore: Ergebnis wieder da');
+    expect((await ergebnisse('TEST-a'))[0].result).toBe('passed');
+
+    writeFileSync(join(repo, 'src/m/a.ts'), 'export const a = 4;\n');
+    git(repo, 'add', 'src/m/a.ts');
+    const res = commit(repo, 'feat: ruecknahme');
+    expect(res.status, res.stderr).toBe(0);
+    expect(res.stderr).toMatch(/zurueckgenommen: TEST-a/);
+
+    // (1) gleich nach dem Hook: kein offener Export, nichts Ungestagtes
+    expect(existsSync(marke), 'EXPORT_PENDING nach dem Hook').toBe(false);
+    expect(git(repo, 'status', '--porcelain').trim(), 'Baum direkt nach dem Commit').toBe('');
+    // (2) der Commit selbst traegt die Ruecknahme
+    const snap = JSON.parse(git(repo, 'show', 'HEAD:docs/graph/ruecknahme.graph.json')) as { elements: Array<{ id: string; testRefs?: Array<{ result?: string }> }> };
+    expect(snap.elements.find((e) => e.id === 'TEST-a')?.testRefs?.[0].result).toBeUndefined();
+    // (3) der naechste Commit ist nicht gesperrt
+    writeFileSync(join(repo, 'src/m/b.ts'), 'export const b = 2;\n');
+    git(repo, 'add', 'src/m/b.ts');
+    const zweiter = commit(repo, 'feat: gleich der naechste');
+    expect(zweiter.status, zweiter.stderr).toBe(0);
+    // (4) der verzoegerte Export des Hosts (Entprellung) schreibt nichts Neues in den Baum
+    await new Promise((r) => setTimeout(r, 1000));
+    expect(git(repo, 'status', '--porcelain').trim(), 'Baum nach der Entprellung').toBe('');
   }, 120_000);
 });
