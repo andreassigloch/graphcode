@@ -18,6 +18,7 @@ import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { ALL_RULE_DEFS, isDue } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
+import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { generatedHeader, cell } from './exporter.js';
 // CR-GC-327: DIESELBE Lesart von "was ist das Ergebnis dieses TEST" wie der
 // Prüfreport — inklusive `not-run` statt Leerstring. Kein zweiter Begriff.
@@ -28,14 +29,15 @@ import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, lev
 // 3. NFR Register (RENDER · REQ kind=non-functional). Specimen #3.
 // ---------------------------------------------------------------------------
 
-export function renderNfr(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderNfr(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const verify = adjacency(graph, 'verify');
   const nfrs = nodesOfType(graph, 'REQ').filter((r) => reqKinds(r).includes('non-functional'));
   const lines: string[] = [
     generatedHeader(
       name,
       'Non-Functional Requirements',
-      `REQ mit kinds ∋ "non-functional". ${nfrs.length} NFR. Deterministisch generiert.`,
+      t.nfrSubtitle(nfrs.length),
     ),
   ];
   lines.push('| NFR | Budget / constraint | Verified |', '|---|---|---|');
@@ -43,7 +45,7 @@ export function renderNfr(graph: Graph, name: string, _config: GraphcodeConfig):
     const verified = (verify.rev.get(r.uid) ?? []).length > 0 ? '✓' : '✗';
     lines.push(`| ${ref(r.uid)} | ${cell(r.description ?? r.name)} | ${verified} |`);
   }
-  if (nfrs.length === 0) lines.push('| — | keine non-functional REQ im Graph | — |');
+  if (nfrs.length === 0) lines.push(t.nfrNone);
   lines.push('');
   return lines.join('\n');
 }
@@ -58,16 +60,17 @@ export function renderNfr(graph: Graph, name: string, _config: GraphcodeConfig):
  * the gate does not hold open (T-B4, CR-GC-353). Since contracts CR-SM-437 R-26 is stage 8 and due as
  * soon as a SCHEMA exists, so the draft label does not show today; the catalog decides, not this view.
  */
-function schemaBinding(s: GraphNode, r26Applies: boolean): string {
+function schemaBinding(s: GraphNode, r26Applies: boolean, t: FrameTexts): string {
   const ref = s.attributes['realRef'] as { file?: unknown; symbol?: unknown } | null | undefined;
   if (ref && typeof ref.file === 'string') {
     return typeof ref.symbol === 'string' ? `${ref.file}#${ref.symbol}` : ref.file;
   }
-  if (s.attributes['external'] === true) return 'extern definiert (kein realRef)';
-  return r26Applies ? '⚠ kein realRef (R-26)' : 'noch nicht gebunden (Entwurf)';
+  if (s.attributes['external'] === true) return t.icdExternal;
+  return r26Applies ? t.icdNoRealRef : t.icdNotBound;
 }
 
-export function renderIcd(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderIcd(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const schemas = nodesOfType(graph, 'SCHEMA');
   const flows = nodesOfType(graph, 'FLOW');
   const ioFwd = adjacency(graph, 'io'); // producer → FLOW
@@ -76,7 +79,7 @@ export function renderIcd(graph: Graph, name: string, _config: GraphcodeConfig):
     generatedHeader(
       name,
       'Interface Control Document',
-      `${schemas.length} SCHEMA · ${flows.length} FLOW. Deterministisch generiert.`,
+      t.icdSubtitle(schemas.length, flows.length),
     ),
   ];
 
@@ -87,7 +90,7 @@ export function renderIcd(graph: Graph, name: string, _config: GraphcodeConfig):
   const r26Applies = r26 !== undefined && isDue(r26, toOntologyGraph(graph));
   lines.push('## Schemas (Zod contracts)', '', '| Interface (SCHEMA) | Contract (realRef) | status |', '|---|---|---|');
   for (const s of schemas) {
-    lines.push(`| ${ref(s.uid)} | ${cell(schemaBinding(s, r26Applies))} | ${status(s) || 'n/a'} |`);
+    lines.push(`| ${ref(s.uid)} | ${cell(schemaBinding(s, r26Applies, t))} | ${status(s) || 'n/a'} |`);
   }
   lines.push('');
 
@@ -112,18 +115,19 @@ export function renderIcd(graph: Graph, name: string, _config: GraphcodeConfig):
  * requirements (SYS.2) from software ones (SWE.1); in this ontology that distinction IS
  * the compose anchor, so it needs deriving, not authoring.
  */
-const REQ_LEVEL_LABEL: Record<ReqLevel, string> = {
+const reqLevelLabel = (t: FrameTexts): Record<ReqLevel, string> => ({
   system: 'System (SYS.2)',
-  functional: 'funktional (SWE.1 · HWE.1)',
+  functional: t.rtmLevelFunctional,
   // CR-GC-762: SWE.4 ist die Unit-VERIFIKATION. Eine Anforderung, die eine Wirkkette erfuellt, liegt
   // auf der Architekturebene; eine, die Funktion oder Modul erfuellt, auf der des Entwurfs.
-  integration: 'Architektur (SYS.3 · SWE.2)',
-  component: 'Entwurf (SWE.3 · HWE.2)',
-};
+  integration: t.rtmLevelIntegration,
+  component: t.rtmLevelComponent,
+});
 /** Top-down, the order an assessor reads them in. */
 const REQ_LEVEL_ORDER: ReqLevel[] = ['system', 'functional', 'integration', 'component'];
 
-export function renderRtm(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderRtm(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const reqs = nodesOfType(graph, 'REQ');
   const idx = nodeIndex(graph);
   const verify = adjacency(graph, 'verify');
@@ -134,7 +138,7 @@ export function renderRtm(graph: Graph, name: string, _config: GraphcodeConfig):
     generatedHeader(
       name,
       'Requirements Traceability Matrix (RTM)',
-      `${reqs.length} REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.`,
+      t.rtmSubtitle(reqs.length),
     ),
   ];
 
@@ -176,18 +180,10 @@ export function renderRtm(graph: Graph, name: string, _config: GraphcodeConfig):
     }
   };
 
-  for (const level of REQ_LEVEL_ORDER) renderGroup(REQ_LEVEL_LABEL[level], groups.get(level)!);
-  renderGroup('ohne Anker (unassigned)', groups.get('unassigned')!);
+  for (const level of REQ_LEVEL_ORDER) renderGroup(reqLevelLabel(t)[level], groups.get(level)!);
+  renderGroup(t.rtmUnassigned, groups.get('unassigned')!);
 
-  lines.push(
-    '',
-    `> Coverage gap = ${gaps} REQ without verify (R-01). Ebene = gefundener Pfad zum ` +
-      `zuordnenden Element: SYS -compose-> System · UC -compose-> funktional · ` +
-      `FCHAIN -satisfy-> Integration · FUNC/MOD -satisfy-> Komponente. REQ -compose-> REQ ` +
-      `erbt die Ebene des Elternteils (keine eigene). Ein REQ, das über mehrere Wege ` +
-      `zugeordnet ist, steht in mehreren Gruppen.`,
-    '',
-  );
+  lines.push('', t.rtmFooter(gaps), '');
   return lines.join('\n');
 }
 
@@ -201,7 +197,8 @@ export function renderRtm(graph: Graph, name: string, _config: GraphcodeConfig):
 //    pyramid to all-zero even with full REQ coverage.
 // ---------------------------------------------------------------------------
 
-export function renderTestConcept(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderTestConcept(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const idx = nodeIndex(graph);
   const tests = nodesOfType(graph, 'TEST');
   const sysCount = nodesOfType(graph, 'SYS').length;
@@ -328,7 +325,7 @@ export function renderTestConcept(graph: Graph, name: string, _config: Graphcode
     generatedHeader(
       name,
       'Test Concept',
-      `${tests.length} TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.`,
+      t.testConceptSubtitle(tests.length),
     ),
   ];
   const sysLabel = nodesOfType(graph, 'SYS')[0]?.uid ?? 'SYS';
@@ -379,14 +376,15 @@ export function renderTestConcept(graph: Graph, name: string, _config: Graphcode
 //    the matrix semantics are preserved as the verifying-TEST set per REQ).
 // ---------------------------------------------------------------------------
 
-export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderTestMatrix(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const reqs = nodesOfType(graph, 'REQ');
   const verify = adjacency(graph, 'verify');
   const lines: string[] = [
     generatedHeader(
       name,
       'Verification Cross-Reference Matrix (VCRM)',
-      `REQ × TEST Coverage, ${reqs.length} REQ rows. Deterministisch generiert.`,
+      t.testMatrixSubtitle(reqs.length),
     ),
   ];
   // CR-GC-327: „verify-Kante vorhanden" ist NICHT „bestanden". Die alte Matrix zeigte
@@ -403,11 +401,11 @@ export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeC
     });
     if (results.some((r) => r === 'failed')) return '✗ failed';
     if (results.every((r) => r === 'passed')) return '✓ passed';
-    if (results.every((r) => r === 'not-run')) return '⚠ nie gelaufen';
+    if (results.every((r) => r === 'not-run')) return t.testMatrixNeverRun;
     return `⚠ ${results.filter((r) => r === 'passed').length}/${results.length} passed`;
   };
 
-  lines.push('| REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |', '|---|---|---|---|');
+  lines.push(t.testMatrixHeader, '|---|---|---|---|');
   let verified = 0;
   let passed = 0;
   for (const r of reqs) {
@@ -419,14 +417,7 @@ export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeC
   }
   const pct = reqs.length ? Math.round((verified / reqs.length) * 100) : 0;
   const passedPct = reqs.length ? Math.round((passed / reqs.length) * 100) : 0;
-  lines.push(
-    '',
-    `Coverage: ${verified}/${reqs.length} REQ mit verify-Kante (${pct}%) · ${reqs.length - verified} offen (R-01).`,
-    `Belegt: ${passed}/${reqs.length} REQ bestanden (${passedPct}%) — eine Kante ist kein Nachweis; ` +
-      'ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt ' +
-      '(Rückweg: `graph_test_ingest`, CR-GC-327).',
-    '',
-  );
+  lines.push('', t.testMatrixCoverage(verified, reqs.length, pct), t.testMatrixProven(passed, reqs.length, passedPct), '');
 
   // CR-GC-317: the rolled-up half. Above answers "is this requirement verified?"; an
   // assessor also asks "is this INTERFACE verified?" — and that answer sits four hops
@@ -442,20 +433,20 @@ export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeC
     adjacency(graph, 'satisfy'),
     verify,
   );
-  lines.push('## Integrationsabdeckung (rolled-up)', '');
+  lines.push(t.testMatrixIntegration, '');
   if (connections.length === 0) {
-    lines.push('_Keine FUNC↔FUNC-Verbindung in einer FCHAIN deklariert._', '');
+    lines.push(t.testMatrixNoConnection, '');
     return lines.join('\n');
   }
   lines.push(
-    '| Verbindung | via FLOW | FCHAIN | deckende TEST(s) | level | Ergebnis |',
+    t.testMatrixConnHeader,
     '|---|---|---|---|---|---|',
   );
   let uncovered = 0;
   for (const c of connections) {
     const nodes = c.tests.map((t) => idx.get(t)).filter((n): n is GraphNode => !!n);
     // An empty cell reads as "nothing to say". A gap must read as a gap.
-    const testCell = c.tests.length ? refList(c.tests) : '⚠ keine Abdeckung';
+    const testCell = c.tests.length ? refList(c.tests) : t.testMatrixNoCover;
     if (c.tests.length === 0) uncovered += 1;
     const levels = [...new Set(nodes.map((n) => testLevel(n)).filter(Boolean))].sort();
     const results = [...new Set(nodes.map((n) => testResult(n)).filter(Boolean))].sort();
@@ -464,14 +455,7 @@ export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeC
         `| ${cell(levels.join(', '))} | ${cell(results.join(', '))} |`,
     );
   }
-  lines.push(
-    '',
-    `> ${connections.length - uncovered}/${connections.length} deklarierte FUNC↔FUNC-Verbindungen ` +
-      `sind über die Kette TEST→REQ←FCHAIN→FUNC abgedeckt · ${uncovered} offen. ` +
-      'Nur Paare mit gemeinsamer FCHAIN — Ko-Adjazenz an einer geteilten FLOW ist keine ' +
-      'deklarierte Schnittstelle (CR-GC-315). Leeres level/Ergebnis = am TEST nicht gepflegt.',
-    '',
-  );
+  lines.push('', t.testMatrixConnFooter(connections.length - uncovered, connections.length, uncovered), '');
   return lines.join('\n');
 }
 
@@ -481,14 +465,15 @@ export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeC
 //    Topological MS order via the depends-on relation.
 // ---------------------------------------------------------------------------
 
-export function renderIntPlan(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderIntPlan(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const milestones = nodesOfType(graph, 'MS');
   const ordered = topoOrderMilestones(graph, milestones);
   const lines: string[] = [
     generatedHeader(
       name,
       'Integration & Test Plan',
-      `${milestones.length} MS · Impl-Gates, depends-on Tier-Order. Deterministisch generiert.`,
+      t.intPlanSubtitle(milestones.length),
     ),
   ];
   lines.push(`Tier order:  ${ordered.map((m) => m.uid).join('  ──▶  ')}`, '');

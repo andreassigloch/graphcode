@@ -18,6 +18,7 @@ import { actionPriority, apMethod, chainRoles, riskCarriers } from '@sigloch/con
 import { toOntologyGraph } from '../kernel/conformance.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
 import { generatedHeader, cell } from './exporter.js';
+import { frameTexts } from './frame-texts.js';
 import { nodesOfType, nodeIndex, adjacency, reqKinds, reqRole, status, ref, refList, topoOrderMilestones, testResult } from './helpers.js';
 import { crGroups } from '../loop/se-plan.js';
 
@@ -25,14 +26,15 @@ import { crGroups } from '../loop/se-plan.js';
 // 13. Change Log (RENDER · CR rollup by milestone + status). Specimen #13.
 // ---------------------------------------------------------------------------
 
-export function renderChangelog(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderChangelog(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const crs = nodesOfType(graph, 'CR');
   const relation = adjacency(graph, 'relation'); // CR → MS : fwd[cr] = MSs
   const lines: string[] = [
     generatedHeader(
       name,
       'Change Log',
-      `${crs.length} CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.`,
+      t.changelogSubtitle(crs.length),
     ),
   ];
 
@@ -110,6 +112,7 @@ export function renderChangelog(graph: Graph, name: string, _config: GraphcodeCo
 // aus `actionPriority()`, die Träger aus `riskCarriers()` (beide contracts), „verifiziert" aus
 // derselben Aggregation wie FM-03 (`testResult`).
 export function renderFmea(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const policy = config.metricPolicy; // CR-GC-1078: Schwelle und AP-Tabelle der Repo-Konfiguration
   const idx = nodeIndex(graph);
   const verify = adjacency(graph, 'verify');
@@ -127,7 +130,7 @@ export function renderFmea(graph: Graph, name: string, config: GraphcodeConfig):
   // Die Übersicht nennt bis zu drei Träger beim Namen; darüber die Zahl. Viele Träger heißt, die
   // Gegenmaßnahme hängt an einem Modul oder einer Kette — die Liste steht im Abschnitt des Risikos.
   const traegerKurz = (uids: string[] | undefined): string =>
-    uids && uids.length > 3 ? `${uids.length} Funktionen` : refList(uids);
+    uids && uids.length > 3 ? t.fmeaFunctions(uids.length) : refList(uids);
   const order = { High: 0, Medium: 1, Low: 2, '—': 3 } as const;
 
   const risks = nodesOfType(graph, 'REQ')
@@ -160,19 +163,18 @@ export function renderFmea(graph: Graph, name: string, config: GraphcodeConfig):
     generatedHeader(
       name,
       'FMEA (functional risk)',
-      `Render-Form von REQ role=risk. ${risks.length} Risiken, ${hoch} mit hoher Priorität, ${verifiziert} verifiziert, ` +
-        `${ohne} ${ohne === 1 ? 'Gegenmaßnahme' : 'Gegenmaßnahmen'} ohne Funktion. Deterministisch generiert.`,
+      t.fmeaSubtitle(risks.length, hoch, verifiziert, ohne),
     ),
   ];
   if (risks.length === 0) {
-    lines.push('— keine REQ role=risk im Graph (FMEA noch nicht durchgeführt)', '');
+    lines.push(t.fmeaNone, '');
     return lines.join('\n');
   }
 
   lines.push(
-    '## Übersicht (nach Priorität)',
+    t.fmeaOverview,
     '',
-    '| # | Risiko | Kette | S | O | D | RPN | AP | Träger | verifiziert |',
+    t.fmeaOverviewHeader,
     '|---|---|---|---|---|---|---|---|---|---|',
   );
   risks.forEach((x, i) => {
@@ -192,46 +194,37 @@ export function renderFmea(graph: Graph, name: string, config: GraphcodeConfig):
       '',
       cell(x.r.description ?? x.r.name),
       '',
-      `- **Bewertung:** S ${show(x.s)} · O ${show(x.o)} · D ${show(x.d)} · RPN ${show(x.rpn)} · AP ${x.ap}`,
-      `- **Kette:** ${refList(ofType(satisfy.rev.get(x.r.uid), 'FCHAIN'))}` + (erfueller.length ? ` · außerdem an ${refList(erfueller)}` : ''),
-      `- **Anwendungsfall:** ${refList(ofType(compose.rev.get(x.r.uid), 'UC'))}`,
-      `- **Träger:** ${refList(carriers.get(x.r.uid))}`,
+      `- **${t.fmeaRating}:** S ${show(x.s)} · O ${show(x.o)} · D ${show(x.d)} · RPN ${show(x.rpn)} · AP ${x.ap}`,
+      `- **${t.fmeaChain}:** ${refList(ofType(satisfy.rev.get(x.r.uid), 'FCHAIN'))}` + (erfueller.length ? ` · ${t.fmeaAlsoAt} ${refList(erfueller)}` : ''),
+      `- **${t.fmeaUseCase}:** ${refList(ofType(compose.rev.get(x.r.uid), 'UC'))}`,
+      `- **${t.fmeaCarriers}:** ${refList(carriers.get(x.r.uid))}`,
     );
-    if (rationale) lines.push(`- **Befund:** ${cell(rationale)}`);
+    if (rationale) lines.push(`- **${t.fmeaFinding}:** ${cell(rationale)}`);
     lines.push(
-      `- **Analyse:** ${analysen.length ? analysen.map((c) => `\`${c}\` (${cell(idx.get(c)?.description ?? '')})`).join(' · ') : '—'}`,
+      `- **${t.fmeaAnalysis}:** ${analysen.length ? analysen.map((c) => `\`${c}\` (${cell(idx.get(c)?.description ?? '')})`).join(' · ') : '—'}`,
       '',
-      '| Gegenmaßnahme | Wortlaut | Erfüller |',
+      t.fmeaMitigationHeader,
       '|---|---|---|',
     );
     for (const m of x.massnahmen) {
       const by = (satisfy.rev.get(m) ?? []).slice().sort((a, b) => a.localeCompare(b));
-      lines.push(`| \`${m}\` | ${cell(idx.get(m)?.description ?? '')} | ${by.length ? refList(by) : '**Funktion fehlt**'} |`);
+      lines.push(`| \`${m}\` | ${cell(idx.get(m)?.description ?? '')} | ${by.length ? refList(by) : t.fmeaFunctionMissing} |`);
     }
-    if (x.massnahmen.length === 0) lines.push('| — keine Gegenmaßnahme (FM-02) | — | — |');
-    lines.push('', '| Nachweis | Datei | Ergebnis | gelaufen am |', '|---|---|---|---|');
-    for (const t of x.tests) {
-      const refs = Array.isArray(idx.get(t)?.attributes['testRefs'])
-        ? (idx.get(t)!.attributes['testRefs'] as Array<{ file?: string; result?: string; ranAt?: string }>)
+    if (x.massnahmen.length === 0) lines.push(t.fmeaNoMitigation);
+    lines.push('', t.fmeaEvidenceHeader, '|---|---|---|---|');
+    for (const tst of x.tests) {
+      const refs = Array.isArray(idx.get(tst)?.attributes['testRefs'])
+        ? (idx.get(tst)!.attributes['testRefs'] as Array<{ file?: string; result?: string; ranAt?: string }>)
         : [];
-      if (refs.length === 0) lines.push(`| \`${t}\` | ungebunden | — | — |`);
+      if (refs.length === 0) lines.push(`| \`${tst}\` | ${t.fmeaUnbound} | — | — |`);
       for (const ref of refs) {
-        lines.push(`| \`${t}\` | ${ref.file ?? '—'} | ${ref.result ?? 'kein Ergebnis'} | ${ref.ranAt ? ref.ranAt.slice(0, 10) : '—'} |`);
+        lines.push(`| \`${tst}\` | ${ref.file ?? '—'} | ${ref.result ?? t.fmeaNoResult} | ${ref.ranAt ? ref.ranAt.slice(0, 10) : '—'} |`);
       }
     }
-    if (x.tests.length === 0) lines.push('| — kein Test (R-01) | — | — | — |');
+    if (x.tests.length === 0) lines.push(t.fmeaNoTest);
   });
 
-  lines.push(
-    '',
-    `> RENDER der risk/mitigation-REQ, die \`se-fmea\` durchs Gate geschrieben hat. Bewertung aus`,
-    `> \`severity\`/\`occurrence\`/\`detection\` (FM-01), Gegenmaßnahme über \`compose\` (FM-02), RPN = S·O·D,`,
-    `> AP aus \`actionPriority()\` (Verfahren: ${apMethod(policy.apTable ?? undefined)}, Schwelle des Katalogs),`,
-    '> Träger aus `riskCarriers()`. „Verifiziert" heißt: ein Test, dessen `testRefs` alle `passed` tragen (FM-03).',
-    '> Die Sicht zeigt die Risiken, die als Anforderung im Modell stehen. Fehlerarten, die die Analyse bewertet und nicht als Anforderung geschrieben hat,',
-    '> stehen mit Bewertung und Begründung im Analyse-CR.',
-    '',
-  );
+  lines.push('', ...t.fmeaFooter(apMethod(policy.apTable ?? undefined)), '');
   return lines.join('\n');
 }
 
@@ -292,7 +285,8 @@ export function operationalReqs(graph: Graph): GraphNode[] {
   );
 }
 
-export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderConOps(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const idx = nodeIndex(graph);
   const actors = nodesOfType(graph, 'ACTOR');
   const ucs = nodesOfType(graph, 'UC');
@@ -342,34 +336,32 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
     generatedHeader(
       name,
       'Concept of Operations',
-      `OpsCon nach ISO/IEC/IEEE 29148 §5.2.4, projiziert aus dem Graphen: ${actors.length} ACTOR, ` +
-        `${ucs.length} UC, ${opReqs.length} operationale REQ. Deterministisch generiert.`,
+      t.conopsSubtitle(actors.length, ucs.length, opReqs.length),
     ),
   ];
 
   // ── §1 System overview ────────────────────────────────────────────────────
   lines.push('## 1  System overview', '');
-  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.description || sys.name)}` : '— kein SYS im Graph —', '');
+  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.description || sys.name)}` : t.conopsNoSys, '');
 
   // ── §2 Operational policies and constraints ───────────────────────────────
   lines.push('## 2  Operational policies & constraints', '');
-  lines.push('| Constraint | Aussage | status |', '|---|---|---|');
+  lines.push(t.conopsConstraintHeader, '|---|---|---|');
   if (opReqs.length === 0) {
-    lines.push('| — keine system-/actor-gebundene REQ kind=non-functional im Graph | — | — |');
+    lines.push(t.conopsNoConstraint);
   } else {
     for (const r of opReqs) lines.push(`| ${ref(r.uid)} | ${cell(r.description || r.name)} | ${status(r) || 'n/a'} |`);
   }
   lines.push(
     '',
-    '> Systemweit bindende non-functional REQ (am SYS-Anker oder an einem ACTOR).',
-    '> Eine REQ, die nur an einem FUNC/MOD haengt, ist Design und steht hier nicht.',
+    ...t.conopsConstraintNote,
     '',
   );
 
   // ── §3 User classes and involved personnel ────────────────────────────────
   lines.push(`## 3  User classes & involved personnel (${actors.length})`, '');
   if (actors.length === 0) {
-    lines.push('— keine ACTOR im Graph —', '');
+    lines.push(t.conopsNoActor, '');
   } else {
     // CR-GC-455: die Beschreibung MIT rendern. ISO 29148 §5.2.4 will die Nutzerklasse
     // charakterisiert sehen, nicht nur benannt — und seit die drei Menschen-Personas in
@@ -377,16 +369,16 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
     for (const a of actors) {
       const teile = (
         [
-          ['trigger', 'triggert'],
-          ['middle', 'beteiligt an'],
-          ['sink', 'empfaengt aus'],
-          ['supplier', 'liefert zu'],
+          ['trigger', t.conopsActorTrigger],
+          ['middle', t.conopsActorMiddle],
+          ['sink', t.conopsActorSink],
+          ['supplier', t.conopsActorSupplier],
         ] as const
       )
         .map(([rolle, verb]) => [verb, ucsOfActorIn(a.uid, rolle)] as const)
         .filter(([, list]) => list.length > 0)
         .map(([verb, list]) => `${verb} ${refList(list)}`);
-      const suffix = teile.length > 0 ? ` — ${teile.join('; ')}` : ' — keine UC-Kopplung im Graph';
+      const suffix = teile.length > 0 ? ` — ${teile.join('; ')}` : t.conopsNoUcLink;
       lines.push(`- **${cell(a.name)}** (${ref(a.uid)})${suffix}`);
       if (a.description) lines.push(`  - ${cell(a.description)}`);
     }
@@ -396,17 +388,17 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
   // ── §4 Operational scenarios ──────────────────────────────────────────────
   lines.push(`## 4  Operational scenarios (${ucs.length} UC)`, '');
   if (ucs.length === 0) {
-    lines.push('— keine UC im Graph —', '');
+    lines.push(t.conopsNoUc, '');
   } else {
     for (const uc of ucs) {
       lines.push(`### ${ref(uc.uid)} — ${cell(uc.name)}`, '');
       lines.push(cell(uc.description || uc.name), '');
       const rollenZeilen = (
         [
-          ['trigger', 'Ausgeloest von'],
-          ['middle', 'Beteiligt'],
-          ['sink', 'Empfaenger'],
-          ['supplier', 'Liefert zu'],
+          ['trigger', t.conopsRoleTrigger],
+          ['middle', t.conopsRoleMiddle],
+          ['sink', t.conopsRoleSink],
+          ['supplier', t.conopsRoleSupplier],
         ] as const
       )
         .map(([rolle, label]) => [label, actorsOfUc(uc.uid, rolle)] as const)
@@ -417,14 +409,14 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
       if (chains.length === 0) {
         // Never silently dropped: "no operational flow described for this use case"
         // IS the ConOps statement, and the gap is the point of the section.
-        lines.push('— kein Betriebsablauf beschrieben (keine FCHAIN) —', '');
+        lines.push(t.conopsNoFlow, '');
         continue;
       }
       for (const c of chains) {
         const funcs = (compose.fwd.get(c) ?? [])
           .filter((t) => idx.get(t)?.type === 'FUNC')
           .sort((x, y) => x.localeCompare(y));
-        const seq = funcs.length > 0 ? funcs.map((f) => ref(f)).join(' → ') : '— keine FUNC in der Kette —';
+        const seq = funcs.length > 0 ? funcs.map((f) => ref(f)).join(' → ') : t.conopsNoFuncInChain;
         lines.push(`- ${ref(c)} — ${cell(idx.get(c)?.name ?? c)}: ${seq}`);
       }
       lines.push('');
@@ -433,14 +425,7 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
 
   // ── §5 Modes of operation — the named gap ─────────────────────────────────
   lines.push('## 5  Modes of operation', '');
-  lines.push(
-    '— **Lücke, bewusst offen.** 29148 zählt Betriebsmodi (normal / degraded /',
-    'maintenance / recovery) zum ConOps-Kern. Die SE-Ontologie hat **keinen',
-    'MODE-Elementtyp**; heute reist ein Modus als REQ mit. Ein neuer ElementType ist',
-    'Familie-Review + contracts-Bump (Drift-Lock L1/L2), kein lokaler View-Fix — die',
-    'Lücke steht deshalb hier, statt verschwiegen zu werden. —',
-    '',
-  );
+  lines.push(...t.conopsModesGap, '');
 
   // ── §6 Nature of changes and summary of impacts ───────────────────────────
   // `CR relation → MS` is the PLAN axis (rendered by the changelog view), not a
@@ -455,21 +440,15 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
     .filter((c) => c.touched.length > 0);
 
   lines.push('## 6  Nature of changes & summary of impacts', '');
-  lines.push('| CR | status | Änderung | Betroffene Elemente |', '|---|---|---|---|');
+  lines.push(t.conopsChangesHeader, '|---|---|---|---|');
   if (changes.length === 0) {
-    lines.push('| — kein CR mit relation auf UC/REQ/FUNC/MOD im Graph | — | — | — |');
+    lines.push(t.conopsNoChange);
   } else {
     for (const { cr, touched } of changes) {
       lines.push(`| ${ref(cr.uid)} | ${status(cr) || 'n/a'} | ${cell(cr.name)} | ${refList(touched)} |`);
     }
   }
-  lines.push(
-    '',
-    '> Jeder CR buendelt, was er erzeugt/veraendert hat — nicht immer ein neuer Use Case,',
-    '> oft nur eine Funktion oder ein Requirement. Reine Milestone-Zuordnungen',
-    '> (`CR relation MS`) sind Planung und stehen im Changelog-View, nicht hier.',
-    '',
-  );
+  lines.push('', ...t.conopsChangesNote, '');
   return lines.join('\n');
 }
 
@@ -479,7 +458,8 @@ export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfi
 //     leaf→root by milestone with the test-level mapping mirroring the pyramid.
 // ---------------------------------------------------------------------------
 
-export function renderImplPlan(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderImplPlan(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const milestones = topoOrderMilestones(graph, nodesOfType(graph, 'MS'));
   // CR-GC-308: `MS -compose-> CR` gibt es im Meta-Modell nicht — der Zweig ist raus.
   const relation = adjacency(graph, 'relation'); // CR → MS : rev[ms] = CRs
@@ -488,7 +468,7 @@ export function renderImplPlan(graph: Graph, name: string, _config: GraphcodeCon
     generatedHeader(
       name,
       'Implementation Plan',
-      `MS/CR-Slices + depends-on, leaf ▲ root. Deterministisch generiert.`,
+      t.implPlanSubtitle,
     ),
   ];
   lines.push(`depends-on:  ${milestones.map((m) => m.uid).join('  ◀  ')}`, '');
@@ -507,7 +487,7 @@ export function renderImplPlan(graph: Graph, name: string, _config: GraphcodeCon
     const gruppe = new Map<string, number | string>();
     const { groups, cyclic } = crGroups({ graph, crIds: open });
     groups.forEach((g, i) => g.forEach((c) => gruppe.set(c, i + 1)));
-    cyclic.forEach((c) => gruppe.set(c, 'Zyklus'));
+    cyclic.forEach((c) => gruppe.set(c, t.implPlanCycle));
     lines.push('| CR | status | Gruppe | name |', '|---|---|---|---|');
     for (const c of crs) {
       const cr = idx.get(c);
@@ -517,7 +497,7 @@ export function renderImplPlan(graph: Graph, name: string, _config: GraphcodeCon
   }
   lines.push(
     '> RENDER — the leaf→root MS/CR cut se-plan CREATEd; the test-level mapping mirrors the pyramid (#7).',
-    '> Gruppe: offene CRs derselben Gruppe laufen gleichzeitig (kein depends-on, keine gemeinsame Datei).',
+    t.implPlanGroupNote,
     '',
   );
   return lines.join('\n');

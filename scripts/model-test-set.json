@@ -1791,7 +1791,7 @@
       ]
     },
     "tests/config.test.ts": {
-      "hash": "a9f8802d4d3e05dc",
+      "hash": "53c96797497d7b83",
       "liest": [],
       "laedt": [
         "graphcode.config.jsonc",
@@ -1858,6 +1858,7 @@
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
@@ -4680,7 +4681,7 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "a6bc110f51098994",
+      "hash": "6969e24b50ac7dd4",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -4706,6 +4707,7 @@
         "src/kernel/lock-owner-contract.ts",
         "src/kernel/measure/",
         "src/kernel/measure/test-selection.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
@@ -4717,6 +4719,7 @@
         "src/loop/se-plan.ts",
         "src/projections/",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",

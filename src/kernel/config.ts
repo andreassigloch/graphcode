@@ -54,8 +54,8 @@ export const GraphcodeConfigSchema = z.object({
   focusThreshold: z.number().min(0).max(1).optional(),
   /** Pfad einer Wissensdatei, die `init`/`upgrade` in den Kontext des Agenten einbinden (CR-GC-935). `~` erlaubt. */
   knowledgeFile: z.string().min(1).optional(),
-  /** Sprache der Rahmentexte. Optional bis CR-GC-1081; fehlt das Feld oder die Datei: `de` (CR-GC-1093). */
-  frameTextLanguage: FrameTextLanguageSchema.optional(),
+  /** Sprache der Rahmentexte. Pflicht, sobald die Datei da ist; ohne Datei gilt `de` (CR-GC-1081). */
+  frameTextLanguage: FrameTextLanguageSchema,
 });
 
 /** Die geltende Config: `metricPolicy`, `focusThreshold` und `frameTextLanguage` sind aufgelöst, nie leer. */
@@ -135,7 +135,7 @@ export class ConfigError extends Error {
 
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
- * Fehlt in der Datei `metricPolicy`, `focusThreshold` oder `frameTextLanguage`, gilt dafür der Wert aus `DEFAULT_CONFIG`;
+ * Fehlt in der Datei `metricPolicy` oder `focusThreshold`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage`, scheitert das Laden mit Pfad und Feld (CR-GC-1081);
  * `source` ist dann `'default'`, wenn `metricPolicy` fehlt (CR-GC-937).
  * Ist sie da und kaputt → `ConfigError` (kein Fallback).
  */
@@ -168,13 +168,12 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
   }
 
   // CR-GC-937: ein fehlendes Feld nimmt den Wert aus DEFAULT_CONFIG; die Herkunft folgt der Policy.
-  const { metricPolicy, focusThreshold, frameTextLanguage, ...rest } = result.data;
+  const { metricPolicy, focusThreshold, ...rest } = result.data;
   return {
     config: {
       ...rest,
       metricPolicy: metricPolicy ?? DEFAULT_CONFIG.metricPolicy,
       focusThreshold: focusThreshold ?? DEFAULT_CONFIG.focusThreshold,
-      frameTextLanguage: frameTextLanguage ?? DEFAULT_CONFIG.frameTextLanguage,
     },
     source: metricPolicy === undefined ? 'default' : 'config',
     path,

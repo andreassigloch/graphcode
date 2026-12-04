@@ -30,6 +30,7 @@ import { readTestRefs, readRealRef, type TestRef, type RealRef } from '@sigloch/
 import { renderSrs } from './srs.js';
 import { renderNfr, renderRtm, renderIcd, renderTestConcept, renderTestMatrix, renderIntPlan } from './incose.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
+import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { renderChangelog, renderFmea, renderConOps, renderImplPlan } from './graphcode.js';
 
 // ---------------------------------------------------------------------------
@@ -160,16 +161,12 @@ function nodesOfTypes(graph: Graph, types: string[]): GraphNode[] {
 }
 
 /** Module / function / system structure with allocate edges (the `architecture` view). */
-function renderArchitecture(graph: Graph, name: string, _config: GraphcodeConfig): string {
-  const header = generatedHeader(
-    name,
-    'Architektur',
-    'SYS / MOD / FUNC mit allocate-Zuordnung. Deterministisch generiert.',
-  );
+function renderArchitecture(graph: Graph, name: string, t: FrameTexts): string {
+  const header = generatedHeader(name, t.archTitle, t.archSubtitle);
   const lines: string[] = [header];
 
   const structural = nodesOfTypes(graph, ['SYS', 'MOD', 'FUNC']);
-  lines.push('## Strukturknoten', '', '| uid | type | name |', '|---|---|---|');
+  lines.push(t.archStructural, '', '| uid | type | name |', '|---|---|---|');
   for (const n of structural) {
     lines.push(`| \`${n.uid}\` | ${n.type} | ${cell(n.name)} |`);
   }
@@ -188,23 +185,23 @@ function renderArchitecture(graph: Graph, name: string, _config: GraphcodeConfig
     (byFunc.get(e.sourceId) ?? byFunc.set(e.sourceId, []).get(e.sourceId)!).push(e.targetId);
   }
   const funcs = nodesOfTypes(graph, ['FUNC']);
-  lines.push('## Allokation (FUNC -allocate-> MOD)', '', '| function | module |', '|---|---|');
+  lines.push(t.archAllocation, '', '| function | module |', '|---|---|');
   for (const f of funcs) {
     const mods = (byFunc.get(f.uid) ?? []).sort((a, b) => a.localeCompare(b));
-    const cellText = mods.length ? mods.map((m) => `\`${m}\``).join(' · ') : '⚠ nicht alloziert (R-22)';
+    const cellText = mods.length ? mods.map((m) => `\`${m}\``).join(' · ') : t.archNotAllocated;
     lines.push(`| \`${f.uid}\` | ${cellText} |`);
   }
-  if (funcs.length === 0) lines.push('| — | keine FUNC im Graph |');
+  if (funcs.length === 0) lines.push(t.archNoFunc);
   lines.push('');
   return lines.join('\n');
 }
 
 /** Traceability references (the `references` view): every trace, sorted. */
-function renderReferences(graph: Graph, name: string, _config: GraphcodeConfig): string {
+function renderReferences(graph: Graph, name: string, t: FrameTexts): string {
   const header = generatedHeader(
     name,
     'Traceability-References',
-    'Alle Traces (source -type-> target), deterministisch sortiert.',
+    t.refsSubtitle,
   );
   const traces = [...graph.edges]
     .map((e) => ({ s: e.sourceId, t: e.targetId, ty: e.edgeType }))
@@ -231,11 +228,12 @@ export function exportMarkdown(graph: Graph, view: MarkdownView, config: Graphco
 }
 
 function renderView(graph: Graph, v: MarkdownView, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   switch (v) {
     case 'architecture':
-      return renderArchitecture(graph, name, config);
+      return renderArchitecture(graph, name, t);
     case 'references':
-      return renderReferences(graph, name, config);
+      return renderReferences(graph, name, t);
     case 'srs':
       return renderSrs(graph, name, config);
     case 'nfr':

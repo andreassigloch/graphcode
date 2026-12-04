@@ -165,7 +165,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('CR-GC-937: metricPolicy ohne focusThreshold → Policy aus Datei (config), Schwelle aus Startwert', () => {
-    const root = repo('{ "metricPolicy": { "instability": 0.7, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] } }');
+    const root = repo('{ "metricPolicy": { "instability": 0.7, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "frameTextLanguage": "de" }');
     const loaded = loadGraphcodeConfig(root);
 
     expect(loaded.source).toBe('config');
@@ -174,7 +174,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('CR-GC-937: vorhandenes, falsches focusThreshold bricht weiter ab', () => {
-    const root = repo('{ "focusThreshold": 2 }');
+    const root = repo('{ "focusThreshold": 2, "frameTextLanguage": "de" }');
     expect(() => loadGraphcodeConfig(root)).toThrow(/focusThreshold/);
   });
 
@@ -182,8 +182,13 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
     expect(loadGraphcodeConfig(repo()).config.frameTextLanguage).toBe('de');
   });
 
-  it('CR-GC-1093: Datei ohne frameTextLanguage → de (Feld in diesem CR optional)', () => {
-    expect(loadGraphcodeConfig(repo('{ "focusThreshold": 0.8 }')).config.frameTextLanguage).toBe('de');
+  it('CR-GC-1081: Datei ohne frameTextLanguage → Abbruch mit Pfad UND Feld', () => {
+    const root = repo('{ "focusThreshold": 0.8 }');
+    let err: unknown;
+    try { loadGraphcodeConfig(root); } catch (e) { err = e; }
+    expect(err).toBeInstanceOf(ConfigError);
+    expect((err as ConfigError).message).toContain(CONFIG_FILENAME);
+    expect((err as ConfigError).message).toContain('frameTextLanguage');
   });
 
   it('CR-GC-1093: Datei mit en wird gelesen', () => {

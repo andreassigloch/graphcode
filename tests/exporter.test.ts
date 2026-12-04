@@ -30,7 +30,8 @@ import {
 import { exportMarkdown } from '../src/projections/exporter.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
-import { SRS_OUTLINE, SRS_EMPTY, srsSection } from '../src/projections/srs.js';
+import { SRS_OUTLINE, srsSection } from '../src/projections/srs.js';
+import { frameTexts } from '../src/projections/frame-texts.js';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
 const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
@@ -317,6 +318,26 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
   // CR-GC-909 — Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS).
   // -------------------------------------------------------------------------
 
+  it('CR-GC-1081: jede Sicht in de und in en; der Rahmentext folgt frameTextLanguage', () => {
+    const render = (view: (typeof MARKDOWN_VIEWS)[number], frameTextLanguage: 'de' | 'en'): string =>
+      exportMarkdown(graph, view, { ...DEFAULT_CONFIG, frameTextLanguage }, 'test');
+    for (const view of MARKDOWN_VIEWS) {
+      const de = render(view, 'de');
+      const en = render(view, 'en');
+      expect(en, view).not.toBe(de);
+      const [deMarker, enMarker] = view === 'references' ? ['deterministisch sortiert', 'sorted deterministically'] : ['Deterministisch generiert', 'Generated deterministically'];
+      expect(de, view).toContain(deMarker);
+      expect(de, view).not.toContain(enMarker);
+      expect(en, view).toContain(enMarker);
+      expect(en, view).not.toContain(deMarker);
+    }
+    // Ein Text aus Abschnitt-Tabelle und ein Satz aus dem Fuß, je Sprache.
+    expect(render('architecture', 'de')).toContain('## Strukturknoten');
+    expect(render('architecture', 'en')).toContain('## Structural nodes');
+    expect(render('srs', 'en')).toContain('Outline per ISO/IEC/IEEE 29148:2018');
+    expect(render('fmea', 'en')).toContain('Render form of REQ role=risk');
+  });
+
   it('CR-GC-909: jeder Abschnitt von SRS_OUTLINE ist eine Überschrift, in Normreihenfolge, leere mit dem Leersatz', () => {
     for (const g of [graph, { nodes: [], edges: [] } as Graph]) {
       const srs = exportMarkdownDefault(g, 'srs', 'test');
@@ -331,7 +352,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
       // Ein Abschnitt ohne Inhalt trägt den Leersatz, nie gar nichts.
       for (const num of ['3.2', '3.3.2', '3.3.5', '3.3.6', '3.3.8', '3.3.9', '3.3.10', '3.3.12', '3.3.13', '3.5.1', '3.5.2']) {
         const at = srs.indexOf(`${num}  ${SRS_OUTLINE.find((s) => s.num === num)!.title}`);
-        expect(srs.slice(at).split('\n')[2], num).toBe(SRS_EMPTY);
+        expect(srs.slice(at).split('\n')[2], num).toBe(frameTexts('de').srsEmpty);
       }
     }
   });

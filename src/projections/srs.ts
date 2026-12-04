@@ -16,6 +16,7 @@
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { generatedHeader, cell } from './exporter.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
+import { frameTexts } from './frame-texts.js';
 import { nodesOfType, nodeIndex, adjacency, reqKinds, reqRole, testLevel, status, ref, refList } from './helpers.js';
 
 // ---------------------------------------------------------------------------
@@ -72,9 +73,6 @@ export const SRS_OUTLINE: readonly SrsSection[] = [
   { num: '3.5.1', title: 'Assumptions and dependencies' },
   { num: '3.5.2', title: 'Acronyms and abbreviations' },
 ];
-
-/** Der Satz unter einem Abschnitt, den das Modell nicht fuellt. */
-export const SRS_EMPTY = '— keine Anforderung dieser Art im Modell —';
 
 /**
  * Abschnitt einer REQ je satisfy-Traeger (Entscheidung des Auftraggebers 2026-11-12, CR-GC-909):
@@ -147,7 +145,8 @@ function ioTopoOrder(
   return [...members].sort((a, b) => order.get(a.uid)! - order.get(b.uid)!);
 }
 
-export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig): string {
+export function renderSrs(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const t = frameTexts(config.frameTextLanguage);
   const idx = nodeIndex(graph);
   const reqs = nodesOfType(graph, 'REQ');
   const verify = adjacency(graph, 'verify'); // TEST → REQ
@@ -161,7 +160,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
     generatedHeader(
       name,
       `System Requirements Specification · SRS-${name}`,
-      `Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. ${reqs.length} REQ. Deterministisch generiert.`,
+      t.srsSubtitle(reqs.length),
     ),
   ];
 
@@ -179,7 +178,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   };
   const path = (num: string, ...rest: number[]): number[] => [...num.split('.').map(Number), ...rest];
   const empty = (): void => {
-    lines.push(SRS_EMPTY, '');
+    lines.push(t.srsEmpty, '');
   };
 
   const sectionOf = (r: GraphNode, carrier: string | undefined): string =>
@@ -204,7 +203,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
     for (const s of satisfiers) for (const m of allocate.fwd.get(s) ?? []) mods.add(m);
     const modList = [...mods].sort((a, b) => a.localeCompare(b));
     lines.push(heading(level, null, r), '');
-    if (others.length > 0) lines.push(`> auch unter: ${refList(others)}`, '');
+    if (others.length > 0) lines.push(`> ${t.srsAlsoUnder}: ${refList(others)}`, '');
     lines.push(cell(r.description ?? r.name), '');
     lines.push(
       `priority: ${priority} · status: ${status(r) || 'n/a'}${kinds.length ? ` · kinds: ${kinds.join('/')}` : ''}` +
@@ -233,7 +232,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   // ── 1 BRS — Geschaeftsziele: SYS-Beschreibung und die Anwendungsfaelle ──
   section('1');
   section('1.1');
-  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.description ?? sys.name)}` : '— kein SYS-Element im Graph —', '');
+  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.description ?? sys.name)}` : t.srsNoSys, '');
   section('1.2');
   if (ucs.length === 0) empty();
   for (const uc of ucs) lines.push(`- ${ref(uc.uid)} — ${cell(uc.name)}${uc.description ? `: ${cell(uc.description)}` : ''}`);
@@ -253,11 +252,11 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   section('3');
   section('3.1');
   section('3.1.1');
-  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.name)}` : '— kein SYS-Element im Graph —', '');
+  lines.push(sys ? `${ref(sys.uid)} — ${cell(sys.name)}` : t.srsNoSys, '');
   section('3.1.2');
-  lines.push(`Anwendungsfälle: ${refList(ucs.map((u) => u.uid))}`, '');
+  lines.push(`${t.srsUseCases}: ${refList(ucs.map((u) => u.uid))}`, '');
   section('3.1.3');
-  lines.push(`Akteure: ${refList(actors.map((a) => a.uid))} · Module: ${refList(modRoots.map((m) => m.uid))}`, '');
+  lines.push(`${t.srsActors}: ${refList(actors.map((a) => a.uid))} · ${t.srsModules}: ${refList(modRoots.map((m) => m.uid))}`, '');
   section('3.2');
   empty();
   section('3.3');
@@ -284,7 +283,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
     const inflows = (io.rev.get(f.uid) ?? []).filter((u) => idx.get(u)?.type === 'FLOW');
     const outflows = (io.fwd.get(f.uid) ?? []).filter((u) => idx.get(u)?.type === 'FLOW');
     lines.push(heading(level, at, f), '');
-    if (others.length > 0) lines.push(`> auch in: ${refList(others)}`, '');
+    if (others.length > 0) lines.push(`> ${t.srsAlsoIn}: ${refList(others)}`, '');
     if (f.description) lines.push(cell(f.description), '');
     lines.push(`io ◀ ${refList(inflows)} · io ▶ ${refList(outflows)} · allocate ▶ ${refList(allocate.fwd.get(f.uid))}`, '');
     functionalUnder(f.uid, level + 1);
@@ -297,7 +296,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
     const parents = (compose.rev.get(fc.uid) ?? []).filter((p) => idx.get(p)?.type === 'UC');
     const others = context ? parents.filter((p) => p !== context) : [];
     lines.push(heading(level, at, fc), '');
-    if (others.length > 0) lines.push(`> auch in: ${refList(others)}`, '');
+    if (others.length > 0) lines.push(`> ${t.srsAlsoIn}: ${refList(others)}`, '');
     if (fc.description) lines.push(cell(fc.description), '');
     functionalUnder(fc.uid, level + 1);
     const members = (compose.fwd.get(fc.uid) ?? []).map((m) => idx.get(m)).filter((n): n is GraphNode => n?.type === 'FUNC');
@@ -316,7 +315,7 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   const looseChains = fchains.filter((fc) => !renderedChains.has(fc.uid));
   if (looseChains.length > 0) {
     k += 1;
-    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  Funktionsketten ohne UC`, '');
+    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  ${t.srsChainsWithoutUc}`, '');
     looseChains.forEach((fc, i) => chainEntry(fc, lvlFun + 2, path('3.3.1', k, i + 1), null));
   }
   // FUNCs reachable from no FCHAIN and no FUNC parent — completeness guard.
@@ -325,14 +324,14 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   );
   if (looseFuncs.length > 0) {
     k += 1;
-    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  Funktionen ohne FCHAIN`, '');
+    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  ${t.srsFuncsWithoutChain}`, '');
     looseFuncs.forEach((f, i) => funcEntry(f, lvlFun + 2, path('3.3.1', k, i + 1), null));
   }
   // functional REQs whose carrier is no FUNC/FCHAIN of the tree (SYS, MOD, none).
   const restFunctional = reqs.filter((r) => sectionOf(r, undefined) === '3.3.1' && !shownFunctional.has(r.uid));
   if (restFunctional.length > 0) {
     k += 1;
-    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  Anforderungen ohne Funktion`, '');
+    lines.push(`${'#'.repeat(lvlFun + 1)} 3.3.1.${k}  ${t.srsReqsWithoutFunc}`, '');
     for (const r of restFunctional) reqEntry(r, lvlFun + 2, null);
   }
   if (ucs.length === 0 && fchains.length === 0 && funcs.length === 0 && restFunctional.length === 0) empty();
@@ -354,14 +353,14 @@ export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig):
   const flows = nodesOfType(graph, 'FLOW');
   const schemas = nodesOfType(graph, 'SCHEMA');
   if (flows.length === 0 && schemas.length === 0) empty();
-  if (flows.length > 0) lines.push(`${'#'.repeat(lvlIf + 1)} 3.3.4.1  Datenflüsse`, '');
+  if (flows.length > 0) lines.push(`${'#'.repeat(lvlIf + 1)} 3.3.4.1  ${t.srsDataFlows}`, '');
   flows.forEach((fl, i) => {
     const sc = (relation.fwd.get(fl.uid) ?? []).filter((u) => idx.get(u)?.type === 'SCHEMA');
     lines.push(heading(lvlIf + 2, path('3.3.4', 1, i + 1), fl), '');
     if (fl.description) lines.push(cell(fl.description), '');
     lines.push(`io ◀ ${refList(io.rev.get(fl.uid))} · io ▶ ${refList(io.fwd.get(fl.uid))} · schema ▶ ${refList(sc)}`, '');
   });
-  if (schemas.length > 0) lines.push(`${'#'.repeat(lvlIf + 1)} 3.3.4.2  Datenformate`, '');
+  if (schemas.length > 0) lines.push(`${'#'.repeat(lvlIf + 1)} 3.3.4.2  ${t.srsDataFormats}`, '');
   schemas.forEach((sc, i) => {
     const boundFlows = (relation.rev.get(sc.uid) ?? []).filter((u) => idx.get(u)?.type === 'FLOW');
     lines.push(heading(lvlIf + 2, path('3.3.4', 2, i + 1), sc), '');
