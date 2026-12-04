@@ -631,7 +631,8 @@
       "id": "CR-GC-1077",
       "type": "CR",
       "name": "Namenskonvention als Boot-Info: semantischer Slug + klar definierter Knotentyp",
-      "description": "docs/cr/open/CR-GC-1077-namenskonvention-als-boot-info-semantisc.md"
+      "description": "docs/cr/done/CR-GC-1077-namenskonvention-als-boot-info-semantisc.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1078",
@@ -43733,5 +43734,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1815
+  "graphVersion": 1816
 }
