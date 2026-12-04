@@ -35,6 +35,9 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Welcher Adapter liest einen Vertrag, wenn `realRef.lang` fehlt? | Die Dateiendung entscheidet (`.ts/.tsx/.mts/.cts` → `ts`). | Die Bindung nennt die Datei immer, `lang` ist optional; ohne Ableitung schwiege jeder Automat ohne `lang`. |
+| Bekommt ein weiterer Code-Fakten-Lieferant eine eigene FUNC? | Nein, wenn die Konformanz-FUNC in Ketten steht: er gehört zu ihrer Realisierung (wie `call-edges.ts`). | Eine Kind-FUNC macht sie zum Block, ein Block darf kein Kettenglied sein (FC-03). |
+| Wie wird sichtbar, was ein Lieferant nicht lesen konnte? | Als Reichweite neben `importCoverage`/`callCoverage` (`modeCoverage`), nie als Befund. | „0 Befunde" heißt nur mit `checked` etwas. |
 
 ---
 
