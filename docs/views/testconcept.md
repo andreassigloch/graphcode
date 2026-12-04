@@ -4,7 +4,7 @@
 
 # graphcode — Test Concept
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 321 TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 322 TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.
 
 ```
               ╱╲
@@ -27,7 +27,7 @@
 | Integration | FUNC↔FUNC (359 conn) | integration verification (SYS.4 · SWE.5) | 44 | 217 / 359 connections | ✗ 142 uncovered |
 | Interface | SCHEMA (112) | integration verification (SYS.4 · SWE.5) | 142 | 110 / 112 schemas | ⚠ 2 without a test |
 | Module | MOD (7) | component verification (SWE.5 · HWE.3) | 54 | 6 / 7 | ⚠ 1 without a verified requirement |
-| Function | FUNC (124) | unit verification (SWE.4 · HWE.3) | 144 | 124 / 124 | ✓ |
+| Function | FUNC (124) | unit verification (SWE.4 · HWE.3) | 145 | 124 / 124 | ✓ |
 | (no position) | TEST | — | 8 | verifies no REQ or SCHEMA | ⚠ 8 without a position |
 
 > GENERATED — the level of a TEST is the graph position of what it verifies (a REQ under SYS/UC/FCHAIN/MOD/FUNC, or a SCHEMA):

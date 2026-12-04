@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 690 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 691 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 690 CR · 666 done · 1 open.
+Total: 691 CR · 666 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -310,6 +310,7 @@ Total: 690 CR · 666 done · 1 open.
 | `CR-GC-1085` | done | Systemmodell in Bildern auf Ontologie 14.1.0, SysML-Austausch |
 | `CR-GC-1086` | n/a | Zustandsautomaten im SE-Ablauf: Fragenkatalog neu schneiden, REQ und TEST mit negativen Faellen (aus CR-SM-482) |
 | `CR-GC-1087` | n/a | CR-GC-1076 E6: Adapter statt Zod im Wortlaut (aus CR-SM-482) |
+| `CR-GC-1088` | n/a | Import-Modus am Gate: Inhaltsfehler der Quelle blocken nicht |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

@@ -279,6 +279,8 @@
 | `CR-GC-1083` | relation | `FUNC-se-conops` |
 | `CR-GC-1084` | relation | `FUNC-import-sysml-verb` |
 | `CR-GC-1084` | relation | `FUNC-render-sysml-verb` |
+| `CR-GC-1088` | relation | `FUNC-import-sysml-verb` |
+| `CR-GC-1088` | relation | `REQ-import-red-mode` |
 | `CR-GC-109` | relation | `FUNC-emit-trajectory` |
 | `CR-GC-109` | relation | `FUNC-emit-update-event` |
 | `CR-GC-109` | relation | `MS-4-mvp2` |
@@ -3491,6 +3493,7 @@
 | `FUNC-import-sysml-verb` | io | `FLOW-store-close-import-sysml` |
 | `FUNC-import-sysml-verb` | io | `FLOW-store-open-import-sysml` |
 | `FUNC-import-sysml-verb` | io | `FLOW-tool-context-import-sysml` |
+| `FUNC-import-sysml-verb` | satisfy | `REQ-import-red-mode` |
 | `FUNC-import-sysml-verb` | satisfy | `REQ-import-sysml` |
 | `FUNC-init-verb` | allocate | `MOD-surface` |
 | `FUNC-init-verb` | io | `FLOW-install-result-init` |
@@ -4261,6 +4264,7 @@
 | `TEST-import-invariant` | verify | `REQ-bootstrap-through-gate` |
 | `TEST-import-invariant` | verify | `REQ-import-meldet-unbewiesene-req` |
 | `TEST-import-invariant` | verify | `REQ-modellaustausch` |
+| `TEST-import-red-mode` | verify | `REQ-import-red-mode` |
 | `TEST-import-rejected-traces` | verify | `REQ-export-refuses-until-held-back-repaired` |
 | `TEST-import-rejected-traces` | verify | `REQ-held-back-edge-does-not-abort-load` |
 | `TEST-import-rejected-traces` | verify | `REQ-held-back-edges-derived-every-call` |

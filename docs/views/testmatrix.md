@@ -4,7 +4,7 @@
 
 # graphcode — Verification Cross-Reference Matrix (VCRM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 318 REQ rows. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 319 REQ rows. Deterministisch generiert.
 
 | REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |
 |---|---|---|---|
@@ -117,6 +117,7 @@
 | `REQ-import-code-renames-by-candidate` | ✓ | ✓ passed | `TEST-import-code-umbenennung` |
 | `REQ-import-meldet-unbewiesene-req` | ✓ | ✓ passed | `TEST-import-invariant` |
 | `REQ-import-nur-ueber-mutate` | ✓ | ✓ passed | `TEST-bootstrap` |
+| `REQ-import-red-mode` | ✓ | ⚠ nie gelaufen | `TEST-import-red-mode` |
 | `REQ-import-se-ontology` | ✓ | ✓ passed | `TEST-dashboard-ontology-sync` · `TEST-graph-authoring-guide` |
 | `REQ-import-sysml` | ✓ | ✓ passed | `TEST-import-sysml` |
 | `REQ-ingest-je-testref` | ✓ | ✓ passed | `TEST-testreport` |
@@ -327,8 +328,8 @@
 | `REQ-zug-zeigt-kennzahlen-danach` | ✓ | ✓ passed | `TEST-zug-kennzahlen-danach` |
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
-Coverage: 318/318 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 280/318 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Coverage: 319/319 REQ mit verify-Kante (100%) · 0 offen (R-01).
+Belegt: 280/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 

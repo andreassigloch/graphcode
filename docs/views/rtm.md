@@ -4,7 +4,7 @@
 
 # graphcode — Requirements Traceability Matrix (RTM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 318 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 319 REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.
 
 
 ### System (SYS.2) — 72 REQ
@@ -373,7 +373,7 @@
 | `REQ-steering-promise-one-owner` | `TEST-steering-promise-one-owner` | `FUNC-generation-step` | `MOD-loop` |
 | `REQ-test-result-withdrawn-on-change` | `TEST-test-result-withdrawn-on-change` | `FUNC-test-ingest` | `MOD-projections` |
 
-### Entwurf (SWE.3 · HWE.2) — 236 REQ
+### Entwurf (SWE.3 · HWE.2) — 237 REQ
 
 | REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |
 |---|---|---|---|
@@ -465,6 +465,7 @@
 | `REQ-import-code-renames-by-candidate` | `TEST-import-code-umbenennung` | `FUNC-import-code-verb` | `MOD-surface` |
 | `REQ-import-meldet-unbewiesene-req` | `TEST-import-invariant` | `FUNC-import` | `MOD-kernel` |
 | `REQ-import-nur-ueber-mutate` | `TEST-bootstrap` | `FUNC-graph-mutate-tool` | `MOD-surface` |
+| `REQ-import-red-mode` | `TEST-import-red-mode` | `FUNC-import-sysml-verb` | `MOD-surface` |
 | `REQ-import-se-ontology` | `TEST-dashboard-ontology-sync` · `TEST-graph-authoring-guide` | `MOD-kernel` | — |
 | `REQ-import-sysml` | `TEST-import-sysml` | `FUNC-import-sysml-verb` | `MOD-surface` |
 | `REQ-ingest-je-testref` | `TEST-testreport` | `FUNC-test-ingest` | `MOD-projections` |

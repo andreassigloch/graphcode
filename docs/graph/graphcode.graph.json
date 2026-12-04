@@ -706,6 +706,12 @@
       "description": "docs/cr/open/CR-GC-1087-cr-gc-1076-e6-adapter-statt-zod-im-wortl.md"
     },
     {
+      "id": "CR-GC-1088",
+      "type": "CR",
+      "name": "Import-Modus am Gate: Inhaltsfehler der Quelle blocken nicht",
+      "description": "docs/cr/open/CR-GC-1088-import-modus-am-gate-inhaltsfehler-der-q.md"
+    },
+    {
       "id": "CR-GC-109",
       "type": "CR",
       "name": "Live-Event + View-Contract → contracts",
@@ -10721,6 +10727,15 @@
       ]
     },
     {
+      "id": "REQ-import-red-mode",
+      "type": "REQ",
+      "name": "Import nimmt Inhaltsfehler der Quelle auf",
+      "description": "Wenn graphcode import-sysml eine Quelle einliest, deren Batch nur Befunde der Art inhalt neu einführt, dann legt das Verb mit --apply alles an und nennt diese Befunde in der Zusammenfassung; ein neuer Befund der Art grammatik oder STRUCT blockt den Batch, und jeder andere Schreibweg, auch graph_mutate, blockt jeden neuen error wie bisher. (CR-GC-1088)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-import-se-ontology",
       "type": "REQ",
       "name": "SE-Ontologie importieren",
@@ -15283,6 +15298,13 @@
           "ranAt": "2026-12-04T09:44:40.692Z"
         }
       ]
+    },
+    {
+      "id": "TEST-import-red-mode",
+      "type": "TEST",
+      "name": "Test Import-Modus am Gate",
+      "description": "Import-Modus am Gate: Quelle mit neuem R-01 wird mit --apply geschrieben und bleibt rot; Quelle mit neuem R-18 blockt; graph_mutate mit demselben Batch blockt an R-01 und kennt kein Feld für den Modus; danach blockt eine Mutation mit neuem R-01, eine ohne läuft.",
+      "method": "test"
     },
     {
       "id": "TEST-import-rejected-traces",
@@ -20585,6 +20607,16 @@
     {
       "source": "CR-GC-1084",
       "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1088",
+      "target": "FUNC-import-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1088",
+      "target": "REQ-import-red-mode",
       "type": "relation"
     },
     {
@@ -36986,6 +37018,11 @@
     },
     {
       "source": "FUNC-import-sysml-verb",
+      "target": "REQ-import-red-mode",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-import-sysml-verb",
       "target": "REQ-import-sysml",
       "type": "satisfy"
     },
@@ -40949,6 +40986,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-import-red-mode",
+      "target": "REQ-import-red-mode",
+      "type": "verify"
+    },
+    {
       "source": "TEST-import-rejected-traces",
       "target": "REQ-export-refuses-until-held-back-repaired",
       "type": "verify"
@@ -43615,5 +43657,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1803
+  "graphVersion": 1805
 }
