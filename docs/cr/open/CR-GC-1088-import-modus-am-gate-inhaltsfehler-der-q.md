@@ -36,6 +36,28 @@ Für jeden anderen Schreibweg gilt sie weiter.
 Code erst, wenn contracts 12.20.0 publiziert ist. Die Art steht an der Regel, nicht am Befund: Das Gate schlägt die
 `ruleId` des Befunds in `ALL_RULE_DEFS` (`@sigloch/contracts/se`) nach und liest dort `art`.
 
+## Umsetzung (2026-12-04)
+
+- `src/kernel/gate-modus.ts`: `blocktAmGate(v, modus)`. `normal`: jeder error blockt. `import`: ein error blockt,
+  wenn seine Regel nicht die Art `inhalt` hat; eine unbekannte Regel blockt (fail closed). Die Art liest die Datei
+  einmal aus `ALL_RULE_DEFS`.
+- `src/kernel/gate.ts`: `apply(…, modus = 'normal')` fragt `blocktAmGate`. STRUCT (unbekannter Typ) blockt in beiden
+  Modi; die Delta-Semantik ist unverändert. `harness.mutateWithStates` reicht `modus` durch.
+- `src/surface/write.ts`: Der Rumpf von `graph_mutate` steht jetzt in `mutiereAmGate(ctx, eingabe, modus)`; der
+  MCP-Handler ruft ihn mit `normal`. `GraphMutateInputSchema` hat kein Feld für den Modus.
+- `src/surface/sysml-verbs.ts`: `import-sysml` ruft `mutiereAmGate` mit `import`. Die Zusammenfassung trägt unter
+  `gate.angenommen` die neu eingeführten error der Art `inhalt`. Eine Kante, die der Import mehrfach liefert, zählt
+  einmal: Mehrere Teile derselben Definition ergeben dieselbe compose-Kante.
+- `docs/project/systemmodell-in-bildern.html`: Regelkatalog 54.3.0 (contracts 12.20.0); der Katalog-Test war damit rot.
+- Modell: `FUNC-graph-mutate-tool` ist an `mutiereAmGate` gebunden (vorher an die Hülle `graph_mutate`). Neu sind
+  `SCHEMA-mutate-input` (GraphMutateInputSchema) mit erzeugtem Vertragstest und `FLOW-mutate-call` von
+  `FUNC-bind-tools` zum Rumpf; die Commit-Prüfung RC-12/RC-13 verlangt diese Kanten.
+- contracts ^12.20.0, @sigloch/sysml ^0.1.3. Der Vertragstest von SCHEMA-import-sysml-summary ist neu erzeugt.
+
+Smoke-Test `import-sysml omg/SimpleVehicleModel.sysml --apply` in einem frischen Repo: 99 Knoten und 55 Kanten
+angelegt, gleich im Snapshot. 383 Befunde des Imports, angenommen R-01 an 4 REQ, applied true. Ein zweiter Lauf legt
+nichts an.
+
 ## Modell
 
 `REQ-import-red-mode` mit `TEST-import-red-mode`, erfüllt von `FUNC-import-sysml-verb`.

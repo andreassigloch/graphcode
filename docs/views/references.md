@@ -2720,6 +2720,8 @@
 | `FLOW-mutate-answer-import-code-verb` | relation | `SCHEMA-mutate-answer` |
 | `FLOW-mutate-answer-import-sysml-verb` | io | `FUNC-import-sysml-verb` |
 | `FLOW-mutate-answer-import-sysml-verb` | relation | `SCHEMA-mutate-answer` |
+| `FLOW-mutate-call` | io | `FUNC-graph-mutate-tool` |
+| `FLOW-mutate-call` | relation | `SCHEMA-mutate-input` |
 | `FLOW-mutate-cmd-decode` | io | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-decode` | relation | `SCHEMA-mutate-command` |
 | `FLOW-mutate-cmd-graph-suggest` | io | `FUNC-mutate` |
@@ -3086,6 +3088,7 @@
 | `FUNC-auto-export` | satisfy | `REQ-export-fehler-kippt-nicht` |
 | `FUNC-bind-tools` | allocate | `MOD-surface` |
 | `FUNC-bind-tools` | io | `FLOW-context-request` |
+| `FUNC-bind-tools` | io | `FLOW-mutate-call` |
 | `FUNC-bind-tools` | io | `FLOW-read-bind` |
 | `FUNC-bind-tools` | io | `FLOW-tool-registry` |
 | `FUNC-bind-tools` | satisfy | `REQ-mcp-tool-registry` |
@@ -4614,6 +4617,7 @@
 | `TEST-vertrag-module-metrics` | verify | `SCHEMA-module-metrics` |
 | `TEST-vertrag-mutate-answer` | verify | `SCHEMA-mutate-answer` |
 | `TEST-vertrag-mutate-command` | verify | `SCHEMA-mutate-command` |
+| `TEST-vertrag-mutate-input` | verify | `SCHEMA-mutate-input` |
 | `TEST-vertrag-mutate-result` | verify | `SCHEMA-mutate-result` |
 | `TEST-vertrag-ontology-graph` | verify | `SCHEMA-ontology-graph` |
 | `TEST-vertrag-ontology-json` | verify | `SCHEMA-ontology-json` |

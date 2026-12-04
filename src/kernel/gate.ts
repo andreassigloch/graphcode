@@ -19,6 +19,7 @@ import type { HookSystem } from './hooks.js';
 import type { GraphStore } from './graph-store.js';
 import { applyCommands, cloneGraph } from './apply-commands.js';
 import { setExportPending } from './export-marker.js';
+import { blocktAmGate, type GateModus } from './gate-modus.js';
 
 export interface GateDeps {
   readonly store: GraphStore;
@@ -83,7 +84,7 @@ export class Gate {
    * die Arbeitskopie bleibt unberührt — es gibt nichts wiederherzustellen. Dasselbe Urteil wie ohne
    * `basis`; nur die Regelbasis wird nicht je Zug neu gerechnet. Setzt `dryRun` voraus.
    */
-  async apply(commands: MutateCommand[], dryRun = false, basis: Basis | null = null): Promise<GateOutcome> {
+  async apply(commands: MutateCommand[], dryRun = false, basis: Basis | null = null, modus: GateModus = 'normal'): Promise<GateOutcome> {
     if (basis && !dryRun) throw new Error('Gate.apply: eine Basis gilt nur für einen Probezug (dryRun)');
     // Step 0 — shape validation (CR-GC-239). MCP transports hand commands over as
     // plain JSON; a shape typo (`op:"add_node"`, flat fields) must never pass the
@@ -176,7 +177,8 @@ export class Gate {
     // CR-SM-353 / CR-GC-605: die Schwere IST die Gate-Wirkung — `error` blockt, ohne zweites
     // Flag. Der Einschalt-Schutz `gating: false` (CR-GC-312) war seit der Delta-Baseline oben
     // doppelt: nur NEU eingefuehrte Funde blocken, Altlast nie.
-    const hasNewError = newViolations.some((v) => v.severity === 'error');
+    // CR-GC-1088: im Modus `import` blockt von den neuen error nur die Art `grammatik` (gate-modus.ts).
+    const hasNewError = newViolations.some((v) => blocktAmGate(v, modus));
 
     // Step 3b — pre-persist type guard (CR-GC-205 Item 1). Trace-pair legality is
     // now R-18 and referential integrity is R-08 — both arrive via runRules() above

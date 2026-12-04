@@ -11,7 +11,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { executeImportSysml, executeRenderSysml } from '../src/surface/sysml-verbs.js';
+import { executeImportSysml, executeRenderSysml, fehlendeKommandos } from '../src/surface/sysml-verbs.js';
 import { BEISPIEL, legeRepoAn } from './fixtures/sysml-beispiel.js';
 
 const OHNE_TEST = {
@@ -82,6 +82,18 @@ describe('graphcode import-sysml (CR-GC-1084)', () => {
       rmSync(repo, { recursive: true, force: true });
     }
   }, 120_000);
+
+  it('eine Kante, die der Import mehrfach liefert (mehrere Teile derselben Definition), zaehlt einmal', () => {
+    const doppelt = {
+      elements: [],
+      traces: [
+        { source: 'SYS-paketstation', target: 'UC-abholen', type: 'compose' },
+        { source: 'SYS-paketstation', target: 'UC-abholen', type: 'compose' },
+      ],
+    };
+    const leer = { nodes: [], edges: [] } as unknown as Parameters<typeof fehlendeKommandos>[0];
+    expect(fehlendeKommandos(leer, doppelt).filter((k) => k.op === 'add-edge')).toHaveLength(1);
+  });
 
   it('eine Datei, die es nicht gibt, ist ein Fehler mit Pfad', async () => {
     await expect(executeImportSysml({ repoRoot: ziel, datei: join(ziel, 'fehlt.sysml') })).rejects.toThrow(/fehlt\.sysml/);

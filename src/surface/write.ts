@@ -26,6 +26,7 @@ import { focusMemoryOf } from '../loop/stagnation.js';
 import type { RespondsToViolation } from '../projections/trajectory.js';
 import type { ToolContext } from './tool-context.js';
 import { formatEToCommands } from '../kernel/format-e-commands.js';
+import type { GateModus } from '../kernel/gate-modus.js';
 import { COMMANDS_DIR, skillNames } from './scaffold-templates.js';
 
 // -------------------------------------------------------------------------
@@ -71,7 +72,7 @@ const baseVersionField = GraphVersionSchema.optional().describe(
     'with the delta — re-read, adapt, retry. Omitting it skips the check (warning only).',
 );
 
-const GraphMutateInputSchema = z
+export const GraphMutateInputSchema = z
   .object({
     // ITEM-2026-604: der EINE Eingabeweg. `commands` ist entfallen — Maschinen-Konsumenten
     // schreiben ihre Kommandos mit `commandsToFormatE` (@sigloch/graph-api-core) als Text.
@@ -225,53 +226,172 @@ function blocked(ruleId: string, message: string): MutateResult {
   return { success: false, appliedCommands: 0, mutations: 0, violations: [{ ruleId, severity: 'error', message }], confidence: 0, tier: 'block' };
 }
 
+/** Die Eingabe von graph_mutate nach dem Parsen (Vorgaben gesetzt). */
+export type GraphMutateInput = z.output<typeof GraphMutateInputSchema>;
+
+/** CR-GC-321: der Hinweis, der den stillen `name = uid`-Fallback laut macht. */
+const nameWarningFor = (unnamed: string[]): string | undefined =>
+  unnamed.length === 0
+    ? undefined
+    : `${unnamed.length} node(s) carry no __name — their uid became the name: ${unnamed.join(', ')}. ` +
+      'Format-E has two positional fields (uid|description); the name travels as ' +
+      '[__name:…] inline or as an @__name line. Repair through the gate (update-node).';
+
+const OCC_WARNING =
+  'no baseVersion supplied — OCC check skipped (lost-update window). Pass the graphVersion ' +
+  'your last read returned as baseVersion (CR-GC-233).';
+
+// Takes the ALREADY-evaluated violation list (CR-GC-434): the same evaluateRules
+// run now feeds both the missingRefs delta and the respondsTo stamp — one
+// measurement, not two.
+const missingRefIds = (violations: RuleViolation[]): Set<string> =>
+  new Set(
+    violations
+      // R-19 testRefs, R-20 FUNC realRef, R-26 SCHEMA realRef (CR-211/228) — the presence rules
+      // a binding (`~ uid` + `@realRef`/`@testRefs`) resolves; the delta confirms the realization.
+      .filter((v) => v.ruleId === 'R-19' || v.ruleId === 'R-20' || v.ruleId === 'R-26')
+      .map((v) => v.elementId)
+      .filter((id): id is string => !!id),
+  );
+
+/**
+ * Der Bindungsreport (CR-GC-611, seit CR-GC-685 am graph_mutate-Ergebnis; graph_realize ist mit CR-GC-685B entfallen): welche fehlenden
+ * Code-Verweise der Batch geschlossen und welche er aufgerissen hat, und wie viele offen bleiben
+ * — die Zahl, nicht die Liste. Nur wenn sich an den Verweisen etwas bewegt hat: ein Batch ohne
+ * Bindung traegt kein Feld (dieselbe Regel wie CR-GC-576 — Schweigen kostet null Zeichen).
+ */
+const refsReport = (
+  before: RuleViolation[],
+  after: RuleViolation[],
+): { refs: BindingReport } | Record<string, never> => {
+  const vorher = missingRefIds(before);
+  const nachher = missingRefIds(after);
+  const resolved = [...vorher].filter((id) => !nachher.has(id));
+  const introduced = [...nachher].filter((id) => !vorher.has(id));
+  return resolved.length === 0 && introduced.length === 0
+    ? {}
+    : { refs: { resolved, introduced, openRefs: nachher.size } };
+};
+
+/**
+ * Der Rumpf von graph_mutate (CR-GC-1088): Decode, OCC, Gate, Audit, Antwort. Das MCP-Werkzeug ruft ihn mit
+ * `normal`; den Modus `import` setzen nur die Import-Verben (import-sysml). Das Eingabeschema des Werkzeugs
+ * kennt kein Feld fuer den Modus — kein zweiter Weg am Gate.
+ */
+export async function mutiereAmGate(
+  ctx: ToolContext,
+  eingabe: z.input<typeof GraphMutateInputSchema>,
+  modus: GateModus,
+): Promise<GraphMutateAnswer> {
+  const { harness, graphVersion, recordAudit, recordPreview, serializeToolWrite, occReject } = ctx;
+  const input = GraphMutateInputSchema.parse(eingabe);
+  const answer = await serializeToolWrite(async () => {
+    // CR-GC-943: der genannte Skill muss eine Skill-Datei des Repos sein — sonst waere er wieder ein
+    // freies Etikett. Die Ablehnung steht im Log, ohne Skill: der Name ist ja keiner.
+    const skill = input.skill === undefined ? undefined : skillNames(harness.getRepoRoot()).get(input.skill);
+    if (input.skill !== undefined && skill === undefined) {
+      const result = blocked('SKILL', `unbekannter Skill "${input.skill}": kein Skill unter ${COMMANDS_DIR}. Den Namen der Skill-Datei nennen oder das Feld weglassen.`);
+      if (input.dryRun) await recordPreview(input.consumerId, result, []);
+      else await recordAudit(input.consumerId, result, []);
+      return { ...result, graphVersion: graphVersion() };
+    }
+    // Format-E-Decode VOR dem Gate: ein Parse-Fehler ist ein Block-Verdict,
+    // kein Transport-Crash — der Autor bekommt die Codec-Meldung als Violation.
+    let commands: MutateCommand[];
+    // CR-GC-321: der stille `name = uid`-Fallback wird laut (`nameWarning`).
+    let nameWarning: string | undefined;
+    try {
+      const decoded = formatEToCommands(harness.getGraph(), input.formatE);
+      commands = decoded.commands;
+      nameWarning = nameWarningFor(decoded.unnamed);
+    } catch (err) {
+      const result = blocked('STRUCT', err instanceof Error ? err.message : String(err));
+      // CR-GC-286: der Decode-Fehler ist eine Rejection wie jede andere —
+      // ohne Audit reißt die F2-Kette (early return war der unauditierte Pfad).
+      // ITEM-2026-604: im Probelauf ist er eine PROBE (validate), wie jedes andere dryRun-Verdict —
+      // sonst zaehlt eine geblockte Best-of-N-Probe als Schreibversuch.
+      if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
+      else await recordAudit(input.consumerId, result, [], { skill });
+      return { ...result, graphVersion: graphVersion() };
+    }
+    const stale = await occReject(input.consumerId, input.baseVersion, commands, skill);
+    if (stale) return stale;
+    // steeringDelta (CR-GC-289): Vorher-Snapshot des STEERING-Katalogs
+    // (evaluateAllRules inkl. ND + computeReadiness — der Raum, in dem
+    // graph_generate den Fokus wählt) — NUR im dryRun-Zweig: der Apply-Pfad
+    // bewegt die graphVersion, der Nachher-Zustand ist dort per
+    // graph_readiness lesbar; die Doppel-Evaluierung pro echtem Write wäre
+    // reine Kostenstelle ohne Konsument (Entscheidung dokumentiert im CR).
+    // CR-GC-786: ein Messweg. Altbestand ausserhalb des Element-Vertrags ist ein Befund (R-08) auf
+    // beiden Seiten des Deltas, kein Grund, die Probe einer Migration ohne Steuerwert zu lassen.
+    const steeringBefore = input.dryRun ? takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()) : null;
+    // respondsTo-Baseline (CR-GC-434) — NUR auf dem Apply-Pfad: der Preview
+    // trägt keine Stempel. Eine evaluateRules-Messung vor dem Gate; die
+    // Nachher-Seite fällt nur bei success an (bei Rejection ist der Zustand
+    // unverändert, das Delta wäre leer).
+    const respondsBaseline = input.dryRun ? null : harness.evaluateRules();
+    // L2: identical semantics — delegate straight to the gate, no bypass.
+    // Cast: MCP transports deserialize commands as plain objects; harness.mutate()
+    // validates internally via MutateCommandSchema.
+    // CR-GC-778: die Berichte zum Zug rechnet diese Schicht aus dem Paar, das das Gate herausgibt.
+    // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
+    // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
+    const result = mitBericht(
+      await harness.mutateWithStates(commands, { dryRun: input.dryRun, modus }),
+      harness.getMetricPolicy(),
+      { probe: input.dryRun },
+    );
+    if (input.dryRun) {
+      // Der Gate-dryRun lässt den Applied-Zustand in-memory (CR-GC-234) —
+      // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
+      // Delta 0), dann die Working Copy restaurieren. Pure Messung, kein
+      // Einfluss auf tier/success (CR-GC-274).
+      const steeringAfter = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
+      await harness.loadGraph();
+      const preview = { ...result, steeringDelta: computeSteeringDelta(steeringBefore!, steeringAfter) };
+      // Vorschlag→Verdict auditieren (F2) — der Preview trägt das steeringDelta.
+      // Auditiert wird die VOLLE Fassung: der Audit-Trail ist Evidenz, nicht
+      // Antwort-Budget. Gekürzt wird erst, was über die Leitung geht.
+      await recordPreview(input.consumerId, preview, commands, skill);
+      const previewOut = dropSilentAdvisories(input.violations === 'full' ? preview : summarizeViolations(preview));
+      // CR-GC-321/REQ-N07: auch im Preview — sonst meldet der dryRun sauber
+      // und der Apply verliert die Namen.
+      return { ...previewOut, graphVersion: graphVersion(), ...(nameWarning ? { nameWarning } : {}) };
+    }
+    // CR-GC-434: die Gate-Pfad-Stempel — welche Alt-Violations der Batch
+    // schloss (gemessenes Vorher/Nachher-Delta) und ob er ein von
+    // graph_suggest gelieferter Template-Edit war.
+    // Nachher-Messung einmal, nur bei Anwendung: sie speist respondsTo UND den Bindungsreport.
+    const afterAll = result.success ? harness.evaluateRules() : null;
+    await recordAudit(input.consumerId, result, commands, {
+      respondsTo: afterAll ? resolvedViolations(respondsBaseline!, afterAll) : [],
+      editSource: ctx.classifyEditSource(commands),
+      skill,
+    });
+    const out = dropSilentAdvisories(input.violations === 'full' ? result : summarizeViolations(result));
+    // CR-GC-729: der Vorschlag an den NUTZER faehrt mit — ein Satz, den ein Client-Plugin ins
+    // Eingabefeld legt. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
+    const vorschlag = result.success
+      ? { vorschlag: vorschlagNachAnwendung(harness.getGraph(), harness.getMetricPolicy(), harness.getFocusThreshold(), harness.getRepoRoot(), focusMemoryOf(harness), graphVersion()) }
+      : {};
+    return {
+      ...out,
+      graphVersion: graphVersion(),
+      ...(input.baseVersion === undefined ? { occWarning: OCC_WARNING } : {}),
+      ...(nameWarning ? { nameWarning } : {}),
+      ...(afterAll ? refsReport(respondsBaseline!, afterAll) : {}),
+      ...vorschlag,
+    };
+  });
+  // CR-GC-985: die Antwort quert die Grenze zum Agenten — der Erzeuger prueft sie (RC-04). Zurueck geht das
+  // Original, keine geparste Kopie; ein Bruch wirft, statt als gueltige Antwort durchzugehen.
+  GraphMutateAnswerSchema.parse(answer);
+  return answer;
+}
+
 export function bindWriteTools(ctx: ToolContext) {
   const { harness, graphVersion, recordAudit, recordPreview, serializeToolWrite, occReject } = ctx;
 
-
-  /** CR-GC-321: der Hinweis, der den stillen `name = uid`-Fallback laut macht. */
-  const nameWarningFor = (unnamed: string[]): string | undefined =>
-    unnamed.length === 0
-      ? undefined
-      : `${unnamed.length} node(s) carry no __name — their uid became the name: ${unnamed.join(', ')}. ` +
-        'Format-E has two positional fields (uid|description); the name travels as ' +
-        '[__name:…] inline or as an @__name line. Repair through the gate (update-node).';
-
-  const OCC_WARNING =
-    'no baseVersion supplied — OCC check skipped (lost-update window). Pass the graphVersion ' +
-    'your last read returned as baseVersion (CR-GC-233).';
-
-  // Takes the ALREADY-evaluated violation list (CR-GC-434): the same evaluateRules
-  // run now feeds both the missingRefs delta and the respondsTo stamp — one
-  // measurement, not two.
-  const missingRefIds = (violations: RuleViolation[]): Set<string> =>
-    new Set(
-      violations
-        // R-19 testRefs, R-20 FUNC realRef, R-26 SCHEMA realRef (CR-211/228) — the presence rules
-        // a binding (`~ uid` + `@realRef`/`@testRefs`) resolves; the delta confirms the realization.
-        .filter((v) => v.ruleId === 'R-19' || v.ruleId === 'R-20' || v.ruleId === 'R-26')
-        .map((v) => v.elementId)
-        .filter((id): id is string => !!id),
-    );
-
-  /**
-   * Der Bindungsreport (CR-GC-611, seit CR-GC-685 am graph_mutate-Ergebnis; graph_realize ist mit CR-GC-685B entfallen): welche fehlenden
-   * Code-Verweise der Batch geschlossen und welche er aufgerissen hat, und wie viele offen bleiben
-   * — die Zahl, nicht die Liste. Nur wenn sich an den Verweisen etwas bewegt hat: ein Batch ohne
-   * Bindung traegt kein Feld (dieselbe Regel wie CR-GC-576 — Schweigen kostet null Zeichen).
-   */
-  const refsReport = (
-    before: RuleViolation[],
-    after: RuleViolation[],
-  ): { refs: BindingReport } | Record<string, never> => {
-    const vorher = missingRefIds(before);
-    const nachher = missingRefIds(after);
-    const resolved = [...vorher].filter((id) => !nachher.has(id));
-    const introduced = [...nachher].filter((id) => !vorher.has(id));
-    return resolved.length === 0 && introduced.length === 0
-      ? {}
-      : { refs: { resolved, introduced, openRefs: nachher.size } };
-  };
 
   // -------------------------------------------------------------------------
   // WRITE tools — gate symmetry (L2): delegate to harness.mutate(), no bypass
@@ -288,110 +408,7 @@ export function bindWriteTools(ctx: ToolContext) {
     inputSchema: GraphMutateInputSchema,
     // Die Eingabe kommt geparst aus dem Register (CR-GC-866); ein Schema-Fehler endet dort,
     // vor dem Gate — ueber MCP wie beim direkten Aufruf.
-    async handler(input) {
-      const answer = await serializeToolWrite(async () => {
-        // CR-GC-943: der genannte Skill muss eine Skill-Datei des Repos sein — sonst waere er wieder ein
-        // freies Etikett. Die Ablehnung steht im Log, ohne Skill: der Name ist ja keiner.
-        const skill = input.skill === undefined ? undefined : skillNames(harness.getRepoRoot()).get(input.skill);
-        if (input.skill !== undefined && skill === undefined) {
-          const result = blocked('SKILL', `unbekannter Skill "${input.skill}": kein Skill unter ${COMMANDS_DIR}. Den Namen der Skill-Datei nennen oder das Feld weglassen.`);
-          if (input.dryRun) await recordPreview(input.consumerId, result, []);
-          else await recordAudit(input.consumerId, result, []);
-          return { ...result, graphVersion: graphVersion() };
-        }
-        // Format-E-Decode VOR dem Gate: ein Parse-Fehler ist ein Block-Verdict,
-        // kein Transport-Crash — der Autor bekommt die Codec-Meldung als Violation.
-        let commands: MutateCommand[];
-        // CR-GC-321: der stille `name = uid`-Fallback wird laut (`nameWarning`).
-        let nameWarning: string | undefined;
-        try {
-          const decoded = formatEToCommands(harness.getGraph(), input.formatE);
-          commands = decoded.commands;
-          nameWarning = nameWarningFor(decoded.unnamed);
-        } catch (err) {
-          const result = blocked('STRUCT', err instanceof Error ? err.message : String(err));
-          // CR-GC-286: der Decode-Fehler ist eine Rejection wie jede andere —
-          // ohne Audit reißt die F2-Kette (early return war der unauditierte Pfad).
-          // ITEM-2026-604: im Probelauf ist er eine PROBE (validate), wie jedes andere dryRun-Verdict —
-          // sonst zaehlt eine geblockte Best-of-N-Probe als Schreibversuch.
-          if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
-          else await recordAudit(input.consumerId, result, [], { skill });
-          return { ...result, graphVersion: graphVersion() };
-        }
-        const stale = await occReject(input.consumerId, input.baseVersion, commands, skill);
-        if (stale) return stale;
-        // steeringDelta (CR-GC-289): Vorher-Snapshot des STEERING-Katalogs
-        // (evaluateAllRules inkl. ND + computeReadiness — der Raum, in dem
-        // graph_generate den Fokus wählt) — NUR im dryRun-Zweig: der Apply-Pfad
-        // bewegt die graphVersion, der Nachher-Zustand ist dort per
-        // graph_readiness lesbar; die Doppel-Evaluierung pro echtem Write wäre
-        // reine Kostenstelle ohne Konsument (Entscheidung dokumentiert im CR).
-        // CR-GC-786: ein Messweg. Altbestand ausserhalb des Element-Vertrags ist ein Befund (R-08) auf
-        // beiden Seiten des Deltas, kein Grund, die Probe einer Migration ohne Steuerwert zu lassen.
-        const steeringBefore = input.dryRun ? takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()) : null;
-        // respondsTo-Baseline (CR-GC-434) — NUR auf dem Apply-Pfad: der Preview
-        // trägt keine Stempel. Eine evaluateRules-Messung vor dem Gate; die
-        // Nachher-Seite fällt nur bei success an (bei Rejection ist der Zustand
-        // unverändert, das Delta wäre leer).
-        const respondsBaseline = input.dryRun ? null : harness.evaluateRules();
-        // L2: identical semantics — delegate straight to the gate, no bypass.
-        // Cast: MCP transports deserialize commands as plain objects; harness.mutate()
-        // validates internally via MutateCommandSchema.
-        // CR-GC-778: die Berichte zum Zug rechnet diese Schicht aus dem Paar, das das Gate herausgibt.
-        // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
-        // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
-        const result = mitBericht(
-          await harness.mutateWithStates(commands, { dryRun: input.dryRun }),
-          harness.getMetricPolicy(),
-          { probe: input.dryRun },
-        );
-        if (input.dryRun) {
-          // Der Gate-dryRun lässt den Applied-Zustand in-memory (CR-GC-234) —
-          // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
-          // Delta 0), dann die Working Copy restaurieren. Pure Messung, kein
-          // Einfluss auf tier/success (CR-GC-274).
-          const steeringAfter = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
-          await harness.loadGraph();
-          const preview = { ...result, steeringDelta: computeSteeringDelta(steeringBefore!, steeringAfter) };
-          // Vorschlag→Verdict auditieren (F2) — der Preview trägt das steeringDelta.
-          // Auditiert wird die VOLLE Fassung: der Audit-Trail ist Evidenz, nicht
-          // Antwort-Budget. Gekürzt wird erst, was über die Leitung geht.
-          await recordPreview(input.consumerId, preview, commands, skill);
-          const previewOut = dropSilentAdvisories(input.violations === 'full' ? preview : summarizeViolations(preview));
-          // CR-GC-321/REQ-N07: auch im Preview — sonst meldet der dryRun sauber
-          // und der Apply verliert die Namen.
-          return { ...previewOut, graphVersion: graphVersion(), ...(nameWarning ? { nameWarning } : {}) };
-        }
-        // CR-GC-434: die Gate-Pfad-Stempel — welche Alt-Violations der Batch
-        // schloss (gemessenes Vorher/Nachher-Delta) und ob er ein von
-        // graph_suggest gelieferter Template-Edit war.
-        // Nachher-Messung einmal, nur bei Anwendung: sie speist respondsTo UND den Bindungsreport.
-        const afterAll = result.success ? harness.evaluateRules() : null;
-        await recordAudit(input.consumerId, result, commands, {
-          respondsTo: afterAll ? resolvedViolations(respondsBaseline!, afterAll) : [],
-          editSource: ctx.classifyEditSource(commands),
-          skill,
-        });
-        const out = dropSilentAdvisories(input.violations === 'full' ? result : summarizeViolations(result));
-        // CR-GC-729: der Vorschlag an den NUTZER faehrt mit — ein Satz, den ein Client-Plugin ins
-        // Eingabefeld legt. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
-        const vorschlag = result.success
-          ? { vorschlag: vorschlagNachAnwendung(harness.getGraph(), harness.getMetricPolicy(), harness.getFocusThreshold(), harness.getRepoRoot(), focusMemoryOf(harness), graphVersion()) }
-          : {};
-        return {
-          ...out,
-          graphVersion: graphVersion(),
-          ...(input.baseVersion === undefined ? { occWarning: OCC_WARNING } : {}),
-          ...(nameWarning ? { nameWarning } : {}),
-          ...(afterAll ? refsReport(respondsBaseline!, afterAll) : {}),
-          ...vorschlag,
-        };
-      });
-      // CR-GC-985: die Antwort quert die Grenze zum Agenten — der Erzeuger prueft sie (RC-04). Zurueck geht das
-      // Original, keine geparste Kopie; ein Bruch wirft, statt als gueltige Antwort durchzugehen.
-      GraphMutateAnswerSchema.parse(answer);
-      return answer;
-    },
+    handler: (input) => mutiereAmGate(ctx, input, 'normal'),
   };
 
   const graph_merge: MCPTool<

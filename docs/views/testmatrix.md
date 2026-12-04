@@ -117,7 +117,7 @@
 | `REQ-import-code-renames-by-candidate` | ✓ | ✓ passed | `TEST-import-code-umbenennung` |
 | `REQ-import-meldet-unbewiesene-req` | ✓ | ✓ passed | `TEST-import-invariant` |
 | `REQ-import-nur-ueber-mutate` | ✓ | ✓ passed | `TEST-bootstrap` |
-| `REQ-import-red-mode` | ✓ | ⚠ nie gelaufen | `TEST-import-red-mode` |
+| `REQ-import-red-mode` | ✓ | ✓ passed | `TEST-import-red-mode` |
 | `REQ-import-se-ontology` | ✓ | ✓ passed | `TEST-dashboard-ontology-sync` · `TEST-graph-authoring-guide` |
 | `REQ-import-sysml` | ✓ | ✓ passed | `TEST-import-sysml` |
 | `REQ-ingest-je-testref` | ✓ | ✓ passed | `TEST-testreport` |
@@ -329,7 +329,7 @@
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
 Coverage: 319/319 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 280/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Belegt: 281/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 
@@ -396,6 +396,7 @@ Belegt: 280/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-author-uc` → `FUNC-agent-loop` | `FLOW-anleitung-author-uc` | `FCHAIN-skill-authoring` | `TEST-skill-moves-are-legal` |  |  |
 | `FUNC-authoring-guide` → `FUNC-agent-loop` | `FLOW-channel-grammar` | `FCHAIN-grammar-query` | ⚠ keine Abdeckung |  |  |
 | `FUNC-auto-export` → `FUNC-graph-export-snapshot` | `FLOW-query-request-auto-export` | `FCHAIN-session-end` · `FCHAIN-snapshot-freshness` | `TEST-auto-export` · `TEST-graph-time-travel` · `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
+| `FUNC-bind-tools` → `FUNC-graph-mutate-tool` | `FLOW-mutate-call` | `FCHAIN-docked-session` · `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
 | `FUNC-bind-tools` → `FUNC-serve-stdio` | `FLOW-tool-registry` | `FCHAIN-docked-session` · `FCHAIN-host-start` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-bind-tools` → `FUNC-tool-context` | `FLOW-context-request` | `FCHAIN-host-start` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-chain-metrics` → `FUNC-graph-metrics` | `FLOW-chain-metrics` | `FCHAIN-dashboard-metrics` · `FCHAIN-skill-authoring` · `FCHAIN-skill-report` | `TEST-skill-moves-are-legal` |  |  |
@@ -675,4 +676,4 @@ Belegt: 280/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-zug-bericht` → `FUNC-graph-suggest` | `FLOW-zug-bericht` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 | `FUNC-zug-bericht` → `FUNC-graph-suggest` | `FLOW-zug-bericht-fehlt` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 
-> 233/339 deklarierte FUNC↔FUNC-Verbindungen sind über die Kette TEST→REQ←FCHAIN→FUNC abgedeckt · 106 offen. Nur Paare mit gemeinsamer FCHAIN — Ko-Adjazenz an einer geteilten FLOW ist keine deklarierte Schnittstelle (CR-GC-315). Leeres level/Ergebnis = am TEST nicht gepflegt.
+> 234/340 deklarierte FUNC↔FUNC-Verbindungen sind über die Kette TEST→REQ←FCHAIN→FUNC abgedeckt · 106 offen. Nur Paare mit gemeinsamer FCHAIN — Ko-Adjazenz an einer geteilten FLOW ist keine deklarierte Schnittstelle (CR-GC-315). Leeres level/Ergebnis = am TEST nicht gepflegt.

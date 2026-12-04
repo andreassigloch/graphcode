@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 112 SCHEMA · 306 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 113 SCHEMA · 307 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -70,6 +70,7 @@
 | `SCHEMA-module-metrics` | packages/contracts/src/se/metric-rules.ts#ModuleMetrics | reviewed |
 | `SCHEMA-mutate-answer` | src/surface/mutate-answer.ts#GraphMutateAnswerSchema | n/a |
 | `SCHEMA-mutate-command` | packages/contracts/src/harness/index.ts#MutateCommandSchema | reviewed |
+| `SCHEMA-mutate-input` | src/surface/write.ts#GraphMutateInputSchema | n/a |
 | `SCHEMA-mutate-result` | packages/contracts/src/harness/index.ts#MutateResultSchema | reviewed |
 | `SCHEMA-ontology-graph` | packages/contracts/src/se/ontology.ts#OntologyGraph | reviewed |
 | `SCHEMA-ontology-json` | src/kernel/harness-import.ts#OntologyJsonSchema | n/a |
@@ -305,6 +306,7 @@
 | `FLOW-mutate-answer-host-socket` | `FUNC-graph-mutate-tool` | `FUNC-host-socket` |
 | `FLOW-mutate-answer-import-code-verb` | `FUNC-graph-mutate-tool` | `FUNC-import-code-verb` |
 | `FLOW-mutate-answer-import-sysml-verb` | `FUNC-graph-mutate-tool` | `FUNC-import-sysml-verb` |
+| `FLOW-mutate-call` | `FUNC-bind-tools` | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-decode` | `FUNC-decode` | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-graph-suggest` | `FUNC-graph-suggest` | `FUNC-mutate` |
 | `FLOW-mutate-cmd-host-socket` | `FUNC-host-socket` | `FUNC-graph-mutate-tool` |

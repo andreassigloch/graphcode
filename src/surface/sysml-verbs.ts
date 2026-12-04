@@ -18,8 +18,9 @@ import { BefundSchema, exportiereSysml, importiereSysml, NichtExportiertSchema, 
 import type { MutateCommand } from '@sigloch/contracts/harness';
 import { commandsToFormatE, toExportedGraph, type Graph } from '@sigloch/graph-api-core';
 import { createHarness } from './create-harness.js';
-import { GraphMutateAnswerSchema } from './mutate-answer.js';
 import { bindToolsWithContext } from './mcp-tools.js';
+import { mutiereAmGate } from './write.js';
+import { blocktAmGate } from '../kernel/gate-modus.js';
 import { deriveMemberName } from './mcp-server.js';
 
 /** Der Aufruf von `render sysml` aus dem CLI-Dispatch (SCHEMA-render-sysml-optionen). */
@@ -50,6 +51,14 @@ export const RenderSysmlSummarySchema = z.object({
 });
 export type RenderSysmlSummary = z.infer<typeof RenderSysmlSummarySchema>;
 
+/** Ein Befund des Gates in der Zusammenfassung: Regel, Schwere, Meldung, Element. */
+const BefundAmGateSchema = z.object({
+  ruleId: z.string(),
+  severity: z.string(),
+  message: z.string(),
+  elementId: z.string().optional(),
+});
+
 /** Die Zusammenfassung von `import-sysml` (SCHEMA-import-sysml-summary). */
 export const ImportSysmlSummarySchema = z.object({
   /** Absoluter Pfad der gelesenen Datei. */
@@ -60,11 +69,15 @@ export const ImportSysmlSummarySchema = z.object({
   neu: z.object({ knoten: z.number().int().nonnegative(), kanten: z.number().int().nonnegative() }),
   /** Was der Import nicht abbildet. */
   befunde: z.array(BefundSchema),
-  /** Urteil des Gates; null, wenn nichts fehlte und das Gate nicht gefragt wurde. */
+  /**
+   * Urteil des Gates im Modus `import` (CR-GC-1088); null, wenn nichts fehlte und das Gate nicht gefragt wurde.
+   * `angenommen`: neu eingefuehrte error der Art `inhalt` — sie blocken nicht und stehen danach rot im Graphen.
+   */
   gate: z
     .object({
       success: z.boolean(),
-      violations: z.array(z.object({ ruleId: z.string(), severity: z.string(), message: z.string() })),
+      violations: z.array(BefundAmGateSchema),
+      angenommen: z.array(BefundAmGateSchema),
     })
     .nullable(),
   graphVersionVorher: z.number().int().nonnegative(),
@@ -129,8 +142,14 @@ export function fehlendeKommandos(bestand: Graph, importiert: ImportErgebnis['gr
         },
       },
     }));
+  // Mehrere Teile derselben Definition liefern dieselbe Kante mehrfach; sie zaehlt einmal.
   const neueKanten = importiert.traces
-    .filter((t) => !kanten.has(kante(t.source, t.type, t.target)))
+    .filter((t) => {
+      const k = kante(t.source, t.type, t.target);
+      if (kanten.has(k)) return false;
+      kanten.add(k);
+      return true;
+    })
     .map((t) => ({
       op: 'add-edge' as const,
       edge: {
@@ -173,17 +192,29 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
     if (kommandos.length > 0) {
       // Der Typ einer Kante zwischen bestehenden Knoten kommt aus dem Bestand, der eines neuen Knotens aus dem Batch.
       const typ = new Map([...bestand.nodes.map((n) => [n.uid, n.type] as const), ...ergebnis.graph.elements.map((e) => [e.id, e.type] as const)]);
-      const antwort = GraphMutateAnswerSchema.parse(
-        await registry['graph_mutate'].handler({
+      // CR-GC-1088: derselbe Rumpf wie graph_mutate (Decode, OCC, Gate, Audit), im Modus `import`.
+      const antwort = await mutiereAmGate(
+        ctx,
+        {
           formatE: commandsToFormatE(kommandos, (uid) => typ.get(uid)),
           consumerId: 'import-sysml',
           dryRun: !apply,
           violations: 'full',
-        }),
+        },
+        'import',
       );
+      const befunde = antwort.violations.map((v) => ({
+        ruleId: v.ruleId,
+        severity: v.severity,
+        message: v.message,
+        ...('elementId' in v && v.elementId ? { elementId: v.elementId } : {}),
+      }));
       gate = {
         success: antwort.success,
-        violations: antwort.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
+        violations: befunde,
+        angenommen: antwort.success
+          ? befunde.filter((v) => v.severity === 'error' && !blocktAmGate({ ...v, severity: 'error' }, 'import'))
+          : [],
       };
       if (apply && antwort.success) {
         const exported = (await registry['graph_export'].handler({})) as { graphJson?: { path?: string } };

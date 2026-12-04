@@ -126,7 +126,7 @@ export const _FUNC_generation_step: (p1: z.infer<typeof GenerationRequestSchema_
 // FUNC-graph-impact: nicht prüfbar — nicht exportiert
 // FUNC-graph-merge-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-metrics: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-graph-mutate-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
+// FUNC-graph-mutate-tool: nicht prüfbar — Richtung offen: FLOW-mutate-answer-import-code-verb, FLOW-mutate-cmd-import-code-verb
 // FUNC-graph-readiness: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-reseed-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-store: nicht prüfbar — Richtung offen: FLOW-graph-state, FLOW-graph-state-eval, FLOW-imported-graph, FLOW-store-query
@@ -149,7 +149,7 @@ export const _FUNC_held_back_traces: (p1: z.infer<typeof OntologyGraph_SCHEMA_on
 // FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-code, FLOW-mutate-answer-import-code-verb, FLOW-mutate-cmd-import-code-verb
-// FUNC-import-sysml-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-sysml, FLOW-mutate-answer-import-sysml-verb, FLOW-mutate-cmd-import-sysml-verb
+// FUNC-import-sysml-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-sysml
 // FUNC-init-verb — src/surface/init-verb.ts#executeInit
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_init_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
