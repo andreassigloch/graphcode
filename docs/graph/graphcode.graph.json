@@ -674,7 +674,8 @@
       "id": "CR-GC-1082",
       "type": "CR",
       "name": "Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest",
-      "description": "docs/cr/open/CR-GC-1082-kein-zwang-zur-rueckmeldung-ein-commit-o.md"
+      "description": "docs/cr/done/CR-GC-1082-kein-zwang-zur-rueckmeldung-ein-commit-o.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1083",
@@ -43749,5 +43750,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1823
+  "graphVersion": 1824
 }

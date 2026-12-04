@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 693 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 693 CR · 673 done · 1 open.
+Total: 693 CR · 674 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -304,7 +304,7 @@ Total: 693 CR · 673 done · 1 open.
 | `CR-GC-1079` | done | scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden |
 | `CR-GC-1080` | done | se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen |
 | `CR-GC-1081` | n/a | Deutsche Sätze in generierten Dokumenten eines englischen Modells |
-| `CR-GC-1082` | n/a | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
+| `CR-GC-1082` | done | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
 | `CR-GC-1083` | done | Skills: Einheit als SI mit ISQ-Größenart statt UCUM |
 | `CR-GC-1084` | done | Verben render sysml und import-sysml |
 | `CR-GC-1085` | done | Systemmodell in Bildern auf Ontologie 14.1.0, SysML-Austausch |
