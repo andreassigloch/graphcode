@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 698 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 698 CR · 679 done · 1 open.
+Total: 698 CR · 680 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -317,7 +317,7 @@ Total: 698 CR · 679 done · 1 open.
 | `CR-GC-1092` | done | mcp.context.test: Diskriminator MS-1 haelt nicht mehr, seit impactSlice MS- und CR-Knoten auslaesst (Folge CR-SM-473) |
 | `CR-GC-1093` | done | frameTextLanguage in der Config, Fixtures nachziehen (Teil 1 von CR-GC-1081) |
 | `CR-GC-1094` | done | Sichten bekommen die Repo-Config (Teil 2a von CR-GC-1081) |
-| `CR-GC-1095` | n/a | graphcode upgrade traegt frameTextLanguage nach |
+| `CR-GC-1095` | done | graphcode upgrade traegt frameTextLanguage nach |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

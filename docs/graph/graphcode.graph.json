@@ -773,7 +773,8 @@
       "id": "CR-GC-1095",
       "type": "CR",
       "name": "graphcode upgrade traegt frameTextLanguage nach",
-      "description": "docs/cr/open/CR-GC-1095-graphcode-upgrade-traegt-frametextlangua.md"
+      "description": "docs/cr/done/CR-GC-1095-graphcode-upgrade-traegt-frametextlangua.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-110",
@@ -43805,5 +43806,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1832
+  "graphVersion": 1833
 }
