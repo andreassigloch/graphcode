@@ -48,11 +48,16 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { exportMarkdown, type MarkdownView } from '../src/projections/exporter.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import { generationStep } from '../src/loop/generate.js';
 import { STAGE_FOCUS_TYPES, RULE_CLAUSE } from '../src/loop/generate-klauseln.js';
 import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
 import { GATE_FIXTURE, GATE_FINDINGS, makeSteeringConfig, parseFocusKey, scriptedActor } from './fixtures/steering-graphs.js';
 import type { MutateCommand } from '@sigloch/contracts/harness';
+
+// CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
+const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
+  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
 
 /** Which rendered view marks which rule's gap, and with what text. */
 interface GapSpec {
@@ -113,7 +118,7 @@ describe('T-B4 (CR-GC-353): a rule finding and a document gap are the same fact'
       .map((v) => v.elementId ?? '')
       .sort();
 
-  const render = (view: MarkdownView): string => exportMarkdown(harness.getGraph(), view, 'gate-fixture');
+  const render = (view: MarkdownView): string => exportMarkdownDefault(harness.getGraph(), view, 'gate-fixture');
 
   /** Apply the scripted actuator's canonical repair for one finding, through the gate. */
   async function repair(ruleId: string, elementId: string, seq: number): Promise<void> {
@@ -214,7 +219,7 @@ describe('T-B4 im Entwurf: das ICD markiert R-26 genau, wo die Regel gestellt is
   let harness: GraphCodeHarness;
   const MARKER = GAP_IN_VIEW['R-26'][0].marker;
   const r26 = (): string[] => harness.evaluateRules().filter((v) => v.ruleId === 'R-26').map((v) => v.elementId ?? '').sort();
-  const icd = (): string => exportMarkdown(harness.getGraph(), 'icd', 'entwurf');
+  const icd = (): string => exportMarkdownDefault(harness.getGraph(), 'icd', 'entwurf');
 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-artifact-entwurf-'));

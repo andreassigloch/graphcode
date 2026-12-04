@@ -4658,12 +4658,11 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "da945c342ce2f814",
+      "hash": "a6bc110f51098994",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -4676,6 +4675,7 @@
         "src/kernel/element-slice.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-import.ts",
@@ -12454,7 +12454,7 @@
       ]
     },
     "tests/mvp-e2e.test.ts": {
-      "hash": "38bc83bf8a89cbfb",
+      "hash": "8efe42c86f88fa20",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -12494,7 +12494,6 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
-        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -12511,6 +12510,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-handle-contract.ts",
@@ -12565,6 +12565,7 @@
         "src/projections/kongruenz.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
@@ -12597,6 +12598,7 @@
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
         "src/surface/status.ts",
@@ -17747,10 +17749,9 @@
       ]
     },
     "tests/steering.artifact-coupling.test.ts": {
-      "hash": "3bb82aa41838eae6",
+      "hash": "3e8f02e3c24337c6",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17763,6 +17764,7 @@
         "src/kernel/element-slice.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-import.ts",
@@ -25598,11 +25600,11 @@
       ]
     },
     "tests/view-fmea.test.ts": {
-      "hash": "69a3dce51d59fecf",
+      "hash": "6974ddc302ef492a",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
@@ -25638,11 +25640,11 @@
       ]
     },
     "tests/views.conformance.test.ts": {
-      "hash": "77b64564ad27ef8e",
+      "hash": "77c702817a293019",
       "liest": [],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
         "src/kernel/conformance.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",

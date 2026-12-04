@@ -22,7 +22,12 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { TRACE_PATTERNS } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
-import { exportMarkdown, MARKDOWN_VIEWS } from '../src/projections/exporter.js';
+import { MARKDOWN_VIEWS, exportMarkdown } from '../src/projections/exporter.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
+
+// CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
+const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
+  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
 
 /**
  * Comments stripped. These greps assert what the CODE reads — the doc comments
@@ -72,14 +77,14 @@ describe('CR-GC-308: no exporter walks an undeclared node pair', () => {
     };
     // changelog: the CR still EXISTS, so it is listed — but under "(unassigned)",
     // never under MS-1. Suppressing it entirely would be the opposite error.
-    const changelog = exportMarkdown(illegalOnly, 'changelog', 'x');
+    const changelog = exportMarkdownDefault(illegalOnly, 'changelog', 'x');
     const msSection = changelog.slice(changelog.indexOf('## `MS-1`'), changelog.indexOf('## (unassigned)'));
     expect(msSection, 'MS-1 must claim no CR').toContain('— no CR —');
     expect(changelog.slice(changelog.indexOf('## (unassigned)'))).toContain('CR-x');
 
     // implplan / intplan roll CRs up per milestone — MS-1 must come out empty.
     for (const view of ['implplan', 'intplan'] as const) {
-      expect(exportMarkdown(illegalOnly, view, 'x'), view).not.toContain('CR-x');
+      expect(exportMarkdownDefault(illegalOnly, view, 'x'), view).not.toContain('CR-x');
     }
   });
 
@@ -92,7 +97,7 @@ describe('CR-GC-308: no exporter walks an undeclared node pair', () => {
       edges: [{ sourceId: 'CR-x', targetId: 'MS-1', edgeType: 'relation', attributes: {} }],
     };
     for (const view of ['changelog', 'implplan', 'intplan'] as const) {
-      expect(exportMarkdown(legal, view, 'x'), view).toContain('CR-x');
+      expect(exportMarkdownDefault(legal, view, 'x'), view).toContain('CR-x');
     }
   });
 
@@ -112,7 +117,7 @@ describe('CR-GC-308: no exporter walks an undeclared node pair', () => {
       ],
     };
     for (const view of ['implplan', 'intplan'] as const) {
-      const md = exportMarkdown(g, view, 'x');
+      const md = exportMarkdownDefault(g, view, 'x');
       expect(md, view).toContain('BOK-CR-040');
       expect(md, view).not.toContain('— no CR —');
       expect(md, view).not.toContain('CR-nicht');
@@ -193,18 +198,18 @@ describe('CR-GC-308: rendering a rule-clean FMEA graph fills every column', () =
   }
 
   it('renders S/O/D from the rule-declared attributes', () => {
-    const md = exportMarkdown(fmeaGraph(), 'fmea', 'x');
+    const md = exportMarkdownDefault(fmeaGraph(), 'fmea', 'x');
     expect(md).toMatch(/\| 9 \| 3 \| 4 \|/);
   });
 
   it('fills the mitigation column from the compose edge FM-02 prescribes', () => {
     // Before the fix this column was empty in all 16 rows of the field test — the
     // exporter looked for a `relation` edge that R-18 forbids.
-    expect(exportMarkdown(fmeaGraph(), 'fmea', 'x')).toContain('REQ-backup');
+    expect(exportMarkdownDefault(fmeaGraph(), 'fmea', 'x')).toContain('REQ-backup');
   });
 
   it('distinguishes "test exists" from "test passed" (FM-03)', () => {
-    const md = exportMarkdown(fmeaGraph(), 'fmea', 'x');
+    const md = exportMarkdownDefault(fmeaGraph(), 'fmea', 'x');
     // REQ-ausfall has a PASSED test, REQ-langsam only a pending one. Both carry a
     // verify edge — the old view showed ✓ for both, which is the dangerous reading.
     const rows = md.split('\n').filter((l) => l.startsWith('|') && l.includes('faellt aus'));
@@ -227,7 +232,7 @@ describe('CR-GC-673: FMEA und SRS lesen die Rolle, nicht kinds (CR-SM-365/366)',
       ],
       edges: [],
     };
-    const md = exportMarkdown(g, 'fmea', 'x');
+    const md = exportMarkdownDefault(g, 'fmea', 'x');
     expect(md).toContain('Rollen-Risiko');
     expect(md).not.toContain('Altwert-Risiko');
   });
@@ -245,7 +250,7 @@ describe('CR-GC-673: FMEA und SRS lesen die Rolle, nicht kinds (CR-SM-365/366)',
       ],
     };
     // CR-GC-801: die Gegenmaßnahme steht in einer eigenen Tabelle je Risiko, nicht mehr in der Zeile.
-    const md = exportMarkdown(g, 'fmea', 'x');
+    const md = exportMarkdownDefault(g, 'fmea', 'x');
     expect(md).toContain('| `REQ-mass` |');
     expect(md).not.toContain('REQ-altmass');
   });
@@ -261,7 +266,7 @@ describe('CR-GC-673: FMEA und SRS lesen die Rolle, nicht kinds (CR-SM-365/366)',
       nodes: [n('REQ-mass', 'Massnahme', { kinds: ['functional'], role: 'mitigation' })],
       edges: [],
     };
-    const md = exportMarkdown(g, 'srs', 'x');
+    const md = exportMarkdownDefault(g, 'srs', 'x');
     expect(md).toContain('kinds: functional · role: mitigation');
   });
 });
@@ -269,7 +274,7 @@ describe('CR-GC-673: FMEA und SRS lesen die Rolle, nicht kinds (CR-SM-365/366)',
 describe('CR-GC-308: every view still renders (no regression from the key changes)', () => {
   it('all 15 views produce a GENERATED header on an empty graph', () => {
     for (const v of MARKDOWN_VIEWS) {
-      const md = exportMarkdown({ nodes: [], edges: [] }, v, 'x');
+      const md = exportMarkdownDefault({ nodes: [], edges: [] }, v, 'x');
       expect(md, v).toContain('GENERATED by @sigloch/graphcode exportMarkdown');
     }
   });

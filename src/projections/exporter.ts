@@ -29,6 +29,7 @@ import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import { readTestRefs, readRealRef, type TestRef, type RealRef } from '@sigloch/contracts/se';
 import { renderSrs } from './srs.js';
 import { renderNfr, renderRtm, renderIcd, renderTestConcept, renderTestMatrix, renderIntPlan } from './incose.js';
+import type { GraphcodeConfig } from '../kernel/config.js';
 import { renderChangelog, renderFmea, renderConOps, renderImplPlan } from './graphcode.js';
 
 // ---------------------------------------------------------------------------
@@ -223,13 +224,13 @@ function renderReferences(graph: Graph, name: string): string {
  * key only (no insertion-order dependence). Renders no Mermaid, so the `()`/`|`
  * blank-diagram hazard does not apply; table cells are sanitized regardless.
  */
-export function exportMarkdown(graph: Graph, view: MarkdownView, name = 'graphcode'): MarkdownText {
-  const text = renderView(graph, MarkdownViewSchema.parse(view), name);
+export function exportMarkdown(graph: Graph, view: MarkdownView, config: GraphcodeConfig, name = 'graphcode'): MarkdownText {
+  const text = renderView(graph, MarkdownViewSchema.parse(view), name, config);
   MarkdownTextSchema.parse(text); // Erzeuger parst an der Grenze (CR-GC-959)
   return text;
 }
 
-function renderView(graph: Graph, v: MarkdownView, name: string): string {
+function renderView(graph: Graph, v: MarkdownView, name: string, config: GraphcodeConfig): string {
   switch (v) {
     case 'architecture':
       return renderArchitecture(graph, name);
@@ -252,7 +253,7 @@ function renderView(graph: Graph, v: MarkdownView, name: string): string {
     case 'changelog':
       return renderChangelog(graph, name);
     case 'fmea':
-      return renderFmea(graph, name);
+      return renderFmea(graph, name, config);
     case 'conops':
       return renderConOps(graph, name);
     case 'implplan':

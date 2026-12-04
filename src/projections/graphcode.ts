@@ -14,8 +14,9 @@
  * @author andreas@siglochconsulting
  */
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
-import { actionPriority, apMethod, chainRoles, DEFAULT_METRIC_POLICY, riskCarriers } from '@sigloch/contracts/se';
+import { actionPriority, apMethod, chainRoles, riskCarriers } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../kernel/conformance.js';
+import type { GraphcodeConfig } from '../kernel/config.js';
 import { generatedHeader, cell } from './exporter.js';
 import { nodesOfType, nodeIndex, adjacency, reqKinds, reqRole, status, ref, refList, topoOrderMilestones, testResult } from './helpers.js';
 import { crGroups } from '../loop/se-plan.js';
@@ -108,7 +109,8 @@ export function renderChangelog(graph: Graph, name: string): string {
 // im Modell und nicht in der Sicht. Sie rechnet weiterhin nichts selbst: die Priorität kommt
 // aus `actionPriority()`, die Träger aus `riskCarriers()` (beide contracts), „verifiziert" aus
 // derselben Aggregation wie FM-03 (`testResult`).
-export function renderFmea(graph: Graph, name: string): string {
+export function renderFmea(graph: Graph, name: string, config: GraphcodeConfig): string {
+  const policy = config.metricPolicy; // CR-GC-1078: Schwelle und AP-Tabelle der Repo-Konfiguration
   const idx = nodeIndex(graph);
   const verify = adjacency(graph, 'verify');
   const compose = adjacency(graph, 'compose'); // FM-02: risk REQ ─compose→ mitigation REQ
@@ -138,9 +140,9 @@ export function renderFmea(graph: Graph, name: string): string {
       // RPN = S·O·D, exakt die Zahl, die FM-03 bildet — keine eigene Formel. Die Einstufung
       // kommt aus `actionPriority()` mit der Schwelle des Katalogs (CR-SM-229, CR-SM-236).
       const rpn = bewertet ? s * o * d : null;
-      const schwelle = DEFAULT_METRIC_POLICY.riskRpn;
+      const schwelle = policy.riskRpn;
       const ap: keyof typeof order =
-        bewertet && schwelle !== null ? actionPriority(s, o, d, schwelle, DEFAULT_METRIC_POLICY.apTable ?? undefined) : '—';
+        bewertet && schwelle !== null ? actionPriority(s, o, d, schwelle, policy.apTable ?? undefined) : '—';
       const massnahmen = ofType(compose.fwd.get(r.uid), 'REQ').filter((m) => reqRole(idx.get(m)!) === 'mitigation');
       const tests = ofType(verify.rev.get(r.uid), 'TEST');
       // FM-03: nur ein BESTANDENER Test zählt, und „bestanden" heißt JEDER testRefs-Eintrag
@@ -224,7 +226,7 @@ export function renderFmea(graph: Graph, name: string): string {
     '',
     `> RENDER der risk/mitigation-REQ, die \`se-fmea\` durchs Gate geschrieben hat. Bewertung aus`,
     `> \`severity\`/\`occurrence\`/\`detection\` (FM-01), Gegenmaßnahme über \`compose\` (FM-02), RPN = S·O·D,`,
-    `> AP aus \`actionPriority()\` (Verfahren: ${apMethod(DEFAULT_METRIC_POLICY.apTable ?? undefined)}, Schwelle des Katalogs),`,
+    `> AP aus \`actionPriority()\` (Verfahren: ${apMethod(policy.apTable ?? undefined)}, Schwelle des Katalogs),`,
     '> Träger aus `riskCarriers()`. „Verifiziert" heißt: ein Test, dessen `testRefs` alle `passed` tragen (FM-03).',
     '> Die Sicht zeigt die Risiken, die als Anforderung im Modell stehen. Fehlerarten, die die Analyse bewertet und nicht als Anforderung geschrieben hat,',
     '> stehen mit Bewertung und Begründung im Analyse-CR.',

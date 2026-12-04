@@ -103,7 +103,7 @@ export async function executeRender(opts: {
         // frisches Repo ohne committeten Graphen — die Sicht zeigt den leeren Stand
       }
     }
-    markdown = exportMarkdown(harness.getGraph(), view, member);
+    markdown = exportMarkdown(harness.getGraph(), view, harness.getGraphcodeConfig().config, member);
   } finally {
     await harness.close();
   }

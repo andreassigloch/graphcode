@@ -12,6 +12,11 @@
 import { describe, it, expect } from 'vitest';
 import type { Graph } from '@sigloch/graph-api-core';
 import { exportMarkdown } from '../src/projections/exporter.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
+
+// CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
+const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
+  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
 
 const n = (uid: string, type: string, name: string, attributes: Record<string, unknown> = {}, description = `${name}.`) => ({
   uid,
@@ -69,7 +74,7 @@ const GRAPH: Graph = {
 };
 
 describe('TEST-view-fmea: die Sicht zeigt Ort, Prioritaet, Traeger und Nachweis (CR-GC-801)', () => {
-  const md = exportMarkdown(GRAPH, 'fmea', 'x');
+  const md = exportMarkdownDefault(GRAPH, 'fmea', 'x');
 
   it('sortiert nach Prioritaet, nicht nach uid: das hohe Risiko steht zuerst', () => {
     expect(md.indexOf('Grosses Risiko')).toBeGreaterThan(-1);
@@ -123,13 +128,30 @@ describe('TEST-view-fmea: die Sicht zeigt Ort, Prioritaet, Traeger und Nachweis 
         e('MOD-m', 'satisfy', 'REQ-m-modul'),
       ],
     };
-    const out = exportMarkdown(breit, 'fmea', 'x');
+    const out = exportMarkdownDefault(breit, 'fmea', 'x');
     expect(out).toContain('| 125 | High | 4 Funktionen | ✗ |');
     expect(out).toContain('- **Träger:** `FUNC-a` · `FUNC-b` · `FUNC-c` · `FUNC-d`');
   });
 
   it('ohne Risiko im Modell steht das da (kein leeres Dokument)', () => {
-    const leer = exportMarkdown({ nodes: [n('SYS-s', 'SYS', 'System')], edges: [] }, 'fmea', 'x');
+    const leer = exportMarkdownDefault({ nodes: [n('SYS-s', 'SYS', 'System')], edges: [] }, 'fmea', 'x');
     expect(leer).toContain('keine REQ role=risk im Graph');
+  });
+});
+
+describe('TEST-view-fmea-config: die Sicht liest Schwelle und AP-Tabelle der Repo-Konfiguration (CR-GC-1078)', () => {
+  const mitSchwelle = (riskRpn: number | null): string =>
+    exportMarkdown(GRAPH, 'fmea', { ...DEFAULT_CONFIG, metricPolicy: { ...DEFAULT_CONFIG.metricPolicy, riskRpn } }, 'x');
+
+  it('Vorgabe-Schwelle: RPN 32 ist Low', () => {
+    expect(mitSchwelle(DEFAULT_CONFIG.metricPolicy.riskRpn)).toMatch(/Kleines Risiko[^\n]*\| 32 \| Low \|/);
+  });
+
+  it('abweichende Schwelle 20: RPN 32 wird High', () => {
+    expect(mitSchwelle(20)).toMatch(/Kleines Risiko[^\n]*\| 32 \| High \|/);
+  });
+
+  it('Schwelle null: die Sicht urteilt nicht, die Zahl bleibt', () => {
+    expect(mitSchwelle(null)).toMatch(/Kleines Risiko[^\n]*\| 32 \| — \|/);
   });
 });
