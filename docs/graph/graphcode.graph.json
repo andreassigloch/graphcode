@@ -770,6 +770,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1095",
+      "type": "CR",
+      "name": "graphcode upgrade traegt frameTextLanguage nach",
+      "description": "docs/cr/open/CR-GC-1095-graphcode-upgrade-traegt-frametextlangua.md"
+    },
+    {
       "id": "CR-GC-110",
       "type": "CR",
       "name": "views.ts → graph-api-core; BQ-Fork retiren",
@@ -43799,5 +43805,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1831
+  "graphVersion": 1832
 }
