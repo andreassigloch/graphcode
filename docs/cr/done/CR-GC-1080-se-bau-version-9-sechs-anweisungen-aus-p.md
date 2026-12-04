@@ -7,7 +7,7 @@
 
 ## Root Cause
 
-se-bau (heute Version 10) und se-umbau (Version 5) sagen nicht, was ein Umsetzer weglassen soll. Ein Vergleich mit der Ponytail-SKILL.md (MIT) am 01.12. ergab sechs fehlende Anweisungen; `~/.claude/CLAUDE.md` deckt nur einen Teil von Punkt 2. Ein bewusst stehen gelassener Parallelpfad braucht bisher nur einen Satz statt einer Item-ID (ITEM-2026-526, zusammengelegt).
+se-bau (heute Version 11, seit CR-GC-1071) und se-umbau (Version 5) sagen nicht, was ein Umsetzer weglassen soll. Ein Vergleich mit der Ponytail-SKILL.md (MIT) am 01.12. ergab sechs fehlende Anweisungen; `~/.claude/CLAUDE.md` deckt nur einen Teil von Punkt 2. Ein bewusst stehen gelassener Parallelpfad braucht bisher nur einen Satz statt einer Item-ID (ITEM-2026-526, zusammengelegt).
 
 ## Solution
 
@@ -21,9 +21,9 @@ se-bau (Umsetzer) bekommt:
 se-umbau bekommt:
 6. **Bugfix:** vorher alle Aufrufer über `graph_impact`, Ursache einmal im gemeinsamen Code; verschobener Code behält Fehlerbehandlung und Validierung.
 
-Nicht übernommen: Stufen lite/full/ultra, Aktivierung in jeder Sitzung, Einzeiler-Regel. Die Versionen steigen auf se-bau 11 und se-umbau 6.
+Nicht übernommen: Stufen lite/full/ultra, Aktivierung in jeder Sitzung, Einzeiler-Regel. Die Versionen steigen auf se-bau 12 und se-umbau 6 (im CR zuerst 11; 11 war schon durch CR-GC-1071 vergeben).
 
-**Messung danach (A/B):** se-bau 10 gegen 11 an mehreren CRs mit Code-Lane; gemessen werden Zeilen und Wachstum (Heatmap), Nacharbeit, Rückfragen und Annahmen im Bericht, Ablehnungen am Gate. Hält der Effekt nicht, geht se-bau auf 10 zurück. Der Messaufbau wird vor dem ersten Lauf festgelegt (FAQ `spike-aufbau-vorab`), als eigener CR in graphanalyze.
+**Messung danach (A/B):** se-bau 11 gegen 12 an mehreren CRs mit Code-Lane; gemessen werden Zeilen und Wachstum (Heatmap), Nacharbeit, Rückfragen und Annahmen im Bericht, Ablehnungen am Gate. Hält der Effekt nicht, geht se-bau auf 11 zurück. Der Messaufbau wird vor dem ersten Lauf festgelegt (FAQ `spike-aufbau-vorab`), als eigener CR in graphanalyze: CR-GA-006.
 
 ## Impact
 
@@ -31,7 +31,7 @@ Zwei Skills und ihr Konformanztest; ~3 Dateien. Jeder Umsetzer der Familie arbei
 
 ## Akzeptanz
 
-1. se-bau 11 und se-umbau 6 enthalten die sechs Anweisungen (Konformanztest).
+1. se-bau 12 und se-umbau 6 enthalten die sechs Anweisungen (Konformanztest).
 2. Volle Suite grün über `aise integrate`.
 3. Der CR für die A/B-Messung ist angelegt.
 

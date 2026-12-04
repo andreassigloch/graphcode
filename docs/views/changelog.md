@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 693 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 693 CR · 668 done · 1 open.
+Total: 693 CR · 669 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -302,7 +302,7 @@ Total: 693 CR · 668 done · 1 open.
 | `CR-GC-1077` | n/a | Namenskonvention als Boot-Info: semantischer Slug + klar definierter Knotentyp |
 | `CR-GC-1078` | n/a | Sichten bekommen keine Repo-Konfiguration: fmea.md nimmt die Schwelle aus DEFAULT_METRIC_POLICY |
 | `CR-GC-1079` | n/a | scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden |
-| `CR-GC-1080` | n/a | se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen |
+| `CR-GC-1080` | done | se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen |
 | `CR-GC-1081` | n/a | Deutsche Sätze in generierten Dokumenten eines englischen Modells |
 | `CR-GC-1082` | n/a | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
 | `CR-GC-1083` | done | Skills: Einheit als SI mit ISQ-Größenart statt UCUM |

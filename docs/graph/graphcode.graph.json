@@ -658,7 +658,8 @@
       "id": "CR-GC-1080",
       "type": "CR",
       "name": "se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen",
-      "description": "docs/cr/open/CR-GC-1080-se-bau-version-9-sechs-anweisungen-aus-p.md"
+      "description": "docs/cr/done/CR-GC-1080-se-bau-version-9-sechs-anweisungen-aus-p.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1081",
@@ -43732,5 +43733,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1814
+  "graphVersion": 1815
 }
