@@ -644,7 +644,8 @@
       "id": "CR-GC-1079",
       "type": "CR",
       "name": "scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden",
-      "description": "docs/cr/open/CR-GC-1079-scaffold-ts-649-zeilen-144-seit-sept-ent.md"
+      "description": "docs/cr/done/CR-GC-1079-scaffold-ts-649-zeilen-144-seit-sept-ent.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-108",
@@ -43734,5 +43735,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1816
+  "graphVersion": 1818
 }
