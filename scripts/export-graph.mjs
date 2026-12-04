@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path';
 import {
   isCanonicalSnapshot,
   exportMarkdown,
+  loadGraphcodeConfig,
   elementToNode,
   MARKDOWN_VIEWS,
   VIEW_FILENAMES,
@@ -68,9 +69,11 @@ if (!isCanonicalSnapshot(raw, graph)) {
   process.exit(1);
 }
 
+// CR-GC-1078: die Sichten lesen Schwelle und AP-Tabelle aus der Config des Repos (dieselbe Quelle wie graph_export).
+const { config } = loadGraphcodeConfig(REPO_ROOT);
 mkdirSync(VIEWS_DIR, { recursive: true });
 for (const view of MARKDOWN_VIEWS) {
-  const md = exportMarkdown(graph, view);
+  const md = exportMarkdown(graph, view, config);
   const out = join(VIEWS_DIR, VIEW_FILENAMES[view]);
   writeFileSync(out, md, 'utf8');
   console.log(`✔ ${view.padEnd(13)} → docs/views/${VIEW_FILENAMES[view]}`);
