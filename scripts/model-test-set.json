@@ -1509,7 +1509,7 @@
       ]
     },
     "tests/cli.scaffold.test.ts": {
-      "hash": "48759193984d23f0",
+      "hash": "ecc4dd055d6a49e2",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -1549,7 +1549,6 @@
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
-        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1566,6 +1565,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-handle-contract.ts",
@@ -1620,6 +1620,7 @@
         "src/projections/kongruenz.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
@@ -1630,6 +1631,7 @@
         "src/projections/verlauf-repo.ts",
         "src/projections/verlauf.ts",
         "src/surface/",
+        "src/surface/artifact-io.ts",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "src/surface/aufruf-ohne-daten-contract.ts",
@@ -1652,8 +1654,10 @@
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
         "src/surface/status.ts",
         "src/surface/tool-context-contract.ts",
         "src/surface/tool-context.ts",
@@ -25079,16 +25083,14 @@
       ]
     },
     "tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts": {
-      "hash": "f3574afde28413fe",
+      "hash": "27230bd2867b3e33",
       "liest": [],
       "laedt": [
         "src/kernel/config.ts",
         "src/kernel/package-version.ts",
-        "src/kernel/workspace.ts",
-        "src/surface/config-nachziehen.ts",
-        "src/surface/scaffold-docs.ts",
+        "src/surface/artifact-io.ts",
         "src/surface/scaffold-templates.ts",
-        "src/surface/scaffold.ts",
+        "src/surface/skill-sync.ts",
         "src/surface/wissensdatei.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"

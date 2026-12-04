@@ -9402,7 +9402,7 @@
       "description": "Gleicht die ausgelieferten se-Skills mit dem Repo ab: fehlende schreibt es, ältere überschreibt es nach Version, gleiche lässt es, Skills, die das Paket nicht mehr kennt, entfernt es; im Trockenlauf schreibt es nichts und berichtet nur. Beleg: src/surface/scaffold.ts, syncSkills.",
       "status": "done",
       "realRef": {
-        "file": "src/surface/scaffold.ts",
+        "file": "src/surface/skill-sync.ts",
         "symbol": "syncSkills",
         "lang": "ts"
       }
@@ -13828,7 +13828,7 @@
       "name": "Skill-Sync-Ergebnis",
       "description": "Bericht von graphcode skills sync: repoRoot und die Listen added, updated, unchanged, removed (Pfade relativ zum Repo). syncSkills parst ihn an der Grenze. (CR-GC-999)",
       "realRef": {
-        "file": "src/surface/scaffold.ts",
+        "file": "src/surface/skill-sync.ts",
         "symbol": "SkillSyncResultSchema",
         "lang": "ts"
       }

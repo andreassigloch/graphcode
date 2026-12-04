@@ -34,7 +34,8 @@
 import { serveStdio } from './surface/mcp-server.js';
 import { serveHost } from './surface/host.js';
 import { StoreOwnershipError } from './kernel/store-lock.js';
-import { scaffold, syncSkills } from './surface/scaffold.js';
+import { scaffold } from './surface/scaffold.js';
+import { syncSkills } from './surface/skill-sync.js';
 import { executeInit, formatInit } from './surface/init-verb.js';
 import { executeImportCode } from './surface/import-code-verb.js';
 import { executeRender, RenderToolMissingError } from './surface/render-verb.js';

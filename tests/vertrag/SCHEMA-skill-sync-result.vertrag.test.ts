@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
-import { SkillSyncResultSchema as S } from '../../src/surface/scaffold.js';
+import { SkillSyncResultSchema as S } from '../../src/surface/skill-sync.js';
 
 const INHALT_HASH = '19ea3a727bd1b7f840d5d7cb5c92b99a6f49e2a9e5e4393522185d75960f8024';
 

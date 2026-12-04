@@ -26,11 +26,10 @@ import { dirname, join } from 'node:path';
 import { readdirSync } from 'node:fs';
 import {
   scaffold,
-  syncSkills,
   InstallResultSchema,
   CliCommandSchema,
-  SkillSyncResultSchema,
 } from '../src/surface/scaffold.js';
+import { syncSkills, SkillSyncResultSchema } from '../src/surface/skill-sync.js';
 import { deriveHostPort, HOST_ENTRY, shippedSkillFiles } from '../src/surface/scaffold-templates.js';
 import { MARKDOWN_VIEWS, VIEW_FILENAMES } from '@sigloch/graphcode-client';
 import { KUZU_DIR } from '../src/index.js';

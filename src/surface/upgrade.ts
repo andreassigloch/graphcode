@@ -33,7 +33,8 @@ import { hostname } from 'node:os';
 import { PACKAGE_NAME } from './scaffold-templates.js';
 // CR-GC-538: die Bestandsquelle. Dieselbe Funktion, die `graphcode skills sync` fährt —
 // im Trockenlauf, damit `--check` nichts schreibt.
-import { packageRepoKind, syncSkills, type SkillSyncResult } from './scaffold.js';
+import { packageRepoKind } from './scaffold.js';
+import { syncSkills, type SkillSyncResult } from './skill-sync.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { readPackageVersion } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
