@@ -6,7 +6,7 @@
 
 > GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 688 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 688 CR · 665 done · 1 open.
+Total: 688 CR · 666 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -307,7 +307,7 @@ Total: 688 CR · 665 done · 1 open.
 | `CR-GC-1082` | n/a | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
 | `CR-GC-1083` | done | Skills: Einheit als SI mit ISQ-Größenart statt UCUM |
 | `CR-GC-1084` | done | Verben render sysml und import-sysml |
-| `CR-GC-1085` | n/a | Systemmodell in Bildern auf Ontologie 14.1.0, SysML-Austausch |
+| `CR-GC-1085` | done | Systemmodell in Bildern auf Ontologie 14.1.0, SysML-Austausch |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

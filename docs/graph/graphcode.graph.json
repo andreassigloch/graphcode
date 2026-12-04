@@ -690,7 +690,8 @@
       "id": "CR-GC-1085",
       "type": "CR",
       "name": "Systemmodell in Bildern auf Ontologie 14.1.0, SysML-Austausch",
-      "description": "docs/cr/open/CR-GC-1085-systemmodell-in-bildern-auf-ontologie-14.md"
+      "description": "docs/cr/done/CR-GC-1085-systemmodell-in-bildern-auf-ontologie-14.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-109",
@@ -43602,5 +43603,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1800
+  "graphVersion": 1801
 }
