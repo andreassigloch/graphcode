@@ -284,7 +284,7 @@ ol.steps .meta { font-size: 0.82rem; color: var(--muted); }
   <p class="lead">Wir beschreiben ein technisches System nicht als Fließtext, sondern als Netz aus Bausteinen und Verbindungen. Ein Prüfprogramm legt bei jeder Änderung feste Regeln an dieses Netz an und nennt die Stelle, an der etwas fehlt oder sich widerspricht. Das gilt für Software genauso wie für Mechanik oder Elektrik.</p>
   <p>Diese Seite zeigt das Ziel, den Anforderungsbaum eines Beispiels, die <span data-katalog="bausteinarten" data-wert="12">zwölf</span> Bausteinarten, die <span data-katalog="verbindungsarten" data-wert="6">sechs</span> Verbindungsarten, je Regelstufe ein Beispiel, die Methode, die Begriffe dahinter und die Live-Demos. Alle Beispiele stammen aus einem einzigen Fall:</p>
   <div class="example"><strong>Die Paketstation.</strong> Ein Empfänger tippt einen Abholcode ein. Die Station prüft den Code und öffnet das Fach. Zugesagt ist: Das Fach öffnet höchstens 2 Sekunden nach einem gültigen Code.</div>
-  <p class="muted" style="font-size:0.85rem" id="stand">Stand: Ontologie <span data-katalog="ontology-version">14.0.0</span> · Metamodell <span data-katalog="meta-model-version">6.0.0</span> · Regelkatalog <span data-katalog="rules-version">54.2.0</span>, aus <code>@sigloch/contracts</code>. Ein Test prüft jede Zahl, die diese Seite aus dem Katalog nennt.</p>
+  <p class="muted" style="font-size:0.85rem" id="stand">Stand: Ontologie <span data-katalog="ontology-version">14.1.0</span> · Metamodell <span data-katalog="meta-model-version">6.0.0</span> · Regelkatalog <span data-katalog="rules-version">54.2.0</span>, aus <code>@sigloch/contracts</code>. Ein Test prüft jede Zahl, die diese Seite aus dem Katalog nennt.</p>
   <div class="audience" role="group" aria-label="Zielgruppe">
     <span class="muted">Für wen:</span>
     <div class="seg">
@@ -1042,7 +1042,7 @@ ol.steps .meta { font-size: 0.82rem; color: var(--muted); }
     <tr><td>ISO/IEC/IEEE 29119-3, IEEE 1012 (Testdokumentation, Verifikation)</td><td>Test mit Methode, Ebene und Ergebnis; Testkonzept und Integrationsplan</td><td>Testumgebung, Eingangs- und Ausgangskriterien</td></tr>
     <tr><td>INCOSE Guide to Writing Requirements, EARS, IREB</td><td>Satzform und Prüfregeln für die Formulierung</td><td>nur die Form, nicht der Sinn; die Liste zu meidender Wörter ist nicht als Prüfregel umgesetzt</td></tr>
     <tr><td>ISO/IEC 25010:2023 (Qualitätsmerkmale)</td><td>nicht-funktionale Anforderungen</td><td>keine Unterart wie Sicherheit oder Bedienbarkeit</td></tr>
-    <tr><td>ReqIF 1.2, SysML v2 (Austauschformate)</td><td>jeder Baustein hat ein Gegenstück, etwa Funktion zu Action und Modul zu Part</td><td>es gibt keinen Export</td></tr>
+    <tr><td>ReqIF 1.2, SysML v2 (Austauschformate)</td><td>jeder Baustein hat ein Gegenstück, etwa Funktion zu Action und Modul zu Part; SysML v2 schreibt <code>graphcode render sysml</code> und liest <code>graphcode import-sysml</code>. Was SysML mehr kennt, hält das Attribut <code>sysml</code> am Baustein fest: Herkunft (<code>origin</code>), Spezialisierung (<code>specializes</code>), Variationspunkt (<code>variationPoint</code>) und Variante (<code>variant</code>).</td><td>ReqIF: es gibt keinen Export</td></tr>
   </tbody>
 </table>
 </div>
