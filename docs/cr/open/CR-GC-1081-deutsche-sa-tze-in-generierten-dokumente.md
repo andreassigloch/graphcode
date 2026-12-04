@@ -19,6 +19,8 @@ Die Exporter-Dokumente enthalten deutsche Rahmentexte auch für ein englisches M
 
 Konfigurationsschema, die Sichten mit Rahmentexten, Tests. Jedes Repo der Familie muss das Feld setzen; der Rollout nennt das. Umfang vor dem Bau messen (grep der Rahmentexte); über 10 Dateien wird geteilt.
 
+**Geteilt am 2026-12-04.** Gemessen: rund 100 Rahmentexte in 4 Dateien (`graphcode.ts`, `incose.ts`, `srs.ts`, `exporter.ts`), dazu 6 Test-Fixtures mit eigener Config-Datei; zusammen 17 bis 19 Dateien. Teil 1 ist CR-GC-1093: das Feld `frameTextLanguage`, noch optional, mit allen Fixtures. Dieser CR baut danach die Tabelle (`src/projections/frame-texts.ts`), reicht `config` an alle Sichten in `exporter.ts`, liest die Texte in den vier Dateien aus der Tabelle und macht das Feld in einer vorhandenen Config-Datei zur Pflicht. Technische Titel und Normtitel, die in beiden Sprachen gleich lauten, sind keine Rahmentexte und bleiben im Code.
+
 ## Akzeptanz
 
 1. Keine Sicht enthält einen Rahmentext außerhalb der Sprachtabelle (grep).
@@ -31,6 +33,7 @@ Konfigurationsschema, die Sichten mit Rahmentexten, Tests. Jedes Repo der Famili
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Welche Sprache gilt in einem Repo ohne graphcode.config.jsonc? | `de`: die Ausnahme aus CR-GC-329 gilt auch für `frameTextLanguage`. Mit Datei ist das Feld Pflicht. | Entscheidung des Autors am 2026-12-04. |
 | In welcher Sprache stehen die Rahmentexte erzeugter Dokumente? | In der Sprache aus der Repo-Konfiguration; Rahmentexte gibt es in Deutsch und Englisch. | Entscheidung des Autors am 2026-12-03 (ITEM-2026-169). |
 
 ---
