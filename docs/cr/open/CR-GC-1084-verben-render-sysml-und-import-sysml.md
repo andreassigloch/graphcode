@@ -67,6 +67,7 @@ Ontologie 14.0.0, contracts 12.19.0 aus dem Rollout liefert 14.1.0. Nicht Teil d
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Schreibt `import-sysml` ohne Schalter? | Nein, Standard ist der Trockenlauf; `--apply` schreibt. | Ein Fremdmodell spielt niemand ohne Blick auf das Urteil ein (Koordinator CR-SM-471, 2026-12-04). |
+| Dürfen die SysML-Verben den Store selbst schließen (zwei neue Eingänge in FUNC-graph-store)? | Ja: FLOW-store-close-render-sysml und FLOW-store-close-import-sysml stehen in ERLAUBT von tests/constraint-ein-schreibweg.test.ts. | Entscheidung des Autors 2026-12-04, wie für render am 2026-11-12 (CR-GC-909); die Flüsse schließen nur, sie schreiben keinen Inhalt. |
 | Wie steht `@sigloch/sysml` im Graph? | Kein Knoten für das Paket. Ein externes SCHEMA nur dort, wo ein modellierter FLOW einen Vertrag des Pakets trägt. | So führt graphcode contracts und graph-api-core (Koordinator CR-SM-471, 2026-12-04). |
 
 ---
