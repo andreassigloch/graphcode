@@ -368,7 +368,7 @@ function artefakte(r: UpgradeReport): string {
   const teile = [
     ...(r.missingSkills.length > 0 ? [`${r.missingSkills.length} fehlen: ${r.missingSkills.join(', ')}`] : []),
     ...(r.staleSkills.length > 0 ? [`${r.staleSkills.length} veraltet: ${r.staleSkills.join(', ')}`] : []),
-    ...(r.missingPolicy.length > 0 ? [`Config ohne ${r.missingPolicy.map((f) => `metricPolicy.${f}`).join(', ')}`] : []),
+    ...(r.missingPolicy.length > 0 ? [`Config ohne ${r.missingPolicy.join(', ')}`] : []),
   ];
   return teile.length === 0 ? 'vollständig' : teile.join('; ');
 }

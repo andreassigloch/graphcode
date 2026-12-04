@@ -333,7 +333,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       },
     );
     expect(report.drift, 'ohne das Feld startet der Host nicht').toBe(true);
-    expect(report.missingPolicy).toEqual(['needNameTerms']);
+    expect(report.missingPolicy).toEqual(['metricPolicy.needNameTerms']);
     expect(formatUpgrade(report, true)).toContain('Config ohne metricPolicy.needNameTerms');
     expect(readFileSync(pfad, 'utf8'), '--check schreibt nichts').toBe(vorher);
   });

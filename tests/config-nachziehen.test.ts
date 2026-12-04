@@ -52,7 +52,7 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
 
   it('traegt needNameTerms mit dem Startwert ein, alles andere bleibt zeichengleich', () => {
     const { root, text } = alteConfig();
-    expect(policyNachziehen(root)).toEqual(['needNameTerms']);
+    expect(policyNachziehen(root)).toEqual(['metricPolicy.needNameTerms']);
 
     const neu = readFileSync(join(root, CONFIG_FILENAME), 'utf8');
     for (const zeile of text.split('\n')) expect(neu).toContain(zeile);
@@ -65,7 +65,7 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
 
   it('dry schreibt nichts, meldet aber das fehlende Feld', () => {
     const { root, text } = alteConfig();
-    expect(policyNachziehen(root, { dry: true })).toEqual(['needNameTerms']);
+    expect(policyNachziehen(root, { dry: true })).toEqual(['metricPolicy.needNameTerms']);
     expect(readFileSync(join(root, CONFIG_FILENAME), 'utf8')).toBe(text);
   });
 
@@ -99,5 +99,66 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
     const res = await scaffold('update', { repoRoot: root });
     expect(res.updated).toContain(`${CONFIG_FILENAME}#metricPolicy.needNameTerms`);
     expect(() => loadGraphcodeConfig(root)).not.toThrow();
+  });
+});
+
+describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
+  const OHNE_FELD = [
+    '// Repo-Config { mit Klammer im Kommentar',
+    '{',
+    '  // bleibt erhalten',
+    '  "focusThreshold": 0.7',
+    '}',
+    '',
+  ].join('\n');
+
+  function ohneFeld(text = OHNE_FELD): { root: string; pfad: string } {
+    const root = mkdtempSync(join(tmpdir(), 'graphcode-nachziehen-'));
+    roots.push(root);
+    const pfad = join(root, CONFIG_FILENAME);
+    writeFileSync(pfad, text);
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ name: 'probe', version: '0.0.0' }));
+    return { root, pfad };
+  }
+
+  it('Ausgangslage: ohne das Feld scheitert das Laden', () => {
+    const { root } = ohneFeld();
+    expect(() => loadGraphcodeConfig(root)).toThrow(/frameTextLanguage/);
+  });
+
+  it('scaffold update (Einstieg von upgrade) traegt de ein, Kommentare bleiben, zweiter Lauf aendert nichts', async () => {
+    const { root, pfad } = ohneFeld();
+    const res = await scaffold('update', { repoRoot: root });
+    expect(res.updated).toContain(`${CONFIG_FILENAME}#frameTextLanguage`);
+
+    expect(loadGraphcodeConfig(root).config.frameTextLanguage).toBe('de');
+    const neu = readFileSync(pfad, 'utf8');
+    for (const zeile of OHNE_FELD.split('\n')) expect(neu).toContain(zeile);
+    expect(loadGraphcodeConfig(root).config.focusThreshold).toBe(0.7);
+
+    await scaffold('update', { repoRoot: root });
+    expect(readFileSync(pfad, 'utf8')).toBe(neu);
+  });
+
+  it('ein vorhandenes Feld bleibt byte-gleich, auch "en"', () => {
+    const text = '{ "frameTextLanguage": "en" }';
+    const { root, pfad } = ohneFeld(text);
+    expect(policyNachziehen(root)).toEqual([]);
+    expect(readFileSync(pfad, 'utf8')).toBe(text);
+  });
+
+  it('dry meldet das Feld und schreibt nichts', () => {
+    const { root, pfad } = ohneFeld();
+    expect(policyNachziehen(root, { dry: true })).toEqual(['frameTextLanguage']);
+    expect(readFileSync(pfad, 'utf8')).toBe(OHNE_FELD);
+  });
+
+  it('beide Felder fehlen: beide werden in einem Lauf eingetragen', () => {
+    const text = '{ "metricPolicy": { "instability": null } }';
+    const { root } = ohneFeld(text);
+    const fehlend = policyNachziehen(root);
+    expect(fehlend).toContain('frameTextLanguage');
+    expect(fehlend).toContain('metricPolicy.needNameTerms');
+    expect(loadGraphcodeConfig(root).config.frameTextLanguage).toBe('de');
   });
 });
