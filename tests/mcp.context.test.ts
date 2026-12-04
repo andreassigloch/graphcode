@@ -5,7 +5,9 @@
  * Discriminator vs graph_impact: impact = DOWNSTREAM dependents (incoming); context = UPSTREAM
  * spec (the REQ/UC a FUNC satisfies, the TEST verifying those REQ, the FLOW it exchanges, the MOD
  * it is allocated to, the SCHEMA of those FLOW). The MS that *composes* the FUNC is a downstream
- * container — graph_impact would include it, graph_context must EXCLUDE it.
+ * container — graph_context must EXCLUDE it. Since CR-SM-473 graph_impact leaves MS and CR out as
+ * well, so the discriminator is the parent FUNC FN-0 that composes FN-1: graph_impact shows it,
+ * graph_context does not (CR-GC-1092).
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -47,6 +49,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
       { id: 'MOD-1', type: 'MOD', name: 'slicer', description: 'host module' },
       { id: 'FC-1', type: 'FCHAIN', name: 'Slice a doc', description: 'the chain UC-1 decomposes into' },
       { id: 'MS-1', type: 'MS', name: 'Milestone Slicer', description: 'downstream container' },
+      { id: 'FN-0', type: 'FUNC', name: 'Structure', description: 'parent function composing FN-1' },
       { id: 'REQ-2', type: 'REQ', name: 'Unrelated', description: 'other component' },
       { id: 'TST-2', type: 'TEST', name: 'Unrelated test', description: 'verifies REQ-2' },
     ],
@@ -59,6 +62,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
       { source: 'FLOW-1', target: 'SCH-1', type: 'relation' }, // data contract → included
       { source: 'FN-1', target: 'MOD-1', type: 'allocate' }, // host module → included
       { source: 'MS-1', target: 'FN-1', type: 'compose' }, // DOWNSTREAM container → EXCLUDED
+      { source: 'FN-0', target: 'FN-1', type: 'compose' }, // parent FUNC → EXCLUDED, impact shows it
       { source: 'TST-2', target: 'REQ-2', type: 'verify' }, // unrelated → excluded
     ],
   };
@@ -91,13 +95,16 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
     );
   });
 
-  it('EXCLUDES the downstream container MS-1 (the impact/context discriminator)', async () => {
+  it('EXCLUDES the downstream containers MS-1 and FN-0 (the impact/context discriminator)', async () => {
     const registry = bindToolsToHarness(harness);
     const { formatE } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     expect(uidsFromFormatE(formatE).has('MS-1')).toBe(false);
-    // sanity: graph_impact (downstream) DOES surface MS-1 as a dependent
+    expect(uidsFromFormatE(formatE).has('FN-0')).toBe(false);
+    // sanity: graph_impact (downstream) DOES surface the parent FUNC FN-0 as a dependent.
+    // MS-1 is no discriminator any more: impactSlice leaves MS and CR out (CR-SM-473, CR-GC-1092).
     const impact = await registry['graph_impact'].handler({ id: 'FN-1', depth: 1 });
-    expect(impact.formatE).toContain('MS-1');
+    expect(uidsFromFormatE(impact.formatE).has('FN-0')).toBe(true);
+    expect(uidsFromFormatE(impact.formatE).has('MS-1')).toBe(false);
   });
 
   it('EXCLUDES the unrelated component (REQ-2, TST-2)', async () => {

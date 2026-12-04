@@ -8339,10 +8339,9 @@
       ]
     },
     "tests/mcp.context.test.ts": {
-      "hash": "7e15f31d73d504e3",
+      "hash": "2f743886612b0094",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -8357,6 +8356,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-import.ts",
@@ -8373,6 +8373,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
@@ -8407,6 +8408,7 @@
         "src/projections/incose.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",

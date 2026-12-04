@@ -24,12 +24,20 @@ Folge von CR-SM-473 (sigloch-modules). Beobachtet beim integrate von ITEM-2026-1
 
 ---
 
+## Umsetzung
+
+- Diskriminator ist die Eltern-FUNC FN-0 (`FN-0 -compose-> FN-1`): `graph_impact` zeigt sie, `graph_context` nicht. Gemessen am Fixture: context = FC-1, FLOW-1, FN-1, MOD-1, REQ-1, SCH-1, TST-1, UC-1; impact = FC-1, FLOW-1, FN-0, FN-1, UC-1.
+- MS-1 bleibt als Prüfung, dass `graph_context` ihn auslässt; dazu prüft der Test, dass `graph_impact` ihn seit CR-SM-473 auch auslässt.
+- Rot gesehen: alter Erwartungswert auf master 0a6984cb (1 von 8 rot). Gegenprobe: ohne die Kante FN-0 → FN-1 ist der neue Diskriminator rot.
+- grep über `tests/`: keine weitere Erwartung an `graph_impact` mit MS- oder CR-Knoten (die Treffer in `messung.test.ts` sind Sitzungszeilen, keine Slices).
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Keine — der CR zieht einen Test nach CR-SM-473 nach. | keine | — |
 
 ---
 
