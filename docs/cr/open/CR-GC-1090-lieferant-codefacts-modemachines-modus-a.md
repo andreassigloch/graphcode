@@ -60,3 +60,17 @@ Wurzel: `FUNC-check-code-conformance` (`conformanceEvaluation`, `src/kernel/conf
 `vitest run tests/conformance.test.ts tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts` — plus die neue Datei 3.
 
 **Voraussetzung erfüllt:** graphcode hängt an `@sigloch/contracts ^12.21.0`, installiert 12.21.0 mit `modeMachines` in `CodeFactsSchema`.
+
+---
+
+## Umsetzung (Abweichung vom Plan)
+
+- **Keine neue FUNC.** Eine FUNC unter `FUNC-check-code-conformance` machte diese zum Block; ein Block darf kein Kettenglied sein (FC-03), sie steht aber in drei Ketten. Vorbild ist `call-edges.ts` (CR-GC-846): die neue Datei gehört zur Realisierung der bestehenden FUNC. Modell-Zug: `CR-GC-1090 -relation-> FUNC-check-code-conformance` und `tests/mode-machines.test.ts` als zweite Bindung an `TEST-code-conformance`.
+- **Reichweite sichtbar:** `modeCoverage` (`checked`, `unreadable`, `withoutSchema`, `unknownLang`) reist neben `importCoverage`/`callCoverage` durch `evaluateAll`, `rules_get_violations({scope:"all"})` und `graph_readiness`; Hilfetexte in `tool-help.ts`.
+- **Kein Fixture-Ordner:** der Test schreibt seine Verträge in ein Wegwerf-Repo (`mkdtemp`), wie `tests/conformance.test.ts`.
+- **Dateigröße:** `conformance.ts` stand schon bei 508 Zeilen, jetzt 520. Der Lieferant liegt deshalb in eigener Datei; das Zerlegen von `conformance.ts` ist nicht Teil dieses CR.
+- `lang` fehlt in der Bindung → die Dateiendung entscheidet (`.ts/.tsx/.mts/.cts` → `ts`).
+
+Dateien: `src/kernel/mode-machines.ts` (neu), `src/kernel/conformance.ts`, `src/kernel/evaluation.ts`, `src/projections/report.ts`, `src/projections/tool-help.ts`, `tests/mode-machines.test.ts` (neu), Graph-Export (2), dieser CR — 9.
+
+Rot zuerst: ohne `modeMachines` in `extractCodeFacts` fallen genau die zwei Fälle, die einen Befund erwarten (Zwilling, Dateiendung); mit ihr 11 von 11 grün.

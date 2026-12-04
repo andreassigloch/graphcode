@@ -59,7 +59,7 @@
 | `FUNC-erzeuge-typbindung` | FUNC | Typbindung erzeugen |
 | `FUNC-erzeuge-vertragstests` | FUNC | erzeugeVertragstests |
 | `FUNC-evaluate-rules` | FUNC | evaluateRules() |
-| `FUNC-export-markdown` | FUNC | exportMarkdown(graph, view) |
+| `FUNC-export-markdown` | FUNC | exportMarkdown(graph, view, config) |
 | `FUNC-export-marker` | FUNC | Drift-Marker setzen |
 | `FUNC-export-marker-clear` | FUNC | Drift-Marker loeschen |
 | `FUNC-function-criticality` | FUNC | functionCriticality(graph) |

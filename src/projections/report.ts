@@ -37,6 +37,7 @@ import {
 import { countByStage, groupViolations, type ViolationGroup } from '@sigloch/graphcode-client';
 import { abgenommenIn } from '../kernel/measure/focus-set.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
+import type { ModeMachineCoverage } from '../kernel/mode-machines.js';
 import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
 import { stufenRang } from '../loop/generate-step-core.js';
 import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
@@ -185,6 +186,7 @@ export function bindReportTools(ctx: ToolPort) {
       /** CR-GC-1060: nur bei `scope: "all"`. */
       importCoverage?: ImportCoverage | null;
       callCoverage?: CallCoverage | null;
+      modeCoverage?: ModeMachineCoverage | null;
       /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
       umbau: UmbauHinweis | null;
     }
@@ -194,7 +196,7 @@ export function bindReportTools(ctx: ToolPort) {
       'The work list: what is broken, each finding with its `fixHint` and candidate targets. Take it ' +
       'to REPAIR. `scope` session (default): uids this session WROTE, `umfang` counts the rest; ' +
       'all: whole model, plus what the judgement could not see: `skipped` (not evaluated), ' +
-      '`notInGate` (not in the gate catalog), `importCoverage`, `callCoverage`. ' +
+      '`notInGate` (not in the gate catalog), `importCoverage`, `callCoverage`, `modeCoverage`. ' +
       '`total` counts only the evaluated rules; reading it without `skipped` treats a partial ' +
       'figure as a complete one. `graph_help({token:"rules_get_violations"})` explains the layers.',
     inputSchema: RulesGetViolationsInputSchema,
@@ -232,7 +234,7 @@ export function bindReportTools(ctx: ToolPort) {
         umfang,
         skipped: ev.skipped,
         notInGate: ev.notInGate,
-        ...(input.scope === 'all' ? { importCoverage: ev.importCoverage, callCoverage: ev.callCoverage } : {}),
+        ...(input.scope === 'all' ? { importCoverage: ev.importCoverage, callCoverage: ev.callCoverage, modeCoverage: ev.modeCoverage } : {}),
         // CR-GC-934: ueber das ganze Modell, nicht die Arbeitsmenge — ein Umbau-Zug ist nie lokal.
         umbau: gedaempft(harness, graphVersion(), hinweisAus(ev.findings)),
       };
@@ -271,6 +273,8 @@ export function bindReportTools(ctx: ToolPort) {
       importCoverage: ImportCoverage | null;
       /** CR-GC-846: die Reichweite von RC-12 — die Fluss-Paare je Grund, neben `importCoverage`. */
       callCoverage: CallCoverage | null;
+      /** CR-GC-1090: die Reichweite von MA-01..MA-04 — beurteilte Modus-Automaten und was nicht lesbar war. */
+      modeCoverage: ModeMachineCoverage | null;
       /** CR-GC-398/428: was NICHT ausgewertet wurde — jede nicht ausgewertete Regel als
        * `rule:<id>`, seit CR-GC-489 einschließlich der RC-Regeln beim Namen statt hinter
        * einem Quellen-Token. Leer = vollständig. Ohne dieses Feld ist
@@ -346,6 +350,7 @@ export function bindReportTools(ctx: ToolPort) {
         // FUNC-realRef 100/92/81 % in drei Repos, 0 % in moneyflow).
         importCoverage: ev.importCoverage,
         callCoverage: ev.callCoverage,
+        modeCoverage: ev.modeCoverage,
         catalogs: ruleCatalogs(harness),
         heldBackTraces: heldBackTraces(harness.getRepoRoot(), harness.getScope().systemId, harness.getGraph()),
         ...(input.verlauf

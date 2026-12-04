@@ -11764,6 +11764,19 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/mode-machines.test.ts": {
+      "hash": "820c3cfd54ebf67a",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/mutate-violations-leser.test.ts": {
       "hash": "8d8c2b46581578e6",
       "liest": [],

@@ -61,6 +61,7 @@ import {
 } from '@sigloch/contracts/se';
 import { conformanceEvaluation, toOntologyGraph, type ConformanceHarness } from './conformance.js';
 import type { CallCoverage, ImportCoverage } from '@sigloch/contracts/se';
+import type { ModeMachineCoverage } from './mode-machines.js';
 import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from './measure/readiness.js';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
@@ -124,6 +125,11 @@ export interface Evaluation {
    * `null` genau dann, wenn auch `importCoverage` `null` ist.
    */
   callCoverage: CallCoverage | null;
+  /**
+   * Die Reichweite von MA-01..MA-04 (CR-GC-1090): beurteilte Automaten, unlesbare Tabellen, Tabellen ohne
+   * SCHEMA, Verträge in Sprachen ohne Adapter. `null` genau dann, wenn auch `importCoverage` `null` ist.
+   */
+  modeCoverage: ModeMachineCoverage | null;
 }
 
 /**
@@ -249,6 +255,7 @@ export function evaluateAll(harness: EvaluationHarness): Evaluation {
   const repoRoot = harness.getRepoRoot();
   let importCoverage: ImportCoverage | null = null;
   let callCoverage: CallCoverage | null = null;
+  let modeCoverage: ModeMachineCoverage | null = null;
   let conformanceRan = false;
   if (repoRoot && existsSync(repoRoot)) {
     try {
@@ -256,6 +263,7 @@ export function evaluateAll(harness: EvaluationHarness): Evaluation {
       for (const v of conf.violations) findings.push({ ...v, source: 'conformance' });
       importCoverage = conf.importCoverage;
       callCoverage = conf.callCoverage;
+      modeCoverage = conf.modeCoverage;
       conformanceRan = true;
     } catch {
       // Extraktion gescheitert — `conformanceRan` bleibt false, die RC-Regeln stehen unten
@@ -303,7 +311,7 @@ export function evaluateAll(harness: EvaluationHarness): Evaluation {
   }
   const skipped: string[] = [...gap].sort().map((id) => `${SKIPPED_RULE_PREFIX}${id}`);
 
-  return { findings, skipped, notInGate, importCoverage, callCoverage };
+  return { findings, skipped, notInGate, importCoverage, callCoverage, modeCoverage };
 }
 
 // CR-GC-489: `scoreReadinessWithConformance` ist hier GELOESCHT. Sie hatte genau einen

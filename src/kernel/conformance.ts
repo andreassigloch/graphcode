@@ -34,6 +34,7 @@ import { join, relative } from 'node:path';
 import ts from 'typescript';
 import { SRC_EXTS, sourceLayout, resolveImport, type SourceLayout } from './source-roots.js';
 import { extractCallFacts } from './call-edges.js';
+import { extractModeMachines, type ModeMachineCoverage } from './mode-machines.js';
 import {
   readRealRef,
   readTestRefs,
@@ -216,6 +217,11 @@ function chainRoot(expr: ts.Expression): string | undefined {
  * never looked at.
  */
 export function extractCodeFacts(graph: CGraph, repoRoot: string): CodeFacts {
+  return collectFacts(graph, repoRoot).facts;
+}
+
+/** Facts und die Reichweite des Modus-Lieferanten aus EINEM Lauf (CR-GC-1090). */
+function collectFacts(graph: CGraph, repoRoot: string): { facts: CodeFacts; modeCoverage: ModeMachineCoverage } {
   const referenced = new Set<string>();
   for (const node of graph.nodes) {
     // CR-228: ONE realization binding for every type — a FUNC's code symbol, a
@@ -247,14 +253,17 @@ export function extractCodeFacts(graph: CGraph, repoRoot: string): CodeFacts {
       if (files[rel] === undefined) files[rel] = { exists: true, ...parseFileFacts(readFileSync(abs, 'utf8'), abs) };
     }
   }
-  return {
+  const modes = extractModeMachines(graph, repoRoot, Object.keys(files));
+  const facts: CodeFacts = {
     files,
     fileScope: scanned ? 'all' : 'referenced',
     importEdges: extractImportEdges(repoRoot, layout),
     declaredDependencies: extractDeclaredDependencies(repoRoot),
     crFiles: extractCrFiles(repoRoot),
     ...extractCallFacts(repoRoot),
+    modeMachines: modes.machines,
   };
+  return { facts, modeCoverage: modes.coverage };
 }
 
 // ---------------------------------------------------------------------------
@@ -477,6 +486,8 @@ export interface ConformanceEvaluation {
   importCoverage: ImportCoverage;
   /** Wie viele Fluss-Paare RC-12 beurteilen konnte, je Grund (CR-GC-846). Aus denselben facts. */
   callCoverage: CallCoverage;
+  /** Wie viele Modus-Automaten MA-01..MA-04 beurteilen konnten, und was nicht lesbar war (CR-GC-1090). */
+  modeCoverage: ModeMachineCoverage;
 }
 
 /**
@@ -486,7 +497,7 @@ export function conformanceEvaluation(
   harness: Pick<ConformanceHarness, 'getGraph' | 'getRepoRoot'>,
 ): ConformanceEvaluation {
   const graph = harness.getGraph();
-  const facts = extractCodeFacts(graph, harness.getRepoRoot());
+  const { facts, modeCoverage } = collectFacts(graph, harness.getRepoRoot());
   const onto = toOntologyGraph(graph);
   return {
     violations: evaluateConformanceRules(onto, facts).map((v) => ({
@@ -498,6 +509,7 @@ export function conformanceEvaluation(
     })),
     importCoverage: importCoverage(onto, facts),
     callCoverage: callCoverage(onto, facts),
+    modeCoverage,
   };
 }
 

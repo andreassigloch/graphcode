@@ -3332,11 +3332,11 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-graph-time-travel` (integration) · `TEST-path-containment` (integration) · satisfy ◀ `FUNC-export-marker-clear` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.4.3.5  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.4.3.5  `FUNC-export-markdown` — exportMarkdown(graph, view, config)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-render-document` · `FUNC-block-grounding`
 
-Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
+Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die Sichten lesen Einstellungen aus der Repo-Konfiguration (config), die FMEA-Sicht Schwelle und AP-Tabelle (CR-GC-1078). Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
 
 io ◀ `FLOW-cr-groups` · `FLOW-query-export` · `FLOW-render-view-request` · io ▶ `FLOW-cr-groups-request` · `FLOW-markdown-text` · allocate ▶ `MOD-projections`
 
@@ -4710,11 +4710,11 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integration) · satisfy ◀ `FUNC-agent-loop` · allocate ▶ `MOD-agent-surface`
 
-###### 3.3.1.5.6.4  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.5.6.4  `FUNC-export-markdown` — exportMarkdown(graph, view, config)
 
 > auch in: `FCHAIN-render-document` · `FCHAIN-snapshot-freshness` · `FUNC-block-grounding`
 
-Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
+Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die Sichten lesen Einstellungen aus der Repo-Konfiguration (config), die FMEA-Sicht Schwelle und AP-Tabelle (CR-GC-1078). Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
 
 io ◀ `FLOW-cr-groups` · `FLOW-query-export` · `FLOW-render-view-request` · io ▶ `FLOW-cr-groups-request` · `FLOW-markdown-text` · allocate ▶ `MOD-projections`
 
@@ -7594,11 +7594,11 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integration) · satisfy ◀ `FUNC-agent-loop` · allocate ▶ `MOD-agent-surface`
 
-###### 3.3.1.8.1.4  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.8.1.4  `FUNC-export-markdown` — exportMarkdown(graph, view, config)
 
 > auch in: `FCHAIN-render-document` · `FCHAIN-snapshot-freshness` · `FUNC-block-grounding`
 
-Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
+Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die Sichten lesen Einstellungen aus der Repo-Konfiguration (config), die FMEA-Sicht Schwelle und AP-Tabelle (CR-GC-1078). Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
 
 io ◀ `FLOW-cr-groups` · `FLOW-query-export` · `FLOW-render-view-request` · io ▶ `FLOW-cr-groups-request` · `FLOW-markdown-text` · allocate ▶ `MOD-projections`
 
@@ -8068,11 +8068,11 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-render-verb` (integration) · satisfy ◀ `FUNC-render-verb` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.3  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.8.4.3  `FUNC-export-markdown` — exportMarkdown(graph, view, config)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-snapshot-freshness` · `FUNC-block-grounding`
 
-Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
+Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die Sichten lesen Einstellungen aus der Repo-Konfiguration (config), die FMEA-Sicht Schwelle und AP-Tabelle (CR-GC-1078). Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
 
 io ◀ `FLOW-cr-groups` · `FLOW-query-export` · `FLOW-render-view-request` · io ▶ `FLOW-cr-groups-request` · `FLOW-markdown-text` · allocate ▶ `MOD-projections`
 
@@ -11636,11 +11636,11 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-vertragstest-generator` (integration) · satisfy ◀ `FUNC-erzeuge-vertragstests` · allocate ▶ `MOD-projections`
 
-###### 3.3.1.10.2.8  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.10.2.8  `FUNC-export-markdown` — exportMarkdown(graph, view, config)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-render-document` · `FCHAIN-snapshot-freshness`
 
-Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
+Rendert den Graphen je Sicht aus MARKDOWN_VIEWS (@sigloch/graphcode-client) deterministisch nach Markdown mit GENERATED-Header. Die Sichten lesen Einstellungen aus der Repo-Konfiguration (config), die FMEA-Sicht Schwelle und AP-Tabelle (CR-GC-1078). Die CR-Knoten zeigt changelog; cr-list ist seit CR-GC-761 gestrichen.
 
 io ◀ `FLOW-cr-groups` · `FLOW-query-export` · `FLOW-render-view-request` · io ▶ `FLOW-cr-groups-request` · `FLOW-markdown-text` · allocate ▶ `MOD-projections`
 
@@ -16068,7 +16068,7 @@ verify ▶ `REQ-init-legt-an` · `REQ-install-idempotent` · `REQ-post-harness-c
 
 Seedet den committeten SSOT-Graphen, laeuft checkCodeConformance gegen den realen src-Baum: 0 Violations (jeder Code-codeRef deklariert, jeder Prompt-codeRef existiert); ein falsches Symbol wird gefangen, also nicht vacuous. (CR-GC-206) Im Monorepo werden die Workspace-Pakete gescannt: ein Paketimport ueber Exports-Subpfad und Paketwurzel ergibt eine Kante auf die Quelldatei, und ein undokumentierter Paketimport feuert RC-05. (CR-GC-683)
 
-verify ▶ `REQ-graph-code-conformance` · testRefs: `tests/conformance.test.ts`
+verify ▶ `REQ-graph-code-conformance` · testRefs: `tests/conformance.test.ts`, `tests/mode-machines.test.ts`
 
 #### 3.4.25  `TEST-code-quality` — Code-Quality-Gate-Test
 

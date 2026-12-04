@@ -286,6 +286,7 @@
 | `CR-GC-109` | relation | `MS-4-mvp2` |
 | `CR-GC-109` | relation | `REQ-live-event-in-contracts` |
 | `CR-GC-109` | relation | `REQ-versioned-broadcast` |
+| `CR-GC-1090` | relation | `FUNC-check-code-conformance` |
 | `CR-GC-110` | relation | `MOD-projections` |
 | `CR-GC-110` | relation | `MS-4-mvp2` |
 | `CR-GC-110` | relation | `REQ-shared-views-no-fork` |

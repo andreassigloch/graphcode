@@ -51,6 +51,8 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'RC-Auflösung ansehen konnte. Ohne sie sieht 0 % Bindung aus wie 0 Verstöße.\n' +
       '• `callCoverage` — dasselbe für RC-12: wie viele Fluss-Paare gegen die Aufrufe im Code ' +
       'beurteilt wurden (`checked`) und warum der Rest nicht.\n' +
+      '• `modeCoverage` — dasselbe für MA-01..MA-04: wie viele Modus-Automaten beurteilt wurden ' +
+      '(`checked`), welche Tabellen nicht lesbar waren, welche kein SCHEMA bindet, welche Sprachen keinen Adapter haben.\n' +
       '• `umfang` (CR-GC-613) — was diese Sitzung angefasst hat; die SCORES bleiben global.\n' +
       '• `verlauf` (CR-GC-946, nur mit Eingabe `verlauf: N`) — die N jüngsten committeten Stände von ' +
       '`docs/graph/*.graph.json`, alt nach neu. Je Stand: `marks` (reached), `stages` (Plan eigene Stufe), ' +
@@ -167,7 +169,7 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       '• `notInGate` — Regeln, die der Gate-Katalog nicht führt (ND-*, RC-*). Sie können hier feuern, ' +
       'blockieren aber nie eine Mutation.\n' +
       '`importCoverage` nennt die Reichweite der RC-Auflösung, `callCoverage` die von RC-12 ' +
-      '(Fluss-Paare je Grund); bei `session` fehlen beide. Ein Ergebnis ohne `skipped` zu lesen ' +
+      '(Fluss-Paare je Grund), `modeCoverage` die von MA-01..MA-04; bei `session` fehlen alle drei. Ein Ergebnis ohne `skipped` zu lesen ' +
       'heißt, eine Zahl für vollständig zu halten, die es nicht ist.\n' +
       '`open` und `accepted` zählen die Befunde ohne und mit Abnahme (abnehmbare Regel, vom Träger abgenommen); ' +
       'ein abgenommener Befund trägt `accepted: true`, eine Gruppe `acceptedCount`.\n' +
