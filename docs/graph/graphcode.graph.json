@@ -709,7 +709,8 @@
       "id": "CR-GC-1088",
       "type": "CR",
       "name": "Import-Modus am Gate: Inhaltsfehler der Quelle blocken nicht",
-      "description": "docs/cr/open/CR-GC-1088-import-modus-am-gate-inhaltsfehler-der-q.md"
+      "description": "docs/cr/done/CR-GC-1088-import-modus-am-gate-inhaltsfehler-der-q.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-109",
@@ -43718,5 +43719,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1810
+  "graphVersion": 1811
 }
