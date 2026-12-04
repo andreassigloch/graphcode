@@ -1734,7 +1734,7 @@
       ]
     },
     "tests/config-nachziehen.test.ts": {
-      "hash": "3b83af89b596f46e",
+      "hash": "960731459ba9bce7",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -22157,7 +22157,7 @@
       ]
     },
     "tests/upgrade.test.ts": {
-      "hash": "a4077f513bfb22ef",
+      "hash": "c584854336b7a005",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -22251,6 +22251,7 @@
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
