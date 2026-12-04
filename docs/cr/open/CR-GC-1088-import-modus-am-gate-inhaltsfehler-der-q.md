@@ -58,6 +58,18 @@ Smoke-Test `import-sysml omg/SimpleVehicleModel.sysml --apply` in einem frischen
 angelegt, gleich im Snapshot. 383 Befunde des Imports, angenommen R-01 an 4 REQ, applied true. Ein zweiter Lauf legt
 nichts an.
 
+### Dateigrenze überschritten
+
+11 Dateien von Hand statt 10, dazu 4 erzeugte: package-lock.json, tests/typbindung/bindungen.ts und zwei Vertragstests.
+Ein grüner Schnitt war möglich: der Nachzug auf contracts 12.20.0 mit der Seite systemmodell-in-bildern (Regelkatalog
+54.3.0) als eigener CR. Ich habe ihn nicht gezogen. Das ist eine Abweichung ohne Ausnahmegrund nach FAQ
+cr-dateigrenze-ausnahme. Gemeldet an den Koordinator.
+
+### Beobachtung
+
+`npm run verify:model` lief zweimal ohne Meldung unvollständig: 445 von 457 und 444 von 456 Tests, eine Datei mit
+12 Tests fehlte, ohne FAIL-Zeile. Beide Wiederholungen liefen vollständig grün. Die Ursache ist nicht geklärt.
+
 ## Modell
 
 `REQ-import-red-mode` mit `TEST-import-red-mode`, erfüllt von `FUNC-import-sysml-verb`.
