@@ -38,6 +38,7 @@ import { scaffold, syncSkills } from './surface/scaffold.js';
 import { executeInit, formatInit } from './surface/init-verb.js';
 import { executeImportCode } from './surface/import-code-verb.js';
 import { executeRender, RenderToolMissingError } from './surface/render-verb.js';
+import { executeImportSysml, executeRenderSysml } from './surface/sysml-verbs.js';
 import { executeRewind, RewindError } from './surface/rewind.js';
 import { collectStatus, formatStatus, statusIsHealthy } from './surface/status.js';
 import { executeUpgrade, formatUpgrade, UpgradeError } from './surface/upgrade.js';
@@ -63,6 +64,15 @@ Usage:
                     --format docx. docx und pdf über pandoc, pdf mit weasyprint;
                     Vorlage für pdf: docs/vorlagen/srs.css im Repo. Fehlt ein
                     Programm: Installationsbefehl, Exit 2, keine Datei.
+  graphcode render sysml [--out <datei>]
+                    Das Modell als SysML-v2-Text (CR-GC-1084), Ziel
+                    docs/views/<name>.sysml. Nennt jedes nicht exportierte
+                    Element mit Grund. Schreibt nichts in den Graphen.
+  graphcode import-sysml <datei> [--apply]
+                    SysML-v2-Text einlesen (CR-GC-1084): legt nur an, was im
+                    Graphen fehlt, nie Reseed. Ohne --apply Trockenlauf durchs
+                    Gate; mit --apply schreiben und graph_export. Exit 1: Gate
+                    lehnt ab.
   graphcode vertragstest [SCHEMA-uid …] [--ziel <dir>]
                     Je SCHEMA mit Zod-realRef einen Vertragstest aus dem Schema
                     erzeugen (CR-GC-962), Ziel tests/vertrag. Ohne uids: jedes
@@ -172,6 +182,28 @@ async function main(): Promise<void> {
         throw err;
       }
     }
+    case 'import-sysml': {
+      // SysML-v2-Text einlesen (CR-GC-1084): nur Fehlendes, Trockenlauf ohne --apply. Report auf stderr.
+      const args = process.argv.slice(3);
+      const datei = args.find((a) => !a.startsWith('-'));
+      if (!datei) {
+        process.stderr.write(`graphcode import-sysml: die Datei ist Pflicht\n\n${USAGE}`);
+        process.exit(1);
+      }
+      try {
+        const summary = await executeImportSysml({ repoRoot: process.cwd(), datei, apply: args.includes('--apply') });
+        process.stderr.write(`graphcode import-sysml: ${JSON.stringify(summary, null, 2)}\n`);
+        process.exit(summary.gate !== null && !summary.gate.success ? 1 : 0);
+      } catch (err) {
+        if (err instanceof StoreOwnershipError) {
+          process.stderr.write(
+            `graphcode import-sysml: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
+          );
+          process.exit(1);
+        }
+        throw err;
+      }
+    }
     case 'render': {
       // Sicht als Datei (CR-GC-909): md, docx, pdf. Report auf stderr wie import-code.
       const args = process.argv.slice(3);
@@ -180,6 +212,22 @@ async function main(): Promise<void> {
         return i >= 0 ? args[i + 1] : undefined;
       };
       const view = args.find((a, i) => !a.startsWith('-') && !['--format', '--out'].includes(args[i - 1] ?? ''));
+      if (view === 'sysml') {
+        // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports.
+        try {
+          const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out') });
+          process.stderr.write(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`);
+          process.exit(0);
+        } catch (err) {
+          if (err instanceof StoreOwnershipError) {
+            process.stderr.write(
+              `graphcode render: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
+            );
+            process.exit(1);
+          }
+          throw err;
+        }
+      }
       const format = flag('--format');
       if (!view || !format) {
         process.stderr.write(`graphcode render: Sicht und --format sind Pflicht\n\n${USAGE}`);

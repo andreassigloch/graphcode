@@ -4,7 +4,7 @@
 
 # graphcode — Verification Cross-Reference Matrix (VCRM)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 316 REQ rows. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). REQ × TEST Coverage, 318 REQ rows. Deterministisch generiert.
 
 | REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |
 |---|---|---|---|
@@ -27,8 +27,8 @@
 | `REQ-auto-export-nach-zug` | ✓ | ✓ passed | `TEST-auto-export` |
 | `REQ-auto-persist-merge` | ✓ | ✓ passed | `TEST-merge` · `TEST-occ` |
 | `REQ-batch-seed-performance` | ✓ | ✓ passed | `TEST-batch-seed` |
-| `REQ-bau-nimmt-nichts-an` | ✓ | ✗ failed | `TEST-skill-bau` |
-| `REQ-bau-vertragstest-erzeugen` | ✓ | ✗ failed | `TEST-skill-bau` |
+| `REQ-bau-nimmt-nichts-an` | ✓ | ✓ passed | `TEST-skill-bau` |
+| `REQ-bau-vertragstest-erzeugen` | ✓ | ✓ passed | `TEST-skill-bau` |
 | `REQ-benchmark-harness` | ✓ | ⚠ nie gelaufen | `TEST-token-efficiency` |
 | `REQ-bericht-ist-kein-urteil` | ✓ | ✓ passed | `TEST-gate-urteilt-und-speichert` |
 | `REQ-boot-stempel-prozessstart` | ✓ | ✓ passed | `TEST-boot-stempel-prozess` |
@@ -118,6 +118,7 @@
 | `REQ-import-meldet-unbewiesene-req` | ✓ | ✓ passed | `TEST-import-invariant` |
 | `REQ-import-nur-ueber-mutate` | ✓ | ✓ passed | `TEST-bootstrap` |
 | `REQ-import-se-ontology` | ✓ | ✓ passed | `TEST-dashboard-ontology-sync` · `TEST-graph-authoring-guide` |
+| `REQ-import-sysml` | ✓ | ✓ passed | `TEST-import-sysml` |
 | `REQ-ingest-je-testref` | ✓ | ✓ passed | `TEST-testreport` |
 | `REQ-init-agent-host` | ✓ | ✓ passed | `TEST-init-verb` |
 | `REQ-init-legt-an` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-init-verb` |
@@ -196,6 +197,7 @@
 | `REQ-reduced-llm` | ✓ | ✓ passed | `TEST-reduced-llm` |
 | `REQ-remove-loescht-eigene-pfade` | ✓ | ✓ passed | `TEST-cli-scaffold` |
 | `REQ-render-document` | ✓ | ✓ passed | `TEST-render-verb` |
+| `REQ-render-sysml` | ✓ | ✓ passed | `TEST-render-sysml` |
 | `REQ-repo-install` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-distribution` · `TEST-init-verb` · `TEST-opencode-plugin` |
 | `REQ-repo-uninstall` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-opencode-plugin` |
 | `REQ-repo-update` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-upgrade` |
@@ -235,7 +237,7 @@
 | `REQ-schlupf-aus-ci` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-schlupf-ci-zeile` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-schlupf-gegen-auswahl` | ✓ | ✓ passed | `TEST-test-schlupf` |
-| `REQ-schreiben-nur-mit-lock` | ✓ | ⚠ 1/2 passed | `TEST-store-lock` · `TEST-store-zwei-schreiber` |
+| `REQ-schreiben-nur-mit-lock` | ✓ | ✓ passed | `TEST-store-lock` · `TEST-store-zwei-schreiber` |
 | `REQ-schritt-an-gate` | ✓ | ✓ passed | `TEST-generate-stufen` |
 | `REQ-se-help-erklaert-aus-graph-help` | ✓ | ✓ passed | `TEST-skill-se-help` |
 | `REQ-se-plan-nennt-gruppen` | ✓ | ✓ passed | `TEST-se-plan-groups` |
@@ -325,8 +327,8 @@
 | `REQ-zug-zeigt-kennzahlen-danach` | ✓ | ✓ passed | `TEST-zug-kennzahlen-danach` |
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
-Coverage: 316/316 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 275/316 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Coverage: 318/318 REQ mit verify-Kante (100%) · 0 offen (R-01).
+Belegt: 280/318 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 

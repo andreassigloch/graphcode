@@ -78,8 +78,10 @@ function ontologyJsonToGraph(raw: OntologyJson): Graph {
   const nodes: GraphNode[] = raw.elements.map((el) => elementToNode(el as Record<string, unknown>));
 
   const edges: GraphEdge[] = raw.traces.map((tr) => {
-    const attributes: Record<string, string> = {};
-    if (tr.weight !== undefined) attributes['weight'] = String(tr.weight);
+    // weight bleibt Zahl wie im Trace-Vertrag und in traceToEdge (src/kernel/harness-import.ts); seit
+    // graph-api-core 6.1.1 liest der Codec ihn als Zahl zurück (CR-GC-1084).
+    const attributes: Record<string, unknown> = {};
+    if (tr.weight !== undefined) attributes['weight'] = tr.weight;
     if (tr.created_at !== undefined) attributes['created_at'] = String(tr.created_at);
     return {
       sourceId: tr.source,

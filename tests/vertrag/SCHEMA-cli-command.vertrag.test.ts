@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { CliVerbSchema as S } from '../../src/surface/cli-args.js';
 
-const INHALT_HASH = '0169b7c6fea6918fd48c0ef6f50120e32c8189841516b212e9dbf1a97b8b5bd3';
+const INHALT_HASH = '119ae1410c6d5f983ae2ade07f7b41b25fc86253f1ebe8400900d790d2d96295';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -19,7 +19,7 @@ describe('Vertrag SCHEMA-cli-command', () => {
     expect(S.parse("mcp")).toEqual("mcp");
   });
   it("Werteliste unverändert", () => {
-    expect(Object.values(bei([])._zod.def.entries as Record<string, unknown>)).toEqual(["mcp","host","status","init","remove","import-code","render","rewind","upgrade","skills","vertragstest","typbindung","merge","reseed","audit-trail","audit-stats"]);
+    expect(Object.values(bei([])._zod.def.entries as Record<string, unknown>)).toEqual(["mcp","host","status","init","remove","import-code","import-sysml","render","rewind","upgrade","skills","vertragstest","typbindung","merge","reseed","audit-trail","audit-stats"]);
   });
   it("nimmt mcp an", () => {
     expect(S.parse("mcp")).toEqual("mcp");
@@ -38,6 +38,9 @@ describe('Vertrag SCHEMA-cli-command', () => {
   });
   it("nimmt import-code an", () => {
     expect(S.parse("import-code")).toEqual("import-code");
+  });
+  it("nimmt import-sysml an", () => {
+    expect(S.parse("import-sysml")).toEqual("import-sysml");
   });
   it("nimmt render an", () => {
     expect(S.parse("render")).toEqual("render");

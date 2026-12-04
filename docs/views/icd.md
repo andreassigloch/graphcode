@@ -4,7 +4,7 @@
 
 # graphcode — Interface Control Document
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 108 SCHEMA · 289 FLOW. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 112 SCHEMA · 306 FLOW. Deterministisch generiert.
 
 ## Schemas (Zod contracts)
 
@@ -54,6 +54,8 @@
 | `SCHEMA-impacted-tests` | src/kernel/measure/test-selection.ts#TestImpactResultSchema | n/a |
 | `SCHEMA-import-access` | src/kernel/harness-import.ts#ImportTargetSchema | n/a |
 | `SCHEMA-import-summary` | src/surface/import-code-verb.ts#ImportCodeSummarySchema | n/a |
+| `SCHEMA-import-sysml-optionen` | src/surface/sysml-verbs.ts#ImportSysmlOptionenSchema | n/a |
+| `SCHEMA-import-sysml-summary` | src/surface/sysml-verbs.ts#ImportSysmlSummarySchema | n/a |
 | `SCHEMA-init-report` | src/surface/init-verb.ts#InitReportSchema | n/a |
 | `SCHEMA-install-result` | src/surface/scaffold.ts#InstallResultSchema | n/a |
 | `SCHEMA-lauf-urteil` | src/projections/test-schlupf.ts#LaufUrteilSchema | n/a |
@@ -77,6 +79,8 @@
 | `SCHEMA-real-ref` | packages/contracts/src/se/ontology.ts#RealRefSchema | reviewed |
 | `SCHEMA-rejected-trace` | src/kernel/harness-import.ts#RejectedTraceSchema | n/a |
 | `SCHEMA-render-summary` | src/surface/render-verb.ts#RenderSummarySchema | n/a |
+| `SCHEMA-render-sysml-optionen` | src/surface/sysml-verbs.ts#RenderSysmlOptionenSchema | n/a |
+| `SCHEMA-render-sysml-summary` | src/surface/sysml-verbs.ts#RenderSysmlSummarySchema | n/a |
 | `SCHEMA-repo-pfad` | src/surface/repo-pfad-contract.ts#RepoPfadSchema | reviewed |
 | `SCHEMA-repo-status` | src/surface/status.ts#RepoStatusSchema | n/a |
 | `SCHEMA-reseed-input` | src/surface/write.ts#GraphReseedInputSchema | n/a |
@@ -164,6 +168,7 @@
 | `FLOW-auto-export-register` | `FUNC-serve-stdio` | `FUNC-auto-export` |
 | `FLOW-bind-request` | `FUNC-serve-stdio` | `FUNC-bind-tools` |
 | `FLOW-bind-request-import-code` | `FUNC-import-code-verb` | `FUNC-bind-tools` |
+| `FLOW-bind-request-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-read-tools` |
 | `FLOW-bind-request-proxy` | `FUNC-host-proxy` | `FUNC-bind-tools` |
 | `FLOW-branch-entries` | `FUNC-graph-merge-tool` | `FUNC-merge-nodes` |
 | `FLOW-branch-log` | `FUNC-agent-loop` | `FUNC-graph-merge-tool` |
@@ -219,6 +224,7 @@
 | `FLOW-export-flush` | `FUNC-session-shutdown` | `FUNC-auto-export` |
 | `FLOW-export-pending` | `FUNC-export-marker` | `ACTOR-auftraggeber` |
 | `FLOW-export-request-import-code` | `FUNC-import-code-verb` | `FUNC-graph-export-snapshot` |
+| `FLOW-export-request-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-graph-export-snapshot` |
 | `FLOW-export-write-slot` | `FUNC-graph-export-snapshot` | `FUNC-tool-context` |
 | `FLOW-fingerprint-request` | `FUNC-open-store` | `FUNC-schema-guard` |
 | `FLOW-formatE-artifact-agent` | `FUNC-agent-loop` | `FUNC-graph-mutate-tool` · `FUNC-host-proxy` |
@@ -244,8 +250,10 @@
 | `FLOW-harness-handle-host` | `FUNC-own-kuzu-host` | `FUNC-serve-sse` |
 | `FLOW-harness-request` | `FUNC-serve-stdio` | `FUNC-create-harness` |
 | `FLOW-harness-request-import-code` | `FUNC-import-code-verb` | `FUNC-create-harness` |
+| `FLOW-harness-request-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-create-harness` |
 | `FLOW-harness-request-own-kuzu` | `FUNC-own-kuzu-host` | `FUNC-create-harness` |
 | `FLOW-harness-request-render` | `FUNC-render-verb` | `FUNC-create-harness` |
+| `FLOW-harness-request-render-sysml` | `FUNC-render-sysml-verb` | `FUNC-create-harness` |
 | `FLOW-harness-request-rewind` | `FUNC-rewind` | `FUNC-create-harness` |
 | `FLOW-health-eval-request` | `FUNC-health-endpoint` | `FUNC-evaluate-rules` |
 | `FLOW-health-report` | `FUNC-health-endpoint` | `ACTOR-dashboard` |
@@ -261,6 +269,8 @@
 | `FLOW-impact-slice` | `FUNC-graph-impact` | `FUNC-read-tools` |
 | `FLOW-impacted-tests` | `FUNC-resolve-tests-from-code` | `FUNC-deduce-tests` · `FUNC-test-ingest` |
 | `FLOW-import-summary` | `FUNC-import-code-verb` | `FUNC-cli-dispatch` |
+| `FLOW-import-sysml-aufruf` | `FUNC-cli-dispatch` | `FUNC-import-sysml-verb` |
+| `FLOW-import-sysml-summary` | `FUNC-import-sysml-verb` | `ACTOR-auftraggeber` |
 | `FLOW-import-target` | `FUNC-graph-store` | `FUNC-reseed` |
 | `FLOW-imported-graph` | `FUNC-import` | `FUNC-graph-store` |
 | `FLOW-install-result-collect-status` | `FUNC-collect-status` | `FUNC-cli-dispatch` |
@@ -294,10 +304,12 @@
 | `FLOW-mutate-answer` | `FUNC-graph-mutate-tool` | `FUNC-agent-loop` |
 | `FLOW-mutate-answer-host-socket` | `FUNC-graph-mutate-tool` | `FUNC-host-socket` |
 | `FLOW-mutate-answer-import-code-verb` | `FUNC-graph-mutate-tool` | `FUNC-import-code-verb` |
+| `FLOW-mutate-answer-import-sysml-verb` | `FUNC-graph-mutate-tool` | `FUNC-import-sysml-verb` |
 | `FLOW-mutate-cmd-decode` | `FUNC-decode` | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-graph-suggest` | `FUNC-graph-suggest` | `FUNC-mutate` |
 | `FLOW-mutate-cmd-host-socket` | `FUNC-host-socket` | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-import-code-verb` | `FUNC-import-code-verb` | `FUNC-graph-mutate-tool` |
+| `FLOW-mutate-cmd-import-sysml-verb` | `FUNC-import-sysml-verb` | `FUNC-graph-mutate-tool` |
 | `FLOW-mutate-cmd-merge-nodes` | `FUNC-merge-nodes` | `FUNC-mutate` |
 | `FLOW-mutate-cmd-test-ingest` | `FUNC-test-ingest` | `FUNC-mutate` |
 | `FLOW-mutate-cmd-tool` | `FUNC-graph-mutate-tool` | `FUNC-mutate` |
@@ -317,6 +329,8 @@
 | `FLOW-readiness-report` | `FUNC-graph-readiness` | `FUNC-agent-loop` · `FUNC-code-urteil` · `FUNC-host-socket` |
 | `FLOW-readiness-request` | `FUNC-graph-readiness` | `FUNC-compute-readiness` |
 | `FLOW-render-file` | `FUNC-render-verb` | `ACTOR-auftraggeber` |
+| `FLOW-render-sysml-aufruf` | `FUNC-cli-dispatch` | `FUNC-render-sysml-verb` |
+| `FLOW-render-sysml-summary` | `FUNC-render-sysml-verb` | `ACTOR-auftraggeber` |
 | `FLOW-render-view-request` | `FUNC-render-verb` | `FUNC-export-markdown` |
 | `FLOW-reseed-answer` | `FUNC-graph-reseed-tool` | `FUNC-agent-loop` |
 | `FLOW-reseed-call` | `FUNC-agent-loop` | `FUNC-graph-reseed-tool` |
@@ -336,7 +350,9 @@
 | `FLOW-schlupf-zeile` | `FUNC-schlupf-aus-ci` | `ACTOR-auftraggeber` |
 | `FLOW-seed-request` | `FUNC-serve-stdio` | `FUNC-seed-from-json` |
 | `FLOW-seed-request-import-code` | `FUNC-import-code-verb` | `FUNC-seed-from-json` |
+| `FLOW-seed-request-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-seed-from-json` |
 | `FLOW-seed-request-render` | `FUNC-render-verb` | `FUNC-seed-from-json` |
+| `FLOW-seed-request-render-sysml` | `FUNC-render-sysml-verb` | `FUNC-seed-from-json` |
 | `FLOW-select-request` | `FUNC-resolve-tests-from-code` | `FUNC-select-tests` |
 | `FLOW-select-request-lane` | `FUNC-plan-code-lane` | `FUNC-select-tests` |
 | `FLOW-selected-tests` | `FUNC-select-tests` | `FUNC-plan-code-lane` · `FUNC-resolve-tests-from-code` |
@@ -360,13 +376,17 @@
 | `FLOW-store-build` | `FUNC-create-harness` | `FUNC-claim-store-lock` · `FUNC-graph-store` |
 | `FLOW-store-close` | `FUNC-serve-stdio` | `FUNC-graph-store` |
 | `FLOW-store-close-cli` | `FUNC-cli-dispatch` | `FUNC-graph-store` |
+| `FLOW-store-close-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-graph-store` |
 | `FLOW-store-close-render` | `FUNC-render-verb` | `FUNC-graph-store` |
+| `FLOW-store-close-render-sysml` | `FUNC-render-sysml-verb` | `FUNC-graph-store` |
 | `FLOW-store-close-rewind` | `FUNC-rewind` | `FUNC-graph-store` |
 | `FLOW-store-load` | `FUNC-graph-store` | `FUNC-open-store` |
 | `FLOW-store-open` | `FUNC-serve-stdio` | `FUNC-open-store` |
 | `FLOW-store-open-import-code` | `FUNC-import-code-verb` | `FUNC-open-store` |
+| `FLOW-store-open-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-open-store` |
 | `FLOW-store-open-own-kuzu` | `FUNC-own-kuzu-host` | `FUNC-open-store` |
 | `FLOW-store-open-render` | `FUNC-render-verb` | `FUNC-open-store` |
+| `FLOW-store-open-render-sysml` | `FUNC-render-sysml-verb` | `FUNC-open-store` |
 | `FLOW-store-open-rewind` | `FUNC-rewind` | `FUNC-open-store` |
 | `FLOW-store-ownership` | `FUNC-claim-store-lock` | `FUNC-open-store` |
 | `FLOW-store-query` | `FUNC-graph-store` | `FUNC-graph-expand` · `FUNC-graph-impact` · `FUNC-list-elements` · `FUNC-resolve-tests-from-code` |
@@ -384,6 +404,7 @@
 | `FLOW-test-selection` | `FUNC-deduce-tests` | `FUNC-agent-loop` |
 | `FLOW-tests-call` | `FUNC-agent-loop` | `FUNC-deduce-tests` |
 | `FLOW-tool-context` | `FUNC-tool-context` | `FUNC-bind-tools` |
+| `FLOW-tool-context-import-sysml` | `FUNC-import-sysml-verb` | `FUNC-tool-context` |
 | `FLOW-tool-registry` | `FUNC-bind-tools` | `FUNC-serve-stdio` |
 | `FLOW-tool-surface` | `FUNC-serve-stdio` | `FUNC-agent-loop` |
 | `FLOW-trajectory` | `FUNC-emit-trajectory` | `ACTOR-learning-engine` |

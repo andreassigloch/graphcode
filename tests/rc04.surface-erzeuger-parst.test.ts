@@ -44,7 +44,7 @@ describe('CR-GC-984: das Verb der CLI ist ein Schema', () => {
     for (const verb of CliVerbSchema.options) {
       expect(checkVerbArgs(verb, ['--help']), verb).toEqual({ kind: 'help' });
     }
-    expect(CliVerbSchema.options).toHaveLength(16); // + typbindung (CR-GC-1026), + merge, reseed, audit-trail, audit-stats (CR-GC-1058)
+    expect(CliVerbSchema.options).toHaveLength(17); // + typbindung (CR-GC-1026), + merge, reseed, audit-trail, audit-stats (CR-GC-1058), + import-sysml (CR-GC-1084)
   });
 
   it('weist `update` und ein unbekanntes Wort ab', () => {

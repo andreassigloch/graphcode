@@ -45,6 +45,7 @@ import { RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, execu
 import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
 import { SessionLifecycle as fn_FUNC_session_shutdown } from '../../src/surface/session-lifecycle.js';
 import { RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status } from '../../src/surface/status.js';
+import { RenderSysmlOptionenSchema as RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen, RenderSysmlSummarySchema as RenderSysmlSummarySchema_SCHEMA_render_sysml_summary, executeRenderSysml as fn_FUNC_render_sysml_verb } from '../../src/surface/sysml-verbs.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationSchema as RuleViolationSchema_SCHEMA_rule_violation } from '@sigloch/contracts/harness';
@@ -148,6 +149,7 @@ export const _FUNC_held_back_traces: (p1: z.infer<typeof OntologyGraph_SCHEMA_on
 // FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-code, FLOW-mutate-answer-import-code-verb, FLOW-mutate-cmd-import-code-verb
+// FUNC-import-sysml-verb: nicht prüfbar — Richtung offen: FLOW-export-request-import-sysml, FLOW-mutate-answer-import-sysml-verb, FLOW-mutate-cmd-import-sysml-verb
 // FUNC-init-verb — src/surface/init-verb.ts#executeInit
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_init_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
@@ -173,7 +175,9 @@ export const _FUNC_module_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_onto
 // FUNC-plan-code-lane — src/projections/test-selection-audit.ts#planCodeLane
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_plan_code_lane: (p1: z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) => (z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) | Promise<z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>> = fn_FUNC_plan_code_lane;
-// FUNC-read-tools: nicht prüfbar — mehrere Operationen: SCHEMA-context-input, SCHEMA-elements-input, SCHEMA-expand-input, SCHEMA-get-edges-input, SCHEMA-get-node-input, SCHEMA-impact-input, SCHEMA-tool-context
+// FUNC-read-tools: nicht prüfbar — mehrere Operationen: SCHEMA-context-input, SCHEMA-elements-input, SCHEMA-expand-input, SCHEMA-get-edges-input, SCHEMA-get-node-input, SCHEMA-harness-handle, SCHEMA-impact-input, SCHEMA-tool-context
+// FUNC-render-sysml-verb — src/surface/sysml-verbs.ts#executeRenderSysml
+export const _FUNC_render_sysml_verb: (p1: z.infer<typeof RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen>) => (z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>) | Promise<z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>> = fn_FUNC_render_sysml_verb;
 // FUNC-render-verb — src/surface/render-verb.ts#executeRender
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_render_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>) | Promise<z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>> = fn_FUNC_render_verb;

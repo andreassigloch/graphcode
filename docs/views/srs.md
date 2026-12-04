@@ -4,7 +4,7 @@
 
 # graphcode — System Requirements Specification · SRS-graphcode
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 316 REQ. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Gliederung nach ISO/IEC/IEEE 29148:2018 Kl. 9 (BRS, StRS, SyRS): compose=Hierarchie, io=Reihenfolge, REQ unter ihrem satisfy-Element. 318 REQ. Deterministisch generiert.
 
 ## 1  Business Requirements (BRS)
 
@@ -32,7 +32,7 @@
 
 Gibt Auftraege und nimmt Ergebnisse ab, ueber jeden Kanal: Prompt an die Ablaufsteuerung, CLI-Verb, MCP-Aufruf. Mensch oder Orchestrator, gleichwertig; das Gate unterscheidet sie nicht, es loggt nur den Autor. Nutzerklassen (ISO 29148 5.2.4): Entwickler/Repo-Owner, Systems Engineer auf der WAS-Ebene, Vibe Coder ohne eigenen Code, Orchestrator. Ein Auftrag aendert nie das Regelwerk, nach dem das Gate urteilt, das setzt ACTOR-regelhalter. (CR-GC-455, CR-GC-813, CR-GC-815)
 
-io ▶ `FLOW-auftrag` · `FLOW-cli-invocation` · `FLOW-cli-invocation-render` · `FLOW-session-end` · io ◀ `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-code-urteil` · `FLOW-commit-check-verdict` · `FLOW-ergebnis` · `FLOW-export-cleared` · `FLOW-export-pending` · `FLOW-graph-snapshot-file` · `FLOW-install-result-init` · `FLOW-lane-output` · `FLOW-lane-output-model` · `FLOW-markdown-docs` · `FLOW-render-file` · `FLOW-schlupf-ci-ausgabe` · `FLOW-schlupf-zeile` · `FLOW-store-rebuild-notice`
+io ▶ `FLOW-auftrag` · `FLOW-cli-invocation` · `FLOW-cli-invocation-render` · `FLOW-session-end` · io ◀ `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-code-urteil` · `FLOW-commit-check-verdict` · `FLOW-ergebnis` · `FLOW-export-cleared` · `FLOW-export-pending` · `FLOW-graph-snapshot-file` · `FLOW-import-sysml-summary` · `FLOW-install-result-init` · `FLOW-lane-output` · `FLOW-lane-output-model` · `FLOW-markdown-docs` · `FLOW-render-file` · `FLOW-render-sysml-summary` · `FLOW-schlupf-ci-ausgabe` · `FLOW-schlupf-zeile` · `FLOW-store-rebuild-notice`
 
 #### 2.1.2  `ACTOR-dashboard` — Browser-Dashboard
 
@@ -142,7 +142,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -166,7 +166,7 @@ Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-s
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -214,7 +214,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -238,7 +238,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -286,7 +286,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -318,7 +318,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -430,7 +430,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -468,7 +468,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -540,7 +540,7 @@ Verification ◀ `TEST-werkzeug-eingang-geparst` (integration) · satisfy ◀ `F
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -564,7 +564,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -612,7 +612,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -644,7 +644,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -788,7 +788,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -812,7 +812,7 @@ Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-s
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -852,7 +852,7 @@ Die Ablaufsteuerung ruft graph_generate; das Werkzeug laedt das Zielprofil und g
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -1032,7 +1032,7 @@ Ein Mensch ruft einen anleitenden Skill (se:help, se-test, se-test-ui) und bekom
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -1212,7 +1212,7 @@ Ein Mensch ruft einen lesenden Skill; der Skill zieht die Messung aus den Lesewe
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -1600,7 +1600,7 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -1636,7 +1636,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -2004,7 +2004,7 @@ Verification ◀ `TEST-zug-kennzahlen-danach` (integration) · satisfy ◀ `FUNC
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -2078,7 +2078,7 @@ Der Agent ruft graph_tests mit der Aenderungsmenge; das Werkzeug fragt harness.t
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -2452,7 +2452,7 @@ Verification ◀ `TEST-testref-kopf-bindung` · satisfy ◀ `FUNC-test-ingest` �
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -2524,7 +2524,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -2738,7 +2738,7 @@ Verification ◀ `TEST-testref-kopf-bindung` · satisfy ◀ `FUNC-test-ingest` �
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -2810,7 +2810,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -2898,7 +2898,7 @@ Verification ◀ `TEST-merge` (integration) · satisfy ◀ `FUNC-graph-merge-too
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -3010,7 +3010,7 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -3062,7 +3062,7 @@ Verification ◀ `TEST-reseed` (integration) · satisfy ◀ `FUNC-apply-reseed` 
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -3110,7 +3110,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -3190,7 +3190,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -3214,7 +3214,7 @@ Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-s
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -3246,7 +3246,7 @@ Verification ◀ `TEST-rewind` (integration) · satisfy ◀ `FUNC-rewind` · all
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -3282,7 +3282,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -3370,7 +3370,7 @@ Verification ◀ `TEST-doc-export` (conformance) · satisfy ◀ `FUNC-export-mar
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -3538,7 +3538,7 @@ Verification ◀ `TEST-auto-export` (integration) · satisfy ◀ `FUNC-auto-expo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -3638,7 +3638,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -3662,7 +3662,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -3710,7 +3710,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -3814,7 +3814,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Lese-Werkzeuge der MCP-Oberflaeche: nehmen die Anfrage des Agenten, rufen die Abfrage im Kern und formen die Antwort. graph_impact und graph_expand serialisieren die Scheibe hier zu Format-E (FormatECodec.serialize, read.ts:358 und 405); graph_impact haengt die Blackbox-Front und das Freshness-Banner an. Der Kern liefert nur Graph bzw. Scheibe. (CR-GC-505)
 
-io ◀ `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-bind-request-import-sysml` · `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
 
 ###### `REQ-post-agent-query` — Blast-Radius und Vertiefung
 
@@ -3982,7 +3982,7 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4042,7 +4042,7 @@ Der Agent fragt graph_impact, graph_expand oder graph_elements; das Werkzeug gib
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4074,7 +4074,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Die Lese-Werkzeuge der MCP-Oberflaeche: nehmen die Anfrage des Agenten, rufen die Abfrage im Kern und formen die Antwort. graph_impact und graph_expand serialisieren die Scheibe hier zu Format-E (FormatECodec.serialize, read.ts:358 und 405); graph_impact haengt die Blackbox-Front und das Freshness-Banner an. Der Kern liefert nur Graph bzw. Scheibe. (CR-GC-505)
 
-io ◀ `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-bind-request-import-sysml` · `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
 
 ###### `REQ-post-agent-query` — Blast-Radius und Vertiefung
 
@@ -4182,7 +4182,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -4206,7 +4206,7 @@ Verification ◀ `TEST-capture` (integration) · satisfy ◀ `FUNC-graph-mutate-
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -4358,7 +4358,7 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4434,7 +4434,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -4546,7 +4546,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4582,7 +4582,7 @@ Vertragstests aus dem Modell erzeugen: Aufruf, Satz aus dem Snapshot, Erzeugung 
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -4644,7 +4644,7 @@ Der Agent ruft graph_export; das Werkzeug liest den Graphen, schreibt docs/graph
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4676,7 +4676,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -4804,7 +4804,7 @@ Der Agent ruft graph_tests mit der Aenderungsmenge; das Werkzeug fragt harness.t
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -4946,7 +4946,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -5114,7 +5114,7 @@ Verification ◀ `TEST-readonly-bridge` (integration) · satisfy ◀ `FUNC-broad
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -5208,7 +5208,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -5232,7 +5232,7 @@ Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-s
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -5280,7 +5280,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -5304,7 +5304,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -5352,7 +5352,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -5384,7 +5384,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -5496,7 +5496,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -5532,7 +5532,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Lese-Werkzeuge der MCP-Oberflaeche: nehmen die Anfrage des Agenten, rufen die Abfrage im Kern und formen die Antwort. graph_impact und graph_expand serialisieren die Scheibe hier zu Format-E (FormatECodec.serialize, read.ts:358 und 405); graph_impact haengt die Blackbox-Front und das Freshness-Banner an. Der Kern liefert nur Graph bzw. Scheibe. (CR-GC-505)
 
-io ◀ `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-bind-request-import-sysml` · `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
 
 ###### `REQ-post-agent-query` — Blast-Radius und Vertiefung
 
@@ -5548,7 +5548,7 @@ Verification ◀ `TEST-impact-subgraph` (integration) · satisfy ◀ `FUNC-read-
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -5708,7 +5708,7 @@ Verification ◀ `TEST-umbau-ausloeser` (integration) · satisfy ◀ `FUNC-rules
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -6170,7 +6170,7 @@ Verification ◀ `TEST-testref-kopf-bindung` · satisfy ◀ `FUNC-test-ingest` �
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -6242,7 +6242,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -6310,7 +6310,7 @@ Der Auftraggeber ruft graphcode typbindung; das Verb laesst die Bindungen erzeug
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -6504,7 +6504,7 @@ Verification ◀ `TEST-testref-kopf-bindung` · satisfy ◀ `FUNC-test-ingest` �
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -6576,7 +6576,7 @@ Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -6632,7 +6632,7 @@ Das Dashboard fragt ueber host.sock graph_metrics, graph_readiness oder graph_ge
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -6916,7 +6916,7 @@ Das Dashboard fragt GET /health; die Bruecke laesst die Regeln einmal laufen und
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -7072,7 +7072,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -7112,7 +7112,7 @@ Verification ◀ `TEST-schema-migration` (integration) · satisfy ◀ `FUNC-sche
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -7160,7 +7160,7 @@ Verification ◀ `TEST-host-shim` (integration) · satisfy ◀ `FUNC-own-kuzu-ho
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -7214,7 +7214,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -7382,7 +7382,7 @@ Verification ◀ `TEST-readonly-bridge` (integration) · satisfy ◀ `FUNC-broad
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -7422,7 +7422,7 @@ Der Agent fragt audit_trail oder audit_stats; die Werkzeuge lesen das Operations
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -7528,7 +7528,7 @@ Der Agent ruft graph_export; das Werkzeug liest den Graphen, schreibt docs/graph
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -7560,7 +7560,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -7640,13 +7640,31 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-se-plan-groups` (unit) · satisfy ◀ `FUNC-cr-groups` · allocate ▶ `MOD-loop`
 
-###### 3.3.1.8.2  `FCHAIN-model-import` — Bestehenden Bestand einlesen
+###### 3.3.1.8.2  `FCHAIN-import-sysml` — SysML einlesen
+
+Einen SysML-v2-Text als Ergänzung in ein Modell einlesen, erst als Trockenlauf.
+
+###### 3.3.1.8.2.1  `FUNC-import-sysml-verb` — executeImportSysml
+
+Das Verb graphcode import-sysml: liest eine SysML-Datei, bildet sie mit importiereSysml aus @sigloch/sysml ab und schickt nur die fehlenden Knoten und Kanten durch graph_mutate, ohne --apply als Trockenlauf; mit --apply danach graph_export. (CR-GC-1084)
+
+io ◀ `FLOW-import-sysml-aufruf` · `FLOW-mutate-answer-import-sysml-verb` · io ▶ `FLOW-bind-request-import-sysml` · `FLOW-export-request-import-sysml` · `FLOW-harness-request-import-sysml` · `FLOW-import-sysml-summary` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-seed-request-import-sysml` · `FLOW-store-close-import-sysml` · `FLOW-store-open-import-sysml` · `FLOW-tool-context-import-sysml` · allocate ▶ `MOD-surface`
+
+###### `REQ-import-sysml` — SysML-Text in ein Modell einlesen
+
+Wenn der Auftraggeber graphcode import-sysml <datei> aufruft, dann nennt die Meldung die Befunde des Imports und das Urteil des Gates und die graphVersion bleibt gleich; mit --apply legt das Verb nur fehlende Knoten und Kanten an, ändert und löscht nichts, und der Import einer Datei aus render sysml desselben Graphen legt nichts an. (CR-GC-1084)
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-import-sysml` (integration) · satisfy ◀ `FUNC-import-sysml-verb` · allocate ▶ `MOD-surface`
+
+###### 3.3.1.8.3  `FCHAIN-model-import` — Bestehenden Bestand einlesen
 
 > auch in: `UC-consolidate-requirements` · `UC-intent-to-code`
 
 Ein Mensch oder der Agent ruft graphcode import-code; beide kommen durch denselben Einsprung (src/cli.ts main), der Agent ist Aufrufer, kein Glied. Das Verb legt einen eigenen Harness an, befuellt einen leeren Store, gibt den Format-E-Bestand an graph_mutate, exportiert und meldet die Zusammenfassung ueber die CLI. (CR-GC-874)
 
-###### 3.3.1.8.2.1  `FUNC-bind-tools` — bindToolsToHarness
+###### 3.3.1.8.3.1  `FUNC-bind-tools` — bindToolsToHarness
 
 > auch in: `FCHAIN-docked-session` · `FCHAIN-host-start` · `FCHAIN-skill-import-code` · `FUNC-block-ruestzeug`
 
@@ -7670,7 +7688,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-werkzeug-eingang-geparst` (integration) · satisfy ◀ `FUNC-bind-tools` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.2.2  `FUNC-claim-store-lock` — StoreLock
+###### 3.3.1.8.3.2  `FUNC-claim-store-lock` — StoreLock
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-session-end` · `FCHAIN-skill-import-code` · `FUNC-block-speicherwerk`
 
@@ -7702,13 +7720,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-store-lock` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.3  `FUNC-open-store` — GraphStore.open()
+###### 3.3.1.8.3.3  `FUNC-open-store` — GraphStore.open()
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FUNC-block-speicherwerk`
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -7726,13 +7744,13 @@ priority: must · status: open · kinds: functional · role: mitigation
 
 Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-store` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.4  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
+###### 3.3.1.8.3.4  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
 
 > auch in: `FCHAIN-contract-test-generation` · `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-recall` · `FCHAIN-render-document` · `FCHAIN-repo-lifecycle` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FCHAIN-typbindung` · `FUNC-block-bedienung`
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -7742,7 +7760,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-cli-args` (integration) · satisfy ◀ `FUNC-cli-dispatch` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.2.5  `FUNC-import-code-verb` — executeImportCode
+###### 3.3.1.8.3.5  `FUNC-import-code-verb` — executeImportCode
 
 > auch in: `FCHAIN-skill-import-code` · `FUNC-block-bedienung`
 
@@ -7774,13 +7792,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-import-code-verb` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.2.6  `FUNC-graph-export-snapshot` — graph_export(views?)
+###### 3.3.1.8.3.6  `FUNC-graph-export-snapshot` — graph_export(views?)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-session-end` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-speicherwerk`
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -7798,13 +7816,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUNC-graph-export-snapshot` · allocate ▶ `MOD-projections`
 
-###### 3.3.1.8.2.7  `FUNC-seed-from-json` — seedFromJsonFile(target, relPath)
+###### 3.3.1.8.3.7  `FUNC-seed-from-json` — seedFromJsonFile(target, relPath)
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-speicherwerk`
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -7822,7 +7840,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUNC-seed-from-json` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.8  `FUNC-import` — importOntologyGraph(target, ontology)
+###### 3.3.1.8.3.8  `FUNC-import` — importOntologyGraph(target, ontology)
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-gedaechtnis`
 
@@ -7846,13 +7864,13 @@ priority: must · status: done · kinds: functional
 
 Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-import` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.9  `FUNC-graph-store` — GraphStore
+###### 3.3.1.8.3.9  `FUNC-graph-store` — GraphStore
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-agent-query` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-dashboard-metrics` · `FCHAIN-doc-export` · `FCHAIN-docked-session` · `FCHAIN-generation-states` · `FCHAIN-health` · `FCHAIN-host-start` · `FCHAIN-impact-testing` · `FCHAIN-live-update` · `FCHAIN-merge-branches` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-session-end` · `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FCHAIN-skill-import-code` · `FCHAIN-skill-report` · `FCHAIN-snapshot-freshness` · `FCHAIN-snapshot-roundtrip` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest` · `FCHAIN-verify-lane` · `FUNC-block-speicherwerk`
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -7878,13 +7896,13 @@ priority: must · status: reviewed · kinds: functional
 
 Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.10  `FUNC-graph-mutate-tool` — graph_mutate (Werkzeug)
+###### 3.3.1.8.3.10  `FUNC-graph-mutate-tool` — graph_mutate (Werkzeug)
 
 > auch in: `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FUNC-block-bedienung`
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -7902,7 +7920,7 @@ priority: must · status: open · kinds: functional
 
 Verification ◀ `TEST-capture` (integration) · satisfy ◀ `FUNC-graph-mutate-tool` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.2.11  `FUNC-decode` — formatEToCommands(harness, text)
+###### 3.3.1.8.3.11  `FUNC-decode` — formatEToCommands(harness, text)
 
 > auch in: `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FUNC-block-gedaechtnis`
 
@@ -7934,7 +7952,7 @@ priority: must · status: open · kinds: functional
 
 Verification ◀ `TEST-roundtrip` (conformance) · satisfy ◀ `FUNC-decode` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.12  `FUNC-mutate` — mutate(commands)
+###### 3.3.1.8.3.12  `FUNC-mutate` — mutate(commands)
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-merge-branches` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest` · `FCHAIN-verify-lane` · `FUNC-block-gate`
 
@@ -7990,13 +8008,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (integration) · `TEST-occ` (integration) · `TEST-single-write-door` (integration) · satisfy ◀ `FUNC-mutate` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.2.13  `FUNC-create-harness` — createHarness
+###### 3.3.1.8.3.13  `FUNC-create-harness` — createHarness
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-recall` · `FCHAIN-skill-import-code` · `FUNC-block-speicherwerk`
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -8006,17 +8024,17 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-create-harness` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.3  `FCHAIN-render-document` — Sicht als Datei ausgeben
+###### 3.3.1.8.4  `FCHAIN-render-document` — Sicht als Datei ausgeben
 
 Der Auftraggeber ruft graphcode render mit Sicht und Format; der CLI-Einsprung gibt das Kommando an das Verb, das die Sicht von exportMarkdown rendern laesst und als Datei zurueckgibt. (CR-GC-909)
 
-###### 3.3.1.8.3.1  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
+###### 3.3.1.8.4.1  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
 
 > auch in: `FCHAIN-contract-test-generation` · `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-repo-lifecycle` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FCHAIN-typbindung` · `FUNC-block-bedienung`
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -8026,7 +8044,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-cli-args` (integration) · satisfy ◀ `FUNC-cli-dispatch` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.3.2  `FUNC-render-verb` — executeRender
+###### 3.3.1.8.4.2  `FUNC-render-verb` — executeRender
 
 > auch in: `FUNC-block-bedienung`
 
@@ -8042,7 +8060,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-render-verb` (integration) · satisfy ◀ `FUNC-render-verb` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.3.3  `FUNC-export-markdown` — exportMarkdown(graph, view)
+###### 3.3.1.8.4.3  `FUNC-export-markdown` — exportMarkdown(graph, view)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-snapshot-freshness` · `FUNC-block-grounding`
 
@@ -8074,13 +8092,31 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-doc-export` (conformance) · satisfy ◀ `FUNC-export-markdown` · allocate ▶ `MOD-projections`
 
-###### 3.3.1.8.4  `FCHAIN-skill-import-code` — Code per Skill einlesen
+###### 3.3.1.8.5  `FCHAIN-render-sysml` — SysML ausgeben
+
+Ein Modell als SysML-v2-Text ausgeben.
+
+###### 3.3.1.8.5.1  `FUNC-render-sysml-verb` — executeRenderSysml
+
+Das Verb graphcode render sysml: liest den Graphen, ruft exportiereSysml aus @sigloch/sysml und schreibt den Text nach docs/views/<name>.sysml; nicht exportierte Elemente gehen mit Grund in die Zusammenfassung. Schreibt nichts in den Graphen. (CR-GC-1084)
+
+io ◀ `FLOW-render-sysml-aufruf` · io ▶ `FLOW-harness-request-render-sysml` · `FLOW-render-sysml-summary` · `FLOW-seed-request-render-sysml` · `FLOW-store-close-render-sysml` · `FLOW-store-open-render-sysml` · allocate ▶ `MOD-surface`
+
+###### `REQ-render-sysml` — SysML-Text eines Modells ausgeben
+
+Wenn der Auftraggeber graphcode render sysml aufruft, dann liegt docs/views/<name>.sysml mit dem Text vor, den der SysML-Export aus dem Graphen liefert, und die Meldung nennt jedes nicht exportierte Element mit Grund; der Graph bleibt unverändert. (CR-GC-1084)
+
+priority: must · status: n/a · kinds: functional
+
+Verification ◀ `TEST-render-sysml` (integration) · satisfy ◀ `FUNC-render-sysml-verb` · allocate ▶ `MOD-surface`
+
+###### 3.3.1.8.6  `FCHAIN-skill-import-code` — Code per Skill einlesen
 
 > auch in: `UC-consolidate-requirements`
 
 Der Agent liest den Skill se:import-code und ruft danach das CLI-Verb import-code (FLOW-cli-invocation-import-code an FUNC-cli-dispatch). Ab dort läuft dieselbe Strecke wie bei FCHAIN-model-import: Harness anlegen, leeren Store befüllen, Format-E an graph_mutate, graph_export, Zusammenfassung an die CLI. Einsprung ist FUNC-agent-loop, nicht FUNC-cli-dispatch. (CR-GC-877)
 
-###### 3.3.1.8.4.1  `FUNC-agent-loop` — Agent-Ablaufsteuerung
+###### 3.3.1.8.6.1  `FUNC-agent-loop` — Agent-Ablaufsteuerung
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-agent-query` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-doc-export` · `FCHAIN-docked-session` · `FCHAIN-generation-states` · `FCHAIN-grammar-query` · `FCHAIN-impact-testing` · `FCHAIN-live-update` · `FCHAIN-loop-closure` · `FCHAIN-merge-branches` · `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FCHAIN-skill-report` · `FCHAIN-snapshot-freshness` · `FCHAIN-snapshot-roundtrip` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest`
 
@@ -8096,13 +8132,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integration) · satisfy ◀ `FUNC-agent-loop` · allocate ▶ `MOD-agent-surface`
 
-###### 3.3.1.8.4.2  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
+###### 3.3.1.8.6.2  `FUNC-cli-dispatch` — graphcode CLI-Dispatch
 
 > auch in: `FCHAIN-contract-test-generation` · `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-render-document` · `FCHAIN-repo-lifecycle` · `FCHAIN-schema-migration` · `FCHAIN-typbindung` · `FUNC-block-bedienung`
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -8112,7 +8148,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-cli-args` (integration) · satisfy ◀ `FUNC-cli-dispatch` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.3  `FUNC-import-code-verb` — executeImportCode
+###### 3.3.1.8.6.3  `FUNC-import-code-verb` — executeImportCode
 
 > auch in: `FCHAIN-model-import` · `FUNC-block-bedienung`
 
@@ -8144,7 +8180,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-import-code-verb` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.4  `FUNC-bind-tools` — bindToolsToHarness
+###### 3.3.1.8.6.4  `FUNC-bind-tools` — bindToolsToHarness
 
 > auch in: `FCHAIN-docked-session` · `FCHAIN-host-start` · `FCHAIN-model-import` · `FUNC-block-ruestzeug`
 
@@ -8168,13 +8204,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-werkzeug-eingang-geparst` (integration) · satisfy ◀ `FUNC-bind-tools` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.5  `FUNC-graph-export-snapshot` — graph_export(views?)
+###### 3.3.1.8.6.5  `FUNC-graph-export-snapshot` — graph_export(views?)
 
 > auch in: `FCHAIN-doc-export` · `FCHAIN-model-import` · `FCHAIN-session-end` · `FCHAIN-snapshot-freshness` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-speicherwerk`
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -8192,13 +8228,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUNC-graph-export-snapshot` · allocate ▶ `MOD-projections`
 
-###### 3.3.1.8.4.6  `FUNC-seed-from-json` — seedFromJsonFile(target, relPath)
+###### 3.3.1.8.6.6  `FUNC-seed-from-json` — seedFromJsonFile(target, relPath)
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-speicherwerk`
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -8216,7 +8252,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUNC-seed-from-json` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.7  `FUNC-import` — importOntologyGraph(target, ontology)
+###### 3.3.1.8.6.7  `FUNC-import` — importOntologyGraph(target, ontology)
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-snapshot-roundtrip` · `FUNC-block-gedaechtnis`
 
@@ -8240,13 +8276,13 @@ priority: must · status: done · kinds: functional
 
 Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-import` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.8  `FUNC-graph-store` — GraphStore
+###### 3.3.1.8.6.8  `FUNC-graph-store` — GraphStore
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-agent-query` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-dashboard-metrics` · `FCHAIN-doc-export` · `FCHAIN-docked-session` · `FCHAIN-generation-states` · `FCHAIN-health` · `FCHAIN-host-start` · `FCHAIN-impact-testing` · `FCHAIN-live-update` · `FCHAIN-merge-branches` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-session-end` · `FCHAIN-skill-authoring` · `FCHAIN-skill-help` · `FCHAIN-skill-report` · `FCHAIN-snapshot-freshness` · `FCHAIN-snapshot-roundtrip` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest` · `FCHAIN-verify-lane` · `FUNC-block-speicherwerk`
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -8272,13 +8308,13 @@ priority: must · status: reviewed · kinds: functional
 
 Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-graph-store` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.9  `FUNC-graph-mutate-tool` — graph_mutate (Werkzeug)
+###### 3.3.1.8.6.9  `FUNC-graph-mutate-tool` — graph_mutate (Werkzeug)
 
 > auch in: `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FUNC-block-bedienung`
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -8296,7 +8332,7 @@ priority: must · status: open · kinds: functional
 
 Verification ◀ `TEST-capture` (integration) · satisfy ◀ `FUNC-graph-mutate-tool` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.10  `FUNC-decode` — formatEToCommands(harness, text)
+###### 3.3.1.8.6.10  `FUNC-decode` — formatEToCommands(harness, text)
 
 > auch in: `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FUNC-block-gedaechtnis`
 
@@ -8328,7 +8364,7 @@ priority: must · status: open · kinds: functional
 
 Verification ◀ `TEST-roundtrip` (conformance) · satisfy ◀ `FUNC-decode` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.11  `FUNC-mutate` — mutate(commands)
+###### 3.3.1.8.6.11  `FUNC-mutate` — mutate(commands)
 
 > auch in: `FCHAIN-advisory-roundtrip` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-merge-branches` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest` · `FCHAIN-verify-lane` · `FUNC-block-gate`
 
@@ -8384,7 +8420,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-host-shim` (integration) · `TEST-mutate-input-formate` (integration) · `TEST-occ` (integration) · `TEST-single-write-door` (integration) · satisfy ◀ `FUNC-mutate` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.12  `FUNC-claim-store-lock` — StoreLock
+###### 3.3.1.8.6.12  `FUNC-claim-store-lock` — StoreLock
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-session-end` · `FUNC-block-speicherwerk`
 
@@ -8416,13 +8452,13 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-store-lock` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.13  `FUNC-open-store` — GraphStore.open()
+###### 3.3.1.8.6.13  `FUNC-open-store` — GraphStore.open()
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FUNC-block-speicherwerk`
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -8440,13 +8476,13 @@ priority: must · status: open · kinds: functional · role: mitigation
 
 Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-store` · allocate ▶ `MOD-kernel`
 
-###### 3.3.1.8.4.14  `FUNC-create-harness` — createHarness
+###### 3.3.1.8.6.14  `FUNC-create-harness` — createHarness
 
 > auch in: `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FUNC-block-speicherwerk`
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -8456,7 +8492,7 @@ priority: must · status: n/a · kinds: functional
 
 Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-create-harness` · allocate ▶ `MOD-surface`
 
-###### 3.3.1.8.4.15  `FUNC-import-code` — Skill se:import-code
+###### 3.3.1.8.6.15  `FUNC-import-code` — Skill se:import-code
 
 > auch in: `FUNC-block-autorieren`
 
@@ -8502,7 +8538,7 @@ Verification ◀ `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` (integrat
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -8662,7 +8698,7 @@ Verification ◀ `TEST-mutate-gate` (integration) · `TEST-nd-similarity` (unit)
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -8770,7 +8806,7 @@ Der MCP-Client startet graphcode mcp; serveStdio legt den Harness an (Konfigurat
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -8866,7 +8902,7 @@ Verification ◀ `TEST-werkzeug-eingang-geparst` (integration) · satisfy ◀ `F
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -8938,7 +8974,7 @@ Verification ◀ `TEST-gve-supervision` (integration) · satisfy ◀ `FUNC-gve-s
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -8986,7 +9022,7 @@ Verification ◀ `TEST-host-shim` (integration) · satisfy ◀ `FUNC-own-kuzu-ho
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -9074,7 +9110,7 @@ Verification ◀ `TEST-reseed` (integration) · satisfy ◀ `FUNC-apply-reseed` 
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -9122,7 +9158,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -9182,7 +9218,7 @@ Der Entwickler richtet das Repo an der Kommandozeile ein, fragt den Stand ab und
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -9374,7 +9410,7 @@ Beim Hoststart vergleicht GraphStore.open den Fingerabdruck des laufenden Meta-M
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -9414,7 +9450,7 @@ Verification ◀ `TEST-mcp-stdio-server` (integration) · satisfy ◀ `FUNC-serv
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -9462,7 +9498,7 @@ Verification ◀ `TEST-import-code-verb` (integration) · satisfy ◀ `FUNC-impo
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -9526,7 +9562,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -9586,7 +9622,7 @@ Schliesst der stdio-Client oder kommt ein Signal oder geht der Lock verloren, ra
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -9618,7 +9654,7 @@ Verification ◀ `TEST-single-measurement-path` (unit) · satisfy ◀ `FUNC-grap
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -9824,7 +9860,7 @@ Verification ◀ `TEST-lane-reports-change` (integration) · satisfy ◀ `FUNC-a
 
 Der Einsprung des bin: liest Verb und Optionen, waehlt den Handler und setzt den Exit-Code. Selbst nicht exportiert, weil ihn kein Modul ruft, sondern der Prozessstart.
 
-io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render` · `FLOW-host-ready` · `FLOW-import-summary` · `FLOW-install-result-collect-status` · `FLOW-install-result-harness-cli` · `FLOW-install-result-upgrade` · `FLOW-rewind-summary` · `FLOW-skill-sync-result-sync-skills` · `FLOW-typbindung-bericht` · io ▶ `FLOW-cli-command` · `FLOW-cli-output-import-code` · `FLOW-cli-output-remove` · `FLOW-cli-output-rewind` · `FLOW-cli-output-skills-sync` · `FLOW-cli-output-status` · `FLOW-cli-output-typbindung` · `FLOW-cli-output-upgrade` · `FLOW-cli-output-vertragstest` · `FLOW-import-sysml-aufruf` · `FLOW-render-sysml-aufruf` · `FLOW-store-close-cli` · `FLOW-typbindung-aufruf` · allocate ▶ `MOD-surface`
 
 ###### `REQ-cli-hilfe-fuehrt-nicht-aus` — Hilfe und Tippfehler führen nichts aus
 
@@ -9888,7 +9924,7 @@ Verification ◀ `TEST-merge` (integration) · satisfy ◀ `FUNC-graph-merge-too
 
 Die Werkzeugschicht des einen Schreibwegs: nimmt Format-E von der Ablaufsteuerung, von einer angedockten Sitzung ueber den Host-Socket und von import-code, schreibt Audit und Trajectory und gibt den Text an formatEToCommands.
 
-io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-formatE-artifact-agent` · `FLOW-gate-verdict` · `FLOW-graph-state` · `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-rule-findings` · `FLOW-steering-delta` · `FLOW-steering-snapshot` · `FLOW-vorschlag` · `FLOW-zug-bericht` · `FLOW-zug-bericht-fehlt` · `FLOW-zug-staende` · io ▶ `FLOW-audit-entry` · `FLOW-channel-gate-verdict` · `FLOW-channel-steer-advisory` · `FLOW-formatE-tool` · `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-mutate-cmd-tool` · `FLOW-snapshot-request-mutate` · `FLOW-steering-pair` · `FLOW-zug-anfrage` · allocate ▶ `MOD-surface`
 
 ###### `REQ-import-nur-ueber-mutate` — Import nur ueber graph_mutate
 
@@ -10436,7 +10472,7 @@ Verification ◀ `TEST-schema-migration` (integration) · satisfy ◀ `FUNC-sche
 
 Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)
 
-io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-audit-entry` · `FLOW-audit-entry-merge` · `FLOW-audit-entry-test-ingest` · `FLOW-context-request` · `FLOW-export-write-slot` · `FLOW-tool-context-import-sysml` · `FLOW-write-slot` · io ▶ `FLOW-audit-record` · `FLOW-tool-context` · `FLOW-trajectory-entry` · `FLOW-work-set` · allocate ▶ `MOD-surface`
 
 ###### `REQ-audit-eintrag-code-stand` — Audit-Eintrag trägt den Code-Stand
 
@@ -10664,7 +10700,7 @@ Verification ◀ `TEST-list-elements-filter` (integration) · satisfy ◀ `FUNC-
 
 Die Lese-Werkzeuge der MCP-Oberflaeche: nehmen die Anfrage des Agenten, rufen die Abfrage im Kern und formen die Antwort. graph_impact und graph_expand serialisieren die Scheibe hier zu Format-E (FormatECodec.serialize, read.ts:358 und 405); graph_impact haengt die Blackbox-Front und das Freshness-Banner an. Der Kern liefert nur Graph bzw. Scheibe. (CR-GC-505)
 
-io ◀ `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-bind-request-import-sysml` · `FLOW-context-call` · `FLOW-element-slice` · `FLOW-elements-call` · `FLOW-expand-call` · `FLOW-expand-subgraph` · `FLOW-get-edges-call` · `FLOW-get-node-call` · `FLOW-graph-state` · `FLOW-impact-call` · `FLOW-impact-slice` · `FLOW-read-bind` · io ▶ `FLOW-formatE-artifact-read-tools` · `FLOW-get-node-answer` · `FLOW-read-request` · allocate ▶ `MOD-surface`
 
 ###### `REQ-post-agent-query` — Blast-Radius und Vertiefung
 
@@ -11406,7 +11442,7 @@ Verification ◀ `TEST-store-lock` (integration) · satisfy ◀ `FUNC-claim-stor
 
 Die Fabrik der oeffentlichen Programmierschnittstelle: baut den Harness mit Store, Regeln und Hooks und gibt genau einen Besitzer des Stores zurueck.
 
-io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
+io ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind` · io ▶ `FLOW-config-request` · `FLOW-harness-handle` · `FLOW-store-build` · `FLOW-update-hook` · allocate ▶ `MOD-surface`
 
 ###### `REQ-harness-factory-returns-one-owner` — Fabrik liefert genau einen Besitzer
 
@@ -11454,7 +11490,7 @@ Verification ◀ `TEST-graph-time-travel` (integration) · `TEST-path-containmen
 
 Materialisiert den kanonischen, deterministischen Graph-Snapshot docs/graph/<system>.graph.json plus die Markdown-Views und loescht den Drift-Marker EXPORT_PENDING. Der einzige Sync-Pfad Graph zu committeten Docs; verweigert das Clobbern (leerer Graph, fremder Drop) und nennt dabei fehlende Elemente und Kanten, bei am Seed zurueckgehaltenen Kanten auch den Reparaturweg delete-edge. (CR-GC-113, CR-GC-217, CR-GC-532)
 
-io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
+io ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-graph-state` · `FLOW-held-back-traces` · `FLOW-markdown-text` · `FLOW-query-request-auto-export` · io ▶ `FLOW-export-answer` · `FLOW-export-write-slot` · `FLOW-graph-snapshot-file` · `FLOW-held-back-request` · `FLOW-markdown-docs` · `FLOW-marker-clear` · `FLOW-query-export` · allocate ▶ `MOD-projections`
 
 ###### `REQ-export-no-clobber` — Export refuse-to-clobber
 
@@ -11478,7 +11514,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Der eine Besitzer des Graph-Zustands: oeffnet den Store (Lock, Schema-Guard), laedt, uebernimmt angenommene Deltas und importierte Graphen, leert fuer den Reseed, schliesst. Arbeitskopie und Kuzu-Store werden nur hier geschrieben. (CR-GC-503)
 
-io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-delta` · `FLOW-imported-graph` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · io ▶ `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-import-target` · `FLOW-lock-release-close` · `FLOW-store-load` · `FLOW-store-query` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-schreiben-nur-mit-lock` — Schreiben nur mit gehaltenem Store-Lock
 
@@ -11526,7 +11562,7 @@ Verification ◀ `TEST-import-rejected-traces` (integration) · satisfy ◀ `FUN
 
 Oeffnet den Store: nimmt den Store-Lock, vergleicht den Schema-Fingerabdruck mit dem Marker, wirft bei Abweichung den Store weg und baut ihn aus der committeten SSOT neu auf (applyReseed, mit Meldung). Scheitert das Oeffnen einer vorhandenen Store-Datei, schliesst es das Handle und baut ebenso neu auf, wenn der Snapshot existiert (CR-GC-796). Laedt den Graphen in die Arbeitskopie. Laeuft in harness.initialize. Beleg: src/kernel/graph-store.ts, GraphStore.open.
 
-io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-schema-fingerprint` · `FLOW-store-load` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-store-ownership` · io ▶ `FLOW-fingerprint-request` · `FLOW-lock-request` · `FLOW-reseed-order-open` · `FLOW-store-rebuild-notice` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-store-folgt-fingerabdruck` — Store folgt Fingerabdruck
 
@@ -11550,7 +11586,7 @@ Verification ◀ `TEST-store-recovery` (integration) · satisfy ◀ `FUNC-open-s
 
 Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)
 
-io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
+io ◀ `FLOW-graph-snapshot-file` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml` · io ▶ `FLOW-ontology-json` · allocate ▶ `MOD-kernel`
 
 ###### `REQ-held-back-edge-does-not-abort-load` — Musterfremde Kante bricht das Laden nicht ab
 
@@ -13134,1489 +13170,1591 @@ Der Harness, an den executeImportCode die Werkzeuge bindet, um graph_mutate aufz
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.42  `FLOW-bind-request-proxy` — Werkzeuge binden (Stellvertreter)
+###### 3.3.4.1.42  `FLOW-bind-request-import-sysml` — Werkzeuge binden (import-sysml)
+
+Der Harness, an den import-sysml ueber bindToolsWithContext die Lesewerkzeuge bindet. Beleg: src/surface/sysml-verbs.ts, executeImportSysml. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.43  `FLOW-bind-request-proxy` — Werkzeuge binden (Stellvertreter)
 
 Ein ungebundener Harness, an den buildProxyRegistry die Werkzeuge bindet; die Werkzeugliste ist die Vorlage der Stellvertreter. Beleg: src/surface/host-shim.ts. (CR-GC-849)
 
 io ◀ `FUNC-host-proxy` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.43  `FLOW-branch-entries` — Branch-Chargen
+###### 3.3.4.1.44  `FLOW-branch-entries` — Branch-Chargen
 
 Die Chargen des Branch-Logs ab dem Fork-Punkt, die graph_merge aus der Datei liest und an replayBranchLog gibt. Beleg: src/surface/write.ts, graph_merge.
 
 io ◀ `FUNC-graph-merge-tool` · io ▶ `FUNC-merge-nodes` · schema ▶ `SCHEMA-audit-record`
 
-###### 3.3.4.1.44  `FLOW-branch-log` — Branch-Log
+###### 3.3.4.1.45  `FLOW-branch-log` — Branch-Log
 
 Der Pfad zum Kommando-Log eines Branch-Worktrees und der Fork-Punkt, die die Ablaufsteuerung graph_merge uebergibt.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-merge-tool` · schema ▶ `SCHEMA-audit-record`
 
-###### 3.3.4.1.45  `FLOW-broadcast-hook` — Verteiler anmelden
+###### 3.3.4.1.46  `FLOW-broadcast-hook` — Verteiler anmelden
 
 Der Rueckruf, mit dem der stdio-Host den Verteiler an den Update-Hook haengt (onUpdateEvent ruft broadcast). Er laeuft erst bei einem Ereignis. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-broadcast-diff` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.46  `FLOW-broadcast-hook-sse` — Verteiler anmelden (HTTP-Host)
+###### 3.3.4.1.47  `FLOW-broadcast-hook-sse` — Verteiler anmelden (HTTP-Host)
 
 Der Rueckruf, mit dem der HTTP-Host seinen Verteiler an den Update-Hook haengt (onUpdateEvent ruft broadcast). Er laeuft erst bei einem Ereignis. Beleg: src/surface/host.ts, start. (CR-GC-849)
 
 io ◀ `FUNC-serve-sse` · io ▶ `FUNC-broadcast-diff` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.47  `FLOW-chain-metrics` — Kennzahlen je Wirkkette
+###### 3.3.4.1.48  `FLOW-chain-metrics` — Kennzahlen je Wirkkette
 
 Kennzahlen je Wirkkette und die Bewertbarkeitsquote, von der Rechnung in contracts an graph_metrics, das sie in seine Antwort FLOW-metrics-answer legt. EIGENER Fluss: die Grundgesamtheit ist die FCHAIN, nicht MOD und nicht FUNC. In derselben Antwort reisen seit CR-GC-787 zwei weitere Bloecke: riskCarriers, immer, mit den Traegern je Risiko und den Risiken je Traeger, und scope, nur auf Anfrage, der Betrachtungsumfang der genannten Funktionen oder Ketten. (CR-GC-817)
 
 io ◀ `FUNC-chain-metrics` · io ▶ `FUNC-graph-metrics` · schema ▶ `SCHEMA-chain-metrics`
 
-###### 3.3.4.1.48  `FLOW-channel-gate-verdict` — Kanal: Gate-Verdict
+###### 3.3.4.1.49  `FLOW-channel-gate-verdict` — Kanal: Gate-Verdict
 
 Rang 1, antwort — die gefaltete Befundliste des Gates (CR-GC-570) an den Host, als Teil der Antwort von graph_mutate: was den Batch verhindert hat oder als Warnung mitgeht. Auf der Probe vor dem Anwenden, auf der Anwendung danach.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.49  `FLOW-channel-grammar` — Kanten-Grammatik an den Agenten
+###### 3.3.4.1.50  `FLOW-channel-grammar` — Kanten-Grammatik an den Agenten
 
 Die Kanten-Grammatik eines Elementtyps als Antwort von graph_authoring_guide an den Agenten: was legal ist, mit Pflicht-Attributen und einem Beispiel.
 
 io ◀ `FUNC-authoring-guide` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.50  `FLOW-channel-guardrails` — Kanal: GRAPHCODE.md
+###### 3.3.4.1.51  `FLOW-channel-guardrails` — Kanal: GRAPHCODE.md
 
 Rang 5, prompt — die vom Scaffold geschriebene Anleitung an den Agenten: Graph statt grep, Schreibregeln, Skills, offene Punkte als Annahme (CR-GC-592). Einmal am Laufanfang gelesen (5/5 Laeufe), danach nur noch im Kontext.
 
 io ◀ `FUNC-harness-cli` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.51  `FLOW-channel-handoff` — Kanal: Freigabe
+###### 3.3.4.1.52  `FLOW-channel-handoff` — Kanal: Freigabe
 
 Rang 2, prompt — done im GenerationStep: die Zustandsmaschine hat nichts mehr zu sagen, weiter mit graph_suggest. In 0 von 9 Claude-Code-Laeufen erreicht (ITEM-2026-433); die Bedingung wird in Phase 2 zur Invariante done = kein Fokus.
 
 io ◀ `FUNC-graph-generate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.52  `FLOW-channel-next-step` — Kanal: Vorschlag an den Nutzer
+###### 3.3.4.1.53  `FLOW-channel-next-step` — Kanal: Vorschlag an den Nutzer
 
 Rang 6, antwort — der Vorschlag an den NUTZER an der angewandten Mutation (CR-GC-729): ein Satz in seiner Sprache, gewaehlt wie der naechste GenerationStep, ohne Fix-Anleitung, Werkzeugaufrufe und Abnahme-Angebot; ein Client-Plugin legt ihn ins Eingabefeld. Vorher (CR-GC-588) der Imperativ der naechsten Runde — der Client las ihn als Auftrag. Der Auftrag an den Agenten kommt nur von graph_generate.
 
 io ◀ `FUNC-graph-generate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.53  `FLOW-channel-skill-reference` — Kanal: Skill-Verweis
+###### 3.3.4.1.54  `FLOW-channel-skill-reference` — Kanal: Skill-Verweis
 
 Rang 5, prompt — der Name der Autorier-Anleitung zur Fokus-Dimension im Schritt (CR-GC-589); der Host laedt den Rumpf ueber sein Skill-Werkzeug, der Executor spielt ihn als Kanal Anleitung ein. Eine Zuordnung, zwei Transporte.
 
 io ◀ `FUNC-graph-generate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.54  `FLOW-channel-steer-advisory` — Kanal: Steuerwert-Advisory
+###### 3.3.4.1.55  `FLOW-channel-steer-advisory` — Kanal: Steuerwert-Advisory
 
 Rang 6, probe — entschaerft der Zug die schlimmste Stelle (Chebyshev ueber STEER_RULES)? Als Teil der Antwort von graph_mutate (mitBericht rechnet sie); auf der Anwendung nur Bericht.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-steering-channel`
 
-###### 3.3.4.1.55  `FLOW-cli-command` — CLI-Kommando
+###### 3.3.4.1.56  `FLOW-cli-command` — CLI-Kommando
 
 Das aufgeloeste Kommando, das der Einsprung an den zustaendigen Handler weitergibt: mcp / host / run / import-code / rewind / init / update / remove / skills sync.
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-collect-status` · `FUNC-harness-cli` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-sync-skills` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-cli-command`
 
-###### 3.3.4.1.56  `FLOW-cli-invocation` — CLI-Aufruf (Rohform)
+###### 3.3.4.1.57  `FLOW-cli-invocation` — CLI-Aufruf (Rohform)
 
 Was der Auftraggeber in die Schale gibt: Verb und Optionen als Argumentliste, noch nicht aufgeloest.
 
 io ◀ `ACTOR-auftraggeber` · io ▶ `FUNC-cli-dispatch` · `FUNC-commit-check` · `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · `FUNC-verify-lane-model` · schema ▶ `SCHEMA-cli-command`
 
-###### 3.3.4.1.57  `FLOW-cli-invocation-import-code` — CLI-Aufruf (import-code)
+###### 3.3.4.1.58  `FLOW-cli-invocation-import-code` — CLI-Aufruf (import-code)
 
 Der CLI-Aufruf, den der Skill se:import-code absetzt. Beleg: .claude/commands/se/import-code.md, npx @sigloch/graphcode import-code. (CR-GC-768)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-cli-command`
 
-###### 3.3.4.1.58  `FLOW-cli-invocation-render` — CLI-Aufruf (render)
+###### 3.3.4.1.59  `FLOW-cli-invocation-render` — CLI-Aufruf (render)
 
 Der Aufruf graphcode render mit Sicht und Format durch den Auftraggeber, von Hand oder ueber den Agenten. (CR-GC-909)
 
 io ◀ `ACTOR-auftraggeber` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-cli-command`
 
-###### 3.3.4.1.59  `FLOW-cli-output-import-code` — CLI-Ausgabe (import-code)
+###### 3.3.4.1.60  `FLOW-cli-output-import-code` — CLI-Ausgabe (import-code)
 
 Die Ausgabe von graphcode import-code auf stderr: die Zusammenfassung des Imports als JSON. Beleg: src/cli.ts, JSON.stringify(summary). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-import-summary`
 
-###### 3.3.4.1.60  `FLOW-cli-output-remove` — CLI-Ausgabe (remove und refresh)
+###### 3.3.4.1.61  `FLOW-cli-output-remove` — CLI-Ausgabe (remove und refresh)
 
 Die Ausgabe von graphcode remove und von upgrade --refresh-only auf stderr: das Ergebnis des Scaffolds als JSON. Beleg: src/cli.ts, JSON.stringify(result). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-install-result`
 
-###### 3.3.4.1.61  `FLOW-cli-output-rewind` — CLI-Ausgabe (rewind)
+###### 3.3.4.1.62  `FLOW-cli-output-rewind` — CLI-Ausgabe (rewind)
 
 Die Ausgabe von graphcode rewind auf stderr: die Zusammenfassung des wiederhergestellten Stands als JSON. Beleg: src/cli.ts, JSON.stringify(summary). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-rewind-summary`
 
-###### 3.3.4.1.62  `FLOW-cli-output-skills-sync` — CLI-Ausgabe (skills sync)
+###### 3.3.4.1.63  `FLOW-cli-output-skills-sync` — CLI-Ausgabe (skills sync)
 
 Die Ausgabe von graphcode skills sync auf stderr: der Bericht des Abgleichs als JSON. Beleg: src/cli.ts, Zweig skills, JSON.stringify(result). (CR-GC-999)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.63  `FLOW-cli-output-status` — CLI-Ausgabe (status)
+###### 3.3.4.1.64  `FLOW-cli-output-status` — CLI-Ausgabe (status)
 
 Die Ausgabe von graphcode status auf stdout: der Stand des Repos (laeuft ein Host, wo ist das Dashboard). Beleg: src/cli.ts, formatStatus(status). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-repo-status`
 
-###### 3.3.4.1.64  `FLOW-cli-output-typbindung` — CLI-Ausgabe (typbindung)
+###### 3.3.4.1.65  `FLOW-cli-output-typbindung` — CLI-Ausgabe (typbindung)
 
 Die Ausgabe von graphcode typbindung auf stderr: Zahl der gebundenen, der Altlast und der nicht pruefbaren FUNC. Beleg: src/cli.ts, case typbindung. (CR-GC-1027)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.65  `FLOW-cli-output-upgrade` — CLI-Ausgabe (upgrade)
+###### 3.3.4.1.66  `FLOW-cli-output-upgrade` — CLI-Ausgabe (upgrade)
 
 Die Ausgabe von graphcode upgrade auf stdout: der Bericht des Upgrades. Beleg: src/cli.ts, formatUpgrade(report). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-upgrade-report`
 
-###### 3.3.4.1.66  `FLOW-cli-output-vertragstest` — CLI-Ausgabe (vertragstest)
+###### 3.3.4.1.67  `FLOW-cli-output-vertragstest` — CLI-Ausgabe (vertragstest)
 
 Die Ausgabe von graphcode vertragstest auf stderr: der Bericht je SCHEMA als JSON. Beleg: src/cli.ts, JSON.stringify(bericht). (CR-GC-989)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-vertragstest-bericht`
 
-###### 3.3.4.1.67  `FLOW-code-lane-plan` — Plan der Code-Spur
+###### 3.3.4.1.68  `FLOW-code-lane-plan` — Plan der Code-Spur
 
 Der Plan der Code-Spur (Spur, Dateien, Bindung), den planCodeLane an die npm-Spur zurueckgibt.
 
 io ◀ `FUNC-plan-code-lane` · io ▶ `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · schema ▶ `SCHEMA-code-lane-plan`
 
-###### 3.3.4.1.68  `FLOW-code-urteil` — Code-Urteil
+###### 3.3.4.1.69  `FLOW-code-urteil` — Code-Urteil
 
 Das Code-Urteil mit Reichweite an den Aufrufer des Paketexports, etwa den Nachtlauf von aise-bok, der es je Repo der Familie liest.
 
 io ◀ `FUNC-code-urteil` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-code-urteil`
 
-###### 3.3.4.1.69  `FLOW-commit-check-request` — Pruefauftrag der Commit-Pruefung
+###### 3.3.4.1.70  `FLOW-commit-check-request` — Pruefauftrag der Commit-Pruefung
 
 Der gestagte Snapshot als Graph und die Repo-Wurzel; die Commit-Pruefung ruft conformanceEvaluation damit und wartet auf die Befunde. Beleg: scripts/commit-pruefung.mjs. (CR-GC-848)
 
 io ◀ `FUNC-commit-check` · io ▶ `FUNC-check-code-conformance` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.70  `FLOW-commit-check-verdict` — Urteil der Commit-Pruefung
+###### 3.3.4.1.71  `FLOW-commit-check-verdict` — Urteil der Commit-Pruefung
 
 Das Urteil der Commit-Pruefung an den Committer: Abbruch mit Paar, Weg im Code und Zug je Befund, oder Durchlass mit der Zahl der Befunde ausserhalb des Commits und der Dauer. Beleg: scripts/commit-pruefung.mjs. (CR-GC-848)
 
 io ◀ `FUNC-commit-check` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.71  `FLOW-completeness` — Marken der Readiness
+###### 3.3.4.1.72  `FLOW-completeness` — Marken der Readiness
 
 Je Marke: erreicht oder nicht, und die Befunde, die sie halten. Abwesenheit steht darin als Befund einer Existenz-Regel, nicht als eigene Zaehlung.
 
 io ◀ `FUNC-score-completeness` · io ▶ `FUNC-compute-readiness` · schema ▶ `SCHEMA-completeness`
 
-###### 3.3.4.1.72  `FLOW-completeness-request` — Befunde (an die Vollstaendigkeit)
+###### 3.3.4.1.73  `FLOW-completeness-request` — Befunde (an die Vollstaendigkeit)
 
 Die Befunde, die computeReadiness an die Vollstaendigkeitswertung gibt. Beleg: @sigloch/graphcode-client readiness.ts.
 
 io ◀ `FUNC-compute-readiness` · io ▶ `FUNC-score-completeness` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.73  `FLOW-config-request` — Konfiguration laden
+###### 3.3.4.1.74  `FLOW-config-request` — Konfiguration laden
 
 Die Repo-Wurzel, mit der createHarness die Konfiguration laedt. Beleg: src/surface/create-harness.ts.
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-load-config` · schema ▶ `SCHEMA-metric-policy`
 
-###### 3.3.4.1.74  `FLOW-conformance-findings` — Konformanzbefunde
+###### 3.3.4.1.75  `FLOW-conformance-findings` — Konformanzbefunde
 
 Die RC-Befunde aus dem Abgleich Modell gegen Code (conformanceEvaluation). Sie gehen in die volle Auswertung und damit in die Readiness, nicht ins Gate. (CR-GC-501)
 
 io ◀ `FUNC-check-code-conformance` · io ▶ `FUNC-commit-check` · `FUNC-graph-readiness` · `FUNC-rules-tool` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.75  `FLOW-context-call` — Aufruf graph_context
+###### 3.3.4.1.76  `FLOW-context-call` — Aufruf graph_context
 
 Der Aufruf von graph_context durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-context-input`
 
-###### 3.3.4.1.76  `FLOW-context-request` — Kontext-Anfrage
+###### 3.3.4.1.77  `FLOW-context-request` — Kontext-Anfrage
 
 Harness und Audit-Log, mit denen bindToolsToHarness den Werkzeugkontext anlegt. Beleg: src/surface/mcp-tools.ts.
 
 io ◀ `FUNC-bind-tools` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.77  `FLOW-cr-groups` — CR-Gruppen
+###### 3.3.4.1.78  `FLOW-cr-groups` — CR-Gruppen
 
 Die Gruppen in Reihenfolge und die CRs im Zyklus, zurueck an renderImplPlan.
 
 io ◀ `FUNC-cr-groups` · io ▶ `FUNC-export-markdown` · schema ▶ `SCHEMA-cr-groups`
 
-###### 3.3.4.1.78  `FLOW-cr-groups-request` — CR-Gruppen anfragen
+###### 3.3.4.1.79  `FLOW-cr-groups-request` — CR-Gruppen anfragen
 
 Graph und die offenen CRs eines Meilensteins, die renderImplPlan an crGroups gibt.
 
 io ◀ `FUNC-export-markdown` · io ▶ `FUNC-cr-groups` · schema ▶ `SCHEMA-cr-groups-anfrage`
 
-###### 3.3.4.1.79  `FLOW-dashboard-answer` — Werkzeugantwort (an das Dashboard)
+###### 3.3.4.1.80  `FLOW-dashboard-answer` — Werkzeugantwort (an das Dashboard)
 
 Die Werkzeugantwort, die der Host-Socket an das Dashboard zurueckgibt. Beleg: src/surface/host-shim.ts.
 
 io ◀ `FUNC-host-socket` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-metrics-answer`
 
-###### 3.3.4.1.80  `FLOW-dashboard-call` — Werkzeugaufruf (Dashboard)
+###### 3.3.4.1.81  `FLOW-dashboard-call` — Werkzeugaufruf (Dashboard)
 
 Ein Werkzeugaufruf des Dashboards ueber host.sock: graph_metrics, graph_readiness, graph_generate mit peek. Beleg: src/surface/host-shim.ts.
 
 io ◀ `ACTOR-dashboard` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-shim-request`
 
-###### 3.3.4.1.81  `FLOW-dashboard-generate-call` — Werkzeugaufruf graph_generate (Socket)
+###### 3.3.4.1.82  `FLOW-dashboard-generate-call` — Werkzeugaufruf graph_generate (Socket)
 
 Der Aufruf von graph_generate, den der Host-Socket fuer das Dashboard an das Werkzeug weitergibt. Beleg: src/surface/host-shim.ts, handleLine. (CR-GC-1016)
 
 io ◀ `FUNC-host-socket` · io ▶ `FUNC-graph-generate-tool` · schema ▶ `SCHEMA-generate-input`
 
-###### 3.3.4.1.82  `FLOW-dashboard-metrics-call` — Werkzeugaufruf graph_metrics (Socket)
+###### 3.3.4.1.83  `FLOW-dashboard-metrics-call` — Werkzeugaufruf graph_metrics (Socket)
 
 Der Aufruf von graph_metrics, den der Host-Socket fuer das Dashboard an das Werkzeug weitergibt. Beleg: src/surface/host-shim.ts, handleLine. (CR-GC-1016)
 
 io ◀ `FUNC-host-socket` · io ▶ `FUNC-graph-metrics` · schema ▶ `SCHEMA-metrics-input`
 
-###### 3.3.4.1.83  `FLOW-dashboard-readiness-call` — Werkzeugaufruf graph_readiness (Socket)
+###### 3.3.4.1.84  `FLOW-dashboard-readiness-call` — Werkzeugaufruf graph_readiness (Socket)
 
 Der Aufruf von graph_readiness, den der Host-Socket fuer das Dashboard an das Werkzeug weitergibt. Beleg: src/surface/host-shim.ts, handleLine. (CR-GC-1016)
 
 io ◀ `FUNC-host-socket` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-readiness-input`
 
-###### 3.3.4.1.84  `FLOW-dimension-readiness` — Dimensions-Readiness (8 Scores)
+###### 3.3.4.1.85  `FLOW-dimension-readiness` — Dimensions-Readiness (8 Scores)
 
 Marken und Befunde je Regel aus readinessOf, an graph_readiness.
 
 io ◀ `FUNC-compute-readiness` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-readiness-report`
 
-###### 3.3.4.1.85  `FLOW-eingangs-befund` — Eingangs-Befund
+###### 3.3.4.1.86  `FLOW-eingangs-befund` — Eingangs-Befund
 
 Fremde und fehlende Eingaenge eines Elements, wie eingaengeNurAus sie meldet. Der Constraint-Test macht daraus rot oder gruen, und ueber vitest kommt das Ergebnis bei der Modell-Spur an. (CR-GC-851)
 
 io ◀ `FUNC-eingaenge-nur-aus` · io ▶ `FUNC-verify-lane-model` · schema ▶ `SCHEMA-eingangs-befund`
 
-###### 3.3.4.1.86  `FLOW-element-slice` — Element-Scheibe
+###### 3.3.4.1.87  `FLOW-element-slice` — Element-Scheibe
 
 Die Elemente, die listElements an graph_elements zurueckgibt.
 
 io ◀ `FUNC-list-elements` · io ▶ `FUNC-health-endpoint` · `FUNC-read-tools` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.87  `FLOW-elements-call` — Aufruf graph_elements
+###### 3.3.4.1.88  `FLOW-elements-call` — Aufruf graph_elements
 
 Der Aufruf von graph_elements durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-elements-input`
 
-###### 3.3.4.1.88  `FLOW-ergebnis` — Ergebnis
+###### 3.3.4.1.89  `FLOW-ergebnis` — Ergebnis
 
 Das Ergebnis eines Auftrags an den Auftraggeber: Bericht, gerenderte Sicht oder Zugbericht als Text.
 
 io ◀ `FUNC-agent-loop` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-markdown-view`
 
-###### 3.3.4.1.89  `FLOW-expand-call` — Aufruf graph_expand
+###### 3.3.4.1.90  `FLOW-expand-call` — Aufruf graph_expand
 
 Der Aufruf von graph_expand durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-expand-input`
 
-###### 3.3.4.1.90  `FLOW-expand-subgraph` — Vertiefter Teilgraph
+###### 3.3.4.1.91  `FLOW-expand-subgraph` — Vertiefter Teilgraph
 
 Rueckgabewert von harness.subgraph an das Lese-Werkzeug graph_expand (read.ts:402): ein Graph aus dem Store, den das Werkzeug nach Zweig filtert. (CR-GC-505)
 
 io ◀ `FUNC-graph-expand` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.91  `FLOW-export-answer` — Antwort graph_export
+###### 3.3.4.1.92  `FLOW-export-answer` — Antwort graph_export
 
 Die Antwort von graph_export: Pfade und Groessen der geschriebenen Dateien, Platzhalter, ungefuetterte Mutationen. Beleg: src/projections/export.ts.
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-export-answer`
 
-###### 3.3.4.1.92  `FLOW-export-call` — Aufruf graph_export
+###### 3.3.4.1.93  `FLOW-export-call` — Aufruf graph_export
 
 Der Aufruf von graph_export durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/export.ts. (CR-GC-1016)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-export-snapshot` · schema ▶ `SCHEMA-export-input`
 
-###### 3.3.4.1.93  `FLOW-export-cleared` — Export aktuell
+###### 3.3.4.1.94  `FLOW-export-cleared` — Export aktuell
 
 Die fehlende Drift-Marke unter .graphcode: der committete Snapshot ist so weit wie der lebende Store. Der pre-commit-Hook liest die Abwesenheit der Datei, ohne den Kuzu-Store zu oeffnen. (CR-GC-843)
 
 io ◀ `FUNC-export-marker-clear` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-export-pending`
 
-###### 3.3.4.1.94  `FLOW-export-flush` — Export nachziehen
+###### 3.3.4.1.95  `FLOW-export-flush` — Export nachziehen
 
 Der Auftrag beim Sitzungsende, den entprellten Auto-Export sofort zu fahren. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-auto-export` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.95  `FLOW-export-pending` — Export-Rueckstand
+###### 3.3.4.1.96  `FLOW-export-pending` — Export-Rueckstand
 
 Die Drift-Marke unter .graphcode: sagt, dass und wie weit der committete Snapshot dem lebenden Store nachlaeuft. Der pre-commit-Hook liest sie, ohne den Kuzu-Store zu oeffnen.
 
 io ◀ `FUNC-export-marker` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-export-pending`
 
-###### 3.3.4.1.96  `FLOW-export-request-import-code` — Export-Anfrage (import-code)
+###### 3.3.4.1.97  `FLOW-export-request-import-code` — Export-Anfrage (import-code)
 
 Der Export nach dem Code-Import (graph_export-Werkzeug). Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-graph-export-snapshot` · schema ▶ `SCHEMA-export-input`
 
-###### 3.3.4.1.97  `FLOW-export-write-slot` — Schreibplatz (Export)
+###### 3.3.4.1.98  `FLOW-export-request-import-sysml` — Export-Anfrage (import-sysml)
+
+Die Export-Anfrage nach einem angenommenen Batch mit --apply. Beleg: src/surface/sysml-verbs.ts, executeImportSysml. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-graph-export-snapshot` · schema ▶ `SCHEMA-export-input`
+
+###### 3.3.4.1.99  `FLOW-export-write-slot` — Schreibplatz (Export)
 
 Der Export, den graph_export in die Schreibreihenfolge des Werkzeug-Kontexts stellt (serializeToolWrite): er laeuft erst nach jedem laufenden Schreibzug samt Feed-Eintrag und liefert die Export-Antwort zurueck. Beleg: src/projections/export.ts. (CR-GC-911)
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-export-answer`
 
-###### 3.3.4.1.98  `FLOW-fingerprint-request` — Fingerabdruck-Anfrage
+###### 3.3.4.1.100  `FLOW-fingerprint-request` — Fingerabdruck-Anfrage
 
 Der Deskriptor des laufenden Meta-Modells und das Marker-Verzeichnis, die GraphStore.open an den Schema-Guard gibt. Beleg: src/kernel/graph-store.ts.
 
 io ◀ `FUNC-open-store` · io ▶ `FUNC-schema-guard` · schema ▶ `SCHEMA-schema-fingerprint`
 
-###### 3.3.4.1.99  `FLOW-formatE-artifact-agent` — Format-E-Artefakt (Agent)
+###### 3.3.4.1.101  `FLOW-formatE-artifact-agent` — Format-E-Artefakt (Agent)
 
 Kompaktes Format-E-Artefakt: Snapshot, Diff oder Impact-Slice. Verbindung FUNC-agent-loop → FUNC-graph-mutate-tool, FUNC-host-socket; aufgetrennt aus FLOW-formatE-artifact (CR-GC-510, Quelle korrigiert CR-GC-815).
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-host-proxy` · schema ▶ `SCHEMA-format-e`
 
-###### 3.3.4.1.100  `FLOW-formatE-artifact-read-tools` — Format-E-Artefakt (read-tools)
+###### 3.3.4.1.102  `FLOW-formatE-artifact-read-tools` — Format-E-Artefakt (read-tools)
 
 Kompaktes Format-E-Artefakt: Snapshot, Diff oder Impact-Slice. Verbindung FUNC-read-tools → FUNC-agent-loop; aufgetrennt aus FLOW-formatE-artifact (CR-GC-510, Ziel korrigiert CR-GC-815).
 
 io ◀ `FUNC-read-tools` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-format-e`
 
-###### 3.3.4.1.101  `FLOW-formatE-tool` — Format-E an den Decoder
+###### 3.3.4.1.103  `FLOW-formatE-tool` — Format-E an den Decoder
 
 Der Format-E-Text, den die Werkzeugschicht an den Decoder gibt, dazu der aktuelle Graph, gegen den der Decoder die Praefixe aufloest. Beleg: src/surface/write.ts, der graph_mutate-Handler holt harness.getGraph und ruft formatEToCommands. (CR-GC-843)
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-decode` · schema ▶ `SCHEMA-format-e`
 
-###### 3.3.4.1.102  `FLOW-function-criticality` — Kritikalitaet je FUNC
+###### 3.3.4.1.104  `FLOW-function-criticality` — Kritikalitaet je FUNC
 
 Ketten und Use Cases je Funktion, von der Rechnung in contracts an graph_metrics, das sie in seine Antwort FLOW-metrics-answer legt. EIGENER Fluss statt eines breiteren SCHEMA-module-metrics: MOD ist der Abhaengigkeitsbaum, FUNC der Wertbaum, sie spiegeln einander ausdruecklich nicht. (CR-GC-817)
 
 io ◀ `FUNC-function-criticality` · io ▶ `FUNC-graph-metrics` · schema ▶ `SCHEMA-function-criticality`
 
-###### 3.3.4.1.103  `FLOW-gate-candidate` — Kandidat (im Speicher)
+###### 3.3.4.1.105  `FLOW-gate-candidate` — Kandidat (im Speicher)
 
 Der Kandidat des Gates: der Graph nach den Befehlen, nur im Speicher. mutate gibt ihn an die Regelpruefung und wartet auf deren Befunde, bevor es das Delta an den Store gibt. Beleg: src/kernel/gate.ts, apply ruft this.evaluate(candidate). CR-GC-827.
 
 io ◀ `FUNC-mutate` · io ▶ `FUNC-evaluate-rules` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.104  `FLOW-gate-verdict` — Gate-Verdikt (Antwort im Aufruf)
+###### 3.3.4.1.106  `FLOW-gate-verdict` — Gate-Verdikt (Antwort im Aufruf)
 
 Das Urteil des Apply-Gates ueber eine angewendete oder probierte Mutation, als Antwort im Aufruf: success, tier, Violations, Confidence; beim Probelauf dazu steeringDelta und steerAdvisory. Erzeugt nur mutate. Abnehmer sind die Werkzeuge, die das Gate rufen (graph_mutate, graph_suggest, graph_test_ingest, replayBranchLog) und die Post-Apply-Hooks (Live-Ereignis, Auto-Export). Den Auftraggeber erreicht es nur ueber die Antwort von graph_mutate. Wer das Urteil spaeter aus dem Log liest, bezieht FLOW-audit-record. (CR-GC-501, CR-GC-823, CR-GC-840, CR-GC-1045)
 
 io ◀ `FUNC-mutate` · io ▶ `FUNC-auto-export` · `FUNC-emit-update-event` · `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · `FUNC-merge-nodes` · `FUNC-test-ingest` · schema ▶ `SCHEMA-mutate-result`
 
-###### 3.3.4.1.105  `FLOW-generate-answer` — Antwort graph_generate
+###### 3.3.4.1.107  `FLOW-generate-answer` — Antwort graph_generate
 
 Die Antwort von graph_generate: der naechste Schritt (seed, expand, handoff) mit Anweisung, an die Ablaufsteuerung oder ueber den Host-Socket an das Dashboard (peek). Beleg: src/loop/suggest.ts.
 
 io ◀ `FUNC-graph-generate-tool` · io ▶ `FUNC-agent-loop` · `FUNC-host-socket` · schema ▶ `SCHEMA-generation-step`
 
-###### 3.3.4.1.106  `FLOW-generation-request` — Generierungsanfrage
+###### 3.3.4.1.108  `FLOW-generation-request` — Generierungsanfrage
 
 Was graph_generate an generationStep gibt: Graph der Arbeitskopie, Metrikpolitik, Intention, Schwelle, Zurueckgestelltes, Zielprofil, Task. Beleg: src/loop/suggest.ts.
 
 io ◀ `FUNC-graph-generate-tool` · io ▶ `FUNC-generation-step` · schema ▶ `SCHEMA-generation-request`
 
-###### 3.3.4.1.107  `FLOW-generation-step-vorschlag` — Generierungsschritt zum Vorschlag an den Nutzer
+###### 3.3.4.1.109  `FLOW-generation-step-vorschlag` — Generierungsschritt zum Vorschlag an den Nutzer
 
 Der gerechnete Schritt auf dem Weg zum Satz an den Nutzer. Beleg: src/loop/next-step.ts, vorschlagNachAnwendung ruft generationStep. (CR-GC-770)
 
 io ◀ `FUNC-generation-step` · io ▶ `FUNC-vorschlag` · schema ▶ `SCHEMA-generation-step`
 
-###### 3.3.4.1.108  `FLOW-get-edges-call` — Aufruf graph_get_edges
+###### 3.3.4.1.110  `FLOW-get-edges-call` — Aufruf graph_get_edges
 
 Der Aufruf von graph_get_edges durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-get-edges-input`
 
-###### 3.3.4.1.109  `FLOW-get-node-answer` — Antwort graph_get_node
+###### 3.3.4.1.111  `FLOW-get-node-answer` — Antwort graph_get_node
 
 Die Antwort von graph_get_node an die Ablaufsteuerung ueber MCP-stdio: der Knoten oder null und die Graphversion. Beleg: src/surface/read.ts. (CR-GC-1054)
 
 io ◀ `FUNC-read-tools` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-get-node-answer`
 
-###### 3.3.4.1.110  `FLOW-get-node-call` — Aufruf graph_get_node
+###### 3.3.4.1.112  `FLOW-get-node-call` — Aufruf graph_get_node
 
 Der Aufruf von graph_get_node durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-get-node-input`
 
-###### 3.3.4.1.111  `FLOW-graph-delta` — Angenommenes Delta
+###### 3.3.4.1.113  `FLOW-graph-delta` — Angenommenes Delta
 
 Der Kandidat, den das Gate angenommen hat, samt Persistenz-Delta. Nur mutate liefert ihn, nur der GraphStore uebernimmt ihn: erst auf Platte, dann als Arbeitskopie. (CR-GC-503)
 
 io ◀ `FUNC-mutate` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-graph-delta`
 
-###### 3.3.4.1.112  `FLOW-graph-snapshot-file` — Graph-Snapshot-Datei
+###### 3.3.4.1.114  `FLOW-graph-snapshot-file` — Graph-Snapshot-Datei
 
 Der kanonische Snapshot docs/graph als Datei im Repo, die der Owner committet. Beleg: src/projections/export.ts, graph_export schreibt die Datei. (CR-GC-768)
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `ACTOR-auftraggeber` · `FUNC-ein-adapter-je-akteur` · `FUNC-eingaenge-nur-aus` · `FUNC-grenze-nur-mit-schema` · `FUNC-held-back-traces` · `FUNC-plan-code-lane` · `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.113  `FLOW-graph-state` — Graph-State
+###### 3.3.4.1.115  `FLOW-graph-state` — Graph-State
 
 Der Graph als EIN Wert, in jedem seiner Zustaende: in-memory geladen, als Entwurf appliziert, persistiert samt Version-Counter, aus Format-E rekonstruiert, migriert, aus zwei Branch-Fassungen gemergt, aus dem Snapshot auf Platte wiederhergestellt. Der Zustand ist kein zweiter Datenvertrag.
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-check-code-conformance` · `FUNC-graph-export-snapshot` · `FUNC-graph-generate-tool` · `FUNC-graph-merge-tool` · `FUNC-graph-metrics` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · `FUNC-graph-suggest` · `FUNC-health-endpoint` · `FUNC-import-code-verb` · `FUNC-merge-nodes` · `FUNC-mutate` · `FUNC-read-tools` · `FUNC-rules-tool` · `FUNC-test-ingest` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.114  `FLOW-graph-state-eval` — Graph-State (Regelauswertung)
+###### 3.3.4.1.116  `FLOW-graph-state-eval` — Graph-State (Regelauswertung)
 
 Der aktuelle Graph, den harness.evaluateRules aus dem Store liest und an die Regelauswertung gibt, wenn ein Werkzeug die Befunde ohne Mutation verlangt. Uebergabe: harness.evaluateRules liest GraphStore.current und ruft gate.evaluate. (CR-GC-843)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-evaluate-rules` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.115  `FLOW-grenz-befund` — Grenz-Befund
+###### 3.3.4.1.117  `FLOW-grenz-befund` — Grenz-Befund
 
 Befund von grenzeNurMitSchema an den Constraint-Test des Aufrufers.
 
 io ◀ `FUNC-grenze-nur-mit-schema` · io ▶ `FUNC-verify-lane-model` · schema ▶ `SCHEMA-grenz-befund`
 
-###### 3.3.4.1.116  `FLOW-gve-attach` — Dashboard anhaengen
+###### 3.3.4.1.118  `FLOW-gve-attach` — Dashboard anhaengen
 
 Die Repo-Wurzel, mit der serveStdio das Dashboard anhaengt (attachGve), in beiden Zweigen der Wahl. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-gve-supervise` · schema ▶ `SCHEMA-repo-pfad`
 
-###### 3.3.4.1.117  `FLOW-gve-stop` — Dashboard abmelden
+###### 3.3.4.1.119  `FLOW-gve-stop` — Dashboard abmelden
 
 Der Auftrag beim Sitzungsende, das angehaengte Dashboard abzumelden. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-gve-supervise` · schema ▶ `SCHEMA-aufruf-ohne-daten`
 
-###### 3.3.4.1.118  `FLOW-harness-handle` — Harness-Griff
+###### 3.3.4.1.120  `FLOW-harness-handle` — Harness-Griff
 
 Der fertig verdrahtete Harness, den die Fabrik liefert: Store geoeffnet, Lock beansprucht, Regelwerk geladen. Alles, was auf dem Graphen arbeitet, holt ihn hier ab.
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-import-code-verb` · `FUNC-own-kuzu-host` · `FUNC-rewind` · `FUNC-serve-stdio` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.119  `FLOW-harness-handle-host` — Harness-Griff (Host)
+###### 3.3.4.1.121  `FLOW-harness-handle-host` — Harness-Griff (Host)
 
 Der Harness des Store-Besitzers, wie ihn der Host-Prozess fuer seine Routen haelt. Beleg: src/surface/host.ts, serveHost ruft ownKuzu und liest owned.harness. (CR-GC-768)
 
 io ◀ `FUNC-own-kuzu-host` · io ▶ `FUNC-serve-sse` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.120  `FLOW-harness-request` — Harness-Anfrage (serveStdio)
+###### 3.3.4.1.122  `FLOW-harness-request` — Harness-Anfrage (serveStdio)
 
 Repo-Wurzel, Scope und die zwei Rueckrufe (Aenderungsereignis, Lock verloren), mit denen serveStdio createHarness ruft. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
 
-###### 3.3.4.1.121  `FLOW-harness-request-import-code` — Harness-Anfrage (import-code)
+###### 3.3.4.1.123  `FLOW-harness-request-import-code` — Harness-Anfrage (import-code)
 
 Repo-Wurzel und Scope, mit denen import-code createHarness ruft. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
 
-###### 3.3.4.1.122  `FLOW-harness-request-own-kuzu` — Harness-Anfrage (ownKuzu)
+###### 3.3.4.1.124  `FLOW-harness-request-import-sysml` — Harness-Anfrage (import-sysml)
+
+Repo-Wurzel und Scope, mit denen graphcode import-sysml createHarness ruft. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
+
+###### 3.3.4.1.125  `FLOW-harness-request-own-kuzu` — Harness-Anfrage (ownKuzu)
 
 Repo-Wurzel und Ereignis-Senke, mit denen ownKuzu im Modus graphcode host createHarness ruft. Beleg: src/kernel/own-kuzu.ts.
 
 io ◀ `FUNC-own-kuzu-host` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
 
-###### 3.3.4.1.123  `FLOW-harness-request-render` — Harness-Anfrage (render)
+###### 3.3.4.1.126  `FLOW-harness-request-render` — Harness-Anfrage (render)
 
 Repo-Wurzel und Scope, mit denen graphcode render createHarness ruft. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
 
-###### 3.3.4.1.124  `FLOW-harness-request-rewind` — Harness-Anfrage (rewind)
+###### 3.3.4.1.127  `FLOW-harness-request-render-sysml` — Harness-Anfrage (render sysml)
+
+Repo-Wurzel und Scope, mit denen graphcode render sysml createHarness ruft. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-render-sysml-verb` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
+
+###### 3.3.4.1.128  `FLOW-harness-request-rewind` — Harness-Anfrage (rewind)
 
 Repo-Wurzel und Scope, mit denen rewind createHarness ruft. Beleg: src/surface/rewind.ts.
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-create-harness` · schema ▶ `SCHEMA-harness-config`
 
-###### 3.3.4.1.125  `FLOW-health-eval-request` — Regellauf (Health)
+###### 3.3.4.1.129  `FLOW-health-eval-request` — Regellauf (Health)
 
 Der Regellauf, mit dem der Health-Check prueft, ob die Regeln laufen. Beleg: src/surface/host.ts, health.
 
 io ◀ `FUNC-health-endpoint` · io ▶ `FUNC-evaluate-rules` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.126  `FLOW-health-report` — Health-Report
+###### 3.3.4.1.130  `FLOW-health-report` — Health-Report
 
 Der gemessene Funktionszustand des Hosts: Store erreichbar, Gate arbeitsfaehig, Knotenzahl, die geltenden Ontologie-/Regel-/Meta-Modell-Versionen und die Zahl der angehaengten Viewer. BENANNTE OFFENE DIFFERENZ: graph-view-edit liest /health heute nicht, es rechnet den Zustand aus der Snapshot-Datei; Ziel von CR-GC-809. (CR-GC-822)
 
 io ◀ `FUNC-health-endpoint` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-health-report`
 
-###### 3.3.4.1.127  `FLOW-health-request` — Health-Anfrage
+###### 3.3.4.1.131  `FLOW-health-request` — Health-Anfrage
 
 Die Anfrage GET /health an die read-only-Bruecke. Beleg: src/surface/host.ts, route.
 
 io ◀ `ACTOR-dashboard` · io ▶ `FUNC-health-endpoint` · schema ▶ `SCHEMA-aufruf-ohne-daten`
 
-###### 3.3.4.1.128  `FLOW-held-back-request` — Anfrage zurueckgehaltene Kanten (graph_export)
+###### 3.3.4.1.132  `FLOW-held-back-request` — Anfrage zurueckgehaltene Kanten (graph_export)
 
 Repo-Wurzel, Systemname und Live-Graph, mit denen graph_export die zurueckgehaltenen Kanten erfragt. Beleg: src/projections/export.ts.
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `FUNC-held-back-traces` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.129  `FLOW-held-back-request-readiness` — Anfrage zurueckgehaltene Kanten (graph_readiness)
+###### 3.3.4.1.133  `FLOW-held-back-request-readiness` — Anfrage zurueckgehaltene Kanten (graph_readiness)
 
 Repo-Wurzel, Systemname und Live-Graph, mit denen graph_readiness die zurueckgehaltenen Kanten erfragt. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-held-back-traces` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.130  `FLOW-held-back-traces` — Zurueckgehaltene Kanten
+###### 3.3.4.1.134  `FLOW-held-back-traces` — Zurueckgehaltene Kanten
 
 Die Liste der committeten Kanten, die im Live-Graphen fehlen, weil kein Muster sie zulaesst. Geht in den Readiness-Report und in die Export-Verweigerung.
 
 io ◀ `FUNC-held-back-traces` · io ▶ `FUNC-graph-export-snapshot` · `FUNC-graph-readiness` · schema ▶ `SCHEMA-rejected-trace`
 
-###### 3.3.4.1.131  `FLOW-help-answer` — Antwort graph_help
+###### 3.3.4.1.135  `FLOW-help-answer` — Antwort graph_help
 
 Die Antwort von graph_help: die Erklaerung genau eines Tokens (HelpEntry). Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-help` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-help-answer`
 
-###### 3.3.4.1.132  `FLOW-help-call` — Aufruf graph_help
+###### 3.3.4.1.136  `FLOW-help-call` — Aufruf graph_help
 
 Der Aufruf von graph_help durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-help` · schema ▶ `SCHEMA-help-input`
 
-###### 3.3.4.1.133  `FLOW-host-ready` — Host bereit
+###### 3.3.4.1.137  `FLOW-host-ready` — Host bereit
 
 Die laufende Bruecke mit Port, die serveHost an die CLI zurueckgibt. Beleg: src/cli.ts, src/surface/host.ts.
 
 io ◀ `FUNC-serve-sse` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-health-report`
 
-###### 3.3.4.1.134  `FLOW-http-route` — Weitergeleitete HTTP-Anfrage
+###### 3.3.4.1.138  `FLOW-http-route` — Weitergeleitete HTTP-Anfrage
 
 Die HTTP-Anfrage, die der Host-Router an den zustaendigen Endpunkt weitergibt; er wartet auf dessen Antwort. Beleg: src/surface/host.ts, route. (CR-GC-849)
 
 io ◀ `FUNC-serve-sse` · io ▶ `FUNC-graph-expand` · `FUNC-health-endpoint` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.135  `FLOW-impact-call` — Aufruf graph_impact
+###### 3.3.4.1.139  `FLOW-impact-call` — Aufruf graph_impact
 
 Der Aufruf von graph_impact durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/read.ts. (CR-GC-1015)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-impact-input`
 
-###### 3.3.4.1.136  `FLOW-impact-slice` — Impact-Scheibe
+###### 3.3.4.1.140  `FLOW-impact-slice` — Impact-Scheibe
 
 Rueckgabewert von harness.impact an das Lese-Werkzeug graph_impact (read.ts:349): die Scheibe mit Rollen, noch kein Text. (CR-GC-505)
 
 io ◀ `FUNC-graph-impact` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-impact-slice`
 
-###### 3.3.4.1.137  `FLOW-impacted-tests` — Betroffene Tests
+###### 3.3.4.1.141  `FLOW-impacted-tests` — Betroffene Tests
 
 Der gerichtete Auswahl-Teilgraph einer Aenderung: erreichte Knoten und Kanten plus die getrennt gefuehrten Anker- und TEST-uids. Uebergabe von der Aufloesung an das Werkzeug.
 
 io ◀ `FUNC-resolve-tests-from-code` · io ▶ `FUNC-deduce-tests` · `FUNC-test-ingest` · schema ▶ `SCHEMA-impacted-tests`
 
-###### 3.3.4.1.138  `FLOW-import-summary` — Import-Zusammenfassung
+###### 3.3.4.1.142  `FLOW-import-summary` — Import-Zusammenfassung
 
 Die Zusammenfassung des Code-Imports an die CLI. Beleg: src/surface/import-code-verb.ts, src/cli.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-import-summary`
 
-###### 3.3.4.1.139  `FLOW-import-target` — Import-Zugang
+###### 3.3.4.1.143  `FLOW-import-sysml-aufruf` — Aufruf import-sysml
+
+Repo, Datei und Schalter --apply, mit denen der CLI-Dispatch das Verb import-sysml ruft. Beleg: src/cli.ts, case import-sysml. (CR-GC-1084)
+
+io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-import-sysml-verb` · schema ▶ `SCHEMA-import-sysml-optionen`
+
+###### 3.3.4.1.144  `FLOW-import-sysml-summary` — Zusammenfassung import-sysml
+
+Urteil, Befunde und Zahl der angelegten Elemente eines SysML-Imports an den Auftraggeber.
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-import-sysml-summary`
+
+###### 3.3.4.1.145  `FLOW-import-target` — Import-Zugang
 
 Der Import-Zugang, den reseed beim Store holt, um ihn applyReseed zu geben. Beleg: src/kernel/harness.ts, reseed ruft store.importTarget. (CR-GC-849)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-reseed` · schema ▶ `SCHEMA-import-access`
 
-###### 3.3.4.1.140  `FLOW-imported-graph` — Importierter Graph
+###### 3.3.4.1.146  `FLOW-imported-graph` — Importierter Graph
 
 Ein vollstaendiger Graph aus dem Bulk-Import, der die Arbeitskopie ersetzt — am Gate vorbei, deshalb mit ausgewiesenen unverifizierten REQs. (CR-GC-503)
 
 io ◀ `FUNC-import` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.141  `FLOW-install-result-collect-status` — Lifecycle-Result (collect-status)
+###### 3.3.4.1.147  `FLOW-install-result-collect-status` — Lifecycle-Result (collect-status)
 
 Ergebnis eines CLI-Lifecycle-Verbs an den Auftraggeber: Scaffold-, Update-, Remove-, Status- oder Upgrade-Ausgang. Verbindung FUNC-collect-status → ACTOR-auftraggeber; aufgetrennt aus FLOW-install-result (CR-GC-510, CR-GC-815).
 
 io ◀ `FUNC-collect-status` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-repo-status`
 
-###### 3.3.4.1.142  `FLOW-install-result-harness-cli` — Lifecycle-Result (harness-cli)
+###### 3.3.4.1.148  `FLOW-install-result-harness-cli` — Lifecycle-Result (harness-cli)
 
 Ergebnis eines CLI-Lifecycle-Verbs an den Auftraggeber: Scaffold-, Update-, Remove-, Status- oder Upgrade-Ausgang. Verbindung FUNC-harness-cli → ACTOR-auftraggeber; aufgetrennt aus FLOW-install-result (CR-GC-510, CR-GC-815).
 
 io ◀ `FUNC-harness-cli` · io ▶ `FUNC-cli-dispatch` · `FUNC-init-verb` · schema ▶ `SCHEMA-install-result`
 
-###### 3.3.4.1.143  `FLOW-install-result-init` — Init-Bericht
+###### 3.3.4.1.149  `FLOW-install-result-init` — Init-Bericht
 
 Bericht von init an den Menschen: geschriebene Dateien, Ergebnis der Installation, naechste Schritte.
 
 io ◀ `FUNC-init-verb` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-init-report`
 
-###### 3.3.4.1.144  `FLOW-install-result-upgrade` — Lifecycle-Result (upgrade)
+###### 3.3.4.1.150  `FLOW-install-result-upgrade` — Lifecycle-Result (upgrade)
 
 Ergebnis eines CLI-Lifecycle-Verbs an den Auftraggeber: Scaffold-, Update-, Remove-, Status- oder Upgrade-Ausgang. Verbindung FUNC-upgrade → ACTOR-auftraggeber; aufgetrennt aus FLOW-install-result (CR-GC-510, CR-GC-815).
 
 io ◀ `FUNC-upgrade` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-upgrade-report`
 
-###### 3.3.4.1.145  `FLOW-lane-output` — Spur-Ausgabe (verify:code)
+###### 3.3.4.1.151  `FLOW-lane-output` — Spur-Ausgabe (verify:code)
 
 Plan, Bindungsgrad und Ergebnis der Code-Spur auf stderr. Beleg: scripts/verify-code.mjs.
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-code-lane-plan`
 
-###### 3.3.4.1.146  `FLOW-lane-output-model` — Spur-Ausgabe (verify:model)
+###### 3.3.4.1.152  `FLOW-lane-output-model` — Spur-Ausgabe (verify:model)
 
 Zahl der Testdateien, die ausgelassenen mit Grund und das Ergebnis der Modell-Spur auf stderr. Beleg: scripts/verify-model.mjs.
 
 io ◀ `FUNC-verify-lane-model` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-code-lane-plan`
 
-###### 3.3.4.1.147  `FLOW-lauf-urteil` — Lauf-Urteil
+###### 3.3.4.1.153  `FLOW-lauf-urteil` — Lauf-Urteil
 
 Das Urteil ueber den Lauf: Beleg mit roten Dateien und Gesamtzahl, oder kein Beleg mit Grund.
 
 io ◀ `FUNC-lauf-urteil` · io ▶ `FUNC-schlupf-aus-ci` · `FUNC-verify-lane-code` · schema ▶ `SCHEMA-lauf-urteil`
 
-###### 3.3.4.1.148  `FLOW-lifecycle-create` — Abraeumschritte anmelden
+###### 3.3.4.1.154  `FLOW-lifecycle-create` — Abraeumschritte anmelden
 
 Die Abraeumschritte, die serveStdio beim Start im SessionLifecycle anmeldet. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-session-shutdown` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.149  `FLOW-live-event` — Live-Update-Event
+###### 3.3.4.1.155  `FLOW-live-event` — Live-Update-Event
 
 Der versionierte Aenderungsereignis-Strom an den Verteiler des Hosts: welche Bereiche (graph, rules, readiness) neu zu lesen sind. Der Hook ruft den Verteiler direkt.
 
 io ◀ `FUNC-emit-update-event` · io ▶ `FUNC-broadcast-diff` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.150  `FLOW-lock-file` — Besitzer-Datei
+###### 3.3.4.1.156  `FLOW-lock-file` — Besitzer-Datei
 
 Die Datei owner.lock mit pid des laufenden Hosts, die upgrade liest, um ihn zu beenden. Beleg: src/surface/upgrade.ts.
 
 io ◀ `FUNC-claim-store-lock` · io ▶ `FUNC-upgrade` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.151  `FLOW-lock-lost` — Lock verloren
+###### 3.3.4.1.157  `FLOW-lock-lost` — Lock verloren
 
 Die Meldung des Store-Locks, dass ein anderer Host den Store uebernommen hat (onLockLost). Beleg: src/kernel/store-lock.ts, src/surface/mcp-server.ts.
 
 io ◀ `FUNC-claim-store-lock` · io ▶ `FUNC-session-shutdown` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.152  `FLOW-lock-release` — Lock-Freigabe
+###### 3.3.4.1.158  `FLOW-lock-release` — Lock-Freigabe
 
 Die Freigabe des Store-Locks am Sitzungsende, als letzter Abraeumschritt. Beleg: src/surface/mcp-server.ts, lifecycle.add store lock ruft harness.close. (CR-GC-768)
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-claim-store-lock` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.153  `FLOW-lock-release-close` — Lock-Freigabe beim Schliessen
+###### 3.3.4.1.159  `FLOW-lock-release-close` — Lock-Freigabe beim Schliessen
 
 Die Freigabe des Store-Locks, die GraphStore.close nach dem Schliessen des Store-Griffs ruft. Beleg: src/kernel/graph-store.ts, close ruft lock.release. (CR-GC-849)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-claim-store-lock` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.154  `FLOW-lock-request` — Lock-Anspruch
+###### 3.3.4.1.160  `FLOW-lock-request` — Lock-Anspruch
 
 Der Anspruch auf den Store, den GraphStore.open vor dem Oeffnen stellt (lock.acquire). Beleg: src/kernel/graph-store.ts.
 
 io ◀ `FUNC-open-store` · io ▶ `FUNC-claim-store-lock` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.155  `FLOW-markdown-docs` — Exportierte Sichten
+###### 3.3.4.1.161  `FLOW-markdown-docs` — Exportierte Sichten
 
 Die Markdown-Sichten unter docs/views, die graph_export schreibt.
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-markdown-view`
 
-###### 3.3.4.1.156  `FLOW-markdown-text` — Markdown einer Sicht
+###### 3.3.4.1.162  `FLOW-markdown-text` — Markdown einer Sicht
 
 Der gerenderte Markdown-Text einer Sicht, den exportMarkdown an graph_export zurueckgibt. Beleg: src/projections/export.ts.
 
 io ◀ `FUNC-export-markdown` · io ▶ `FUNC-graph-export-snapshot` · `FUNC-render-verb` · schema ▶ `SCHEMA-markdown-text`
 
-###### 3.3.4.1.157  `FLOW-marker-clear` — Marker loeschen
+###### 3.3.4.1.163  `FLOW-marker-clear` — Marker loeschen
 
 Der Auftrag von graph_export, nach dem Schreiben den Drift-Marker zu loeschen (clearExportPending). Beleg: src/projections/export.ts.
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `FUNC-export-marker-clear` · schema ▶ `SCHEMA-export-pending`
 
-###### 3.3.4.1.158  `FLOW-marker-clear-reseed` — Marker loeschen (Reseed)
+###### 3.3.4.1.164  `FLOW-marker-clear-reseed` — Marker loeschen (Reseed)
 
 Der Auftrag von applyReseed, nach dem Wiedereinlesen den Drift-Marker zu loeschen: Store und Snapshot sind wieder gleich. Beleg: src/kernel/harness-import.ts, applyReseed ruft clearExportPending. (CR-GC-843)
 
 io ◀ `FUNC-apply-reseed` · io ▶ `FUNC-export-marker-clear` · schema ▶ `SCHEMA-export-pending`
 
-###### 3.3.4.1.159  `FLOW-marker-set` — Marker setzen
+###### 3.3.4.1.165  `FLOW-marker-set` — Marker setzen
 
 Der Auftrag des Gates, nach einer angenommenen Mutation den Drift-Marker zu setzen (setExportPending). Beleg: src/kernel/gate.ts.
 
 io ◀ `FUNC-mutate` · io ▶ `FUNC-export-marker` · schema ▶ `SCHEMA-export-pending`
 
-###### 3.3.4.1.160  `FLOW-mcp-tool` — Werkzeug
+###### 3.3.4.1.166  `FLOW-mcp-tool` — Werkzeug
 
 Traegt MCPTool ueber die Modulgrenze.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-mcp-tool`
 
-###### 3.3.4.1.161  `FLOW-meldung` — Meldung an die Spur
+###### 3.3.4.1.167  `FLOW-meldung` — Meldung an die Spur
 
 Die Antwort von graph_test_ingest, an die aufrufende Spur zurueckgegeben.
 
 io ◀ `FUNC-aenderung-melden` · io ▶ `FUNC-verify-lane-code` · schema ▶ `SCHEMA-test-ingest-answer`
 
-###### 3.3.4.1.162  `FLOW-merge-answer` — Merge-Antwort
+###### 3.3.4.1.168  `FLOW-merge-answer` — Merge-Antwort
 
 Die Antwort von graph_merge an die Ablaufsteuerung: der Merge-Bericht mit graphVersion. Beleg: src/surface/write.ts, graph_merge.
 
 io ◀ `FUNC-graph-merge-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-branch-merge-report`
 
-###### 3.3.4.1.163  `FLOW-merge-report` — Merge-Bericht
+###### 3.3.4.1.169  `FLOW-merge-report` — Merge-Bericht
 
 Der Bericht von replayBranchLog an das graph_merge-Werkzeug: angewendete und uebersprungene Chargen. Beleg: src/kernel/merge.ts.
 
 io ◀ `FUNC-merge-nodes` · io ▶ `FUNC-graph-merge-tool` · schema ▶ `SCHEMA-branch-merge-report`
 
-###### 3.3.4.1.164  `FLOW-metric-policy` — Urteils-Policy
+###### 3.3.4.1.170  `FLOW-metric-policy` — Urteils-Policy
 
 Die geltenden Urteilsschwellen, wie sie nach dem Auffuellen mit DEFAULT_METRIC_POLICY gelten: vollstaendig, jede Schwelle gesetzt. Erzeugt von load-config aus der Rohform. Keine Schwelle steht als Literal im Regelcode.
 
 io ◀ `FUNC-load-config` · io ▶ `FUNC-evaluate-rules` · schema ▶ `SCHEMA-metric-policy`
 
-###### 3.3.4.1.165  `FLOW-metrics-answer` — Antwort von graph_metrics
+###### 3.3.4.1.171  `FLOW-metrics-answer` — Antwort von graph_metrics
 
 Die Antwort des Werkzeugs graph_metrics an jeden, der es aufruft: die Ablaufsteuerung und das Dashboard ueber host.sock. Ein Aufruf, eine Antwort mit Modulkennzahlen, Kritikalitaet je Funktion, Kennzahlen je Wirkkette mit Bewertbarkeitsquote, riskCarriers und scope. Eigener Fluss, weil ein Fluss genau einen Erzeuger hat: die Teilfluesse kommen aus den Rechnungen in contracts, dieser aus dem Werkzeug, das sie buendelt. BENANNTE OFFENE DIFFERENZ: das Dashboard rendert modules und functions, chains noch nicht. (CR-GC-817, CR-GC-821)
 
 io ◀ `FUNC-graph-metrics` · io ▶ `FUNC-agent-loop` · `FUNC-host-socket` · schema ▶ `SCHEMA-metrics-answer`
 
-###### 3.3.4.1.166  `FLOW-metrics-call` — Aufruf graph_metrics
+###### 3.3.4.1.172  `FLOW-metrics-call` — Aufruf graph_metrics
 
 Der Aufruf von graph_metrics durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/metrics.ts. (CR-GC-1016)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-metrics` · schema ▶ `SCHEMA-metrics-input`
 
-###### 3.3.4.1.167  `FLOW-metrics-request` — Kennzahl-Anfrage
+###### 3.3.4.1.173  `FLOW-metrics-request` — Kennzahl-Anfrage
 
 Der Graph der Arbeitskopie, den graph_metrics an die Kennzahl-Rechnungen gibt. Beleg: src/projections/metrics.ts.
 
 io ◀ `FUNC-graph-metrics` · io ▶ `FUNC-chain-metrics` · `FUNC-function-criticality` · `FUNC-module-metrics` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.168  `FLOW-module-metrics` — Modulkennzahlen je MOD
+###### 3.3.4.1.174  `FLOW-module-metrics` — Modulkennzahlen je MOD
 
 Instabilitaet, LCOM4, Kohaesion je Modul plus die geltende Urteils-Policy und ihre Herkunft. Wert und Schwelle verlassen den Host zusammen, damit die Anzeige keinen eigenen Zielwert braucht (CR-GC-329).
 
 io ◀ `FUNC-module-metrics` · io ▶ `FUNC-graph-metrics` · schema ▶ `SCHEMA-module-metrics`
 
-###### 3.3.4.1.169  `FLOW-mutate-answer` — graph_mutate-Antwort (Agent)
+###### 3.3.4.1.175  `FLOW-mutate-answer` — graph_mutate-Antwort (Agent)
 
 Die Antwort von graph_mutate an die Ablaufsteuerung: Gate-Urteil, im Probelauf mit Steuerungsdelta und Berichten zum Zug, dazu der Vorschlag an den Nutzer. Uebergabe: der MCP-Server ruft den Handler aus der Registry und gibt das Ergebnis zurueck.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.170  `FLOW-mutate-answer-host-socket` — graph_mutate-Antwort (host-socket)
+###### 3.3.4.1.176  `FLOW-mutate-answer-host-socket` — graph_mutate-Antwort (host-socket)
 
 Die Antwort von graph_mutate an den Host-Socket, der sie ueber host.sock an die angedockte Sitzung zurueckgibt. Uebergabe: handleLine ruft den Handler aus der Registry. (CR-GC-843)
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.171  `FLOW-mutate-answer-import-code-verb` — graph_mutate-Antwort (import-code)
+###### 3.3.4.1.177  `FLOW-mutate-answer-import-code-verb` — graph_mutate-Antwort (import-code)
 
 Die Antwort von graph_mutate an den Code-Import: das Gate-Urteil des Reseed-Batches. Uebergabe: executeImportCode ruft registry graph_mutate handler. (CR-GC-843)
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-import-code-verb` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.172  `FLOW-mutate-cmd-decode` — Mutate-Command (decode)
+###### 3.3.4.1.178  `FLOW-mutate-answer-import-sysml-verb` — graph_mutate-Antwort (import-sysml)
+
+Die Antwort von graph_mutate an den SysML-Import: das Gate-Urteil über die fehlenden Knoten und Kanten, als Trockenlauf oder geschrieben. Übergabe: executeImportSysml ruft registry graph_mutate handler. (CR-GC-1084)
+
+io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-import-sysml-verb` · schema ▶ `SCHEMA-mutate-answer`
+
+###### 3.3.4.1.179  `FLOW-mutate-cmd-decode` — Mutate-Command (decode)
 
 Die aus Format-E gelesenen Kommandos, zurueck an das graph_mutate-Werkzeug, das sie dem Gate gibt. Beleg: src/surface/write.ts, graph_mutate ruft formatEToCommands.
 
 io ◀ `FUNC-decode` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.173  `FLOW-mutate-cmd-graph-suggest` — Mutate-Command (graph-suggest)
+###### 3.3.4.1.180  `FLOW-mutate-cmd-graph-suggest` — Mutate-Command (graph-suggest)
 
 Schreibabsicht am Gate als MutateCommand-Batch. Verbindung FUNC-graph-suggest → FUNC-mutate; aufgetrennt aus FLOW-mutate-cmd (CR-GC-510).
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-mutate` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.174  `FLOW-mutate-cmd-host-socket` — Mutate-Command (host-socket)
+###### 3.3.4.1.181  `FLOW-mutate-cmd-host-socket` — Mutate-Command (host-socket)
 
 Der Schreibaufruf eines zweiten Prozesses, vom Socket an das Werkzeug des Besitzers weitergereicht. Beleg: src/surface/host-shim.ts, startHostSocket ruft tool.handler mit der geparsten Eingabe. (CR-GC-768)
 
 io ◀ `FUNC-host-socket` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.175  `FLOW-mutate-cmd-import-code-verb` — Mutate-Command (import-code-verb)
+###### 3.3.4.1.182  `FLOW-mutate-cmd-import-code-verb` — Mutate-Command (import-code-verb)
 
 Schreibabsicht am Gate als MutateCommand-Batch. Verbindung FUNC-import-code-verb → FUNC-mutate; aufgetrennt aus FLOW-mutate-cmd (CR-GC-510).
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.176  `FLOW-mutate-cmd-merge-nodes` — Mutate-Command (merge-nodes)
+###### 3.3.4.1.183  `FLOW-mutate-cmd-import-sysml-verb` — Mutate-Command (import-sysml)
+
+Die fehlenden Knoten und Kanten als Format-E-Batch, den import-sysml an graph_mutate gibt, ohne --apply als Trockenlauf. Beleg: src/surface/sysml-verbs.ts, executeImportSysml. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-command`
+
+###### 3.3.4.1.184  `FLOW-mutate-cmd-merge-nodes` — Mutate-Command (merge-nodes)
 
 Schreibabsicht am Gate als MutateCommand-Batch. Verbindung FUNC-merge-nodes → FUNC-mutate; aufgetrennt aus FLOW-mutate-cmd (CR-GC-510).
 
 io ◀ `FUNC-merge-nodes` · io ▶ `FUNC-mutate` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.177  `FLOW-mutate-cmd-test-ingest` — Mutate-Command (test-ingest)
+###### 3.3.4.1.185  `FLOW-mutate-cmd-test-ingest` — Mutate-Command (test-ingest)
 
 Schreibabsicht am Gate als MutateCommand-Batch. Verbindung FUNC-test-ingest → FUNC-mutate; aufgetrennt aus FLOW-mutate-cmd (CR-GC-510).
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-mutate` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.178  `FLOW-mutate-cmd-tool` — Mutate-Commands (Werkzeug an Gate)
+###### 3.3.4.1.186  `FLOW-mutate-cmd-tool` — Mutate-Commands (Werkzeug an Gate)
 
 Die Kommandos, die das graph_mutate-Werkzeug nach dem Lesen an das Gate gibt (harness.mutateWithStates). Beleg: src/surface/write.ts, graph_mutate.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-mutate` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.179  `FLOW-next-step-advice` — Naechster Schritt (Advisory)
+###### 3.3.4.1.187  `FLOW-next-step-advice` — Naechster Schritt (Advisory)
 
 Der Schritt, den generationStep an graph_generate zurueckgibt.
 
 io ◀ `FUNC-generation-step` · io ▶ `FUNC-graph-generate-tool` · schema ▶ `SCHEMA-generation-step`
 
-###### 3.3.4.1.180  `FLOW-ontology-json` — Graph-Datei (Snapshot)
+###### 3.3.4.1.188  `FLOW-ontology-json` — Graph-Datei (Snapshot)
 
 Der Inhalt der committeten Graph-Datei, gelesen fuer Seed und Reseed und an den Import uebergeben. (CR-GC-503)
 
 io ◀ `FUNC-seed-from-json` · io ▶ `FUNC-import` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.181  `FLOW-own-kuzu-request` — Kuzu-Besitz anfordern
+###### 3.3.4.1.189  `FLOW-own-kuzu-request` — Kuzu-Besitz anfordern
 
 Repo-Wurzel und Ereignis-Senke, mit denen serveHost ownKuzu ruft. Beleg: src/surface/host.ts.
 
 io ◀ `FUNC-serve-sse` · io ▶ `FUNC-own-kuzu-host` · schema ▶ `SCHEMA-own-kuzu-options`
 
-###### 3.3.4.1.182  `FLOW-own-kuzu-request-stdio` — Bruecke starten (stdio-Host)
+###### 3.3.4.1.190  `FLOW-own-kuzu-request-stdio` — Bruecke starten (stdio-Host)
 
 Der Auftrag des stdio-Hosts, die Live-Bruecke zu starten, die den Store selbst besitzt (maybeStartBridge). Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-own-kuzu-host` · schema ▶ `SCHEMA-own-kuzu-options`
 
-###### 3.3.4.1.183  `FLOW-plan-request` — Spur-Anfrage (verify:code)
+###### 3.3.4.1.191  `FLOW-plan-request` — Spur-Anfrage (verify:code)
 
 Die geaenderten Dateien und der Kontext, mit denen verify:code planCodeLane ruft. Beleg: scripts/verify-code.mjs.
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-plan-code-lane` · schema ▶ `SCHEMA-code-lane-plan`
 
-###### 3.3.4.1.184  `FLOW-plan-request-full` — Spur-Anfrage (schlupf:ci)
+###### 3.3.4.1.192  `FLOW-plan-request-full` — Spur-Anfrage (schlupf:ci)
 
 Die Dateien der Aenderung eines CR und der Kontext, mit denen schlupf:ci planCodeLane ruft. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-plan-code-lane` · schema ▶ `SCHEMA-code-lane-plan`
 
-###### 3.3.4.1.185  `FLOW-proxy-build` — Stellvertreter bauen
+###### 3.3.4.1.193  `FLOW-proxy-build` — Stellvertreter bauen
 
 Der Auftrag an buildProxyRegistry, die Stellvertreter-Werkzeuge fuer eine angedockte Sitzung zu bauen. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-host-proxy` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.186  `FLOW-proxy-call` — Werkzeugaufruf (Stellvertreter an Host)
+###### 3.3.4.1.194  `FLOW-proxy-call` — Werkzeugaufruf (Stellvertreter an Host)
 
 Ein Werkzeugaufruf einer angedockten Sitzung an den Host, ueber host.sock (callHost). Traegt jeden Werkzeugaufruf, nicht nur graph_mutate. Beleg: src/surface/host-shim.ts.
 
 io ◀ `FUNC-host-proxy` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-shim-request`
 
-###### 3.3.4.1.187  `FLOW-query-export` — Sichtauftrag an den Renderer
+###### 3.3.4.1.195  `FLOW-query-export` — Sichtauftrag an den Renderer
 
 Graph, Sicht und Systemname, mit denen graph_export je Sicht exportMarkdown ruft.
 
 io ◀ `FUNC-graph-export-snapshot` · io ▶ `FUNC-export-markdown` · schema ▶ `SCHEMA-markdown-view`
 
-###### 3.3.4.1.188  `FLOW-query-request-auto-export` — Query-Request (auto-export)
+###### 3.3.4.1.196  `FLOW-query-request-auto-export` — Query-Request (auto-export)
 
 Der entprellte Aufruf des graph_export-Werkzeugs nach einer angenommenen Mutation (250 ms, single-flight).
 
 io ◀ `FUNC-auto-export` · io ▶ `FUNC-graph-export-snapshot` · schema ▶ `SCHEMA-export-input`
 
-###### 3.3.4.1.189  `FLOW-read-bind` — Lese-Werkzeuge binden
+###### 3.3.4.1.197  `FLOW-read-bind` — Lese-Werkzeuge binden
 
 Der Werkzeug-Kontext, mit dem bindToolsToHarness die Lese-Werkzeuge bindet (bindReadTools). Beleg: src/surface/mcp-tools.ts. (CR-GC-849)
 
 io ◀ `FUNC-bind-tools` · io ▶ `FUNC-read-tools` · schema ▶ `SCHEMA-tool-context`
 
-###### 3.3.4.1.190  `FLOW-read-request` — Leseanfrage (Werkzeug an Kern)
+###### 3.3.4.1.198  `FLOW-read-request` — Leseanfrage (Werkzeug an Kern)
 
 Die Leseanfrage, die ein Lesewerkzeug (graph_impact, graph_expand, graph_elements) an den Kern gibt: Knoten, Tiefe, Filter. Beleg: src/surface/read.ts.
 
 io ◀ `FUNC-read-tools` · io ▶ `FUNC-graph-expand` · `FUNC-graph-impact` · `FUNC-list-elements` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.191  `FLOW-readiness-call` — Aufruf graph_readiness
+###### 3.3.4.1.199  `FLOW-readiness-call` — Aufruf graph_readiness
 
 Der Aufruf von graph_readiness durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-readiness-input`
 
-###### 3.3.4.1.192  `FLOW-readiness-report` — Readiness-Report
+###### 3.3.4.1.200  `FLOW-readiness-report` — Readiness-Report
 
 Der Bericht von graph_readiness an jeden, der ihn ueber das Werkzeug abfragt: die Ablaufsteuerung und das Dashboard ueber host.sock (detail:true, mit den rohen Verstoessen). Scores mit Nenner, Verstoesse je Regel, Kongruenzlage und zurueckgehaltene Kanten. (CR-GC-822)
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-agent-loop` · `FUNC-code-urteil` · `FUNC-host-socket` · schema ▶ `SCHEMA-readiness-report`
 
-###### 3.3.4.1.193  `FLOW-readiness-request` — Befunde (an die Marken)
+###### 3.3.4.1.201  `FLOW-readiness-request` — Befunde (an die Marken)
 
 Die Befunde einer Erhebung (evaluateAll), die graph_readiness an readinessOf gibt. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-compute-readiness` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.194  `FLOW-render-file` — Sicht als Datei
+###### 3.3.4.1.202  `FLOW-render-file` — Sicht als Datei
 
 Die geschriebene Datei der Sicht (md, docx oder pdf) samt Zusammenfassung an den Auftraggeber.
 
 io ◀ `FUNC-render-verb` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-render-summary`
 
-###### 3.3.4.1.195  `FLOW-render-view-request` — Sichtauftrag (render)
+###### 3.3.4.1.203  `FLOW-render-sysml-aufruf` — Aufruf render sysml
+
+Repo und Zielpfad, mit denen der CLI-Dispatch das Verb render sysml ruft. Beleg: src/cli.ts, case render, Sicht sysml. (CR-GC-1084)
+
+io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-render-sysml-verb` · schema ▶ `SCHEMA-render-sysml-optionen`
+
+###### 3.3.4.1.204  `FLOW-render-sysml-summary` — Zusammenfassung render sysml
+
+Die geschriebene SysML-Datei samt Zusammenfassung an den Auftraggeber.
+
+io ◀ `FUNC-render-sysml-verb` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-render-sysml-summary`
+
+###### 3.3.4.1.205  `FLOW-render-view-request` — Sichtauftrag (render)
 
 Die angeforderte Sicht aus graphcode render, geprueft gegen MarkdownViewSchema, an den Renderer.
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-export-markdown` · schema ▶ `SCHEMA-markdown-view`
 
-###### 3.3.4.1.196  `FLOW-reseed-answer` — Antwort graph_reseed
+###### 3.3.4.1.206  `FLOW-reseed-answer` — Antwort graph_reseed
 
 Die Antwort von graph_reseed: Zahl der Knoten und Kanten nach dem Neuaufbau. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-reseed-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.197  `FLOW-reseed-call` — Aufruf graph_reseed
+###### 3.3.4.1.207  `FLOW-reseed-call` — Aufruf graph_reseed
 
 Der Aufruf von graph_reseed durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/surface/write.ts. (CR-GC-1017)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-reseed-tool` · schema ▶ `SCHEMA-reseed-input`
 
-###### 3.3.4.1.198  `FLOW-reseed-order` — Reseed-Auftrag
+###### 3.3.4.1.208  `FLOW-reseed-order` — Reseed-Auftrag
 
 Der serialisierte Auftrag, den Store aus dem Snapshot neu aufzusetzen. Beleg: src/kernel/harness.ts, reseed ruft applyReseed hinter dem Single-Writer. (CR-GC-768)
 
 io ◀ `FUNC-reseed` · io ▶ `FUNC-apply-reseed` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.199  `FLOW-reseed-order-open` — Neuaufbau-Auftrag (Store oeffnen)
+###### 3.3.4.1.209  `FLOW-reseed-order-open` — Neuaufbau-Auftrag (Store oeffnen)
 
 Der Neuaufbau aus der committeten SSOT, den GraphStore.open bei Schema-Abweichung anstoesst (applyReseed). Beleg: src/kernel/graph-store.ts.
 
 io ◀ `FUNC-open-store` · io ▶ `FUNC-apply-reseed` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.200  `FLOW-reseed-request` — Reseed-Anfrage (Werkzeug)
+###### 3.3.4.1.210  `FLOW-reseed-request` — Reseed-Anfrage (Werkzeug)
 
 Der Aufruf harness.reseed aus dem Werkzeug graph_reseed, mit optionalem Pfad. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-reseed-tool` · io ▶ `FUNC-reseed` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.201  `FLOW-reseed-snapshot` — Snapshot zum Reseed
+###### 3.3.4.1.211  `FLOW-reseed-snapshot` — Snapshot zum Reseed
 
 Der bereitgestellte Snapshot eines Commits auf dem Weg zum Neuaufsetzen. Beleg: src/surface/rewind.ts, executeRewind ruft harness.reseed. (CR-GC-768)
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-reseed` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.202  `FLOW-reseeded-graph` — Snapshot zum Neuaufsetzen
+###### 3.3.4.1.212  `FLOW-reseeded-graph` — Snapshot zum Neuaufsetzen
 
 Der Pfad des bereitgestellten Snapshots, den applyReseed nach dem Leeren des Stores an seedFromJsonFile gibt. Beleg: src/kernel/harness-import.ts:240-241.
 
 io ◀ `FUNC-apply-reseed` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.203  `FLOW-rewind-summary` — Rewind-Zusammenfassung
+###### 3.3.4.1.213  `FLOW-rewind-summary` — Rewind-Zusammenfassung
 
 Die Zusammenfassung von graphcode rewind auf der Schale: Ref, Snapshot, wiederhergestellter Stand. Beleg: src/cli.ts schreibt executeRewind nach stderr (CR-GC-311, CR-GC-823)
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-rewind-summary`
 
-###### 3.3.4.1.204  `FLOW-rule-findings` — Regelbefunde
+###### 3.3.4.1.214  `FLOW-rule-findings` — Regelbefunde
 
 Die Befunde des Gate-Katalogs ueber den aktuellen Graphen (harness.evaluateRules). Das Gate urteilt damit, der Health-Endpunkt prueft damit, dass das Gate verdrahtet ist. Kein Urteil ueber eine Mutation, das traegt FLOW-gate-verdict. (CR-GC-501)
 
 io ◀ `FUNC-evaluate-rules` · io ▶ `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · `FUNC-graph-suggest` · `FUNC-health-endpoint` · `FUNC-mutate` · `FUNC-rules-tool` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.205  `FLOW-rules-answer` — Regelbefunde (Antwort)
+###### 3.3.4.1.215  `FLOW-rules-answer` — Regelbefunde (Antwort)
 
 Die Regelbefunde, wie rules_evaluate oder rules_get_violations sie der Ablaufsteuerung geben.
 
 io ◀ `FUNC-rules-tool` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.206  `FLOW-rules-get-violations-call` — Aufruf rules_get_violations
+###### 3.3.4.1.216  `FLOW-rules-get-violations-call` — Aufruf rules_get_violations
 
 Der Aufruf von rules_get_violations durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-rules-tool` · schema ▶ `SCHEMA-rules-get-violations-input`
 
-###### 3.3.4.1.207  `FLOW-schema-fingerprint` — Schema-Fingerabdruck
+###### 3.3.4.1.217  `FLOW-schema-fingerprint` — Schema-Fingerabdruck
 
 Der aktuelle und der gespeicherte Fingerabdruck der DDL, an GraphStore.open.
 
 io ◀ `FUNC-schema-guard` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-schema-fingerprint`
 
-###### 3.3.4.1.208  `FLOW-schlupf-ci-ausgabe` — Ausgabe (schlupf:ci)
+###### 3.3.4.1.218  `FLOW-schlupf-ci-ausgabe` — Ausgabe (schlupf:ci)
 
 Je CI-Lauf auf stderr: geschriebene Zeilen, Schlupf je CR und uebersprungene Laeufe mit Grund. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.209  `FLOW-schlupf-request` — Schlupf-Anfrage
+###### 3.3.4.1.219  `FLOW-schlupf-request` — Schlupf-Anfrage
 
 Rote Tests, Auswahl und reine Graph-Treffer, die schlupf:ci an schlupfVon gibt. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-measure-test-schlupf` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.210  `FLOW-schlupf-result` — Schlupf
+###### 3.3.4.1.220  `FLOW-schlupf-result` — Schlupf
 
 Der Schlupf, den schlupfVon an schlupf:ci zurueckgibt. Beleg: src/projections/test-schlupf.ts.
 
 io ◀ `FUNC-measure-test-schlupf` · io ▶ `FUNC-schlupf-aus-ci` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.211  `FLOW-schlupf-zeile` — Schlupf-Zeile
+###### 3.3.4.1.221  `FLOW-schlupf-zeile` — Schlupf-Zeile
 
 Die Zeile in docs/messung/testauswahl.jsonl und auf stderr, die schlupf:ci je CR und CI-Lauf schreibt.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-schlupf-zeile`
 
-###### 3.3.4.1.212  `FLOW-seed-request` — Erstbefuellung (Hoststart)
+###### 3.3.4.1.222  `FLOW-seed-request` — Erstbefuellung (Hoststart)
 
 Die Erstbefuellung eines leeren Stores beim Hoststart (harness.seedFromJson). Beleg: src/surface/mcp-server.ts, bootHost.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.213  `FLOW-seed-request-import-code` — Erstbefuellung (import-code)
+###### 3.3.4.1.223  `FLOW-seed-request-import-code` — Erstbefuellung (import-code)
 
 Die Erstbefuellung eines leeren Stores vor dem Code-Import. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.214  `FLOW-seed-request-render` — Erstbefuellung (render)
+###### 3.3.4.1.224  `FLOW-seed-request-import-sysml` — Erstbefuellung (import-sysml)
+
+Die Erstbefuellung eines leeren Stores, bevor graphcode import-sysml den Bestand liest. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
+
+###### 3.3.4.1.225  `FLOW-seed-request-render` — Erstbefuellung (render)
 
 Die Erstbefuellung eines leeren Stores, bevor graphcode render die Sicht rendert. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
 
-###### 3.3.4.1.215  `FLOW-select-request` — Auswahl-Anfrage (testImpact)
+###### 3.3.4.1.226  `FLOW-seed-request-render-sysml` — Erstbefuellung (render sysml)
+
+Die Erstbefuellung eines leeren Stores, bevor graphcode render sysml exportiert. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-render-sysml-verb` · io ▶ `FUNC-seed-from-json` · schema ▶ `SCHEMA-ontology-json`
+
+###### 3.3.4.1.227  `FLOW-select-request` — Auswahl-Anfrage (testImpact)
 
 Graph und Aenderungsmenge, die testImpact an impactedTests gibt. Beleg: src/kernel/harness.ts.
 
 io ◀ `FUNC-resolve-tests-from-code` · io ▶ `FUNC-select-tests` · schema ▶ `SCHEMA-test-impact-anfrage`
 
-###### 3.3.4.1.216  `FLOW-select-request-lane` — Auswahl-Anfrage (Code-Spur)
+###### 3.3.4.1.228  `FLOW-select-request-lane` — Auswahl-Anfrage (Code-Spur)
 
 Committeter Graph und Knoten der Aenderung, die planCodeLane an impactedTests gibt. Beleg: src/projections/test-selection-audit.ts.
 
 io ◀ `FUNC-plan-code-lane` · io ▶ `FUNC-select-tests` · schema ▶ `SCHEMA-test-impact-anfrage`
 
-###### 3.3.4.1.217  `FLOW-selected-tests` — Gewaehlte Tests
+###### 3.3.4.1.229  `FLOW-selected-tests` — Gewaehlte Tests
 
 Die betroffenen TEST-Knoten, die impactedTests an den Aufrufer zurueckgibt. Beleg: src/kernel/measure/test-selection.ts.
 
 io ◀ `FUNC-select-tests` · io ▶ `FUNC-plan-code-lane` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-impacted-tests`
 
-###### 3.3.4.1.218  `FLOW-service-verb-aufruf` — Werkzeugaufruf eines Service-Verbs
+###### 3.3.4.1.230  `FLOW-service-verb-aufruf` — Werkzeugaufruf eines Service-Verbs
 
 Der Werkzeugaufruf eines Service-Verbs an den Host-Socket: Werkzeugname und Eingabe als eine JSON-Zeile. Beleg: src/surface/service-verbs.ts, executeServiceVerb ruft callHost. (CR-GC-1058)
 
 io ◀ `FUNC-service-verbs` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-shim-request`
 
-###### 3.3.4.1.219  `FLOW-session-end` — Sitzungsende
+###### 3.3.4.1.231  `FLOW-session-end` — Sitzungsende
 
 Das Ende der Sitzung: der stdio-Client schliesst, ein Signal kommt oder der Store-Lock geht verloren. Der Grund ist ein Wert aus SCHEMA-sitzungsende. Beleg: src/surface/session-lifecycle.ts, installTriggers und end. (CR-GC-989)
 
 io ◀ `ACTOR-auftraggeber` · io ▶ `FUNC-session-shutdown` · schema ▶ `SCHEMA-sitzungsende`
 
-###### 3.3.4.1.220  `FLOW-session-entry` — Sitzungseintrag
+###### 3.3.4.1.232  `FLOW-session-entry` — Sitzungseintrag
 
 Der Eintrag, den eine Sitzung beim Anhaengen unter .graphcode/sessions fuer sich selbst schreibt: PID, Rechner, Startzeit.
 
 io ◀ `FUNC-gve-supervise` · io ▶ `FUNC-gve-sessions` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.221  `FLOW-session-registry` — Sitzungsregister
+###### 3.3.4.1.233  `FLOW-session-registry` — Sitzungsregister
 
 Die noch lebenden Sitzungen eines Repos: aus den Eintraegen unter .graphcode/sessions gefiltert, tote PIDs entfernt. Darauf entscheidet das Anhaengen, ob noch ein Viewer gebraucht wird.
 
 io ◀ `FUNC-gve-sessions` · io ▶ `FUNC-gve-supervise` · schema ▶ `SCHEMA-session-registry`
 
-###### 3.3.4.1.222  `FLOW-skill-request` — Skill-Aufruf
+###### 3.3.4.1.234  `FLOW-skill-request` — Skill-Aufruf
 
 Aufruf eines Skills durch den Menschen: Absicht, Zielausschnitt, Optionen. Autoren- und Berichts-Skills nehmen denselben Auftrag entgegen.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-author-actor` · `FUNC-author-req` · `FUNC-author-uc` · `FUNC-close-violations` · `FUNC-import-code` · `FUNC-import-doc` · `FUNC-se-bau` · `FUNC-se-cdr` · `FUNC-se-conops` · `FUNC-se-constraints` · `FUNC-se-fmea` · `FUNC-se-generate` · `FUNC-se-help` · `FUNC-se-irr` · `FUNC-se-laufzeit` · `FUNC-se-modulebene` · `FUNC-se-optimize` · `FUNC-se-plan` · `FUNC-se-retro` · `FUNC-se-review` · `FUNC-se-status` · `FUNC-se-top-level` · `FUNC-se-trade` · `FUNC-se-umbau` · `FUNC-se-vorbereitung` · `FUNC-test` · `FUNC-test-ui` · schema ▶ `SCHEMA-auftragstext`
 
-###### 3.3.4.1.223  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
+###### 3.3.4.1.235  `FLOW-skill-sync-result-sync-skills` — Skill-Sync-Bericht (cli-dispatch)
 
 Der Bericht des Skill-Abgleichs an den Einsprung: Pfad der Repo-Wurzel und die Listen added, updated, unchanged, removed. Verbindung FUNC-sync-skills zu FUNC-cli-dispatch. Beleg: src/cli.ts, syncSkills(process.cwd()).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.224  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
+###### 3.3.4.1.236  `FLOW-skill-sync-result-upgrade` — Skill-Sync-Bericht (upgrade)
 
 Der Bericht des Trockenlaufs von syncSkills an upgrade: added und removed werden zu missingSkills und staleSkills. Verbindung FUNC-sync-skills zu FUNC-upgrade. Beleg: src/surface/upgrade.ts, syncImpl(repoRoot, { dry: true }).
 
 io ◀ `FUNC-sync-skills` · io ▶ `FUNC-upgrade` · schema ▶ `SCHEMA-skill-sync-result`
 
-###### 3.3.4.1.225  `FLOW-snapshot-request` — Messanfrage (generationStep)
+###### 3.3.4.1.237  `FLOW-snapshot-request` — Messanfrage (generationStep)
 
 Graph und Metrikpolitik, die generationStep an takeSteeringSnapshot gibt. Beleg: src/loop/generate.ts.
 
 io ◀ `FUNC-generation-step` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.226  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
+###### 3.3.4.1.238  `FLOW-snapshot-request-mutate` — Messanfrage (graph_mutate)
 
 Graph und Metrikpolitik, die graph_mutate im Probelauf vor und nach dem Zug an takeSteeringSnapshot gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.227  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
+###### 3.3.4.1.239  `FLOW-snapshot-request-readiness` — Messanfrage (graph_readiness)
 
 Graph und Metrikpolitik, die graph_readiness an takeSteeringSnapshot gibt. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.228  `FLOW-socket-close` — Host-Socket schliessen
+###### 3.3.4.1.240  `FLOW-socket-close` — Host-Socket schliessen
 
 Der Auftrag beim Sitzungsende, den Host-Socket zu schliessen und die Socket-Datei zu entfernen. Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-session-shutdown` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.229  `FLOW-socket-start` — Host-Socket starten
+###### 3.3.4.1.241  `FLOW-socket-start` — Host-Socket starten
 
 Die Werkzeug-Registry, mit der bootHost den Host-Socket startet. Beleg: src/surface/mcp-server.ts, bootHost.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-host-socket` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.230  `FLOW-sse-frame` — SSE-Frame (versioniert)
+###### 3.3.4.1.242  `FLOW-sse-frame` — SSE-Frame (versioniert)
 
 Das Live-Update-Event auf der Leitung zum Viewer: broadcast vergibt die fortlaufende id, damit ein Viewer per Last-Event-ID wieder aufsetzen kann. Inhalt wie FLOW-live-event, plus Version. (CR-GC-501) BENANNTE OFFENE DIFFERENZ: graph-view-edit abonniert /events heute nicht, es beobachtet die Snapshot-Datei; das Abo ist Ziel von CR-GC-809. (CR-GC-822)
 
 io ◀ `FUNC-broadcast-diff` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.231  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
+###### 3.3.4.1.243  `FLOW-steering-delta` — Steering-Delta (vor/nach Kandidat)
 
 Blockierende Fehler vorher und nachher plus Score-Delta je Dimension. Das erste Sachkriterium der Kandidaten-Rangfolge.
 
 io ◀ `FUNC-compute-steering-delta` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-steering-delta`
 
-###### 3.3.4.1.232  `FLOW-steering-pair` — Snapshot-Paar
+###### 3.3.4.1.244  `FLOW-steering-pair` — Snapshot-Paar
 
 Die zwei Steuerungs-Snapshots vor und nach dem Probelauf, die graph_mutate an computeSteeringDelta gibt. Beleg: src/surface/write.ts.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-compute-steering-delta` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.233  `FLOW-steering-snapshot` — Steering-Snapshot
+###### 3.3.4.1.245  `FLOW-steering-snapshot` — Steering-Snapshot
 
 Das Ergebnis der EINEN Messung: gemappter Graph, voller Regelstrom, blockierende Fehler, Readiness-Report. Alles Weitere ist Projektion davon.
 
 io ◀ `FUNC-take-steering-snapshot` · io ▶ `FUNC-generation-step` · `FUNC-graph-mutate-tool` · `FUNC-graph-readiness` · schema ▶ `SCHEMA-steering-snapshot`
 
-###### 3.3.4.1.234  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
+###### 3.3.4.1.246  `FLOW-steering-trigger-agent` — Runden-Ausloeser (Agent)
 
 Der Aufruf von graph_generate durch die Ablaufsteuerung: Intention, defer, task, peek.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-generate-tool` · schema ▶ `SCHEMA-generate-input`
 
-###### 3.3.4.1.235  `FLOW-store-build` — Store und Lock anlegen
+###### 3.3.4.1.247  `FLOW-store-build` — Store und Lock anlegen
 
 Store und Lock, die die Harness-Fabrik beim Bau des Harness anlegt. Beleg: src/kernel/harness.ts, GraphCodeHarness legt GraphStore und StoreLock an. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-claim-store-lock` · `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.236  `FLOW-store-close` — Store schliessen
+###### 3.3.4.1.248  `FLOW-store-close` — Store schliessen
 
 Das Schliessen des Stores am Sitzungsende: serveStdio ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/mcp-server.ts. (CR-GC-849)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.237  `FLOW-store-close-cli` — Store schliessen (CLI)
+###### 3.3.4.1.249  `FLOW-store-close-cli` — Store schliessen (CLI)
 
 Das Schliessen des Stores beim CLI-Abschluss: shutdown ruft harness.close, das GraphStore.close ruft. Beleg: src/cli.ts. (CR-GC-849)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.238  `FLOW-store-close-render` — Store schliessen (render)
+###### 3.3.4.1.250  `FLOW-store-close-import-sysml` — Store schliessen (import-sysml)
+
+Das Schliessen des Stores am Ende von graphcode import-sysml: harness.close ruft GraphStore.close. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.251  `FLOW-store-close-render` — Store schliessen (render)
 
 Das Schliessen des Stores am Ende von graphcode render: harness.close ruft GraphStore.close. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.239  `FLOW-store-close-rewind` — Store schliessen (rewind)
+###### 3.3.4.1.252  `FLOW-store-close-render-sysml` — Store schliessen (render sysml)
+
+Das Schliessen des Stores am Ende von graphcode render sysml: harness.close ruft GraphStore.close. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-render-sysml-verb` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.253  `FLOW-store-close-rewind` — Store schliessen (rewind)
 
 Das Schliessen des Stores am Ende von rewind: executeRewind ruft harness.close, das GraphStore.close ruft. Beleg: src/surface/rewind.ts. (CR-GC-849)
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-graph-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.240  `FLOW-store-load` — Geladener Graph
+###### 3.3.4.1.254  `FLOW-store-load` — Geladener Graph
 
 Der aus Kuzu geladene Graph, den open() beim Oeffnen von load() bekommt. Beleg: src/kernel/graph-store.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.241  `FLOW-store-open` — Store oeffnen (serveStdio)
+###### 3.3.4.1.255  `FLOW-store-open` — Store oeffnen (serveStdio)
 
 Der Aufruf harness.initialize, der den Store oeffnet; serveStdio wartet darauf, er ist die Store-Wahl (CR-GC-218). Beleg: src/surface/mcp-server.ts.
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.242  `FLOW-store-open-import-code` — Store oeffnen (import-code)
+###### 3.3.4.1.256  `FLOW-store-open-import-code` — Store oeffnen (import-code)
 
 Der Aufruf harness.initialize aus import-code. Beleg: src/surface/import-code-verb.ts.
 
 io ◀ `FUNC-import-code-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.243  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
+###### 3.3.4.1.257  `FLOW-store-open-import-sysml` — Store oeffnen (import-sysml)
+
+Der Aufruf harness.initialize aus graphcode import-sysml. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.258  `FLOW-store-open-own-kuzu` — Store oeffnen (ownKuzu)
 
 Der Aufruf harness.initialize aus ownKuzu. Beleg: src/kernel/own-kuzu.ts.
 
 io ◀ `FUNC-own-kuzu-host` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.244  `FLOW-store-open-render` — Store oeffnen (render)
+###### 3.3.4.1.259  `FLOW-store-open-render` — Store oeffnen (render)
 
 Der Aufruf harness.initialize aus graphcode render. Beleg: src/surface/render-verb.ts. (CR-GC-909)
 
 io ◀ `FUNC-render-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.245  `FLOW-store-open-rewind` — Store oeffnen (rewind)
+###### 3.3.4.1.260  `FLOW-store-open-render-sysml` — Store oeffnen (render sysml)
+
+Der Aufruf harness.initialize aus graphcode render sysml. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)
+
+io ◀ `FUNC-render-sysml-verb` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.261  `FLOW-store-open-rewind` — Store oeffnen (rewind)
 
 Der Aufruf harness.initialize aus rewind. Beleg: src/surface/rewind.ts.
 
 io ◀ `FUNC-rewind` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.246  `FLOW-store-ownership` — Store-Besitzanspruch
+###### 3.3.4.1.262  `FLOW-store-ownership` — Store-Besitzanspruch
 
 Der zugesprochene Store-Besitz an GraphStore.open; ohne ihn wirft open StoreOwnershipError (Wahl verloren).
 
 io ◀ `FUNC-claim-store-lock` · io ▶ `FUNC-open-store` · schema ▶ `SCHEMA-lock-owner`
 
-###### 3.3.4.1.247  `FLOW-store-query` — Store-Abfrage
+###### 3.3.4.1.263  `FLOW-store-query` — Store-Abfrage
 
 Die Antwort des Kuzu-Adapters auf eine Leseanfrage: Teilgraph, Elementliste oder ganzer Graph aus dem persistierten Store. Die Lesewege des Harness fragen den Adapter direkt, nicht ueber GraphStore. Uebergabe: createHarness gibt denselben Adapter an GraphStore und an den Harness. (CR-GC-843)
 
 io ◀ `FUNC-graph-store` · io ▶ `FUNC-graph-expand` · `FUNC-graph-impact` · `FUNC-list-elements` · `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.248  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
+###### 3.3.4.1.264  `FLOW-store-rebuild-notice` — Store-Neuaufbau-Meldung
 
 Der GraphStore meldet beim Start, dass er den Store nach einem Schemawechsel aus der SSOT neu befuellt hat; was vorher nur im Store stand und nicht exportiert war, ist fort. Beleg: src/kernel/graph-store.ts, open schreibt formatStoreRebuildNotice auf stderr (CR-GC-831).
 
 io ◀ `FUNC-open-store` · io ▶ `ACTOR-auftraggeber` · schema ▶ `SCHEMA-store-rebuild-notice`
 
-###### 3.3.4.1.249  `FLOW-suggest-answer` — Antwort graph_suggest
+###### 3.3.4.1.265  `FLOW-suggest-answer` — Antwort graph_suggest
 
 Die Antwort von graph_suggest an die Ablaufsteuerung: die gerankten Kandidaten mit Urteil und Bericht je Probelauf. Beleg: src/loop/suggest.ts.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-suggest-answer`
 
-###### 3.3.4.1.250  `FLOW-suggest-call` — Aufruf graph_suggest
+###### 3.3.4.1.266  `FLOW-suggest-call` — Aufruf graph_suggest
 
 Der Aufruf von graph_suggest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/loop/suggest.ts. (CR-GC-1016)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-graph-suggest` · schema ▶ `SCHEMA-suggest-input`
 
-###### 3.3.4.1.251  `FLOW-target-profile` — Zielprofil
+###### 3.3.4.1.267  `FLOW-target-profile` — Zielprofil
 
 Das geladene und gepruefte Profil: die 3-7 Themen der Intention. Erzeugt von target-profile-load aus der Rohform. (CR-GC-861: ohne Gewichte und Zielkonflikte)
 
 io ◀ `FUNC-target-profile-load` · io ▶ `FUNC-graph-generate-tool` · `FUNC-graph-readiness` · `FUNC-vorschlag` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.252  `FLOW-target-profile-file` — Zielprofil (Rohform)
+###### 3.3.4.1.268  `FLOW-target-profile-file` — Zielprofil (Rohform)
 
 Die Profildatei, wie der Skill se:target-profile oder ein Hand-Edit sie nach .graphcode/target-profile.json schreibt: ungeprueft, die Themen der Intention.
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-target-profile-load` · schema ▶ `SCHEMA-target-profile`
 
-###### 3.3.4.1.253  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
+###### 3.3.4.1.269  `FLOW-test-impact-request` — Testauswahl-Anfrage (graph_tests)
 
 Die Aenderungsmenge und Tiefe, mit denen graph_tests harness.testImpact ruft. Beleg: src/projections/report.ts.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.254  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
+###### 3.3.4.1.270  `FLOW-test-impact-request-ingest` — Testauswahl-Anfrage (graph_test_ingest)
 
 Die Aenderungsmenge, mit der graph_test_ingest harness.testImpact ruft. Beleg: src/projections/testreport.ts.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-resolve-tests-from-code` · schema ▶ `SCHEMA-harness-handle`
 
-###### 3.3.4.1.255  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
+###### 3.3.4.1.271  `FLOW-test-ingest-answer` — graph_test_ingest-Antwort
 
 Die Antwort von graph_test_ingest: zugeordnete Ergebnisse, zurueckgenommene Ergebnisse, Knoten ohne Lauf.
 
 io ◀ `FUNC-test-ingest` · io ▶ `FUNC-aenderung-melden` · `FUNC-agent-loop` · schema ▶ `SCHEMA-test-ingest-answer`
 
-###### 3.3.4.1.256  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
+###### 3.3.4.1.272  `FLOW-test-ingest-call` — Aufruf graph_test_ingest
 
 Der Aufruf von graph_test_ingest ueber MCP-stdio mit Bericht und Changeset der Aenderung.
 
 io ◀ `FUNC-aenderung-melden` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.257  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
+###### 3.3.4.1.273  `FLOW-test-ingest-call-agent` — Aufruf graph_test_ingest (Agent)
 
 Der Aufruf von graph_test_ingest durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/testreport.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-test-ingest` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.258  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
+###### 3.3.4.1.274  `FLOW-test-run-report-code` — Testlauf-Bericht (Spur CODE)
 
 Der vitest-Bericht der Code-Spur mit der Aenderungsmenge, den verify:code ueber graph_test_ingest zurueckmeldet (meldeZurueck).
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-aenderung-melden` · schema ▶ `SCHEMA-test-ingest-input`
 
-###### 3.3.4.1.259  `FLOW-test-selection` — Selektive Testauswahl
+###### 3.3.4.1.275  `FLOW-test-selection` — Selektive Testauswahl
 
 Das minimale selektive Laufkommando mit den aufgeloesten TESTs, den Coverage-Zahlen und dem, was unaufloesbar blieb.
 
 io ◀ `FUNC-deduce-tests` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-test-selection`
 
-###### 3.3.4.1.260  `FLOW-tests-call` — Aufruf graph_tests
+###### 3.3.4.1.276  `FLOW-tests-call` — Aufruf graph_tests
 
 Der Aufruf von graph_tests durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)
 
 io ◀ `FUNC-agent-loop` · io ▶ `FUNC-deduce-tests` · schema ▶ `SCHEMA-tests-input`
 
-###### 3.3.4.1.261  `FLOW-tool-context` — Werkzeug-Kontext
+###### 3.3.4.1.277  `FLOW-tool-context` — Werkzeug-Kontext
 
 Der je Prozess einmal gepraegte Kontext, den jeder Werkzeugaufruf liest: Graphversion, Sitzungskennung, Aufrufer, Repo-Wurzel.
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-bind-tools` · schema ▶ `SCHEMA-tool-context`
 
-###### 3.3.4.1.262  `FLOW-tool-registry` — Werkzeug-Register
+###### 3.3.4.1.278  `FLOW-tool-context-import-sysml` — Werkzeugkontext (import-sysml)
+
+Der Harness, aus dem import-sysml ueber bindToolsWithContext den Werkzeugkontext baut; er liefert die graphVersion vor und nach dem Batch. Beleg: src/surface/sysml-verbs.ts, executeImportSysml. (CR-GC-1084)
+
+io ◀ `FUNC-import-sysml-verb` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-harness-handle`
+
+###### 3.3.4.1.279  `FLOW-tool-registry` — Werkzeug-Register
 
 Das gebundene Werkzeugregister, das der Server ueber stdio anbietet: je Werkzeug Name, Eingabeschema und Handler.
 
 io ◀ `FUNC-bind-tools` · io ▶ `FUNC-serve-stdio` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.263  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
+###### 3.3.4.1.280  `FLOW-tool-surface` — Werkzeug-Oberflaeche am Agenten
 
 Die gebundenen Werkzeuge, wie der Agent sie ueber stdio sieht und ruft. Beleg: src/surface/mcp-server.ts, serveStdio verbindet den Server mit dem stdio-Transport. (CR-GC-768)
 
 io ◀ `FUNC-serve-stdio` · io ▶ `FUNC-agent-loop` · schema ▶ `SCHEMA-mcp-tool-registry`
 
-###### 3.3.4.1.264  `FLOW-trajectory` — Trajectory/Outcome
+###### 3.3.4.1.281  `FLOW-trajectory` — Trajectory/Outcome
 
 append-only Lern-Emission.
 
 io ◀ `FUNC-emit-trajectory` · io ▶ `ACTOR-learning-engine` · schema ▶ `SCHEMA-trajectory`
 
-###### 3.3.4.1.265  `FLOW-trajectory-entry` — Trajektorie-Eintrag
+###### 3.3.4.1.282  `FLOW-trajectory-entry` — Trajektorie-Eintrag
 
 Der Audit-Eintrag, den recordAudit direkt an materializeTrajectory gibt; recordAudit wartet auf die Projektion. Beleg: src/surface/tool-context.ts. (CR-GC-849)
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-emit-trajectory` · schema ▶ `SCHEMA-audit-record`
 
-###### 3.3.4.1.266  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
+###### 3.3.4.1.283  `FLOW-typbindung-aufruf` — Typbindung-Aufruf
 
 Repo und Ziel, mit denen der CLI-Dispatch das Verb typbindung ruft. Beleg: src/cli.ts, case typbindung. (CR-GC-1027)
 
 io ◀ `FUNC-cli-dispatch` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-optionen`
 
-###### 3.3.4.1.267  `FLOW-typbindung-bericht` — Typbindung-Bericht
+###### 3.3.4.1.284  `FLOW-typbindung-bericht` — Typbindung-Bericht
 
 Bindungsdatei und Befunde, die das Verb an den CLI-Dispatch zurueckgibt. Beleg: src/surface/typbindung-verb.ts, executeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-cli-dispatch` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.268  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
+###### 3.3.4.1.285  `FLOW-typbindung-eingabe` — Typbindung-Anfrage
 
 Snapshot als Graph, Aufrufe, Abstaende, Quelltexte und Altlast, die das Verb typbindung an den Erzeuger gibt. Beleg: src/surface/typbindung-verb.ts, erzeugeTypbindung. (CR-GC-1027)
 
 io ◀ `FUNC-typbindung-verb` · io ▶ `FUNC-erzeuge-typbindung` · schema ▶ `SCHEMA-typbindung-eingabe`
 
-###### 3.3.4.1.269  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
+###### 3.3.4.1.286  `FLOW-typbindung-ergebnis` — Typbindung-Ergebnis
 
 Bindungsdatei und Befunde, die der Erzeuger an das Verb zurueckgibt. Beleg: src/projections/typbindung.ts, typbindungen. (CR-GC-1027)
 
 io ◀ `FUNC-erzeuge-typbindung` · io ▶ `FUNC-typbindung-verb` · schema ▶ `SCHEMA-typbindung-ergebnis`
 
-###### 3.3.4.1.270  `FLOW-update-hook` — Update-Hook anlegen
+###### 3.3.4.1.287  `FLOW-update-hook` — Update-Hook anlegen
 
 Der Update-Hook, den die Harness-Fabrik beim Bau registriert (registerEmitters ruft makeUpdateEventHook). Beleg: src/surface/create-harness.ts. (CR-GC-849)
 
 io ◀ `FUNC-create-harness` · io ▶ `FUNC-emit-update-event` · schema ▶ `SCHEMA-update-event`
 
-###### 3.3.4.1.271  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
+###### 3.3.4.1.288  `FLOW-verlauf-bereitschaft` — Verlauf-Befunde an Marken
 
 Die Befunde eines alten Stands, die die Verlaufsrechnung an die Marken-Rechnung gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-compute-readiness` · schema ▶ `SCHEMA-rule-violation`
 
-###### 3.3.4.1.272  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
+###### 3.3.4.1.289  `FLOW-verlauf-konformanz` — Verlauf-Stand an Konformanz
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an die Konformanz-Erhebung gibt; ohne Repo-Wurzel laufen die RC-Regeln nicht.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-check-code-conformance` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.273  `FLOW-verlauf-report` — Verlauf-Bericht
+###### 3.3.4.1.290  `FLOW-verlauf-report` — Verlauf-Bericht
 
 Die Reihe der Staende mit Marken, Befunden je Stufe, Steuerwert, Tests und Ketten, die graph_readiness bei verlauf antwortet.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-graph-readiness` · schema ▶ `SCHEMA-verlauf`
 
-###### 3.3.4.1.274  `FLOW-verlauf-request` — Verlauf-Anfrage
+###### 3.3.4.1.291  `FLOW-verlauf-request` — Verlauf-Anfrage
 
 Die Zahl der juengsten Staende, die graph_readiness an die Verlaufsrechnung gibt.
 
 io ◀ `FUNC-graph-readiness` · io ▶ `FUNC-stand-verlauf` · schema ▶ `SCHEMA-verlauf-request`
 
-###### 3.3.4.1.275  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
+###### 3.3.4.1.292  `FLOW-verlauf-snapshot` — Verlauf-Stand an Snapshot
 
 Der Graph eines alten Stands, den die Verlaufsrechnung an den Steuerungs-Snapshot gibt.
 
 io ◀ `FUNC-stand-verlauf` · io ▶ `FUNC-take-steering-snapshot` · schema ▶ `SCHEMA-ontology-graph`
 
-###### 3.3.4.1.276  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
+###### 3.3.4.1.293  `FLOW-vertragstest-bericht` — Vertragstest-Bericht
 
 Der Bericht je SCHEMA (Faelle und verworfene Faelle oder Fehler) vom Erzeuger an das Verb
 
 io ◀ `FUNC-erzeuge-vertragstests` · io ▶ `FUNC-vertragstest-verb` · schema ▶ `SCHEMA-vertragstest-bericht`
 
-###### 3.3.4.1.277  `FLOW-vertragstest-satz` — Vertragstest-Satz
+###### 3.3.4.1.294  `FLOW-vertragstest-satz` — Vertragstest-Satz
 
 Die SCHEMA mit ihrem Zod-Symbol, im Repo oder im Paket, vom Verb an den Erzeuger
 
 io ◀ `FUNC-vertragstest-verb` · io ▶ `FUNC-erzeuge-vertragstests` · schema ▶ `SCHEMA-vertragstest-satz`
 
-###### 3.3.4.1.278  `FLOW-viewer-start` — Viewer starten
+###### 3.3.4.1.295  `FLOW-viewer-start` — Viewer starten
 
 Der Start des Viewer-Prozesses durch attachGve: spawn des Viewers mit --repo und dem Pfad der Repo-Wurzel, wenn die erste Sitzung des Repos ihn anhaengt. Das Beenden steht in FLOW-viewer-stop. Beleg: src/surface/gve.ts, ensureViewer und spawnViewer. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-repo-pfad`
 
-###### 3.3.4.1.279  `FLOW-viewer-stop` — Viewer beenden
+###### 3.3.4.1.296  `FLOW-viewer-stop` — Viewer beenden
 
 Das Beenden des Viewer-Prozesses durch attachGve: SIGTERM an die Prozessgruppe, wenn die letzte Sitzung des Repos sich abmeldet. Der Aufruf traegt keine Daten. Beleg: src/surface/gve.ts, stopViewerIfLastSession und killProcessGroup. (CR-GC-989)
 
 io ◀ `FUNC-gve-supervise` · io ▶ `ACTOR-dashboard` · schema ▶ `SCHEMA-aufruf-ohne-daten`
 
-###### 3.3.4.1.280  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
+###### 3.3.4.1.297  `FLOW-vitest-lauf-code` — vitest-Lauf Code-Spur
 
 Der beendete vitest-Lauf der Spur verify:code: Exit-Status, Signal und der JSON-Bericht, falls vitest ihn schrieb.
 
 io ◀ `FUNC-verify-lane-code` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.281  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
+###### 3.3.4.1.298  `FLOW-vitest-lauf-full` — CI-Lauf mit Berichten
 
 Der beendete CI-Lauf: Ergebnis success oder failure und die zwei JSON-Berichte der Haelften, zusammengelegt. Beleg: scripts/schlupf-aus-ci.mjs.
 
 io ◀ `FUNC-schlupf-aus-ci` · io ▶ `FUNC-lauf-urteil` · schema ▶ `SCHEMA-vitest-lauf`
 
-###### 3.3.4.1.282  `FLOW-vorschlag` — Vorschlag an den Nutzer
+###### 3.3.4.1.299  `FLOW-vorschlag` — Vorschlag an den Nutzer
 
 Der eine Satz an den Nutzer, als Feld vorschlag in der Antwort auf eine angewandte Aenderung. Beleg: src/surface/write.ts, graph_mutate haengt vorschlagNachAnwendung an das Ergebnis; den Nutzer erreicht er mit FLOW-mutate-answer. (CR-GC-770, CR-GC-823)
 
 io ◀ `FUNC-vorschlag` · io ▶ `FUNC-graph-mutate-tool` · schema ▶ `SCHEMA-mutate-answer`
 
-###### 3.3.4.1.283  `FLOW-work-set` — Arbeitsmenge der Sitzung
+###### 3.3.4.1.300  `FLOW-work-set` — Arbeitsmenge der Sitzung
 
 Die Arbeitsmenge der Sitzung, die graph_readiness und rules_get_violations beim Werkzeug-Kontext abfragen, um Befunde auf die Arbeit der Sitzung zu schneiden. Beleg: src/surface/tool-context.ts, arbeitsmenge. (CR-GC-849, CR-GC-1065)
 
 io ◀ `FUNC-tool-context` · io ▶ `FUNC-graph-readiness` · `FUNC-rules-tool` · schema ▶ `SCHEMA-work-set`
 
-###### 3.3.4.1.284  `FLOW-write-slot` — Schreibzug einreihen
+###### 3.3.4.1.301  `FLOW-write-slot` — Schreibzug einreihen
 
 Der Schreibzug, den graph_suggest beim Anwenden in die Schreibreihenfolge des Werkzeug-Kontexts stellt (serializeToolWrite). Beleg: src/loop/suggest.ts. (CR-GC-849)
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-tool-context` · schema ▶ `SCHEMA-mutate-command`
 
-###### 3.3.4.1.285  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
+###### 3.3.4.1.302  `FLOW-zug-anfrage` — Zug mit Staenden (graph_mutate an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_mutate an mitBericht gibt. Beleg: src/surface/write.ts, graph_mutate.
 
 io ◀ `FUNC-graph-mutate-tool` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.286  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
+###### 3.3.4.1.303  `FLOW-zug-anfrage-suggest` — Zug mit Staenden (graph_suggest an den Bericht)
 
 Das Urteil des Gates samt Stand davor und danach, das graph_suggest je Kandidat an mitBericht gibt. Beleg: src/loop/suggest.ts, graph_suggest.
 
 io ◀ `FUNC-graph-suggest` · io ▶ `FUNC-zug-bericht` · schema ▶ `SCHEMA-zug-anfrage`
 
-###### 3.3.4.1.287  `FLOW-zug-bericht` — Bericht zum Zug
+###### 3.3.4.1.304  `FLOW-zug-bericht` — Bericht zum Zug
 
 Die Berichte zum Zug, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate fuer seine Antwort an den Agenten, graph_suggest fuer seine Rangfolge. (CR-GC-778)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-zug-bericht`
 
-###### 3.3.4.1.288  `FLOW-zug-bericht-fehlt` — Bericht fehlt
+###### 3.3.4.1.305  `FLOW-zug-bericht-fehlt` — Bericht fehlt
 
 Der Fehlerfall statt der Berichte, zurueck an das Werkzeug, das mitBericht gerufen hat: graph_mutate und graph_suggest. Beleg: src/kernel/measure/zug-bericht.ts, zugBericht. (CR-GC-1055)
 
 io ◀ `FUNC-zug-bericht` · io ▶ `FUNC-graph-mutate-tool` · `FUNC-graph-suggest` · schema ▶ `SCHEMA-bericht-fehlt`
 
-###### 3.3.4.1.289  `FLOW-zug-staende` — Stand davor und danach
+###### 3.3.4.1.306  `FLOW-zug-staende` — Stand davor und danach
 
 Der Stand vor und nach einem angenommenen Zug, wie das Gate ihn neben seinem Urteil an das aufrufende Werkzeug zurueckgibt (mutateWithStates). Ein geblockter Zug hat kein Paar. (CR-GC-778)
 
@@ -14692,7 +14830,7 @@ schema ◀ `FLOW-chain-metrics`
 
 ###### 3.3.4.2.12  `SCHEMA-cli-command` — CliCommand
 
-Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, render, rewind, upgrade, skills, vertragstest, typbindung, merge, reseed, audit-trail, audit-stats. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984, CR-GC-1058)
+Das Verb der CLI: eines von mcp, host, status, init, remove, import-code, import-sysml, render, rewind, upgrade, skills, vertragstest, typbindung, merge, reseed, audit-trail, audit-stats. main parst das erste Argument dagegen, bevor es ein Verb schaltet; ein anderes Wort lehnt es mit Exit 1 ab. Bindung statt Kopie — der Zod-Koerper steht im Code, nicht im Graphen. (CR-GC-984, CR-GC-1058, CR-GC-1084)
 
 schema ◀ `FLOW-cli-command` · `FLOW-cli-invocation` · `FLOW-cli-invocation-import-code` · `FLOW-cli-invocation-render`
 
@@ -14760,7 +14898,7 @@ schema ◀ `FLOW-export-answer` · `FLOW-export-write-slot`
 
 Eingabe von graph_export: name (blosser Dateiname, optional), views (Liste der Sichten, optional), force (Wahrheitswert, Vorgabe false). (CR-GC-1016)
 
-schema ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-query-request-auto-export`
+schema ◀ `FLOW-export-call` · `FLOW-export-request-import-code` · `FLOW-export-request-import-sysml` · `FLOW-query-request-auto-export`
 
 ###### 3.3.4.2.24  `SCHEMA-export-pending` — ExportPending
 
@@ -14832,13 +14970,13 @@ schema ◀ `FLOW-grenz-befund`
 
 Die Konfiguration, mit der ein Harness geoeffnet wird: repoRoot und scope (systemId, Modus) aus @sigloch/contracts. createHarness parst sie. Aus contracts, deshalb external. (CR-GC-1018)
 
-schema ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-rewind`
+schema ◀ `FLOW-harness-request` · `FLOW-harness-request-import-code` · `FLOW-harness-request-import-sysml` · `FLOW-harness-request-own-kuzu` · `FLOW-harness-request-render` · `FLOW-harness-request-render-sysml` · `FLOW-harness-request-rewind`
 
 ###### 3.3.4.2.36  `SCHEMA-harness-handle` — Harness-Griff
 
 Der Zugang zum Substrat: Store, Regelwerk und Apply-Gate hinter einer Schnittstelle. Zod-Vertrag der Form: jedes öffentliche Mitglied von GraphCodeHarness ist eine Funktion (z.function); der Griff ist ein offenes Objekt. Geparst in createHarness, zurück geht das Original.
 
-schema ◀ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-bind-request-import-code` · `FLOW-bind-request-proxy` · `FLOW-context-request` · `FLOW-export-flush` · `FLOW-harness-handle` · `FLOW-harness-handle-host` · `FLOW-http-route` · `FLOW-lifecycle-create` · `FLOW-read-request` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-render` · `FLOW-store-close-rewind` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-rewind` · `FLOW-test-impact-request` · `FLOW-test-impact-request-ingest`
+schema ◀ `FLOW-auto-export-register` · `FLOW-bind-request` · `FLOW-bind-request-import-code` · `FLOW-bind-request-import-sysml` · `FLOW-bind-request-proxy` · `FLOW-context-request` · `FLOW-export-flush` · `FLOW-harness-handle` · `FLOW-harness-handle-host` · `FLOW-http-route` · `FLOW-lifecycle-create` · `FLOW-read-request` · `FLOW-store-build` · `FLOW-store-close` · `FLOW-store-close-cli` · `FLOW-store-close-import-sysml` · `FLOW-store-close-render` · `FLOW-store-close-render-sysml` · `FLOW-store-close-rewind` · `FLOW-store-open` · `FLOW-store-open-import-code` · `FLOW-store-open-import-sysml` · `FLOW-store-open-own-kuzu` · `FLOW-store-open-render` · `FLOW-store-open-render-sysml` · `FLOW-store-open-rewind` · `FLOW-test-impact-request` · `FLOW-test-impact-request-ingest` · `FLOW-tool-context-import-sysml`
 
 ###### 3.3.4.2.37  `SCHEMA-health-report` — HealthPayload
 
@@ -14888,381 +15026,405 @@ Die Zusammenfassung eines Code-Imports, die executeImportCode an die CLI gibt un
 
 schema ◀ `FLOW-cli-output-import-code` · `FLOW-import-summary`
 
-###### 3.3.4.2.45  `SCHEMA-init-report` — Init-Bericht
+###### 3.3.4.2.45  `SCHEMA-import-sysml-optionen` — Optionen import-sysml
+
+Aufruf von import-sysml: repoRoot, datei und optional apply (true schreibt, sonst Trockenlauf). executeImportSysml parst ihn am Eingang. (CR-GC-1084)
+
+schema ◀ `FLOW-import-sysml-aufruf`
+
+###### 3.3.4.2.46  `SCHEMA-import-sysml-summary` — Zusammenfassung import-sysml
+
+Zusammenfassung eines SysML-Imports: datei, applied (true nur mit --apply), neu (Zahl der angelegten Knoten und Kanten), befunde des Imports, Urteil des Gates (success, violations) und graphVersion. Der Erzeuger parst sie. (CR-GC-1084)
+
+schema ◀ `FLOW-import-sysml-summary`
+
+###### 3.3.4.2.47  `SCHEMA-init-report` — Init-Bericht
 
 Bericht von graphcode init: Install-Ergebnis, Installationsbefehl, ob er lief, Fehlertext und die Agent-Programme im PATH. executeInit parst ihn an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-install-result-init`
 
-###### 3.3.4.2.46  `SCHEMA-install-result` — Install-Ergebnis
+###### 3.3.4.2.48  `SCHEMA-install-result` — Install-Ergebnis
 
 Ergebnis von scaffold: action, repoRoot und die Listen created, updated, removed, preserved. scaffold parst es an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-cli-output-remove` · `FLOW-install-result-harness-cli`
 
-###### 3.3.4.2.47  `SCHEMA-lauf-urteil` — LaufUrteil
+###### 3.3.4.2.49  `SCHEMA-lauf-urteil` — LaufUrteil
 
 Vertrag des Lauf-Urteils: beleg true mit rot und gesamt, oder beleg false mit grund.
 
 schema ◀ `FLOW-lauf-urteil`
 
-###### 3.3.4.2.48  `SCHEMA-lock-owner` — LockOwner
+###### 3.3.4.2.50  `SCHEMA-lock-owner` — LockOwner
 
 Halter des Store-Locks: Host, PID, Version, Zeitstempel.
 
 schema ◀ `FLOW-lock-file` · `FLOW-lock-lost` · `FLOW-lock-release` · `FLOW-lock-release-close` · `FLOW-lock-request` · `FLOW-store-ownership`
 
-###### 3.3.4.2.49  `SCHEMA-markdown-text` — Markdown-Text
+###### 3.3.4.2.51  `SCHEMA-markdown-text` — Markdown-Text
 
 Eine gerenderte Markdown-Sicht als Text. exportMarkdown parst ihn an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-markdown-text`
 
-###### 3.3.4.2.50  `SCHEMA-markdown-view` — MarkdownView
+###### 3.3.4.2.52  `SCHEMA-markdown-view` — MarkdownView
 
 Vertrag der deterministisch gerenderten Markdown-Sichten (GENERATED-Header). Bindung statt Kopie. (CR-GC-454)
 
 schema ◀ `FLOW-ergebnis` · `FLOW-markdown-docs` · `FLOW-query-export` · `FLOW-render-view-request`
 
-###### 3.3.4.2.51  `SCHEMA-mcp-tool` — Werkzeug
+###### 3.3.4.2.53  `SCHEMA-mcp-tool` — Werkzeug
 
 Was ein Werkzeug IST: Name, Beschreibung, Eingabe-Schema, Handler. Liegt seit CR-GC-480 im Kern, damit keine Schicht das Interface ihrer Oberflaeche kennen muss. Der Befund RC-04 bleibt bewusst stehen: das Werkzeug ist ein Objekt mit Funktionen im selben Prozess; die Eingaben parst jeder Handler selbst (CR-GC-1014 bis CR-GC-1017). (CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-mcp-tool`
 
-###### 3.3.4.2.52  `SCHEMA-mcp-tool-registry` — Werkzeug-Register
+###### 3.3.4.2.54  `SCHEMA-mcp-tool-registry` — Werkzeug-Register
 
 Die Abbildung Name -> Werkzeug, mit der eine Schicht ihre Werkzeuge uebergibt. Der Vertrag zwischen Tool-Fabrik und Host-Bindung.
 
 schema ◀ `FLOW-proxy-build` · `FLOW-socket-close` · `FLOW-socket-start` · `FLOW-tool-registry` · `FLOW-tool-surface`
 
-###### 3.3.4.2.53  `SCHEMA-metric-policy` — MetricPolicy
+###### 3.3.4.2.55  `SCHEMA-metric-policy` — MetricPolicy
 
 Die Schwellen je Urteil: instability, lcom4, crossingFlows, riskRpn, moduleSize. Aus @sigloch/contracts, deshalb external.
 
 schema ◀ `FLOW-config-request` · `FLOW-metric-policy`
 
-###### 3.3.4.2.54  `SCHEMA-metrics-answer` — graph_metrics-Antwort
+###### 3.3.4.2.56  `SCHEMA-metrics-answer` — graph_metrics-Antwort
 
 Die Antwort von graph_metrics als EIN Vertrag: modules nach ModuleMetrics, functions nach FunctionCriticality, chains und measurability nach ChainMetrics, riskCarriers nach RiskCarriers, scope nur auf Anfrage nach RequirementScope, constraintCarriers nur auf Anfrage nach ConstraintCarriers (reqId, carriers, by), policy nach MetricPolicySchema mit policySource, graphVersion. Das Feld fit ist seit CR-GC-1045 entfernt. Zusammengesetzt aus den Vertraegen der Bloecke, nicht nachgebaut; die Grundgesamtheiten MOD, FUNC und FCHAIN bleiben getrennte Bloecke. Der Handler parst seine Antwort vor der Rueckgabe. (CR-GC-821, CR-GC-857, CR-GC-861, CR-GC-1045)
 
 schema ◀ `FLOW-dashboard-answer` · `FLOW-metrics-answer`
 
-###### 3.3.4.2.55  `SCHEMA-metrics-input` — Eingabe graph_metrics
+###### 3.3.4.2.57  `SCHEMA-metrics-input` — Eingabe graph_metrics
 
 Eingabe von graph_metrics: scope (mindestens eine FUNC- oder FCHAIN-uid, optional) und constraintCarriers (optional); offenes Objekt. (CR-GC-1016)
 
 schema ◀ `FLOW-dashboard-metrics-call` · `FLOW-metrics-call`
 
-###### 3.3.4.2.56  `SCHEMA-module-metrics` — ModuleMetrics
+###### 3.3.4.2.58  `SCHEMA-module-metrics` — ModuleMetrics
 
 Je MOD allocatedFuncs, fanIn, fanOut, instability, lcom4, cohesion; null heisst nicht messbar, nie null Prozent. Aus @sigloch/contracts, deshalb external.
 
 schema ◀ `FLOW-module-metrics`
 
-###### 3.3.4.2.57  `SCHEMA-mutate-answer` — Antwort von graph_mutate
+###### 3.3.4.2.59  `SCHEMA-mutate-answer` — Antwort von graph_mutate
 
 Die Antwort des Werkzeugs graph_mutate an den Aufrufer, nicht das Ergebnis des Gates im Prozess (das ist SCHEMA-mutate-result). Felder des Gate-Urteils: success, appliedCommands, mutations, tier, trajectoryId, stale und staleDelta bei OCC-Ablehnung; confidence nur bei Ablehnung. Dazu graphVersion immer, violations gefaltet je Regel und Meldungsmuster (summary) oder je Element (full), Ablehnungen vor dem Gate immer je Element. Berichte zum Zug: steerAdvisory und workOrder (fehlen, wenn sie nichts melden), im Probelauf metricsAfter und steeringDelta, berichtFehlt bei nicht berechenbarem Bericht. Weiter vorschlag (nur nach Anwendung, an den Nutzer), refs (Bindungsreport), nameWarning, occWarning. Der Erzeuger graph_mutate parst jede Antwort. (CR-GC-985)
 
-schema ◀ `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-vorschlag`
+schema ◀ `FLOW-mutate-answer` · `FLOW-mutate-answer-host-socket` · `FLOW-mutate-answer-import-code-verb` · `FLOW-mutate-answer-import-sysml-verb` · `FLOW-vorschlag`
 
-###### 3.3.4.2.58  `SCHEMA-mutate-command` — MutateCommand
+###### 3.3.4.2.60  `SCHEMA-mutate-command` — MutateCommand
 
 Edit-Operation durch das Gate: eine discriminatedUnion ueber op mit sieben Operationen (add-node, update-node, delete-node, add-edge, delete-edge, update-edge, merge-nodes). Knoten reisen als node-Objekt, Kanten als edge-Objekt — NICHT als flache Felder. @sigloch/contracts harness (D1). (Kopie entfernt CR-GC-454)
 
-schema ◀ `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-graph-suggest` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-merge-nodes` · `FLOW-mutate-cmd-test-ingest` · `FLOW-mutate-cmd-tool` · `FLOW-write-slot`
+schema ◀ `FLOW-mutate-cmd-decode` · `FLOW-mutate-cmd-graph-suggest` · `FLOW-mutate-cmd-host-socket` · `FLOW-mutate-cmd-import-code-verb` · `FLOW-mutate-cmd-import-sysml-verb` · `FLOW-mutate-cmd-merge-nodes` · `FLOW-mutate-cmd-test-ingest` · `FLOW-mutate-cmd-tool` · `FLOW-write-slot`
 
-###### 3.3.4.2.59  `SCHEMA-mutate-result` — MutateResult
+###### 3.3.4.2.61  `SCHEMA-mutate-result` — MutateResult
 
 Apply-Ergebnis: success, appliedCommands, mutations, violations, confidence, tier (auto-apply/suggest/block) sowie trajectoryId, graphVersion und die OCC-Felder stale/staleDelta. @sigloch/contracts harness (D1). Der Befund RC-04 bleibt bewusst stehen: das Ergebnis geht im selben Prozess vom Gate an die Werkzeugschicht; nach aussen geht es als Antwort von graph_mutate, deren Vertrag dort geparst wird (SCHEMA-mutate-answer). (Kopie entfernt CR-GC-454; CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-gate-verdict`
 
-###### 3.3.4.2.60  `SCHEMA-ontology-graph` — OntologyGraph
+###### 3.3.4.2.62  `SCHEMA-ontology-graph` — OntologyGraph
 
 Elements (13 ElementTypes) + Traces (7 TraceTypes). @sigloch/contracts/se. Der Befund RC-04 bleibt bewusst stehen: der Graph geht im selben Prozess zwischen Store, Gate und Messung; ein Parse je Aufruf hiesse, bei jeder Messung mehrere hundert Elemente erneut zu pruefen. Von der Platte liest ihn der Import mit SCHEMA-ontology-json. (CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-commit-check-request` · `FLOW-element-slice` · `FLOW-expand-subgraph` · `FLOW-gate-candidate` · `FLOW-graph-state` · `FLOW-graph-state-eval` · `FLOW-health-eval-request` · `FLOW-held-back-request` · `FLOW-held-back-request-readiness` · `FLOW-imported-graph` · `FLOW-metrics-request` · `FLOW-snapshot-request` · `FLOW-snapshot-request-mutate` · `FLOW-snapshot-request-readiness` · `FLOW-store-load` · `FLOW-store-query` · `FLOW-verlauf-konformanz` · `FLOW-verlauf-snapshot` · `FLOW-zug-staende`
 
-###### 3.3.4.2.61  `SCHEMA-ontology-json` — OntologyJson
+###### 3.3.4.2.63  `SCHEMA-ontology-json` — OntologyJson
 
 Die materialisierte Graph-Datei docs/graph/<systemId>.graph.json: elements und traces. Eingang von Seed und Reseed. (CR-GC-503)
 
-schema ◀ `FLOW-graph-snapshot-file` · `FLOW-ontology-json` · `FLOW-reseed-answer` · `FLOW-reseed-order` · `FLOW-reseed-order-open` · `FLOW-reseed-request` · `FLOW-reseed-snapshot` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-render`
+schema ◀ `FLOW-graph-snapshot-file` · `FLOW-ontology-json` · `FLOW-reseed-answer` · `FLOW-reseed-order` · `FLOW-reseed-order-open` · `FLOW-reseed-request` · `FLOW-reseed-snapshot` · `FLOW-reseeded-graph` · `FLOW-seed-request` · `FLOW-seed-request-import-code` · `FLOW-seed-request-import-sysml` · `FLOW-seed-request-render` · `FLOW-seed-request-render-sysml`
 
-###### 3.3.4.2.62  `SCHEMA-own-kuzu-options` — Auftrag an ownKuzu
+###### 3.3.4.2.64  `SCHEMA-own-kuzu-options` — Auftrag an ownKuzu
 
 Der Auftrag an ownKuzu: die Oeffnungsfabrik open, repoRoot, scope, im ATTACH-Modus der Griff des gewaehlten Besitzers (harness) und die Ereignis-Senke onUpdateEvent (beide optional). ownKuzu parst ihn. (CR-GC-1018)
 
 schema ◀ `FLOW-own-kuzu-request` · `FLOW-own-kuzu-request-stdio`
 
-###### 3.3.4.2.63  `SCHEMA-readiness-input` — Eingabe graph_readiness
+###### 3.3.4.2.65  `SCHEMA-readiness-input` — Eingabe graph_readiness
 
 Eingabe von graph_readiness: detail (Wahrheitswert, Vorgabe false) und verlauf (ganze Zahl 1 bis 1000, optional: die juengsten N committeten Staende). (CR-GC-1014)
 
 schema ◀ `FLOW-dashboard-readiness-call` · `FLOW-readiness-call`
 
-###### 3.3.4.2.64  `SCHEMA-readiness-report` — ReadinessReportType
+###### 3.3.4.2.66  `SCHEMA-readiness-report` — ReadinessReportType
 
 Der Bericht von graph_readiness: Geltungsbereich (incoseScope), die Marken, Befunde je Regel, alle Befunde, Zeitstempel. Aus @sigloch/graphcode-client (ReadinessReportSchema), deshalb external. Zusatzfelder des Hosts (stages, steer, umfang) streift das Schema ab.
 
 schema ◀ `FLOW-dimension-readiness` · `FLOW-readiness-report`
 
-###### 3.3.4.2.65  `SCHEMA-real-ref` — realRef (Realisierungsbindung)
+###### 3.3.4.2.67  `SCHEMA-real-ref` — realRef (Realisierungsbindung)
 
 Attributvertrag realRef an FUNC, SCHEMA und MOD: Realisierungsdatei, Symbol, Sprache. Ein Familienvertrag (contracts ontology.ts); gelesen ueber den einen dreiwertigen Leser readRealRef (absent, invalid, bound; CR-SM-360).
 
-###### 3.3.4.2.66  `SCHEMA-rejected-trace` — RejectedTrace
+###### 3.3.4.2.68  `SCHEMA-rejected-trace` — RejectedTrace
 
 Eine am Seed zurueckgehaltene Kante: source, target, type und der Grund no-pattern. Traeger zwischen Seed-Pruefung, Readiness-Report und Export-Verweigerung. (CR-GC-530)
 
 schema ◀ `FLOW-held-back-traces`
 
-###### 3.3.4.2.67  `SCHEMA-render-summary` — Zusammenfassung Render
+###### 3.3.4.2.69  `SCHEMA-render-summary` — Zusammenfassung Render
 
 Die Zusammenfassung eines Renders, die executeRender an die CLI gibt und die diese auf stderr schreibt: view (die Sicht), format (md, docx oder pdf), out (absoluter Pfad der geschriebenen Datei), bytes (Größe der Datei) und vorlage (die Vorlage des Repos für PDF, sonst null). Die Datei selbst hat keine Datenform. Der Erzeuger parst die Zusammenfassung. (CR-GC-986)
 
 schema ◀ `FLOW-render-file`
 
-###### 3.3.4.2.68  `SCHEMA-repo-pfad` — Repo-Pfad
+###### 3.3.4.2.70  `SCHEMA-render-sysml-optionen` — Optionen render sysml
+
+Aufruf von render sysml: repoRoot und optional out (Zielpfad relativ zum Repo). executeRenderSysml parst ihn am Eingang. (CR-GC-1084)
+
+schema ◀ `FLOW-render-sysml-aufruf`
+
+###### 3.3.4.2.71  `SCHEMA-render-sysml-summary` — Zusammenfassung render sysml
+
+Zusammenfassung eines SysML-Exports: out (absoluter Pfad der Datei), bytes (Größe) und nichtExportiert (uid, typ, grund je Element, das der Export nicht schreibt). Der Erzeuger parst sie. (CR-GC-1084)
+
+schema ◀ `FLOW-render-sysml-summary`
+
+###### 3.3.4.2.72  `SCHEMA-repo-pfad` — Repo-Pfad
 
 Der Pfad der Repo-Wurzel als nicht leerer Text. serveStdio gibt ihn an attachGve, der Start des Viewers uebergibt ihn als --repo. Ein leerer Pfad zeigt kein Repo. Der Erzeuger parst an der Grenze. (CR-GC-989)
 
 schema ◀ `FLOW-gve-attach` · `FLOW-viewer-start`
 
-###### 3.3.4.2.69  `SCHEMA-repo-status` — Repo-Status
+###### 3.3.4.2.73  `SCHEMA-repo-status` — Repo-Status
 
 Bericht von graphcode status: repoRoot, member, Zustand von Host, Dashboard und Versionen. collectStatus parst ihn an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-cli-output-status` · `FLOW-install-result-collect-status`
 
-###### 3.3.4.2.70  `SCHEMA-reseed-input` — Eingabe graph_reseed
+###### 3.3.4.2.74  `SCHEMA-reseed-input` — Eingabe graph_reseed
 
 Eingabe von graph_reseed: path (Pfad der committeten Graph-JSON relativ zur Repo-Wurzel, optional). (CR-GC-1017)
 
 schema ◀ `FLOW-reseed-call`
 
-###### 3.3.4.2.71  `SCHEMA-rewind-summary` — RewindSummary
+###### 3.3.4.2.75  `SCHEMA-rewind-summary` — RewindSummary
 
 Ergebnis von executeRewind, das die CLI ausgibt: ref, commit, snapshot, restored, forced. executeRewind prueft es beim Erzeugen (CR-GC-823).
 
 schema ◀ `FLOW-cli-output-rewind` · `FLOW-rewind-summary`
 
-###### 3.3.4.2.72  `SCHEMA-rule-violation` — RuleViolation
+###### 3.3.4.2.76  `SCHEMA-rule-violation` — RuleViolation
 
 Ein Regelbefund: rule_id, severity, element_id, message, fix_hint, context. Derselbe Vertrag fuer den Gate-Katalog und die Konformanzregeln. @sigloch/contracts harness. Der Befund RC-04 bleibt bewusst stehen: die Befunde gehen im selben Prozess von der Auswertung an Gate, Bericht und Werkzeuge; nach aussen gehen sie in Antworten mit eigenem, geparstem Vertrag. (CR-GC-501, CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-commit-check-verdict` · `FLOW-completeness-request` · `FLOW-conformance-findings` · `FLOW-readiness-request` · `FLOW-rule-findings` · `FLOW-rules-answer` · `FLOW-verlauf-bereitschaft`
 
-###### 3.3.4.2.73  `SCHEMA-rules-get-violations-input` — Eingabe rules_get_violations
+###### 3.3.4.2.77  `SCHEMA-rules-get-violations-input` — Eingabe rules_get_violations
 
 Eingabe von rules_get_violations: severity (error, warning oder info, optional), detail (summary, full oder grouped, Vorgabe grouped) und scope (session oder all, Vorgabe session). (CR-GC-1014, CR-GC-1057, CR-GC-1060)
 
 schema ◀ `FLOW-rules-get-violations-call`
 
-###### 3.3.4.2.74  `SCHEMA-schema-fingerprint` — SchemaFingerprint
+###### 3.3.4.2.78  `SCHEMA-schema-fingerprint` — SchemaFingerprint
 
 Die ersten 16 Hex-Zeichen eines SHA-256 ueber die generierte DDL. Die Laenge ist Teil des Vertrags: sie unterscheidet einen aelteren Schemastand von einer kaputten Datei.
 
 schema ◀ `FLOW-fingerprint-request` · `FLOW-schema-fingerprint`
 
-###### 3.3.4.2.75  `SCHEMA-schlupf-zeile` — Schlupf-Zeile (Vertrag)
+###### 3.3.4.2.79  `SCHEMA-schlupf-zeile` — Schlupf-Zeile (Vertrag)
 
 Vertrag der Schlupf-Zeile: cr, at, code, spur, ausgewaehlt, ausGraph, gesamt, rot, schlupf, schlupfNurGraph, zusage (blackbox, schnittstelle). Optional, in alten Zeilen nicht erfasst (nie 0): linkModus, umgebung (rote Dateien, im Link-Modus erwartet, nicht im Schlupf), dauer (auswahlMs, vollMs), grenzmenge (FUNC und SCHEMA je pflicht und da). (CR-GC-947)
 
 schema ◀ `FLOW-schlupf-ci-ausgabe` · `FLOW-schlupf-request` · `FLOW-schlupf-result` · `FLOW-schlupf-zeile`
 
-###### 3.3.4.2.76  `SCHEMA-session-registry` — SessionEntry
+###### 3.3.4.2.80  `SCHEMA-session-registry` — SessionEntry
 
 pid, hostname, startedAt. Der Vertrag eines Sitzungseintrags, der eine Prozessgrenze quert.
 
 schema ◀ `FLOW-session-entry` · `FLOW-session-registry`
 
-###### 3.3.4.2.77  `SCHEMA-shim-request` — ShimRequest
+###### 3.3.4.2.81  `SCHEMA-shim-request` — ShimRequest
 
 Ein weitergeleiteter Werkzeugaufruf auf dem Host-Socket: id, Werkzeugname und Eingabe, eine JSON-Zeile je Aufruf. ShimRequestSchema aus graphcode-client, deshalb external. Der Host parst jede Zeile. (CR-GC-1020)
 
 schema ◀ `FLOW-dashboard-call` · `FLOW-proxy-call` · `FLOW-service-verb-aufruf`
 
-###### 3.3.4.2.78  `SCHEMA-sitzungsende` — Sitzungsende
+###### 3.3.4.2.82  `SCHEMA-sitzungsende` — Sitzungsende
 
 Die Ereignisse, die eine Host-Sitzung beenden: SIGINT, SIGTERM, SIGHUP, das Ende des stdio-Clients und der Verlust des Store-Locks. installTriggers bindet die Signale aus dieser Aufzaehlung, end parst jeden Grund dagegen. Es gibt keine zweite Liste. (CR-GC-989)
 
 schema ◀ `FLOW-session-end`
 
-###### 3.3.4.2.79  `SCHEMA-skill-sync-result` — Skill-Sync-Ergebnis
+###### 3.3.4.2.83  `SCHEMA-skill-sync-result` — Skill-Sync-Ergebnis
 
 Bericht von graphcode skills sync: repoRoot und die Listen added, updated, unchanged, removed (Pfade relativ zum Repo). syncSkills parst ihn an der Grenze. (CR-GC-999)
 
 schema ◀ `FLOW-cli-output-skills-sync` · `FLOW-skill-sync-result-sync-skills` · `FLOW-skill-sync-result-upgrade`
 
-###### 3.3.4.2.80  `SCHEMA-skill-text` — Skill-Text
+###### 3.3.4.2.84  `SCHEMA-skill-text` — Skill-Text
 
 Kopf einer Skill-Datei (Frontmatter name, description, version), wie graphcode ihn beim Ausliefern und Synchronisieren liest. Der Rumpf der Datei ist Prompt-Text; sein Format legt der Agent-Host fest, der Vertrag bindet ihn nicht. version ist ganzzahlig ab 0; version 0 heisst Entwurf und wird nicht ausgeliefert. Der Befund RC-04 bleibt bewusst stehen: die Fluesse fuehren von den Skill-Dateien (Markdown) zur Ablaufsteuerung im Agent-Host; keine Code-Funktion auf ihnen kann parsen. graphcode parst den Kopf in parseSkillFrontmatter beim Ausliefern (scaffold, syncSkills). (CR-GC-1013, CR-GC-1017)
 
 schema ◀ `FLOW-anleitung-author-actor` · `FLOW-anleitung-author-req` · `FLOW-anleitung-author-uc` · `FLOW-anleitung-close-violations` · `FLOW-anleitung-import-code` · `FLOW-anleitung-import-doc` · `FLOW-anleitung-se-bau` · `FLOW-anleitung-se-cdr` · `FLOW-anleitung-se-conops` · `FLOW-anleitung-se-constraints` · `FLOW-anleitung-se-fmea` · `FLOW-anleitung-se-generate` · `FLOW-anleitung-se-help` · `FLOW-anleitung-se-irr` · `FLOW-anleitung-se-laufzeit` · `FLOW-anleitung-se-modulebene` · `FLOW-anleitung-se-optimize` · `FLOW-anleitung-se-plan` · `FLOW-anleitung-se-retro` · `FLOW-anleitung-se-review` · `FLOW-anleitung-se-status` · `FLOW-anleitung-se-top-level` · `FLOW-anleitung-se-trade` · `FLOW-anleitung-se-umbau` · `FLOW-anleitung-se-vorbereitung` · `FLOW-anleitung-test` · `FLOW-anleitung-test-ui`
 
-###### 3.3.4.2.81  `SCHEMA-steering-channel` — Kanalbeitrag zum Rundenprompt
+###### 3.3.4.2.85  `SCHEMA-steering-channel` — Kanalbeitrag zum Rundenprompt
 
 Der Beitrag EINES Steuerungskanals zu einer Runde: der Kanal — und damit sein Rang aus der Ordnung in src/loop/channel-rank.ts, am FLOW als Attribut channelRank gespiegelt — und sein Textblock. Ein Vertrag fuer alle Kanaele, weil sie sich genau darin gleichen und nur im Rang unterscheiden; ein Vertrag je Kanal waere neun Knoten fuer eine Unterscheidung, die kein Leser braucht. Der Rang steht deshalb am Knoten: ohne ihn sind zwei Kanaele mit gleichem Produzenten und Konsumenten im Graphen ununterscheidbar, und der Optimizer schlaegt sie zum Merge vor. Bewusst ohne Zod-Symbol und ohne Vertragstest: informationeller Prompt-Kontext, kein Wire-Format; im Code faehrt jeder Kanal auf einer bestehenden Antwort mit (mutate-Antwort, Generierungsschritt, Authoring Guide), deren Vertrag dort gebunden und getestet ist. Die Befunde R-26 und R-32 bleiben bewusst stehen (Entscheidung des Autors 2026-11-23). (CR-GC-573)
 
 schema ◀ `FLOW-channel-gate-verdict` · `FLOW-channel-grammar` · `FLOW-channel-guardrails` · `FLOW-channel-handoff` · `FLOW-channel-next-step` · `FLOW-channel-skill-reference` · `FLOW-channel-steer-advisory`
 
-###### 3.3.4.2.82  `SCHEMA-steering-delta` — SteeringDelta
+###### 3.3.4.2.86  `SCHEMA-steering-delta` — SteeringDelta
 
 blockingErrors vorher und nachher plus je Dimension before, after, delta.
 
 schema ◀ `FLOW-steering-delta`
 
-###### 3.3.4.2.83  `SCHEMA-steering-snapshot` — SteeringSnapshot
+###### 3.3.4.2.87  `SCHEMA-steering-snapshot` — SteeringSnapshot
 
 Gemappter OntologyGraph, Violations des vollen Katalogs, Fokusmenge, Zahl der blockierenden Fehler, Befunde je Stufe. Beschreibt die Form des Messpunkts; den Bestand prueft die Regel R-08, nicht dieses Schema. Der Befund RC-04 bleibt bewusst stehen: der Snapshot entsteht und wird gelesen im selben Prozess, je Messung neu; ein Parse hiesse, mehrere hundert Elemente je Messung erneut zu pruefen. (CR-GC-786, CR-GC-413, CR-GC-1019)
 
 schema ◀ `FLOW-steering-pair` · `FLOW-steering-snapshot`
 
-###### 3.3.4.2.84  `SCHEMA-store-rebuild-notice` — Store-Neuaufbau-Meldung
+###### 3.3.4.2.88  `SCHEMA-store-rebuild-notice` — Store-Neuaufbau-Meldung
 
 Meldung an den Nutzer nach einem Store-Neuaufbau, mit Grund: cause schema traegt alten und neuen Schema-Fingerabdruck, cause unreadable die Meldung, mit der das Oeffnen scheiterte (CR-GC-796); beide die SSOT-Datei, aus der neu befuellt wurde. Eine Zeile auf stderr beim Start (CR-GC-831).
 
 schema ◀ `FLOW-store-rebuild-notice`
 
-###### 3.3.4.2.85  `SCHEMA-suggest-answer` — Antwort graph_suggest
+###### 3.3.4.2.89  `SCHEMA-suggest-answer` — Antwort graph_suggest
 
 Die Antwort von graph_suggest: Ranking-Ebene, Advisory-Ebene, Hinweis bei abweichender Ebene und die gerankten Vorschlaege, je mit Urteil des Gates. Setzt sich aus SuggestionSchema von se-engine zusammen. Der Handler parst die Antwort, bevor sie den Prozess verlaesst. (CR-GC-1020)
 
 schema ◀ `FLOW-suggest-answer`
 
-###### 3.3.4.2.86  `SCHEMA-suggest-input` — Eingabe graph_suggest
+###### 3.3.4.2.90  `SCHEMA-suggest-input` — Eingabe graph_suggest
 
 Eingabe von graph_suggest: k (ganze Zahl 1 bis 20, Vorgabe 5) und layer (all oder arch, Vorgabe arch). (CR-GC-1016)
 
 schema ◀ `FLOW-suggest-call`
 
-###### 3.3.4.2.87  `SCHEMA-target-profile` — TargetProfile
+###### 3.3.4.2.91  `SCHEMA-target-profile` — TargetProfile
 
 intentAnchors (3-7 Strings), sonst kein Feld (strikt). Der Vertrag der Profildatei, die zwei Schreiber und einen Leser hat. Gewichte und Zielwerte sind zurueckgebaut (CR-GC-861); eine Datei, die sie noch traegt, scheitert laut beim Laden.
 
 schema ◀ `FLOW-target-profile` · `FLOW-target-profile-file`
 
-###### 3.3.4.2.88  `SCHEMA-test-impact-anfrage` — Testauswahl-Anfrage
+###### 3.3.4.2.92  `SCHEMA-test-impact-anfrage` — Testauswahl-Anfrage
 
 Aufrufvertrag von impactedTests: der ganze geladene Graph, die geaenderten Knoten und die Tiefe, Untergrenze 4 Schritte. Bindung statt Kopie. (CR-GC-1025)
 
 schema ◀ `FLOW-select-request` · `FLOW-select-request-lane`
 
-###### 3.3.4.2.89  `SCHEMA-test-ingest-answer` — GraphTestIngestAnswer
+###### 3.3.4.2.93  `SCHEMA-test-ingest-answer` — GraphTestIngestAnswer
 
 Antwort von graph_test_ingest: applied, assignments, bindings (neu gebundene Dateien), unresolved, withdrawn, success, tier, violations, graphVersion. Der Handler parst sie beim Erzeugen.
 
 schema ◀ `FLOW-meldung` · `FLOW-test-ingest-answer`
 
-###### 3.3.4.2.90  `SCHEMA-test-ingest-input` — GraphTestIngestInput
+###### 3.3.4.2.94  `SCHEMA-test-ingest-input` — GraphTestIngestInput
 
 Eingang von graph_test_ingest: ein Objekt mit consumerId, dryRun und dem Pflichtfeld ingest. ingest traegt genau eine von drei Varianten, gewaehlt ueber art: report (roher vitest-JSON, changeSet optional), results (Liste mit file, result, tool, evidence, changeSet optional) oder withdraw (nur changeSet, Pflicht). Zwei Quellen zugleich und keine Eingabe sind nicht ausdrueckbar. (CR-GC-992)
 
 schema ◀ `FLOW-test-ingest-call` · `FLOW-test-ingest-call-agent` · `FLOW-test-run-report-code`
 
-###### 3.3.4.2.91  `SCHEMA-test-refs` — testRefs (Laufdateien eines TEST)
+###### 3.3.4.2.95  `SCHEMA-test-refs` — testRefs (Laufdateien eines TEST)
 
 Attributvertrag testRefs am TEST: Liste der Laufdateien (file, case, tool, level, result). Ein Familienvertrag (contracts ontology.ts); gelesen ueber den einen dreiwertigen Leser readTestRefs (absent, invalid, bound; CR-SM-360).
 
-###### 3.3.4.2.92  `SCHEMA-test-selection` — TestSelection
+###### 3.3.4.2.96  `SCHEMA-test-selection` — TestSelection
 
 command, tests mit testRefs, coverage, unresolved. Der Vertrag der graph_tests-Antwort.
 
 schema ◀ `FLOW-test-selection`
 
-###### 3.3.4.2.93  `SCHEMA-tests-input` — Eingabe graph_tests
+###### 3.3.4.2.97  `SCHEMA-tests-input` — Eingabe graph_tests
 
 Eingabe von graph_tests: changeSet (mindestens eine uid) und depth (ganze Zahl ab 0, Vorgabe 1). (CR-GC-1014)
 
 schema ◀ `FLOW-tests-call`
 
-###### 3.3.4.2.94  `SCHEMA-tool-context` — Werkzeug-Kontext
+###### 3.3.4.2.98  `SCHEMA-tool-context` — Werkzeug-Kontext
 
 Was jeder Werkzeugaufruf mitbekommt: Griff, Audit-Log, Graphversion, Sitzung, Aufrufer. Zod-Vertrag der Form: Träger und Funktionen, geparst in createToolContext, zurück geht das Original. Die genauen Signaturen stehen an der Schnittstelle ToolContext, die ToolPort erweitert.
 
 schema ◀ `FLOW-read-bind` · `FLOW-tool-context`
 
-###### 3.3.4.2.95  `SCHEMA-trajectory` — Trajectory/Outcome
+###### 3.3.4.2.99  `SCHEMA-trajectory` — Trajectory/Outcome
 
 append-only Lern-Emission: ts, consumerId, consumerType, operation, opCounts, applied, outcome und die Violation-Zaehler. @sigloch/learning-core. materializeTrajectory parst jede Grundzeile, bevor sie nach trajectory.jsonl geht. (Kopie entfernt CR-GC-454; Parse CR-GC-1019)
 
 schema ◀ `FLOW-trajectory`
 
-###### 3.3.4.2.96  `SCHEMA-typbindung-eingabe` — Typbindung-Anfrage
+###### 3.3.4.2.100  `SCHEMA-typbindung-eingabe` — Typbindung-Anfrage
 
 Aufrufvertrag des Typbindungs-Erzeugers: Graph, gerichtete Aufrufe aus dem Code (funcCalls), je Kette die Abstaende vom Ausloeser (ChainRoles.depth), Quelltexte der realRef-Dateien, Altlast und Zielpfad. typbindungen parst ihn beim Eintritt. (CR-GC-1027)
 
 schema ◀ `FLOW-typbindung-eingabe`
 
-###### 3.3.4.2.97  `SCHEMA-typbindung-ergebnis` — Typbindung-Ergebnis
+###### 3.3.4.2.101  `SCHEMA-typbindung-ergebnis` — Typbindung-Ergebnis
 
 Text der Bindungsdatei und je Blatt-FUNC der Befund: gebunden, Altlast oder nicht pruefbar mit Grund. typbindungen parst ihn, bevor es ihn zurueckgibt. (CR-GC-1027)
 
 schema ◀ `FLOW-cli-output-typbindung` · `FLOW-typbindung-bericht` · `FLOW-typbindung-ergebnis`
 
-###### 3.3.4.2.98  `SCHEMA-typbindung-optionen` — Typbindung-Optionen
+###### 3.3.4.2.102  `SCHEMA-typbindung-optionen` — Typbindung-Optionen
 
 Aufrufvertrag des Verbs typbindung: das Repo und optional der Pfad der Bindungsdatei. executeTypbindung parst ihn beim Eintritt. (CR-GC-1027)
 
 schema ◀ `FLOW-typbindung-aufruf`
 
-###### 3.3.4.2.99  `SCHEMA-update-event` — UpdateEvent
+###### 3.3.4.2.103  `SCHEMA-update-event` — UpdateEvent
 
 SSE invalidate Event: type, domains (graph/rules/readiness/suggestions), ts und optional version. Einmal in contracts definiert, damit emittierender Harness und Viewer denselben Vertrag lesen. (Kopie entfernt CR-GC-454)
 
 schema ◀ `FLOW-broadcast-hook` · `FLOW-broadcast-hook-sse` · `FLOW-live-event` · `FLOW-sse-frame` · `FLOW-update-hook`
 
-###### 3.3.4.2.100  `SCHEMA-upgrade-report` — Upgrade-Bericht
+###### 3.3.4.2.104  `SCHEMA-upgrade-report` — Upgrade-Bericht
 
 Bericht von graphcode upgrade: Zielversion, Drift, fehlende und veraltete Skills und Policy-Felder, veraltete Familienpakete, Schritte. executeUpgrade parst ihn an der Grenze. (CR-GC-959)
 
 schema ◀ `FLOW-cli-output-upgrade` · `FLOW-install-result-upgrade`
 
-###### 3.3.4.2.101  `SCHEMA-verlauf` — Verlauf
+###### 3.3.4.2.105  `SCHEMA-verlauf` — Verlauf
 
 Je committetem Stand Commit, Datum, Marken, Befunde je Stufe, Fehler, Steuerwert je Regel, Testergebnisse und bewertbare Ketten; dazu die nicht ausgewerteten Regeln und die Zahl der uebersprungenen Staende.
 
 schema ◀ `FLOW-verlauf-report`
 
-###### 3.3.4.2.102  `SCHEMA-verlauf-request` — Verlaufsauftrag
+###### 3.3.4.2.106  `SCHEMA-verlauf-request` — Verlaufsauftrag
 
 Der Auftrag des Hosts an die Verlaufsrechnung: repoRoot, storeDir (oder null ohne Zwischenspeicher), policy (MetricPolicy), policySource und window (die juengsten N Staende, null fuer alle). graph_readiness parst ihn vor dem Aufruf. (CR-GC-1018)
 
 schema ◀ `FLOW-verlauf-request`
 
-###### 3.3.4.2.103  `SCHEMA-vertragstest-bericht` — VertragstestBerichtSchema
+###### 3.3.4.2.107  `SCHEMA-vertragstest-bericht` — VertragstestBerichtSchema
 
 Je SCHEMA die erzeugte Datei mit Zahl der Faelle, den verworfenen Faellen und den Stellen, an denen die Tiefe oder ein z.lazy den Umfang begrenzte (begrenzt), oder der Fehler. erzeugeVertragstests parst ihn, bevor es ihn zurueckgibt. (CR-GC-962, CR-GC-980)
 
 schema ◀ `FLOW-cli-output-vertragstest` · `FLOW-vertragstest-bericht`
 
-###### 3.3.4.2.104  `SCHEMA-vertragstest-satz` — VertragstestSatzSchema
+###### 3.3.4.2.108  `SCHEMA-vertragstest-satz` — VertragstestSatzSchema
 
 Je SCHEMA uid, Datei und Zod-Symbol, oder uid, Datei unter packages/<name>/src, Symbol und Paket @sigloch/<name> (external), oder uid und Vertragsdatei (.md ohne Symbol). erzeugeVertragstests parst ihn an der Grenze. (CR-GC-962, CR-GC-965, CR-GC-981)
 
 schema ◀ `FLOW-vertragstest-satz`
 
-###### 3.3.4.2.105  `SCHEMA-vitest-lauf` — VitestLauf
+###### 3.3.4.2.109  `SCHEMA-vitest-lauf` — VitestLauf
 
 Vertrag des vitest-Laufs: status, signal, bericht (JSON-Text, optional).
 
 schema ◀ `FLOW-vitest-lauf-code` · `FLOW-vitest-lauf-full`
 
-###### 3.3.4.2.106  `SCHEMA-work-set` — Arbeitsmenge
+###### 3.3.4.2.110  `SCHEMA-work-set` — Arbeitsmenge
 
 Die uids, die die laufende Sitzung geschrieben hat, abgeleitet aus dem Audit-Log; schneidet Befundlisten auf die Arbeit der Sitzung. Felder: uids (sortiert, leer heisst: noch kein Schreibzug) und zuege (Zahl der angewandten Stapel). Der Werkzeug-Kontext parst sie beim Erzeugen.
 
 schema ◀ `FLOW-work-set`
 
-###### 3.3.4.2.107  `SCHEMA-zug-anfrage` — Anfrage an zugBericht
+###### 3.3.4.2.111  `SCHEMA-zug-anfrage` — Anfrage an zugBericht
 
 Der Aufruf von zugBericht als ein Objekt: before und after als Graph nach GraphSchema aus graph-api-core, policy nach MetricPolicySchema aus contracts, probe als Wahrheitswert und optional davor mit dem schon gemessenen Steuerwert. zugBericht parst die Anfrage und rechnet auf den Originalen. (CR-GC-1055)
 
 schema ◀ `FLOW-zug-anfrage` · `FLOW-zug-anfrage-suggest`
 
-###### 3.3.4.2.108  `SCHEMA-zug-bericht` — Bericht zum Zug
+###### 3.3.4.2.112  `SCHEMA-zug-bericht` — Bericht zum Zug
 
 Die Berichte zu einem angenommenen Zug: Steuerwert und Dateiliste immer, das Architekturmass und metricsAfter nur im Probelauf. metricsAfter traegt die geaenderten Zeilen im Stand danach in chains, modules, functions und riskCarriers mit risks und surface, dazu removed mit den entfallenen Kennungen je Liste; leere Listen heissen keine Kennzahl geaendert. Quert die Grenze vom Messwerk zur Werkzeugschicht. (CR-GC-778, CR-GC-790)
 
@@ -15550,7 +15712,7 @@ Verification ◀ `TEST-realref-materialize` (integration) · `TEST-testref-mater
 
 Adapter ohne eigene Logik: MCP-stdio-Registry, CLI-Verben und Distribution, Host-Socket zum Store-Besitzer, read-only SSE-Bruecke an den Live-Viewer. Uebersetzt Protokoll in kernel-Aufrufe, mehr nicht. (CR-GC-446)
 
-allocate ◀ `FUNC-audit-stats` · `FUNC-audit-trail` · `FUNC-bind-tools` · `FUNC-broadcast-diff` · `FUNC-cli-dispatch` · `FUNC-collect-status` · `FUNC-create-harness` · `FUNC-emit-update-event` · `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-reseed-tool` · `FUNC-gve-sessions` · `FUNC-gve-supervise` · `FUNC-harness-cli` · `FUNC-health-endpoint` · `FUNC-host-proxy` · `FUNC-host-socket` · `FUNC-import-code-verb` · `FUNC-init-verb` · `FUNC-read-tools` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-session-shutdown` · `FUNC-sync-skills` · `FUNC-tool-context` · `FUNC-typbindung-verb` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · satisfy ▶ `REQ-agent-agnostic` · `REQ-buildable-standalone` · `REQ-cache-layering` · `REQ-dashboard-readonly` · `REQ-graph-context-replaces-reading` · `REQ-install-idempotent` · `REQ-live-event-in-contracts` · `REQ-readonly-bridge` · `REQ-self-contained-dist` · `REQ-single-transport` · `REQ-versioned-cache`
+allocate ◀ `FUNC-audit-stats` · `FUNC-audit-trail` · `FUNC-bind-tools` · `FUNC-broadcast-diff` · `FUNC-cli-dispatch` · `FUNC-collect-status` · `FUNC-create-harness` · `FUNC-emit-update-event` · `FUNC-graph-merge-tool` · `FUNC-graph-mutate-tool` · `FUNC-graph-reseed-tool` · `FUNC-gve-sessions` · `FUNC-gve-supervise` · `FUNC-harness-cli` · `FUNC-health-endpoint` · `FUNC-host-proxy` · `FUNC-host-socket` · `FUNC-import-code-verb` · `FUNC-import-sysml-verb` · `FUNC-init-verb` · `FUNC-read-tools` · `FUNC-render-sysml-verb` · `FUNC-render-verb` · `FUNC-rewind` · `FUNC-serve-sse` · `FUNC-serve-stdio` · `FUNC-service-verbs` · `FUNC-session-shutdown` · `FUNC-sync-skills` · `FUNC-tool-context` · `FUNC-typbindung-verb` · `FUNC-upgrade` · `FUNC-vertragstest-verb` · satisfy ▶ `REQ-agent-agnostic` · `REQ-buildable-standalone` · `REQ-cache-layering` · `REQ-dashboard-readonly` · `REQ-graph-context-replaces-reading` · `REQ-install-idempotent` · `REQ-live-event-in-contracts` · `REQ-readonly-bridge` · `REQ-self-contained-dist` · `REQ-single-transport` · `REQ-versioned-cache`
 
 ###### `REQ-agent-agnostic` — Agent-agnostische MCP-Surface
 
@@ -16200,1441 +16362,1477 @@ Abnahme der Datei tests/harness.import-sys-anchor.test.ts: jeder Import-Pfad hin
 
 verify ▶ `REQ-graph-integrity` · testRefs: `tests/harness.import-sys-anchor.test.ts`
 
-#### 3.4.77  `TEST-init-verb` — init-Verb-Test
+#### 3.4.77  `TEST-import-sysml` — Test import-sysml
+
+import-sysml an einem Beispielgraphen: Trockenlauf ohne neue graphVersion, --apply legt nur Fehlendes an, Rundreise aus render sysml ohne Mutation.
+
+verify ▶ `REQ-import-sysml` · testRefs: `tests/import-sysml.test.ts`
+
+#### 3.4.78  `TEST-init-verb` — init-Verb-Test
 
 init installiert die Abhaengigkeit im Repo, nennt nach Erfolg die vier naechsten Schritte, meldet eine fehlgeschlagene Installation mit dem Befehl und folgt der Lockdatei.
 
 verify ▶ `REQ-init-agent-host` · `REQ-init-legt-an` · `REQ-init-nennt-schritte` · `REQ-repo-install` · testRefs: `tests/init-verb.test.ts`
 
-#### 3.4.78  `TEST-inject-graph-slice` — Task-Start-Scheibe im Agentenkontext
+#### 3.4.79  `TEST-inject-graph-slice` — Task-Start-Scheibe im Agentenkontext
 
 Abnahme der Datei tests/hooks.inject-graph-slice.test.ts: der Bridge-Endpunkt liefert die Kontext-Scheibe zu einer uid, und der UserPromptSubmit-Hook schiebt sie in den Agentenkontext. Realer Disk-Kuzu, realer HTTP-Aufruf, echte Ground truth statt Stichprobe.
 
 verify ▶ `REQ-precise-context` · `REQ-subgraph-slicing` · testRefs: `tests/hooks.inject-graph-slice.test.ts`
 
-#### 3.4.79  `TEST-intent-anchors-internal` — Intentions-Anker bleiben Interna
+#### 3.4.80  `TEST-intent-anchors-internal` — Intentions-Anker bleiben Interna
 
 Abnahme der Datei tests/intent-anchors-internal.test.ts: die Anker sind ein Steuerungs-Interna und werden dem Menschen nicht zur Bestaetigung vorgelegt. Der Begriff ist unserer, nicht seiner; eine Rueckfrage danach verlangt Vokabular, das der Gegenueber nicht hat.
 
 verify ▶ `REQ-interactive-capture-suggest` · testRefs: `tests/intent-anchors-internal.test.ts`
 
-#### 3.4.80  `TEST-intent-anchors-wortart` — Intentions-Anker nur aus Substantiven
+#### 3.4.81  `TEST-intent-anchors-wortart` — Intentions-Anker nur aus Substantiven
 
 Aus einem deutschen Auftrag werden Intentions-Anker nur aus Substantiven und Eigennamen gebildet; Verben, Funktionswoerter und Pfadsplitter erscheinen nicht als fehlende Konzepte, ein englischer Text bleibt der Kontrast.
 
 verify ▶ `REQ-interactive-capture-suggest` · testRefs: `tests/intent-anchors.wortart.test.ts`
 
-#### 3.4.81  `TEST-interface-change-names-dependents` — Schnittstellenaenderung nennt die Abhaengigen
+#### 3.4.82  `TEST-interface-change-names-dependents` — Schnittstellenaenderung nennt die Abhaengigen
 
 Prueft, dass die Antwort auf eine angenommene Aenderung an einem FLOW die abhaengigen Funktionen und Tests nennt.
 
 verify ▶ `REQ-interface-change-names-dependents`
 
-#### 3.4.82  `TEST-interface-escalation` — Interface-Eskalations-Test
+#### 3.4.83  `TEST-interface-escalation` — Interface-Eskalations-Test
 
 Direkter FLOW-Mutationsversuch eines Realisierungs-Agenten wird abgelehnt; nur der Eskalationspfad (CR an Facilitating-Agent → graph_impact → Gate) ändert ein Interface. (FCHAIN-interface-escalation)
 
 verify ▶ `REQ-interface-change-escalation` · `REQ-risk-interface-change-unescalated`
 
-#### 3.4.83  `TEST-kongruenz` — Code-Urteil
+#### 3.4.84  `TEST-kongruenz` — Code-Urteil
 
 Reine Eingaben. Bestanden, wenn die Bindungsquote nur Blatt-FUNC zählt, jedes der drei Urteile an seinem Fall entsteht, das Urteil kongruent die Reichweite nennt und die Funktionen aus dem Paketeinstieg kommen.
 
 verify ▶ `REQ-code-urteil-mit-reichweite` · `SCHEMA-code-urteil` · testRefs: `tests/kongruenz.test.ts`
 
-#### 3.4.84  `TEST-lane-reports-change` — Die Spur meldet Aenderung und Lauf zurueck
+#### 3.4.85  `TEST-lane-reports-change` — Die Spur meldet Aenderung und Lauf zurueck
 
 Abnahme der Datei tests/aenderungsmeldung.test.ts: geaenderte Quell- und Testdateien werden auf Knoten abgebildet, und die Meldung ueber MCP-stdio an einen echten Host nimmt das Ergebnis des betroffenen Tests zurueck und schreibt das frische des Laufs.
 
 verify ▶ `REQ-lane-reports-change` · `REQ-planmodus-meldet-nichts` · `REQ-risk-stale-test-result` · `REQ-spur-meldet-zurueck` · testRefs: `tests/aenderungsmeldung.test.ts`
 
-#### 3.4.85  `TEST-laufzeit-reads-answer-path` — Laufzeit-Skill liest den Antwortweg statt zu rechnen
+#### 3.4.86  `TEST-laufzeit-reads-answer-path` — Laufzeit-Skill liest den Antwortweg statt zu rechnen
 
 Der Skill-Text nennt die Felder des Antwortwegs, die chainMetrics an der bewertbaren Zeile liefert und die Hilfe zu graph_metrics erklaert, und keine Rechenvorschrift. Am Probemodell nachgerechnet: der Weg ist ohne Merkmal und bei synchronem Warten auf eine Funktion ausserhalb der Kette verhindert, und nach dem Vorverlagern verlaesst das speisende Glied den Weg. Der Text traegt keinen Zug, der das Merkmal setzt, und die feste Form des Vorschlags.
 
 verify ▶ `REQ-laufzeit-reads-answer-path` · testRefs: `tests/skill-laufzeit-antwortweg.test.ts`
 
-#### 3.4.86  `TEST-learning-emit` — Learning-Emission-Test
+#### 3.4.87  `TEST-learning-emit` — Learning-Emission-Test
 
 post-apply schreibt Trajectory/Outcome append-only, Format stabil. (FUNC-emit-trajectory)
 
 verify ▶ `REQ-post-emit-trajectory` · `REQ-trajectory-emit` · testRefs: `tests/hooks.learning-emit.test.ts`
 
-#### 3.4.87  `TEST-list-elements-filter` — Elemente-Scheibe nach Typ und Suche
+#### 3.4.88  `TEST-list-elements-filter` — Elemente-Scheibe nach Typ und Suche
 
 Echter Kuzu-Store: listElements liefert bei type nur diesen Typ, bei search nur Treffer in uid, name oder description ohne Beachtung der Groß- und Kleinschreibung, ohne Filter alle Knoten.
 
 verify ▶ `REQ-elemente-nach-typ-und-suche` · testRefs: `tests/list-elements.search.test.ts`
 
-#### 3.4.88  `TEST-live-event-contract` — Live-Event-Contract-Test
+#### 3.4.89  `TEST-live-event-contract` — Live-Event-Contract-Test
 
 LiveUpdateEvent/UpdateDomain sind als Zod-Schema in @sigloch/contracts publiziert und werden von Dashboard und Bridge importiert (kein Fork). (REQ-live-event-in-contracts)
 
 verify ▶ `REQ-live-event-in-contracts` · `SCHEMA-update-event` · testRefs: `tests/contract.live-event.test.ts`
 
-#### 3.4.89  `TEST-live-view` — Live-Update-Event-Test
+#### 3.4.90  `TEST-live-view` — Live-Update-Event-Test
 
 Jede Mutation emittiert genau ein Live-Update-Event (korrekte domains); Dashboard ohne Reload. (FUNC-emit-update-event)
 
 verify ▶ `REQ-mutation-emits-event` · `REQ-post-emit-update-event` · `REQ-versioned-broadcast` · testRefs: `tests/hooks.live-view.test.ts`
 
-#### 3.4.90  `TEST-loop-convergence-monitor` — Entdeckung meldet Pendeln Plateau Rueckschritt
+#### 3.4.91  `TEST-loop-convergence-monitor` — Entdeckung meldet Pendeln Plateau Rueckschritt
 
 Ein Protokoll mit Pendeln, eines mit Plateau und eines mit steigender Befundzahl werden je gemeldet. Ein konvergierender Verlauf bleibt stumm.
 
 verify ▶ `REQ-loop-convergence-monitor` · `REQ-risk-loop-degradation`
 
-#### 3.4.91  `TEST-loop-round-log` — Rundenprotokoll ueberlebt den Neustart
+#### 3.4.92  `TEST-loop-round-log` — Rundenprotokoll ueberlebt den Neustart
 
 Nach zwei Runden mit einem Neustart des Hosts dazwischen stehen beide Runden im Protokoll, mit Fokus, Vorschlag, Zug und Abbruchgrund.
 
 verify ▶ `REQ-loop-round-log` · `REQ-risk-loop-oscillation`
 
-#### 3.4.92  `TEST-mcp-export` — MCP-Export-Test
+#### 3.4.93  `TEST-mcp-export` — MCP-Export-Test
 
 graph_export serialisiert den live In-Memory-Graphen via exportGraphJson/exportMarkdown und schreibt docs/graph + docs/views unter den Repo-Root — schließt die Agent-Loop ueber MCP. (CR-GC-127)
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/mcp.export.test.ts`
 
-#### 3.4.93  `TEST-mcp-export-guard` — MCP-Export-Guard-Test
+#### 3.4.94  `TEST-mcp-export-guard` — MCP-Export-Guard-Test
 
 MCP graph_export-Guard, drei Faelle: (a) leerer Graph wird verweigert, (b) Drop eines committeten Elements wird verweigert und die Datei bleibt unangetastet, (c) force:true ueberschreibt; Fresh-File-Export bleibt gruen. (CR-GC-202)
 
 verify ▶ `REQ-export-no-clobber` · testRefs: `tests/mcp.export-guard.test.ts`
 
-#### 3.4.94  `TEST-mcp-readiness` — MCP-Readiness-Test
+#### 3.4.95  `TEST-mcp-readiness` — MCP-Readiness-Test
 
 graph_readiness bindet scoreReadiness(harness) an die Registry und liefert den ReadinessReport ueber die MCP-Surface — Familie-Compliance (R-/RD-, nie BQ-) ist fuer einen Agenten erreichbar. (CR-GC-129)
 
 verify ▶ `REQ-mcp-tool-registry` · `REQ-messstand-nachvollziehbar` · `REQ-readiness-schwaechste-stufe` · `REQ-readiness-transparent` · testRefs: `tests/mcp.readiness.test.ts`
 
-#### 3.4.95  `TEST-mcp-stdio-server` — MCP-stdio-Server-Test
+#### 3.4.96  `TEST-mcp-stdio-server` — MCP-stdio-Server-Test
 
 Registry served over the real MCP protocol (linked transport + disk Kuzu): listTools enumerates all tools, graph_mutate==mutate() incl. R-01 BLOCK, graph_impact bounded slice. (CR-GC-111)
 
 verify ▶ `REQ-audit-trail` · `REQ-mcp-gate-symmetry` · `REQ-mcp-tool-registry` · `REQ-single-transport` · `REQ-stdio-fuehrt-im-repo-aus` · `REQ-werkzeuge-wirken-im-repo` · testRefs: `tests/mcp.stdio-server.test.ts`
 
-#### 3.4.96  `TEST-mcp-symmetry` — MCP-Symmetrie-Test
+#### 3.4.97  `TEST-mcp-symmetry` — MCP-Symmetrie-Test
 
 MCP graph_mutate == in-process mutate(): identische Semantik/Violations. (FCHAIN-apply-gate, L2)
 
 verify ▶ `REQ-harness-schema-in-contracts` · `REQ-mcp-gate-symmetry` · `REQ-one-gate-per-repo` · testRefs: `tests/mcp.symmetry.test.ts`
 
-#### 3.4.97  `TEST-measurement-vector-contract` — Vertragstest des Messvektors
+#### 3.4.98  `TEST-measurement-vector-contract` — Vertragstest des Messvektors
 
 Prueft, dass jedes Feld des Messvektors, das die Schleife liest, im gebundenen Vertrag steht und von der Messung so geliefert wird.
 
 verify ▶ `REQ-measurement-vector-contract-tested` · `REQ-risk-measurement-vector-contract-unbound`
 
-#### 3.4.98  `TEST-member-name` — Member-Name-Derivation-Test
+#### 3.4.99  `TEST-member-name` — Member-Name-Derivation-Test
 
 serveStdio leitet die Member-Identitaet aus dem Repo ab (package.json name unscoped, sonst Verzeichnisname) → graph_export schreibt docs/graph/<member>.graph.json. (CR-GC-128)
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/mcp.member-name.test.ts`
 
-#### 3.4.99  `TEST-merge` — Wiedereingliederung eines Zweigs
+#### 3.4.100  `TEST-merge` — Wiedereingliederung eines Zweigs
 
 Abnahme der Datei tests/mcp.merge.test.ts: zwei Zweig-Aenderungen werden ohne Konflikt wieder zusammengefuehrt, ohne Knoten oder Kanten zu verlieren. Die Wiedereingliederung laeuft als Replay durchs Gate, nicht als Datei-Merge; echte Zwei-Store-Integration mit eigenem Disk-Kuzu und eigenem Audit-Log je Seite.
 
 verify ▶ `REQ-auto-persist-merge` · `REQ-merge-ohne-konflikt` · `REQ-post-merge-nodes` · `SCHEMA-branch-merge-report` · testRefs: `tests/mcp.merge.test.ts`
 
-#### 3.4.100  `TEST-merge-no-duplicate-edge` — Keine Doppelkante nach dem Verschmelzen
+#### 3.4.101  `TEST-merge-no-duplicate-edge` — Keine Doppelkante nach dem Verschmelzen
 
 Abnahme der Datei tests/mutate.merge-dedupe.test.ts: das Verschmelzen zweier Knoten fuehrt eine identische Kante nur einmal, unabhaengig von der Reihenfolge, und Speicher und Disk zaehlen danach dasselbe. Auch der kanonische Snapshot schreibt ein Tripel nie zweimal.
 
 verify ▶ `REQ-graph-integrity` · testRefs: `tests/mutate.merge-dedupe.test.ts`
 
-#### 3.4.101  `TEST-modulebene-reads-and-separates` — Modulebene-Skill nennt nur
+#### 3.4.102  `TEST-modulebene-reads-and-separates` — Modulebene-Skill nennt nur
 
 Der Skill-Text nennt nur Regeln aus dem Katalog, nur Werkzeuge aus der Registry des Hosts und nur Felder aus ModuleMetrics und ChainMetrics; die Pruefung faengt einen erfundenen Namen. Die Vorschlagsform ist die, die se:optimize als Quelle (a) annimmt, und der Text wendet nichts an.
 
 verify ▶ `REQ-modulebene-reads-and-separates` · testRefs: `tests/skill-modulebene-felder.test.ts`
 
-#### 3.4.102  `TEST-monotone-convergence` — Ratschen-Nachweis ueber die Rundensequenz
+#### 3.4.103  `TEST-monotone-convergence` — Ratschen-Nachweis ueber die Rundensequenz
 
 Faehrt den Steuerungs-Loop mit einem skriptierten Aktor und assertiert Monotonie, Netto-Fortschritt und Nicht-Kreisen.
 
 verify ▶ `REQ-monotone-convergence` · testRefs: `tests/steering.process-ratchet.test.ts`
 
-#### 3.4.103  `TEST-mutate-gate` — mutate()-Gate Unit-Test
+#### 3.4.104  `TEST-mutate-gate` — mutate()-Gate Unit-Test
 
 mutate() wendet an, gibt Violations zurück, blockt bei error-Severity. (FCHAIN-apply-gate)
 
 verify ▶ `REQ-confidence-tier` · `REQ-one-gate-per-repo` · `REQ-post-apply-gate` · `REQ-rule-enforcement` · `REQ-structural-rule-shared` · testRefs: `tests/harness.gate.test.ts`
 
-#### 3.4.104  `TEST-mutate-input-formate` — Format-E als Eingabe am Gate
+#### 3.4.105  `TEST-mutate-input-formate` — Format-E als Eingabe am Gate
 
 Abnahme der Datei tests/mcp.mutate-input.test.ts: ein Format-E-Block laeuft durch dieselbe Gate-Semantik wie Kommandos, ein Parse-Fehler wird zum Block-Verdikt statt zum Absturz, und der dryRun-Preview wird auditiert. Ein Eingabe-Codec, kein zweiter Schreibweg.
 
 verify ▶ `REQ-formatE-parity` · `REQ-single-write-door` · `SCHEMA-format-e` · testRefs: `tests/mcp.mutate-input.test.ts`
 
-#### 3.4.105  `TEST-mutate-schema-guard` — Fehlgeformte Kommandos werden hart abgelehnt
+#### 3.4.106  `TEST-mutate-schema-guard` — Fehlgeformte Kommandos werden hart abgelehnt
 
 Abnahme der Datei tests/mutate.schema-guard.test.ts: ein Batch mit falsch geschriebenen Operationen wird abgelehnt statt als Erfolg quittiert. Der Live-Befund war genau das: die Kommandos passierten das Gate mit success, ohne dass irgendetwas geschrieben wurde.
 
 verify ▶ `REQ-element-contract-finding` · `REQ-gate-weist-vertragsfremd-ab` · `REQ-harness-schema-in-contracts` · `REQ-structure-driven` · `SCHEMA-mutate-command` · `SCHEMA-steering-snapshot` · testRefs: `tests/mutate.schema-guard.test.ts`
 
-#### 3.4.106  `TEST-mutate-violations` — Verstoesse als Zusammenfassung
+#### 3.4.107  `TEST-mutate-violations` — Verstoesse als Zusammenfassung
 
 Abnahme der Datei tests/mcp.mutate-violations.test.ts: graph_mutate antwortet standardmaessig mit einer Zusammenfassung statt dem vollstaendigen Ergebnis. Vorher trug jede Warnung ihren gesamten Kontext zurueck, was den Loewenanteil der Bytes ausmachte, ohne beim Reparieren zu helfen.
 
 verify ▶ `REQ-token-efficiency` · testRefs: `tests/mcp.mutate-violations.test.ts`
 
-#### 3.4.107  `TEST-mutate-violations-leser` — Leser von graph_mutate lesen Befunde je Element
+#### 3.4.108  `TEST-mutate-violations-leser` — Leser von graph_mutate lesen Befunde je Element
 
 Abnahme der Datei tests/mutate-violations-leser.test.ts: am echten Werkzeug liefert der Aufruf, wie se:import-doc ihn schreibt, je Befund ein elementId ohne Platzhalter, und der Default liefert keins (Praemisse). Jeder Leser im Repo, der elementId aus graph_mutate liest, fordert violations full an.
 
 verify ▶ `REQ-mutate-befund-je-element` · testRefs: `tests/mutate-violations-leser.test.ts`
 
-#### 3.4.108  `TEST-mvp-e2e` — MVP-1 E2E Acceptance
+#### 3.4.109  `TEST-mvp-e2e` — MVP-1 E2E Acceptance
 
 End-to-End-Akzeptanz des MVP-1-Loops: neues Mitglied bootstrappen, Knoten durchs Gate spec’en, graph_impact liefert exakt den Blast-Radius (KNOW statt grep), Knoten implementieren, re-exportieren. Disk-Kuzu, keine Mocks. (CR-GC-123)
 
 verify ▶ `REQ-code-governed-quality` · `REQ-disk-persistence` · `REQ-impact-based-testing` · `REQ-post-impact-testing` · `REQ-precise-context` · `REQ-single-kuzu-owner` · `REQ-single-store` · `REQ-small-model-viable` · testRefs: `tests/mvp-e2e.test.ts`
 
-#### 3.4.109  `TEST-nd-similarity` — Nah-Duplikate: Regeln und Hinweis vor dem Schreiben
+#### 3.4.110  `TEST-nd-similarity` — Nah-Duplikate: Regeln und Hinweis vor dem Schreiben
 
 Abnahme der Datei tests/nd-similarity.test.ts: die Nah-Duplikat-Regeln der Contracts melden genau die konstruierten Duplikat-Paare und sind nie Gate-Regel; die Dublettensuche des Executors findet die belegten Duplikate aus den Greenfield-Laeufen als strukturierte Treffer.
 
 verify ▶ `REQ-near-duplicate-detection` · `REQ-rule-enforcement` · testRefs: `tests/nd-similarity.test.ts`
 
-#### 3.4.110  `TEST-occ` — Optimistische Nebenlaeufigkeit am Werkzeug
+#### 3.4.111  `TEST-occ` — Optimistische Nebenlaeufigkeit am Werkzeug
 
 Abnahme der Datei tests/mcp.occ.test.ts: ein Schreibzugriff traegt die graphVersion, die sein Autor gelesen hat; eine veraltete Basis wird abgelehnt und meldet die seither angewandten Batches zurueck. Damit verliert kein nebenlaeufiger Schreiber still seine Aenderung.
 
 verify ▶ `REQ-auto-persist-merge` · `REQ-single-write-door` · testRefs: `tests/mcp.occ.test.ts`
 
-#### 3.4.111  `TEST-opencode-plugin` — OpenCode-Plugin-Test
+#### 3.4.112  `TEST-opencode-plugin` — OpenCode-Plugin-Test
 
 init und update legen das OpenCode-Plugin fuer den Vorschlag an den Nutzer byte-gleich zum Paket ab, remove nimmt nur dieses mit; der Hook nimmt den vorschlag aus einer echten graph_mutate-Antwort und legt ihn ins Eingabefeld (CR-GC-732).
 
 verify ▶ `REQ-repo-install` · `REQ-repo-uninstall` · testRefs: `tests/opencode-plugin.test.ts`
 
-#### 3.4.112  `TEST-operations-log` — Dauerhaftes Betriebslog in graphcode
+#### 3.4.113  `TEST-operations-log` — Dauerhaftes Betriebslog in graphcode
 
 Abnahme der Datei tests/operations-log.integration.test.ts: die graphcode-Seite des dauerhaften Logs. Das Verhalten des Logs selbst liegt im Store-Modul und wird dort geprueft; hier zaehlt, dass das Gate seine Eintraege wirklich schreibt und wiederfindet.
 
 verify ▶ `REQ-audit-trail` · testRefs: `tests/operations-log.integration.test.ts`
 
-#### 3.4.113  `TEST-optimize-presents-impact` — Optimierer-Skill liest echte Felder und ordnet nichts
+#### 3.4.114  `TEST-optimize-presents-impact` — Optimierer-Skill liest echte Felder und ordnet nichts
 
 Der Skill-Text nennt nur Felder, die graph_metrics, der Trockenlauf von graph_mutate und graph_suggest an einem Messaufbau auf Platte wirklich antworten, bildet keine Rangfolge und keine Summe, nennt die feste Form des Vorschlags wortgleich mit se-fmea und se-laufzeit und zeigt graph_mutate nur als Trockenlauf. Derselbe Lauf haelt fest, dass die Spalte danach aus metricsAfter kommt, dass die Zeile der Kette dort den Antwortweg traegt und dass das Urteil keinen Betrachtungsumfang traegt.
 
 verify ▶ `REQ-optimize-probes-and-presents` · testRefs: `tests/skill-optimize-vorlage.test.ts`
 
-#### 3.4.114  `TEST-path-containment` — Pfade bleiben im Repo
+#### 3.4.115  `TEST-path-containment` — Pfade bleiben im Repo
 
 Abnahme der Datei tests/security.path-containment.test.ts: die zwei im Audit reproduzierten Ausbrueche sind festgenagelt. Beide Senken hatten einen vom Graphen oder Agenten gelieferten Pfad ohne Eindaemmung an den Repo-Wurzelpfad geklebt. Realer Disk-Kuzu, echte Schreibversuche.
 
 verify ▶ `REQ-export-marke-loeschen` · `REQ-gate-only-writes` · `REQ-graph-is-ssot` · testRefs: `tests/security.path-containment.test.ts`
 
-#### 3.4.115  `TEST-phase-gate-not-skippable` — Kein Handoff bei offenem Phasen-Gate
+#### 3.4.116  `TEST-phase-gate-not-skippable` — Kein Handoff bei offenem Phasen-Gate
 
 Graph mit erreichter Schwelle, aber offener Gate-Luecke; assertiert, dass die Zustandsmaschine nicht auf handoff geht.
 
 verify ▶ `REQ-phase-gate-not-skippable` · testRefs: `tests/generate.test.ts`
 
-#### 3.4.116  `TEST-prompt-provenance` — Prompt-Provenienz-Test
+#### 3.4.117  `TEST-prompt-provenance` — Prompt-Provenienz-Test
 
 Ein Record traegt Session, Modell und den Prompt im Wortlaut; ueber der Kappungsgrenze wird gekuerzt und das gesagt. Abwesenheit bleibt Abwesenheit statt leerem Feld, und bei zwei gleichzeitigen Sessions wird lieber nichts aufgezeichnet als ein geratenes Paar. (REQ-prompt-provenance)
 
 verify ▶ `REQ-prompt-provenance` · testRefs: `tests/audit.origin.test.ts`, `tests/hooks.prompt-relay.test.ts`
 
-#### 3.4.117  `TEST-published-counts-match-code` — Doku-gegen-Code-Konformitaet der Zahlen
+#### 3.4.118  `TEST-published-counts-match-code` — Doku-gegen-Code-Konformitaet der Zahlen
 
 Liest die kanonischen Zahl-Phrasen aus den publizierten Dokumenten und assertiert sie gegen contracts und die gebundene Tool-Registry.
 
 verify ▶ `REQ-published-counts-match-code` · testRefs: `tests/claims.conformance.test.ts`
 
-#### 3.4.118  `TEST-read-format-param` — Ausgabeformat der Lese-Werkzeuge
+#### 3.4.119  `TEST-read-format-param` — Ausgabeformat der Lese-Werkzeuge
 
 Abnahme der Datei tests/mcp.read-format.test.ts: die Lese-Werkzeuge liefern standardmaessig JSON fuer die Agentenlogik und auf Wunsch eine round-trip-stabile Format-E-Scheibe im selben Dialekt wie der committete Graph. Ein Vertrag, zwei Darstellungen.
 
 verify ▶ `REQ-formatE-parity` · `REQ-query-precision` · testRefs: `tests/mcp.read-format.test.ts`
 
-#### 3.4.119  `TEST-readiness-altbestand` — Bericht und Schritt antworten an Altbestand
+#### 3.4.120  `TEST-readiness-altbestand` — Bericht und Schritt antworten an Altbestand
 
 Abnahme der Datei tests/readiness.altbestand.test.ts: an einem Modell auf Platte mit einem Art-Wert aus der Zeit vor contracts 10 antworten graph_readiness und graph_generate; der Bericht nennt den R-08-Befund mit Element, Feld und Wert. Vor CR-GC-786 warfen beide Aufrufe.
 
 verify ▶ `REQ-element-contract-finding` · `REQ-messpfad-meldet-vertragsfremd` · testRefs: `tests/readiness.altbestand.test.ts`
 
-#### 3.4.120  `TEST-readiness-completeness` — Readiness-Vollstaendigkeits-Abnahme
+#### 3.4.121  `TEST-readiness-completeness` — Readiness-Vollstaendigkeits-Abnahme
 
 Abnahme der Datei tests/readiness.completeness.test.ts an echten Regellaeufen: der leere Graph erreicht keine Marke, ein Anwendungsfall ohne Wirkkette haelt SRR, eine Funktion ohne Modul PDR, ein Datenfluss ohne Schema CDR, eine Anforderung ohne Test TRR; Plan, Bindung und Abgleich halten Bau. Die Kurzform traegt einen Wert je Marke. Verifiziert REQ-readiness-completeness, REQ-completeness-actor-bounded und REQ-completeness-single-value zusammen (CR-GC-383, CR-GC-748).
 
 verify ▶ `REQ-completeness-actor-bounded` · `REQ-completeness-single-value` · `REQ-interface-schema` · `REQ-readiness-completeness` · testRefs: `tests/readiness.completeness.test.ts`
 
-#### 3.4.121  `TEST-readiness-model` — Readiness-Modell-Test
+#### 3.4.122  `TEST-readiness-model` — Readiness-Modell-Test
 
 Acceptance-Test fuer das Readiness-Modell: INCOSE-Scope lean, Phase-Gates SRR/PDR/CDR/TRR als disjunkte und vollstaendige Partition der V3_RULES, Impl-Gates SAR/FCA/SVR/FRR aus MS + CR-Status; deterministische Unit-Faelle + SSOT-Integration, niemals BQ. (CR-GC-125)
 
 verify ▶ `REQ-readiness-model` · testRefs: `tests/readiness.model.test.ts`
 
-#### 3.4.122  `TEST-readonly-bridge` — Host-Bridge-Abnahme
+#### 3.4.123  `TEST-readonly-bridge` — Host-Bridge-Abnahme
 
 Abnahme der Datei tests/host.bridge.test.ts: die Bridge akzeptiert keine Inbound-Mutation, Writes gehen nur durch MCP mutate(), und der Health-Endpunkt meldet den echten Zustand des Hosts statt einer Konstanten. Verifiziert REQ-readonly-bridge und REQ-real-health-check zusammen (CR-GC-383).
 
 verify ▶ `REQ-diff-an-viewer` · `REQ-health-antwortet-stand` · `REQ-readonly-bridge` · `REQ-real-health-check` · `REQ-sse-strom` · `SCHEMA-health-report` · testRefs: `tests/host.bridge.test.ts`
 
-#### 3.4.123  `TEST-realref-materialize` — Kein Phantompfad hinter einer SCHEMA-Bindung
+#### 3.4.124  `TEST-realref-materialize` — Kein Phantompfad hinter einer SCHEMA-Bindung
 
 Abnahme der Datei tests/export.realref-materialize.test.ts: der Export legt fuer jede gebundene SCHEMA ohne Datei einen z.unknown-Zod-Stub an, wie er es fuer eine gebundene TEST-Datei tut, und ueberschreibt nie eine vorhandene Datei. Ohne das bliebe im Graphen gebunden, was im Code nicht existiert.
 
 verify ▶ `REQ-testref-materialized` · testRefs: `tests/export.realref-materialize.test.ts`
 
-#### 3.4.124  `TEST-recommend-next-step` — Abnahme Empfehlen
+#### 3.4.125  `TEST-recommend-next-step` — Abnahme Empfehlen
 
 Konzept: eine Empfehlung erscheint als solche gekennzeichnet und getrennt von Gate-Verdikt und Steuerung; ein ignorierter Vorschlag aendert weder Verdikt noch Kenngroessen.
 
 verify ▶ `REQ-recommend-next-step`
 
-#### 3.4.125  `TEST-reduced-llm` — Modellfrei-Gate-Test
+#### 3.4.126  `TEST-reduced-llm` — Modellfrei-Gate-Test
 
 Gate/Regel-Evaluation läuft ohne Modell-Call (localReachable=false) deterministisch; nur LLM-Zusatzfeatures degradieren.
 
 verify ▶ `REQ-graceful-degradation` · `REQ-post-modelfree-gate` · `REQ-reduced-llm` · `REQ-small-model-viable` · testRefs: `tests/gate.modelfree.test.ts`
 
-#### 3.4.126  `TEST-render-verb` — Abnahme des render-Verbs
+#### 3.4.127  `TEST-render-sysml` — Test render sysml
+
+render sysml an einem Beispielgraphen: Datei gleich dem Exporttext, nicht exportierte Elemente in der Zusammenfassung, Graph unverändert.
+
+verify ▶ `REQ-render-sysml` · testRefs: `tests/render-sysml.test.ts`
+
+#### 3.4.128  `TEST-render-verb` — Abnahme des render-Verbs
 
 Abnahme des render-Verbs: md mit Gliederung, docx-Rundreise ueber pandoc mit allen Ueberschriften, Exit 2 ohne pandoc ohne Datei. (CR-GC-909)
 
 verify ▶ `REQ-render-document` · testRefs: `tests/render-verb.test.ts`
 
-#### 3.4.127  `TEST-repo-lifecycle` — Repo-Lebenszyklus raeumt vollstaendig ab
+#### 3.4.129  `TEST-repo-lifecycle` — Repo-Lebenszyklus raeumt vollstaendig ab
 
 Faehrt den Lebenszyklus auf echtem Disk-Kuzu: Lock nehmen, Sitzung eintragen, zweiter Owner scheitert, dann Abbau ueber SessionLifecycle. Danach ist der Lock frei und kein Sitzungseintrag uebrig.
 
 verify ▶ `REQ-session-leaves-nothing-behind` · testRefs: `tests/repo-lifecycle.integration.test.ts`
 
-#### 3.4.128  `TEST-reseed` — Reseed auf den committeten Stand
+#### 3.4.130  `TEST-reseed` — Reseed auf den committeten Stand
 
 Abnahme der Datei tests/mcp.reseed.test.ts: graph_reseed synchronisiert den lebenden Store in-process zurueck auf den committeten Snapshot, verwirft dabei eine nicht exportierte Gate-Mutation und stellt die committeten Zahlen ohne Korruption wieder her.
 
 verify ▶ `REQ-graph-state-recall` · `REQ-reseed-ersetzt-store` · `REQ-reseed-meldet-zahlen` · testRefs: `tests/mcp.reseed.test.ts`
 
-#### 3.4.129  `TEST-responsiveness` — Responsiveness-Test (<0,2s)
+#### 3.4.131  `TEST-responsiveness` — Responsiveness-Test (<0,2s)
 
 Draft-Apply + betroffener-Subgraph-Check antwortet < 0,2s (ohne LLM). (FCHAIN-apply-gate NFR)
 
 verify ▶ `REQ-responsiveness`
 
-#### 3.4.130  `TEST-retro-kpi` — KPI-Auswertung nach dem Projekt
+#### 3.4.132  `TEST-retro-kpi` — KPI-Auswertung nach dem Projekt
 
 Abnahme der Datei tests/retro-kpi.test.ts: die Auswertung liefert deterministische Werte aus einer Fixture-Sitzung, und das entscheidende Signal stimmt: eine bewusst graph-lose Sitzung ergibt ein Graph-zu-Grep-Verhaeltnis unter eins.
 
 verify ▶ `REQ-quality-metric` · testRefs: `tests/retro-kpi.test.ts`, `tests/retro-verlauf.test.ts`
 
-#### 3.4.131  `TEST-rewind` — Rueckspulen auf einen Commit
+#### 3.4.133  `TEST-rewind` — Rueckspulen auf einen Commit
 
 Abnahme der Datei tests/rewind.test.ts: graphcode rewind stellt den Graphstand her, der an einem Ref committet war. Der Mechanismus selbst ist anderswo bewiesen; hier zaehlt das Verb als Bedienweg der Rueckhol-Haelfte.
 
 verify ▶ `REQ-graph-state-recall` · `REQ-rewind-liest-snapshot` · testRefs: `tests/rewind.test.ts`
 
-#### 3.4.132  `TEST-roundtrip` — Format-E Round-Trip Conformance
+#### 3.4.134  `TEST-roundtrip` — Format-E Round-Trip Conformance
 
 decode(encode(g))==g; zwei Encodes byte-identisch. (FCHAIN-codec-roundtrip)
 
 verify ▶ `REQ-codec-validation` · `REQ-deterministic-serialization` · `REQ-formatE-diff-dialect` · `REQ-formatE-parity` · `REQ-roundtrip-conformance` · testRefs: `tests/codec.roundtrip.test.ts`
 
-#### 3.4.133  `TEST-rule-calibration` — Regel-Kalibrierungs-Test
+#### 3.4.135  `TEST-rule-calibration` — Regel-Kalibrierungs-Test
 
 audit_stats aggregiert je Regel, je Modell und je Konsument; die Werte sind identisch zur jq-Zeile auf demselben Trail. Ein Record mit 20 Violations derselben Regel zaehlt eine Blockade und zwanzig Vorkommen; fehlendes rulesPassed liefert null statt einer Null. (REQ-rule-calibration)
 
 verify ▶ `REQ-rule-calibration` · testRefs: `tests/audit.stats.test.ts`
 
-#### 3.4.134  `TEST-rules-scope` — Umfang der Regelabfrage
+#### 3.4.136  `TEST-rules-scope` — Umfang der Regelabfrage
 
 rules_get_violations mit scope all gleicht rules_evaluate je detail in Befunden, skipped, notInGate, open, accepted und Deckung; session und keine Angabe antworten gleich und ohne Deckung; ein ungueltiger scope wird abgelehnt. (CR-GC-1060)
 
 verify ▶ `REQ-rules-scope-all` · testRefs: `tests/rules-scope.test.ts`
 
-#### 3.4.135  `TEST-schema-migration` — Wache gegen Schema-Drift
+#### 3.4.137  `TEST-schema-migration` — Wache gegen Schema-Drift
 
 Abnahme der Datei tests/schema-guard.test.ts: der Store friert seine Kanten-Tabellen beim Anlegen ein; bekommt das Meta-Modell ein neues Paar, weist das eingefrorene Schema die Kante ab. Die Wache erkennt den Versatz und setzt den Store aus dem committeten Stand neu auf, statt ihn kaputt weiterzubenutzen.
 
 verify ▶ `REQ-fingerabdruck-bilden` · `REQ-schema-version-migration` · `REQ-store-folgt-fingerabdruck` · `SCHEMA-schema-fingerprint` · `SCHEMA-store-rebuild-notice` · testRefs: `tests/schema-guard.test.ts`
 
-#### 3.4.136  `TEST-schema-parse-at-interface` — Schema-Parse an der Schnittstelle
+#### 3.4.138  `TEST-schema-parse-at-interface` — Schema-Parse an der Schnittstelle
 
 Vertragstest SCHEMA-steering-delta (Ranking-Grenze executor-rank) und SCHEMA-generation-step (Registry-Grenze runExecutor): vertragstreue Antwort kommt als Daten durch, formfremde wird abgewiesen statt still gerankt. (CR-GC-413, CR-GC-1045)
 
 verify ▶ `SCHEMA-generation-step` · `SCHEMA-steering-delta` · testRefs: `tests/schema-parse-at-interface.test.ts`
 
-#### 3.4.137  `TEST-se-plan-groups` — se-plan Gruppen
+#### 3.4.139  `TEST-se-plan-groups` — se-plan Gruppen
 
 Gruppenbildung am Beispielplan (Datei, Abhaengigkeit, Zyklus), Spalte Gruppe in implplan, Ausfuehrungsanweisung in se-plan.md.
 
 verify ▶ `REQ-cr-gruppen-rechnen` · `REQ-plan-gruppen` · `REQ-se-plan-nennt-gruppen` · `SCHEMA-cr-groups` · testRefs: `tests/se-plan.groups.test.ts`
 
-#### 3.4.138  `TEST-se-plan-ordering` — Reihenfolge des Umsetzungsplans
+#### 3.4.140  `TEST-se-plan-ordering` — Reihenfolge des Umsetzungsplans
 
 Abnahme der Datei tests/se-plan.ordering.test.ts: die Reihenfolge des Plans kommt aus der Abhaengigkeits-Topologie des Graphen, nicht aus dem Prompt-Text. Jede Voraussetzung steht vor dem, was sie braucht.
 
 verify ▶ `REQ-structure-driven` · testRefs: `tests/se-plan.ordering.test.ts`
 
-#### 3.4.139  `TEST-selection-measured-loads` — Auswahl folgt gemessener Ladung, an echten Faellen
+#### 3.4.141  `TEST-selection-measured-loads` — Auswahl folgt gemessener Ladung, an echten Faellen
 
 Die fuenf Faelle aus CR-GC-1040 (transitiv geladene Datei, readiness.ts, Fixture, Skill-Text, .mjs-Skript) und die nachgespielten Schlupf-Faelle gegen das echte Repo und die echte Messung: jede geaenderte Datei waehlt die Testdatei, die sie laut Import-Text oder Quelltext laedt; eine Datei ohne Knoten und ohne Leser loest den Volllauf aus. Orakel unabhaengig von der Messung.
 
 verify ▶ `REQ-auswahl-folgt-ladung` · `REQ-selective-code-lane` · testRefs: `tests/test-selection.geladen.test.ts`
 
-#### 3.4.140  `TEST-selective-test-audit` — Auswahl-Resolver und Messinstrument
+#### 3.4.142  `TEST-selective-test-audit` — Auswahl-Resolver und Messinstrument
 
 Abnahme der Datei tests/test-selection.audit.test.ts: die Kantensemantik der Auswahl, die Paritaet zwischen Store-Pfad und Snapshot-Pfad, und die Fallback-Regel. Eine nicht aufloesbare Datei fuehrt zum Volllauf, nie zur leeren Auswahl.
 
 verify ▶ `REQ-graph-tests-operational` · `REQ-impact-based-testing` · `REQ-selective-code-lane` · `REQ-testspur-passt-zum-diff` · `SCHEMA-code-lane-plan` · `SCHEMA-impacted-tests` · `SCHEMA-test-selection` · testRefs: `tests/test-selection.audit.test.ts`
 
-#### 3.4.141  `TEST-service-verbs` — Service-Verben gegen echten Host
+#### 3.4.143  `TEST-service-verbs` — Service-Verben gegen echten Host
 
 Jedes der vier Verben liefert gegen einen echten Host mit Store auf Platte das Ergebnis seines Werkzeugs; merge hinterlaesst den Audit-Eintrag; kein JSON, Schemafehler und fehlender Host enden mit Meldung und Exit 1; der gebaute Einstieg dist/cli.js verhaelt sich gleich. (CR-GC-1058)
 
 verify ▶ `REQ-service-verb-ruft-host` · testRefs: `tests/service-verbs.test.ts`
 
-#### 3.4.142  `TEST-session-lifecycle` — Host stirbt mit seiner Sitzung
+#### 3.4.144  `TEST-session-lifecycle` — Host stirbt mit seiner Sitzung
 
 Abnahme der Datei tests/session-lifecycle.test.ts: der Abbau laeuft in umgekehrter Reihenfolge mit dem Store-Lock zuletzt und laeuft nach einem Fehlschlag weiter. Ohne diese Eigenschaften kehrt der Zombie-Host zurueck.
 
 verify ▶ `REQ-host-abbau-3s` · `REQ-host-end-visible` · `REQ-session-leaves-nothing-behind` · `REQ-single-kuzu-owner` · testRefs: `tests/session-lifecycle.test.ts`
 
-#### 3.4.143  `TEST-shared-views-no-fork` — Shared-Views-No-Fork-Test
+#### 3.4.145  `TEST-shared-views-no-fork` — Shared-Views-No-Fork-Test
 
 Die View-Berechnung liegt in @sigloch/graph-api-core; kein lokaler BQ-Regel-Fork (aimpro/src/contracts/se) mehr referenziert. (REQ-shared-views-no-fork)
 
 verify ▶ `REQ-shared-views-no-fork` · testRefs: `tests/views.no-fork.test.ts`
 
-#### 3.4.144  `TEST-single-measurement-path` — Messpfad-Konsistenz ueber drei Oberflaechen
+#### 3.4.146  `TEST-single-measurement-path` — Messpfad-Konsistenz ueber drei Oberflaechen
 
 Fixture mit attributgetragenen Bindungen; assertiert identische Violations und Scores ueber alle drei Oberflaechen und faellt rot, sobald eine auf das flache Export-Encoding zurueckfaellt.
 
 verify ▶ `REQ-risk-stale-measurement` · `REQ-single-measurement-path` · `REQ-steering-post` · `REQ-steering-pre` · testRefs: `tests/steering.measurement-path.test.ts`
 
-#### 3.4.145  `TEST-single-write-door` — Die eine Tuer, in einem Nachweis
+#### 3.4.147  `TEST-single-write-door` — Die eine Tuer, in einem Nachweis
 
 Drei Assertionen in Folge: legale Mutation landet, illegale laesst den deterministischen Export identisch, Direktschreib-Versuch wird mit Exit-Code und Meldung abgewiesen.
 
 verify ▶ `REQ-gate-only-writes` · `REQ-single-write-door` · testRefs: `tests/gate.single-door.test.ts`
 
-#### 3.4.146  `TEST-sitzung-kpi` — Kennzahlen je Sitzung
+#### 3.4.148  `TEST-sitzung-kpi` — Kennzahlen je Sitzung
 
 Kennzahlen je Sitzung an einem von Hand gebauten Protokoll (Zuege je message.id, Subagenten ausgenommen) und die Hausregeln dazu in der GRAPHCODE.md-Vorlage.
 
 verify ▶ `REQ-graphcode-md-einstieg` · `REQ-graphcode-md-testauswahl` · `REQ-graphcode-md-zuege` · `REQ-modell-befragen` · `REQ-retro-misst-einstieg` · `REQ-retro-misst-modellfragen` · `REQ-retro-misst-zuege` · `REQ-sitzung-einstieg` · `REQ-zuege-sparen` · testRefs: `tests/sitzung-kpi.test.ts`
 
-#### 3.4.147  `TEST-skill-authors-through-gate` — Autoren-Skill nennt das Gate und keinen Seitenweg
+#### 3.4.149  `TEST-skill-authors-through-gate` — Autoren-Skill nennt das Gate und keinen Seitenweg
 
 Fuer jede FUNC der Kette FCHAIN-skill-authoring: die per realRef gebundene Command-Datei nennt ein Schreibwerkzeug der LIVE-Registry und weist keinen direkten Schreibzugriff auf docs/graph an. Die Atomizitaet eines abgelehnten Batches deckt harness.gate.test.ts ab, nicht dieser Test.
 
 verify ▶ `REQ-skill-authors-through-gate` · testRefs: `tests/skill-authoring-gate.test.ts`
 
-#### 3.4.148  `TEST-skill-bau` — se-bau Skilltext
+#### 3.4.150  `TEST-skill-bau` — se-bau Skilltext
 
 Liest se-bau.md und prueft beide Rollen, die acht Punkte des Umsetzers, die Pflichten des Koordinators, die Werteklassen und den Weg ohne Mensch.
 
 verify ▶ `REQ-bau-nimmt-nichts-an` · `REQ-bau-vertragstest-erzeugen` · testRefs: `tests/skill-bau.test.ts`
 
-#### 3.4.149  `TEST-skill-cdr` — se-cdr Skilltext
+#### 3.4.151  `TEST-skill-cdr` — se-cdr Skilltext
 
 Liest se-cdr.md und prueft beide Schichten, den Stopp an den geprueften Funktionen, die fuenf Fragearten, schreibt nichts ins Modell und den Weg ohne Mensch.
 
 verify ▶ `REQ-cdr-fragen-vor-dem-bau` · testRefs: `tests/skill-cdr.test.ts`
 
-#### 3.4.150  `TEST-skill-constraints` — se:constraints an die Vertraege gebunden
+#### 3.4.152  `TEST-skill-constraints` — se:constraints an die Vertraege gebunden
 
 Abnahme der Datei tests/skill-constraints.test.ts: der Skill heisst se:constraints, die Tabelle traegt je Dimension Frage, Beispiel, Adressat, Pruefung und Prueffunktion; jeder Adressat darf nach R-18 eine nicht-funktionale REQ erfuellen; jede genannte Prueffunktion, Regel und jedes Feld existiert, mit Positivkontrolle.
 
 verify ▶ `REQ-constraints-skill-vertrag` · testRefs: `tests/skill-constraints.test.ts`
 
-#### 3.4.151  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von cr führen
+#### 3.4.153  `TEST-skill-cr-ueber-aise` — Skills lassen den CR von cr führen
 
 Abnahme der Datei tests/skill-cr-ueber-aise.test.ts: die Skill-Texte lassen Nummer, Status und Kanten des CR von cr und vom Gate bestimmen und nennen aise nicht.
 
 verify ▶ `REQ-trade-cr-ueber-aise` · testRefs: `tests/skill-cr-ueber-aise.test.ts`
 
-#### 3.4.152  `TEST-skill-faq-angleich` — Skills folgen den entschiedenen Modellfragen
+#### 3.4.154  `TEST-skill-faq-angleich` — Skills folgen den entschiedenen Modellfragen
 
 Abnahme der Datei tests/skill-faq-angleich.test.ts: die Skill-Texte folgen den entschiedenen Modellfragen, darunter der Modellzug vor dem Löschen der Dateien.
 
 verify ▶ `REQ-umbau-modellzug-vor-loeschen` · testRefs: `tests/skill-faq-angleich.test.ts`
 
-#### 3.4.153  `TEST-skill-faq-ergaenzung` — Skills tragen entschiedene FAQ-Sätze
+#### 3.4.155  `TEST-skill-faq-ergaenzung` — Skills tragen entschiedene FAQ-Sätze
 
 Abnahme der Datei tests/skill-faq-ergaenzung.test.ts: die Skill-Texte enthalten die entschiedenen FAQ-Sätze zu Testbindung, Umbau-Reihenfolge und Befunden.
 
 verify ▶ `REQ-author-req-eine-uid-je-testdatei` · `REQ-umbau-modellzug-vor-loeschen` · testRefs: `tests/skill-faq-ergaenzung.test.ts`
 
-#### 3.4.154  `TEST-skill-import-code-nennt-verb` — Skill nennt das registrierte Verb und graph_export
+#### 3.4.156  `TEST-skill-import-code-nennt-verb` — Skill nennt das registrierte Verb und graph_export
 
 Ziel: .claude/commands/se/import-code.md. Werkzeug: vitest liest Datei, src/cli.ts und src/surface/import-code-verb.ts. Bestanden, wenn das Verb im Aufruf der Datei als case in main steht und graph_export in der Datei vorkommt; rot gegen eine Datei ohne beides.
 
 verify ▶ `REQ-skill-import-code-nennt-verb` · testRefs: `tests/skill-import-code.test.ts`
 
-#### 3.4.155  `TEST-skill-irr-fremde-quellen` — se-irr fremde Quellen
+#### 3.4.157  `TEST-skill-irr-fremde-quellen` — se-irr fremde Quellen
 
 Liest se-irr.md und prueft im Schritt Foreign sources die vier Zaehlgroessen, das Verbot von Inhalten, den Weg ohne Zugang und die Uebergabe an die Liste in §2.
 
 verify ▶ `REQ-irr-fremde-quellen` · testRefs: `tests/skill-irr-fremde-quellen.test.ts`
 
-#### 3.4.156  `TEST-skill-keine-eigene-rechnung` — Skills führen keine eigene Rechnung
+#### 3.4.158  `TEST-skill-keine-eigene-rechnung` — Skills führen keine eigene Rechnung
 
 Abnahme der Datei tests/skill-keine-eigene-rechnung.test.ts: die Skill-Texte nennen Regeln, Reihenfolge und Deckung aus dem Werkzeug statt aus einer eigenen Liste.
 
 verify ▶ `REQ-close-violations-nimmt-nur-guide-regeln` · `REQ-se-review-bindung-mit-deckung` · `REQ-se-status-reihenfolge-aus-werkzeug` · testRefs: `tests/skill-keine-eigene-rechnung.test.ts`
 
-#### 3.4.157  `TEST-skill-kinds-werte` — Genannte kinds-Werte sind legal
+#### 3.4.159  `TEST-skill-kinds-werte` — Genannte kinds-Werte sind legal
 
 Jeder in Skills, Help und Executor-Vorbild genannte kinds-Wert liegt im Wertebereich der Ontologie, und jedes dort gezeigte satisfy-Paar mit kinds ist nach den Trace-Mustern legal; ein kuenstlich illegales Beispiel wird gemeldet.
 
 verify ▶ `REQ-published-counts-match-code` · testRefs: `tests/skill-kinds-werte.test.ts`
 
-#### 3.4.158  `TEST-skill-moves-are-legal` — Skills weisen nur zulaessige Zuege an
+#### 3.4.160  `TEST-skill-moves-are-legal` — Skills weisen nur zulaessige Zuege an
 
 Prueft, dass kein Skilltext einen Zug anweist, den die Grammatik nicht zulaesst.
 
 verify ▶ `REQ-risk-skill-instructs-rejected-move`
 
-#### 3.4.159  `TEST-skill-nennt-parameter` — Skills nennen den Parameter skill
+#### 3.4.161  `TEST-skill-nennt-parameter` — Skills nennen den Parameter skill
 
 Jede Skill-Datei unter .claude/commands, deren Text graph_mutate nennt, nennt skill mit dem eigenen Namen aus dem Dateikopf; der Name passt zu skillNames. Ohne diesen Satz zählt audit_stats den Zug unter null.
 
 verify ▶ `REQ-rule-calibration` · testRefs: `tests/skill-nennt-parameter.test.ts`
 
-#### 3.4.160  `TEST-skill-red-first` — Test-Skills lehren Red-First
+#### 3.4.162  `TEST-skill-red-first` — Test-Skills lehren Red-First
 
 Abnahme der Datei tests/skill-red-first.test.ts: se-test und se-test-ui enthalten die Red-First-Regel mit ihren drei Teilen (rot sehen, aus genau diesem Grund, gegen kaputten Code), mit Positivkontrolle. (CR-GC-697)
 
 verify ▶ `REQ-se-test-red-first` · `REQ-se-test-ui-red-first` · `REQ-test-skill-red-first` · testRefs: `tests/skill-red-first.test.ts`
 
-#### 3.4.161  `TEST-skill-reports-measured-values` — Lesender Skill misst statt zu schaetzen
+#### 3.4.163  `TEST-skill-reports-measured-values` — Lesender Skill misst statt zu schaetzen
 
 Fuer jede FUNC der Kette FCHAIN-skill-report: die per realRef gebundene Command-Datei nennt mindestens ein Messwerkzeug aus der LIVE-Registry und kein schreibendes. Grundgesamtheit und Werkzeugnamen kommen aus Graph und Registry, nicht aus einer Liste im Test.
 
 verify ▶ `REQ-skill-reads-only` · testRefs: `tests/skill-report-measured.test.ts`
 
-#### 3.4.162  `TEST-skill-rule-ids` — Abnahme: keine erfundenen Regel-IDs in Skills und Prompts
+#### 3.4.164  `TEST-skill-rule-ids` — Abnahme: keine erfundenen Regel-IDs in Skills und Prompts
 
 Prueft, dass jede Regel-ID, die ein Skill oder der Rundenprompt nennt, im Katalog ALL_RULE_DEFS steht — Skill-Dateien, RULE_CLAUSE-Schluessel, gerenderte Klauseltexte, Dimensions-Vorlagen, System-Prompt und Nachfass-Text. Praefixe und IDs kommen aus dem Katalog, nicht aus einer gepflegten Liste. Gefunden hat der erste Lauf drei erfundene Nennungen gestrichener Regeln. Prueft die EXISTENZ, nicht die Wahrheit der Aussage ueber die Regel. (CR-GC-571)
 
 verify ▶ `REQ-published-counts-match-code` · testRefs: `tests/skill-rule-ids.test.ts`
 
-#### 3.4.163  `TEST-skill-se-help` — se:help erklärt aus graph_help
+#### 3.4.165  `TEST-skill-se-help` — se:help erklärt aus graph_help
 
 Abnahme der Datei tests/skill-se-help.test.ts: die Anleitung von se:help ruft graph_help mit token und rules_get_violations mit detail grouped, mit Positivkontrolle.
 
 verify ▶ `REQ-se-help-erklaert-aus-graph-help` · testRefs: `tests/skill-se-help.test.ts`
 
-#### 3.4.164  `TEST-skill-top-level-ausloeser` — Ausloeser-, Akteur- und Namensregeln in den Schnitt-Skills
+#### 3.4.166  `TEST-skill-top-level-ausloeser` — Ausloeser-, Akteur- und Namensregeln in den Schnitt-Skills
 
 Abnahme der Datei tests/skill-top-level-ausloeser.test.ts: die Anleitungen von se:top-level, se:author-actor und se:author-uc tragen die entschiedenen Regeln zu Eingangsknoten, Akteuren und Namen.
 
 verify ▶ `REQ-author-actor-kein-eigenes-teil` · `REQ-author-uc-name-nennt-beduerfnis` · `REQ-top-level-ein-eingangsknoten-je-kette` · testRefs: `tests/skill-top-level-ausloeser.test.ts`
 
-#### 3.4.165  `TEST-skill-zugangsliste` — Zugangsliste und Stufe 0
+#### 3.4.167  `TEST-skill-zugangsliste` — Zugangsliste und Stufe 0
 
 Liest se-conops.md und se-plan.md: Spalten und Quellen der Zugangsliste, Pflicht-Stufe 0 mit CR Provide access und Pruefskript, Sperre fuer Stufe 1.
 
 verify ▶ `REQ-conops-zugangsliste` · `REQ-plan-stufe-null` · `REQ-zugangsliste-vor-bau` · testRefs: `tests/skill-zugangsliste.test.ts`
 
-#### 3.4.166  `TEST-skills-mcp` — Skills-MCP-Conformance-Test
+#### 3.4.168  `TEST-skills-mcp` — Skills-MCP-Conformance-Test
 
 Alle mitgelieferten .claude/commands/se*-Dateien sind MCP-getrieben: 0 Treffer fuer die abgeschaltete localhost:3001-API (/api/graph, /api/dashboard, GRAPH_API) und jedes Skill referenziert mindestens ein Tool aus der Live-Registry. (CR-GC-132, CR-GC-876)
 
 verify ▶ `REQ-agent-loop-executes-skill` · testRefs: `tests/skills.mcp-conformance.test.ts`
 
-#### 3.4.167  `TEST-snapshot-drift` — Snapshot-Abweichung-Test
+#### 3.4.169  `TEST-snapshot-drift` — Snapshot-Abweichung-Test
 
 Start-Meldung bei neuerem Snapshot: abweichender Snapshot, stehender Export, unveränderter Snapshot, fehlender Stempel, Stempel durch graph_export.
 
 verify ▶ `REQ-snapshot-drift-notice` · testRefs: `tests/snapshot-drift.test.ts`
 
-#### 3.4.168  `TEST-stage-names-enumerated` — Stufennamen sind aufgezaehlt
+#### 3.4.170  `TEST-stage-names-enumerated` — Stufennamen sind aufgezaehlt
 
 Prueft, dass ein unbekannter Stufenname beim Bilden des Steuerungs-Snapshots abgewiesen wird.
 
 verify ▶ `REQ-risk-stage-name-free-text` · `REQ-stage-names-enumerated`
 
-#### 3.4.169  `TEST-stand-verlauf` — Verlauf je Stand
+#### 3.4.171  `TEST-stand-verlauf` — Verlauf je Stand
 
 Drei Staende in einem Wegwerf-Git-Repo: Marken, Befunde je Stufe und Tests je Stand, der juengste gleicht graph_readiness ohne Code-Abgleich; zweiter Aufruf aus dem Zwischenspeicher, andere Policy misst neu, unlesbarer Stand zaehlt unter skipped.
 
 verify ▶ `REQ-stand-verlauf` · `SCHEMA-verlauf` · testRefs: `tests/verlauf.test.ts`
 
-#### 3.4.170  `TEST-status-verb` — Abnahme des status-Verbs
+#### 3.4.172  `TEST-status-verb` — Abnahme des status-Verbs
 
 Abnahme der Datei tests/status.test.ts: eine antwortende URL zaehlt nur, wenn die Instanz dieses Repo bedient. Alle Effekte sind injiziert, damit der Befund nicht davon abhaengt, was zufaellig lokal laeuft.
 
 verify ▶ `REQ-single-kuzu-owner` · `REQ-status-sammeln` · testRefs: `tests/status.test.ts`
 
-#### 3.4.171  `TEST-steering-delta-in-answer` — Delta steht in der Antwort
+#### 3.4.173  `TEST-steering-delta-in-answer` — Delta steht in der Antwort
 
 Prueft, dass die Antwort auf einen angenommenen Zug das Delta aus dem Stand vor und nach genau diesem Zug traegt.
 
 verify ▶ `REQ-risk-steering-delta-missing` · `REQ-steering-delta-in-answer-tested`
 
-#### 3.4.172  `TEST-steering-promise-one-owner` — Steuerungszusage hat einen Verantwortlichen
+#### 3.4.174  `TEST-steering-promise-one-owner` — Steuerungszusage hat einen Verantwortlichen
 
 Prueft am Modell, dass REQ-steering-from-metrics genau einen Erfueller vom Typ FUNC hat und dass jede zuliefernde Funktion der Steuerungsschleife eine eigene Anforderung erfuellt.
 
 verify ▶ `REQ-risk-shared-steering-promise` · `REQ-steering-promise-one-owner`
 
-#### 3.4.173  `TEST-steering-snapshot` — Steuerung sieht die flachen Attribute
+#### 3.4.175  `TEST-steering-snapshot` — Steuerung sieht die flachen Attribute
 
 Abnahme der Datei tests/steering-snapshot.test.ts: der Steuerungs- und Generierungspfad baut seine Sicht nicht mehr ueber den Umweg der Serialisierung, die die Attribute abflacht. Genau dieser Umweg machte Bindungen fuer die Regeln unsichtbar.
 
 verify ▶ `REQ-single-measurement-path` · testRefs: `tests/steering-snapshot.test.ts`
 
-#### 3.4.174  `TEST-store-lock` — Store-Besitz und Schreib-Serialisierung
+#### 3.4.176  `TEST-store-lock` — Store-Besitz und Schreib-Serialisierung
 
 Abnahme der Datei tests/store-lock.test.ts: ein zweiter Schreiber auf demselben Store wird laut abgewiesen statt still ueberschrieben, ein verwaister Lock wird zurueckgeholt, und ein lebender bleibt unangetastet. Dazu die Serialisierung, damit sich Reseed und Mutation nie verschraenken.
 
 verify ▶ `REQ-first-session-claims-store-lock` · `REQ-harness-factory-returns-one-owner` · `REQ-one-gate-per-repo` · `REQ-reseed-ohne-verschraenkung` · `REQ-schreiben-nur-mit-lock` · `REQ-single-kuzu-owner` · `REQ-store-lock-uebernahme` · `SCHEMA-lock-owner` · testRefs: `tests/store-lock.test.ts`
 
-#### 3.4.175  `TEST-store-recovery` — Store-Recovery-Test
+#### 3.4.177  `TEST-store-recovery` — Store-Recovery-Test
 
 Abnahme der Datei tests/store-recovery.test.ts: eine Store-Datei mit ueberschriebenem Kopf oder auf die Haelfte gekuerzt wird beim Oeffnen aus dem committeten Snapshot neu aufgebaut und gemeldet, und der neue Store liegt auf Platte; ohne Snapshot bleibt der Lesefehler ein Fehler und die Sperre frei. Lock-Konflikt und beendeter Besitzer: TEST-store-lock. (CR-GC-796)
 
 verify ▶ `REQ-risk-store-unreadable` · `REQ-store-recovery` · testRefs: `tests/store-recovery.test.ts`
 
-#### 3.4.176  `TEST-store-zwei-schreiber` — Zwei Schreiber auf einem Store
+#### 3.4.178  `TEST-store-zwei-schreiber` — Zwei Schreiber auf einem Store
 
 Abnahme der Datei tests/store-zwei-schreiber.test.ts: zwei echte Prozesse auf einem Store im Wegwerf-Repo; A schreibt, verliert den Lock an B, B schreibt, A versucht erneut zu schreiben. Bestanden, wenn A abgewiesen wird und der Store genau die Kanten traegt, die mit Erfolg gemeldet wurden.
 
 verify ▶ `REQ-schreiben-nur-mit-lock` · testRefs: `tests/store-zwei-schreiber.test.ts`
 
-#### 3.4.177  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
+#### 3.4.179  `TEST-target-profile` — Zielprofil als Steuer-Konfiguration
 
 Abnahme der Datei tests/target-profile.test.ts: Schema nur mit Themen, eine Datei mit Gewichten oder Zielwerten scheitert laut, Laden der Themen; graph_suggest nimmt kein target und graph_metrics traegt keine Zielmarke, gegen einen echten Disk-Kuzu. (CR-GC-861)
 
 verify ▶ `REQ-profil-laden` · `REQ-target-shifts-ranking` · `REQ-thresholds-from-config` · `SCHEMA-target-profile` · testRefs: `tests/target-profile.test.ts`
 
-#### 3.4.178  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
+#### 3.4.180  `TEST-target-shifts-ranking` — Ranking gegen zwei gegenlaeufige Zielvektoren
 
 Zwei Laeufe auf identischem Graphen, verschieden nur im Vorzeichen des Ziels; assertiert Score-Negation, Spitzenwechsel und Magnituden-Invarianz.
 
 verify ▶ `REQ-target-shifts-ranking` · `REQ-umbau-haelt-vorhersage` · testRefs: `tests/mcp.suggest.test.ts`
 
-#### 3.4.179  `TEST-target-state` — Abnahme Zielbild
+#### 3.4.181  `TEST-target-state` — Abnahme Zielbild
 
 Konzept: moneyflow und sirail werden allein ueber Regeln und Steuerung strukturiert; der Autor nimmt FUNC- und MOD-View ab; die Vertraege je Modulrand sind ohne Aussageverlust nicht weiter reduzierbar.
 
 verify ▶ `REQ-target-state`
 
-#### 3.4.180  `TEST-task-analysen` — Analyse-Tasks
+#### 3.4.182  `TEST-task-analysen` — Analyse-Tasks
 
 Am Task-Eintritt verweist der Schritt auf den Skill des Tasks; ein Bauplan-Stempel von Hand schliesst den Eintritt nicht; ein Patch ersetzt die Stempel ganz, und jeder Analyse-Skill schliesst mit Lesen, Uebernehmen, ganz Schreiben.
 
 verify ▶ `REQ-analyse-artefakt-vor-stempel` · `REQ-analyse-zaehlt-mit-auftrag` · `REQ-se-plan-stempel-ganz-schreiben` · testRefs: `tests/task-analysen.test.ts`
 
-#### 3.4.181  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
+#### 3.4.183  `TEST-test-result-withdrawn-on-change` — Testergebnis wird bei Aenderung zurueckgenommen
 
 Abnahme der Datei tests/testreport.ruecknahme.test.ts: nach einer gemeldeten Aenderung traegt der Eintrag des betroffenen Tests kein Ergebnis mehr und FM-03 meldet das Risiko; ein nicht betroffener Test behaelt sein Ergebnis; ein frisches Ergebnis im selben Aufruf bleibt; eine unbekannte uid wird abgewiesen.
 
 verify ▶ `REQ-risk-stale-test-result` · `REQ-test-result-withdrawn-on-change` · testRefs: `tests/testreport.ruecknahme.test.ts`
 
-#### 3.4.182  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
+#### 3.4.184  `TEST-test-runnable-binding` — TestRef-Aufloesungs-Test
 
 Abnahme der Datei tests/mcp.tests-deduction.test.ts: ein impacted TEST-Knoten wird ueber testRefs eindeutig auf eine lauffaehige Datei aufgeloest, graph_tests erzeugt daraus ein selektives Run-Kommando ueber genau diese Dateien, und ein TEST ohne testRefs erscheint unter unresolved statt zu verschwinden. Synthetische Disk-Kuzu-Fixture.
 
 verify ▶ `REQ-test-runnable-binding` · `REQ-tests-aufloesen` · `REQ-vitest-aufruf-aus-tests` · testRefs: `tests/mcp.tests-deduction.test.ts`
 
-#### 3.4.183  `TEST-test-schlupf` — Schlupf und Zusage
+#### 3.4.185  `TEST-test-schlupf` — Schlupf und Zusage
 
 Schlupf gegen Auswahl und Graph-Anteil, Folge rueckwaerts (VOLL neutral, Schlupf bricht ab, je CR die juengste Zeile), Blackbox- und Schnittstellenbindung am synthetischen Graphen, gepruefte JSONL-Zeilen.
 
 verify ▶ `REQ-lane-red-without-report` · `REQ-risk-selection-misses-red-test` · `REQ-schlupf-aus-ci` · `REQ-schlupf-ci-zeile` · `REQ-schlupf-gegen-auswahl` · `SCHEMA-lauf-urteil` · `SCHEMA-schlupf-zeile` · `SCHEMA-vitest-lauf` · testRefs: `tests/test-schlupf.test.ts`
 
-#### 3.4.184  `TEST-test-von-hand` — Test von Hand
+#### 3.4.186  `TEST-test-von-hand` — Test von Hand
 
 Testbeschreibung von Hand im tmp-Repo mit Disk-Kuzu: Bindung ueber die Ueberschrift, Ergebnis mit Protokoll, kein vitest-Befehl, Ruecknahme bei geaendertem SCHEMA
 
 verify ▶ `REQ-test-von-hand-auswahl` · `REQ-test-von-hand-ergebnis` · `REQ-test-von-hand-spur` · testRefs: `tests/test-von-hand.test.ts`
 
-#### 3.4.185  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
+#### 3.4.187  `TEST-testref-kopf-bindung` — Kopf-Bindungs-Check
 
 Abnahme der Datei tests/testreport.kopf-bindung.test.ts: echtes Disk-Kuzu und echte Dateien; Bindung mit Ergebnis, kein Doppel beim zweiten Lauf, Anhaengen an eine bestehende Bindung, und je ein benannter Grund fuer keine, zwei, fremde uid, fehlendes Werkzeug, fehlende und repo-fremde Datei.
 
 verify ▶ `REQ-testref-kopf-bindung` · testRefs: `tests/testreport.kopf-bindung.test.ts`
 
-#### 3.4.186  `TEST-testref-materialize` — Export stub-materialization test
+#### 3.4.188  `TEST-testref-materialize` — Export stub-materialization test
 
 graph_export scaffoldt einen lauffaehigen it.todo-Stub fuer eine fehlende testRef-Datei, ueberschreibt nie eine existierende, ueberspringt concept-only; danach loest graph_tests auf die materialisierte Datei auf. (CR-GC-205 Item 4)
 
 verify ▶ `REQ-testref-materialized` · testRefs: `tests/export.testref-materialize.test.ts`
 
-#### 3.4.187  `TEST-testreport` — Rueckweg des Testergebnisses
+#### 3.4.189  `TEST-testreport` — Rueckweg des Testergebnisses
 
 Abnahme der Datei tests/testreport.test.ts: das Ergebnis eines Laufs kommt in den Graphen und der Pruefreport wieder heraus. Vorher meldete die Ergebnis-Regel jeden TEST-Knoten als ergebnislos, waehrend die Suite vollstaendig gruen lief.
 
 verify ▶ `REQ-audit-trail` · `REQ-ingest-je-testref` · `REQ-test-runnable-binding` · testRefs: `tests/testreport.test.ts`
 
-#### 3.4.188  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
+#### 3.4.190  `TEST-thresholds-from-config` — Schwelle als Knopf, nicht als Literal
 
 Zwei Repos, identischer Graph, verschieden nur in graphcode.config.jsonc; assertiert das gekippte Urteil bei identischer Messung.
 
 verify ▶ `REQ-thresholds-from-config` · `SCHEMA-metric-policy` · testRefs: `tests/config.test.ts`
 
-#### 3.4.189  `TEST-token-efficiency` — Token-Budget-Test
+#### 3.4.191  `TEST-token-efficiency` — Token-Budget-Test
 
 graph_impact-Kontext ist messbar kleiner als ein Volltext-/grep-Dump desselben Scopes (Token-Count-Assertion).
 
 verify ▶ `REQ-benchmark-harness` · `REQ-precise-context` · `REQ-token-efficiency`
 
-#### 3.4.190  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
+#### 3.4.192  `TEST-tool-context` — Zugriffe des Werkzeug-Kontexts
 
 Zugriffe des Werkzeug-Kontexts am echten Kontext: Graphversion, Sitzungskennung, Besitzer-PID; createToolContext gibt das Original zurück. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/tool-context.test.ts`
 
-#### 3.4.191  `TEST-tool-contract` — Werkzeug-Vertrags-Test
+#### 3.4.193  `TEST-tool-contract` — Werkzeug-Vertrags-Test
 
 Parst die ECHTE Registry aus acht Fabriken an einem echten Harness gegen MCPToolRegistrySchema und den Kontext gegen ToolContext; Ablehnung prüfen die erzeugten Vertragstests.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · `SCHEMA-tool-context` · testRefs: `tests/tool-contract.test.ts`
 
-#### 3.4.192  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
+#### 3.4.194  `TEST-tool-list-change-announced` — Geaenderte Werkzeugliste wird gemeldet
 
 Prueft, dass eine laufende Sitzung eine geaenderte Werkzeugliste des Hosts erfaehrt.
 
 verify ▶ `REQ-risk-client-holds-stale-tool-list`
 
-#### 3.4.193  `TEST-typbindung` — Typbindung-Test
+#### 3.4.195  `TEST-typbindung` — Typbindung-Test
 
 Regeln des Erzeugers an einer Kette mit Aufrufer, gerufener FUNC und Helfer; Code vor Kette; Gleichstand der committeten Bindungsdatei mit der neu erzeugten. (CR-GC-1026, CR-GC-1027)
 
 verify ▶ `REQ-typbindung` · `REQ-typbindung-regeln` · testRefs: `tests/typbindung.test.ts`
 
-#### 3.4.194  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
+#### 3.4.196  `TEST-uc-authoring-style` — Stilregel fuer Use Cases als Linter
 
 Abnahme der Datei tests/se-author-uc.test.ts: die Stilregel ist ausfuehrbar statt Prosa. Hoechstens 25 Woerter, hoechstens zwei Fachbegriffe, jeder davon an einem Knoten geerdet, geprueft auch gegen den committeten Graphen.
 
 verify ▶ `REQ-interactive-capture-suggest` · testRefs: `tests/se-author-uc.test.ts`
 
-#### 3.4.195  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
+#### 3.4.197  `TEST-umbau-ausloeser` — Auslöser für graph_suggest
 
 Je auslösender Regel nennt der Hinweis graph_suggest; MT-02 ohne Zug nicht. An einer echten Kuzu-Arbeitskopie mit RD-04-Befund nennen beide Werkzeuge graph_suggest, schweigen nach dem Aufruf und melden neu, sobald Stand und Befundmenge sich geändert haben.
 
 verify ▶ `REQ-generate-nennt-suggest` · `REQ-violations-nennt-suggest` · testRefs: `tests/umbau-ausloeser.test.ts`
 
-#### 3.4.196  `TEST-upgrade` — Abnahme des upgrade-Verbs
+#### 3.4.198  `TEST-upgrade` — Abnahme des upgrade-Verbs
 
 Abnahme der Datei tests/upgrade.test.ts: die Reihenfolge macht den Befehl aus. Erst installieren, dann die Artefakte vom NEU installierten Build schreiben lassen, dann den alten Host beenden. Bleibt ein Schritt aus, steht das im Bericht statt als stiller Erfolg. npm und Signale sind injiziert, kein Netz.
 
 verify ▶ `REQ-install-idempotent` · `REQ-repo-update` · `REQ-update-traegt-policy-ein` · `REQ-upgrade-check-zaehlt-fremde-skills` · `REQ-upgrade-entfernt-fremde-skills` · testRefs: `tests/upgrade.test.ts`, `tests/config-nachziehen.test.ts`
 
-#### 3.4.197  `TEST-verify-code-plan` — verify:code --plan fährt nichts
+#### 3.4.199  `TEST-verify-code-plan` — verify:code --plan fährt nichts
 
 Startet scripts/verify-code.mjs als Prozess mit --plan: eine gebundene Quelldatei ergibt Spur CODE und ein Kommando mit den Testdateien der Auswahl, eine Quelldatei ohne Knoten ergibt Spur VOLL und das Kommando ohne Dateiargument; beide enden mit Exit 0 innerhalb von 20 s, ohne Rückmeldung und ohne vitest-Bericht. (CR-GC-972)
 
 verify ▶ `REQ-verify-code-plan-nennt-spur` · testRefs: `tests/verify-code-plan.test.ts`
 
-#### 3.4.198  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
+#### 3.4.200  `TEST-verify-model-set` — Modell-Testmenge vollstaendig
 
 Prueft, dass jede Testdatei unter tests/ mit ihrem heutigen Inhalt gemessen ist, dass jede Ausnahme ein gemessener Leser mit Grund ist und dass kein Test der Spur den Repo-Store oeffnet.
 
 verify ▶ `REQ-model-lane-fixed-set` · `REQ-testspur-passt-zum-diff` · testRefs: `tests/verify-model.completeness.test.ts`
 
-#### 3.4.199  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
+#### 3.4.201  `TEST-vertrag-adapter-befund` — Vertragstest Adapter-Befund
 
 Vertragstest SCHEMA-adapter-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-adapter-befund` · testRefs: `tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts`
 
-#### 3.4.200  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
+#### 3.4.202  `TEST-vertrag-audit-record` — Vertragstest AuditEntry
 
 Prueft AuditEntrySchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-audit-record` · testRefs: `tests/vertrag/SCHEMA-audit-record.vertrag.test.ts`
 
-#### 3.4.201  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
+#### 3.4.203  `TEST-vertrag-audit-stats` — Vertragstest AuditStats
 
 Vertragstest SCHEMA-audit-stats, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-audit-stats` · testRefs: `tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts`
 
-#### 3.4.202  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
+#### 3.4.204  `TEST-vertrag-audit-stats-input` — Vertragstest Eingabe audit_stats
 
 Erzeugter Vertragstest SCHEMA-audit-stats-input: since und consumerId, Ablehnung falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-stats-input` · testRefs: `tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts`
 
-#### 3.4.203  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
+#### 3.4.205  `TEST-vertrag-audit-trail-input` — Vertragstest Eingabe audit_trail
 
 Erzeugter Vertragstest SCHEMA-audit-trail-input: alle Felder mit Vorgaben, Ablehnung nicht positiver Grenze und falscher Typen. (CR-GC-1017)
 
 verify ▶ `SCHEMA-audit-trail-input` · testRefs: `tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts`
 
-#### 3.4.204  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
+#### 3.4.206  `TEST-vertrag-aufruf-ohne-daten` — Vertragstest Aufruf ohne Daten
 
 Vertragstest SCHEMA-aufruf-ohne-daten: erzeugt aus z.void (undefined angenommen, jeder Wert abgelehnt). Der Parse in stop steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-aufruf-ohne-daten` · testRefs: `tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts`
 
-#### 3.4.205  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
+#### 3.4.207  `TEST-vertrag-ausdruck` — Vertragstest refine in drei Formen
 
 Unit-Tests des Lesers von refine (drei feste Formen als Datenform), der Fallbildung daraus und des Abbruchs bei jeder anderen Bedingung, dazu Mutanten: Operator, Check, Oder-Kette, Muster. (CR-GC-1000)
 
 verify ▶ `REQ-contract-test-cases` · testRefs: `tests/vertrag-ausdruck.test.ts`
 
-#### 3.4.206  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
+#### 3.4.208  `TEST-vertrag-authoring-guide-input` — Vertragstest Eingabe graph_authoring_guide
 
 Erzeugter Vertragstest SCHEMA-authoring-guide-input: type als Pflicht, Ablehnung ohne type und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-authoring-guide-input` · testRefs: `tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts`
 
-#### 3.4.207  `TEST-vertrag-bericht-fehlt` — Vertragstest Bericht fehlt
+#### 3.4.209  `TEST-vertrag-bericht-fehlt` — Vertragstest Bericht fehlt
 
 Prueft BerichtFehlt gegen das Beispiel und das Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)
 
 verify ▶ `SCHEMA-bericht-fehlt` · testRefs: `tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts`
 
-#### 3.4.208  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
+#### 3.4.210  `TEST-vertrag-branch-merge-report` — Vertragstest Merge-Bericht
 
 Vertragstest SCHEMA-branch-merge-report, erzeugt aus dem Zod-Schema, einschliesslich seiner Bedingung. (CR-GC-1000)
 
 verify ▶ `SCHEMA-branch-merge-report` · testRefs: `tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts`
 
-#### 3.4.209  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
+#### 3.4.211  `TEST-vertrag-chain-metrics` — Vertragstest ChainMetrics
 
 Vertragstest SCHEMA-chain-metrics, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-chain-metrics` · testRefs: `tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts`
 
-#### 3.4.210  `TEST-vertrag-cli-command` — Vertragstest CliCommand
+#### 3.4.212  `TEST-vertrag-cli-command` — Vertragstest CliCommand
 
 Vertragstest SCHEMA-cli-command, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cli-command` · testRefs: `tests/vertrag/SCHEMA-cli-command.vertrag.test.ts`
 
-#### 3.4.211  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
+#### 3.4.213  `TEST-vertrag-code-lane-plan` — Vertragstest CodeLanePlan
 
 Vertragstest SCHEMA-code-lane-plan, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-code-lane-plan` · testRefs: `tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts`
 
-#### 3.4.212  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
+#### 3.4.214  `TEST-vertrag-code-urteil` — Vertragstest Code-Urteil
 
 Erzeugter Vertragstest aus SCHEMA-code-urteil (graphcode vertragstest): nimmt das Beispiel an, lehnt jedes fehlende Pflichtfeld, jeden falschen Typ und jeden Wert außerhalb der Werteliste ab.
 
 verify ▶ `SCHEMA-code-urteil` · testRefs: `tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts`
 
-#### 3.4.213  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
+#### 3.4.215  `TEST-vertrag-completeness` — Vertragstest Readiness-Marke
 
 Vertragstest SCHEMA-completeness, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-completeness` · testRefs: `tests/vertrag/SCHEMA-completeness.vertrag.test.ts`
 
-#### 3.4.214  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
+#### 3.4.216  `TEST-vertrag-context-input` — Vertragstest Eingabe graph_context
 
 Erzeugter Vertragstest SCHEMA-context-input: id und depth, Ablehnung nicht positiver und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-context-input` · testRefs: `tests/vertrag/SCHEMA-context-input.vertrag.test.ts`
 
-#### 3.4.215  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
+#### 3.4.217  `TEST-vertrag-cr-groups` — Vertragstest CrGroups
 
 Vertragstest SCHEMA-cr-groups, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-cr-groups` · testRefs: `tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts`
 
-#### 3.4.216  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
+#### 3.4.218  `TEST-vertrag-cr-groups-anfrage` — Vertragstest CR-Gruppen-Anfrage
 
 Vertragstest SCHEMA-cr-groups-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-cr-groups-anfrage` · testRefs: `tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts`
 
-#### 3.4.217  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
+#### 3.4.219  `TEST-vertrag-eingangs-befund` — Vertragstest Eingangs-Befund
 
 Vertragstest SCHEMA-eingangs-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-eingangs-befund` · testRefs: `tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts`
 
-#### 3.4.218  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
+#### 3.4.220  `TEST-vertrag-elements-input` — Vertragstest Eingabe graph_elements
 
 Erzeugter Vertragstest SCHEMA-elements-input: alle Felder mit Vorgaben, Ablehnung je falschem Typ, nicht positiver Grenze und fremdem Format. (CR-GC-1015)
 
 verify ▶ `SCHEMA-elements-input` · testRefs: `tests/vertrag/SCHEMA-elements-input.vertrag.test.ts`
 
-#### 3.4.219  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
+#### 3.4.221  `TEST-vertrag-expand-input` — Vertragstest Eingabe graph_expand
 
 Erzeugter Vertragstest SCHEMA-expand-input: jeder Zweig, Ablehnung eines fremden Zweigs und nicht positiver Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-expand-input` · testRefs: `tests/vertrag/SCHEMA-expand-input.vertrag.test.ts`
 
-#### 3.4.220  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
+#### 3.4.222  `TEST-vertrag-export-answer` — Vertragstest Antwort graph_export
 
 Vertragstest SCHEMA-export-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-export-answer` · testRefs: `tests/vertrag/SCHEMA-export-answer.vertrag.test.ts`
 
-#### 3.4.221  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
+#### 3.4.223  `TEST-vertrag-export-input` — Vertragstest Eingabe graph_export
 
 Erzeugter Vertragstest SCHEMA-export-input: name, views und force, Ablehnung eines Namens mit Pfadtrenner, einer fremden Sicht und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-export-input` · testRefs: `tests/vertrag/SCHEMA-export-input.vertrag.test.ts`
 
-#### 3.4.222  `TEST-vertrag-export-pending` — Vertragstest ExportPending
+#### 3.4.224  `TEST-vertrag-export-pending` — Vertragstest ExportPending
 
 Vertragstest SCHEMA-export-pending, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-export-pending` · testRefs: `tests/vertrag/SCHEMA-export-pending.vertrag.test.ts`
 
-#### 3.4.223  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
+#### 3.4.225  `TEST-vertrag-format-e` — Vertragstest Format-E-Eingabe
 
 Vertragstest SCHEMA-format-e, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-format-e` · testRefs: `tests/vertrag/SCHEMA-format-e.vertrag.test.ts`
 
-#### 3.4.224  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
+#### 3.4.226  `TEST-vertrag-function-criticality` — Vertragstest Funktionskritikalität
 
 Vertragstest SCHEMA-function-criticality gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-function-criticality` · testRefs: `tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts`
 
-#### 3.4.225  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
+#### 3.4.227  `TEST-vertrag-generate-input` — Vertragstest Eingabe graph_generate
 
 Erzeugter Vertragstest SCHEMA-generate-input: jedes Feld und jeder Task, Ablehnung einer Schwelle ausserhalb 0 bis 1 und eines fremden Tasks. (CR-GC-1016)
 
 verify ▶ `SCHEMA-generate-input` · testRefs: `tests/vertrag/SCHEMA-generate-input.vertrag.test.ts`
 
-#### 3.4.226  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
+#### 3.4.228  `TEST-vertrag-generation-request` — Vertragstest GenerationRequest
 
 Prueft GenerationRequestSchema gegen das Beispiel, jedes Pflichtfeld, jede Werteliste und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1022)
 
 verify ▶ `SCHEMA-generation-request` · testRefs: `tests/vertrag/SCHEMA-generation-request.vertrag.test.ts`
 
-#### 3.4.227  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
+#### 3.4.229  `TEST-vertrag-generation-step` — Vertragstest GenerationStep
 
 Vertragstest SCHEMA-generation-step, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-generation-step` · testRefs: `tests/vertrag/SCHEMA-generation-step.vertrag.test.ts`
 
-#### 3.4.228  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
+#### 3.4.230  `TEST-vertrag-get-edges-input` — Vertragstest Eingabe graph_get_edges
 
 Erzeugter Vertragstest SCHEMA-get-edges-input: jede Richtung und jedes Format, Ablehnung fremder Werte. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-edges-input` · testRefs: `tests/vertrag/SCHEMA-get-edges-input.vertrag.test.ts`
 
-#### 3.4.229  `TEST-vertrag-get-node-answer` — Vertragstest Antwort graph_get_node
+#### 3.4.231  `TEST-vertrag-get-node-answer` — Vertragstest Antwort graph_get_node
 
 Prueft GraphGetNodeAnswerSchema gegen das Beispiel, jedes Pflichtfeld und den Fall null, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)
 
 verify ▶ `SCHEMA-get-node-answer` · testRefs: `tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts`
 
-#### 3.4.230  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
+#### 3.4.232  `TEST-vertrag-get-node-input` — Vertragstest Eingabe graph_get_node
 
 Erzeugter Vertragstest SCHEMA-get-node-input: uid als Pflicht, Ablehnung ohne uid und mit falschem Typ. (CR-GC-1015)
 
 verify ▶ `SCHEMA-get-node-input` · testRefs: `tests/vertrag/SCHEMA-get-node-input.vertrag.test.ts`
 
-#### 3.4.231  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
+#### 3.4.233  `TEST-vertrag-graph-delta` — Vertragstest GraphDelta
 
 Vertragstest SCHEMA-graph-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-graph-delta` · testRefs: `tests/vertrag/SCHEMA-graph-delta.vertrag.test.ts`
 
-#### 3.4.232  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
+#### 3.4.234  `TEST-vertrag-grenz-befund` — Vertragstest Grenz-Befund
 
 Vertragstest SCHEMA-grenz-befund, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-grenz-befund` · testRefs: `tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts`
 
-#### 3.4.233  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
+#### 3.4.235  `TEST-vertrag-harness-config` — Vertragstest HarnessConfig
 
 Erzeugter Vertragstest SCHEMA-harness-config: repoRoot und scope in jeder Form, Ablehnung je fehlendem Feld und falschem Typ. (CR-GC-1018)
 
 verify ▶ `SCHEMA-harness-config` · testRefs: `tests/vertrag/SCHEMA-harness-config.vertrag.test.ts`
 
-#### 3.4.234  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
+#### 3.4.236  `TEST-vertrag-harness-handle` — Vertragstest Harness-Griff
 
 Erzeugter Vertragstest SCHEMA-harness-handle: Beispiel mit allen Funktionen, Ablehnung je fehlendem Mitglied und je Nicht-Funktion. (CR-GC-991)
 
 verify ▶ `SCHEMA-harness-handle` · testRefs: `tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts`
 
-#### 3.4.235  `TEST-vertrag-health-report` — Vertragstest HealthPayload
+#### 3.4.237  `TEST-vertrag-health-report` — Vertragstest HealthPayload
 
 Vertragstest SCHEMA-health-report, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-health-report` · testRefs: `tests/vertrag/SCHEMA-health-report.vertrag.test.ts`
 
-#### 3.4.236  `TEST-vertrag-help-answer` — Vertragstest Antwort graph_help
+#### 3.4.238  `TEST-vertrag-help-answer` — Vertragstest Antwort graph_help
 
 Prueft GraphHelpAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1054)
 
 verify ▶ `SCHEMA-help-answer` · testRefs: `tests/vertrag/SCHEMA-help-answer.vertrag.test.ts`
 
-#### 3.4.237  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
+#### 3.4.239  `TEST-vertrag-help-input` — Vertragstest Eingabe graph_help
 
 Erzeugter Vertragstest SCHEMA-help-input: token als Pflicht, Ablehnung ohne token und mit falschem Typ. (CR-GC-1014)
 
 verify ▶ `SCHEMA-help-input` · testRefs: `tests/vertrag/SCHEMA-help-input.vertrag.test.ts`
 
-#### 3.4.238  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
+#### 3.4.240  `TEST-vertrag-impact-input` — Vertragstest Eingabe graph_impact
 
 Erzeugter Vertragstest SCHEMA-impact-input: id und depth, Ablehnung negativer und gebrochener Tiefe. (CR-GC-1015)
 
 verify ▶ `SCHEMA-impact-input` · testRefs: `tests/vertrag/SCHEMA-impact-input.vertrag.test.ts`
 
-#### 3.4.239  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
+#### 3.4.241  `TEST-vertrag-impact-slice` — Vertragstest Wirkungsausschnitt
 
 Vertragstest SCHEMA-impact-slice gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-impact-slice` · testRefs: `tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts`
 
-#### 3.4.240  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
+#### 3.4.242  `TEST-vertrag-impacted-tests` — Vertragstest TestImpactResult
 
 Vertragstest SCHEMA-impacted-tests, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-impacted-tests` · testRefs: `tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts`
 
-#### 3.4.241  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
+#### 3.4.243  `TEST-vertrag-import-access` — Vertragstest Import-Zugang
 
 Erzeugter Vertragstest SCHEMA-import-access: Beispiel mit beiden Texten und beiden Funktionen, Ablehnung je fehlendem Mitglied, je falschem Typ, je leerem Text und eines Zusatzfelds. (CR-GC-1012)
 
 verify ▶ `SCHEMA-import-access` · testRefs: `tests/vertrag/SCHEMA-import-access.vertrag.test.ts`
 
-#### 3.4.242  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
+#### 3.4.244  `TEST-vertrag-import-summary` — Vertragstest Zusammenfassung Code-Import
 
 Vertragstest SCHEMA-import-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Zähler, Zählung je Typ, Status, Befund je Element, leere Pfade). (CR-GC-986)
 
 verify ▶ `SCHEMA-import-summary` · testRefs: `tests/vertrag/SCHEMA-import-summary.vertrag.test.ts`
 
-#### 3.4.243  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
+#### 3.4.245  `TEST-vertrag-import-sysml-optionen` — Vertragstest Optionen import-sysml
+
+Erzeugter Vertragstest (graphcode vertragstest) für den Aufruf von import-sysml: jede Variante angenommen, jede Verletzung abgelehnt. (CR-GC-1084)
+
+verify ▶ `SCHEMA-import-sysml-optionen` · testRefs: `tests/vertrag/SCHEMA-import-sysml-optionen.vertrag.test.ts`
+
+#### 3.4.246  `TEST-vertrag-import-sysml-summary` — Vertragstest Zusammenfassung import-sysml
+
+Erzeugter Vertragstest (graphcode vertragstest) für die Zusammenfassung von import-sysml: jede Variante angenommen, jede Verletzung abgelehnt. (CR-GC-1084)
+
+verify ▶ `SCHEMA-import-sysml-summary` · testRefs: `tests/vertrag/SCHEMA-import-sysml-summary.vertrag.test.ts`
+
+#### 3.4.247  `TEST-vertrag-init-report` — Vertragstest Init-Bericht
 
 Vertragstest SCHEMA-init-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-init-report` · testRefs: `tests/vertrag/SCHEMA-init-report.vertrag.test.ts`
 
-#### 3.4.244  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
+#### 3.4.248  `TEST-vertrag-install-result` — Vertragstest Install-Ergebnis
 
 Vertragstest SCHEMA-install-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-install-result` · testRefs: `tests/vertrag/SCHEMA-install-result.vertrag.test.ts`
 
-#### 3.4.245  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
+#### 3.4.249  `TEST-vertrag-lauf-urteil` — Vertragstest LaufUrteil
 
 Vertragstest SCHEMA-lauf-urteil, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lauf-urteil` · testRefs: `tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts`
 
-#### 3.4.246  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
+#### 3.4.250  `TEST-vertrag-lock-owner` — Vertragstest LockOwner
 
 Vertragstest SCHEMA-lock-owner, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-lock-owner` · testRefs: `tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts`
 
-#### 3.4.247  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
+#### 3.4.251  `TEST-vertrag-markdown-text` — Vertragstest Markdown-Text
 
 Vertragstest SCHEMA-markdown-text, erzeugt aus dem Zod-Schema: Text angenommen, Nicht-Text abgelehnt. (CR-GC-959)
 
 verify ▶ `SCHEMA-markdown-text` · testRefs: `tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts`
 
-#### 3.4.248  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
+#### 3.4.252  `TEST-vertrag-markdown-view` — Vertragstest MarkdownView
 
 Vertragstest SCHEMA-markdown-view, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-markdown-view` · testRefs: `tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts`
 
-#### 3.4.249  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
+#### 3.4.253  `TEST-vertrag-mcp-tool` — Vertragstest Werkzeug
 
 Erzeugter Vertragstest SCHEMA-mcp-tool: Beispiel mit Funktionen, Ablehnung je Pflichtfeld, safeParse und handler als Funktion. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool` · testRefs: `tests/vertrag/SCHEMA-mcp-tool.vertrag.test.ts`
 
-#### 3.4.250  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
+#### 3.4.254  `TEST-vertrag-mcp-tool-registry` — Vertragstest Werkzeug-Register
 
 Erzeugter Vertragstest SCHEMA-mcp-tool-registry: leere Registry, Werkzeug je Name, Ablehnung eines Werts, der kein Werkzeug ist. (CR-GC-990)
 
 verify ▶ `SCHEMA-mcp-tool-registry` · testRefs: `tests/vertrag/SCHEMA-mcp-tool-registry.vertrag.test.ts`
 
-#### 3.4.251  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
+#### 3.4.255  `TEST-vertrag-metric-policy` — Vertragstest Metrik-Policy
 
 Vertragstest SCHEMA-metric-policy, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung Vergleich zweier Zahlfelder. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metric-policy` · testRefs: `tests/vertrag/SCHEMA-metric-policy.vertrag.test.ts`
 
-#### 3.4.252  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
+#### 3.4.256  `TEST-vertrag-metrics-answer` — Vertragstest Metrik-Antwort
 
 Vertragstest SCHEMA-metrics-answer, erzeugt aus dem Zod-Schema, einschliesslich der Policy. (CR-GC-1000)
 
 verify ▶ `SCHEMA-metrics-answer` · testRefs: `tests/vertrag/SCHEMA-metrics-answer.vertrag.test.ts`
 
-#### 3.4.253  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
+#### 3.4.257  `TEST-vertrag-metrics-input` — Vertragstest Eingabe graph_metrics
 
 Erzeugter Vertragstest SCHEMA-metrics-input: scope und constraintCarriers, Ablehnung einer leeren scope-Liste und falscher Typen. (CR-GC-1016)
 
 verify ▶ `SCHEMA-metrics-input` · testRefs: `tests/vertrag/SCHEMA-metrics-input.vertrag.test.ts`
 
-#### 3.4.254  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
+#### 3.4.258  `TEST-vertrag-module-metrics` — Vertragstest Modulkennzahlen
 
 Vertragstest SCHEMA-module-metrics gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-module-metrics` · testRefs: `tests/vertrag/SCHEMA-module-metrics.vertrag.test.ts`
 
-#### 3.4.255  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
+#### 3.4.259  `TEST-vertrag-mutate-answer` — Vertragstest Antwort graph_mutate
 
 Vertragstest SCHEMA-mutate-answer: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Union-Varianten), von Hand die Wertregeln (Zähler, graphVersion, confidence, Listen, Bindungsreport, Steuerdelta, OCC) und am echten Werkzeug jede Antwortvariante von graph_mutate (Probelauf und Anwendung, summary und full, Ablehnungen, OCC, unbekannter Skill, Format-Fehler, Warnungen, refs). (CR-GC-985)
 
 verify ▶ `SCHEMA-mutate-answer` · testRefs: `tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts`, `tests/mcp.mutate-answer.test.ts`
 
-#### 3.4.256  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
+#### 3.4.260  `TEST-vertrag-mutate-command` — Vertragstest Mutate-Befehl
 
 Vertragstest SCHEMA-mutate-command, erzeugt aus dem Zod-Schema, einschliesslich der Bedingung mindestens eines von N Feldern. (CR-GC-1000)
 
 verify ▶ `SCHEMA-mutate-command` · testRefs: `tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts`
 
-#### 3.4.257  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
+#### 3.4.261  `TEST-vertrag-mutate-result` — Vertragstest MutateResult
 
 Vertragstest SCHEMA-mutate-result, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-mutate-result` · testRefs: `tests/vertrag/SCHEMA-mutate-result.vertrag.test.ts`
 
-#### 3.4.258  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
+#### 3.4.262  `TEST-vertrag-ontology-graph` — Vertragstest Ontologie-Graph
 
 Vertragstest SCHEMA-ontology-graph gegen das Paket @sigloch/contracts/se: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-ontology-graph` · testRefs: `tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts`
 
-#### 3.4.259  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
+#### 3.4.263  `TEST-vertrag-ontology-json` — Vertragstest OntologyJson
 
 Vertragstest SCHEMA-ontology-json, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-ontology-json` · testRefs: `tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts`
 
-#### 3.4.260  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
+#### 3.4.264  `TEST-vertrag-own-kuzu-options` — Vertragstest Auftrag an ownKuzu
 
 Erzeugter Vertragstest SCHEMA-own-kuzu-options: OWN- und ATTACH-Auftrag, Ablehnung je fehlender Funktion, leerem Text und Zusatzfeld. (CR-GC-1018)
 
 verify ▶ `SCHEMA-own-kuzu-options` · testRefs: `tests/vertrag/SCHEMA-own-kuzu-options.vertrag.test.ts`
 
-#### 3.4.261  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
+#### 3.4.265  `TEST-vertrag-readiness-input` — Vertragstest Eingabe graph_readiness
 
 Erzeugter Vertragstest SCHEMA-readiness-input: detail und verlauf, Ablehnung ausserhalb 1 bis 1000 und gebrochener Zahlen. (CR-GC-1014)
 
 verify ▶ `SCHEMA-readiness-input` · testRefs: `tests/vertrag/SCHEMA-readiness-input.vertrag.test.ts`
 
-#### 3.4.262  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
+#### 3.4.266  `TEST-vertrag-readiness-report` — Vertragstest Readiness-Bericht
 
 Vertragstest SCHEMA-readiness-report, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-readiness-report` · testRefs: `tests/vertrag/SCHEMA-readiness-report.vertrag.test.ts`
 
-#### 3.4.263  `TEST-vertrag-real-ref` — Vertragstest RealRef
+#### 3.4.267  `TEST-vertrag-real-ref` — Vertragstest RealRef
 
 Vertragstest SCHEMA-real-ref, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-real-ref` · testRefs: `tests/vertrag/SCHEMA-real-ref.vertrag.test.ts`
 
-#### 3.4.264  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
+#### 3.4.268  `TEST-vertrag-rejected-trace` — Vertragstest RejectedTrace
 
 Vertragstest SCHEMA-rejected-trace, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-rejected-trace` · testRefs: `tests/vertrag/SCHEMA-rejected-trace.vertrag.test.ts`
 
-#### 3.4.265  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
+#### 3.4.269  `TEST-vertrag-render-summary` — Vertragstest Zusammenfassung Render
 
 Vertragstest SCHEMA-render-summary: erzeugt aus dem Zod-Schema (gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum), von Hand die Wertregeln (Format, Sicht, Größe, Pfad, Vorlage null). (CR-GC-986)
 
 verify ▶ `SCHEMA-render-summary` · testRefs: `tests/vertrag/SCHEMA-render-summary.vertrag.test.ts`
 
-#### 3.4.266  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
+#### 3.4.270  `TEST-vertrag-render-sysml-optionen` — Vertragstest Optionen render sysml
+
+Erzeugter Vertragstest (graphcode vertragstest) für den Aufruf von render sysml: jede Variante angenommen, jede Verletzung abgelehnt. (CR-GC-1084)
+
+verify ▶ `SCHEMA-render-sysml-optionen` · testRefs: `tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts`
+
+#### 3.4.271  `TEST-vertrag-render-sysml-summary` — Vertragstest Zusammenfassung render sysml
+
+Erzeugter Vertragstest (graphcode vertragstest) für die Zusammenfassung von render sysml: jede Variante angenommen, jede Verletzung abgelehnt. (CR-GC-1084)
+
+verify ▶ `SCHEMA-render-sysml-summary` · testRefs: `tests/vertrag/SCHEMA-render-sysml-summary.vertrag.test.ts`
+
+#### 3.4.272  `TEST-vertrag-repo-pfad` — Vertragstest Repo-Pfad
 
 Vertragstest SCHEMA-repo-pfad: erzeugt aus dem Zod-Schema (nicht leerer Text, leerer Text abgelehnt, falscher Typ). Der Parse an den Grenzen steht in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-repo-pfad` · testRefs: `tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts`
 
-#### 3.4.267  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
+#### 3.4.273  `TEST-vertrag-repo-status` — Vertragstest Repo-Status
 
 Vertragstest SCHEMA-repo-status, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Enum. (CR-GC-959)
 
 verify ▶ `SCHEMA-repo-status` · testRefs: `tests/vertrag/SCHEMA-repo-status.vertrag.test.ts`
 
-#### 3.4.268  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
+#### 3.4.274  `TEST-vertrag-reseed-input` — Vertragstest Eingabe graph_reseed
 
 Erzeugter Vertragstest SCHEMA-reseed-input: mit und ohne path, Ablehnung eines falschen Typs. (CR-GC-1017)
 
 verify ▶ `SCHEMA-reseed-input` · testRefs: `tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts`
 
-#### 3.4.269  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
+#### 3.4.275  `TEST-vertrag-rewind-summary` — Vertragstest Rewind-Summary
 
 Vertragstest SCHEMA-rewind-summary, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-971)
 
 verify ▶ `SCHEMA-rewind-summary` · testRefs: `tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts`
 
-#### 3.4.270  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
+#### 3.4.276  `TEST-vertrag-rule-violation` — Vertragstest Regelverletzung
 
 Vertragstest SCHEMA-rule-violation gegen das Paket @sigloch/contracts/harness: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-rule-violation` · testRefs: `tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts`
 
-#### 3.4.271  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
+#### 3.4.277  `TEST-vertrag-rules-get-violations-input` — Vertragstest Eingabe rules_get_violations
 
 Erzeugter Vertragstest SCHEMA-rules-get-violations-input: jede severity und detail-Form, Ablehnung fremder Werte. (CR-GC-1014)
 
 verify ▶ `SCHEMA-rules-get-violations-input` · testRefs: `tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts`
 
-#### 3.4.272  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
+#### 3.4.278  `TEST-vertrag-schema-fingerprint` — Vertragstest SchemaFingerprint
 
 Vertragstest SCHEMA-schema-fingerprint, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schema-fingerprint` · testRefs: `tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts`
 
-#### 3.4.273  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
+#### 3.4.279  `TEST-vertrag-schlupf-zeile` — Vertragstest Schlupf-Zeile (Vertrag)
 
 Vertragstest SCHEMA-schlupf-zeile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-schlupf-zeile` · testRefs: `tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts`
 
-#### 3.4.274  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
+#### 3.4.280  `TEST-vertrag-session-registry` — Vertragstest SessionEntry
 
 Vertragstest SCHEMA-session-registry, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-session-registry` · testRefs: `tests/vertrag/SCHEMA-session-registry.vertrag.test.ts`
 
-#### 3.4.275  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
+#### 3.4.281  `TEST-vertrag-shim-request` — Vertragstest ShimRequest
 
 Prueft ShimRequestSchema gegen das Beispiel und jedes Pflichtfeld, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-shim-request` · testRefs: `tests/vertrag/SCHEMA-shim-request.vertrag.test.ts`
 
-#### 3.4.276  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
+#### 3.4.282  `TEST-vertrag-sitzungsende` — Vertragstest Sitzungsende
 
 Vertragstest SCHEMA-sitzungsende: erzeugt aus dem Zod-Schema (Werteliste eingefroren, jeder Wert angenommen, Fremdwert abgelehnt). Der Parse in end und die gebundenen Signale stehen in tests/flow-vertraege.test.ts. (CR-GC-989)
 
 verify ▶ `SCHEMA-sitzungsende` · testRefs: `tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts`
 
-#### 3.4.277  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
+#### 3.4.283  `TEST-vertrag-skill-sync-result` — Vertragstest Skill-Sync-Ergebnis
 
 Vertragstest SCHEMA-skill-sync-result, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ, Grenzen. (CR-GC-999)
 
 verify ▶ `SCHEMA-skill-sync-result` · testRefs: `tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts`
 
-#### 3.4.278  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
+#### 3.4.284  `TEST-vertrag-skill-text` — Vertragstest Skill-Kopf
 
 Erzeugter Vertragstest SCHEMA-skill-text: Beispiel mit name, description und version, Ablehnung je fehlendem Feld, je falschem Typ, version unter 0 und eines Zusatzfelds. (CR-GC-1013)
 
 verify ▶ `SCHEMA-skill-text` · testRefs: `tests/vertrag/SCHEMA-skill-text.vertrag.test.ts`
 
-#### 3.4.279  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
+#### 3.4.285  `TEST-vertrag-steering-delta` — Vertragstest SteeringDelta
 
 Vertragstest SCHEMA-steering-delta, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-delta` · testRefs: `tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts`
 
-#### 3.4.280  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
+#### 3.4.286  `TEST-vertrag-steering-snapshot` — Vertragstest SteeringSnapshot
 
 Vertragstest SCHEMA-steering-snapshot, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-steering-snapshot` · testRefs: `tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts`
 
-#### 3.4.281  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
+#### 3.4.287  `TEST-vertrag-store-rebuild-notice` — Vertragstest Store-Neuaufbau-Meldung
 
 Vertragstest SCHEMA-store-rebuild-notice, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-store-rebuild-notice` · testRefs: `tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts`
 
-#### 3.4.282  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
+#### 3.4.288  `TEST-vertrag-suggest-answer` — Vertragstest Antwort graph_suggest
 
 Prueft GraphSuggestAnswerSchema gegen das Beispiel, jedes Pflichtfeld und jede Werteliste, mit Ablehnung. Erzeugt aus dem Modell (graphcode vertragstest). (CR-GC-1020)
 
 verify ▶ `SCHEMA-suggest-answer` · testRefs: `tests/vertrag/SCHEMA-suggest-answer.vertrag.test.ts`
 
-#### 3.4.283  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
+#### 3.4.289  `TEST-vertrag-suggest-input` — Vertragstest Eingabe graph_suggest
 
 Erzeugter Vertragstest SCHEMA-suggest-input: k und layer, Ablehnung ausserhalb 1 bis 20 und einer fremden Ebene. (CR-GC-1016)
 
 verify ▶ `SCHEMA-suggest-input` · testRefs: `tests/vertrag/SCHEMA-suggest-input.vertrag.test.ts`
 
-#### 3.4.284  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
+#### 3.4.290  `TEST-vertrag-target-profile` — Vertragstest TargetProfile
 
 Vertragstest SCHEMA-target-profile, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-target-profile` · testRefs: `tests/vertrag/SCHEMA-target-profile.vertrag.test.ts`
 
-#### 3.4.285  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
+#### 3.4.291  `TEST-vertrag-test-impact-anfrage` — Vertragstest Testauswahl-Anfrage
 
 Vertragstest SCHEMA-test-impact-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1025)
 
 verify ▶ `SCHEMA-test-impact-anfrage` · testRefs: `tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts`
 
-#### 3.4.286  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
+#### 3.4.292  `TEST-vertrag-test-ingest-answer` — Vertragstest Antwort graph_test_ingest
 
 Vertragstest SCHEMA-test-ingest-answer, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-973)
 
 verify ▶ `SCHEMA-test-ingest-answer` · testRefs: `tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts`
 
-#### 3.4.287  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
+#### 3.4.293  `TEST-vertrag-test-ingest-input` — Vertragstest Test-Ingest-Eingang
 
 Vertragstest SCHEMA-test-ingest-input, aus dem Schema erzeugt (graphcode vertragstest): je Variante die Annahme, je Pflichtfeld die Ablehnung, Typ, Enum, Mindestlaenge und Zusatzfeld, dazu die Werteliste des Art-Felds. (CR-GC-992)
 
 verify ▶ `SCHEMA-test-ingest-input` · testRefs: `tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts`
 
-#### 3.4.288  `TEST-vertrag-test-refs` — Vertragstest TestRefs
+#### 3.4.294  `TEST-vertrag-test-refs` — Vertragstest TestRefs
 
 Vertragstest SCHEMA-test-refs, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-refs` · testRefs: `tests/vertrag/SCHEMA-test-refs.vertrag.test.ts`
 
-#### 3.4.289  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
+#### 3.4.295  `TEST-vertrag-test-selection` — Vertragstest Testauswahl
 
 Vertragstest SCHEMA-test-selection, erzeugt aus dem Zod-Schema. (CR-GC-1007)
 
 verify ▶ `SCHEMA-test-selection` · testRefs: `tests/vertrag/SCHEMA-test-selection.vertrag.test.ts`
 
-#### 3.4.290  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
+#### 3.4.296  `TEST-vertrag-tests-input` — Vertragstest Eingabe graph_tests
 
 Erzeugter Vertragstest SCHEMA-tests-input: changeSet und depth, Ablehnung einer leeren Liste und negativer Tiefe. (CR-GC-1014)
 
 verify ▶ `SCHEMA-tests-input` · testRefs: `tests/vertrag/SCHEMA-tests-input.vertrag.test.ts`
 
-#### 3.4.291  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
+#### 3.4.297  `TEST-vertrag-tool-context` — Vertragstest Werkzeug-Kontext
 
 Erzeugter Vertragstest SCHEMA-tool-context: Beispiel, Ablehnung je fehlendem Mitglied, fremder Schlüssel. (CR-GC-991)
 
 verify ▶ `SCHEMA-tool-context` · testRefs: `tests/vertrag/SCHEMA-tool-context.vertrag.test.ts`
 
-#### 3.4.292  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
+#### 3.4.298  `TEST-vertrag-trajectory` — Vertragstest Trajektorie
 
 Vertragstest SCHEMA-trajectory gegen das Paket @sigloch/learning-core/interfaces: das erzeugte Beispiel und die Ablehnung je Pflichtfeld auf jeder Ebene. (CR-GC-981)
 
 verify ▶ `SCHEMA-trajectory` · testRefs: `tests/vertrag/SCHEMA-trajectory.vertrag.test.ts`
 
-#### 3.4.293  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
+#### 3.4.299  `TEST-vertrag-typbindung-eingabe` — Vertragstest Typbindung-Anfrage
 
 Vertragstest SCHEMA-typbindung-eingabe, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-eingabe` · testRefs: `tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts`
 
-#### 3.4.294  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
+#### 3.4.300  `TEST-vertrag-typbindung-ergebnis` — Vertragstest Typbindung-Ergebnis
 
 Vertragstest SCHEMA-typbindung-ergebnis, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-ergebnis` · testRefs: `tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts`
 
-#### 3.4.295  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
+#### 3.4.301  `TEST-vertrag-typbindung-optionen` — Vertragstest Typbindung-Optionen
 
 Vertragstest SCHEMA-typbindung-optionen, erzeugt aus dem Zod-Schema. (CR-GC-1027)
 
 verify ▶ `SCHEMA-typbindung-optionen` · testRefs: `tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts`
 
-#### 3.4.296  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
+#### 3.4.302  `TEST-vertrag-update-event` — Vertragstest UpdateEvent
 
 Vertragstest SCHEMA-update-event, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-update-event` · testRefs: `tests/vertrag/SCHEMA-update-event.vertrag.test.ts`
 
-#### 3.4.297  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
+#### 3.4.303  `TEST-vertrag-upgrade-report` — Vertragstest Upgrade-Bericht
 
 Vertragstest SCHEMA-upgrade-report, erzeugt aus dem Zod-Schema: gültiges Beispiel, Ablehnung je Pflichtfeld, falscher Typ. (CR-GC-959)
 
 verify ▶ `SCHEMA-upgrade-report` · testRefs: `tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts`
 
-#### 3.4.298  `TEST-vertrag-verlauf` — Vertragstest Verlauf
+#### 3.4.304  `TEST-vertrag-verlauf` — Vertragstest Verlauf
 
 Vertragstest SCHEMA-verlauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-verlauf` · testRefs: `tests/vertrag/SCHEMA-verlauf.vertrag.test.ts`
 
-#### 3.4.299  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
+#### 3.4.305  `TEST-vertrag-verlauf-request` — Vertragstest Verlaufsauftrag
 
 Erzeugter Vertragstest SCHEMA-verlauf-request: mit und ohne Zwischenspeicher und Fenster, Ablehnung eines Fensters unter 1 und einer ungueltigen Policy. (CR-GC-1018)
 
 verify ▶ `SCHEMA-verlauf-request` · testRefs: `tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts`
 
-#### 3.4.300  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
+#### 3.4.306  `TEST-vertrag-vertragstest-bericht` — Vertrag vertragstest-bericht
 
 Erzeugter Vertragstest SCHEMA-vertragstest-bericht
 
 verify ▶ `SCHEMA-vertragstest-bericht` · testRefs: `tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts`
 
-#### 3.4.301  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
+#### 3.4.307  `TEST-vertrag-vertragstest-satz` — Vertrag vertragstest-satz
 
 Erzeugter Vertragstest SCHEMA-vertragstest-satz
 
 verify ▶ `SCHEMA-vertragstest-satz` · testRefs: `tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts`
 
-#### 3.4.302  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
+#### 3.4.308  `TEST-vertrag-vitest-lauf` — Vertragstest VitestLauf
 
 Vertragstest SCHEMA-vitest-lauf, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-vitest-lauf` · testRefs: `tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts`
 
-#### 3.4.303  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
+#### 3.4.309  `TEST-vertrag-work-set` — Vertragstest Arbeitsmenge
 
 Vertragstest SCHEMA-work-set: das erzeugte Beispiel und die Ablehnung je Pflichtfeld, dazu von Hand die leere Menge, negative und gebrochene Zugzahl, leere uid. (CR-GC-975)
 
 verify ▶ `SCHEMA-work-set` · testRefs: `tests/vertrag/SCHEMA-work-set.vertrag.test.ts`
 
-#### 3.4.304  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
+#### 3.4.310  `TEST-vertrag-zug-anfrage` — Vertragstest Anfrage an zugBericht
 
 Prueft ZugAnfrage gegen das Beispiel, jedes Pflichtfeld und jede Grenze, mit Ablehnung. Erzeugt aus dem Modell mit graphcode vertragstest. (CR-GC-1055)
 
 verify ▶ `SCHEMA-zug-anfrage` · testRefs: `tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts`
 
-#### 3.4.305  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
+#### 3.4.311  `TEST-vertrag-zug-bericht` — Vertragstest Bericht zum Zug
 
 Vertragstest SCHEMA-zug-bericht, erzeugt aus dem Zod-Schema. (CR-GC-1009)
 
 verify ▶ `SCHEMA-zug-bericht` · testRefs: `tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts`
 
-#### 3.4.306  `TEST-vertragstest-generator` — Vertragstest-Generator
+#### 3.4.312  `TEST-vertragstest-generator` — Vertragstest-Generator
 
 Unit-Tests des Erzeugers (je Konstrukt ein kleines Schema: verschachteltes Objekt, Liste, Tupel, Record, Union, optional, Tiefengrenze, rekursives z.lazy) und das Verb gegen ein Temp-Repo mit Parameter-Property: Datei entsteht, fremde und ungebundene SCHEMA fehlen, fehlendes Symbol im Bericht, uid ohne realRef ist Aufruffehler
 
 verify ▶ `REQ-contract-test-cases` · `REQ-contract-test-generation` · `REQ-contract-test-manual` · testRefs: `tests/vertragstest.test.ts`
 
-#### 3.4.307  `TEST-view-fmea` — Sicht FMEA zeigt Ort
+#### 3.4.313  `TEST-view-fmea` — Sicht FMEA zeigt Ort
 
 Abnahme der Datei tests/view-fmea.test.ts: die Sicht fmea sortiert nach Prioritaet und nennt je Risiko Kette, Traeger, Gegenmassnahme mit Erfueller oder fehlender Funktion, Nachweis mit Datei, Ergebnis und Datum sowie den Analyse-CR.
 
 verify ▶ `REQ-doc-export` · testRefs: `tests/view-fmea.test.ts`
 
-#### 3.4.308  `TEST-views-auditor` — Sichten fuer den Auditor
+#### 3.4.314  `TEST-views-auditor` — Sichten fuer den Auditor
 
 Abnahme der Datei tests/views.auditor.test.ts: die Nachweismatrix zeigt, auf welcher Ebene eine Anforderung sitzt, und die Verifikationsmatrix, welcher Test eine Schnittstelle zwischen zwei Funktionen abdeckt. Beides stand im Graphen und war ohne Lauf nicht lesbar.
 
 verify ▶ `REQ-doc-export` · `REQ-readiness-model` · testRefs: `tests/views.auditor.test.ts`
 
-#### 3.4.309  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
+#### 3.4.315  `TEST-views-conformance` — Eine Sicht liest nur Deklariertes
 
 Abnahme der Datei tests/views.conformance.test.ts: eine Sicht darf nur lesen, was Ontologie und Regeln deklarieren. Die Fehlerklasse dagegen ist die volle Konformitaet auf einer leeren Sicht, also ein gruener Bericht ueber nichts.
 
 verify ▶ `REQ-doc-export` · `REQ-shared-views-no-fork` · testRefs: `tests/views.conformance.test.ts`
 
-#### 3.4.310  `TEST-violation-context` — Reparatur-Kontext am Verstoss
+#### 3.4.316  `TEST-violation-context` — Reparatur-Kontext am Verstoss
 
 Abnahme der Datei tests/mcp.violation-context.test.ts: die Regel-Werkzeuge reichen den Reparatur-Kontext der Contracts durch, statt ihn flachzuklopfen. Wer einen Verstoss aufloest, bekommt Hinweis und Kandidaten aus derselben Antwort, ohne eine zweite Abfrage.
 
 verify ▶ `REQ-precise-context` · `REQ-rule-enforcement` · testRefs: `tests/mcp.violation-context.test.ts`
 
-#### 3.4.311  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
+#### 3.4.317  `TEST-vorbereitung-reads-metrics` — Vorbereitungs-Skill liest Felder statt zu rechnen
 
 Der Skill-Text nennt nur Felder, Gruende und Regeln, die die Vertraege RiskCarriers, RequirementScope, ChainMetrics und der Regelkatalog tragen, und keine Rechenvorschrift. Der dritte Schritt liest answerPath und answerPathBlockedBy so, wie chainMetrics sie rechnet: die Liste nennt nur die Hindernisse auf dem Weg.
 
 verify ▶ `REQ-vorbereitung-constraints` · `REQ-vorbereitung-reads-metrics` · testRefs: `tests/skill-vorbereitung-felder.test.ts`
 
-#### 3.4.312  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
+#### 3.4.318  `TEST-werkzeug-eingang-geparst` — Direkter Aufruf wird geparst
 
 Ein direkter handler-Aufruf bekommt die Defaults des Schemas (graph_elements limit 100) und scheitert bei ungueltiger Eingabe an der Pruefung.
 
 verify ▶ `REQ-tool-input-parsed-once` · `REQ-werkzeuge-wirken-im-repo` · testRefs: `tests/werkzeug-eingang-geparst.test.ts`
 
-#### 3.4.313  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
+#### 3.4.319  `TEST-werkzeug-register-typ` — Werkzeug-Typen bleiben erhalten
 
 Typ-Test (expectTypeOf, geprueft von tsc): ein Werkzeug der Fabrik hat sein Ergebnis statt any, das Schema bleibt am Werkzeug, ein unbekannter Name ist kein Schluessel.
 
 verify ▶ `SCHEMA-mcp-tool` · `SCHEMA-mcp-tool-registry` · testRefs: `tests/werkzeug-register-typ.test.ts`
 
-#### 3.4.314  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
+#### 3.4.320  `TEST-working-set-spezlauf` — Umfang-Ausweis waechst nicht mit der Arbeitsmenge
 
 Ein Spezifikationslauf, der in einem Zug alle Knoten anfasst, bekommt einen Umfang-Ausweis konstanter Groesse: die Scheibe als Zahl statt als uid-Liste, in allen drei Lesewerkzeugen, auf echtem Kuzu-Store.
 
 verify ▶ `REQ-token-efficiency` · testRefs: `tests/working-set.spezlauf.test.ts`
 
-#### 3.4.315  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
+#### 3.4.321  `TEST-zug-kennzahlen-danach` — Kennzahlen danach im Urteil gegen graph_metrics geprueft
 
 Faehrt an einem Modell auf Platte je Zug einen Probelauf und wendet denselben Zug danach echt an. Prueft, dass jede Zeile des Berichts die Zeile von graph_metrics nach dem Anwenden ist, dass jede nicht genannte Zeile die von davor ist und dass entfallene Kennungen stimmen. Dazu der Zug ohne Wirkung mit leeren Listen und der abgelehnte Zug ohne Bericht. (CR-GC-790)
 
 verify ▶ `REQ-zug-zeigt-kennzahlen-danach` · testRefs: `tests/zug-kennzahlen-danach.test.ts`
 
-Traceability: 316 REQ · 316 verified · 0 without a verifying TEST (R-01).
+Traceability: 318 REQ · 318 verified · 0 without a verifying TEST (R-01).
 
 ### 3.5  Appendices
 

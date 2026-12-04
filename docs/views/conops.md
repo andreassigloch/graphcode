@@ -164,8 +164,10 @@ Ausgeloest von: `ACTOR-auftraggeber`
 Empfaenger: `ACTOR-auftraggeber`
 
 - `FCHAIN-doc-export` — Doc-Export (stdio → exporter): `FUNC-agent-loop` → `FUNC-cr-groups` → `FUNC-export-markdown` → `FUNC-graph-export-snapshot` → `FUNC-graph-store`
+- `FCHAIN-import-sysml` — SysML einlesen: `FUNC-import-sysml-verb`
 - `FCHAIN-model-import` — Bestehenden Bestand einlesen: `FUNC-bind-tools` → `FUNC-claim-store-lock` → `FUNC-cli-dispatch` → `FUNC-create-harness` → `FUNC-decode` → `FUNC-graph-export-snapshot` → `FUNC-graph-mutate-tool` → `FUNC-graph-store` → `FUNC-import` → `FUNC-import-code-verb` → `FUNC-mutate` → `FUNC-open-store` → `FUNC-seed-from-json`
 - `FCHAIN-render-document` — Sicht als Datei ausgeben: `FUNC-cli-dispatch` → `FUNC-export-markdown` → `FUNC-render-verb`
+- `FCHAIN-render-sysml` — SysML ausgeben: `FUNC-render-sysml-verb`
 - `FCHAIN-skill-import-code` — Code per Skill einlesen: `FUNC-agent-loop` → `FUNC-bind-tools` → `FUNC-claim-store-lock` → `FUNC-cli-dispatch` → `FUNC-create-harness` → `FUNC-decode` → `FUNC-graph-export-snapshot` → `FUNC-graph-mutate-tool` → `FUNC-graph-store` → `FUNC-import` → `FUNC-import-code` → `FUNC-import-code-verb` → `FUNC-mutate` → `FUNC-open-store` → `FUNC-seed-from-json`
 
 ### `UC-repo-lifecycle` — Repo einrichten und betreiben
@@ -254,6 +256,7 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1076` | n/a | SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie | `MOD-projections` |
 | `CR-GC-108` | done | Test-Konzept im Graph + Benchmark-REQ | `MOD-projections` · `REQ-benchmark-harness` · `REQ-quality-metric` |
 | `CR-GC-1083` | done | Skills: Einheit als SI mit ISQ-Größenart statt UCUM | `FUNC-author-req` · `FUNC-se-bau` · `FUNC-se-conops` |
+| `CR-GC-1084` | n/a | Verben render sysml und import-sysml | `FUNC-import-sysml-verb` · `FUNC-render-sysml-verb` |
 | `CR-GC-109` | done | Live-Event + View-Contract → contracts | `FUNC-emit-trajectory` · `FUNC-emit-update-event` · `REQ-live-event-in-contracts` · `REQ-versioned-broadcast` |
 | `CR-GC-110` | done | views.ts → graph-api-core; BQ-Fork retiren | `MOD-projections` · `REQ-shared-views-no-fork` |
 | `CR-GC-111` | done | MCP-stdio-Server + bin (graphcode mcp) | `FUNC-serve-stdio` · `MOD-surface` · `REQ-mcp-gate-symmetry` · `REQ-mcp-tool-registry` · `REQ-single-transport` |

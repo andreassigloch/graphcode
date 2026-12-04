@@ -89,6 +89,7 @@
 | `FUNC-import-code` | FUNC | Skill se:import-code |
 | `FUNC-import-code-verb` | FUNC | executeImportCode |
 | `FUNC-import-doc` | FUNC | Skill se:import-doc |
+| `FUNC-import-sysml-verb` | FUNC | executeImportSysml |
 | `FUNC-init-verb` | FUNC | executeInit(opts) |
 | `FUNC-lauf-urteil` | FUNC | Lauf beurteilen |
 | `FUNC-list-elements` | FUNC | listElements(filter) |
@@ -101,6 +102,7 @@
 | `FUNC-own-kuzu-host` | FUNC | ownKuzu() |
 | `FUNC-plan-code-lane` | FUNC | Code-Spur planen |
 | `FUNC-read-tools` | FUNC | bindReadTools(ctx) |
+| `FUNC-render-sysml-verb` | FUNC | executeRenderSysml |
 | `FUNC-render-verb` | FUNC | executeRender |
 | `FUNC-reseed` | FUNC | reseed(relPath) |
 | `FUNC-resolve-tests-from-code` | FUNC | harness.testImpact(changeSet, depth) |
@@ -241,6 +243,7 @@
 | `FUNC-import-code` | `MOD-agent-surface` |
 | `FUNC-import-code-verb` | `MOD-surface` |
 | `FUNC-import-doc` | `MOD-agent-surface` |
+| `FUNC-import-sysml-verb` | `MOD-surface` |
 | `FUNC-init-verb` | `MOD-surface` |
 | `FUNC-lauf-urteil` | `MOD-projections` |
 | `FUNC-list-elements` | `MOD-kernel` |
@@ -253,6 +256,7 @@
 | `FUNC-own-kuzu-host` | `MOD-kernel` |
 | `FUNC-plan-code-lane` | `MOD-projections` |
 | `FUNC-read-tools` | `MOD-surface` |
+| `FUNC-render-sysml-verb` | `MOD-surface` |
 | `FUNC-render-verb` | `MOD-surface` |
 | `FUNC-reseed` | `MOD-kernel` |
 | `FUNC-resolve-tests-from-code` | `MOD-kernel` |
