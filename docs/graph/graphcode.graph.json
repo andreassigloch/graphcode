@@ -736,7 +736,8 @@
       "id": "CR-GC-1090",
       "type": "CR",
       "name": "Lieferant CodeFacts.modeMachines: Modus-Automaten aus dem Vertrag lesen (MA-01..MA-04 wirksam machen)",
-      "description": "docs/cr/open/CR-GC-1090-lieferant-codefacts-modemachines-modus-a.md"
+      "description": "docs/cr/done/CR-GC-1090-lieferant-codefacts-modemachines-modus-a.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-110",
@@ -43748,5 +43749,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1822
+  "graphVersion": 1823
 }
