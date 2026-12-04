@@ -260,7 +260,8 @@ Lücke steht deshalb hier, statt verschwiegen zu werden. —
 | `CR-GC-1088` | done | Import-Modus am Gate: Inhaltsfehler der Quelle blocken nicht | `FUNC-import-sysml-verb` · `REQ-import-red-mode` |
 | `CR-GC-109` | done | Live-Event + View-Contract → contracts | `FUNC-emit-trajectory` · `FUNC-emit-update-event` · `REQ-live-event-in-contracts` · `REQ-versioned-broadcast` |
 | `CR-GC-1090` | done | Lieferant CodeFacts.modeMachines: Modus-Automaten aus dem Vertrag lesen (MA-01..MA-04 wirksam machen) | `FUNC-check-code-conformance` |
-| `CR-GC-1091` | n/a | graph_get_node am SCHEMA liefert den Modus-Automaten (Modi, Tabelle, MA-Befunde); modeCoverage nennt die gepruefte SCHEMA-Menge | `FUNC-check-code-conformance` · `FUNC-read-tools` |
+| `CR-GC-1091` | done | graph_get_node am SCHEMA liefert den Modus-Automaten (Modi, Tabelle, MA-Befunde); modeCoverage nennt die gepruefte SCHEMA-Menge | `FUNC-check-code-conformance` · `FUNC-read-tools` |
+| `CR-GC-1092` | done | mcp.context.test: Diskriminator MS-1 haelt nicht mehr, seit impactSlice MS- und CR-Knoten auslaesst (Folge CR-SM-473) | `FUNC-read-tools` |
 | `CR-GC-110` | done | views.ts → graph-api-core; BQ-Fork retiren | `MOD-projections` · `REQ-shared-views-no-fork` |
 | `CR-GC-111` | done | MCP-stdio-Server + bin (graphcode mcp) | `FUNC-serve-stdio` · `MOD-surface` · `REQ-mcp-gate-symmetry` · `REQ-mcp-tool-registry` · `REQ-single-transport` |
 | `CR-GC-112` | done | CLI graphcode init/update/remove | `FUNC-harness-cli` · `MOD-surface` · `REQ-post-harness-cli` |

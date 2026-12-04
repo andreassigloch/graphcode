@@ -744,7 +744,15 @@
       "id": "CR-GC-1091",
       "type": "CR",
       "name": "graph_get_node am SCHEMA liefert den Modus-Automaten (Modi, Tabelle, MA-Befunde); modeCoverage nennt die gepruefte SCHEMA-Menge",
-      "description": "docs/cr/open/CR-GC-1091-graph-get-node-am-schema-liefert-den-mod.md"
+      "description": "docs/cr/done/CR-GC-1091-graph-get-node-am-schema-liefert-den-mod.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1092",
+      "type": "CR",
+      "name": "mcp.context.test: Diskriminator MS-1 haelt nicht mehr, seit impactSlice MS- und CR-Knoten auslaesst (Folge CR-SM-473)",
+      "description": "docs/cr/done/CR-GC-1092-mcp-context-test-diskriminator-ms-1-hael.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-110",
@@ -20744,6 +20752,11 @@
     {
       "source": "CR-GC-1091",
       "target": "SCHEMA-get-node-answer",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1092",
+      "target": "FUNC-read-tools",
       "type": "relation"
     },
     {
@@ -43771,5 +43784,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1827
+  "graphVersion": 1828
 }

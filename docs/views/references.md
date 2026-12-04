@@ -290,6 +290,7 @@
 | `CR-GC-1091` | relation | `FUNC-check-code-conformance` |
 | `CR-GC-1091` | relation | `FUNC-read-tools` |
 | `CR-GC-1091` | relation | `SCHEMA-get-node-answer` |
+| `CR-GC-1092` | relation | `FUNC-read-tools` |
 | `CR-GC-110` | relation | `MOD-projections` |
 | `CR-GC-110` | relation | `MS-4-mvp2` |
 | `CR-GC-110` | relation | `REQ-shared-views-no-fork` |
