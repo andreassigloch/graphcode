@@ -33,8 +33,8 @@ Für jeden anderen Schreibweg gilt sie weiter.
    nimmt denselben Rumpf mit `import`.
 4. Danach läuft jede Mutation normal: Vorhandene Befunde blocken nicht, neue error blocken.
 
-Code erst, wenn contracts 12.20.0 publiziert ist; wie die Art gelesen wird (an der Regel oder am Befund), meldet der
-Koordinator.
+Code erst, wenn contracts 12.20.0 publiziert ist. Die Art steht an der Regel, nicht am Befund: Das Gate schlägt die
+`ruleId` des Befunds in `ALL_RULE_DEFS` (`@sigloch/contracts/se`) nach und liest dort `art`.
 
 ## Modell
 
@@ -54,6 +54,8 @@ Koordinator.
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Blockt ein Inhaltsfehler der Quelle den Import? | Nein. Nur die Art `grammatik` (und STRUCT) blockt im Modus `import`; die Befunde stehen danach rot im Graphen. | Autor 2026-12-04 („a) mit dieser Grenze“), über CR-SM-471. |
+| Blockt ein error mit unbekannter ruleId im Modus import? | Ja (fail closed), mit eigenem Test. | Koordinator CR-SM-471, 2026-12-04. |
+| Woher kommen die Testquellen? | Eigene kleine SysML-Texte unter tests/fixtures, kein OMG-Text (EPL) im Repo. Der OMG-Lauf `import-sysml omg/SimpleVehicleModel.sysml` in sysml-fundus läuft nur als Smoke-Test, mit Zahlen im Bericht. | Koordinator CR-SM-471, 2026-12-04. |
 | Wer darf den Modus setzen? | Nur die Import-Verben; `graph_mutate` und jeder andere Schreibweg nicht. | Kein zweiter Weg am Gate (FAQ zweiter-weg-verboten). |
 
 ---
