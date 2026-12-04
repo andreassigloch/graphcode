@@ -5,13 +5,13 @@
 
 ---
 
-**Herkunft:** Spike CR-SM-482 (sigloch-modules), Teilfrage 3: Fragenkatalog No-Go (3 von 5 im Blindtest).
+**Herkunft:** Spike CR-SM-482 (sigloch-modules, privat; Einzelheiten dort), Teilfrage 3: Fragenkatalog No-Go (3 von 5 im Blindtest).
 **Abhängig von:** Spike CR-SM-486 (wo im Ablauf die Automaten entstehen). Erst danach schneiden.
 
 ## Befund aus dem Blindtest
 
 - Die Abgrenzungsfrage trennt zuverlässig (9 richtige Ablehnungen als berechneter Status).
-- Verfehlt: gehaltener Zustand im Client ohne Enum (moneyflow `src/frontend/store/auth.ts`: `loading`, `user`, `error`).
+- Verfehlt: gehaltener Zustand im Client ohne Enum (Zustand verteilt auf mehrere Felder eines Frontend-Speichers).
 - Rauschen: Q1 trifft jedes Enum ohne Übergang; Q4 (Konfiguration) fast immer einmal geladen.
 - Lücke: Verbindungszustände (WebSocket, MQTT) und Modulzustände im Mesh fragt kein Punkt ab.
 
@@ -20,8 +20,8 @@
 1. Katalog neu schneiden; Ort im Ablauf nach CR-SM-486.
 2. Form von REQ und TEST je Automat in `se:author-req`: eine REQ „ändert den Modus nur entlang der Tabelle“, ein TEST mit
    je einem Fall je Zeile und je einem negativen Fall je `ignored`-Paar. Grund: Den schwersten Fehler im Spike
-   (moneyflow, gemergter CR wieder validierbar) findet keine Regel, nur ein negativer Test.
-3. Erneuter Blindtest mit berichtigter Positivkontrolle (4 Automaten; der moneyflow-Health-Status ist berechnet).
+   (ein Übergang aus einem Endzustand, den niemand verboten hatte) findet keine Regel, nur ein negativer Test.
+3. Erneuter Blindtest mit berichtigter Positivkontrolle (4 Automaten; ein Betriebszustand der Erwartung ist je Anfrage berechnet, also kein Automat).
 
 ---
 
