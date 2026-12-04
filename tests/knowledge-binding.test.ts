@@ -44,7 +44,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
   const config = (extra: Record<string, unknown>): void =>
     writeFileSync(
       join(repo, CONFIG),
-      `// Config\n${JSON.stringify({ metricPolicy: DEFAULT_METRIC_POLICY, focusThreshold: 0.8, ...extra }, null, 2)}\n`,
+      `// Config\n${JSON.stringify({ metricPolicy: DEFAULT_METRIC_POLICY, focusThreshold: 0.8, frameTextLanguage: 'de', ...extra }, null, 2)}\n`,
     );
   const mitSchluessel = (pfad: string): void => config({ knowledgeFile: pfad });
 

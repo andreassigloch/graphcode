@@ -34,7 +34,8 @@ function alteConfig(): { root: string; text: string } {
     '    // MT-01 still: gesetzt, nicht gemessen',
     ...Object.entries(policy).map(([k, v]) => `    "${k}": ${JSON.stringify(v)},`),
     '  },',
-    '  "focusThreshold": 0.8',
+    '  "focusThreshold": 0.8,',
+    '  "frameTextLanguage": "de"',
     '}',
     '',
   ].join('\n');
@@ -81,10 +82,10 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
     const root = mkdtempSync(join(tmpdir(), 'graphcode-nachziehen-'));
     roots.push(root);
     const pfad = join(root, CONFIG_FILENAME);
-    writeFileSync(pfad, '{ "knowledgeFile": "~/w.md" }');
+    writeFileSync(pfad, '{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de" }');
     expect(policyNachziehen(root, { dry: true })).toEqual([]);
     expect(policyNachziehen(root)).toEqual([]);
-    expect(readFileSync(pfad, 'utf8')).toBe('{ "knowledgeFile": "~/w.md" }');
+    expect(readFileSync(pfad, 'utf8')).toBe('{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de" }');
   });
 
   it('ohne Config gibt es nichts nachzuziehen', () => {

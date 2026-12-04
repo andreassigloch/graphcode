@@ -43,6 +43,10 @@ export const CONFIG_FILENAME = 'graphcode.config.jsonc';
  */
 export const DEFAULT_FOCUS_THRESHOLD = 0.8;
 
+/** Sprache der Rahmentexte generierter Dokumente (CR-GC-1081, Teil 1: CR-GC-1093). */
+export const FrameTextLanguageSchema = z.enum(['de', 'en']);
+export type FrameTextLanguage = z.infer<typeof FrameTextLanguageSchema>;
+
 export const GraphcodeConfigSchema = z.object({
   /** Urteilsschwellen der Architektur-Metriken (contracts). `null` = messen, nicht urteilen. Fehlt das Feld: Startwert (CR-GC-937). */
   metricPolicy: MetricPolicySchema.optional(),
@@ -50,12 +54,15 @@ export const GraphcodeConfigSchema = z.object({
   focusThreshold: z.number().min(0).max(1).optional(),
   /** Pfad einer Wissensdatei, die `init`/`upgrade` in den Kontext des Agenten einbinden (CR-GC-935). `~` erlaubt. */
   knowledgeFile: z.string().min(1).optional(),
+  /** Sprache der Rahmentexte. Optional bis CR-GC-1081; fehlt das Feld oder die Datei: `de` (CR-GC-1093). */
+  frameTextLanguage: FrameTextLanguageSchema.optional(),
 });
 
-/** Die geltende Config: `metricPolicy` und `focusThreshold` sind aufgelöst, nie leer. */
+/** Die geltende Config: `metricPolicy`, `focusThreshold` und `frameTextLanguage` sind aufgelöst, nie leer. */
 export type GraphcodeConfig = z.infer<typeof GraphcodeConfigSchema> & {
   metricPolicy: MetricPolicy;
   focusThreshold: number;
+  frameTextLanguage: FrameTextLanguage;
 };
 
 /** Woher die geltenden Werte stammen — geht mit den Kennzahlen an den Konsumenten. */
@@ -73,6 +80,7 @@ export interface LoadedConfig {
 export const DEFAULT_CONFIG: GraphcodeConfig = {
   metricPolicy: DEFAULT_METRIC_POLICY,
   focusThreshold: DEFAULT_FOCUS_THRESHOLD,
+  frameTextLanguage: 'de',
 };
 
 /**
@@ -127,7 +135,7 @@ export class ConfigError extends Error {
 
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
- * Fehlt in der Datei `metricPolicy` oder `focusThreshold`, gilt dafür der Wert aus `DEFAULT_CONFIG`;
+ * Fehlt in der Datei `metricPolicy`, `focusThreshold` oder `frameTextLanguage`, gilt dafür der Wert aus `DEFAULT_CONFIG`;
  * `source` ist dann `'default'`, wenn `metricPolicy` fehlt (CR-GC-937).
  * Ist sie da und kaputt → `ConfigError` (kein Fallback).
  */
@@ -160,12 +168,13 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
   }
 
   // CR-GC-937: ein fehlendes Feld nimmt den Wert aus DEFAULT_CONFIG; die Herkunft folgt der Policy.
-  const { metricPolicy, focusThreshold, ...rest } = result.data;
+  const { metricPolicy, focusThreshold, frameTextLanguage, ...rest } = result.data;
   return {
     config: {
       ...rest,
       metricPolicy: metricPolicy ?? DEFAULT_CONFIG.metricPolicy,
       focusThreshold: focusThreshold ?? DEFAULT_CONFIG.focusThreshold,
+      frameTextLanguage: frameTextLanguage ?? DEFAULT_CONFIG.frameTextLanguage,
     },
     source: metricPolicy === undefined ? 'default' : 'config',
     path,

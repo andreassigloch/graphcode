@@ -26,6 +26,9 @@
   // Fehlt die Datei auf einem Rechner, meldet der Hook das in einem Satz.
   "knowledgeFile": "~/Developer/dev/aise-bok/docs/knowledge/faq/INDEX.md",
 
+  // Sprache der Rahmentexte generierter Dokumente (CR-GC-1093, CR-GC-1081).
+  "frameTextLanguage": "de",
+
   "metricPolicy": {
     // MT-01 (Instabilitaet, fanOut / (fanIn + fanOut)) ist unvalidiert: die 0.7 ist
     // gesetzt, nicht gemessen (CR-SM-223, "Validation ... is deferred"). null heisst

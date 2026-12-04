@@ -322,7 +322,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     writeRepoInstall('0.17.0');
     const { needNameTerms: _weg, ...alt } = DEFAULT_METRIC_POLICY;
     const pfad = join(repo, CONFIG_FILENAME);
-    writeFileSync(pfad, JSON.stringify({ metricPolicy: alt, focusThreshold: 0.8 }));
+    writeFileSync(pfad, JSON.stringify({ metricPolicy: alt, focusThreshold: 0.8, frameTextLanguage: 'de' }));
     const vorher = readFileSync(pfad, 'utf8');
     const report = await executeUpgrade(
       { repoRoot: repo, check: true },
