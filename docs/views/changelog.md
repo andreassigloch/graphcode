@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 695 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 697 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 695 CR · 676 done · 1 open.
+Total: 697 CR · 679 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -303,7 +303,7 @@ Total: 695 CR · 676 done · 1 open.
 | `CR-GC-1078` | done | Sichten bekommen keine Repo-Konfiguration: fmea.md nimmt die Schwelle aus DEFAULT_METRIC_POLICY |
 | `CR-GC-1079` | done | scaffold.ts (649 Zeilen, +144 seit Sept.) entlang FUNC-harness-cli und FUNC-sync-skills schneiden |
 | `CR-GC-1080` | done | se-bau Version 9: sechs Anweisungen aus Ponytail gegen Überbauen übernehmen, A/B gegen Version 8 messen |
-| `CR-GC-1081` | n/a | Deutsche Sätze in generierten Dokumenten eines englischen Modells |
+| `CR-GC-1081` | done | Deutsche Sätze in generierten Dokumenten eines englischen Modells |
 | `CR-GC-1082` | done | Kein Zwang zur Rueckmeldung: ein Commit ohne Prueflauf meldet keine Aenderung an graph_test_ingest |
 | `CR-GC-1083` | done | Skills: Einheit als SI mit ISQ-Größenart statt UCUM |
 | `CR-GC-1084` | done | Verben render sysml und import-sysml |
@@ -315,6 +315,8 @@ Total: 695 CR · 676 done · 1 open.
 | `CR-GC-1090` | done | Lieferant CodeFacts.modeMachines: Modus-Automaten aus dem Vertrag lesen (MA-01..MA-04 wirksam machen) |
 | `CR-GC-1091` | done | graph_get_node am SCHEMA liefert den Modus-Automaten (Modi, Tabelle, MA-Befunde); modeCoverage nennt die gepruefte SCHEMA-Menge |
 | `CR-GC-1092` | done | mcp.context.test: Diskriminator MS-1 haelt nicht mehr, seit impactSlice MS- und CR-Knoten auslaesst (Folge CR-SM-473) |
+| `CR-GC-1093` | done | frameTextLanguage in der Config, Fixtures nachziehen (Teil 1 von CR-GC-1081) |
+| `CR-GC-1094` | done | Sichten bekommen die Repo-Config (Teil 2a von CR-GC-1081) |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |

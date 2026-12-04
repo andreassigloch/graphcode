@@ -668,7 +668,8 @@
       "id": "CR-GC-1081",
       "type": "CR",
       "name": "Deutsche Sätze in generierten Dokumenten eines englischen Modells",
-      "description": "docs/cr/open/CR-GC-1081-deutsche-sa-tze-in-generierten-dokumente.md"
+      "description": "docs/cr/done/CR-GC-1081-deutsche-sa-tze-in-generierten-dokumente.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1082",
@@ -752,6 +753,20 @@
       "type": "CR",
       "name": "mcp.context.test: Diskriminator MS-1 haelt nicht mehr, seit impactSlice MS- und CR-Knoten auslaesst (Folge CR-SM-473)",
       "description": "docs/cr/done/CR-GC-1092-mcp-context-test-diskriminator-ms-1-hael.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1093",
+      "type": "CR",
+      "name": "frameTextLanguage in der Config, Fixtures nachziehen (Teil 1 von CR-GC-1081)",
+      "description": "docs/cr/done/CR-GC-1093-frametextlanguage-in-der-config-fixtures.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1094",
+      "type": "CR",
+      "name": "Sichten bekommen die Repo-Config (Teil 2a von CR-GC-1081)",
+      "description": "docs/cr/done/CR-GC-1094-sichten-bekommen-die-repo-config-teil-2a.md",
       "status": "done"
     },
     {
@@ -43784,5 +43799,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1828
+  "graphVersion": 1831
 }
