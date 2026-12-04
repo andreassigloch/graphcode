@@ -1,6 +1,7 @@
 # CR-GC-1095: graphcode upgrade traegt frameTextLanguage nach
 
-**Erstellt:** 2026-12-04
+**Erstellt:** 2026-12-04 · **Status:** offen · **Autor:** andreas@siglochconsulting
+**Item:** bok/items/ITEM-2026-1899.json (Lane: code)
 
 ---
 
