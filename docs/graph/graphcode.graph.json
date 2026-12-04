@@ -729,6 +729,12 @@
       "commitRef": "922af9c"
     },
     {
+      "id": "CR-GC-1090",
+      "type": "CR",
+      "name": "Lieferant CodeFacts.modeMachines: Modus-Automaten aus dem Vertrag lesen (MA-01..MA-04 wirksam machen)",
+      "description": "docs/cr/open/CR-GC-1090-lieferant-codefacts-modemachines-modus-a.md"
+    },
+    {
       "id": "CR-GC-110",
       "type": "CR",
       "name": "views.ts → graph-api-core; BQ-Fork retiren",
@@ -43726,5 +43732,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1813
+  "graphVersion": 1814
 }
