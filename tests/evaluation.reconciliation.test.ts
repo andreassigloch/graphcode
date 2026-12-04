@@ -132,7 +132,8 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
     // Konkatenation traegt hier nicht mehr — die Eintraege sortieren sich alphabetisch ein.
     const dazu = degraded.skipped.filter((x) => !full.skipped.includes(x));
     const weg = full.skipped.filter((x) => !degraded.skipped.includes(x));
-    expect(dazu).toEqual(getRuleDefsForProfile('conformance').map((r) => `rule:${r.id}`));
+    // CR-GC-1089: das Profil ist nicht sortiert (MA-01..04 stehen hinter RC-13), `skipped` schon.
+    expect(dazu).toEqual(getRuleDefsForProfile('conformance').map((r) => `rule:${r.id}`).sort());
     expect(weg).toEqual([]);
     expect(degraded.findings.every((f) => f.source === 'rules')).toBe(true);
     expect(degraded.findings.length).toBeLessThan(full.findings.length);

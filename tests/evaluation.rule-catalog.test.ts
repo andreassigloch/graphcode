@@ -55,9 +55,10 @@ import type { HarnessConfig } from '@sigloch/contracts/harness';
  * CR-SM-344: RC-10 (MOD ohne path und ohne gebundene FUNC ist unaufloesbar) ebenso — Signatur `(graph, CodeFacts)`.
  * CR-SM-405/415: RC-11 (Code-Datei ohne Modul), RC-12/RC-13 (Fluss gegen Aufruf) ebenso (CR-GC-850).
  * CR-SM-430/433: BQ-03 (Singular) kommt dazu, BQ-06 entfaellt (CR-GC-915).
+ * CR-SM-483: MA-01..MA-04 (Modus-Automat) ebenso — Signatur `(graph, CodeFacts)`, Profil `conformance` (CR-GC-1089).
  */
 const NOT_IN_GATE = [
-  'BQ-01', 'BQ-02', 'BQ-03', 'BQ-04', 'BQ-07', 'ND-01', 'ND-02',
+  'BQ-01', 'BQ-02', 'BQ-03', 'BQ-04', 'BQ-07', 'MA-01', 'MA-02', 'MA-03', 'MA-04', 'ND-01', 'ND-02',
   'RC-01', 'RC-02', 'RC-03', 'RC-04', 'RC-05', 'RC-06', 'RC-07', 'RC-08', 'RC-09', 'RC-10',
   'RC-11', 'RC-12', 'RC-13',
 ];
@@ -75,7 +76,7 @@ const NOT_IN_GATE = [
  * fährt. Was passiert, wenn die Wurzel FEHLT, prüft der Test weiter unten.
  */
 const SKIPPED_RULES = NOT_IN_GATE.filter(
-  (id) => !LOCALLY_EVALUATED_RULE_IDS.includes(id) && !id.startsWith('RC-'),
+  (id) => !LOCALLY_EVALUATED_RULE_IDS.includes(id) && !ALL_RULE_DEFS.some((r) => r.id === id && r.profile === 'conformance'),
 );
 
 /**
@@ -211,7 +212,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
     });
     // CR-GC-489: die ausgefallene Konformanz nennt ihre Regeln beim NAMEN statt sich hinter
     // dem groben Token `'conformance'` zu verstecken — RC-01/02/03 sind `error`.
-    expect(degraded.skipped).toEqual(CONFORMANCE_RULES.map((id) => `${SKIPPED_RULE_PREFIX}${id}`));
+    expect(degraded.skipped).toEqual(CONFORMANCE_RULES.map((id) => `${SKIPPED_RULE_PREFIX}${id}`).sort());
   });
 
   it('alle drei Lese-Flächen weisen dieselbe Auslassung aus', async () => {

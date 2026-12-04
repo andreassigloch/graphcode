@@ -17,6 +17,13 @@ Stufe; `tests/systemmodell-in-bildern.katalog.test.ts` ist deshalb rot (2 von 8 
 
 1. Seite: Regelkatalog 54.4.0, 85 Regeln, höchstens 15 Regeln je Stufe.
 2. `package.json`: Untergrenzen `@sigloch/contracts ^12.21.0` und `@sigloch/se-engine ^3.1.1`, Lockfile dazu.
+3. Drei Tests pinnten die Liste der Regeln, die das Gate nicht auswertet. MA-01 bis MA-04 sind Regeln des Profils
+   `conformance` (Signatur `(graph, CodeFacts)`, wie RC-01 bis RC-13) und stehen damit in dieser Liste. Die volle Suite
+   war nach dem Rollout rot (6 Tests in 3 Dateien), der Code wertet richtig aus:
+   - `tests/evaluation.rule-catalog.test.ts`: MA-01 bis MA-04 in `NOT_IN_GATE`; `SKIPPED_RULES` filtert nach Profil
+     statt nach Präfix `RC-`; der Vergleich mit dem Profil sortiert wie `skipped`.
+   - `tests/evaluation.reconciliation.test.ts`: der Vergleich mit dem Profil sortiert wie `skipped`.
+   - `tests/readiness-conformance-skip.test.ts`: filtert nach Profil statt nach Präfix `RC-`.
 
 Geprüft, ohne Änderung:
 - Gate: MA-01 bis MA-04 sind Warnungen. Warnungen blocken in keinem Modus (`blocktAmGate`, CR-GC-1088).
@@ -27,7 +34,8 @@ Geprüft, ohne Änderung:
 ## Akzeptanz
 
 - Katalog-Test erst rot (54.3.0 gegen 54.4.0, 81 gegen 85, 13 gegen 15), dann grün.
-- Spur des Commit-Hooks grün (VOLL, weil `package-lock.json` im Diff liegt).
+- Die drei Tests aus Punkt 3 erst rot (gegen contracts 12.21.0), dann grün.
+- Volle Suite grün. Der Commit-Hook sagt die Spur VOLL nur an und fährt sie nicht (CR-GC-399); der Lauf ist eigens zu fahren.
 
 ## Entscheidungen
 

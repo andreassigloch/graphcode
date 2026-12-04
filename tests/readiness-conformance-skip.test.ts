@@ -87,7 +87,8 @@ describe('CR-GC-489: das Ausfall-Signal der Konformanz ist regelfein', () => {
 
   it('die Liste ist ABGELEITET: sie deckt genau das conformance-Profil, keine gepinnte Menge', () => {
     const skipped = evaluateAll(harness).skipped;
-    const rcInSkipped = skipped.filter((s) => s.startsWith(`${SKIPPED_RULE_PREFIX}RC-`)).sort();
+    // CR-GC-1089: das Profil traegt seit CR-SM-483 auch MA-01..04 — gefiltert wird nach Profil, nicht nach Praefix.
+    const rcInSkipped = skipped.filter((s) => RC_IDS.some((id) => s === `${SKIPPED_RULE_PREFIX}${id}`)).sort();
     expect(rcInSkipped).toEqual(RC_IDS.map((id) => `${SKIPPED_RULE_PREFIX}${id}`).sort());
   });
 
