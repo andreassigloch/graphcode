@@ -133,4 +133,14 @@ else
     echo "[pre-commit]   -> npm run verify:model   (gemessene Menge, CR-GC-1034)" >&2
   fi
 fi
+
+# (4) CR-GC-1082 — die Testergebnisse der TEST, deren Code dieser Commit aendert, zuruecknehmen
+#     (`graph_test_ingest`, Variante withdraw; kein Testlauf). Das Skript blockiert nie: ohne Host oder Build meldet es
+#     auf stderr und der Commit laeuft (FAQ hook-blockiert-nicht). Es steht hinter allen Pruefungen, die brechen koennen.
+gc_root=$(cd "$(dirname "$0")/../.." && pwd)
+if [ -f "$gc_root/dist/projections/test-selection-audit.js" ]; then
+  node "$gc_root/scripts/commit-ruecknahme.mjs" || echo "[pre-commit] Ruecknahme nicht gelaufen — Commit laeuft." >&2
+else
+  echo "[pre-commit] Ruecknahme uebersprungen: $gc_root/dist fehlt (npm run build)." >&2
+fi
 exit 0

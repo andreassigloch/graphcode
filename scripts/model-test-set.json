@@ -1717,6 +1717,19 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/commit-ruecknahme.test.ts": {
+      "hash": "e0dfeae0a5c2574e",
+      "liest": [],
+      "laedt": [
+        "scripts/commit-pruefung.mjs",
+        "scripts/commit-ruecknahme.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/config-nachziehen.test.ts": {
       "hash": "23e5b76aa6f4d1db",
       "liest": [],
