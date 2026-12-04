@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import type { Graph } from '@sigloch/graph-api-core';
 import { crGroups } from '../src/loop/se-plan.js';
 import { renderImplPlan } from '../src/projections/graphcode.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 
 const n = (uid: string, type: string, attributes: Record<string, unknown> = {}) => ({
   uid, type, name: uid, description: '', attributes,
@@ -72,7 +73,7 @@ describe('TEST-se-plan-groups (CR-GC-896)', () => {
   });
 
   it('implplan zeigt die Gruppe je CR', () => {
-    const text = renderImplPlan(plan() as Graph, 'x');
+    const text = renderImplPlan(plan() as Graph, 'x', DEFAULT_CONFIG);
     expect(text).toContain('| CR | status | Gruppe | name |');
     expect(text).toContain('| `CR-3` | open | 2 |');
     expect(text).toContain('| `CR-5` | open | 1 |');

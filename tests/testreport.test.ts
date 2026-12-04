@@ -25,6 +25,7 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
 import { parseVitestJson, verificationReport } from '../src/projections/verification-report.js';
 import { renderTestMatrix } from '../src/projections/incose.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
 function makeHarness(repoRoot: string): GraphCodeHarness {
@@ -233,7 +234,7 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
 
   it('VCRM: ein REQ mit verify-Kante, aber ohne Lauf, traegt kein bestanden-Haekchen', async () => {
     await tools.graph_test_ingest.handler({ ingest: { art: 'report', report: VITEST_JSON }, consumerId: 'runner' });
-    const md = renderTestMatrix(harness.getGraph(), 'testreport');
+    const md = renderTestMatrix(harness.getGraph(), 'testreport', DEFAULT_CONFIG);
 
     // Zwei Spalten, zwei Aussagen — vorher stand hier EIN Haekchen fuer beides.
     expect(md).toContain('| REQ | verify-Kante | Lauf-Ergebnis | verifying TEST(s) |');

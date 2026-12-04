@@ -15,6 +15,7 @@
  */
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { generatedHeader, cell } from './exporter.js';
+import type { GraphcodeConfig } from '../kernel/config.js';
 import { nodesOfType, nodeIndex, adjacency, reqKinds, reqRole, testLevel, status, ref, refList } from './helpers.js';
 
 // ---------------------------------------------------------------------------
@@ -146,7 +147,7 @@ function ioTopoOrder(
   return [...members].sort((a, b) => order.get(a.uid)! - order.get(b.uid)!);
 }
 
-export function renderSrs(graph: Graph, name: string): string {
+export function renderSrs(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const idx = nodeIndex(graph);
   const reqs = nodesOfType(graph, 'REQ');
   const verify = adjacency(graph, 'verify'); // TEST → REQ

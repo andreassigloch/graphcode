@@ -15925,14 +15925,15 @@
       ]
     },
     "tests/se-plan.groups.test.ts": {
-      "hash": "98064605a0b8c366",
+      "hash": "a7a7734654d0537b",
       "liest": [],
       "laedt": [
         ".claude/commands/se-conops.md",
         ".claude/commands/se-plan.md",
-        ".env",
         "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
         "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
         "src/projections/exporter.ts",
@@ -20994,10 +20995,9 @@
       ]
     },
     "tests/testreport.test.ts": {
-      "hash": "d89b25819120f627",
+      "hash": "a1969dd3c07bfc7e",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -21012,6 +21012,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-import.ts",
@@ -21028,6 +21029,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
@@ -21062,6 +21064,7 @@
         "src/projections/incose.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
@@ -25678,14 +25681,15 @@
       ]
     },
     "tests/views.auditor.test.ts": {
-      "hash": "2fe7befe15fb662a",
+      "hash": "1c59897226b4bd61",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
         "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
         "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
         "src/projections/exporter.ts",

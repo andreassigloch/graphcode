@@ -25,7 +25,7 @@ import { crGroups } from '../loop/se-plan.js';
 // 13. Change Log (RENDER · CR rollup by milestone + status). Specimen #13.
 // ---------------------------------------------------------------------------
 
-export function renderChangelog(graph: Graph, name: string): string {
+export function renderChangelog(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const crs = nodesOfType(graph, 'CR');
   const relation = adjacency(graph, 'relation'); // CR → MS : fwd[cr] = MSs
   const lines: string[] = [
@@ -292,7 +292,7 @@ export function operationalReqs(graph: Graph): GraphNode[] {
   );
 }
 
-export function renderConOps(graph: Graph, name: string): string {
+export function renderConOps(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const idx = nodeIndex(graph);
   const actors = nodesOfType(graph, 'ACTOR');
   const ucs = nodesOfType(graph, 'UC');
@@ -479,7 +479,7 @@ export function renderConOps(graph: Graph, name: string): string {
 //     leaf→root by milestone with the test-level mapping mirroring the pyramid.
 // ---------------------------------------------------------------------------
 
-export function renderImplPlan(graph: Graph, name: string): string {
+export function renderImplPlan(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const milestones = topoOrderMilestones(graph, nodesOfType(graph, 'MS'));
   // CR-GC-308: `MS -compose-> CR` gibt es im Meta-Modell nicht — der Zweig ist raus.
   const relation = adjacency(graph, 'relation'); // CR → MS : rev[ms] = CRs

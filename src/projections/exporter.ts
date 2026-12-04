@@ -160,7 +160,7 @@ function nodesOfTypes(graph: Graph, types: string[]): GraphNode[] {
 }
 
 /** Module / function / system structure with allocate edges (the `architecture` view). */
-function renderArchitecture(graph: Graph, name: string): string {
+function renderArchitecture(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const header = generatedHeader(
     name,
     'Architektur',
@@ -200,7 +200,7 @@ function renderArchitecture(graph: Graph, name: string): string {
 }
 
 /** Traceability references (the `references` view): every trace, sorted. */
-function renderReferences(graph: Graph, name: string): string {
+function renderReferences(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const header = generatedHeader(
     name,
     'Traceability-References',
@@ -233,31 +233,31 @@ export function exportMarkdown(graph: Graph, view: MarkdownView, config: Graphco
 function renderView(graph: Graph, v: MarkdownView, name: string, config: GraphcodeConfig): string {
   switch (v) {
     case 'architecture':
-      return renderArchitecture(graph, name);
+      return renderArchitecture(graph, name, config);
     case 'references':
-      return renderReferences(graph, name);
+      return renderReferences(graph, name, config);
     case 'srs':
-      return renderSrs(graph, name);
+      return renderSrs(graph, name, config);
     case 'nfr':
-      return renderNfr(graph, name);
+      return renderNfr(graph, name, config);
     case 'rtm':
-      return renderRtm(graph, name);
+      return renderRtm(graph, name, config);
     case 'icd':
-      return renderIcd(graph, name);
+      return renderIcd(graph, name, config);
     case 'testconcept':
-      return renderTestConcept(graph, name);
+      return renderTestConcept(graph, name, config);
     case 'testmatrix':
-      return renderTestMatrix(graph, name);
+      return renderTestMatrix(graph, name, config);
     case 'intplan':
-      return renderIntPlan(graph, name);
+      return renderIntPlan(graph, name, config);
     case 'changelog':
-      return renderChangelog(graph, name);
+      return renderChangelog(graph, name, config);
     case 'fmea':
       return renderFmea(graph, name, config);
     case 'conops':
-      return renderConOps(graph, name);
+      return renderConOps(graph, name, config);
     case 'implplan':
-      return renderImplPlan(graph, name);
+      return renderImplPlan(graph, name, config);
   }
 }
 

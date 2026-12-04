@@ -19,6 +19,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import { renderRtm, renderTestMatrix } from '../src/projections/incose.js';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 
 function node(uid: string, type: string, attributes: Record<string, unknown> = {}): GraphNode {
   return { uid, type, name: uid, description: `${uid} beschreibt etwas.`, attributes };
@@ -85,7 +86,7 @@ function shuffled(g: Graph): Graph {
 }
 
 describe('TEST-views-auditor (CR-GC-317): RTM layers', () => {
-  const md = renderRtm(fixture(), 'x');
+  const md = renderRtm(fixture(), 'x', DEFAULT_CONFIG);
 
   const section = (heading: string): string => {
     const start = md.indexOf(`### ${heading}`);
@@ -134,7 +135,7 @@ describe('TEST-views-auditor (CR-GC-317): RTM layers', () => {
     const g = fixture();
     g.nodes.push(node('REQ-c1', 'REQ'), node('REQ-c2', 'REQ'));
     g.edges.push(edge('REQ-c1', 'compose', 'REQ-c2'), edge('REQ-c2', 'compose', 'REQ-c1'));
-    expect(() => renderRtm(g, 'x')).not.toThrow();
+    expect(() => renderRtm(g, 'x', DEFAULT_CONFIG)).not.toThrow();
   });
 
   it('lists a multi-assigned REQ under EVERY layer that reaches it — no invented winner', () => {
@@ -163,7 +164,7 @@ describe('TEST-views-auditor (CR-GC-318): the committed SSOT', () => {
       nodes: raw.elements.map((e) => node(e.id as string, e.type as string)),
       edges: raw.traces.map((t) => edge(t.source, t.type, t.target)),
     };
-    const md = renderRtm(graph, 'graphcode');
+    const md = renderRtm(graph, 'graphcode', DEFAULT_CONFIG);
     const heading = md.split('\n').find((l) => l.startsWith('### ohne Anker'));
     const count = heading ? Number(/— (\d+) REQ/.exec(heading)?.[1] ?? 0) : 0;
     expect(count).toBeLessThanOrEqual(1);
@@ -171,7 +172,7 @@ describe('TEST-views-auditor (CR-GC-318): the committed SSOT', () => {
 });
 
 describe('TEST-views-auditor (CR-GC-317): VCRM rolled-up integration coverage', () => {
-  const md = renderTestMatrix(fixture(), 'x');
+  const md = renderTestMatrix(fixture(), 'x', DEFAULT_CONFIG);
 
   it('rolls the four-hop chain up to one row per interface', () => {
     expect(md).toContain('## Integrationsabdeckung (rolled-up)');
@@ -198,7 +199,7 @@ describe('TEST-views-auditor (CR-GC-317): VCRM rolled-up integration coverage', 
     const g = fixture();
     // Drop the verifying test — the interface stays declared, the coverage goes away.
     g.edges = g.edges.filter((e) => e.sourceId !== 'TEST-int');
-    const bare = renderTestMatrix(g, 'x');
+    const bare = renderTestMatrix(g, 'x', DEFAULT_CONFIG);
     const row = bare.split('\n').find((l) => l.includes('`FUNC-a`') && l.includes('`FUNC-b`'))!;
     expect(row).toContain('⚠ keine Abdeckung');
     expect(bare).toMatch(/0\/1 deklarierte FUNC↔FUNC-Verbindungen/);
@@ -207,15 +208,15 @@ describe('TEST-views-auditor (CR-GC-317): VCRM rolled-up integration coverage', 
 
 describe('TEST-views-auditor (CR-GC-317): determinism', () => {
   it('renders byte-identically twice', () => {
-    expect(renderRtm(fixture(), 'x')).toBe(renderRtm(fixture(), 'x'));
-    expect(renderTestMatrix(fixture(), 'x')).toBe(renderTestMatrix(fixture(), 'x'));
+    expect(renderRtm(fixture(), 'x', DEFAULT_CONFIG)).toBe(renderRtm(fixture(), 'x', DEFAULT_CONFIG));
+    expect(renderTestMatrix(fixture(), 'x', DEFAULT_CONFIG)).toBe(renderTestMatrix(fixture(), 'x', DEFAULT_CONFIG));
   });
 
   it('is independent of input order — a permuted graph renders the same bytes', () => {
     // The claim "deterministic view" is worth nothing if it only holds for one input
     // order: the graph arrives from Kuzu, from JSON and from the gate's in-memory array,
     // and those do not agree on order.
-    expect(renderRtm(shuffled(fixture()), 'x')).toBe(renderRtm(fixture(), 'x'));
-    expect(renderTestMatrix(shuffled(fixture()), 'x')).toBe(renderTestMatrix(fixture(), 'x'));
+    expect(renderRtm(shuffled(fixture()), 'x', DEFAULT_CONFIG)).toBe(renderRtm(fixture(), 'x', DEFAULT_CONFIG));
+    expect(renderTestMatrix(shuffled(fixture()), 'x', DEFAULT_CONFIG)).toBe(renderTestMatrix(fixture(), 'x', DEFAULT_CONFIG));
   });
 });

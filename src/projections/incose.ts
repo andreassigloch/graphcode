@@ -17,6 +17,7 @@
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { ALL_RULE_DEFS, isDue } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../kernel/conformance.js';
+import type { GraphcodeConfig } from '../kernel/config.js';
 import { generatedHeader, cell } from './exporter.js';
 // CR-GC-327: DIESELBE Lesart von "was ist das Ergebnis dieses TEST" wie der
 // Prüfreport — inklusive `not-run` statt Leerstring. Kein zweiter Begriff.
@@ -27,7 +28,7 @@ import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, lev
 // 3. NFR Register (RENDER · REQ kind=non-functional). Specimen #3.
 // ---------------------------------------------------------------------------
 
-export function renderNfr(graph: Graph, name: string): string {
+export function renderNfr(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const verify = adjacency(graph, 'verify');
   const nfrs = nodesOfType(graph, 'REQ').filter((r) => reqKinds(r).includes('non-functional'));
   const lines: string[] = [
@@ -66,7 +67,7 @@ function schemaBinding(s: GraphNode, r26Applies: boolean): string {
   return r26Applies ? '⚠ kein realRef (R-26)' : 'noch nicht gebunden (Entwurf)';
 }
 
-export function renderIcd(graph: Graph, name: string): string {
+export function renderIcd(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const schemas = nodesOfType(graph, 'SCHEMA');
   const flows = nodesOfType(graph, 'FLOW');
   const ioFwd = adjacency(graph, 'io'); // producer → FLOW
@@ -122,7 +123,7 @@ const REQ_LEVEL_LABEL: Record<ReqLevel, string> = {
 /** Top-down, the order an assessor reads them in. */
 const REQ_LEVEL_ORDER: ReqLevel[] = ['system', 'functional', 'integration', 'component'];
 
-export function renderRtm(graph: Graph, name: string): string {
+export function renderRtm(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const reqs = nodesOfType(graph, 'REQ');
   const idx = nodeIndex(graph);
   const verify = adjacency(graph, 'verify');
@@ -200,7 +201,7 @@ export function renderRtm(graph: Graph, name: string): string {
 //    pyramid to all-zero even with full REQ coverage.
 // ---------------------------------------------------------------------------
 
-export function renderTestConcept(graph: Graph, name: string): string {
+export function renderTestConcept(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const idx = nodeIndex(graph);
   const tests = nodesOfType(graph, 'TEST');
   const sysCount = nodesOfType(graph, 'SYS').length;
@@ -378,7 +379,7 @@ export function renderTestConcept(graph: Graph, name: string): string {
 //    the matrix semantics are preserved as the verifying-TEST set per REQ).
 // ---------------------------------------------------------------------------
 
-export function renderTestMatrix(graph: Graph, name: string): string {
+export function renderTestMatrix(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const reqs = nodesOfType(graph, 'REQ');
   const verify = adjacency(graph, 'verify');
   const lines: string[] = [
@@ -480,7 +481,7 @@ export function renderTestMatrix(graph: Graph, name: string): string {
 //    Topological MS order via the depends-on relation.
 // ---------------------------------------------------------------------------
 
-export function renderIntPlan(graph: Graph, name: string): string {
+export function renderIntPlan(graph: Graph, name: string, _config: GraphcodeConfig): string {
   const milestones = nodesOfType(graph, 'MS');
   const ordered = topoOrderMilestones(graph, milestones);
   const lines: string[] = [
