@@ -1,15 +1,15 @@
 {
-  "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty",
+  "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty",
   "zeilen": [
     {
       "id": "T-V4",
       "nr": "8",
       "kriterium": "Urteil `kongruent`, Bindungsquote 100 %, Grenzmenge 100 % modelliert",
-      "wert": "gedriftet, Bindung 123/124 (99 %), Grenzmenge FUNC 18/67, SCHEMA 17/59",
+      "wert": "gedriftet, Bindung 123/124 (99 %), Grenzmenge FUNC 18/67, SCHEMA 17/60",
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-V2",
@@ -19,17 +19,17 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
       "seit": "2026-11-15",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-H2",
       "nr": "—",
       "kriterium": "jede Regel steht in der Matrix, jede genannte ID existiert",
-      "wert": "unbekannt CL-01",
+      "wert": "fehlt MA-01, MA-02, MA-03, MA-04; unbekannt CL-01",
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
-      "seit": "2026-11-20",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "seit": "2026-12-04",
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-M4",
@@ -39,17 +39,17 @@
       "urteil": "bestanden",
       "datum": "2026-12-04",
       "seit": "2026-11-15",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-E8",
       "nr": "10",
       "kriterium": "Runde lesen → Status → Vorschlag → Anwenden < 200 ms (feste Eingabe)",
-      "wert": "Median 2659.4 ms bei 2000 Knoten",
+      "wert": "Median 2781.1 ms bei 2000 Knoten",
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-E1",
@@ -59,17 +59,17 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-03",
-      "stempel": "commit 4151a917"
+      "stempel": "commit add54f9a"
     },
     {
       "id": "T-E2",
       "nr": "—",
       "kriterium": "100 % der geänderten Knoten in W bei |W|/|G| ≤ 0,05 (jüngste 10 CR-Commits)",
-      "wert": "0/10 Jobs: CR-GC-1088: 2/303 in W, |W|/|G| 0.014; CR-GC-1083: 3/55 in W, |W|/|G| 0.01; CR-GC-1047: 2/7 in W, |W|/|G| 0.013; CR-GC-1047: 9/44 in W, |W|/|G| 0.005; CR-GC-1042: 2/2 in W, |W|/|G| 0.055; CR-GC-1045: 10/35 in W, |W|/|G| 0.016; CR-GC-1037: 1/288 in W, |W|/|G| 0.003; CR-GC-1037: 1/31 in W, |W|/|G| 0.003; CR-GC-1036: 0/288 in W, |W|/|G| 0.001; CR-GC-1036: 1/75 in W, |W|/|G| 0.001; Kalibrierung J1: 1/1 in W, |W|/|G| 0.846",
+      "wert": "1/10 Jobs: CR-GC-1090: 1/1 in W, |W|/|G| 0.008; CR-GC-1088: 2/303 in W, |W|/|G| 0.014; CR-GC-1083: 3/55 in W, |W|/|G| 0.01; CR-GC-1047: 2/7 in W, |W|/|G| 0.013; CR-GC-1047: 9/44 in W, |W|/|G| 0.005; CR-GC-1042: 2/2 in W, |W|/|G| 0.055; CR-GC-1045: 10/35 in W, |W|/|G| 0.016; CR-GC-1037: 1/288 in W, |W|/|G| 0.003; CR-GC-1037: 1/31 in W, |W|/|G| 0.003; CR-GC-1036: 0/288 in W, |W|/|G| 0.001; Kalibrierung J1: 1/1 in W, |W|/|G| 0.846",
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-O1",
@@ -79,47 +79,47 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "T-M3",
       "nr": "1, 2",
       "kriterium": "Fehler bleiben 0; eine erreichte Marke fällt nicht zurück; die Befunde je Stufe ohne Plan fallen oder sind abgenommen (hier geurteilt: Fehler und Marken)",
-      "wert": "24 Stände 8b539ab..4151a91; Fehler höchstens 0; Marken SRR PDR → SRR PDR; Befunde ohne Plan 94 → 95 (Anforderung 9→9, Funktion 15→15, Datenfluss 0→2, Modul 35→35, Schema 4→4, Test 8→8, Bindung 23→22); Plan 516 → 541",
+      "wert": "24 Stände ce15834..add54f9; Fehler höchstens 0; Marken SRR PDR → SRR PDR; Befunde ohne Plan 94 → 95 (Anforderung 9→9, Funktion 15→15, Datenfluss 0→2, Modul 35→35, Schema 4→4, Test 8→8, Bindung 23→22); Plan 519 → 538",
       "urteil": "bestanden",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G3",
       "nr": "3",
       "kriterium": "Steuerwert und Überschreitungen je Steuerregel (keine Schwelle)",
-      "wert": "Steuerwert 15.00 bei BW-02 FUNC-block-grounding; Überschreitungen: BW-02 14, CR-01 14, MT-02 1, R-04 7, RD-04 9 (Stand 4151a91)",
+      "wert": "Steuerwert 15.00 bei BW-02 FUNC-block-grounding; Überschreitungen: BW-02 14, CR-01 14, MT-02 1, R-04 7, RD-04 9 (Stand add54f9)",
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G4",
       "nr": "4",
       "kriterium": "Testergebnis je Anforderung (keine Schwelle)",
-      "wert": "281 von 319 Anforderungen bestanden, 0 rot, 29 nie gelaufen (Stand 4151a91)",
+      "wert": "281 von 319 Anforderungen bestanden, 0 rot, 29 nie gelaufen (Stand add54f9)",
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G5",
       "nr": "5",
       "kriterium": "Ketten bewertbar im eigenen Modell (keine Schwelle)",
-      "wert": "37 von 37 Ketten bewertbar (Stand 4151a91)",
+      "wert": "37 von 37 Ketten bewertbar (Stand add54f9)",
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-04",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G6",
@@ -129,7 +129,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-03",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G7",
@@ -139,7 +139,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-03",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     },
     {
       "id": "G9",
@@ -149,7 +149,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-04",
       "seit": "2026-12-03",
-      "stempel": "graph d3550c309f95 (1961/4779) · policy graphcode.config.jsonc · rules 54.3.0 · code 4151a917+dirty"
+      "stempel": "graph 5cf20ec1cf4f (1963/4780) · policy graphcode.config.jsonc · rules 54.4.0 · code add54f9a+dirty"
     }
   ]
 }
