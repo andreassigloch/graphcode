@@ -713,6 +713,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1089",
+      "type": "CR",
+      "name": "Nachzug contracts 12.21.0: Katalogseite auf Regeln 54.4.0",
+      "description": "docs/cr/open/CR-GC-1089-nachzug-contracts-12-21-0-katalogseite-a.md"
+    },
+    {
       "id": "CR-GC-109",
       "type": "CR",
       "name": "Live-Event + View-Contract → contracts",
@@ -43719,5 +43725,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1811
+  "graphVersion": 1812
 }
