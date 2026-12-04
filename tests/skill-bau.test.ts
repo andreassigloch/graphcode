@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 11$/m);
+    expect(text).toMatch(/^version: 12$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -165,5 +165,57 @@ describe('Headless im Koordinator (CR-GC-924, Entscheidung 2026-11-18, FAQ headl
   it('ohne Mensch wird die Frage eine Annahme ueber se:author-req, der Bericht nennt sie', () => {
     expect(text).toMatch(/Im Lauf ohne Mensch \(headless\) beantwortet niemand die Frage/);
     expect(text).toMatch(/se:author-req schreibt sie als Annahme/);
+  });
+});
+
+describe('CR-GC-1080: sechs Anweisungen gegen Ueberbauen', () => {
+  const bau = readFileSync(join(COMMANDS, 'se-bau.md'), 'utf8');
+  const umbau = readFileSync(join(COMMANDS, 'se-umbau.md'), 'utf8');
+  const punkt = (nr: number) => {
+    const zeilen = bau.split('## Umsetzer')[1].split('## Werteklassen')[0].split('\n');
+    const start = zeilen.findIndex((z) => z.startsWith(`${nr}. `));
+    let ende = start + 1;
+    while (ende < zeilen.length && !/^\d+\. |^#/.test(zeilen[ende])) ende++;
+    return zeilen.slice(start, ende).join('\n');
+  };
+  it('Versionen: se-umbau 6', () => {
+    expect(umbau).toMatch(/^version: 6$/m);
+  });
+  it('1 Leiter vor dem Schreiben, keine neue Abhaengigkeit fuer ein paar Zeilen', () => {
+    const p = punkt(4);
+    expect(p).toMatch(/Leiter/);
+    const i = [/Datenart/, /Standardbibliothek oder die Plattform/, /installierte Abhängigkeit/, /eigener Code/].map((m) => p.search(m));
+    expect(i.every((x) => x >= 0)).toBe(true);
+    expect([...i].sort((a, b) => a - b)).toEqual(i);
+    expect(p).toMatch(/keine neue Abhängigkeit/);
+  });
+  it('2 nichts Ungefragtes, Ausnahme PARAM aus der Anforderung', () => {
+    const p = punkt(1);
+    expect(p).toMatch(/nichts Ungefragtes/);
+    for (const w of ['Abstraktion', 'Wrapper', 'Option', 'Konfiguration', 'Code für später']) expect(p).toContain(w);
+    expect(p).toMatch(/Ausnahme: ein PARAM/);
+    expect(p).toMatch(/Werteklassen gelten weiter/);
+  });
+  it('3 Abschlussbericht: Annahmen, Nicht geprüft, Risiko, je mit keine', () => {
+    const p = punkt(8);
+    for (const w of ['„Annahmen:“', '„Nicht geprüft:“', '„Risiko:“', '„keine“']) expect(p).toContain(w);
+  });
+  it('4 Abkuerzung im Code: shortcut mit Grenze und Item-ID, ohne Item-ID keine', () => {
+    const p = punkt(5);
+    expect(p).toContain('`shortcut: <Grenze>, ITEM-…`');
+    expect(p).toMatch(/Ohne Item-ID[^.\n]*keine Abkürzung/);
+  });
+  it('5 Unit-Test-Ausloeser', () => {
+    const p = punkt(6);
+    for (const w of ['Verzweigung', 'Schleife', 'Parser', 'Geld', 'Sicherheitslogik']) expect(p).toContain(w);
+    expect(p).toMatch(/Triviales[^.\n]*ohne Test/);
+  });
+  it('6 se-umbau Bugfix: Aufrufer ueber graph_impact, Ursache einmal, verschobener Code behaelt Pruefung', () => {
+    const a = umbau.split(/^## Bugfix$/m)[1]?.split(/^## /m)[0] ?? '';
+    expect(a, 'Abschnitt Bugfix fehlt').not.toBe('');
+    expect(a).toMatch(/graph_impact/);
+    expect(a).toMatch(/alle Aufrufer/);
+    expect(a).toMatch(/Ursache einmal[^.\n]*gemeinsamen Code/);
+    expect(a).toMatch(/Fehlerbehandlung und[^.\n]*Validierung/);
   });
 });

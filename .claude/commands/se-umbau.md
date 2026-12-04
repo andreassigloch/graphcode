@@ -1,6 +1,6 @@
 ---
 name: se-umbau
-version: 5
+version: 6
 description: Bestehendes ändern, ersetzen, entfernen — graph_impact und graph_tests VOR dem Löschzug, Modell-Zug im selben CR. Bei „entfernen", „ersetzen", „refactoren", „keine parallelen Pfade". Neues anlegen: se:author-req.
 ---
 
@@ -84,6 +84,14 @@ unbenannte ist der Fehler.
 
 Einmal, vor dem Schließen. Nicht dreimal als Suchlauf.
 
+## Bugfix
+
+Ein Bugfix ändert Bestehendes und folgt denselben Schritten.
+
+- Rufe vor der Änderung `graph_impact` für jeden Knoten am Fehler. So kennst du alle Aufrufer.
+- Behebe die Ursache einmal, im gemeinsamen Code, nicht je Aufrufer.
+- Verschobener Code behält seine Fehlerbehandlung und seine Validierung.
+
 ---
 
 ## Die zwei Fallen, die dieser Umbau wirklich gestellt hat
@@ -116,3 +124,4 @@ ersten nie ähnlich; er ist kürzer, anders benannt und kann weniger. Gemeinsam 
 - [ ] Modell-Zug im selben CR, durchs Gate, RC-* sauber oder Abweichung benannt
 - [ ] die Flüsse jedes Knotens mit geänderten Aufrufen am Code geprüft
 - [ ] ausgeworfene Zeilen im CR beziffert
+- [ ] Bugfix: alle Aufrufer über `graph_impact` gelesen, Ursache einmal im gemeinsamen Code

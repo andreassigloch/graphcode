@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 11
+version: 12
 description: Bau eines CR in zwei Rollen — Koordinator (Hauptsitzung) startet je CR einen Agenten, schreibt das Modell allein und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -65,7 +65,9 @@ Die Hauptsitzung koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `sk
 Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nicht, du erfindest nichts.
 
 1. **Der Auftrag ist der Ausschnitt `graph_context` des Trägers.** Lies ihn, bevor du Code schreibst. Was
-   darin nicht steht, gehört nicht zum Auftrag.
+   darin nicht steht, gehört nicht zum Auftrag. Schreibe nichts Ungefragtes: keine Abstraktion, keinen Wrapper,
+   keine Option, keine Konfiguration, keinen Code für später. Ausnahme: ein PARAM, den die Anforderung nennt;
+   die Werteklassen gelten weiter.
 2. **Setze jeden Wert nach seiner Werteklasse an den richtigen Ort** (Tabelle unten):
    - Laufzeit-Parameter: im Einstellungsspeicher mit Verlauf.
    - Start-Konfiguration: Pflichtfeld ohne Vorgabewert; fehlt es beim Start, bricht der Start mit Pfad und Feld ab.
@@ -80,18 +82,27 @@ Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nich
    Vertragspakets 0.6.0 (Merkmal „extern" am Konto, Adresse des Partnerordners, Auftrag „Offene Freigaben");
    RC-04 und RC-09 melden das als Befund.
 4. **Prüfe vor jeder neuen Regel oder Datei, ob die Datenart schon eine Quelle hat.** Wenn ja, importiere sie.
+   Gehe vor dem Schreiben von Code diese Leiter von oben nach unten und nimm die erste Stufe, die passt:
+   - die Quelle der Datenart,
+   - die Standardbibliothek oder die Plattform,
+   - eine schon installierte Abhängigkeit,
+   - eigener Code.
+
+   Füge für ein paar Zeilen keine neue Abhängigkeit hinzu.
    Beispiel: Die Regeln für Entwürfe standen schon in siglochimmo; die Agenten nahmen Werte an, statt sie dort zu lesen.
 5. **Fehlt ein Wert, ein Feld, eine Rolle oder eine Quelle: stoppe und melde es.** Nimm nichts an. Die Meldung
    nennt, was fehlt, an welchem Träger, und wozu du es brauchst. Beispiel: „50 Dateien und 50 MB je Lauf"
    stand in keiner REQ. Die Meldung lautet „Obergrenze je Lauf fehlt im Träger", nicht 50 im Code.
+   Eine bewusste Abkürzung steht im Code als Kommentar `shortcut: <Grenze>, ITEM-…`. Ohne Item-ID baust du keine Abkürzung; melde stattdessen.
 6. **Sieh den Test zuerst rot** (se-test): Du hast die Assertion für den richtigen Grund fehlschlagen sehen,
    bevor du dem Grün traust. Löschen und Ersetzen folgt se-umbau: `graph_impact` und `graph_tests` vor
    dem Löschzug, der alte Pfad verschwindet.
+   Schreibe einen Unit-Test für neue Verzweigung, Schleife, Parser, Geld- oder Sicherheitslogik. Triviales bleibt ohne Test.
 7. **Schreibe nicht am Modell und rolle nicht aus.** Kein `graph_mutate`, kein `graph_export`, kein
    Ausrollen auf die Zielumgebung. Du implementierst, testest und committest im eigenen Arbeitsordner.
    Vor jedem Testlauf nennt `graph_tests({changeSet})` die Dateien, die du fährst.
-8. **Der Abschlussbericht nennt jede getroffene Annahme, auch „keine".** Der letzte Absatz heißt
-   „Annahmen:" und führt sie einzeln auf oder sagt „keine".
+8. **Der Abschlussbericht nennt jede getroffene Annahme, auch „keine".** Der Bericht schließt mit drei
+   Absätzen: „Annahmen:“, „Nicht geprüft:“ und „Risiko:“. Jeder führt seine Punkte einzeln auf oder sagt „keine“.
 
 ## Werteklassen
 
