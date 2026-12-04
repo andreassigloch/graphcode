@@ -694,6 +694,18 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1086",
+      "type": "CR",
+      "name": "Zustandsautomaten im SE-Ablauf: Fragenkatalog neu schneiden, REQ und TEST mit negativen Faellen (aus CR-SM-482)",
+      "description": "docs/cr/open/CR-GC-1086-zustandsautomaten-im-se-ablauf-fragenkat.md"
+    },
+    {
+      "id": "CR-GC-1087",
+      "type": "CR",
+      "name": "CR-GC-1076 E6: Adapter statt Zod im Wortlaut (aus CR-SM-482)",
+      "description": "docs/cr/open/CR-GC-1087-cr-gc-1076-e6-adapter-statt-zod-im-wortl.md"
+    },
+    {
       "id": "CR-GC-109",
       "type": "CR",
       "name": "Live-Event + View-Contract → contracts",
@@ -43603,5 +43615,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1801
+  "graphVersion": 1803
 }
