@@ -683,7 +683,8 @@
       "id": "CR-GC-1084",
       "type": "CR",
       "name": "Verben render sysml und import-sysml",
-      "description": "docs/cr/open/CR-GC-1084-verben-render-sysml-und-import-sysml.md"
+      "description": "docs/cr/done/CR-GC-1084-verben-render-sysml-und-import-sysml.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-109",
@@ -43595,5 +43596,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1798
+  "graphVersion": 1799
 }
