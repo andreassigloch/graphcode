@@ -14256,7 +14256,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-04T17:55:45.000Z"
         }
       ]
     },
@@ -14559,14 +14559,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T15:25:03.000Z"
+          "ranAt": "2026-12-04T17:55:45.000Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T15:25:03.000Z"
+          "ranAt": "2026-12-04T17:55:45.000Z"
         }
       ]
     },
@@ -17769,7 +17769,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-04T17:55:45.000Z"
         }
       ]
     },
@@ -20729,6 +20729,21 @@
     {
       "source": "CR-GC-1090",
       "target": "FUNC-check-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1091",
+      "target": "FUNC-check-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1091",
+      "target": "FUNC-read-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1091",
+      "target": "SCHEMA-get-node-answer",
       "type": "relation"
     },
     {

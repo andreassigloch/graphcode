@@ -5,7 +5,7 @@
  * eine kaputte Antwort fällt am Schema.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -18,7 +18,28 @@ import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
 const SPEC: MutateCommand[] = [
   { op: 'add-node', node: { uid: 'SYS-x', type: 'SYS', name: 'Lonely system', description: 'no compose yet', attributes: {} } },
+  {
+    op: 'add-node',
+    node: {
+      uid: 'SCHEMA-lamp-modus', type: 'SCHEMA', name: 'LampModus', description: 'Modi der Lampe',
+      attributes: { realRef: { file: 'src/lamp.ts', symbol: 'LampModus', lang: 'ts' } },
+    },
+  },
 ];
+
+/** CR-GC-1091: eine Lampe, der das Paar (An, defekt) fehlt — genau eine MA-01. */
+const LAMP_TS = `import { z } from 'zod';
+export const LampModus = z.enum(['Aus', 'An', 'Fehler']);
+export const LampTabelle = {
+  kind: 'ModeTable', mode: 'LampModus', start: 'Aus', safe: 'Fehler',
+  transitions: [
+    { from: 'Aus', event: 'ein', to: 'An' }, { from: 'An', event: 'aus', to: 'Aus' },
+    { from: 'Aus', event: 'defekt', to: 'Fehler' },
+  ],
+  ignored: [{ mode: 'Aus', event: 'aus' }, { mode: 'An', event: 'ein' },
+    { mode: 'Fehler', event: 'ein' }, { mode: 'Fehler', event: 'aus' }, { mode: 'Fehler', event: 'defekt' }],
+} as const;
+`;
 
 describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
   let repoRoot: string;
@@ -34,6 +55,8 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
+    mkdirSync(join(repoRoot, 'src'), { recursive: true });
+    writeFileSync(join(repoRoot, 'src/lamp.ts'), LAMP_TS);
     harness = new GraphCodeHarness(config, storage);
     await harness.initialize();
     await harness.mutate(SPEC);
@@ -70,6 +93,18 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
     const keiner = await tools.graph_get_node.handler({ uid: 'SYS-gibtesnicht' });
     expect(GraphGetNodeAnswerSchema.safeParse(keiner).success).toBe(true);
     expect((keiner as { node: unknown }).node).toBeNull();
+    expect(treffer).not.toHaveProperty('modeMachine');
+  });
+
+  it('graph_get_node am SCHEMA mit ModeTable: Automat und MA-Befunde (CR-GC-1091)', async () => {
+    const tools = bindToolsToHarness(harness);
+    const antwort = await tools.graph_get_node.handler({ uid: 'SCHEMA-lamp-modus' });
+    expect(GraphGetNodeAnswerSchema.safeParse(antwort).success).toBe(true);
+    const m = (antwort as { modeMachine: { modes: string[]; table: { start: string }; findings: { ruleId: string; message: string }[] } }).modeMachine;
+    expect(m.modes).toEqual(['Aus', 'An', 'Fehler']);
+    expect(m.table.start).toBe('Aus');
+    expect(m.findings.map((f) => f.ruleId)).toEqual(['MA-01']);
+    expect(m.findings[0].message).toContain('An has 1 event(s) without a decision: defekt');
   });
 
   it('graph_get_node: kaputte Antworten fallen am Schema', () => {

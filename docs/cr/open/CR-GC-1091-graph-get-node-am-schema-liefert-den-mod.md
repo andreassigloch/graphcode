@@ -33,8 +33,17 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie heißt die Liste der geprüften SCHEMA in `modeCoverage`? | `schemas: string[]` ersetzt `checked: number`; die Zahl ist ihre Länge | In `callCoverage` ist `checked` eine Zahl. Ein Wort trägt eine Bedeutung |
+| Woher kommen die MA-Befunde an `graph_get_node`? | Derselbe Lieferant und dieselben Katalogregeln (`CODE_CONFORMANCE_RULES`, mit `whenDue`) über genau dieses SCHEMA, beim Aufruf aus dem Code gelesen | Keine zweite Rechnung; ein Test vergleicht die Befunde mit der vollen Konformanz-Auswertung |
 
 ---
+
+## Umsetzung
+
+- `src/kernel/mode-machines.ts`: `modeMachineOf(graph, onto, repoRoot, uid)` liest nur die Datei des einen SCHEMA. `onto` ist derselbe Graph in Regelform, an ihm entscheidet `whenDue`, ob die Regeln fällig sind.
+- `src/surface/read.ts`: `GraphGetNodeAnswerSchema.modeMachine` (optional: `modes`, `table` als `ModeTableSchema`, `findings`). Der Handler setzt es nur an einem SCHEMA mit lesbarem Automaten.
+- Tests: `tests/mode-machines.test.ts` (4 neue Fälle, Gleichheit mit der vollen Auswertung), `tests/answer-contracts-help-get-node.test.ts` (Handler am echten Store), Vertragstest neu erzeugt.
+- Modell: `relation` vom CR auf die drei Wurzeln, Testergebnisse aus dem Lauf 2026-12-04T17:55:45Z.
 
 ## Umfang laut `graph_impact`
 

@@ -51,8 +51,9 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'RC-Auflösung ansehen konnte. Ohne sie sieht 0 % Bindung aus wie 0 Verstöße.\n' +
       '• `callCoverage` — dasselbe für RC-12: wie viele Fluss-Paare gegen die Aufrufe im Code ' +
       'beurteilt wurden (`checked`) und warum der Rest nicht.\n' +
-      '• `modeCoverage` — dasselbe für MA-01..MA-04: wie viele Modus-Automaten beurteilt wurden ' +
-      '(`checked`), welche Tabellen nicht lesbar waren, welche kein SCHEMA bindet, welche Sprachen keinen Adapter haben.\n' +
+      '• `modeCoverage` — dasselbe für MA-01..MA-04: an welchen SCHEMA Modus-Automaten beurteilt wurden ' +
+      '(`schemas`; `graph_get_node` liefert dort den Automaten), welche Tabellen nicht lesbar waren, welche kein SCHEMA ' +
+      'bindet, welche Sprachen keinen Adapter haben.\n' +
       '• `umfang` (CR-GC-613) — was diese Sitzung angefasst hat; die SCORES bleiben global.\n' +
       '• `verlauf` (CR-GC-946, nur mit Eingabe `verlauf: N`) — die N jüngsten committeten Stände von ' +
       '`docs/graph/*.graph.json`, alt nach neu. Je Stand: `marks` (reached), `stages` (Plan eigene Stufe), ' +

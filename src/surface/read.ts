@@ -14,6 +14,9 @@ import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 // CR-GC-645: die Tuer der Familie direkt, nicht ueber den Kontext gereicht — eine gereichte Tuer
 // sieht keine Ratsche und kein RC-09.
 import { SE_FORMAT_E_CODEC, GraphNodeSchema } from '@sigloch/graph-api-core';
+import { ModeTableSchema } from '@sigloch/contracts/se';
+import { modeMachineOf } from '../kernel/mode-machines.js';
+import { toOntologyGraph } from '../kernel/conformance.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import type { ToolContext } from './tool-context.js';
 
@@ -46,10 +49,22 @@ export const GraphGetNodeInputSchema = z.object({
   uid: z.string().describe('Node uid'),
 });
 
+/** Ein MA-Befund am Automaten (CR-GC-1091). */
+const ModeMachineFindingSchema = z.strictObject({
+  ruleId: z.string().min(1),
+  severity: z.string().min(1),
+  message: z.string(),
+  fixHint: z.string().optional(),
+});
+
 /** Die Antwort von graph_get_node (CR-GC-1054): der Handler parst sie, bevor sie den Prozess verlaesst. */
 export const GraphGetNodeAnswerSchema = z.strictObject({
   node: GraphNodeSchema.nullable(),
   graphVersion: z.number().int().nonnegative(),
+  /** CR-GC-1091: nur an einem SCHEMA, dessen `realRef` einen lesbaren Modus-Automaten bindet — aus dem Code gelesen. */
+  modeMachine: z
+    .strictObject({ modes: z.array(z.string().min(1)), table: ModeTableSchema, findings: z.array(ModeMachineFindingSchema) })
+    .optional(),
 });
 export type GraphGetNodeAnswer = z.infer<typeof GraphGetNodeAnswerSchema>;
 
@@ -430,12 +445,16 @@ export function bindReadTools(ctx: ToolContext) {
 
   const graph_get_node: MCPTool<typeof GraphGetNodeInputSchema, GraphGetNodeAnswer> = {
     name: 'graph_get_node',
-    description: 'Get a single graph node by uid.',
+    description:
+      'Get a single graph node by uid. At a SCHEMA whose realRef binds a mode enumeration with a ModeTable ' +
+      'beside it, `modeMachine` adds the modes, the table and the MA-01..MA-04 findings, read from the code.',
     inputSchema: GraphGetNodeInputSchema,
     async handler(raw) {
       const input = GraphGetNodeInputSchema.parse(raw);
-      const node = harness.getGraph().nodes.find((n) => n.uid === input.uid) ?? null;
-      return GraphGetNodeAnswerSchema.parse({ node, graphVersion: graphVersion() });
+      const graph = harness.getGraph();
+      const node = graph.nodes.find((n) => n.uid === input.uid) ?? null;
+      const modeMachine = node?.type === 'SCHEMA' ? modeMachineOf(graph, toOntologyGraph(graph), harness.getRepoRoot(), node.uid) : undefined;
+      return GraphGetNodeAnswerSchema.parse({ node, graphVersion: graphVersion(), ...(modeMachine ? { modeMachine } : {}) });
     },
   };
 

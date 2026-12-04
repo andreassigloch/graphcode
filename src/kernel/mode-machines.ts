@@ -15,15 +15,22 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { readRealRef, ModeTableSchema, type ModeMachineFact, type ModeTable } from '@sigloch/contracts/se';
+import {
+  readRealRef,
+  ModeTableSchema,
+  CODE_CONFORMANCE_RULES,
+  type OntologyGraph,
+  type ModeMachineFact,
+  type ModeTable,
+} from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 
 /** Die Reichweite des Lieferanten — das Geschwister von `importCoverage`/`callCoverage`. */
 export interface ModeMachineCoverage {
-  /** Automaten, die die Regeln MA-01..MA-04 beurteilt haben. */
-  checked: number;
+  /** Die SCHEMA (uids), deren Automaten MA-01..MA-04 beurteilt haben — dort liefert `graph_get_node` den Automaten. */
+  schemas: string[];
   /** Tabellen oder Aufzählungen, die gefunden, aber nicht lesbar waren — `datei#symbol: grund`. */
   unreadable: string[];
   /** Tabellen, deren `mode` kein SCHEMA per `realRef` bindet — `datei#mode`. Hinweis, kein Befund. */
@@ -213,7 +220,7 @@ const ADAPTERS: Record<string, Adapter> = { ts: tsAdapter };
  * dort wird nach Tabellen ohne SCHEMA gesucht.
  */
 export function extractModeMachines(graph: CGraph, repoRoot: string, files: Iterable<string>): ModeMachineExtraction {
-  const coverage: ModeMachineCoverage = { checked: 0, unreadable: [], withoutSchema: [], unknownLang: {} };
+  const coverage: ModeMachineCoverage = { schemas: [], unreadable: [], withoutSchema: [], unknownLang: {} };
   // SCHEMA-Bindungen je Datei und Symbol.
   const bound = new Map<string, Map<string, string[]>>();
   const fileLang = new Map<string, string>();
@@ -260,6 +267,44 @@ export function extractModeMachines(graph: CGraph, repoRoot: string, files: Iter
       for (const schema of schemas) machines.push({ schema, modes, table: t.table });
     }
   }
-  coverage.checked = machines.length;
+  coverage.schemas = machines.map((m) => m.schema);
   return { machines, coverage };
+}
+
+/** Ein Befund der Regeln MA-01..MA-04 an genau einem Automaten. */
+export interface ModeMachineFinding {
+  ruleId: string;
+  severity: string;
+  message: string;
+  fixHint?: string;
+}
+/** Was `graph_get_node` an einem SCHEMA mit Modus-Automat mitliefert (CR-GC-1091). */
+export interface ModeMachineOfSchema {
+  modes: string[];
+  table: ModeTable;
+  findings: ModeMachineFinding[];
+}
+
+const MA_RULES = CODE_CONFORMANCE_RULES.filter((r) => r.id.startsWith('MA-'));
+
+/**
+ * Der Automat an EINEM SCHEMA: derselbe Lieferant und dieselben Regeln MA-01..MA-04 wie die
+ * Konformanz-Auswertung, nur über dieses SCHEMA. `undefined`, wenn das SCHEMA keinen lesbaren Automaten bindet.
+ * `onto` ist derselbe Graph in der Form der Regeln: an ihm entscheidet der Katalog, ob die Regeln fällig sind
+ * (`whenDue`, CR-SM-395) — genau wie in der vollen Auswertung.
+ */
+export function modeMachineOf(graph: CGraph, onto: OntologyGraph, repoRoot: string, uid: string): ModeMachineOfSchema | undefined {
+  const node = graph.nodes.find((n) => n.uid === uid && n.type === 'SCHEMA');
+  if (!node) return undefined;
+  const { machines } = extractModeMachines({ nodes: [node], edges: [] }, repoRoot, []);
+  const m = machines[0];
+  if (!m) return undefined;
+  const facts = { files: {}, modeMachines: [m] };
+  const findings = MA_RULES.flatMap((r) => r.evaluate(onto, facts)).map((v) => ({
+    ruleId: v.rule_id,
+    severity: v.severity,
+    message: v.message,
+    fixHint: v.fix_hint,
+  }));
+  return { modes: m.modes, table: m.table, findings };
 }

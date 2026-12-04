@@ -13,8 +13,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { conformanceEvaluation } from '../src/kernel/conformance.js';
-import { extractModeMachines } from '../src/kernel/mode-machines.js';
+import { conformanceEvaluation, toOntologyGraph } from '../src/kernel/conformance.js';
+import { extractModeMachines, modeMachineOf } from '../src/kernel/mode-machines.js';
 
 const ENUM = "import { z } from 'zod';\nexport const LampModus = z.enum(['Aus', 'An', 'Fehler']);\n";
 const row = (from: string, event: string, to: string) => `{ from: '${from}', event: '${event}', to: '${to}' }`;
@@ -50,7 +50,7 @@ describe('Modus-Automaten: Lieferant und Regeln end-to-end (CR-GC-1090)', () => 
   it('K0 Lampe — beurteilt, keine Meldung', () => {
     write('src/lamp.ts', ENUM + table(K0_ROWS));
     const { ma, coverage } = evaluate(graph(LAMP));
-    expect(coverage.checked).toBe(1);
+    expect(coverage.schemas).toEqual(['SCHEMA-lamp-modus']);
     expect(ma).toEqual([]);
   });
 
@@ -70,7 +70,7 @@ describe('Modus-Automaten: Lieferant und Regeln end-to-end (CR-GC-1090)', () => 
     write('src/lamp.rs', 'pub enum LampModus { Aus, An, Fehler }\n');
     const { ma, coverage } = evaluate(graph({ file: 'src/lamp.rs', symbol: 'LampModus', lang: 'rust' }));
     expect(ma).toEqual([]);
-    expect(coverage).toMatchObject({ checked: 0, unknownLang: { rust: 1 } });
+    expect(coverage).toMatchObject({ schemas: [], unknownLang: { rust: 1 } });
   });
 
   it('Tabelle ohne SCHEMA — Hinweis, kein Befund', () => {
@@ -84,7 +84,7 @@ describe('Modus-Automaten: Lieferant und Regeln end-to-end (CR-GC-1090)', () => 
     write('src/lamp.ts', ENUM + "const START = 'Aus';\n" + table(K0_ROWS).replace("start: 'Aus'", 'start: START'));
     const { ma, coverage } = evaluate(graph(LAMP));
     expect(ma).toEqual([]);
-    expect(coverage.checked).toBe(0);
+    expect(coverage.schemas).toEqual([]);
     expect(coverage.unreadable).toEqual([expect.stringContaining('src/lamp.ts#LampTabelle: not a literal: START')]);
   });
 });
@@ -108,5 +108,32 @@ describe('Adapter ts: Formen der Aufzählung', () => {
     const r = extractModeMachines(graph({ file: 'src/m.ts', symbol: 'LampModus' }), dir, ['src/m.ts']);
     expect(r.machines).toEqual([]);
     expect(r.coverage.unreadable).toEqual(['src/m.ts#LampModus: no readable enumeration of modes']);
+  });
+});
+
+describe('Automat je SCHEMA (CR-GC-1091) — was graph_get_node mitliefert', () => {
+  it('Zwilling: Modi, Tabelle und genau die MA-Befunde dieses SCHEMA', () => {
+    write('src/lamp.ts', ENUM + table(K0_ROWS.slice(0, 3)));
+    const m = modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus');
+    expect(m?.modes).toEqual(['Aus', 'An', 'Fehler']);
+    expect(m?.table).toMatchObject({ kind: 'ModeTable', mode: 'LampModus', start: 'Aus', safe: 'Fehler' });
+    expect(m?.table.transitions).toHaveLength(3);
+    expect(m?.findings.map((f) => f.ruleId)).toEqual(['MA-01']);
+    expect(m?.findings[0].message).toContain('defekt');
+  });
+  it('dieselben Befunde wie die Konformanz-Auswertung', () => {
+    write('src/lamp.ts', ENUM + table(K0_ROWS.slice(0, 3)));
+    const viaRegeln = evaluate(graph(LAMP)).ma.map((v) => [v.ruleId, v.message]);
+    const viaKnoten = modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')!.findings.map((f) => [f.ruleId, f.message]);
+    expect(viaKnoten).toEqual(viaRegeln);
+  });
+  it('K0: Automat ohne Befund', () => {
+    write('src/lamp.ts', ENUM + table(K0_ROWS));
+    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')?.findings).toEqual([]);
+  });
+  it('SCHEMA ohne Tabelle, unbekannte uid — kein Automat', () => {
+    write('src/lamp.ts', ENUM);
+    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')).toBeUndefined();
+    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-gibtesnicht')).toBeUndefined();
   });
 });
