@@ -93,6 +93,8 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   read the first 20 lines of that entry — question and answer — before you answer or act. Read the
   rest (state, variants) only where the answer says "offen" or does not fit; then put the variants to
   the author instead of deciding. An open CR named there is newer than the file — read it.
+- **uid spelling:** a new uid is `TYPE-slug` (e.g. `ACTOR-claude-code`), minted with `toElementUid(type, name)` from
+  `@sigloch/contracts/se`; existing uids stay. FAQ `aise-bok/docs/knowledge/faq/uid-schreibweise.md` (CR-GC-1077).
 - **Every model change goes through the tool layer** (`graph_mutate`), never raw `harness.mutate()`:
   the tool layer is where audit provenance and the trajectory feed are written. A raw mutation makes
   `graph_export` refuse its own change as a foreign clobber.

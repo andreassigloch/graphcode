@@ -11,6 +11,7 @@
  */
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { MODELING_ELEMENT_TYPES, toElementUid } from '@sigloch/contracts/se';
 import { MARKDOWN_VIEWS, VIEW_FILENAMES, type MarkdownView } from '@sigloch/graphcode-client';
 import {
   GUARDRAILS_FILE,
@@ -20,6 +21,9 @@ import {
   parseSkillFrontmatter,
   shippedSkillFiles,
 } from './scaffold-templates.js';
+
+/** One uid example per element type, minted by the canon (CR-GC-1077, FAQ `uid-schreibweise`). */
+const UID_EXAMPLES = MODELING_ELEMENT_TYPES.map((t) => `\`${toElementUid(t, 'order')}\``).join(', ');
 
 /**
  * The "## Available se-* skills" rows — derived LIVE from the shipped skills' frontmatter
@@ -77,9 +81,8 @@ export function guardrailsContent(): string {
     'answers in the model, reachable in one typed call. A text search only approximates those',
     'answers, and it cannot tell you what it missed.',
     '',
-    'This is not a preference. In a measured rebuild of graphcode itself (2026-08-27) the agents',
+    'In a measured rebuild of graphcode itself (2026-08-27) the agents',
     'moved **810 model elements** using **174 search operations and not one blast-radius query**.',
-    'Every one of those searches was a guess at something the graph already held exactly.',
     '',
     '**Grep is not forbidden — it is scoped.** It stays the right tool for what the graph does not',
     'model: which file contains a given string, where a symbol is defined, free-text search across',
@@ -109,9 +112,10 @@ export function guardrailsContent(): string {
     '  introduces an error-level violation is rejected with the rule that refused it.',
     '- **Concurrent writes (OCC):** every read returns `graphVersion`; pass it back as `baseVersion`.',
     '  A stale write is rejected with the delta of what changed: re-read, reconcile, retry.',
-    '- **Format-E v2:** the type is a `### <TYPE>` section header, never part of the uid',
+    '- **Format-E v2:** the type is a `### <TYPE>` section header',
     '  (`## Nodes` / `### MOD` / `+ MOD-harness|Harness module`). The `uid.TYPE` suffix and the',
     '  `Name.SY.001` spelling are **dead** — do not reproduce them.',
+    '- **uid:** new ones are `TYPE-slug` from `toElementUid(type, name)`: ' + UID_EXAMPLES + '.',
     '- **The ontology is closed.** Element types, trace types and rules come from',
     '  `@sigloch/contracts/se`; none of them can be added in this repo. If the type you need does not',
     '  exist, say so — do not improvise a near-fit that the gate will certify as consistent.',

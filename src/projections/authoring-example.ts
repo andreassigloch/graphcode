@@ -12,7 +12,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { ELEMENT_ATTRIBUTES, ReqKind, ACCEPTED_FINDINGS_ATTRIBUTE, isValidTrace, type ElementType } from '@sigloch/contracts/se';
+import { ELEMENT_ATTRIBUTES, ReqKind, ACCEPTED_FINDINGS_ATTRIBUTE, isValidTrace, toElementUid, type ElementType } from '@sigloch/contracts/se';
 import { ABNEHMBAR } from '../loop/decisions.js';
 
 /** Ein Attribut, wie ein Autor es schreiben muss — Schluessel, erlaubte Werte, Schreibform. */
@@ -138,6 +138,9 @@ export function formatEExampleFor(type: string, outgoing: readonly AusgehendesMu
   return [
     ...knoten,
     ...kanten,
+    '',
+    // CR-GC-1077: FAQ `uid-schreibweise` — neue uid TYPE-slug, geprägt mit toElementUid.
+    `# uid: TYPE-slug, z. B. ${toElementUid(type as ElementType, `Beispiel ${type}`)} — neue uid prägt toElementUid aus @sigloch/contracts/se`,
     '',
     `# Name mit Komma oder eckiger Klammer -> Folgezeile statt inline:`,
     `# + ${uid}|One sentence stating what this ${type} is`,
