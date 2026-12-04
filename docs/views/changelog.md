@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 693 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 694 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 693 CR · 674 done · 1 open.
+Total: 694 CR · 674 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -313,6 +313,7 @@ Total: 693 CR · 674 done · 1 open.
 | `CR-GC-1088` | done | Import-Modus am Gate: Inhaltsfehler der Quelle blocken nicht |
 | `CR-GC-1089` | done | Nachzug contracts 12.21.0: Katalogseite auf Regeln 54.4.0 |
 | `CR-GC-1090` | done | Lieferant CodeFacts.modeMachines: Modus-Automaten aus dem Vertrag lesen (MA-01..MA-04 wirksam machen) |
+| `CR-GC-1091` | n/a | graph_get_node am SCHEMA liefert den Modus-Automaten (Modi, Tabelle, MA-Befunde); modeCoverage nennt die gepruefte SCHEMA-Menge |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |
