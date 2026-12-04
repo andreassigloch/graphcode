@@ -15,7 +15,7 @@
       ]
     },
     "tests/answer-contracts-help-get-node.test.ts": {
-      "hash": "14fdd753545e8f48",
+      "hash": "d7c5ae2b07214a34",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -32,6 +32,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-import.ts",
@@ -48,6 +49,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
@@ -82,6 +84,7 @@
         "src/projections/incose.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
@@ -11780,7 +11783,7 @@
       ]
     },
     "tests/mode-machines.test.ts": {
-      "hash": "820c3cfd54ebf67a",
+      "hash": "9dd6c16d92e8f31c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -23604,9 +23607,13 @@
       ]
     },
     "tests/vertrag/SCHEMA-get-node-answer.vertrag.test.ts": {
-      "hash": "86b6f5ccd7e1b446",
+      "hash": "ed87815827a39eb2",
       "liest": [],
       "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
         "src/surface/read.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
