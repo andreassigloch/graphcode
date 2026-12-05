@@ -838,6 +838,18 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1103",
+      "type": "CR",
+      "name": "Verb: SysML nach SysON hochladen und Darstellungen anlegen",
+      "description": "docs/cr/open/CR-GC-1103-verb-sysml-nach-syson-hochladen-und-dars.md"
+    },
+    {
+      "id": "CR-GC-1104",
+      "type": "CR",
+      "name": "se-bau: Konflikt im Modell beim Aufsetzen mit graphcode merge loesen",
+      "description": "docs/cr/open/CR-GC-1104-se-bau-konflikt-im-modell-beim-aufsetzen.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -43600,5 +43612,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 5
+  "graphVersion": 1840
 }
