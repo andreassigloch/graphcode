@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 14
+version: 15
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -29,9 +29,18 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
    Dein Arbeitsordner hat seinen eigenen Store und Host.
    Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst, sonst lehnt das Gate die alte `baseVersion` ab.
-   Vor dem Einhängen in den Hauptzweig setzt du auf ihm auf. Meldet git dabei einen Konflikt in `docs/graph/`, stoppe und melde ihn:
-   Zwei Stränge haben dieselbe Stelle des Modells geändert. Nach dem Aufsetzen ziehst du den Store mit
-   `npx graphcode reseed` nach. Du hängst nur ein, wenn `rules_get_violations` danach keinen Fehler meldet.
+   Vor dem Einhängen in den Hauptzweig setzt du auf ihm auf. Meldet git dabei einen Konflikt in `docs/graph/`, führt graphcode
+   das Modell zusammen, nicht git:
+   - Sichere vor dem Aufsetzen dein Protokoll: `cp .graphcode/audit.jsonl <strang-ordner>/audit-<repo>-<CR>.jsonl`.
+   - Übernimm an jeder Konfliktstelle den Snapshot des Hauptzweigs: `git checkout --ours -- docs/graph/<name>.graph.json`,
+     `git add`, `GIT_EDITOR=true git rebase --continue`.
+   - Lade den Store neu mit `reseed` und spiele deine Züge nach: `graphcode merge '{"log":"<gesichertes Protokoll>","sinceVersion":0}'`.
+   - Rufe `graph_export`; den Snapshot committest du.
+   Stoppe und melde nur, wenn `graphcode merge` einen Zug als `conflicted` ablehnt: Zwei Stränge haben dieselbe Stelle des
+   Modells unvereinbar geändert. Jeden anderen Konflikt löst du wie in jedem Repo. Ohne Konflikt in `docs/graph/` genügt
+   `npx graphcode reseed`. Du hängst nur ein, wenn `rules_get_violations` danach keinen Fehler meldet.
+   Eine neue Testdatei misst du mit `npm run verify:model:messen`, vor der vollen Suite; es misst nur, was fehlt
+   oder sich geändert hat, und braucht Sekunden. Nach dem Einhängen ziehst du den Store im Hauptordner mit `reseed` nach.
 4. **Erst ausrollen, dann schließen:** Du rollst einmal am Abend aus, alle fertigen CRs zusammen. `npx cr close` läuft erst nach
    dem Testlauf auf der Zielumgebung. Sechs CRs in immo-infra wurden ohne diesen Lauf geschlossen und nachgeholt.
    Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Ein Zug am Tag braucht einen Grund;

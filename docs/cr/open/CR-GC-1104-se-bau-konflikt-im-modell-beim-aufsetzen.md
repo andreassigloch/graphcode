@@ -15,12 +15,17 @@ se-bau nennt die Schritte aus STRANG.md: Protokoll sichern, Snapshot des Hauptzw
 
 ---
 
+## Im Bau entschieden
+
+| Frage | Entscheidung | Grund |
+|---|---|---|
+| Verweis auf STRANG.md im Skill? | Nein, der Skill nennt die Schritte selbst | graphcode ist öffentlich; STRANG.md liegt im privaten bok. |
+| Version | `se-bau` von 14 auf 15 | Der Text des Koordinators ändert sich in Regel und Ablauf. |
+| Konflikt in `scripts/model-test-set.json` | Nicht in den Skill aufgenommen | Der Auftrag nennt nur die Schritte für `docs/graph`; die Fassung des Hauptzweigs steht in STRANG.md. |
+
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ---
 

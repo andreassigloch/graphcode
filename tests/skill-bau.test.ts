@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 14$/m);
+    expect(text).toMatch(/^version: 15$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -96,9 +96,23 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(text).not.toMatch(/Hauptsitzung/);
       expect(koordinator()).toMatch(/im Arbeitsordner deines Strangs, nie im Hauptordner des Repos/);
       expect(koordinator()).toMatch(/eigenen Store und Host/);
-      expect(koordinator()).toMatch(/Konflikt in `docs\/graph\/`[^.\n]*stoppe und melde/);
       expect(koordinator()).toMatch(/`npx graphcode reseed`/);
       expect(koordinator()).toMatch(/`rules_get_violations`[^.\n]*keinen Fehler/);
+    });
+    it('CR-GC-1104: ein Konflikt in docs/graph wird mit graphcode merge gelöst, gestoppt wird nur bei einem abgelehnten Zug', () => {
+      const k = koordinator();
+      expect(k).toMatch(/Konflikt in `docs\/graph\/`/);
+      expect(k).toMatch(/`cp \.graphcode\/audit\.jsonl [^`]+`/);
+      expect(k).toMatch(/`git checkout --ours -- docs\/graph\/<name>\.graph\.json`/);
+      expect(k).toMatch(/`reseed`[^.\n]*`graphcode merge '\{"log":"<[^"]+>","sinceVersion":0\}'`/);
+      expect(k).toMatch(/`graph_export`[^.\n]*Snapshot[^.\n]*committ/);
+      expect(k).toMatch(/Stoppe und melde nur, wenn `graphcode merge` einen Zug als `conflicted` ablehnt/);
+      expect(k).not.toMatch(/Konflikt in `docs\/graph\/`[^.\n]*stoppe und melde:/);
+    });
+    it('CR-GC-1104: eine neue Testdatei wird vor der vollen Suite gemessen, nach dem Einhängen zieht der Hauptordner den Store nach', () => {
+      const k = koordinator();
+      expect(k).toMatch(/neue Testdatei[^.\n]*`npm run verify:model:messen`[^.\n]*vor der vollen Suite/);
+      expect(k).toMatch(/Nach dem Einhängen[^.\n]*Hauptordner[^.\n]*`reseed`/);
     });
     it('CR-GC-1097: ausgerollt wird einmal am Abend, ein Zug am Tag braucht einen Grund, zum Testen wird nicht veröffentlicht', () => {
       expect(koordinator()).toMatch(/einmal am Abend/);
