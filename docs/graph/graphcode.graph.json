@@ -847,7 +847,8 @@
       "id": "CR-GC-1104",
       "type": "CR",
       "name": "se-bau: Konflikt im Modell beim Aufsetzen mit graphcode merge loesen",
-      "description": "docs/cr/open/CR-GC-1104-se-bau-konflikt-im-modell-beim-aufsetzen.md"
+      "description": "docs/cr/done/CR-GC-1104-se-bau-konflikt-im-modell-beim-aufsetzen.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43612,5 +43613,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1840
+  "graphVersion": 3
 }
