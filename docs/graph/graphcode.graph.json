@@ -711,7 +711,8 @@
       "id": "CR-GC-1087",
       "type": "CR",
       "name": "CR-GC-1076 E6: Adapter statt Zod im Wortlaut (aus CR-SM-482)",
-      "description": "docs/cr/open/CR-GC-1087-cr-gc-1076-e6-adapter-statt-zod-im-wortl.md"
+      "description": "docs/cr/done/CR-GC-1087-cr-gc-1076-e6-adapter-statt-zod-im-wortl.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1088",
@@ -43599,5 +43600,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 4
+  "graphVersion": 5
 }
