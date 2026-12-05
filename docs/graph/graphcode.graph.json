@@ -817,7 +817,8 @@
       "id": "CR-GC-1100",
       "type": "CR",
       "name": "se-bau: vierter Fall Kosten, Abschnitt Im Bau entschieden; link:siblings entfaellt",
-      "description": "docs/cr/open/CR-GC-1100-se-bau-vierter-fall-kosten-abschnitt-im-.md"
+      "description": "docs/cr/done/CR-GC-1100-se-bau-vierter-fall-kosten-abschnitt-im-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43577,5 +43578,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 9
+  "graphVersion": 10
 }
