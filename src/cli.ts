@@ -37,6 +37,7 @@ import { StoreOwnershipError } from './kernel/store-lock.js';
 import { scaffold } from './surface/scaffold.js';
 import { syncSkills } from './surface/skill-sync.js';
 import { executeInit, formatInit } from './surface/init-verb.js';
+import { berichteUndBeende } from './surface/cli-ausgabe.js';
 import { executeImportCode } from './surface/import-code-verb.js';
 import { executeRender, RenderToolMissingError } from './surface/render-verb.js';
 import { executeImportSysml, executeRenderSysml } from './surface/sysml-verbs.js';
@@ -170,8 +171,7 @@ async function main(): Promise<void> {
           dir,
           trace: (line) => process.stderr.write(line + '\n'),
         });
-        process.stderr.write(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`);
-        process.exit(summary.status === 'failed' ? 1 : 0);
+        await berichteUndBeende(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`, summary.status === 'failed' ? 1 : 0);
       } catch (err) {
         if (err instanceof StoreOwnershipError) {
           process.stderr.write(
@@ -193,8 +193,7 @@ async function main(): Promise<void> {
       }
       try {
         const summary = await executeImportSysml({ repoRoot: process.cwd(), datei, apply: args.includes('--apply') });
-        process.stderr.write(`graphcode import-sysml: ${JSON.stringify(summary, null, 2)}\n`);
-        process.exit(summary.gate !== null && !summary.gate.success ? 1 : 0);
+        await berichteUndBeende(`graphcode import-sysml: ${JSON.stringify(summary, null, 2)}\n`, summary.gate !== null && !summary.gate.success ? 1 : 0);
       } catch (err) {
         if (err instanceof StoreOwnershipError) {
           process.stderr.write(
@@ -217,8 +216,7 @@ async function main(): Promise<void> {
         // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports.
         try {
           const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out') });
-          process.stderr.write(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`);
-          process.exit(0);
+          await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
         } catch (err) {
           if (err instanceof StoreOwnershipError) {
             process.stderr.write(
@@ -236,8 +234,7 @@ async function main(): Promise<void> {
       }
       try {
         const summary = await executeRender({ repoRoot: process.cwd(), view, format, out: flag('--out') });
-        process.stderr.write(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`);
-        process.exit(0);
+        await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
       } catch (err) {
         if (err instanceof RenderToolMissingError) {
           process.stderr.write(`graphcode render: ${err.message}\n`);
@@ -260,8 +257,7 @@ async function main(): Promise<void> {
       const ids = args.filter((a, i) => !a.startsWith('-') && args[i - 1] !== '--ziel');
       try {
         const bericht = executeVertragstest({ repoRoot: process.cwd(), ids, ziel });
-        process.stderr.write(`graphcode vertragstest: ${JSON.stringify(bericht, null, 1)}\n`);
-        process.exit(bericht.some((b) => 'fehler' in b) ? 1 : 0);
+        await berichteUndBeende(`graphcode vertragstest: ${JSON.stringify(bericht, null, 1)}\n`, bericht.some((b) => 'fehler' in b) ? 1 : 0);
       } catch (err) {
         if (err instanceof VertragstestAufrufFehler) {
           process.stderr.write(`graphcode vertragstest: ${err.message}\n`);
