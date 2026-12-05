@@ -703,7 +703,8 @@
       "id": "CR-GC-1086",
       "type": "CR",
       "name": "Zustandsautomaten im SE-Ablauf: Fragenkatalog neu schneiden, REQ und TEST mit negativen Faellen (aus CR-SM-482)",
-      "description": "docs/cr/open/CR-GC-1086-zustandsautomaten-im-se-ablauf-fragenkat.md"
+      "description": "docs/cr/done/CR-GC-1086-zustandsautomaten-im-se-ablauf-fragenkat.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1087",
@@ -43590,5 +43591,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1838
+  "graphVersion": 1
 }
