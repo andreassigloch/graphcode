@@ -1511,6 +1511,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/cli-pipe-ausgabe.test.ts": {
+      "hash": "28b58a1e607bfef8",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "tests/fixtures/sysml-beispiel.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/cli.scaffold.test.ts": {
       "hash": "ecc4dd055d6a49e2",
       "liest": [],

@@ -25,12 +25,14 @@ Jeder Bericht dieser Verben kommt vollständig an, durch Pipe wie durch Datei; d
 2. `src/cli.ts`: die fünf Stellen mit Bericht und Exit umgestellt; der alte Weg (`write` und `exit` hintereinander) steht dort nicht mehr (`grep` auf `process.stderr.write(\`graphcode …: ${JSON.stringify`: kein Treffer).
 3. Test `tests/cli-pipe-ausgabe.test.ts`: das gebaute `dist/cli.js` in einem Temp-Repo, 1 500 Befunde, einmal mit stderr in eine Datei, einmal in eine Pipe; Länge gleich, JSON gültig. Rot gesehen vor dem Code (65 536 gegen 201 679), grün danach.
 
-Erwartete Dateien (4): `src/surface/cli-ausgabe.ts`, `src/cli.ts`, `tests/cli-pipe-ausgabe.test.ts`, diese CR-Datei. Dazu `docs/graph/*`.
+4. `scripts/model-test-set.json`: die Messung der neuen Testdatei (`npm run verify:model:messen`). Ohne sie wählt die Testauswahl die volle Suite (VOLL statt CODE): 14 Tests in 5 Dateien waren rot, bis die Messung stand.
+
+Erwartete Dateien (5): `src/surface/cli-ausgabe.ts`, `src/cli.ts`, `tests/cli-pipe-ausgabe.test.ts`, `scripts/model-test-set.json`, diese CR-Datei. Dazu `docs/graph/*`.
 
 ## Akzeptanzkriterien
 
 - [x] Test rot, dann grün.
-- [x] Die volle Suite (`npx vitest run`) grün.
+- [x] Die volle Suite (`npx vitest run`): 375 von 380 Dateien grün beim ersten Lauf; die 5 roten (Testauswahl) wegen der fehlenden Messung, nach `verify:model:messen` grün (77 Tests).
 - [x] Kein alter Weg: kein `process.stderr.write` mit Bericht und anschließendem `process.exit` in `src/cli.ts`.
 
 ---
