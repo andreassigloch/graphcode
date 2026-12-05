@@ -81,7 +81,7 @@ Any token on screen is explained by `se:help <token>`.
 | how one edit lands | [05 — the advisory roundtrip](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/05-the-advisory-roundtrip.md) |
 | the method, for systems engineers | [09 — the systems engineer view](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/09-the-systems-engineer-view.md) |
 | all articles | [docs/articles/](https://github.com/andreassigloch/graphcode/tree/master/docs/articles) |
-| graphcode's own model, as an example | [docs/views/](https://github.com/andreassigloch/graphcode/tree/master/docs/views) (generated documents) |
+| graphcode's own model, as an example | [docs/graph/graphcode.graph.json](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json) (the documents are generated from it and not versioned: [docs/views-und-records.md](docs/views-und-records.md)) |
 
 ## Commands
 
@@ -167,7 +167,8 @@ specification in on top.
 
 The SE document family is rendered from the graph, deterministically — same graph, same bytes.
 After every applied change graphcode writes each document to `docs/views/`; `graph_export` writes
-them on demand.
+them on demand. The folder is not in git (`graphcode init` and `graphcode upgrade` add it to `.gitignore`): only
+the model `docs/graph/<name>.graph.json` is versioned, so run `graph_export` after a fresh clone.
 
 | File in `docs/views/` | Document |
 |---|---|

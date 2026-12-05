@@ -34,7 +34,11 @@ docs/RECOMMENDATIONS.md
 # maintainer's full internal guardrails (family governance, bok refs); the public
 # CLAUDE.md ships the app-relevant subset. Claude Code auto-loads both locally.
 CLAUDE.local.md
-docs/views/dashboard.url
+
+# Die erzeugten Sichten (graph_export) stehen nicht in git, nur das Modell docs/graph/<name>.graph.json
+# (CR-GC-1099). Jeder Export schreibt sie neu; parallele Arbeitsordner kollidierten sonst bei jeder Anforderung.
+# `dashboard.url` liegt darunter.
+docs/views/
 
 # Lokale Geheimnisse — nie committen.
 .env

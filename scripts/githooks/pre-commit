@@ -13,8 +13,9 @@
 #     (REQ-single-kuzu-owner), so a second process can't open the store. → BLOCK and
 #     tell the author to run graph_export (via MCP, in the owner process).
 #
-#  2. Exported but unstaged — graph_export wrote the snapshot/views but they weren't
-#     `git add`ed. → auto-stage them so the commit is self-consistent.
+#  2. Exported but unstaged — graph_export wrote the snapshot but it wasn't `git add`ed.
+#     → auto-stage it so the commit is self-consistent. Only the model docs/graph is
+#     versioned; the generated docs/views stay on disk and are ignored (CR-GC-1099).
 #
 # Der Hook FÜHRT KEINE TESTS AUS. Er sagt an, welche Spur zu diesem Diff gehört.
 # Begründung (CR-GC-399, gemessen an der CI-Historie): fünf von sechs roten CI-Läufen
@@ -49,7 +50,7 @@ if [ -f ".graphcode/EXPORT_PENDING" ]; then
     echo "   der Rueckstand ist an ihr nicht abzulesen.)" >&2
   fi
   echo "Run the graph_export MCP tool so the committed snapshot fits this commit," >&2
-  echo "then stage docs/graph + docs/views and commit again." >&2
+  echo "then stage docs/graph and commit again." >&2
   echo "(Single-writer: the hook can't export while the MCP server owns the Kuzu store.)" >&2
   exit 1
 fi
@@ -63,12 +64,12 @@ for snap in docs/graph/*.graph.json; do
   fi
 done
 
-# Generated dirs only — both are graph_export output (decision #2a: auto-stage).
+# Generated dir only — docs/graph is graph_export output (decision #2a: auto-stage). docs/views is
+# graph_export output too, but not versioned (CR-GC-1099): it stays on disk, ignored.
 # Was der Hook SELBST dazustellt, wird benannt: dieses stille Einsammeln hat einen
 # beabsichtigten Zwei-Commit-Schnitt zunichtegemacht (CR-GC-399).
 before=$(git diff --cached --name-only | sort)
 [ -d docs/graph ] && git add docs/graph
-[ -d docs/views ] && git add docs/views
 after=$(git diff --cached --name-only | sort)
 added=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' ')
 [ -n "${added// /}" ] && echo "[pre-commit] selbst dazugestaged: $added" >&2

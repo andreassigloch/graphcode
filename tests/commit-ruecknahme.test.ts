@@ -65,7 +65,8 @@ describe('TEST-commit-withdraws-results: der Hook nimmt Ergebnisse zurück (CR-G
     mkdirSync(join(repo, 'docs/graph'), { recursive: true });
     mkdirSync(join(repo, 'src/m'), { recursive: true });
     writeFileSync(join(repo, 'package.json'), JSON.stringify({ name: 'ruecknahme' }));
-    writeFileSync(join(repo, '.gitignore'), '.graphcode/*\n');
+    // Wie in einem Repo nach `graphcode init` (CR-GC-1098): die Sichten sind ignoriert, nur das Modell ist versioniert.
+    writeFileSync(join(repo, '.gitignore'), '.graphcode/*\ndocs/views/\n');
     writeFileSync(join(repo, 'docs/graph/ruecknahme.graph.json'), JSON.stringify(SNAPSHOT));
     writeFileSync(join(repo, 'src/m/a.ts'), 'export const a = 1;\n');
     writeFileSync(join(repo, 'src/m/b.ts'), 'export const b = 1;\n');
@@ -131,6 +132,10 @@ describe('TEST-commit-withdraws-results: der Hook nimmt Ergebnisse zurück (CR-G
     // (2) der Commit selbst traegt die Ruecknahme
     const snap = JSON.parse(git(repo, 'show', 'HEAD:docs/graph/ruecknahme.graph.json')) as { elements: Array<{ id: string; testRefs?: Array<{ result?: string }> }> };
     expect(snap.elements.find((e) => e.id === 'TEST-a')?.testRefs?.[0].result).toBeUndefined();
+    // (2b) die Sichten stehen auf der Platte, aber weder im Commit noch im Index (CR-GC-1099)
+    expect(existsSync(join(repo, 'docs/views/srs.md')), 'Sicht auf der Platte').toBe(true);
+    expect(git(repo, 'show', '--name-only', '--format=', 'HEAD')).not.toMatch(/docs\/views/);
+    expect(git(repo, 'ls-files', 'docs/views').trim(), 'versionierte Sichten').toBe('');
     // (3) der naechste Commit ist nicht gesperrt
     writeFileSync(join(repo, 'src/m/b.ts'), 'export const b = 2;\n');
     git(repo, 'add', 'src/m/b.ts');

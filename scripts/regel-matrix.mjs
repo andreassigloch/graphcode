@@ -33,7 +33,8 @@ import { STEER_RULES, FIX_ROUNDTRIP } from '@sigloch/se-engine';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { ABNEHMBAR, ABNEHMBAR_BEGRUENDET } = await import(join(ROOT, 'dist', 'kernel', 'measure', 'focus-set.js'));
-const { TASK_SKILL, SKILL_FOR_STAGE, analyseSkill, stufenRang } = await import(join(ROOT, 'dist', 'loop', 'generate.js'));
+const { TASK_SKILL, SKILL_FOR_STAGE, analyseSkill } = await import(join(ROOT, 'dist', 'loop', 'generate-klauseln.js'));
+const { stufenRang } = await import(join(ROOT, 'dist', 'loop', 'generate-step-core.js'));
 
 const gate = new Set((SE_DESCRIPTOR.rules ?? []).map((r) => r.id));
 const defs = new Map(se.ALL_RULE_DEFS.map((r) => [r.id, r]));

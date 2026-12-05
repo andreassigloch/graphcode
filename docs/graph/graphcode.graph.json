@@ -797,6 +797,12 @@
       "description": "docs/cr/open/CR-GC-1098-init-und-upgrade-ignorieren-docs-views.md"
     },
     {
+      "id": "CR-GC-1099",
+      "type": "CR",
+      "name": "Sichten aus git nehmen, nur das Modell bleibt",
+      "description": "docs/cr/open/CR-GC-1099-sichten-aus-git-nehmen-nur-das-modell-bl.md"
+    },
+    {
       "id": "CR-GC-110",
       "type": "CR",
       "name": "views.ts → graph-api-core; BQ-Fork retiren",
@@ -43563,5 +43569,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 5
+  "graphVersion": 6
 }

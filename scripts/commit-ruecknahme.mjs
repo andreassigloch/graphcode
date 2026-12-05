@@ -9,7 +9,7 @@
  * Weg: der Unix-Socket des laufenden Hosts (`.graphcode/host.sock`), ein Aufruf. Es startet nie einen Host: ein zweiter
  * Prozess am Store waere der zweite Schreiber (REQ-single-kuzu-owner).
  *
- * Hat die Ruecknahme etwas geaendert, exportiert der Hook den Snapshot und staget `docs/graph` und `docs/views`: sonst trueg der Commit den alten Stand.
+ * Hat die Ruecknahme etwas geaendert, exportiert der Hook den Snapshot und staget `docs/graph` (die Sichten bleiben ignoriert auf der Platte, CR-GC-1099): sonst trueg der Commit den alten Stand.
  *
  * Exit immer 0. Ein Hook ohne Deny-Auftrag blockiert nie (FAQ hook-blockiert-nicht): Ohne Host, bei Fehler oder ohne Aenderung
  * am Modell steht die Meldung auf stderr und der Commit laeuft.
@@ -45,8 +45,7 @@ export async function nimmZurueck({ repoRoot, files }) {
     // Commit: der Commit truege den alten Snapshot, der Baum waere danach schmutzig und EXPORT_PENDING sperrte den naechsten
     // Commit. Darum exportiert der Hook jetzt selbst (derselbe Host, dasselbe graph_export) und staget das Ergebnis.
     await callHost(socketPath, 'graph_export', {});
-    const dirs = ['docs/graph', 'docs/views'].filter((d) => existsSync(join(repoRoot, d)));
-    execFileSync('git', ['add', '--', ...dirs], { cwd: repoRoot });
+    if (existsSync(join(repoRoot, 'docs/graph'))) execFileSync('git', ['add', '--', 'docs/graph'], { cwd: repoRoot });
     return `${bericht}; Snapshot exportiert und gestaget (${ms()}).`;
   } catch (err) {
     const code = err.code;

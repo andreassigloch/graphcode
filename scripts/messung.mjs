@@ -182,6 +182,9 @@ async function erhebe() {
     rb.bwUeber[5] === 0 ? 'bestanden' : 'nicht bestanden');
 
   // T-H2: Matrix gegen den Katalog, aus dem sie generiert wird.
+  // Die Sichten stehen nicht in git (CR-GC-1099) und kein graph_export schreibt die Matrix: erst erzeugen, dann lesen.
+  const gen = spawnSync(process.execPath, [join(REPO, 'scripts', 'regel-matrix.mjs')], { cwd: REPO, encoding: 'utf8' });
+  if (gen.status !== 0) throw new Error(`scripts/regel-matrix.mjs rot: ${gen.stderr || gen.stdout}`);
   const h2 = urteilT_H2(regelMatrixAktuell(readFileSync(join(REPO, 'docs', 'views', 'regel-matrix.md'), 'utf8'), se.ALL_RULE_DEFS.map((d) => d.id)));
   zeile('T-H2', 'jede Regel steht in der Matrix, jede genannte ID existiert', h2.wert, h2.urteil);
 
