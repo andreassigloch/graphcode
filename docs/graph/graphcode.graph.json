@@ -20615,6 +20615,21 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1103",
+      "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1103",
+      "target": "SCHEMA-render-sysml-optionen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1103",
+      "target": "SCHEMA-render-sysml-summary",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-1105",
       "target": "FUNC-import-sysml-verb",
       "type": "relation"
@@ -43630,5 +43645,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 10
+  "graphVersion": 11
 }

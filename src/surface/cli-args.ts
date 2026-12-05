@@ -50,7 +50,7 @@ const VERBS: Readonly<Record<CliVerb, VerbArgs>> = {
   remove: {},
   'import-code': { positionals: 1 },
   'import-sysml': { flags: ['--apply'], positionals: 1 },
-  render: { valueFlags: ['--format', '--out'], positionals: 1 },
+  render: { valueFlags: ['--format', '--out', '--syson', '--projekt'], positionals: 1 },
   rewind: { flags: ['--force'], valueFlags: ['--snapshot'], positionals: 1 },
   upgrade: { flags: ['--check', '--keep-host', '--global', '--refresh-only'], valueFlags: ['--to'] },
   skills: { positionals: 1 },
