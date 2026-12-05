@@ -851,6 +851,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1105",
+      "type": "CR",
+      "name": "Verben render sysml und import-sysml reichen die Automaten (state def)",
+      "description": "docs/cr/open/CR-GC-1105-verben-render-sysml-und-import-sysml-rei.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -20605,6 +20611,16 @@
     {
       "source": "CR-GC-1101",
       "target": "FUNC-cli-dispatch",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1105",
+      "target": "FUNC-import-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1105",
+      "target": "FUNC-render-sysml-verb",
       "type": "relation"
     },
     {
@@ -43613,5 +43629,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 3
+  "graphVersion": 9
 }
