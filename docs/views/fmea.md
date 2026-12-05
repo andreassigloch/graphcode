@@ -4,7 +4,7 @@
 
 # graphcode — FMEA (functional risk)
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Render-Form von REQ role=risk. 19 Risiken, 8 mit hoher Priorität, 9 verifiziert, 6 Gegenmaßnahmen ohne Funktion. Deterministisch generiert.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). Render-Form von REQ role=risk. 19 Risiken, 8 mit hoher Priorität, 7 verifiziert, 6 Gegenmaßnahmen ohne Funktion. Deterministisch generiert.
 
 ## Übersicht (nach Priorität)
 
@@ -18,14 +18,14 @@
 | 6 | Risiko Schleife pendelt | `FCHAIN-steering-loop` | 6 | 4 | 5 | 120 | High | `FUNC-generation-step` | ✗ |
 | 7 | Risiko geteilte Zusage ohne Traeger | `FCHAIN-steering-loop` | 6 | 3 | 6 | 108 | High | `FUNC-generation-step` | ✗ |
 | 8 | Risiko Store nicht lesbar | — | 9 | 3 | 3 | 81 | High | `FUNC-open-store` | ✓ |
-| 9 | Risiko Auswertung ohne Verantwortlichen | `FCHAIN-loop-closure` | 5 | 3 | 6 | 90 | Medium | — | ✓ |
+| 9 | Risiko Auswertung ohne Verantwortlichen | `FCHAIN-loop-closure` | 5 | 3 | 6 | 90 | Medium | — | ✗ |
 | 10 | Risiko Stufenname ohne Wertebereich | `FCHAIN-steering-loop` | 5 | 3 | 6 | 90 | Medium | `FUNC-take-steering-snapshot` | ✗ |
 | 11 | Risiko Delta fehlt in der Antwort | `FCHAIN-steering-loop` | 5 | 3 | 5 | 75 | Medium | `FUNC-compute-steering-delta` | ✗ |
 | 12 | Risiko Werkzeugliste vom Sitzungsstart | `FCHAIN-host-start` | 4 | 3 | 6 | 72 | Medium | — | ✗ |
 | 13 | Risiko Auswahl laesst roten Test aus | `FCHAIN-verify-lane` | 7 | 3 | 3 | 63 | Medium | — | ✓ |
 | 14 | Risiko Export scheitert still | `FCHAIN-snapshot-freshness` | 4 | 3 | 4 | 48 | Medium | — | ✓ |
 | 15 | Risiko Kante verschwindet still | `FCHAIN-recall` | 7 | 2 | 3 | 42 | Medium | `FUNC-held-back-traces` | ✓ |
-| 16 | Risiko Besitzer endet bei angedockten Sitzungen | `FCHAIN-session-end` | 7 | 2 | 3 | 42 | Medium | `FUNC-host-socket` | ✓ |
+| 16 | Risiko Besitzer endet bei angedockten Sitzungen | `FCHAIN-session-end` | 7 | 2 | 3 | 42 | Medium | `FUNC-host-socket` | ✗ |
 | 17 | Risiko halb gefuellter Store nach Abbruch | `FCHAIN-recall` | 6 | 2 | 3 | 36 | Low | `FUNC-graph-export-snapshot` | ✓ |
 | 18 | Risiko Regelauswertung faellt im Gate aus | — | 8 | 2 | 2 | 32 | Low | `FUNC-mutate` | ✗ |
 | 19 | Risiko Skill weist abgelehnten Zug an | `FCHAIN-skill-authoring` | 4 | 4 | 2 | 32 | Low | — | ✗ |
@@ -201,7 +201,7 @@ Die Auswertung der Gate-Entscheidungen hat keinen Verantwortlichen. Schwellen we
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|
-| `TEST-audit-trail-projection` | tests/audit.trail-projection.test.ts | passed | 2026-12-04 |
+| `TEST-audit-trail-projection` | tests/audit.trail-projection.test.ts | kein Ergebnis | — |
 
 ### 10. Risiko Stufenname ohne Wertebereich (`REQ-risk-stage-name-free-text`)
 
@@ -334,7 +334,7 @@ Der Besitzer des Stores endet, waehrend andere Sitzungen angedockt sind. Eine an
 
 | Nachweis | Datei | Ergebnis | gelaufen am |
 |---|---|---|---|
-| `TEST-host-shim` | tests/host-shim.test.ts | passed | 2026-12-04 |
+| `TEST-host-shim` | tests/host-shim.test.ts | kein Ergebnis | — |
 
 ### 17. Risiko halb gefuellter Store nach Abbruch (`REQ-risk-partial-store-after-reseed`)
 

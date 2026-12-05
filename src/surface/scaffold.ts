@@ -26,6 +26,8 @@
  *   - `.claude/settings.json`  registers those hooks (merged: a member's own hooks +
  *                              other settings keys are preserved).
  *   - `package.json`          gains the `@sigloch/graphcode` dependency.
+ *   - `.gitignore`            gains the line `docs/views/` (CR-GC-1098): the generated views are
+ *                              not versioned, only `docs/graph/<name>.graph.json` is. `remove` keeps it.
  *
  * Realizes: REQ-pre-harness-cli (repo + node/npx present), REQ-post-harness-cli
  * (artifacts installed/updated/restlos removed, idempotent, store preserved on
@@ -71,6 +73,7 @@ import {
 import { writeArtifact, removeArtifact } from './artifact-io.js';
 import { installSkills, removeSkills } from './skill-sync.js';
 import { guardrailsContent, steeringContent } from './scaffold-docs.js';
+import { gitignoreSichern } from './gitignore.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { KNOWLEDGE_HOOK, knowledgePathOf, knowledgePathOfSettings, resolveKnowledgePath } from './wissensdatei.js';
 import { CONFIG_FILENAME } from '../kernel/config.js';
@@ -382,6 +385,7 @@ export async function scaffold(
       installOpencodePlugin(repoRoot, res);
       installHooks(repoRoot, res, knowledge.raw);
       registerDependency(repoRoot, res);
+      gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
       return res;
     }
@@ -411,6 +415,7 @@ export async function scaffold(
       installOpencodePlugin(repoRoot, res);
       installHooks(repoRoot, res, knowledge.raw);
       registerDependency(repoRoot, res);
+      gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
       // CR-GC-915/1095: ein neues Pflichtfeld (Policy, frameTextLanguage) wuerde den Host am Start brechen.
       for (const feld of policyNachziehen(repoRoot)) res.updated.push(`${CONFIG_FILENAME}#${feld}`);
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)

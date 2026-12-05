@@ -10,34 +10,34 @@
 |---|---|---|---|
 | `REQ-abstraction` | ✓ | ⚠ nie gelaufen | `TEST-abstraction` |
 | `REQ-advisory-roundtrip-latency` | ✓ | ✓ passed | `TEST-advisory-roundtrip-latency` |
-| `REQ-agent-agnostic` | ✓ | ✓ passed | `TEST-agent-agnostic` |
+| `REQ-agent-agnostic` | ✓ | ⚠ nie gelaufen | `TEST-agent-agnostic` |
 | `REQ-agent-loop-executes-skill` | ✓ | ⚠ 1/2 passed | `TEST-agent-loop-executes-skill` · `TEST-skills-mcp` |
 | `REQ-analyse-artefakt-vor-stempel` | ✓ | ✓ passed | `TEST-task-analysen` |
 | `REQ-analyse-zaehlt-mit-auftrag` | ✓ | ✓ passed | `TEST-task-analysen` |
 | `REQ-applied-suggestion-moves-target` | ✓ | ✓ passed | `TEST-applied-suggestion-moves-target` |
-| `REQ-artifact-freshness` | ✓ | ✓ passed | `TEST-dashboard-readonly` |
-| `REQ-audit-eintrag-code-stand` | ✓ | ✓ passed | `TEST-audit-code-state` |
-| `REQ-audit-trail` | ✓ | ✓ passed | `TEST-audit-code-state` · `TEST-audit-retention` · `TEST-audit-rules-passed` · `TEST-audit-trail-projection` · `TEST-mcp-stdio-server` · `TEST-operations-log` · `TEST-testreport` |
-| `REQ-audit-trail-liefert-zuege` | ✓ | ✓ passed | `TEST-audit-trail-projection` |
+| `REQ-artifact-freshness` | ✓ | ⚠ nie gelaufen | `TEST-dashboard-readonly` |
+| `REQ-audit-eintrag-code-stand` | ✓ | ⚠ nie gelaufen | `TEST-audit-code-state` |
+| `REQ-audit-trail` | ✓ | ⚠ 3/7 passed | `TEST-audit-code-state` · `TEST-audit-retention` · `TEST-audit-rules-passed` · `TEST-audit-trail-projection` · `TEST-mcp-stdio-server` · `TEST-operations-log` · `TEST-testreport` |
+| `REQ-audit-trail-liefert-zuege` | ✓ | ⚠ nie gelaufen | `TEST-audit-trail-projection` |
 | `REQ-auswahl-folgt-ladung` | ✓ | ✓ passed | `TEST-selection-measured-loads` |
 | `REQ-author-actor-kein-eigenes-teil` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
 | `REQ-author-req-eine-uid-je-testdatei` | ✓ | ✓ passed | `TEST-skill-faq-ergaenzung` |
 | `REQ-author-uc-name-nennt-beduerfnis` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
 | `REQ-authoring-guide-nennt-kanten` | ✓ | ✓ passed | `TEST-graph-authoring-guide` |
 | `REQ-auto-export-nach-zug` | ✓ | ✓ passed | `TEST-auto-export` |
-| `REQ-auto-persist-merge` | ✓ | ✓ passed | `TEST-merge` · `TEST-occ` |
+| `REQ-auto-persist-merge` | ✓ | ⚠ 1/2 passed | `TEST-merge` · `TEST-occ` |
 | `REQ-batch-seed-performance` | ✓ | ✓ passed | `TEST-batch-seed` |
 | `REQ-bau-nimmt-nichts-an` | ✓ | ⚠ nie gelaufen | `TEST-skill-bau` |
 | `REQ-bau-vertragstest-erzeugen` | ✓ | ⚠ nie gelaufen | `TEST-skill-bau` |
 | `REQ-benchmark-harness` | ✓ | ⚠ nie gelaufen | `TEST-token-efficiency` |
-| `REQ-bericht-ist-kein-urteil` | ✓ | ✓ passed | `TEST-gate-urteilt-und-speichert` |
+| `REQ-bericht-ist-kein-urteil` | ✓ | ⚠ nie gelaufen | `TEST-gate-urteilt-und-speichert` |
 | `REQ-boot-stempel-prozessstart` | ✓ | ✓ passed | `TEST-boot-stempel-prozess` |
-| `REQ-bootstrap-through-gate` | ✓ | ✓ passed | `TEST-bootstrap` · `TEST-import-invariant` |
-| `REQ-buildable-standalone` | ✓ | ✓ passed | `TEST-distribution` |
+| `REQ-bootstrap-through-gate` | ✓ | ⚠ 1/2 passed | `TEST-bootstrap` · `TEST-import-invariant` |
+| `REQ-buildable-standalone` | ✓ | ⚠ nie gelaufen | `TEST-distribution` |
 | `REQ-cache-layering` | ✓ | ⚠ nie gelaufen | `TEST-cache` |
 | `REQ-cdr-fragen-vor-dem-bau` | ✓ | ✓ passed | `TEST-skill-cdr` |
-| `REQ-chain-metrics` | ✓ | ✓ passed | `TEST-graph-metrics` |
-| `REQ-cli-hilfe-fuehrt-nicht-aus` | ✓ | ✓ passed | `TEST-cli-args` |
+| `REQ-chain-metrics` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` |
+| `REQ-cli-hilfe-fuehrt-nicht-aus` | ✓ | ⚠ nie gelaufen | `TEST-cli-args` |
 | `REQ-close-violations-nimmt-nur-guide-regeln` | ✓ | ✓ passed | `TEST-skill-keine-eigene-rechnung` |
 | `REQ-code-governed-quality` | ✓ | ⚠ 1/2 passed | `TEST-code-quality` · `TEST-mvp-e2e` |
 | `REQ-code-quality` | ✓ | ⚠ nie gelaufen | `TEST-code-quality` |
@@ -49,23 +49,23 @@
 | `REQ-confidence-tier` | ✓ | ✓ passed | `TEST-mutate-gate` |
 | `REQ-conops-zugangsliste` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 | `REQ-constraints-skill-vertrag` | ✓ | ✓ passed | `TEST-skill-constraints` |
-| `REQ-contract-test-cases` | ✓ | ✓ passed | `TEST-vertrag-ausdruck` · `TEST-vertragstest-generator` |
-| `REQ-contract-test-generation` | ✓ | ✓ passed | `TEST-vertragstest-generator` |
-| `REQ-contract-test-manual` | ✓ | ✓ passed | `TEST-vertragstest-generator` |
+| `REQ-contract-test-cases` | ✓ | ⚠ 1/2 passed | `TEST-vertrag-ausdruck` · `TEST-vertragstest-generator` |
+| `REQ-contract-test-generation` | ✓ | ⚠ nie gelaufen | `TEST-vertragstest-generator` |
+| `REQ-contract-test-manual` | ✓ | ⚠ nie gelaufen | `TEST-vertragstest-generator` |
 | `REQ-cr-gruppen-rechnen` | ✓ | ✓ passed | `TEST-se-plan-groups` |
 | `REQ-dashboard-ontology-sync` | ✓ | ✓ passed | `TEST-dashboard-ontology-sync` |
-| `REQ-dashboard-readonly` | ✓ | ✓ passed | `TEST-dashboard-readonly` |
+| `REQ-dashboard-readonly` | ✓ | ⚠ nie gelaufen | `TEST-dashboard-readonly` |
 | `REQ-deterministic-serialization` | ✓ | ✓ passed | `TEST-export-graph-guard` · `TEST-roundtrip` |
-| `REQ-diff-an-viewer` | ✓ | ✓ passed | `TEST-readonly-bridge` |
+| `REQ-diff-an-viewer` | ✓ | ⚠ nie gelaufen | `TEST-readonly-bridge` |
 | `REQ-disk-persistence` | ✓ | ✓ passed | `TEST-mvp-e2e` |
-| `REQ-doc-export` | ✓ | ✓ passed | `TEST-auto-export` · `TEST-doc-export` · `TEST-mcp-export` · `TEST-member-name` · `TEST-view-fmea` · `TEST-views-auditor` · `TEST-views-conformance` |
-| `REQ-docked-session-reelects-once` | ✓ | ✓ passed | `TEST-host-shim` |
+| `REQ-doc-export` | ✓ | ⚠ 6/7 passed | `TEST-auto-export` · `TEST-doc-export` · `TEST-mcp-export` · `TEST-member-name` · `TEST-view-fmea` · `TEST-views-auditor` · `TEST-views-conformance` |
+| `REQ-docked-session-reelects-once` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
 | `REQ-docs-taxonomy` | ✓ | ⚠ nie gelaufen | `TEST-docs-taxonomy` |
 | `REQ-done-iff-no-focus` | ✓ | ✓ passed | `TEST-generation-statemachine` |
 | `REQ-ein-adapter-je-akteur` | ✓ | ✓ passed | `TEST-constraint-grenze-adapter` |
 | `REQ-ein-schreibweg` | ✓ | ✓ passed | `TEST-constraint-ein-schreibweg` |
 | `REQ-eingaenge-nur-aus-liste` | ✓ | ✓ passed | `TEST-constraint-ein-schreibweg` |
-| `REQ-element-contract-finding` | ✓ | ✓ passed | `TEST-mutate-schema-guard` · `TEST-readiness-altbestand` |
+| `REQ-element-contract-finding` | ✓ | ⚠ 1/2 passed | `TEST-mutate-schema-guard` · `TEST-readiness-altbestand` |
 | `REQ-elemente-nach-typ-und-suche` | ✓ | ✓ passed | `TEST-list-elements-filter` |
 | `REQ-export-fasst-zusammen` | ✓ | ✓ passed | `TEST-auto-export` |
 | `REQ-export-fehler-kippt-nicht` | ✓ | ✓ passed | `TEST-auto-export` |
@@ -75,143 +75,143 @@
 | `REQ-export-no-clobber` | ✓ | ✓ passed | `TEST-export-graph-guard` · `TEST-mcp-export-guard` |
 | `REQ-export-refuses-until-held-back-repaired` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
 | `REQ-fingerabdruck-bilden` | ✓ | ✓ passed | `TEST-schema-migration` |
-| `REQ-first-session-claims-store-lock` | ✓ | ✓ passed | `TEST-store-lock` |
+| `REQ-first-session-claims-store-lock` | ✓ | ⚠ nie gelaufen | `TEST-store-lock` |
 | `REQ-fmea-checks-entry` | ✓ | ✓ passed | `TEST-fmea-reads-places` |
 | `REQ-fmea-reads-places` | ✓ | ✓ passed | `TEST-fmea-reads-places` |
 | `REQ-formatE-diff-dialect` | ✓ | ✓ passed | `TEST-edge-only-batch` · `TEST-formate-name` · `TEST-roundtrip` |
-| `REQ-formatE-parity` | ✓ | ✓ passed | `TEST-formate-binding` · `TEST-formate-ops` · `TEST-mutate-input-formate` · `TEST-read-format-param` · `TEST-roundtrip` |
+| `REQ-formatE-parity` | ✓ | ⚠ 3/5 passed | `TEST-formate-binding` · `TEST-formate-ops` · `TEST-mutate-input-formate` · `TEST-read-format-param` · `TEST-roundtrip` |
 | `REQ-frame-binding` | ✓ | ⚠ 1/2 passed | `TEST-code-quality` · `TEST-graph-realize` |
-| `REQ-further-session-docks-via-socket` | ✓ | ✓ passed | `TEST-host-shim` |
-| `REQ-gate-judges-and-stores` | ✓ | ✓ passed | `TEST-gate-urteilt-und-speichert` |
+| `REQ-further-session-docks-via-socket` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
+| `REQ-gate-judges-and-stores` | ✓ | ⚠ nie gelaufen | `TEST-gate-urteilt-und-speichert` |
 | `REQ-gate-only-writes` | ✓ | ✓ passed | `TEST-export-graph-guard` · `TEST-graph-realize` · `TEST-path-containment` · `TEST-single-write-door` |
 | `REQ-gate-survives-rule-failure` | ✓ | ⚠ nie gelaufen | `TEST-gate-survives-rule-failure` |
-| `REQ-gate-weist-vertragsfremd-ab` | ✓ | ✓ passed | `TEST-mutate-schema-guard` |
+| `REQ-gate-weist-vertragsfremd-ab` | ✓ | ⚠ nie gelaufen | `TEST-mutate-schema-guard` |
 | `REQ-generate-nennt-suggest` | ✓ | ✓ passed | `TEST-umbau-ausloeser` |
 | `REQ-generate-offener-punkt-als-annahme` | ✓ | ✓ passed | `TEST-decision-texts` |
-| `REQ-graceful-degradation` | ✓ | ✓ passed | `TEST-gve-supervision` · `TEST-reduced-llm` |
+| `REQ-graceful-degradation` | ✓ | ⚠ 1/2 passed | `TEST-gve-supervision` · `TEST-reduced-llm` |
 | `REQ-graph-code-conformance` | ✓ | ✓ passed | `TEST-code-conformance` |
-| `REQ-graph-context-replaces-reading` | ✓ | ✓ passed | `TEST-graph-context-replaces-reading` |
+| `REQ-graph-context-replaces-reading` | ✓ | ⚠ nie gelaufen | `TEST-graph-context-replaces-reading` |
 | `REQ-graph-integrity` | ✓ | ✓ passed | `TEST-codec-validation` · `TEST-graph-integrity` · `TEST-import-sys-anchor` · `TEST-merge-no-duplicate-edge` |
 | `REQ-graph-is-ssot` | ✓ | ✓ passed | `TEST-deny-stale-read` · `TEST-graph-is-ssot` · `TEST-path-containment` |
 | `REQ-graph-snapshot-per-commit` | ✓ | ✓ passed | `TEST-auto-export` · `TEST-graph-time-travel` |
-| `REQ-graph-state-recall` | ✓ | ✓ passed | `TEST-graph-time-travel` · `TEST-reseed` · `TEST-rewind` |
+| `REQ-graph-state-recall` | ✓ | ⚠ 1/3 passed | `TEST-graph-time-travel` · `TEST-reseed` · `TEST-rewind` |
 | `REQ-graph-tests-operational` | ✓ | ✓ passed | `TEST-graph-tests-operational` · `TEST-selective-test-audit` |
-| `REQ-graphcode-md-einstieg` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-graphcode-md-testauswahl` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-graphcode-md-zuege` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
+| `REQ-graphcode-md-einstieg` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-graphcode-md-testauswahl` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-graphcode-md-zuege` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
 | `REQ-grenze-nur-mit-schema` | ✓ | ✓ passed | `TEST-constraint-grenze-adapter` |
-| `REQ-harness-factory-returns-one-owner` | ✓ | ✓ passed | `TEST-store-lock` |
-| `REQ-harness-schema-in-contracts` | ✓ | ✓ passed | `TEST-mcp-symmetry` · `TEST-mutate-schema-guard` |
-| `REQ-health-antwortet-stand` | ✓ | ✓ passed | `TEST-readonly-bridge` |
+| `REQ-harness-factory-returns-one-owner` | ✓ | ⚠ nie gelaufen | `TEST-store-lock` |
+| `REQ-harness-schema-in-contracts` | ✓ | ⚠ 1/2 passed | `TEST-mcp-symmetry` · `TEST-mutate-schema-guard` |
+| `REQ-health-antwortet-stand` | ✓ | ⚠ nie gelaufen | `TEST-readonly-bridge` |
 | `REQ-held-back-edge-does-not-abort-load` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
 | `REQ-held-back-edges-derived-every-call` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
 | `REQ-held-back-edges-in-readiness` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
-| `REQ-hilfe-erklaert-token` | ✓ | ✓ passed | `TEST-help-tool` |
+| `REQ-hilfe-erklaert-token` | ✓ | ⚠ nie gelaufen | `TEST-help-tool` |
 | `REQ-hook-extension-points` | ✓ | ✓ passed | `TEST-hooks` |
 | `REQ-hook-order-deterministic` | ✓ | ✓ passed | `TEST-hooks` |
-| `REQ-host-abbau-3s` | ✓ | ✓ passed | `TEST-session-lifecycle` |
-| `REQ-host-end-visible` | ✓ | ✓ passed | `TEST-host-ende-sichtbar` · `TEST-session-lifecycle` |
-| `REQ-host-ende-sichtbar-client` | ✓ | ✓ passed | `TEST-host-ende-sichtbar` |
-| `REQ-host-holds-only-kuzu-handle` | ✓ | ✓ passed | `TEST-host-shim` |
+| `REQ-host-abbau-3s` | ✓ | ⚠ nie gelaufen | `TEST-session-lifecycle` |
+| `REQ-host-end-visible` | ✓ | ⚠ nie gelaufen | `TEST-host-ende-sichtbar` · `TEST-session-lifecycle` |
+| `REQ-host-ende-sichtbar-client` | ✓ | ⚠ nie gelaufen | `TEST-host-ende-sichtbar` |
+| `REQ-host-holds-only-kuzu-handle` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
 | `REQ-impact-based-testing` | ✓ | ✓ passed | `TEST-mvp-e2e` · `TEST-selective-test-audit` |
-| `REQ-import-code-renames-by-candidate` | ✓ | ✓ passed | `TEST-import-code-umbenennung` |
+| `REQ-import-code-renames-by-candidate` | ✓ | ⚠ nie gelaufen | `TEST-import-code-umbenennung` |
 | `REQ-import-meldet-unbewiesene-req` | ✓ | ✓ passed | `TEST-import-invariant` |
-| `REQ-import-nur-ueber-mutate` | ✓ | ✓ passed | `TEST-bootstrap` |
-| `REQ-import-red-mode` | ✓ | ✓ passed | `TEST-import-red-mode` |
+| `REQ-import-nur-ueber-mutate` | ✓ | ⚠ nie gelaufen | `TEST-bootstrap` |
+| `REQ-import-red-mode` | ✓ | ⚠ nie gelaufen | `TEST-import-red-mode` |
 | `REQ-import-se-ontology` | ✓ | ✓ passed | `TEST-dashboard-ontology-sync` · `TEST-graph-authoring-guide` |
-| `REQ-import-sysml` | ✓ | ✓ passed | `TEST-import-sysml` |
+| `REQ-import-sysml` | ✓ | ⚠ nie gelaufen | `TEST-import-sysml` |
 | `REQ-ingest-je-testref` | ✓ | ✓ passed | `TEST-testreport` |
-| `REQ-init-agent-host` | ✓ | ✓ passed | `TEST-init-verb` |
-| `REQ-init-legt-an` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-init-verb` |
-| `REQ-init-nennt-schritte` | ✓ | ✓ passed | `TEST-init-verb` |
-| `REQ-install-idempotent` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-upgrade` |
+| `REQ-init-agent-host` | ✓ | ⚠ nie gelaufen | `TEST-init-verb` |
+| `REQ-init-legt-an` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` · `TEST-init-verb` |
+| `REQ-init-nennt-schritte` | ✓ | ⚠ nie gelaufen | `TEST-init-verb` |
+| `REQ-install-idempotent` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` · `TEST-upgrade` |
 | `REQ-interactive-capture-suggest` | ✓ | ⚠ 3/4 passed | `TEST-capture` · `TEST-intent-anchors-internal` · `TEST-intent-anchors-wortart` · `TEST-uc-authoring-style` |
 | `REQ-interface-change-escalation` | ✓ | ⚠ nie gelaufen | `TEST-interface-escalation` |
 | `REQ-interface-change-names-dependents` | ✓ | ⚠ nie gelaufen | `TEST-interface-change-names-dependents` |
 | `REQ-interface-schema` | ✓ | ✓ passed | `TEST-readiness-completeness` |
 | `REQ-irr-fremde-quellen` | ✓ | ✓ passed | `TEST-skill-irr-fremde-quellen` |
-| `REQ-kritikalitaet-je-func` | ✓ | ✓ passed | `TEST-graph-metrics` |
+| `REQ-kritikalitaet-je-func` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` |
 | `REQ-lane-red-without-report` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-lane-reports-change` | ✓ | ✓ passed | `TEST-lane-reports-change` |
 | `REQ-laufzeit-reads-answer-path` | ✓ | ✓ passed | `TEST-laufzeit-reads-answer-path` |
-| `REQ-live-event-in-contracts` | ✓ | ✓ passed | `TEST-live-event-contract` |
+| `REQ-live-event-in-contracts` | ✓ | ⚠ nie gelaufen | `TEST-live-event-contract` |
 | `REQ-llm-modell-aus-konfiguration` | ✓ | ✓ passed | `TEST-import-doc-modell` |
 | `REQ-loop-convergence-monitor` | ✓ | ⚠ nie gelaufen | `TEST-loop-convergence-monitor` |
 | `REQ-loop-round-log` | ✓ | ⚠ nie gelaufen | `TEST-loop-round-log` |
-| `REQ-mcp-gate-symmetry` | ✓ | ✓ passed | `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` |
-| `REQ-mcp-liste-ohne-service-operationen` | ✓ | ✓ passed | `TEST-agent-agnostic` |
-| `REQ-mcp-tool-registry` | ✓ | ✓ passed | `TEST-formate-ops` · `TEST-help-tool` · `TEST-mcp-readiness` · `TEST-mcp-stdio-server` |
+| `REQ-mcp-gate-symmetry` | ✓ | ⚠ 1/2 passed | `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` |
+| `REQ-mcp-liste-ohne-service-operationen` | ✓ | ⚠ nie gelaufen | `TEST-agent-agnostic` |
+| `REQ-mcp-tool-registry` | ✓ | ⚠ nie gelaufen | `TEST-formate-ops` · `TEST-help-tool` · `TEST-mcp-readiness` · `TEST-mcp-stdio-server` |
 | `REQ-measurement-vector-contract-tested` | ✓ | ⚠ nie gelaufen | `TEST-measurement-vector-contract` |
-| `REQ-merge-ohne-konflikt` | ✓ | ✓ passed | `TEST-merge` |
+| `REQ-merge-ohne-konflikt` | ✓ | ⚠ nie gelaufen | `TEST-merge` |
 | `REQ-messpfad-meldet-vertragsfremd` | ✓ | ✓ passed | `TEST-readiness-altbestand` |
-| `REQ-messstand-nachvollziehbar` | ✓ | ✓ passed | `TEST-graph-metrics` · `TEST-mcp-readiness` |
-| `REQ-metrics-constraint-carriers` | ✓ | ✓ passed | `TEST-graph-metrics` |
-| `REQ-metrics-risk-scope` | ✓ | ✓ passed | `TEST-graph-metrics` |
-| `REQ-model-exchange-post` | ✓ | ✓ passed | `TEST-doc-export` · `TEST-import-code-verb` |
-| `REQ-model-exchange-pre` | ✓ | ✓ passed | `TEST-import-code-verb` |
+| `REQ-messstand-nachvollziehbar` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` · `TEST-mcp-readiness` |
+| `REQ-metrics-constraint-carriers` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` |
+| `REQ-metrics-risk-scope` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` |
+| `REQ-model-exchange-post` | ✓ | ⚠ nie gelaufen | `TEST-doc-export` · `TEST-import-code-verb` |
+| `REQ-model-exchange-pre` | ✓ | ⚠ nie gelaufen | `TEST-import-code-verb` |
 | `REQ-model-lane-fixed-set` | ✓ | ✓ passed | `TEST-verify-model-set` |
-| `REQ-modell-befragen` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-modellaustausch` | ✓ | ✓ passed | `TEST-doc-export` · `TEST-import-invariant` |
+| `REQ-modell-befragen` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-modellaustausch` | ✓ | ⚠ 1/2 passed | `TEST-doc-export` · `TEST-import-invariant` |
 | `REQ-modulebene-reads-and-separates` | ✓ | ✓ passed | `TEST-modulebene-reads-and-separates` |
-| `REQ-modulkennzahlen-je-mod` | ✓ | ✓ passed | `TEST-graph-metrics` |
+| `REQ-modulkennzahlen-je-mod` | ✓ | ⚠ nie gelaufen | `TEST-graph-metrics` |
 | `REQ-monotone-convergence` | ✓ | ✓ passed | `TEST-monotone-convergence` |
 | `REQ-mutate-befund-je-element` | ✓ | ✓ passed | `TEST-mutate-violations-leser` |
-| `REQ-mutation-emits-event` | ✓ | ✓ passed | `TEST-create-harness-smoke` · `TEST-live-view` |
+| `REQ-mutation-emits-event` | ✓ | ⚠ 1/2 passed | `TEST-create-harness-smoke` · `TEST-live-view` |
 | `REQ-near-duplicate-detection` | ✓ | ✓ passed | `TEST-nd-similarity` |
-| `REQ-no-extraction` | ✓ | ⚠ 1/2 passed | `TEST-capture` · `TEST-import-code-verb` |
-| `REQ-npx-distribution` | ✓ | ✓ passed | `TEST-distribution` |
-| `REQ-one-gate-per-repo` | ✓ | ✓ passed | `TEST-mcp-symmetry` · `TEST-mutate-gate` · `TEST-store-lock` |
+| `REQ-no-extraction` | ✓ | ⚠ nie gelaufen | `TEST-capture` · `TEST-import-code-verb` |
+| `REQ-npx-distribution` | ✓ | ⚠ nie gelaufen | `TEST-distribution` |
+| `REQ-one-gate-per-repo` | ✓ | ⚠ 2/3 passed | `TEST-mcp-symmetry` · `TEST-mutate-gate` · `TEST-store-lock` |
 | `REQ-open-point-asked` | ✓ | ✓ passed | `TEST-deny-headless-question` |
 | `REQ-optimize-probes-and-presents` | ✓ | ✓ passed | `TEST-optimize-presents-impact` |
 | `REQ-phase-gate-not-skippable` | ✓ | ✓ passed | `TEST-phase-gate-not-skippable` |
 | `REQ-plan-gruppen` | ✓ | ✓ passed | `TEST-se-plan-groups` |
 | `REQ-plan-stufe-null` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 | `REQ-planmodus-meldet-nichts` | ✓ | ✓ passed | `TEST-lane-reports-change` |
-| `REQ-post-agent-query` | ✓ | ✓ passed | `TEST-impact-subgraph` |
+| `REQ-post-agent-query` | ✓ | ⚠ nie gelaufen | `TEST-impact-subgraph` |
 | `REQ-post-apply-gate` | ✓ | ✓ passed | `TEST-mutate-gate` |
 | `REQ-post-capture` | ✓ | ⚠ nie gelaufen | `TEST-capture` |
 | `REQ-post-emit-trajectory` | ✓ | ✓ passed | `TEST-learning-emit` |
-| `REQ-post-emit-update-event` | ✓ | ✓ passed | `TEST-live-view` |
-| `REQ-post-export-markdown` | ✓ | ✓ passed | `TEST-doc-export` |
-| `REQ-post-harness-cli` | ✓ | ✓ passed | `TEST-cli-scaffold` |
+| `REQ-post-emit-update-event` | ✓ | ⚠ nie gelaufen | `TEST-live-view` |
+| `REQ-post-export-markdown` | ✓ | ⚠ nie gelaufen | `TEST-doc-export` |
+| `REQ-post-harness-cli` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
 | `REQ-post-impact-testing` | ✓ | ✓ passed | `TEST-mvp-e2e` |
-| `REQ-post-import` | ✓ | ✓ passed | `TEST-import-code-verb` |
-| `REQ-post-merge-nodes` | ✓ | ✓ passed | `TEST-merge` |
+| `REQ-post-import` | ✓ | ⚠ nie gelaufen | `TEST-import-code-verb` |
+| `REQ-post-merge-nodes` | ✓ | ⚠ nie gelaufen | `TEST-merge` |
 | `REQ-post-modelfree-gate` | ✓ | ✓ passed | `TEST-reduced-llm` |
 | `REQ-precise-context` | ✓ | ⚠ 3/4 passed | `TEST-inject-graph-slice` · `TEST-mvp-e2e` · `TEST-token-efficiency` · `TEST-violation-context` |
 | `REQ-precommit-timeout` | ✓ | ✓ passed | `TEST-hooks` |
 | `REQ-profil-laden` | ✓ | ✓ passed | `TEST-target-profile` |
-| `REQ-progressive-expansion` | ✓ | ✓ passed | `TEST-impact-subgraph` |
+| `REQ-progressive-expansion` | ✓ | ⚠ nie gelaufen | `TEST-impact-subgraph` |
 | `REQ-prompt-provenance` | ✓ | ✓ passed | `TEST-prompt-provenance` |
-| `REQ-proxy-alter-code-keine-befoerderung` | ✓ | ✓ passed | `TEST-host-shim` |
-| `REQ-proxy-reicht-an-host` | ✓ | ✓ passed | `TEST-host-shim` |
+| `REQ-proxy-alter-code-keine-befoerderung` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
+| `REQ-proxy-reicht-an-host` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
 | `REQ-published-counts-match-code` | ✓ | ✓ passed | `TEST-claude-md-toolsearch` · `TEST-published-counts-match-code` · `TEST-skill-kinds-werte` · `TEST-skill-rule-ids` |
-| `REQ-quality-metric` | ✓ | ⚠ 2/3 passed | `TEST-code-quality` · `TEST-graph-metrics` · `TEST-retro-kpi` |
-| `REQ-query-precision` | ✓ | ✓ passed | `TEST-impact-subgraph` · `TEST-read-format-param` |
+| `REQ-quality-metric` | ✓ | ⚠ 1/3 passed | `TEST-code-quality` · `TEST-graph-metrics` · `TEST-retro-kpi` |
+| `REQ-query-precision` | ✓ | ⚠ 1/2 passed | `TEST-impact-subgraph` · `TEST-read-format-param` |
 | `REQ-readiness-completeness` | ✓ | ✓ passed | `TEST-readiness-completeness` |
 | `REQ-readiness-model` | ✓ | ✓ passed | `TEST-readiness-model` · `TEST-views-auditor` |
-| `REQ-readiness-schwaechste-stufe` | ✓ | ✓ passed | `TEST-mcp-readiness` |
-| `REQ-readiness-transparent` | ✓ | ✓ passed | `TEST-dashboard-readonly` · `TEST-help-content-coverage` · `TEST-help-projection` · `TEST-help-tool` · `TEST-mcp-readiness` |
-| `REQ-readonly-bridge` | ✓ | ✓ passed | `TEST-bridge-follows-lock` · `TEST-readonly-bridge` |
-| `REQ-real-health-check` | ✓ | ✓ passed | `TEST-readonly-bridge` |
+| `REQ-readiness-schwaechste-stufe` | ✓ | ⚠ nie gelaufen | `TEST-mcp-readiness` |
+| `REQ-readiness-transparent` | ✓ | ⚠ 2/5 passed | `TEST-dashboard-readonly` · `TEST-help-content-coverage` · `TEST-help-projection` · `TEST-help-tool` · `TEST-mcp-readiness` |
+| `REQ-readonly-bridge` | ✓ | ⚠ nie gelaufen | `TEST-bridge-follows-lock` · `TEST-readonly-bridge` |
+| `REQ-real-health-check` | ✓ | ⚠ nie gelaufen | `TEST-readonly-bridge` |
 | `REQ-recommend-next-step` | ✓ | ⚠ nie gelaufen | `TEST-recommend-next-step` |
 | `REQ-reduced-llm` | ✓ | ✓ passed | `TEST-reduced-llm` |
-| `REQ-remove-loescht-eigene-pfade` | ✓ | ✓ passed | `TEST-cli-scaffold` |
-| `REQ-render-document` | ✓ | ✓ passed | `TEST-render-verb` |
-| `REQ-render-sysml` | ✓ | ✓ passed | `TEST-render-sysml` |
-| `REQ-repo-install` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-distribution` · `TEST-init-verb` · `TEST-opencode-plugin` |
-| `REQ-repo-uninstall` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-opencode-plugin` |
-| `REQ-repo-update` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-upgrade` |
-| `REQ-reseed-ersetzt-store` | ✓ | ✓ passed | `TEST-reseed` |
-| `REQ-reseed-meldet-zahlen` | ✓ | ✓ passed | `TEST-reseed` |
-| `REQ-reseed-ohne-verschraenkung` | ✓ | ✓ passed | `TEST-store-lock` |
-| `REQ-reseed-sichert-vorher` | ✓ | ✓ passed | `TEST-import-code-verb` |
+| `REQ-remove-loescht-eigene-pfade` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
+| `REQ-render-document` | ✓ | ⚠ nie gelaufen | `TEST-render-verb` |
+| `REQ-render-sysml` | ✓ | ⚠ nie gelaufen | `TEST-render-sysml` |
+| `REQ-repo-install` | ✓ | ⚠ 1/4 passed | `TEST-cli-scaffold` · `TEST-distribution` · `TEST-init-verb` · `TEST-opencode-plugin` |
+| `REQ-repo-uninstall` | ✓ | ⚠ 1/2 passed | `TEST-cli-scaffold` · `TEST-opencode-plugin` |
+| `REQ-repo-update` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` · `TEST-upgrade` |
+| `REQ-reseed-ersetzt-store` | ✓ | ⚠ nie gelaufen | `TEST-reseed` |
+| `REQ-reseed-meldet-zahlen` | ✓ | ⚠ nie gelaufen | `TEST-reseed` |
+| `REQ-reseed-ohne-verschraenkung` | ✓ | ⚠ nie gelaufen | `TEST-store-lock` |
+| `REQ-reseed-sichert-vorher` | ✓ | ⚠ nie gelaufen | `TEST-import-code-verb` |
 | `REQ-responsiveness` | ✓ | ⚠ nie gelaufen | `TEST-responsiveness` |
-| `REQ-retro-misst-einstieg` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-retro-misst-modellfragen` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-retro-misst-zuege` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-rewind-liest-snapshot` | ✓ | ✓ passed | `TEST-rewind` |
-| `REQ-risk-audit-evaluation-unowned` | ✓ | ✓ passed | `TEST-audit-trail-projection` |
+| `REQ-retro-misst-einstieg` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-retro-misst-modellfragen` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-retro-misst-zuege` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-rewind-liest-snapshot` | ✓ | ⚠ nie gelaufen | `TEST-rewind` |
+| `REQ-risk-audit-evaluation-unowned` | ✓ | ⚠ nie gelaufen | `TEST-audit-trail-projection` |
 | `REQ-risk-auto-export-fails-silently` | ✓ | ✓ passed | `TEST-auto-export` |
 | `REQ-risk-client-holds-stale-tool-list` | ✓ | ⚠ nie gelaufen | `TEST-tool-list-change-announced` |
 | `REQ-risk-edge-vanishes-silently` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
@@ -220,7 +220,7 @@
 | `REQ-risk-loop-degradation` | ✓ | ⚠ nie gelaufen | `TEST-loop-convergence-monitor` |
 | `REQ-risk-loop-oscillation` | ✓ | ⚠ nie gelaufen | `TEST-loop-round-log` |
 | `REQ-risk-measurement-vector-contract-unbound` | ✓ | ⚠ nie gelaufen | `TEST-measurement-vector-contract` |
-| `REQ-risk-owner-ends-with-docked-sessions` | ✓ | ✓ passed | `TEST-host-shim` |
+| `REQ-risk-owner-ends-with-docked-sessions` | ✓ | ⚠ nie gelaufen | `TEST-host-shim` |
 | `REQ-risk-partial-store-after-reseed` | ✓ | ✓ passed | `TEST-export-graph-guard` |
 | `REQ-risk-selection-misses-red-test` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-risk-shared-steering-promise` | ✓ | ⚠ nie gelaufen | `TEST-steering-promise-one-owner` |
@@ -231,14 +231,14 @@
 | `REQ-risk-steering-delta-missing` | ✓ | ⚠ nie gelaufen | `TEST-steering-delta-in-answer` |
 | `REQ-risk-store-unreadable` | ✓ | ✓ passed | `TEST-store-recovery` |
 | `REQ-roundtrip-conformance` | ✓ | ✓ passed | `TEST-roundtrip` |
-| `REQ-rule-calibration` | ✓ | ✓ passed | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` |
+| `REQ-rule-calibration` | ✓ | ⚠ nie gelaufen | `TEST-audit-rules-passed` · `TEST-audit-skill-und-feuerbild` · `TEST-rule-calibration` · `TEST-skill-nennt-parameter` |
 | `REQ-rule-enforcement` | ✓ | ✓ passed | `TEST-mutate-gate` · `TEST-nd-similarity` · `TEST-violation-context` |
 | `REQ-rules-scope-all` | ✓ | ✓ passed | `TEST-rules-scope` |
 | `REQ-schema-version-migration` | ✓ | ✓ passed | `TEST-schema-migration` |
 | `REQ-schlupf-aus-ci` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-schlupf-ci-zeile` | ✓ | ✓ passed | `TEST-test-schlupf` |
 | `REQ-schlupf-gegen-auswahl` | ✓ | ✓ passed | `TEST-test-schlupf` |
-| `REQ-schreiben-nur-mit-lock` | ✓ | ✓ passed | `TEST-store-lock` · `TEST-store-zwei-schreiber` |
+| `REQ-schreiben-nur-mit-lock` | ✓ | ⚠ 1/2 passed | `TEST-store-lock` · `TEST-store-zwei-schreiber` |
 | `REQ-schritt-an-gate` | ✓ | ✓ passed | `TEST-generate-stufen` |
 | `REQ-se-help-erklaert-aus-graph-help` | ✓ | ✓ passed | `TEST-skill-se-help` |
 | `REQ-se-plan-nennt-gruppen` | ✓ | ✓ passed | `TEST-se-plan-groups` |
@@ -249,42 +249,42 @@
 | `REQ-se-test-ui-red-first` | ✓ | ✓ passed | `TEST-skill-red-first` |
 | `REQ-seed-prueft-kanten` | ✓ | ✓ passed | `TEST-import-rejected-traces` |
 | `REQ-selective-code-lane` | ✓ | ✓ passed | `TEST-selection-measured-loads` · `TEST-selective-test-audit` |
-| `REQ-self-contained-dist` | ✓ | ✓ passed | `TEST-distribution` |
-| `REQ-service-verb-ruft-host` | ✓ | ✓ passed | `TEST-service-verbs` |
-| `REQ-session-leaves-nothing-behind` | ✓ | ✓ passed | `TEST-repo-lifecycle` · `TEST-session-lifecycle` |
+| `REQ-self-contained-dist` | ✓ | ⚠ nie gelaufen | `TEST-distribution` |
+| `REQ-service-verb-ruft-host` | ✓ | ⚠ nie gelaufen | `TEST-service-verbs` |
+| `REQ-session-leaves-nothing-behind` | ✓ | ⚠ nie gelaufen | `TEST-repo-lifecycle` · `TEST-session-lifecycle` |
 | `REQ-shared-views-no-fork` | ✓ | ✓ passed | `TEST-shared-views-no-fork` · `TEST-views-conformance` |
-| `REQ-single-kuzu-owner` | ✓ | ✓ passed | `TEST-bridge-follows-lock` · `TEST-gve-autostart` · `TEST-host-shim` · `TEST-mvp-e2e` · `TEST-session-lifecycle` · `TEST-status-verb` · `TEST-store-lock` |
-| `REQ-single-measurement-path` | ✓ | ✓ passed | `TEST-graph-metrics` · `TEST-single-measurement-path` · `TEST-steering-snapshot` |
+| `REQ-single-kuzu-owner` | ✓ | ⚠ 2/7 passed | `TEST-bridge-follows-lock` · `TEST-gve-autostart` · `TEST-host-shim` · `TEST-mvp-e2e` · `TEST-session-lifecycle` · `TEST-status-verb` · `TEST-store-lock` |
+| `REQ-single-measurement-path` | ✓ | ⚠ 2/3 passed | `TEST-graph-metrics` · `TEST-single-measurement-path` · `TEST-steering-snapshot` |
 | `REQ-single-store` | ✓ | ✓ passed | `TEST-mvp-e2e` |
-| `REQ-single-transport` | ✓ | ✓ passed | `TEST-mcp-stdio-server` |
-| `REQ-single-write-door` | ✓ | ✓ passed | `TEST-host-shim` · `TEST-mutate-input-formate` · `TEST-occ` · `TEST-single-write-door` |
-| `REQ-sitzung-einstieg` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
-| `REQ-sitzungen-tragen-ein` | ✓ | ✓ passed | `TEST-gve-supervision` |
+| `REQ-single-transport` | ✓ | ⚠ nie gelaufen | `TEST-mcp-stdio-server` |
+| `REQ-single-write-door` | ✓ | ⚠ 2/4 passed | `TEST-host-shim` · `TEST-mutate-input-formate` · `TEST-occ` · `TEST-single-write-door` |
+| `REQ-sitzung-einstieg` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
+| `REQ-sitzungen-tragen-ein` | ✓ | ⚠ nie gelaufen | `TEST-gve-supervision` |
 | `REQ-skill-authors-through-gate` | ✓ | ✓ passed | `TEST-skill-authors-through-gate` |
 | `REQ-skill-import-code-nennt-verb` | ✓ | ✓ passed | `TEST-skill-import-code-nennt-verb` |
 | `REQ-skill-reads-only` | ✓ | ✓ passed | `TEST-skill-reports-measured-values` |
-| `REQ-skills-sync-entfernt-fremde-skills` | ✓ | ✓ passed | `TEST-cli-scaffold` |
-| `REQ-skills-sync-gleicht-ab` | ✓ | ✓ passed | `TEST-cli-scaffold` |
+| `REQ-skills-sync-entfernt-fremde-skills` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
+| `REQ-skills-sync-gleicht-ab` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
 | `REQ-small-model-viable` | ✓ | ✓ passed | `TEST-mvp-e2e` · `TEST-reduced-llm` |
 | `REQ-snapshot-drift-notice` | ✓ | ✓ passed | `TEST-snapshot-drift` |
 | `REQ-spur-meldet-zurueck` | ✓ | ✓ passed | `TEST-lane-reports-change` |
-| `REQ-srs-29148` | ✓ | ✓ passed | `TEST-doc-export` |
-| `REQ-sse-strom` | ✓ | ✓ passed | `TEST-readonly-bridge` |
+| `REQ-srs-29148` | ✓ | ⚠ nie gelaufen | `TEST-doc-export` |
+| `REQ-sse-strom` | ✓ | ⚠ nie gelaufen | `TEST-readonly-bridge` |
 | `REQ-stage-names-enumerated` | ✓ | ⚠ nie gelaufen | `TEST-stage-names-enumerated` |
 | `REQ-stand-verlauf` | ✓ | ✓ passed | `TEST-stand-verlauf` |
-| `REQ-status-sammeln` | ✓ | ✓ passed | `TEST-status-verb` |
-| `REQ-stdio-fuehrt-im-repo-aus` | ✓ | ✓ passed | `TEST-mcp-stdio-server` |
+| `REQ-status-sammeln` | ✓ | ⚠ nie gelaufen | `TEST-status-verb` |
+| `REQ-stdio-fuehrt-im-repo-aus` | ✓ | ⚠ nie gelaufen | `TEST-mcp-stdio-server` |
 | `REQ-steering-delta-in-answer-tested` | ✓ | ⚠ nie gelaufen | `TEST-steering-delta-in-answer` |
 | `REQ-steering-from-metrics` | ✓ | ✓ passed | `TEST-artifact-coupling` · `TEST-first-step` |
 | `REQ-steering-post` | ✓ | ✓ passed | `TEST-single-measurement-path` |
 | `REQ-steering-pre` | ✓ | ✓ passed | `TEST-single-measurement-path` |
 | `REQ-steering-promise-one-owner` | ✓ | ⚠ nie gelaufen | `TEST-steering-promise-one-owner` |
 | `REQ-store-folgt-fingerabdruck` | ✓ | ✓ passed | `TEST-schema-migration` |
-| `REQ-store-lock-uebernahme` | ✓ | ✓ passed | `TEST-store-lock` |
+| `REQ-store-lock-uebernahme` | ✓ | ⚠ nie gelaufen | `TEST-store-lock` |
 | `REQ-store-recovery` | ✓ | ✓ passed | `TEST-store-recovery` |
 | `REQ-structural-rule-shared` | ✓ | ✓ passed | `TEST-graph-authoring-guide` · `TEST-mutate-gate` |
-| `REQ-structure-driven` | ✓ | ⚠ 2/3 passed | `TEST-code-quality` · `TEST-mutate-schema-guard` · `TEST-se-plan-ordering` |
-| `REQ-subgraph-slicing` | ✓ | ✓ passed | `TEST-impact-subgraph` · `TEST-inject-graph-slice` |
+| `REQ-structure-driven` | ✓ | ⚠ 1/3 passed | `TEST-code-quality` · `TEST-mutate-schema-guard` · `TEST-se-plan-ordering` |
+| `REQ-subgraph-slicing` | ✓ | ⚠ 1/2 passed | `TEST-impact-subgraph` · `TEST-inject-graph-slice` |
 | `REQ-target-shifts-ranking` | ✓ | ✓ passed | `TEST-target-profile` · `TEST-target-shifts-ranking` |
 | `REQ-target-state` | ✓ | ⚠ nie gelaufen | `TEST-target-state` |
 | `REQ-test-result-withdrawn-on-change` | ✓ | ✓ passed | `TEST-test-result-withdrawn-on-change` |
@@ -298,38 +298,38 @@
 | `REQ-tests-aufloesen` | ✓ | ✓ passed | `TEST-test-runnable-binding` |
 | `REQ-tests-aus-changeset` | ✓ | ✓ passed | `TEST-graph-tests-operational` |
 | `REQ-testspur-passt-zum-diff` | ✓ | ✓ passed | `TEST-selective-test-audit` · `TEST-verify-model-set` |
-| `REQ-thresholds-from-config` | ✓ | ✓ passed | `TEST-target-profile` · `TEST-thresholds-from-config` |
-| `REQ-token-efficiency` | ✓ | ⚠ 3/4 passed | `TEST-audit-trail-projection` · `TEST-mutate-violations` · `TEST-token-efficiency` · `TEST-working-set-spezlauf` |
-| `REQ-tool-input-parsed-once` | ✓ | ✓ passed | `TEST-werkzeug-eingang-geparst` |
+| `REQ-thresholds-from-config` | ✓ | ⚠ 1/2 passed | `TEST-target-profile` · `TEST-thresholds-from-config` |
+| `REQ-token-efficiency` | ✓ | ⚠ 2/4 passed | `TEST-audit-trail-projection` · `TEST-mutate-violations` · `TEST-token-efficiency` · `TEST-working-set-spezlauf` |
+| `REQ-tool-input-parsed-once` | ✓ | ⚠ nie gelaufen | `TEST-werkzeug-eingang-geparst` |
 | `REQ-top-level-ein-eingangsknoten-je-kette` | ✓ | ✓ passed | `TEST-skill-top-level-ausloeser` |
 | `REQ-trade-cr-ueber-aise` | ✓ | ✓ passed | `TEST-skill-cr-ueber-aise` |
 | `REQ-trajectory-emit` | ✓ | ✓ passed | `TEST-create-harness-smoke` · `TEST-learning-emit` |
-| `REQ-typbindung` | ✓ | ✓ passed | `TEST-typbindung` |
-| `REQ-typbindung-regeln` | ✓ | ✓ passed | `TEST-typbindung` |
+| `REQ-typbindung` | ✓ | ⚠ nie gelaufen | `TEST-typbindung` |
+| `REQ-typbindung-regeln` | ✓ | ⚠ nie gelaufen | `TEST-typbindung` |
 | `REQ-umbau-haelt-vorhersage` | ✓ | ✓ passed | `TEST-applied-suggestion-moves-target` · `TEST-target-shifts-ranking` |
 | `REQ-umbau-modellzug-vor-loeschen` | ✓ | ✓ passed | `TEST-skill-faq-angleich` · `TEST-skill-faq-ergaenzung` |
-| `REQ-umfrage-bemerkt-tod` | ✓ | ✓ passed | `TEST-gve-supervision` |
-| `REQ-update-behaelt-store` | ✓ | ✓ passed | `TEST-cli-scaffold` |
-| `REQ-update-entfernt-fremde-skills` | ✓ | ✓ passed | `TEST-cli-scaffold` |
-| `REQ-update-traegt-policy-ein` | ✓ | ✓ passed | `TEST-upgrade` |
-| `REQ-upgrade-check-zaehlt-fremde-skills` | ✓ | ✓ passed | `TEST-upgrade` |
-| `REQ-upgrade-entfernt-fremde-skills` | ✓ | ✓ passed | `TEST-cli-scaffold` · `TEST-upgrade` |
+| `REQ-umfrage-bemerkt-tod` | ✓ | ⚠ nie gelaufen | `TEST-gve-supervision` |
+| `REQ-update-behaelt-store` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
+| `REQ-update-entfernt-fremde-skills` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` |
+| `REQ-update-traegt-policy-ein` | ✓ | ⚠ nie gelaufen | `TEST-upgrade` |
+| `REQ-upgrade-check-zaehlt-fremde-skills` | ✓ | ⚠ nie gelaufen | `TEST-upgrade` |
+| `REQ-upgrade-entfernt-fremde-skills` | ✓ | ⚠ nie gelaufen | `TEST-cli-scaffold` · `TEST-upgrade` |
 | `REQ-verify-code-plan-nennt-spur` | ✓ | ✓ passed | `TEST-verify-code-plan` |
-| `REQ-versioned-broadcast` | ✓ | ✓ passed | `TEST-live-view` |
+| `REQ-versioned-broadcast` | ✓ | ⚠ nie gelaufen | `TEST-live-view` |
 | `REQ-versioned-cache` | ✓ | ⚠ nie gelaufen | `TEST-cache` |
-| `REQ-viewer-owned-by-repo` | ✓ | ✓ passed | `TEST-gve-autostart` · `TEST-gve-supervision` |
-| `REQ-viewer-ueberlebt-host` | ✓ | ✓ passed | `TEST-gve-supervision` · `TEST-host-ende-sichtbar` |
+| `REQ-viewer-owned-by-repo` | ✓ | ⚠ 1/2 passed | `TEST-gve-autostart` · `TEST-gve-supervision` |
+| `REQ-viewer-ueberlebt-host` | ✓ | ⚠ nie gelaufen | `TEST-gve-supervision` · `TEST-host-ende-sichtbar` |
 | `REQ-violations-nennt-suggest` | ✓ | ✓ passed | `TEST-umbau-ausloeser` |
 | `REQ-vitest-aufruf-aus-tests` | ✓ | ✓ passed | `TEST-test-runnable-binding` |
 | `REQ-vorbereitung-constraints` | ✓ | ✓ passed | `TEST-vorbereitung-reads-metrics` |
 | `REQ-vorbereitung-reads-metrics` | ✓ | ✓ passed | `TEST-vorbereitung-reads-metrics` |
-| `REQ-werkzeuge-wirken-im-repo` | ✓ | ✓ passed | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` |
-| `REQ-zuege-sparen` | ✓ | ✓ passed | `TEST-sitzung-kpi` |
+| `REQ-werkzeuge-wirken-im-repo` | ✓ | ⚠ nie gelaufen | `TEST-mcp-stdio-server` · `TEST-werkzeug-eingang-geparst` |
+| `REQ-zuege-sparen` | ✓ | ⚠ nie gelaufen | `TEST-sitzung-kpi` |
 | `REQ-zug-zeigt-kennzahlen-danach` | ✓ | ✓ passed | `TEST-zug-kennzahlen-danach` |
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
 Coverage: 319/319 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Belegt: 152/319 REQ bestanden (48%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 
@@ -396,7 +396,7 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-author-uc` → `FUNC-agent-loop` | `FLOW-anleitung-author-uc` | `FCHAIN-skill-authoring` | `TEST-skill-moves-are-legal` |  |  |
 | `FUNC-authoring-guide` → `FUNC-agent-loop` | `FLOW-channel-grammar` | `FCHAIN-grammar-query` | ⚠ keine Abdeckung |  |  |
 | `FUNC-auto-export` → `FUNC-graph-export-snapshot` | `FLOW-query-request-auto-export` | `FCHAIN-session-end` · `FCHAIN-snapshot-freshness` | `TEST-auto-export` · `TEST-graph-time-travel` · `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
-| `FUNC-bind-tools` → `FUNC-graph-mutate-tool` | `FLOW-mutate-call` | `FCHAIN-docked-session` · `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-bind-tools` → `FUNC-graph-mutate-tool` | `FLOW-mutate-call` | `FCHAIN-docked-session` · `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-bind-tools` → `FUNC-serve-stdio` | `FLOW-tool-registry` | `FCHAIN-docked-session` · `FCHAIN-host-start` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-bind-tools` → `FUNC-tool-context` | `FLOW-context-request` | `FCHAIN-host-start` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-chain-metrics` → `FUNC-graph-metrics` | `FLOW-chain-metrics` | `FCHAIN-dashboard-metrics` · `FCHAIN-skill-authoring` · `FCHAIN-skill-report` | `TEST-skill-moves-are-legal` |  |  |
@@ -404,11 +404,11 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-check-code-conformance` → `FUNC-graph-readiness` | `FLOW-conformance-findings` | `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |
 | `FUNC-check-code-conformance` → `FUNC-rules-tool` | `FLOW-conformance-findings` | `FCHAIN-skill-help` · `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |
 | `FUNC-claim-store-lock` → `FUNC-open-store` | `FLOW-store-ownership` | `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-export-graph-guard` · `TEST-import-code-verb` · `TEST-import-rejected-traces` · `TEST-tool-list-change-announced` | conformance, integration, unit | passed |
-| `FUNC-claim-store-lock` → `FUNC-session-shutdown` | `FLOW-lock-lost` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
+| `FUNC-claim-store-lock` → `FUNC-session-shutdown` | `FLOW-lock-lost` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration |  |
 | `FUNC-cli-dispatch` → `FUNC-collect-status` | `FLOW-cli-command` | `FCHAIN-repo-lifecycle` | ⚠ keine Abdeckung |  |  |
 | `FUNC-cli-dispatch` → `FUNC-graph-store` | `FLOW-store-close-cli` | `FCHAIN-host-start` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-export-graph-guard` · `TEST-import-code-verb` · `TEST-import-rejected-traces` · `TEST-tool-list-change-announced` | conformance, integration, unit | passed |
 | `FUNC-cli-dispatch` → `FUNC-harness-cli` | `FLOW-cli-command` | `FCHAIN-repo-lifecycle` | ⚠ keine Abdeckung |  |  |
-| `FUNC-cli-dispatch` → `FUNC-import-code-verb` | `FLOW-cli-command` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-cli-dispatch` → `FUNC-import-code-verb` | `FLOW-cli-command` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-cli-dispatch` → `FUNC-init-verb` | `FLOW-cli-command` | `FCHAIN-repo-lifecycle` | ⚠ keine Abdeckung |  |  |
 | `FUNC-cli-dispatch` → `FUNC-render-verb` | `FLOW-cli-command` | `FCHAIN-render-document` | ⚠ keine Abdeckung |  |  |
 | `FUNC-cli-dispatch` → `FUNC-rewind` | `FLOW-cli-command` | `FCHAIN-recall` | `TEST-export-graph-guard` · `TEST-import-rejected-traces` | integration, unit | passed |
@@ -428,7 +428,7 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-cr-groups` → `FUNC-export-markdown` | `FLOW-cr-groups` | `FCHAIN-doc-export` | ⚠ keine Abdeckung |  |  |
 | `FUNC-create-harness` → `FUNC-claim-store-lock` | `FLOW-store-build` | `FCHAIN-host-start` · `FCHAIN-http-host` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-export-graph-guard` · `TEST-import-code-verb` · `TEST-import-rejected-traces` · `TEST-tool-list-change-announced` | conformance, integration, unit | passed |
 | `FUNC-create-harness` → `FUNC-graph-store` | `FLOW-store-build` | `FCHAIN-host-start` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-export-graph-guard` · `TEST-import-code-verb` · `TEST-import-rejected-traces` · `TEST-tool-list-change-announced` | conformance, integration, unit | passed |
-| `FUNC-create-harness` → `FUNC-import-code-verb` | `FLOW-harness-handle` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-create-harness` → `FUNC-import-code-verb` | `FLOW-harness-handle` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-create-harness` → `FUNC-load-config` | `FLOW-config-request` | `FCHAIN-host-start` · `FCHAIN-http-host` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-create-harness` → `FUNC-own-kuzu-host` | `FLOW-harness-handle` | `FCHAIN-host-start` · `FCHAIN-http-host` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-create-harness` → `FUNC-rewind` | `FLOW-harness-handle` | `FCHAIN-recall` | `TEST-export-graph-guard` · `TEST-import-rejected-traces` | integration, unit | passed |
@@ -484,7 +484,7 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-graph-mutate-tool` → `FUNC-compute-steering-delta` | `FLOW-steering-pair` | `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
 | `FUNC-graph-mutate-tool` → `FUNC-decode` | `FLOW-formatE-tool` | `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` | `TEST-auto-export` · `TEST-capture` · `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-create-harness-smoke` · `TEST-doc-export` · `TEST-graph-time-travel` · `TEST-gve-supervision` · `TEST-import-code-verb` · `TEST-intent-anchors-internal` · `TEST-intent-anchors-wortart` · `TEST-live-view` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-skill-moves-are-legal` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` · `TEST-uc-authoring-style` | acceptance, conformance, e2e, integration, performance, unit | passed |
 | `FUNC-graph-mutate-tool` → `FUNC-host-socket` | `FLOW-mutate-answer-host-socket` | `FCHAIN-docked-session` | ⚠ keine Abdeckung |  |  |
-| `FUNC-graph-mutate-tool` → `FUNC-import-code-verb` | `FLOW-mutate-answer-import-code-verb` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-graph-mutate-tool` → `FUNC-import-code-verb` | `FLOW-mutate-answer-import-code-verb` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-graph-mutate-tool` → `FUNC-mutate` | `FLOW-mutate-cmd-tool` | `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` | `TEST-auto-export` · `TEST-capture` · `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-create-harness-smoke` · `TEST-doc-export` · `TEST-graph-time-travel` · `TEST-gve-supervision` · `TEST-import-code-verb` · `TEST-intent-anchors-internal` · `TEST-intent-anchors-wortart` · `TEST-live-view` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-skill-moves-are-legal` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` · `TEST-uc-authoring-style` | acceptance, conformance, e2e, integration, performance, unit | passed |
 | `FUNC-graph-mutate-tool` → `FUNC-take-steering-snapshot` | `FLOW-snapshot-request-mutate` | `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
 | `FUNC-graph-mutate-tool` → `FUNC-tool-context` | `FLOW-audit-entry` | `FCHAIN-apply-gate` | `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-gve-supervision` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` | acceptance, e2e, integration, performance, unit | passed |
@@ -511,7 +511,7 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-graph-store` → `FUNC-graph-readiness` | `FLOW-graph-state` | `FCHAIN-dashboard-metrics` · `FCHAIN-skill-report` · `FCHAIN-steering-loop` | `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, unit | passed |
 | `FUNC-graph-store` → `FUNC-graph-suggest` | `FLOW-graph-state` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 | `FUNC-graph-store` → `FUNC-health-endpoint` | `FLOW-graph-state` | `FCHAIN-health` | ⚠ keine Abdeckung |  |  |
-| `FUNC-graph-store` → `FUNC-import-code-verb` | `FLOW-graph-state` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-graph-store` → `FUNC-import-code-verb` | `FLOW-graph-state` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-graph-store` → `FUNC-list-elements` | `FLOW-store-query` | `FCHAIN-agent-query` · `FCHAIN-health` | `TEST-inject-graph-slice` · `TEST-mvp-e2e` · `TEST-token-efficiency` · `TEST-violation-context` | acceptance, e2e, integration | passed |
 | `FUNC-graph-store` → `FUNC-merge-nodes` | `FLOW-graph-state` | `FCHAIN-merge-branches` | ⚠ keine Abdeckung |  |  |
 | `FUNC-graph-store` → `FUNC-mutate` | `FLOW-graph-state` | `FCHAIN-advisory-roundtrip` · `FCHAIN-apply-gate` · `FCHAIN-capture` · `FCHAIN-docked-session` · `FCHAIN-live-update` · `FCHAIN-merge-branches` · `FCHAIN-model-import` · `FCHAIN-skill-authoring` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-freshness` · `FCHAIN-steering-loop` · `FCHAIN-test-ingest` · `FCHAIN-verify-lane` | `TEST-advisory-roundtrip-latency` · `TEST-auto-export` · `TEST-capture` · `TEST-code-quality` · `TEST-constraint-ein-schreibweg` · `TEST-create-harness-smoke` · `TEST-doc-export` · `TEST-graph-time-travel` · `TEST-gve-supervision` · `TEST-import-code-verb` · `TEST-intent-anchors-internal` · `TEST-intent-anchors-wortart` · `TEST-lane-reports-change` · `TEST-live-view` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-mcp-stdio-server` · `TEST-mcp-symmetry` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-mvp-e2e` · `TEST-reduced-llm` · `TEST-responsiveness` · `TEST-single-measurement-path` · `TEST-skill-moves-are-legal` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` · `TEST-test-result-withdrawn-on-change` · `TEST-test-schlupf` · `TEST-uc-authoring-style` | acceptance, conformance, e2e, integration, performance, unit | passed |
@@ -525,8 +525,8 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-graph-suggest` → `FUNC-mutate` | `FLOW-mutate-cmd-graph-suggest` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 | `FUNC-graph-suggest` → `FUNC-zug-bericht` | `FLOW-zug-anfrage-suggest` | `FCHAIN-advisory-roundtrip` · `FCHAIN-steering-loop` | `TEST-advisory-roundtrip-latency` · `TEST-loop-convergence-monitor` · `TEST-loop-round-log` · `TEST-measurement-vector-contract` · `TEST-monotone-convergence` · `TEST-single-measurement-path` · `TEST-stage-names-enumerated` · `TEST-steering-delta-in-answer` · `TEST-steering-promise-one-owner` | integration, performance, unit | passed |
 | `FUNC-grenze-nur-mit-schema` → `FUNC-verify-lane-model` | `FLOW-grenz-befund` | `FCHAIN-model-lane` | ⚠ keine Abdeckung |  |  |
-| `FUNC-gve-sessions` → `FUNC-gve-supervise` | `FLOW-session-registry` | `FCHAIN-host-start` · `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` · `TEST-tool-list-change-announced` | integration | passed |
-| `FUNC-gve-supervise` → `FUNC-gve-sessions` | `FLOW-session-entry` | `FCHAIN-host-start` · `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` · `TEST-tool-list-change-announced` | integration | passed |
+| `FUNC-gve-sessions` → `FUNC-gve-supervise` | `FLOW-session-registry` | `FCHAIN-host-start` · `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` · `TEST-tool-list-change-announced` | integration |  |
+| `FUNC-gve-supervise` → `FUNC-gve-sessions` | `FLOW-session-entry` | `FCHAIN-host-start` · `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` · `TEST-tool-list-change-announced` | integration |  |
 | `FUNC-harness-cli` → `FUNC-cli-dispatch` | `FLOW-install-result-harness-cli` | `FCHAIN-repo-lifecycle` | ⚠ keine Abdeckung |  |  |
 | `FUNC-harness-cli` → `FUNC-init-verb` | `FLOW-install-result-harness-cli` | `FCHAIN-repo-lifecycle` | ⚠ keine Abdeckung |  |  |
 | `FUNC-health-endpoint` → `FUNC-evaluate-rules` | `FLOW-health-eval-request` | `FCHAIN-health` | ⚠ keine Abdeckung |  |  |
@@ -540,13 +540,13 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-host-socket` → `FUNC-graph-readiness` | `FLOW-dashboard-readiness-call` | `FCHAIN-dashboard-metrics` | ⚠ keine Abdeckung |  |  |
 | `FUNC-import` → `FUNC-graph-store` | `FLOW-imported-graph` | `FCHAIN-host-start` · `FCHAIN-model-import` · `FCHAIN-recall` · `FCHAIN-schema-migration` · `FCHAIN-skill-import-code` · `FCHAIN-snapshot-roundtrip` | `TEST-capture` · `TEST-deny-stale-read` · `TEST-doc-export` · `TEST-export-graph-guard` · `TEST-graph-is-ssot` · `TEST-import-code-verb` · `TEST-import-rejected-traces` · `TEST-path-containment` · `TEST-tool-list-change-announced` | conformance, integration, unit | passed |
 | `FUNC-import-code` → `FUNC-agent-loop` | `FLOW-anleitung-import-code` | `FCHAIN-skill-import-code` | ⚠ keine Abdeckung |  |  |
-| `FUNC-import-code-verb` → `FUNC-bind-tools` | `FLOW-bind-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-cli-dispatch` | `FLOW-import-summary` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-create-harness` | `FLOW-harness-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-graph-export-snapshot` | `FLOW-export-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-graph-mutate-tool` | `FLOW-mutate-cmd-import-code-verb` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-open-store` | `FLOW-store-open-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
-| `FUNC-import-code-verb` → `FUNC-seed-from-json` | `FLOW-seed-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration | passed |
+| `FUNC-import-code-verb` → `FUNC-bind-tools` | `FLOW-bind-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-cli-dispatch` | `FLOW-import-summary` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-create-harness` | `FLOW-harness-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-graph-export-snapshot` | `FLOW-export-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-graph-mutate-tool` | `FLOW-mutate-cmd-import-code-verb` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-open-store` | `FLOW-store-open-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
+| `FUNC-import-code-verb` → `FUNC-seed-from-json` | `FLOW-seed-request-import-code` | `FCHAIN-model-import` · `FCHAIN-skill-import-code` | `TEST-capture` · `TEST-doc-export` · `TEST-import-code-verb` | conformance, integration |  |
 | `FUNC-import-doc` → `FUNC-agent-loop` | `FLOW-anleitung-import-doc` | `FCHAIN-skill-authoring` | `TEST-skill-moves-are-legal` |  |  |
 | `FUNC-lauf-urteil` → `FUNC-schlupf-aus-ci` | `FLOW-lauf-urteil` | `FCHAIN-schlupf-aus-ci` | ⚠ keine Abdeckung |  |  |
 | `FUNC-lauf-urteil` → `FUNC-verify-lane-code` | `FLOW-lauf-urteil` | `FCHAIN-verify-lane` | `TEST-test-schlupf` | unit | passed |
@@ -635,10 +635,10 @@ Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ z�
 | `FUNC-serve-stdio` → `FUNC-open-store` | `FLOW-store-open` | `FCHAIN-host-start` · `FCHAIN-schema-migration` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-serve-stdio` → `FUNC-own-kuzu-host` | `FLOW-own-kuzu-request-stdio` | `FCHAIN-host-start` | `TEST-tool-list-change-announced` |  |  |
 | `FUNC-serve-stdio` → `FUNC-seed-from-json` | `FLOW-seed-request` | `FCHAIN-host-start` · `FCHAIN-schema-migration` | `TEST-tool-list-change-announced` |  |  |
-| `FUNC-session-shutdown` → `FUNC-auto-export` | `FLOW-export-flush` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
-| `FUNC-session-shutdown` → `FUNC-claim-store-lock` | `FLOW-lock-release` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
-| `FUNC-session-shutdown` → `FUNC-gve-supervise` | `FLOW-gve-stop` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
-| `FUNC-session-shutdown` → `FUNC-host-socket` | `FLOW-socket-close` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration | passed |
+| `FUNC-session-shutdown` → `FUNC-auto-export` | `FLOW-export-flush` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration |  |
+| `FUNC-session-shutdown` → `FUNC-claim-store-lock` | `FLOW-lock-release` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration |  |
+| `FUNC-session-shutdown` → `FUNC-gve-supervise` | `FLOW-gve-stop` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration |  |
+| `FUNC-session-shutdown` → `FUNC-host-socket` | `FLOW-socket-close` | `FCHAIN-session-end` | `TEST-host-shim` · `TEST-session-lifecycle` | integration |  |
 | `FUNC-stand-verlauf` → `FUNC-check-code-conformance` | `FLOW-verlauf-konformanz` | `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |
 | `FUNC-stand-verlauf` → `FUNC-compute-readiness` | `FLOW-verlauf-bereitschaft` | `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |
 | `FUNC-stand-verlauf` → `FUNC-graph-readiness` | `FLOW-verlauf-report` | `FCHAIN-skill-report` | ⚠ keine Abdeckung |  |  |

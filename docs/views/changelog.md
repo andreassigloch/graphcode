@@ -4,9 +4,9 @@
 
 # graphcode — Change Log
 
-> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 700 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
+> GENERATED from `docs/graph/graphcode.graph.json` (SSOT). 701 CR, gruppiert nach Milestone. Deterministisch generiert. Nie hand-maintained.
 
-Total: 700 CR · 682 done · 1 open.
+Total: 701 CR · 682 done · 1 open.
 
 ## `MS-1-specification` — M1: Spezifikation
 
@@ -320,6 +320,7 @@ Total: 700 CR · 682 done · 1 open.
 | `CR-GC-1095` | done | graphcode upgrade traegt frameTextLanguage nach |
 | `CR-GC-1096` | done | graphcode upgrade traegt frameTextLanguage im Paket-Repo nicht nach (Folge CR-GC-1095) |
 | `CR-GC-1097` | done | se-bau: Koordinator je Strang, Modell im Arbeitsordner, Rueckfragen in drei Faellen |
+| `CR-GC-1098` | n/a | init und upgrade ignorieren docs/views |
 | `CR-GC-534` | done | crFiles fuer RC-07 liefern |
 | `CR-GC-535` | done | Pre-Commit faehrt verify:model bei Snapshot im Diff |
 | `CR-GC-540` | done | Modellzug nach der Format-E-Konsolidierung: SCHEMA-format-e und FUNC-encode neu binden (Lane graph, nach der Integration) |
