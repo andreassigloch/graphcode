@@ -28,3 +28,22 @@ _(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
 - `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
 - `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+
+## Ergebnis (2026-09-26)
+
+- **Matrix:** `scripts/regel-matrix.mjs` erzeugt die Tabelle „Erfueller × kinds" in
+  `docs/views/regel-matrix.md` — je Zelle `isValidTrace` aus `@sigloch/contracts/se` gefragt, keine
+  abgeschriebene where-Liste. Zeigt u. a.: FCHAIN darf jede REQ-Art erfuellen, auch ohne kinds.
+  Der Neulauf zieht zwei veraltete `nennt`-Zellen nach (R-01, R-18).
+- **Smeagol Stufe (b):** `tests/skill-kinds-werte.test.ts` scannt Skills, RULE_CLAUSE,
+  GENERATION_TEMPLATE, Executor-SYSTEM/IDLE_NUDGE und RULE_HELP. Positivkontrolle im Test
+  (erfundener Wert, illegales Paar, Prosa „kinds of", Klammerliste endet an `]`).
+- **Abnahme korrigiert:** Der Check war heute NICHT gruen. Erster Lauf fand zwei echte Fehler:
+  `se-view:fmea` lehrte den Wert `"negative"` (nie in ReqKind), `se-fmea` zeigte
+  `FUNC -satisfy-> REQ(kinds risk)` — illegal nach R-18. Beide Skills korrigiert (MOD/SYS als
+  Verantwortlicher; `compose` risk → mitigation statt `relation`). Danach gruen.
+- **Grenze:** Prosa ohne uid („the responsible FUNC") erkennt der Paar-Check nicht — gefunden und
+  korrigiert wurde sie hier von Hand.
+- **Modell — bewusst offen:** TEST-Knoten fuer den neuen Test und die relation-Kanten des CR-Knotens
+  stehen aus; der graphcode-Store im Hauptbaum ist durch die CR-GC-682-Session belegt. Nachtrag mit
+  dem aufgeschobenen Export von CR-GC-683.
