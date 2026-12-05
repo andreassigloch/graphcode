@@ -22,6 +22,7 @@ import { bindToolsWithContext } from './mcp-tools.js';
 import { mutiereAmGate } from './write.js';
 import { blocktAmGate } from '../kernel/gate-modus.js';
 import { deriveMemberName } from './mcp-server.js';
+import { extractModeMachines } from '../kernel/mode-machines.js';
 
 /** Der Aufruf von `render sysml` aus dem CLI-Dispatch (SCHEMA-render-sysml-optionen). */
 export const RenderSysmlOptionenSchema = z.strictObject({
@@ -110,7 +111,11 @@ async function mitHarness<T>(repoRoot: string, fn: (h: Harness, member: string) 
 
 export async function executeRenderSysml(optionen: RenderSysmlOptionen): Promise<RenderSysmlSummary> {
   const opts = RenderSysmlOptionenSchema.parse(optionen);
-  const ergebnis = await mitHarness(opts.repoRoot, async (harness) => exportiereSysml(toExportedGraph(harness.getGraph())));
+  // Die Tabelle eines Automaten steht nicht im Graphen, sondern im Vertrag der Realisierung (FAQ modus-automat-tabelle, CR-GC-1105).
+  const ergebnis = await mitHarness(opts.repoRoot, async (harness) => {
+    const graph = harness.getGraph();
+    return exportiereSysml({ ...toExportedGraph(graph), automaten: extractModeMachines(graph, opts.repoRoot, []).machines });
+  });
   const out = resolve(opts.repoRoot, opts.out ?? join('docs', 'views', `${deriveMemberName(opts.repoRoot)}.sysml`));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, ergebnis.text);
@@ -176,6 +181,16 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
     throw new Error(`graphcode import-sysml: ${datei} nicht lesbar: ${err instanceof Error ? err.message : String(err)}`);
   }
   const ergebnis = importiereSysml(text);
+  // Ein Automat des Textes hat im Modell nur sein SCHEMA; die Tabelle gehört in den Vertrag der Realisierung (FAQ modus-automat-tabelle):
+  // Die Zusammenfassung nennt sie, nichts fällt still weg (CR-GC-1105).
+  const befunde = [
+    ...ergebnis.befunde,
+    ...ergebnis.automaten.map((a) => ({
+      ort: a.schema,
+      schluesselwort: 'state def',
+      grund: `Automat mit ${a.table.transitions.length} Übergängen: die Tabelle steht nicht im Modell, nur das SCHEMA ${a.schema}; sie gehört in den Vertrag der Realisierung`,
+    })),
+  ];
   const apply = opts.apply === true;
 
   return mitHarness(opts.repoRoot, async (harness) => {
@@ -225,7 +240,7 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
       datei,
       applied: apply && gate?.success === true,
       neu,
-      befunde: ergebnis.befunde,
+      befunde,
       gate,
       graphVersionVorher: vorher,
       graphVersionNachher: ctx.graphVersion(),

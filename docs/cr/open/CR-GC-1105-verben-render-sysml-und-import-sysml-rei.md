@@ -23,12 +23,14 @@
 
 Erwartete Dateien (4).
 
+Gemessen im Bau: `toExportedGraph` reicht `realRef` nicht an den Export (Stand vor diesem CR, nicht Gegenstand); der Lieferant liest die Bindung aus dem Graphen des Stores, nicht aus dem Export.
+
 ## Akzeptanzkriterien
 
-- [ ] Test rot zuerst: ein Repo mit einem SCHEMA, das per `realRef` an eine Aufzählung mit `ModeTable` im Code gebunden ist; `render sysml` schreibt eine `state def`; der Import des Textes liefert dieselbe Tabelle wie der Lieferant (Rundreise über die Verben).
-- [ ] Test: ohne Tabelle im Code ist der Text der von `exportiereSysml` ohne `automaten`.
-- [ ] Test: `import-sysml` einer fremden `state def` meldet den Automaten als Befund und legt das SCHEMA an (`--apply`).
-- [ ] Abnahme am echten sirail (Lesen): `render sysml` schreibt beide Automaten (`BlockStateSchema`, `RouteStateSchema`), `sysml-validate` meldet nichts.
+- [x] Test rot zuerst (2 von 3 neuen Tests rot gegen den alten Stand; der dritte hatte einen Fehler in der Erwartung und wurde im selben Lauf berichtigt): ein Repo mit einem SCHEMA, das per `realRef` an eine Aufzählung mit `ModeTable` im Code gebunden ist; `render sysml` schreibt eine `state def`; der Import des Textes liefert dieselbe Tabelle wie der Lieferant (Rundreise über die Verben).
+- [x] Test: ohne Tabelle im Code ist der Text der von `exportiereSysml` ohne `automaten`.
+- [x] Test: `import-sysml` einer fremden `state def` meldet den Automaten als Befund und legt das SCHEMA an (`--apply`).
+- [x] Abnahme an sirail (nur gelesen; Kopie in einem Wegwerf-Repo, weil der Snapshot von sirail das `realRef` der beiden SCHEMA noch nicht trägt): `render sysml` schreibt beide Automaten (`BlockStateSchema`, `RouteStateSchema`) und beide Sichten, `sysml-validate@0.59.3 --strict` meldet nichts.
 
 ---
 
@@ -38,7 +40,9 @@ keine
 
 ## Im Bau entschieden
 
-noch nichts
+- **Der Automat des Textes ist ein Befund der Zusammenfassung, kein neues Feld.** `ImportSysmlSummarySchema` ist ein Vertrag mit erzeugtem Vertragstest (Hash); ein Befund ist die bestehende Form für „keine Abbildung".
+- **`extractModeMachines(graph, repoRoot, [])` mit leerer Dateiliste:** Gelesen werden nur die Dateien, die ein SCHEMA per `realRef` bindet; die Konformanz-Suche über alle Quelldateien ist für den Export nicht nötig.
+- **sirail trägt `realRef` an den beiden SCHEMA noch nicht:** Mit dem Snapshot von sirail findet `render sysml` heute keinen Automaten. Das Binden gehört in sirail (nicht Teil dieses Strangs).
 
 ---
 

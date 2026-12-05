@@ -8,10 +8,10 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { exportiereSysml } from '@sigloch/sysml';
+import { exportiereSysml, importiereSysml } from '@sigloch/sysml';
 import { executeRenderSysml } from '../src/surface/sysml-verbs.js';
 import { BEISPIEL, legeRepoAn } from './fixtures/sysml-beispiel.js';
 
@@ -50,5 +50,69 @@ describe('graphcode render sysml (CR-GC-1084)', () => {
     const vorher = readFileSync(join(repo, 'docs', 'graph', 'paketstation.graph.json'), 'utf8');
     await executeRenderSysml({ repoRoot: repo });
     expect(readFileSync(join(repo, 'docs', 'graph', 'paketstation.graph.json'), 'utf8')).toBe(vorher);
+  });
+});
+
+describe('graphcode render sysml: Automaten aus dem Code (CR-GC-1105)', () => {
+  const LAMPE = `import { z } from 'zod';
+export const LampModus = z.enum(['Aus', 'An', 'Fehler']);
+export const LampTabelle = {
+  kind: 'ModeTable', mode: 'LampModus', start: 'Aus', safe: 'Fehler',
+  transitions: [
+    { from: 'Aus', event: 'ein', to: 'An' },
+    { from: 'An', event: 'aus', to: 'Aus' },
+    { from: 'An', event: 'defekt', guard: [{ field: 'temp', op: 'gt', value: 90 }], to: 'Fehler' },
+  ],
+  ignored: [{ mode: 'Aus', event: 'aus' }],
+} as const;
+`;
+  const mitSchema = {
+    elements: [
+      ...BEISPIEL.elements,
+      { id: 'SCHEMA-lamp-modus', type: 'SCHEMA', name: 'LampModus', description: 'Modi der Lampe', attributes: { realRef: { file: 'src/lamp.ts', symbol: 'LampModus', lang: 'ts' } } },
+    ],
+    traces: BEISPIEL.traces,
+  };
+  let repo: string;
+
+  beforeEach(() => {
+    repo = legeRepoAn(mkdtempSync(join(tmpdir(), 'graphcode-render-automat-')), mitSchema);
+    mkdirSync(join(repo, 'src'), { recursive: true });
+    writeFileSync(join(repo, 'src', 'lamp.ts'), LAMPE);
+  });
+
+  afterEach(() => {
+    rmSync(repo, { recursive: true, force: true });
+  });
+
+  it('die Tabelle im Code steht als state def im Text; der Import liefert dieselbe Tabelle zurück', async () => {
+    const res = await executeRenderSysml({ repoRoot: repo });
+    const text = readFileSync(res.out, 'utf8');
+    expect(text).toContain("state def <'SCHEMA-lamp-modus.automat'> 'LampModus Automat'");
+    expect(res.nichtExportiert.map((n) => n.uid)).toEqual(['CR-PS-001']);
+    expect(importiereSysml(text).automaten).toEqual([
+      {
+        schema: 'SCHEMA-lamp-modus',
+        modes: ['Aus', 'An', 'Fehler'],
+        table: {
+          kind: 'ModeTable', mode: 'LampModus', start: 'Aus', safe: 'Fehler',
+          transitions: [
+            { from: 'Aus', event: 'ein', to: 'An' },
+            { from: 'An', event: 'aus', to: 'Aus' },
+            { from: 'An', event: 'defekt', guard: [{ field: 'temp', op: 'gt', value: 90 }], to: 'Fehler' },
+          ],
+          ignored: [{ mode: 'Aus', event: 'aus' }],
+        },
+      },
+    ]);
+  });
+
+  it('ohne Tabelle im Code ist der Text der Export des Graphen ohne Automaten', async () => {
+    writeFileSync(join(repo, 'src', 'lamp.ts'), "export const LampModus = ['Aus', 'An'];\n");
+    const res = await executeRenderSysml({ repoRoot: repo });
+    // `toExportedGraph` reicht realRef nicht an den Export (Stand vor diesem CR): der Vergleichstext hat es auch nicht.
+    const ohneBindung = { ...mitSchema, elements: mitSchema.elements.map(({ attributes: _a, ...e }) => e) };
+    expect(readFileSync(res.out, 'utf8')).toBe(exportiereSysml(ohneBindung).text);
+    expect(readFileSync(res.out, 'utf8')).not.toContain('state def');
   });
 });

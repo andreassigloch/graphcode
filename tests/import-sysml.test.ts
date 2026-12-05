@@ -8,7 +8,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { executeImportSysml, executeRenderSysml, fehlendeKommandos } from '../src/surface/sysml-verbs.js';
@@ -93,6 +93,19 @@ describe('graphcode import-sysml (CR-GC-1084)', () => {
     };
     const leer = { nodes: [], edges: [] } as unknown as Parameters<typeof fehlendeKommandos>[0];
     expect(fehlendeKommandos(leer, doppelt).filter((k) => k.op === 'add-edge')).toHaveLength(1);
+  });
+
+  it('ein Automat des Textes: das SCHEMA entsteht, die Tabelle nicht; die Zusammenfassung meldet sie als Befund (CR-GC-1105)', async () => {
+    const aut = join(ziel, 'ampel.sysml');
+    writeFileSync(aut, "package P { state def <'SCHEMA-ampel'> Ampel { entry; then rot; state rot; state gruen; transition first rot accept weiter then gruen; transition first gruen accept weiter then rot; } }");
+    const res = await executeImportSysml({ repoRoot: ziel, datei: aut, apply: true });
+    expect(res.applied).toBe(true);
+    expect(res.neu).toEqual({ knoten: 1, kanten: 0 });
+    expect(res.befunde).toHaveLength(1);
+    expect(res.befunde[0]).toMatchObject({ ort: 'SCHEMA-ampel', schluesselwort: 'state def' });
+    expect(res.befunde[0]!.grund).toContain('2 Übergängen');
+    expect(res.befunde[0]!.grund).toContain('nicht im Modell');
+    expect(snapshot(ziel).elements.map((e) => e.id)).toContain('SCHEMA-ampel');
   });
 
   it('eine Datei, die es nicht gibt, ist ein Fehler mit Pfad', async () => {
