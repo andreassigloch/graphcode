@@ -22157,7 +22157,7 @@
       ]
     },
     "tests/upgrade.test.ts": {
-      "hash": "c584854336b7a005",
+      "hash": "1123acdcb9de950b",
       "liest": [],
       "laedt": [
         ".claude/commands/",

@@ -13,7 +13,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, realpathSync } from 'node:fs';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME } from '../src/kernel/config.js';
+import { CONFIG_FILENAME, loadGraphcodeConfig } from '../src/kernel/config.js';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { executeUpgrade, formatUpgrade, UpgradeError, type UpgradeDeps } from '../src/surface/upgrade.js';
@@ -120,6 +120,33 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       expect(calls.filter((c) => c.includes('install') || c.includes('cli.js'))).toEqual([]);
       expect(s.calls).toEqual([true, undefined]);
       expect(report.steps.join('\n')).toContain('Paket-Repo');
+    });
+
+    // CR-GC-1096: die Config eines Paket-Repos wird nachgezogen, sonst bricht der Host am Schema ab.
+    const alteConfig = (): string => {
+      const path = join(repo, CONFIG_FILENAME);
+      writeFileSync(path, '{\n  "knowledgePath": "docs/k.md"\n}\n');
+      return path;
+    };
+
+    it.each(['@sigloch/graphify', '@sigloch/graphcode'])('%s: upgrade traegt frameTextLanguage nach, die Datei laedt', async (name) => {
+      paket(name);
+      const path = alteConfig();
+      const report = await executeUpgrade({ repoRoot: repo }, { ...skills(), run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
+      expect(readFileSync(path, 'utf8')).toContain('"frameTextLanguage": "de"');
+      expect(loadGraphcodeConfig(repo).config.frameTextLanguage).toBe('de');
+      expect(report.steps.join('\n')).toContain('frameTextLanguage');
+      expect(calls.filter((c) => c.includes('install') || c.includes('cli.js'))).toEqual([]);
+    });
+
+    it('--check im Paket-Repo meldet das fehlende Feld als Drift und schreibt nichts', async () => {
+      paket('@sigloch/graphify');
+      const path = alteConfig();
+      const vorher = readFileSync(path, 'utf8');
+      const report = await executeUpgrade({ repoRoot: repo, check: true }, { ...skills(), run: runner(), cliVersion: '0.17.0' });
+      expect(report.missingPolicy).toEqual(['frameTextLanguage']);
+      expect(report.drift).toBe(true);
+      expect(readFileSync(path, 'utf8')).toBe(vorher);
     });
 
     it('graph-view-edit traegt graphcode als devDependency: normales Upgrade, Klasse bleibt', async () => {

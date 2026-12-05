@@ -262,7 +262,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
   const bestand = packageRepo === 'self' ? undefined : syncImpl(repoRoot, { dry: true });
   const missingSkills = bestand?.added ?? [];
   const staleSkills = bestand?.removed ?? [];
-  const missingPolicy = packageRepo ? [] : policyNachziehen(repoRoot, { dry: true });
+  const missingPolicy = policyNachziehen(repoRoot, { dry: true });
   const family = familyDrift(repoRoot, run);
 
   const report: UpgradeReport = {
@@ -288,6 +288,11 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
   // CR-GC-887: ein Paket-Repo bekommt weder Installation noch Manifest-Eintrag noch Startzeile
   // (Self-Dependency bzw. Publish-Zyklus). Es bekommt nur, was ohne das Manifest geht.
   if (packageRepo) {
+    // CR-GC-1096: scaffold verweigert hier; ohne dieses Nachziehen scheitert der Host am Schema.
+    if (missingPolicy.length > 0) {
+      policyNachziehen(repoRoot);
+      report.steps.push(`Config: ${missingPolicy.join(', ')} eingetragen`);
+    }
     if (packageRepo === 'upstream') {
       const synced = syncImpl(repoRoot, {});
       report.steps.push(`Paket-Repo: keine Installation; Skills ${synced.added.length} neu, ${synced.updated.length} aktualisiert, ${synced.removed.length} entfernt`);
