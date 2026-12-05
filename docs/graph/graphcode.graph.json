@@ -625,7 +625,8 @@
       "id": "CR-GC-1076",
       "type": "CR",
       "name": "SysML-v2-Export und -Import als eigenes Modul, Abbildung der Ontologie",
-      "description": "docs/cr/open/CR-GC-1076-sysml-v2-export-und-abbildung-der-ontolo.md"
+      "description": "docs/cr/done/CR-GC-1076-sysml-v2-export-und-abbildung-der-ontolo.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1077",
@@ -43598,5 +43599,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 3
+  "graphVersion": 4
 }
