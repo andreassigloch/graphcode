@@ -1,6 +1,6 @@
 ---
 name: se:author-req
-version: 11
+version: 12
 description: Author a REQ together with its verifying TEST concept in one gated batch — the REQ-with-test invariant
 ---
 
@@ -26,6 +26,8 @@ Say next to the value where it comes from — one of five: *runtime parameter* (
 The Zod schema is the source of the restriction; the bracket repeats it for the reader (CR-GC-997). A runtime parameter, a start configuration and a call value are fields of a contract: the restriction stands at that Zod field. An invariant and a computed value get a Zod schema of their own in the contract package, e.g. `z.number().max(2)` for `[response_time ≤ 2 s]`; the test parses the measured result against that schema and carries no number of its own. Write the unit as an SI unit with its ISQ quantity kind (ISO/IEC 80000), as the SysML v2 libraries do: `V` electric potential, `ms` time, `kW·h` energy. The quantity kind tells torque from energy, which share N·m.
 
 Who decides: What the requirement names is binding. Where it names no origin or no place of the check, that is design freedom, not an assumption: whoever builds chooses, and the choice is written back into the requirement. Only the author of the requirement sets or lifts *invariant*; whatever shapes the system's behaviour is adjustable unless the requirement says invariant. Write all of this into the text, not into a free attribute: the views show the text, a free attribute stays invisible to the reader. Two values of different origin in one requirement are a sign that it is two requirements — split it, so the invariant gets its own test that it cannot be changed; keep them together only if you can say why.
+
+**A mode automaton gets one REQ and one TEST** (CR-GC-1086). The REQ is one promise: "The <object> changes its mode only along the transition table <TABLE>." The subject is the FUNC or MOD that holds the mode; `<TABLE>` is the symbol of the table in the contract (the table stands in the code next to the enumeration of the modes, not in the REQ and not in the graph; FAQ `modus-automat-tabelle`). The TEST names one case per row of the table (the transition happens) and one **negative** case per `ignored` pair (nothing changes). A pair that is neither a row nor `ignored` is an open question for the author, not a case to invent. Reason: the rules MA-01 to MA-04 check the table in itself; that the code follows it, only a negative case shows. In the first measurement the worst error, a transition out of an end mode that nobody had forbidden, was found by no rule.
 
 For each new requirement, emit ONE `graph_mutate` batch as Format-E:
 

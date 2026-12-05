@@ -1,6 +1,6 @@
 ---
 name: se-conops
-version: 15
+version: 16
 description: Concept of Operations (CREATE) — surface operational concerns (config/creds/user-mgmt/deploy) BEFORE use cases and write them as system-scoped non-functional REQ through the gate
 ---
 
@@ -22,6 +22,19 @@ A line the model cannot fill is a gap of §5. `se-plan` turns every line with *h
 - **Target environment:** do tests run on the target environment from the start? → REQ; `se-plan` adds stage 0 *Environment*.
 - **Shared contracts:** where do SCHEMA used by several repos live, at which pinned version? → REQ; `se-plan` names it as a prerequisite in every CR.
 - Any other gap the slices surface (hostnames, ports, accounts).
+
+## 1a. Find the mode automata (the question catalog, CR-GC-1086)
+A mode automaton is a **held** mode whose next value depends on the previous one and on an event. Find them here, in stages 1 to 3, before the use cases are cut. The three steps through the flow: **find** (this section: each automaton with its modes and its safe mode, written as a REQ through `se:author-req`), **fix** (stages 5 to 8: event = FLOW, transition = FUNC, the draft of the table from stage 6, the contract at the CDR mark, where MA-01 to MA-04 run), **test** (stages 9 to 12: a TEST with one case per row and per `ignored` pair, `se:author-req`). No new skill. Where the table stands and what checks it: FAQ `modus-automat-tabelle`.
+
+**Demarcation first, for every candidate:** *Is the value stored, and does the next value depend on the previous one?* If the answer is no, it is a status computed per call, not an automaton: reject it and say so in one line. A list of values without a single event that changes one into another is no automaton either (an enumeration alone does not count).
+
+Then ask one question per place where a held mode lives. Walk **server and client**; a client store that holds `loading`, `user` and `error` as separate fields is a mode held without an enumeration, and it counts:
+- **Life cycle of an object** — which object passes through states (order, change request, route, block)? Name the events that move it, and the end of its life.
+- **Operation and connections** — which part of the system is up, degraded or down by what it holds; which connections (socket, broker, mesh module online, offline, fault) keep a state between two calls? A configuration counts only when it changes at run time and the behaviour changes with it. Loading it once at start is not an automaton.
+- **Session and sign-in** — what does the server hold, what does the client hold (token, user, loading, error)?
+- **Device or actuator with a safe mode** — which physical thing has a mode, and which mode is safe when power, link or sensor fails?
+
+Per automaton write the modes, the start mode, the safe mode (if a requirement asks for one) and the events. A REQ and a TEST follow as `se:author-req` describes; the table itself is not a graph element: it stands in the contract of the realization next to the enumeration (`realRef` on the SCHEMA of the modes).
 
 ## 2. Check what the graph already says
 - `graph_elements` `{ "type": "ACTOR" }` and `{ "type": "SYS" }` — the operators and the system boundary the concerns attach to.
@@ -49,7 +62,7 @@ A closed CR documents; it orders no build. What the requirements still need buil
 ## 5. Report the gaps
 An operational concern with **no answer** is a blocking gap — list it explicitly (it is the ConOps equivalent of a never-performed analysis), not a silent omission.
 
-Two gaps are **structural**, not yours to close ad-hoc: **modes of operation** (normal/degraded/maintenance) have no `MODE` element type — the view prints the gap; do not invent a local attribute for it. And a UC without an `FCHAIN` renders as "kein Betriebsablauf beschrieben" — that is a real finding, so either author the chain or leave it visible.
+Two gaps are **structural**, not yours to close ad-hoc: **modes of operation** (normal/degraded/maintenance) have no `MODE` element type — the view prints the gap; do not invent a local attribute for it. A mode automaton found in §1a is not a `MODE` element: it is the SCHEMA of its modes with the transition table in the contract (§1a). And a UC without an `FCHAIN` renders as "kein Betriebsablauf beschrieben" — that is a real finding, so either author the chain or leave it visible.
 
 ## 6. Stamp the task
 Close the task with **one** `graph_mutate` batch on the SYS root. `analysisFreshness` is one attribute for all analyses and a patch replaces it whole: read SYS first (`graph_get_node`), keep every entry already in `analysisFreshness`, set `"conops": { graphVersion: <current graphVersion()> }`, and write the complete object with the `baseVersion` you read — after the operational REQ of step 3 are in the graph. The stamp records that this walk happened at that graph version; **AF-01** (the entry rule of the task `conops`) stays open until then. A ConOps that wrote no operational REQ and named no gap has not happened: leave AF-01 open instead of stamping an empty walk.

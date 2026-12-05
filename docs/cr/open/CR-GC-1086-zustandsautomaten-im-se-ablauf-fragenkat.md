@@ -23,14 +23,19 @@
    (ein Übergang aus einem Endzustand, den niemand verboten hatte) findet keine Regel, nur ein negativer Test.
 3. Erneuter Blindtest mit berichtigter Positivkontrolle (4 Automaten; ein Betriebszustand der Erwartung ist je Anfrage berechnet, also kein Automat).
 
+## Ergebnis (2026-12-05)
+
+- **Katalog:** `se-conops` Version 16, neuer Abschnitt 1a. Abgrenzungsfrage zuerst, danach vier Fragen: Lebenszyklus eines Objekts, Betrieb und Verbindungen (Socket, Broker, Mesh-Modul), Sitzung und Anmeldung (Server und Client, auch ohne Enum), Gerät mit sicherem Modus. Ein Enum ohne Übergang und eine einmal geladene Konfiguration zählen nicht. Ort im Ablauf: finden Stufe 1 bis 3, festlegen 5 bis 8, prüfen 9 bis 12, kein neuer Skill (CR-SM-486).
+- **Form von REQ und TEST:** `se:author-req` Version 12, ein Absatz im eingespritzten Teil.
+- **Test:** `tests/skill-automaten.test.ts`, 19 Fälle; ohne die Skill-Änderung 18 rot, mit ihr grün.
+- **Blindtest** (frischer Agent, nur Abschnitt 1a, `src` und `docs/views` von moneyflow und sirail im Stand vor CR-SR-048): **4 von 4** der berichtigten Positivkontrolle gefunden (moneyflow CR-Lebenszyklus, moneyflow Auth-Store, sirail Block, sirail Fahrstraße). Davor 3 von 4. Der Agent lehnte den Betriebszustand von moneyflow als je Anfrage berechnet ab (`health.ts`). Zusätzlich gefunden: ein Moderations-Eintrag ohne Prüfung des Vorzustands (echter Fund), Betriebsmodus, Notfall-Stop, Weiche, Modulzustand in sirail (teils nur im Modell, nicht im Code).
+- **Offen aus dem Blindtest, nicht geändert:** (1) Rauschen: Lade- und Fehlerfelder einzelner Seiten (mindestens 4 Treffer) zählen nach dem Wortlaut; der Katalog trennt geteilten Speicher und Komponentenzustand nicht. (2) Er sagt nicht, ob ein Automat zählt, der nur im Modell steht. (3) Nicht abgefragt: gespiegelter Zustand eines Fremdbausteins, Zeitzustände (Token abgelaufen), zwei Automaten, die sich spiegeln, und ein Übergang ohne Prüfung des Vorzustands. Eine Änderung braucht eine neue Messung; sie gehört in einen Folge-CR.
+
 ---
 
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ---
 
