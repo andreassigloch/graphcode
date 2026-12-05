@@ -2,7 +2,7 @@
 
 **Typ:** Konzept mit Prototyp
 **Erstellt:** 2026-12-03
-**Status:** offen, Entwurf — Knoten im Graph über das Gate anlegen (CR-Modus graph)
+**Status:** erledigt 2026-12-05 — Umsetzung: CR-SM-471 bis CR-SM-506 (sigloch-modules), CR-GC-1083, CR-GC-1084 (graphcode). Offen als eigene CR: `state def` (CR-SM-499), Regeln auf Datenzuständen (CR-SM-503, CR-SM-504), Kurznamen in SysON (CR-SM-507).
 
 ---
 
@@ -83,7 +83,7 @@ Der Import braucht für sie die PARAM-Abbildung (E5) als erstes.
 | E11: Validator und Korpus | `sysml-validate` als Prüfschritt in der CI, aus npm je Lauf installiert, nicht mitgeliefert. Korpus: OMG-Beispiele (EPL-2.0) als Fixture mit Lizenzdatei. Vor einem Verkauf des Moduls Validator neu bewerten (offene Alternative: OMG-Pilot, EPL-2.0). | Autor 2026-12-03: „solange ich das intern nutze und nicht verkaufe, ist das egal; wir nehmen, was wir finden.“ |
 | E12: Paketname | `@sigloch/sysml` in sigloch-modules (Verzeichnis `packages/sysml`). Verben in graphcode: `render sysml`, `import-sysml`. | Autor 2026-12-03: „SysML wird er heißen.“ |
 | E4: Physische Teile und Schnittstellen | MOD mit `realRef` auf CAD (CR-228); SCHEMA ohne `symbol` als Vertragsdatei der physischen oder elektrischen Schnittstelle (CR-SM-443). Einheiten stehen in der Vertragsdatei. | Liegt in contracts 14.0.0 schon vor. |
-| E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi als Zod-Enum in einem SCHEMA mit Markierung, Übergangstabelle als Zod-Vertrag, Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. Nach Grammatik-Review (CR-SM-471, 2.2–2.4): Markierung Modus-Automat und die Regeln auf Modi und Datenzuständen werden ein Spike nach dem Paket; bis dahin meldet der Import `state def` als Befund. |
+| E6: Betriebsmodi | Konvention aus Abschnitt „Zustände“ gilt: Modi und Übergangstabelle stehen im Vertrag der Realisierung (in TypeScript: Zod), gebunden per `realRef`; die Prüfregeln lesen sie über einen Adapter je Sprache (keine zweite Beschreibungssprache, kein zweiter Speicherort, kein neues Attribut; CR-SM-482). Übergänge als FUNC, Modus als gehaltener Zustand (FLOW `sync`). Die Prüfungen Vollständigkeit, Determinismus, Erreichbarkeit, sicherer Zustand und Bindung werden Regeln. Datenzustände bekommen die drei fehlenden Prüfungen (systemweite Erreichbarkeit, Sackgassen, Konflikt). | Autor 2026-12-03. Kein neuer Elementtyp. Nach Grammatik-Review (CR-SM-471, 2.2–2.4): die Regeln auf Modi (MA-01 bis MA-04, CR-SM-483) und auf Datenzuständen werden ein Spike nach dem Paket; bis dahin meldet der Import `state def` als Befund. |
 | E7: Use Case unter Use Case | Kein Muster `UC compose UC`. Der Import bildet `include` auf eine gemeinsame FCHAIN unter beiden UC ab (`UC compose FCHAIN`) und setzt `sysml.origin = 'include'` für den Rückweg. `extend` wird Befund. | Autor 2026-12-03 nach Grammatik-Review (CR-SM-471, 2.1): CR-GC-806 hat `UC compose UC` verworfen; Korpus: `include` 6 Stellen in 2 Dateien, `extend` 0. Ersetzt die erste Fassung von E7 (Muster in contracts). |
 | E8: Varianten | Der Import übernimmt das 150-%-Modell vollständig. Variationspunkte, Varianten und Konfigurationsparameter bleiben als Daten (Markierung, Attribut) am Element; gefiltert wird per Abfrage. Konfigurationsmanagement als Funktion ist nicht Teil dieses CR und bleibt offen. Export schreibt die Markierungen als `variation`/`variant` zurück. Markierung: Attribut `sysml` mit `variationPoint` und `variant` (CR-SM-471, 2.5). | Autor 2026-12-03: „klassisches Config-Management, mit Absicht noch nicht gebaut“. |
 | E9: Spezialisierung | Der Import löst Spezialisierung und Redefinition auf: jedes Element trägt die geerbten Merkmale direkt; die Herkunft (`:>` Quelle) bleibt als Markierung `sysml.specializes`, damit der Export sie wiederherstellt. | Vorschlag 2026-12-03, vom Autor im selben Zug bestätigt. |
@@ -114,7 +114,7 @@ Die meisten Lücken sind keine fehlenden Typen, sondern Konventionen auf vorhand
 | Reihenfolge (`first`/`then`) | folgt aus dem Datenfluss: B braucht den FLOW von A; reine Steuerung als FLOW mit Auslöser-SCHEMA | keiner |
 | Entscheidung / Merge | FUNC „entscheiden“ mit je einem Ausgangs-FLOW pro Zweig; Wächter als Variante eines Zod-Unions im SCHEMA | Wächter nur als Vertrag, nicht als Ausdruck |
 | Fork / Join | FUNC mit mehreren Ausgangs- bzw. Eingangs-FLOW; `sync` heißt „wartet auf alle“ | keiner |
-| Zustand, Übergang | Zustand = gehaltene Daten: SCHEMA als Zod-Enum, gelesen per FLOW (`sync`, Abruf eines gehaltenen Zustands). Übergang = FUNC, liest Zustand und Ereignis, schreibt neuen Zustand. Ereignis = FLOW von ACTOR oder FUNC. entry/exit/do = FUNC `compose` FUNC | Rückweg zum `state def` braucht eine Markierung |
+| Zustand, Übergang | Zustand = gehaltene Daten: SCHEMA, dessen `realRef` auf die Aufzählung zeigt, gelesen per FLOW (`sync`, Abruf eines gehaltenen Zustands). Übergang = FUNC, liest Zustand und Ereignis, schreibt neuen Zustand. Ereignis = FLOW von ACTOR oder FUNC. entry/exit/do = FUNC `compose` FUNC | Rückweg zum `state def`: die Tabelle im Vertrag der Realisierung, `ModeTable` (CR-SM-499) |
 | `calc def` | FUNC mit Eingangs- und Ausgangs-FLOW | keiner |
 | `constraint`, formale Anforderung | REQ mit Formel im Text (Konzeptstand CR-SM-419: „Formel steht im REQ“) | Formel nicht maschinell auswertbar |
 | Attribut mit Einheit am Teil | Budget: REQ (non-functional) mit `MOD satisfy REQ`; Einheit im SCHEMA bzw. in der Vertragsdatei | Ist-Wert nur als freies Attribut |
@@ -172,11 +172,11 @@ Darauf gehen strukturelle Prüfungen deterministisch:
 **2. Betriebsmodus (fehlt).** Ein SysML-`state def` beschreibt Modi eines Teils (z. B. Aus, Standby, Heizen, Fehler) mit
 Ereignissen, Wächtern und Startzustand. Aus FLOW lässt sich das nicht ableiten. Konvention ohne neuen Elementtyp:
 
-1. Die Modi stehen in einem SCHEMA als Zod-Enum, mit Startmodus und, wo gefordert, sicherem Zustand.
-2. Die Übergangstabelle steht als Vertrag (Zod) daneben: Startmodus, Ereignis, Wächter, Zielmodus.
-3. Übergänge sind FUNC, die Modus und Ereignis lesen und den neuen Modus schreiben; der Modus ist gehaltener Zustand
+1. Modi und Übergangstabelle stehen im Vertrag der Realisierung (in TypeScript: Zod), gebunden per `realRef`; die Prüfregeln
+   lesen sie über einen Adapter je Sprache. Keine zweite Beschreibungssprache, kein zweiter Speicherort, kein neues Attribut
+   (CR-SM-482, Urteil Form: Go). Die Tabelle nennt Startmodus, Ereignis, Wächter, Zielmodus und, wo gefordert, den sicheren Zustand.
+2. Übergänge sind FUNC, die Modus und Ereignis lesen und den neuen Modus schreiben; der Modus ist gehaltener Zustand
    (FLOW `sync`), das Ereignis ein FLOW von ACTOR oder FUNC.
-4. Markierung am SCHEMA, dass es ein Modus-Automat ist (für Export und Prüfregeln).
 
 Mit der Tabelle als Daten laufen die klassischen Prüfungen deterministisch:
 
