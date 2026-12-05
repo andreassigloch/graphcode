@@ -1,6 +1,6 @@
 ---
 name: se-fmea
-version: 17
+version: 18
 description: Perform a state-of-the-art FMEA (AIAG-VDA 7-step) with the FCHAIN (Wirkkette) as the analysis unit, and integrate findings into the SE-graph + spec
 ---
 
@@ -72,7 +72,7 @@ Ergebnis von Step 2: der Strukturbaum (System → Subsystem → Funktionselement
 
 ### Step 4 — Failure Analysis
 
-**Walk these six graph-derived sources first — they are obligatory and each one names concrete elements. Free-form derivation comes after, and only for what they did not cover.** A finding from a source below cites the element ids it came from; that is what makes it auditable instead of plausible.
+**Walk these seven graph-derived sources first — they are obligatory and each one names concrete elements. Free-form derivation comes after, and only for what they did not cover.** A finding from a source below cites the element ids it came from; that is what makes it auditable instead of plausible.
 
 **Quelle A — Importe (`imports` aus `graph_metrics`).** Für jeden importierten FLOW: er kommt aus einer fremden Kette, deren Takt, Ausfallverhalten und Betriebsmodus diese Kette nicht kontrolliert. Pflicht-Fehlermodi je Import: *bleibt aus*, *ist veraltet*, *widerspricht einer anderen Quelle derselben Größe*. Prüfe für jeden Import, ob ein REQ die Aktualität oder das Ausbleiben behandelt (`graph_get_edges` `{ "uid": "<FUNC>", "edgeType": "satisfy" }`) — fehlt es, ist die Lücke selbst der Befund.
 
@@ -85,6 +85,12 @@ Ergebnis von Step 2: der Strukturbaum (System → Subsystem → Funktionselement
 **Quelle E — Kreisläufe (`loops`).** Für jeden Kreislauf der Kette: die klassische FMEA nimmt Einzelfehler an, die voneinander unabhängig sind und in eine Richtung wirken — im Kreislauf gilt beides nicht. Pflicht-Fehlermodi: *ein Fehler läuft um und verstärkt sich*, *der Kreislauf endet nicht*, *ein Glied arbeitet auf dem Stand des vorigen Umlaufs*. Prüf, ob ein REQ den Abbruch oder die Begrenzung fordert.
 
 **Quelle F — geteilte Funktionen (`shared`).** Für jede geteilte Funktion: ein Fehlermodus an ihr ist eine gemeinsame Ursache für alle Ketten, in denen sie liegt. Zähl **je betroffener Kette eine Fehlerwirkung** auf und trag sie bei der Kette ein, deren Akteur sie trifft. Die Reichweite bestimmt, wie viele Wirkungen aufzuzählen sind und wo zuerst gearbeitet wird — die Reichweite erhöht nicht die Schwere (Severity): S ist die Schwere der schwersten Wirkung, nicht die Zahl der betroffenen Ketten.
+
+**Quelle G — Modus-Automaten (Tabelle Modus × Ereignis, CR-GC-1102).** Ruf für jedes SCHEMA der Flüsse im Umfang `graph_get_node` auf. Trägt die Antwort `modeMachine` (Modi, Tabelle, Befunde MA-01 bis MA-04), ist die Tabelle die Fehlerliste; du rechnest sie nicht nach. Ein SCHEMA ohne `modeMachine` liegt außerhalb dieser Quelle und ist kein Befund. Je Eintrag nenne SCHEMA und Zelle als Beleg:
+- **jede offene Zelle** (MA-01: Modus mit Ereignissen ohne Entscheidung): Fehlermodus *das Ereignis trifft den Modus, und niemand hat festgelegt, was geschieht*. Die Wirkung ist, was der Code dann zufällig tut; die Lücke selbst ist die abgeleitete Anforderung aus Step 6.
+- **jeder Übergang in einen unsicheren Modus**: ein Modus, den MA-04 meldet (kein Weg in den sicheren Modus `safe`). Fehlermodus *das Objekt gerät in einen Modus, aus dem es nicht sicher herauskommt*.
+- **je Zeile**: der Übergang bleibt aus oder geht in ein falsches Ziel. **Je `ignored`-Paar**: das Ereignis löst doch etwas aus, obwohl die Tabelle es ausschließt. **Je Modus**: der gehaltene Modus stimmt nicht mit der Wirklichkeit überein (Kopie, die abweicht; Start nach Neustart). Diese drei sind Kandidaten; nimm nur auf, was eine Wirkung auf die Kette hat.
+Prüf je Eintrag, ob ein TEST den Fall abdeckt (ein Fall je Zeile, ein negativer je `ignored`-Paar, `se:author-req`); fehlt er, ist das die Lücke.
 
 Danach, für jede Funktion:
 - Derive the **failure chain**: Failure Effect (FE, on system/user) ← Failure Mode (FM, how the function fails) ← Failure Cause (FC, root cause).

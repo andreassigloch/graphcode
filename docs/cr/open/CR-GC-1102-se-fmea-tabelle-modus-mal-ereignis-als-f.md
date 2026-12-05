@@ -13,14 +13,19 @@ CR-SM-486 verlangt, die Tabelle Modus × Ereignis eines Automaten in der FMEA al
 
 `se-fmea` liest je SCHEMA mit Modus-Automat die Tabelle aus `graph_get_node` (`modeMachine`) und führt jede offene Zelle und jeden Übergang in einen unsicheren Zustand als Fehlerart. Ein Wortlaut-Test pinnt den Schritt.
 
+## Ergebnis (2026-12-05)
+
+`se-fmea` Version 18: neue Quelle G in Step 4 (die sieben Quellen). Sie liest `modeMachine` aus `graph_get_node` am SCHEMA und führt jede offene Zelle (MA-01) und jeden Übergang in einen Modus ohne Weg zum sicheren Modus (MA-04) als Fehlerart. Je Zeile, je `ignored`-Paar und je Modus nennt sie als Kandidaten (CR-SM-486). Ein SCHEMA ohne `modeMachine` ist kein Befund. Test: `tests/skill-fmea-automaten.test.ts` (8 Fälle, vor dem Text 7 rot).
+
+## Im Bau entschieden
+
+„Unsicherer Zustand“ ist der Modus, den MA-04 meldet. Der CR nennt keine andere Messgröße, und die Regel liefert sie schon; eine eigene Rechnung im Skill widerspräche `skill-keine-eigene-rechnung`.
+
 ---
 
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ---
 
