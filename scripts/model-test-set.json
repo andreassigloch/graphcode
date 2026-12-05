@@ -3127,7 +3127,7 @@
       ]
     },
     "tests/distribution.test.ts": {
-      "hash": "6cba80ccc156f085",
+      "hash": "a37170a38cdca1b9",
       "liest": [
         "README.md"
       ],
@@ -3167,7 +3167,6 @@
         ".claude/hooks/inject-knowledge.sh",
         ".claude/hooks/record-prompt.sh",
         ".claude/settings.json",
-        ".env",
         ".gitignore",
         ".opencode/plugin/graphcode-vorschlag.js",
         "LICENSE",
@@ -3185,6 +3184,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-handle-contract.ts",
@@ -3202,6 +3202,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/own-kuzu.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
@@ -3229,6 +3230,7 @@
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
@@ -3237,6 +3239,7 @@
         "src/projections/kongruenz.ts",
         "src/projections/metrics.ts",
         "src/projections/panels.ts",
+        "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/se-author-uc.ts",
         "src/projections/srs.ts",
@@ -3252,6 +3255,7 @@
         "src/projections/verlauf.ts",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
+        "src/surface/artifact-io.ts",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "src/surface/aufruf-ohne-daten-contract.ts",
@@ -3259,6 +3263,7 @@
         "src/surface/config-nachziehen.ts",
         "src/surface/create-harness.ts",
         "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
         "src/surface/gve-session-contract.ts",
         "src/surface/gve-sessions.ts",
         "src/surface/gve.ts",
@@ -3279,9 +3284,12 @@
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
         "src/surface/session-end-contract.ts",
         "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
         "src/surface/status.ts",
+        "src/surface/sysml-verbs.ts",
         "src/surface/tool-context-contract.ts",
         "src/surface/tool-context.ts",
         "src/surface/typbindung-verb.ts",
@@ -16440,7 +16448,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "7f73645700e6c5c6",
+      "hash": "0e55096aeeabe39e",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",

@@ -360,8 +360,8 @@ describe('TEST-distribution: npx distribution', () => {
     const root = join(REPO_ROOT, 'node_modules', '@sigloch');
     const verdict = auditSiglochTree(root, REPO_ROOT);
 
-    // VERLINKTE Arbeitskopie (CR-GC-404/403): `npm run link:siblings` ersetzt JEDES
-    // @sigloch-Paket durch einen Symlink auf das Schwester-Repo. Den Symlinks zu FOLGEN
+    // VERLINKTE Arbeitskopie (CR-GC-404/403): im Strang ersetzt ein Verweis ein
+    // @sigloch-Paket durch einen Symlink auf den Nachbarordner. Den Symlinks zu FOLGEN
     // waere die falsche Reparatur: der Guard prueft eine INSTALLATION (npm hat ein Paket
     // zweimal ausgelegt), und ein Workspace-Verzeichnis ist keine. Also uebersprungen —
     // mit Begruendung in der Ausgabe, kein stiller Deckel. In CI (`npm ci`) liegen echte

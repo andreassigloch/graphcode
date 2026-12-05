@@ -237,8 +237,7 @@ npm test           # vitest — real disk Kuzu, no mocks
 
 The five `@sigloch/*` dependencies (`contracts`, `graph-api-core`, `graph-cypher-wasm`,
 `learning-core`, `se-steering`) are published packages, so a clone builds and tests without any
-sibling checkout. `npm run link:siblings` switches them to local checkouts (`npm link`, reversed by
-`npm install`). Migrating an old graph across the contracts 10.x major:
+sibling checkout. Migrating an old graph across the contracts 10.x major:
 [docs/project/migrate-req-kinds.md](https://github.com/andreassigloch/graphcode/blob/master/docs/project/migrate-req-kinds.md).
 
 graphcode's own model is [`docs/graph/graphcode.graph.json`](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json);

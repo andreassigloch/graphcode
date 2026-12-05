@@ -814,6 +814,12 @@
       "commitRef": "00bf82b"
     },
     {
+      "id": "CR-GC-1100",
+      "type": "CR",
+      "name": "se-bau: vierter Fall Kosten, Abschnitt Im Bau entschieden; link:siblings entfaellt",
+      "description": "docs/cr/open/CR-GC-1100-se-bau-vierter-fall-kosten-abschnitt-im-.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -43571,5 +43577,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 8
+  "graphVersion": 9
 }

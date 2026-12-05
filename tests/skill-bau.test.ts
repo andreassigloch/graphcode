@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 13$/m);
+    expect(text).toMatch(/^version: 14$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -106,13 +106,15 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/Zum Testen über eine Repo-Grenze veröffentlichst du nicht/);
       expect(koordinator()).toMatch(/Nachbarordner des Strangs/);
     });
-    it('CR-GC-1097: der Koordinator fragt den Auftraggeber im Bau nur in drei Fällen und schreibt jede eigene Entscheidung in den CR', () => {
+    it('CR-GC-1097, CR-GC-1100: der Koordinator fragt den Auftraggeber im Bau nur in vier Fällen und schreibt jede eigene Entscheidung in den Abschnitt „Im Bau entschieden“', () => {
       const k = koordinator();
-      expect(k).toMatch(/nur in drei Fällen/);
+      expect(k).toMatch(/nur in vier Fällen/);
+      expect(k).toMatch(/kostet Geld[^.\n]*Live-Aufruf/);
       expect(k).toMatch(/nicht umkehrbar/);
       expect(k).toMatch(/nach außen/);
       expect(k).toMatch(/Regeltext oder einen Vertrag/);
-      expect(k).toMatch(/entscheidest du selbst[^.\n]*„Entscheidungen“ des CR/);
+      expect(k).toMatch(/entscheidest du selbst[^.\n]*„Im Bau entschieden“ des CR/);
+      expect(k).toMatch(/„Entscheidungen“ bleibt für Festlegungen, die über den CR hinaus gelten/);
       expect(k).toMatch(/hält nur ihren CR an/);
       expect(k).toMatch(/höchstens einmal am Tag/);
     });
