@@ -841,7 +841,8 @@
       "id": "CR-GC-1103",
       "type": "CR",
       "name": "Verb: SysML nach SysON hochladen und Darstellungen anlegen",
-      "description": "docs/cr/open/CR-GC-1103-verb-sysml-nach-syson-hochladen-und-dars.md"
+      "description": "docs/cr/done/CR-GC-1103-verb-sysml-nach-syson-hochladen-und-dars.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1104",
@@ -43645,5 +43646,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 11
+  "graphVersion": 12
 }
