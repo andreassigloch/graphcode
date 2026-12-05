@@ -20587,6 +20587,11 @@
       "created_at": "2026-06-17T00:00:00.000Z"
     },
     {
+      "source": "CR-GC-1101",
+      "target": "FUNC-cli-dispatch",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-111",
       "target": "FUNC-serve-stdio",
       "type": "relation",
