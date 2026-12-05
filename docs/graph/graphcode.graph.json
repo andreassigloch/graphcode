@@ -831,7 +831,8 @@
       "id": "CR-GC-1102",
       "type": "CR",
       "name": "se-fmea: Tabelle Modus mal Ereignis als Fehlerliste",
-      "description": "docs/cr/open/CR-GC-1102-se-fmea-tabelle-modus-mal-ereignis-als-f.md"
+      "description": "docs/cr/done/CR-GC-1102-se-fmea-tabelle-modus-mal-ereignis-als-f.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43591,5 +43592,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1
+  "graphVersion": 2
 }
