@@ -16447,6 +16447,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/skill-automaten.test.ts": {
+      "hash": "422ffc93ffd3c76a",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-conops.md",
+        ".claude/commands/se/author-req.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/skill-bau.test.ts": {
       "hash": "0e55096aeeabe39e",
       "liest": [],
@@ -16556,6 +16566,15 @@
         ".claude/commands/se/optimize.md",
         ".env",
         "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-fmea-automaten.test.ts": {
+      "hash": "493f3b539f6247c7",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-fmea.md",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
