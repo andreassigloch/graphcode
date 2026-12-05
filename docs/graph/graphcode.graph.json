@@ -794,13 +794,15 @@
       "id": "CR-GC-1098",
       "type": "CR",
       "name": "init und upgrade ignorieren docs/views",
-      "description": "docs/cr/open/CR-GC-1098-init-und-upgrade-ignorieren-docs-views.md"
+      "description": "docs/cr/done/CR-GC-1098-init-und-upgrade-ignorieren-docs-views.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1099",
       "type": "CR",
       "name": "Sichten aus git nehmen, nur das Modell bleibt",
-      "description": "docs/cr/open/CR-GC-1099-sichten-aus-git-nehmen-nur-das-modell-bl.md"
+      "description": "docs/cr/done/CR-GC-1099-sichten-aus-git-nehmen-nur-das-modell-bl.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-110",
@@ -43569,5 +43571,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 6
+  "graphVersion": 8
 }
