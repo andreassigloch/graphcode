@@ -777,6 +777,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1096",
+      "type": "CR",
+      "name": "graphcode upgrade traegt frameTextLanguage im Paket-Repo nicht nach (Folge CR-GC-1095)",
+      "description": "docs/cr/done/CR-GC-1096-graphcode-upgrade-traegt-frametextlangua.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-110",
       "type": "CR",
       "name": "views.ts → graph-api-core; BQ-Fork retiren",
@@ -20779,6 +20786,11 @@
     {
       "source": "CR-GC-1092",
       "target": "FUNC-read-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1096",
+      "target": "FUNC-upgrade",
       "type": "relation"
     },
     {
@@ -43806,5 +43818,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1833
+  "graphVersion": 1836
 }
