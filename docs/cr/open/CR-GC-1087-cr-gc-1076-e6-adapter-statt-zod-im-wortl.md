@@ -18,10 +18,7 @@ lesen sie über einen Adapter je Sprache. Keine zweite Beschreibungssprache, kei
 
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ---
 
