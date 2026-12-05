@@ -27,8 +27,8 @@
 | `REQ-auto-export-nach-zug` | ✓ | ✓ passed | `TEST-auto-export` |
 | `REQ-auto-persist-merge` | ✓ | ✓ passed | `TEST-merge` · `TEST-occ` |
 | `REQ-batch-seed-performance` | ✓ | ✓ passed | `TEST-batch-seed` |
-| `REQ-bau-nimmt-nichts-an` | ✓ | ✓ passed | `TEST-skill-bau` |
-| `REQ-bau-vertragstest-erzeugen` | ✓ | ✓ passed | `TEST-skill-bau` |
+| `REQ-bau-nimmt-nichts-an` | ✓ | ⚠ nie gelaufen | `TEST-skill-bau` |
+| `REQ-bau-vertragstest-erzeugen` | ✓ | ⚠ nie gelaufen | `TEST-skill-bau` |
 | `REQ-benchmark-harness` | ✓ | ⚠ nie gelaufen | `TEST-token-efficiency` |
 | `REQ-bericht-ist-kein-urteil` | ✓ | ✓ passed | `TEST-gate-urteilt-und-speichert` |
 | `REQ-boot-stempel-prozessstart` | ✓ | ✓ passed | `TEST-boot-stempel-prozess` |
@@ -329,7 +329,7 @@
 | `REQ-zugangsliste-vor-bau` | ✓ | ✓ passed | `TEST-skill-zugangsliste` |
 
 Coverage: 319/319 REQ mit verify-Kante (100%) · 0 offen (R-01).
-Belegt: 281/319 REQ bestanden (88%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
+Belegt: 279/319 REQ bestanden (87%) — eine Kante ist kein Nachweis; ein REQ zählt hier erst, wenn JEDER verifizierende TEST ein `testResult: passed` trägt (Rückweg: `graph_test_ingest`, CR-GC-327).
 
 ## Integrationsabdeckung (rolled-up)
 

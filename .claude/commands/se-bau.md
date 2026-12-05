@@ -1,7 +1,7 @@
 ---
 name: se-bau
-version: 12
-description: Bau eines CR in zwei Rollen — Koordinator (Hauptsitzung) startet je CR einen Agenten, schreibt das Modell allein und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
+version: 13
+description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
 # se-bau — der Umsetzer nimmt nichts an, der Koordinator schließt nichts vorzeitig
@@ -12,11 +12,12 @@ füllten sie mit eigenen Werten: 50 Dateien und 50 MB je Lauf, Title höchstens 
 Abgleich, Rolle admin für das Portal. Dieser Skill legt fest, wer was tut. Der Auftrag an den Agenten nennt
 ihn mit Namen: `se-bau`, Rolle Umsetzer.
 
-Wer die Hauptsitzung ist, liest **Koordinator**. Wer als Agent einen CR baut, liest **Umsetzer**.
+Ein Strang ist ein Thema mit seinen CRs und einem eigenen Arbeitsordner je Repo, das er ändert.
+Wer die Sitzung eines Strangs führt, liest **Koordinator**. Wer als Agent einen CR baut, liest **Umsetzer**.
 
-## Koordinator (Hauptsitzung)
+## Koordinator (Sitzung des Strangs)
 
-Die Hauptsitzung koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `skill: "se-bau"` auf.
+Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `skill: "se-bau"` auf.
 
 1. **Modellstand prüfen, vor dem Start.** Der CR nennt den Modellstand, bei dem er geschnitten wurde.
    Steht das Modell jetzt woanders, lege den CR mit `npx cr new` neu an (neuer Schnitt, neuer Text) und gib dem Agenten den neuen Text.
@@ -24,18 +25,29 @@ Die Hauptsitzung koordiniert und baut nichts selbst. Rufe `graph_mutate` mit `sk
 2. **Ein Agent je CR einer Gruppe, jeder in eigenem Arbeitsordner** (git worktree). Die Gruppen stehen in
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
-3. **Das Modell schreibst du allein**, nur im Haupt-Arbeitsordner: Kanten und `testRefs` über `graph_mutate`,
-   den Status über `npx cr close`. Agenten schreiben nichts davon.
+3. **Das Modell schreibst du allein**, im Arbeitsordner deines Strangs, nie im Hauptordner des Repos: Kanten und
+   `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
+   Dein Arbeitsordner hat seinen eigenen Store und Host.
    Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst, sonst lehnt das Gate die alte `baseVersion` ab.
-4. **Erst ausrollen, dann schließen:** Du rollst je CR nacheinander aus. `npx cr close` läuft erst nach
+   Vor dem Einhängen in den Hauptzweig setzt du auf ihm auf. Meldet git dabei einen Konflikt in `docs/graph/`, stoppe und melde ihn:
+   Zwei Stränge haben dieselbe Stelle des Modells geändert. Nach dem Aufsetzen ziehst du den Store mit
+   `npx graphcode reseed` nach. Du hängst nur ein, wenn `rules_get_violations` danach keinen Fehler meldet.
+4. **Erst ausrollen, dann schließen:** Du rollst einmal am Abend aus, alle fertigen CRs zusammen. `npx cr close` läuft erst nach
    dem Testlauf auf der Zielumgebung. Sechs CRs in immo-infra wurden ohne diesen Lauf geschlossen und nachgeholt.
-   Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug.
+   Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Ein Zug am Tag braucht einen Grund;
+   nenne ihn dem Auftraggeber mit der Bitte um Freigabe.
+   Zum Testen über eine Repo-Grenze veröffentlichst du nicht: Dein Arbeitsordner liest das Paket aus dem Nachbarordner des Strangs.
 5. **Eine Rückfrage des Umsetzers geht an se-cdr zurück**, nicht an den Auftraggeber. Ein Umsetzer meldet
    eine Lücke; die Lücke ist ein Befund der Spezifikation. se-cdr stellt sie als Frage, se:author-req
    schreibt die Antwort als REQ mit TEST. Danach schneidest du den CR neu (Punkt 1), und der
    Umsetzer startet mit dem ergänzten Text. Im Lauf ohne Mensch (headless) beantwortet niemand die Frage:
    se:author-req schreibt sie als Annahme (REQ mit offenem Zielwert und TEST), und dein Abschlussbericht
    nennt jede Annahme.
+   Den Auftraggeber fragst du im Bau nur in drei Fällen: Der Schritt ist nicht umkehrbar, er geht nach außen
+   (Veröffentlichung, öffentliches Repo), oder er ändert einen Regeltext oder einen Vertrag, den der CR nicht nennt.
+   Alles andere entscheidest du selbst und schreibst es in den Abschnitt „Entscheidungen“ des CR; der Auftraggeber liest es am Abend
+   mit der Freigabe. Eine Lücke der Spezifikation hält nur ihren CR an: Du baust den nächsten CR und legst die
+   Lücken gesammelt vor, höchstens einmal am Tag.
 6. **Prüfe den Abschlussbericht** auf den Satz zu den Annahmen (Umsetzer Punkt 8). Eine genannte Annahme
    ist eine Lücke und geht wie in Punkt 5 zurück. Eine gewählte Klasse schreibst du über se:author-req in die Anforderung.
 7. **Erzeuge den Vertragstest je neuem oder geändertem SCHEMA**, nachdem der CR zusammengeführt ist und
@@ -134,4 +146,4 @@ steht sie am Feld des Vertrags. Die Einschränkung einer Invariante oder eines b
 Beispiel `z.number().max(2)` für `[response_time ≤ 2 s]`. Der Test prüft das gemessene Ergebnis gegen dieses Schema.
 Kein Test trägt die Grenze als eigene Zahl. Die Einheit eines Parameters ist eine SI-Einheit mit Größenart nach ISQ (ISO/IEC 80000), z. B. `V` (elektrische Spannung), `ms` (Zeit), `kW·h` (Energie).
 
-Herkunft: CR-GC-759, CR-GC-974, CR-GC-997. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.
+Herkunft: CR-GC-759, CR-GC-974, CR-GC-997, CR-GC-1097. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.

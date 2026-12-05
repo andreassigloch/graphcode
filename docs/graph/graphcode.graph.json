@@ -784,6 +784,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1097",
+      "type": "CR",
+      "name": "se-bau: Koordinator je Strang, Modell im Arbeitsordner, Rueckfragen in drei Faellen",
+      "description": "docs/cr/open/CR-GC-1097-se-bau-koordinator-je-strang-modell-im-a.md"
+    },
+    {
       "id": "CR-GC-110",
       "type": "CR",
       "name": "views.ts → graph-api-core; BQ-Fork retiren",
@@ -16609,9 +16615,7 @@
         {
           "file": "tests/skill-bau.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -43818,5 +43822,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1836
+  "graphVersion": 2
 }

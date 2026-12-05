@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 12$/m);
+    expect(text).toMatch(/^version: 13$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -90,6 +90,31 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/roll(?:t|st)[^.\n]*aus/i);
       expect(koordinator()).toMatch(/Testlauf[^.\n]*Zielumgebung/);
       expect(koordinator()).toMatch(/npx cr close/);
+    });
+    it('CR-GC-1097: der Koordinator ist die Sitzung eines Strangs und schreibt das Modell im Arbeitsordner des Strangs', () => {
+      expect(text).toMatch(/Wer die Sitzung eines Strangs führt, liest \*\*Koordinator\*\*/);
+      expect(text).not.toMatch(/Hauptsitzung/);
+      expect(koordinator()).toMatch(/im Arbeitsordner deines Strangs, nie im Hauptordner des Repos/);
+      expect(koordinator()).toMatch(/eigenen Store und Host/);
+      expect(koordinator()).toMatch(/Konflikt in `docs\/graph\/`[^.\n]*stoppe und melde/);
+      expect(koordinator()).toMatch(/`npx graphcode reseed`/);
+      expect(koordinator()).toMatch(/`rules_get_violations`[^.\n]*keinen Fehler/);
+    });
+    it('CR-GC-1097: ausgerollt wird einmal am Abend, ein Zug am Tag braucht einen Grund, zum Testen wird nicht veröffentlicht', () => {
+      expect(koordinator()).toMatch(/einmal am Abend/);
+      expect(koordinator()).toMatch(/Ein Zug am Tag braucht einen Grund/);
+      expect(koordinator()).toMatch(/Zum Testen über eine Repo-Grenze veröffentlichst du nicht/);
+      expect(koordinator()).toMatch(/Nachbarordner des Strangs/);
+    });
+    it('CR-GC-1097: der Koordinator fragt den Auftraggeber im Bau nur in drei Fällen und schreibt jede eigene Entscheidung in den CR', () => {
+      const k = koordinator();
+      expect(k).toMatch(/nur in drei Fällen/);
+      expect(k).toMatch(/nicht umkehrbar/);
+      expect(k).toMatch(/nach außen/);
+      expect(k).toMatch(/Regeltext oder einen Vertrag/);
+      expect(k).toMatch(/entscheidest du selbst[^.\n]*„Entscheidungen“ des CR/);
+      expect(k).toMatch(/hält nur ihren CR an/);
+      expect(k).toMatch(/höchstens einmal am Tag/);
     });
     it('eine Rückfrage des Umsetzers geht an se-cdr, nicht an den Auftraggeber', () => {
       expect(koordinator()).toMatch(/Rückfrage[^.\n]*se-cdr/);
