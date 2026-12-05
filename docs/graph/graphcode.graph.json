@@ -825,7 +825,8 @@
       "id": "CR-GC-1101",
       "type": "CR",
       "name": "graphcode import-sysml und import-code: JSON-Zusammenfassung wird bei Ausgabe in eine Pipe ab ca. 65 KB abgeschnitten (stderr-Write, danach sofort process.exit); mit Umleitung in eine Datei vollstaendig (gemessen graphcode-d4, CR-GC-1088)",
-      "description": "docs/cr/open/CR-GC-1101-graphcode-import-sysml-und-import-code-j.md"
+      "description": "docs/cr/done/CR-GC-1101-graphcode-import-sysml-und-import-code-j.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1102",
@@ -43597,5 +43598,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2
+  "graphVersion": 3
 }
