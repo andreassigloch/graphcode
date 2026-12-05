@@ -787,7 +787,8 @@
       "id": "CR-GC-1097",
       "type": "CR",
       "name": "se-bau: Koordinator je Strang, Modell im Arbeitsordner, Rueckfragen in drei Faellen",
-      "description": "docs/cr/open/CR-GC-1097-se-bau-koordinator-je-strang-modell-im-a.md"
+      "description": "docs/cr/done/CR-GC-1097-se-bau-koordinator-je-strang-modell-im-a.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-110",
@@ -43822,5 +43823,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2
+  "graphVersion": 3
 }
