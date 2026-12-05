@@ -854,7 +854,8 @@
       "id": "CR-GC-1105",
       "type": "CR",
       "name": "Verben render sysml und import-sysml reichen die Automaten (state def)",
-      "description": "docs/cr/open/CR-GC-1105-verben-render-sysml-und-import-sysml-rei.md"
+      "description": "docs/cr/done/CR-GC-1105-verben-render-sysml-und-import-sysml-rei.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43629,5 +43630,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 9
+  "graphVersion": 10
 }
