@@ -7526,12 +7526,11 @@
       ]
     },
     "tests/import-sysml.test.ts": {
-      "hash": "d99ebb62d0d9e69f",
+      "hash": "0a66b8e40f081a0e",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -7564,6 +7563,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/own-kuzu.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
@@ -7593,6 +7593,7 @@
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
@@ -15031,10 +15032,9 @@
       ]
     },
     "tests/render-sysml.test.ts": {
-      "hash": "3e94b8e42f6c4ee3",
+      "hash": "b84329734ac81a4a",
       "liest": [],
       "laedt": [
-        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -15049,6 +15049,7 @@
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
         "src/kernel/gate.ts",
         "src/kernel/graph-store.ts",
         "src/kernel/harness-handle-contract.ts",
@@ -15066,6 +15067,7 @@
         "src/kernel/measure/working-set.ts",
         "src/kernel/measure/zug-bericht.ts",
         "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
         "src/kernel/own-kuzu.ts",
         "src/kernel/package-version.ts",
         "src/kernel/schema-fingerprint-contract.ts",
@@ -15095,6 +15097,7 @@
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/help-content.ts",
         "src/projections/help.ts",
