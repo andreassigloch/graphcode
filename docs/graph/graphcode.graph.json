@@ -859,6 +859,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1106",
+      "type": "CR",
+      "name": "Entscheidung: SysON ist nicht Bestandteil von graphcode, die SysML-Schnittstelle ist die Systemgrenze",
+      "description": "docs/cr/done/CR-GC-1106-entscheidung-syson-ist-nicht-bestandteil.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -20637,6 +20644,11 @@
     },
     {
       "source": "CR-GC-1105",
+      "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1106",
       "target": "FUNC-render-sysml-verb",
       "type": "relation"
     },
@@ -43646,5 +43658,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 12
+  "graphVersion": 15
 }
