@@ -66,15 +66,10 @@ Usage:
                     --format docx. docx und pdf über pandoc, pdf mit weasyprint;
                     Vorlage für pdf: docs/vorlagen/srs.css im Repo. Fehlt ein
                     Programm: Installationsbefehl, Exit 2, keine Datei.
-  graphcode render sysml [--out <datei>] [--syson <adresse> --projekt <name>]
+  graphcode render sysml [--out <datei>]
                     Das Modell als SysML-v2-Text (CR-GC-1084), Ziel
                     docs/views/<name>.sysml. Nennt jedes nicht exportierte
                     Element mit Grund. Schreibt nichts in den Graphen.
-                    Mit --syson und --projekt (beide Pflicht, die Adresse hat
-                    keinen Vorgabewert, z. B. http://localhost:8080) lädt es
-                    den Text in ein neues SysON-Projekt und legt je Sicht die
-                    Darstellung an (CR-GC-1103). Exit 1: eine Sicht ohne
-                    Darstellung.
   graphcode import-sysml <datei> [--apply]
                     SysML-v2-Text einlesen (CR-GC-1084): legt nur an, was im
                     Graphen fehlt, nie Reseed. Ohne --apply Trockenlauf durchs
@@ -216,18 +211,12 @@ async function main(): Promise<void> {
         const i = args.indexOf(name);
         return i >= 0 ? args[i + 1] : undefined;
       };
-      const view = args.find((a, i) => !a.startsWith('-') && !['--format', '--out', '--syson', '--projekt'].includes(args[i - 1] ?? ''));
+      const view = args.find((a, i) => !a.startsWith('-') && !['--format', '--out'].includes(args[i - 1] ?? ''));
       if (view === 'sysml') {
-        // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports. --syson und --projekt laden ihn in SysON (CR-GC-1103).
-        const adresse = flag('--syson');
-        const projekt = flag('--projekt');
-        if ((adresse === undefined) !== (projekt === undefined)) {
-          process.stderr.write(`graphcode render sysml: --syson <adresse> und --projekt <name> gehören zusammen; die Adresse hat keinen Vorgabewert\n\n${USAGE}`);
-          process.exit(1);
-        }
+        // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports.
         try {
-          const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out'), ...(adresse !== undefined && projekt !== undefined ? { syson: { url: adresse, projekt } } : {}) });
-          await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, summary.syson && summary.syson.fehlend.length > 0 ? 1 : 0);
+          const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out') });
+          await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
         } catch (err) {
           if (err instanceof StoreOwnershipError) {
             process.stderr.write(

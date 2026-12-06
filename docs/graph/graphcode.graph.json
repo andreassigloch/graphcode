@@ -866,6 +866,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1107",
+      "type": "CR",
+      "name": "SysON-Client zieht aus graphcode in ein internes Werkzeug um",
+      "description": "docs/cr/open/CR-GC-1107-syson-client-zieht-aus-graphcode-in-ein-.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -20650,6 +20656,21 @@
     {
       "source": "CR-GC-1106",
       "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1107",
+      "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1107",
+      "target": "SCHEMA-render-sysml-optionen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1107",
+      "target": "SCHEMA-render-sysml-summary",
       "type": "relation"
     },
     {
@@ -43658,5 +43679,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 15
+  "graphVersion": 2
 }

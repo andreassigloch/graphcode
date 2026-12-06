@@ -84,4 +84,11 @@ describe('der echte Einstieg fasst bei --help nichts an (CR-GC-886)', () => {
     expect(r.stderr).toContain('--chek');
     expect(readdirSync(repo)).toEqual(['package.json']);
   });
+  it('render sysml --syson --projekt: unbekanntes Flag, Exit 1, keine Datei (CR-GC-1107)', () => {
+    expect(checkVerbArgs(CliVerbSchema.parse('render'), ['sysml', '--syson', 'http://localhost:8080', '--projekt', 'x'])).toEqual({ kind: 'error', message: 'unbekanntes Flag --syson' });
+    const r = spawnSync(process.execPath, [cli, 'render', 'sysml', '--syson', 'http://localhost:8080', '--projekt', 'x'], { cwd: repo, encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('--syson');
+    expect(readdirSync(repo)).toEqual(['package.json']);
+  });
 });

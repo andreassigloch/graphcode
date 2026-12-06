@@ -12,7 +12,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { exportiereSysml, importiereSysml } from '@sigloch/sysml';
-import { executeRenderSysml } from '../src/surface/sysml-verbs.js';
+import { executeRenderSysml, RenderSysmlOptionenSchema, RenderSysmlSummarySchema } from '../src/surface/sysml-verbs.js';
 import { BEISPIEL, legeRepoAn } from './fixtures/sysml-beispiel.js';
 
 describe('graphcode render sysml (CR-GC-1084)', () => {
@@ -44,6 +44,12 @@ describe('graphcode render sysml (CR-GC-1084)', () => {
   it('--out legt die Datei an den genannten Ort, relativ zum Repo', async () => {
     const res = await executeRenderSysml({ repoRoot: repo, out: 'aus/modell.sysml' });
     expect(res.out).toBe(join(repo, 'aus', 'modell.sysml'));
+  });
+
+  it('Aufruf und Zusammenfassung tragen kein Feld syson: SysON liegt jenseits der Schnittstelle (CR-GC-1107)', async () => {
+    expect(RenderSysmlOptionenSchema.safeParse({ repoRoot: repo, syson: { url: 'http://localhost:8080', projekt: 'x' } }).success).toBe(false);
+    expect(Object.keys(RenderSysmlSummarySchema.shape)).toEqual(['out', 'bytes', 'nichtExportiert']);
+    expect(Object.keys(await executeRenderSysml({ repoRoot: repo }))).toEqual(['out', 'bytes', 'nichtExportiert']);
   });
 
   it('der Graph bleibt unverändert: der Snapshot auf Disk ist danach derselbe', async () => {

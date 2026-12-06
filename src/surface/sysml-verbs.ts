@@ -12,7 +12,7 @@
  * @author andreas@siglochconsulting
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { z } from 'zod/v4';
 import { BefundSchema, exportiereSysml, importiereSysml, NichtExportiertSchema, type ImportErgebnis } from '@sigloch/sysml';
 import type { MutateCommand } from '@sigloch/contracts/harness';
@@ -23,15 +23,12 @@ import { mutiereAmGate } from './write.js';
 import { blocktAmGate } from '../kernel/gate-modus.js';
 import { deriveMemberName } from './mcp-server.js';
 import { extractModeMachines } from '../kernel/mode-machines.js';
-import { ladeNachSyson, SysonErgebnisSchema, SysonZielSchema } from './syson-client.js';
 
 /** Der Aufruf von `render sysml` aus dem CLI-Dispatch (SCHEMA-render-sysml-optionen). */
 export const RenderSysmlOptionenSchema = z.strictObject({
   repoRoot: z.string().min(1),
   /** Zielpfad relativ zum Repo; ohne ihn `docs/views/<name>.sysml`. */
   out: z.string().min(1).optional(),
-  /** Lädt den Export danach in ein neues SysON-Projekt und legt je Sicht die Darstellung an (CR-GC-1103). Adresse und Projekt sind beide Pflicht. */
-  syson: SysonZielSchema.optional(),
 });
 export type RenderSysmlOptionen = z.input<typeof RenderSysmlOptionenSchema>;
 
@@ -52,8 +49,6 @@ export const RenderSysmlSummarySchema = z.object({
   bytes: z.number().int().nonnegative(),
   /** Jedes Element, das der Export nicht schreibt, mit Grund. */
   nichtExportiert: z.array(NichtExportiertSchema),
-  /** Nur mit `syson` im Aufruf: Projekt, Meldungen des Imports, angelegte Darstellungen und Sichten ohne Darstellung (CR-GC-1103). */
-  syson: SysonErgebnisSchema.optional(),
 });
 export type RenderSysmlSummary = z.infer<typeof RenderSysmlSummarySchema>;
 
@@ -124,8 +119,7 @@ export async function executeRenderSysml(optionen: RenderSysmlOptionen): Promise
   const out = resolve(opts.repoRoot, opts.out ?? join('docs', 'views', `${deriveMemberName(opts.repoRoot)}.sysml`));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, ergebnis.text);
-  const syson = opts.syson ? await ladeNachSyson(opts.syson, basename(out), ergebnis.text) : undefined;
-  const summary = { out, bytes: statSync(out).size, nichtExportiert: ergebnis.nichtExportiert, ...(syson ? { syson } : {}) };
+  const summary = { out, bytes: statSync(out).size, nichtExportiert: ergebnis.nichtExportiert };
   // Die Zusammenfassung quert die Grenze zur CLI — der Erzeuger prueft sie (RC-04), zurueck geht das Original.
   RenderSysmlSummarySchema.parse(summary);
   return summary;
