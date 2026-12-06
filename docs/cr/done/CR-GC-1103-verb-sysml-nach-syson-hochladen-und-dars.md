@@ -32,7 +32,7 @@ Erwartete Dateien (9).
 ## Akzeptanzkriterien
 
 - [x] Test rot zuerst (5 von 6 gegen den alten Stand) gegen einen Stellvertreter-Server im Test (kein Live-SysON in der Suite, FAQ `test-kein-live-zustand`): Projekt, Upload mit dem Text des Exports, je Sicht eine `createRepresentation` mit der Beschreibung der Tabelle; unbekannte Sicht in `fehlend`; GraphQL-Fehler und unerreichbare Adresse werfen; Pflichtadresse.
-- [x] Abnahme von Hand gegen das echte SysON (`syson-app-1`, 2026.11.0): `render sysml --syson http://localhost:8080 --projekt sm1103-abnahme` am sirail-Modell (Kopie in einem Wegwerf-Repo mit den `realRef` der beiden Automaten): 29 Sichten, 29 Darstellungen angelegt (30 im Projekt mit `view1` der Vorlage), `fehlend` leer, 426 Meldungen beim Import (Rest in CR-SM-511). Bild, nicht committet: `/Users/andreas/Developer/dev/aise-bok/docs/project/sysml-v2-2026-12-05/8-syson-laden-struktur.png` (Struktur Sirail, Handgriff „Arrange all" nicht nötig: die Darstellung entsteht mit dem Aufruf).
+- [x] Abnahme von Hand gegen das echte SysON (`syson-app-1`, 2026.11.0): `render sysml --syson http://localhost:8080 --projekt sm1103-abnahme` am sirail-Modell (Kopie in einem Wegwerf-Repo mit den `realRef` der beiden Automaten): 29 Sichten, 29 Darstellungen angelegt (30 im Projekt mit `view1` der Vorlage), `fehlend` leer, 426 Meldungen beim Import (Rest in CR-SM-511). Bild, nicht committet, liegt beim Autor (Struktur des Beispielmodells, Handgriff „Arrange all" nicht nötig: die Darstellung entsteht mit dem Aufruf).
 - [x] Probeprojekte in SysON gelöscht (alle des Strangs, einzeln nach Kennung), `sm506-abnahme` bleibt.
 
 ---
