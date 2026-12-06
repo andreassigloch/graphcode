@@ -62,3 +62,11 @@ Tests (`graph_tests`, 8):
 - tests/vertrag/SCHEMA-render-sysml-summary.vertrag.test.ts
 
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+
+## Ergebnis (2026-12-06)
+
+- Rot zuerst: `tests/cli-args.test.ts` und `tests/render-sysml.test.ts` je ein Fall rot (`--syson` lief; der Vertrag nahm `syson` an), nach dem Löschen grün.
+- Gelöscht: 333 Zeilen in zwei Dateien; geändert: `cli.ts`, `cli-args.ts`, `sysml-verbs.ts`, zwei erzeugte Vertragstests, `model-test-set.json`.
+- `npm run type-check`: nur der Altfehler TS2352 in `tests/readiness.erzeuger-parst.test.ts`. Volle Suite: 382 Dateien, 9692 Tests grün.
+- `rules_get_violations`: kein Fehler. Modellzug: CR-Knoten und drei `relation`-Kanten.
+- `render sysml --out` an einer Kopie eines größeren Repos schreibt den Text (29 Sichten) wie vorher.
