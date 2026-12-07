@@ -869,7 +869,8 @@
       "id": "CR-GC-1107",
       "type": "CR",
       "name": "SysON-Client zieht aus graphcode in ein internes Werkzeug um",
-      "description": "docs/cr/open/CR-GC-1107-syson-client-zieht-aus-graphcode-in-ein-.md"
+      "description": "docs/cr/done/CR-GC-1107-syson-client-zieht-aus-graphcode-in-ein-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43679,5 +43680,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2
+  "graphVersion": 3
 }
