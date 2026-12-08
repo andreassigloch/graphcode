@@ -876,7 +876,8 @@
       "id": "CR-GC-1108",
       "type": "CR",
       "name": "Skills se-bau, se:author-req, se:top-level: fünf Sätze nach Regel und Gate-Protokoll",
-      "description": "docs/cr/open/CR-GC-1108-skills-se-bau-se-author-req-se-top-level.md"
+      "description": "docs/cr/done/CR-GC-1108-skills-se-bau-se-author-req-se-top-level.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43701,5 +43702,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1842
+  "graphVersion": 1843
 }
