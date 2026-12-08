@@ -66,10 +66,7 @@ _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Gru
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+Die drei Skill-Dateien binden `FUNC-se-bau`, `FUNC-author-req` und `FUNC-se-top-level` (`realRef`). Der CR-Knoten zeigt mit je einer
+`relation`-Kante auf sie (graphVersion 1842). Gelesen aus dem Snapshot bei graphVersion 1840, nicht über `graph_impact`: Für graphcode lief kein Host.
+Kein Knoten und keine andere Kante ändert sich. Tests an den Anforderungen der drei FUNC: `TEST-skill-bau`, `TEST-skill-faq-ergaenzung`,
+`TEST-skill-top-level-ausloeser`; alle drei liefen grün, dazu die 49 Testdateien der Auswahl von `verify:code` beim Commit.

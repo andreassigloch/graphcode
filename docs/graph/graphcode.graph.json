@@ -873,6 +873,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1108",
+      "type": "CR",
+      "name": "Skills se-bau, se:author-req, se:top-level: fünf Sätze nach Regel und Gate-Protokoll",
+      "description": "docs/cr/open/CR-GC-1108-skills-se-bau-se-author-req-se-top-level.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -20672,6 +20678,21 @@
     {
       "source": "CR-GC-1107",
       "target": "SCHEMA-render-sysml-summary",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1108",
+      "target": "FUNC-author-req",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1108",
+      "target": "FUNC-se-bau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1108",
+      "target": "FUNC-se-top-level",
       "type": "relation"
     },
     {
@@ -43680,5 +43701,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1840
+  "graphVersion": 1842
 }
