@@ -944,7 +944,8 @@
       "id": "CR-GC-1116",
       "type": "CR",
       "name": "REQ ohne Herkunft aus den Straengen einhaengen",
-      "description": "docs/cr/open/CR-GC-1116-req-ohne-herkunft-aus-den-straengen-einh.md"
+      "description": "docs/cr/done/CR-GC-1116-req-ohne-herkunft-aus-den-straengen-einh.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-112",
@@ -46034,5 +46035,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1887
+  "graphVersion": 1888
 }
