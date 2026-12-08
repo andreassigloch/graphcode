@@ -1,24 +1,24 @@
 ---
 name: se-conops
-version: 16
+version: 17
 description: Concept of Operations (CREATE) — surface operational concerns (config/creds/user-mgmt/deploy) BEFORE use cases and write them as system-scoped non-functional REQ through the gate
 ---
 
 **ConOps as a create skill** (the render counterpart is the view `docs/views/conops.md`): the operational concerns a system must answer *before* its use cases are decomposed — configuration, credentials/secrets, user management, deployment, observability, backup/restore, upgrade. A use case authored before these are settled rests on unstated operational assumptions.
 
 ## 1. Enumerate the operational concerns
-Walk the standing checklist against the system: **config** (what is environment-specific), **parameters** (every value with a restriction, see `se:author-req`: which are runtime parameters, which start configuration, which invariants, which call values (they stand in the contract of one call), which are computed — where each kind is kept and managed: the settings store with its history, the configuration file, the code, the contract — and where each restriction is checked: code, contract or test — and each unit as an SI unit with its ISQ quantity kind, e.g. `ms` (time), `kW·h` (energy)), **creds/secrets** (what must never be in source), **user-mgmt** (who authenticates, what roles), **deploy** (how it ships + rolls back), **observability** (health, logs, metrics), **data lifecycle** (backup, retention, migration). For each, state whether the model already answers it.
+Walk the standing checklist against the system: **config** (what is environment-specific), **parameters** (every value with a restriction, see `se:author-req`: which are runtime parameters, which start configuration, which invariants, which call values, which are computed — where each is kept (settings store with history, configuration file, code, contract), where each restriction is checked (code, contract, test) — and each unit as an SI unit with its ISQ quantity kind, e.g. `ms` (time)), **creds/secrets** (what must never be in source), **user-mgmt** (who authenticates, what roles), **deploy** (how it ships + rolls back), **observability** (health, logs, metrics), **data lifecycle** (backup, retention, migration). For each, state whether the model already answers it.
 
-**Access list (from the model, for creds/secrets).** Derive one line per access the build and the run need — every `io` FLOW to an `ACTOR` or a foreign system, every service with a domain, every private package registry, every deploy target (host, account):
+**Access list (from the model, for creds/secrets).** Derive one line per access the build and the run need — every `io` FLOW to an `ACTOR` or a foreign system, every service with a domain, every private package registry, every deploy target (host, account), and in a migration every key and user the legacy system holds (`.env`, scripts):
 
 | Access | Created by (human / agent) | Stored where | Check call |
 |---|---|---|---|
 | e.g. read key of the source API | human | secret store of the host | `GET /contacts` → 200 |
 
-A line the model cannot fill is a gap of §5. `se-plan` turns every line with *human* into stage 0 (§4 there). Measured failure this list exists for (immo-infra, 2026-11-02..09): the build stopped 8 times for an access only the user could create — SSH key, DNS entry, registry token, two API keys, an agent key, an account token, a closing list of terminal commands.
+A line the model cannot fill is a gap of §5. `se-plan` turns every line with *human* into stage 0 (§4 there). Measured: the build stopped 8 times for an access only the user could create.
 
 **Questions to the author.** Ask (AskUserQuestion), unless a REQ already answers it, and write each answer through `se:author-req` (§3) as a REQ with its TEST. A decision in chat that is not a node is lost:
-- **Legacy system:** must an existing system keep working until a switch-over? Which repos? → REQ (carrier SYS); `se-plan` adds a last stage *Switch-over* and every CR text names the condition.
+- **Legacy system:** must an existing system keep working until a switch-over? Which repos? In a migration the legacy system is an input of the specification: record per use case how it runs today (script, key, interval, format). → REQ (carrier SYS); `se-plan` adds a last stage *Switch-over* and every CR text names the condition.
 - **Target environment:** do tests run on the target environment from the start? → REQ; `se-plan` adds stage 0 *Environment*.
 - **Shared contracts:** where do SCHEMA used by several repos live, at which pinned version? → REQ; `se-plan` names it as a prerequisite in every CR.
 - Any other gap the slices surface (hostnames, ports, accounts).
@@ -45,10 +45,10 @@ Per automaton write the modes, the start mode, the safe mode (if a requirement a
 For each concern the system MUST satisfy, author a `REQ` via `graph_mutate` (Apply-Gate, L2) — use `se:author-req` so each REQ ships with a verifying TEST in the same batch (a lone REQ is blocked by R-01). **Two things** make it operational, and the view (`docs/views/conops.md` §2) needs **both**:
 Pass `skill: "se-conops"` on every `graph_mutate` call of this skill, so the audit counts the move under this skill.
 
-1. **`attributes.kinds` = `["non-functional"]`** — `ReqKind` in `@sigloch/contracts` has exactly two values, `functional` and `non-functional`, and an operational concern is a `non-functional` one. The function that later realizes it (check 7 in `se:top-level`) gets its own `functional` REQ. (Until CR-GC-304 this skill offered it as an option and the view filtered on it — the table could never fill.)
+1. **`attributes.kinds` = `["non-functional"]`** — `ReqKind` in `@sigloch/contracts` has exactly two values, `functional` and `non-functional`, and an operational concern is a `non-functional` one. The function that later realizes it (check 7 in `se:top-level`) gets its own `functional` REQ.
 2. **A trace that puts it at system scope** — `SYS compose REQ` (or `SYS satisfy REQ`), or an edge to/from an `ACTOR` for a user-mgmt/creds concern. A REQ allocated only to one FUNC/MOD is design, not ConOps, and will not appear in the view.
 
-Inspect the returned `violations`; re-apply if blocked. Never hand-edit the SSOT.
+Inspect the returned `violations`; re-apply if blocked.
 
 ## 4. Record the walk as a closed change request
 A ConOps walk is a change to the model, and it is documented like one — one text, one node, edges to what it touched:
@@ -60,11 +60,11 @@ A ConOps walk is a change to the model, and it is documented like one — one te
 A closed CR documents; it orders no build. What the requirements still need built is cut by `se-plan`.
 
 ## 5. Report the gaps
-An operational concern with **no answer** is a blocking gap — list it explicitly (it is the ConOps equivalent of a never-performed analysis), not a silent omission.
+An operational concern with **no answer** is a blocking gap — list it explicitly, not a silent omission.
 
 Two gaps are **structural**, not yours to close ad-hoc: **modes of operation** (normal/degraded/maintenance) have no `MODE` element type — the view prints the gap; do not invent a local attribute for it. A mode automaton found in §1a is not a `MODE` element: it is the SCHEMA of its modes with the transition table in the contract (§1a). And a UC without an `FCHAIN` renders as "kein Betriebsablauf beschrieben" — that is a real finding, so either author the chain or leave it visible.
 
 ## 6. Stamp the task
-Close the task with **one** `graph_mutate` batch on the SYS root. `analysisFreshness` is one attribute for all analyses and a patch replaces it whole: read SYS first (`graph_get_node`), keep every entry already in `analysisFreshness`, set `"conops": { graphVersion: <current graphVersion()> }`, and write the complete object with the `baseVersion` you read — after the operational REQ of step 3 are in the graph. The stamp records that this walk happened at that graph version; **AF-01** (the entry rule of the task `conops`) stays open until then. A ConOps that wrote no operational REQ and named no gap has not happened: leave AF-01 open instead of stamping an empty walk.
+Close the task with **one** `graph_mutate` batch on the SYS root. `analysisFreshness` is one attribute for all analyses and a patch replaces it whole: read SYS first (`graph_get_node`), keep every entry already in `analysisFreshness`, set `"conops": { graphVersion: <current graphVersion()> }`, and write the complete object with the `baseVersion` you read — after the operational REQ of step 3 are in the graph. **AF-01** (the entry rule of the task `conops`) stays open until then. A ConOps that wrote no operational REQ and named no gap has not happened: leave AF-01 open instead of stamping an empty walk.
 
 The output is the operational REQ in the graph, the closed CR that records the walk, and the named gaps — produced before the UCs are written.

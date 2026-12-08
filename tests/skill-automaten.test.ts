@@ -24,7 +24,7 @@ const eingespritzt = authorReq.slice(authorReq.indexOf('<!-- inject:start -->'),
 
 describe('se-conops: Fragenkatalog für Automaten (CR-GC-1086)', () => {
   it('Version 16', () => {
-    expect(conops).toMatch(/^version: 16$/m);
+    expect(conops).toMatch(/^version: 17$/m);
   });
   it('der Abschnitt 1a steht vor der Prüfung des Graphen und trägt den Katalog', () => {
     expect(katalog.length).toBeGreaterThan(500);
