@@ -20,6 +20,20 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Was nimmt se-conops bei einem Umzug auf? | Der Altbestand ist Eingabe der Spezifikation: je Use Case, wie er heute läuft (Skript, Schlüssel, Takt, Format). | Freigabe des Autors 2026-11-21; 13 Rückfragen hatten ihre Antwort im Altbestand, der Plan deckte 2 von 22 Skills ab. |
+| Woher kommt die Zugangsliste? | Zusätzlich aus dem Altbestand (`.env`, Skripte); se-plan liest sie bei jedem Schnitt neu. | 12 Rückfragen zu Schlüsseln und Benutzern kamen nach dem Lauf von se-conops. |
+| Wann läuft der Durchlauf mit echten Daten? | Je Use Case auf der Zielumgebung, fester Schritt in se-cdr §4 vor dem Schnitt; se-plan startet erst danach. | 11 Widersprüche zeigten sich erst an echten Daten (85 Objekte mit Adresse im Feld name). |
+
+---
+
+## Im Bau entschieden
+
+- Die Wirkung auf se-plan ist ein Satz in §2 („Read the access list of `se-conops` anew at every cut“). Er steht im Commit von CR-GC-978, weil beide CRs dieselbe Datei und dieselbe Version 18 ändern.
+- se-cdr: Die Überschrift von §4 lautet „Measurements, and one run per use case“; der Durchlauf steht als eigener Absatz mit dem Beleg aus immo-infra. Der Satz am Ende von §5 („`se-plan` starts only when …“) nennt den Durchlauf als zweite Bedingung. Diese Teile stehen im Commit von CR-GC-977, weil derselbe Commit die Datei se-cdr.md ändert.
+- Die Aufnahme des Altbestands steht in der Frage „Legacy system“ von se-conops §1 und braucht keinen eigenen Abschnitt.
+- Größe: Summe der vier Skills 42.312 Byte, vorher 42.488. Gekürzt sind Beispiele und Messzahlen ohne Regelwirkung (z. B. Zugangsliste, Stempel, Bauplan-Messfall).
+- se-conops steht auf Version 17; `tests/skill-automaten.test.ts` prüft die Zahl.
+- Neuer Test `tests/skill-altbestand.test.ts`; ich sah ihn rot (5 von 5 Fällen), als ich die Skill-Dateien auf den Stand vor dem Strang zurücksetzte.
 
 ---
 
@@ -39,4 +53,6 @@ Tests (`graph_tests`, 3):
 - tests/skill-cdr.test.ts
 - tests/skill-zugangsliste.test.ts
 
+- Reichweite im Bau unverändert gegenüber dem Schnitt: `se-conops.md`, `se-cdr.md`, `se-plan.md`; dazu `tests/skill-automaten.test.ts` (Version 17) und der neue Test.
+- Es gab keinen Löschzug, daher kein `graph_impact` vor dem Löschen.
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
