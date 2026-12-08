@@ -67,6 +67,7 @@ export function registerAutoExport(
   let timer: ReturnType<typeof setTimeout> | null = null;
   let running: Promise<void> | null = null;
   let pending = false; // während eines laufenden Exports kam eine weitere Mutation
+  let mutated = false; // seit dem Start kam eine Mutation; ohne sie hat der Export nichts zu schreiben
 
   async function runExport(): Promise<void> {
     try {
@@ -107,6 +108,7 @@ export function registerAutoExport(
       const { success, mutations } = data.result;
       // Nur echte Änderungen: ein geblockter oder no-op-Batch hat nichts zu exportieren.
       if (!success || mutations === 0) return;
+      mutated = true;
       schedule();
     },
     { id: 'auto-export' },
@@ -120,7 +122,8 @@ export function registerAutoExport(
         timer = null;
       }
       while (running) await running;
-      await runExport();
+      // Ein Start ohne Modellzug laesst den Snapshot, wie er ist.
+      if (mutated) await runExport();
     },
     cancel(): void {
       if (timer) clearTimeout(timer);

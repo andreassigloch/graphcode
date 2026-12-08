@@ -20,6 +20,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
+import { readSnapshotVersion } from '../kernel/harness-import.js';
 import { ToolContext } from './tool-context-contract.js';
 import type { AuditLog, AuditEntry, OperationsLog } from '@sigloch/graph-api-core';
 import { SE_DESCRIPTOR, FileOperationsLog, AuditEntrySchema } from '@sigloch/graph-api-core';
@@ -212,8 +213,10 @@ export function createToolContext(
 ): ToolContext {
   // Version continuity (CR-GC-232): resume from the durable log's highest version —
   // never reset to 0 per session (CR-233 builds its OCC on this monotonicity).
+  // Ein Arbeitsordner ohne Protokoll beginnt beim Trailer des Snapshots, aus dem sein Store befuellt wurde.
   const versioned = auditLog as Partial<Pick<OperationsLog, 'latestVersion'>>;
-  let _graphVersion = versioned.latestVersion?.() ?? 0;
+  const snapshotVersion = opts.template ? 0 : readSnapshotVersion(harness.getRepoRoot(), harness.getScope().systemId);
+  let _graphVersion = Math.max(versioned.latestVersion?.() ?? 0, snapshotVersion);
   // Das Live-Event nennt die Version, die dieser Batch ergibt (CR-GC-809); gezählt wird hier. Die Vorlage
   // des Proxys bleibt ungebunden (CR-GC-235): sie hat keinen Harness und zählt nichts.
   if (!opts.template) harness.getHooks().setVersionSource(() => _graphVersion);

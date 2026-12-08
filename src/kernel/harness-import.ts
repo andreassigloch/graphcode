@@ -41,6 +41,18 @@ export function graphSnapshotRel(systemId: string): string {
 }
 
 /**
+ * Der Trailer `graphVersion` des Snapshots: die Version des Graphen, aus dem die Datei geschrieben wurde
+ * (CR-GC-300). 0 ohne Datei oder ohne Trailer. Startwert der Versionszaehlung in einem Arbeitsordner ohne
+ * Protokoll (createToolContext).
+ */
+export function readSnapshotVersion(repoRoot: string, systemId: string): number {
+  const abs = join(repoRoot, graphSnapshotRel(systemId));
+  if (!existsSync(abs)) return 0;
+  const { graphVersion } = z.looseObject({ graphVersion: z.number().int().nonnegative().optional() }).parse(JSON.parse(readFileSync(abs, 'utf8')));
+  return graphVersion ?? 0;
+}
+
+/**
  * Shape of the materialized OntologyGraph in docs/graph/*.graph.json — ein Zod-Schema, kein Typ
  * (CR-GC-644). Die Datei kommt von der Platte und wurde bis hierher per `as` behauptet; jetzt wird
  * sie geprueft, wo sie das Programm betritt. Elemente und Kanten bleiben LOSE: die flachen
