@@ -883,7 +883,8 @@
       "id": "CR-GC-1109",
       "type": "CR",
       "name": "Skills se-bau und se:author-req: Nachweis je Anforderung, Testdateien je Anforderung",
-      "description": "docs/cr/open/CR-GC-1109-skills-se-bau-und-se-author-req-nachweis.md"
+      "description": "docs/cr/done/CR-GC-1109-skills-se-bau-und-se-author-req-nachweis.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-111",
@@ -43718,5 +43719,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1845
+  "graphVersion": 1846
 }
