@@ -1,6 +1,6 @@
 ---
 name: se:top-level
-version: 14
+version: 15
 description: Cut the top level — SYS blackbox, use cases, architecture targets, then the triad (FUNC / FCHAIN + contracts / MOD + stack) at the width per level that RD-04 and RD-05 judge, recursing by blackbox decomposition until a FUNC carries a realRef
 ---
 
@@ -53,7 +53,7 @@ _(Den Bereich zwischen den `inject`-Markern spielte der Executor-Loop in die Run
 <!-- inject:start -->
 ## Order
 
-**0 · SYS as a blackbox.** The system node, its ACTORs, and what crosses the boundary. Name the crossings here; do not discover them in phase 3. A SYS with no `compose` raises R-17.
+**0 · SYS as a blackbox.** The system node, its ACTORs, and what crosses the boundary. Name the crossings here; do not discover them in phase 3. A SYS with no `compose` to a UC raises R-17; a REQ or a MOD below the SYS does not stand in for a use case (CR-SM-396).
 
 **Operations belongs to the boundary.** Run `se-conops` here, *before* the use cases: configuration, credentials, user management and deployment become system-scoped non-functional REQs at this point. Their *functions* arrive much later (check 7) — but the constraints have to exist before anything is cut against them.
 

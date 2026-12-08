@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
+import { ALL_RULE_DEFS, TRACE_PATTERNS } from '@sigloch/contracts/se';
 
 const COMMANDS = join(__dirname, '..', '.claude', 'commands');
 const DATEI = join(COMMANDS, 'se-bau.md');
@@ -32,12 +32,22 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 15$/m);
+    expect(text).toMatch(/^version: 16$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
-  it('CR-GC-1071: der Koordinator liest die graphVersion nach npx cr new und npx cr close neu', () => {
-    expect(koordinator()).toMatch(/Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst/);
+  it('CR-GC-1071, CR-GC-1108: der Koordinator liest die graphVersion nach jedem Befehl neu, der ins Modell schreibt', () => {
+    expect(koordinator()).toMatch(/Jeder Befehl, der ins Modell schreibt, zählt die `graphVersion` weiter: `npx cr new`, `npx cr close`, `npx cr nachschreiben`, ein Testlauf, der über `graph_test_ingest` meldet, und jeder weitere\. Lies sie danach neu, bevor du `graph_mutate` rufst/);
+  });
+
+  it('CR-GC-1108: die relation-Kante eines CR zeigt nur auf die sechs Typen aus TRACE_PATTERNS', () => {
+    const ziele = TRACE_PATTERNS.filter((p) => p.source === 'CR' && p.type === 'relation').map((p) => p.target).sort();
+    expect(ziele).toEqual(['FUNC', 'MOD', 'MS', 'REQ', 'SCHEMA', 'UC']);
+    expect(koordinator()).toMatch(/Die `relation`-Kante eines CR zeigt nur auf FUNC, REQ, MS, MOD, SCHEMA oder UC; für einen TEST hängst du sie an dessen REQ/);
+  });
+
+  it('CR-GC-1108: der Koordinator ruft graph_impact und graph_tests vor dem Löschzug, auch ohne Schnitt', () => {
+    expect(koordinator()).toMatch(/Löscht oder ersetzt der CR ein Element, rufst du vor dem Löschzug `graph_impact` und `graph_tests` \(se-umbau\), auch wenn der CR ohne `--wurzel` angelegt ist/);
   });
 
   it('beide Rollen haben einen eigenen Abschnitt', () => {

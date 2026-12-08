@@ -35,7 +35,7 @@ const stufe3Fluss = topLevel.split('\n').find((l) => l.startsWith('3. **FLOW + S
 
 describe('se:top-level Regel 4: ein Eingangsknoten je Kette (CR-GC-873)', () => {
   it('der Kopf traegt Version 14 (CR-GC-939, CR-GC-949, CR-GC-925, CR-GC-968)', () => {
-    expect(topLevel).toMatch(/^version: 14$/m);
+    expect(topLevel).toMatch(/^version: 15$/m);
   });
 
   it('die alte Regel „One trigger per chain" ist weg', () => {

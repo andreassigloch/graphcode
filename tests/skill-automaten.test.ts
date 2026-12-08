@@ -74,8 +74,8 @@ describe('se-conops: Fragenkatalog für Automaten (CR-GC-1086)', () => {
 });
 
 describe('se:author-req: REQ und TEST je Automat (CR-GC-1086)', () => {
-  it('Version 12', () => {
-    expect(authorReq).toMatch(/^version: 12$/m);
+  it('Version 12 oder höher', () => {
+    expect(Number(authorReq.match(/^version: (\d+)$/m)![1])).toBeGreaterThanOrEqual(12);
   });
   it('der Absatz steht im eingespritzten Teil, vor dem Format-E-Beispiel', () => {
     const i = eingespritzt.indexOf('**A mode automaton gets one REQ and one TEST**');

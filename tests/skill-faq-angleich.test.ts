@@ -78,7 +78,7 @@ describe('TEST-skill-faq-angleich (CR-GC-939)', () => {
   });
 
   it('die Versionen stehen höher', () => {
-    expect(topLevel).toMatch(/^version: 14$/m);
+    expect(topLevel).toMatch(/^version: 15$/m);
     const v = (t: string) => Number(t.match(/^version: (\d+)$/m)![1]);
     expect(v(generate)).toBeGreaterThanOrEqual(6);
     expect(importCode).toMatch(/^version: 7$/m); // CR-GC-1058: Recovery nennt das Verb reseed; CR-GC-1061

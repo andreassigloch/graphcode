@@ -1,6 +1,6 @@
 ---
 name: se:author-req
-version: 12
+version: 13
 description: Author a REQ together with its verifying TEST concept in one gated batch — the REQ-with-test invariant
 ---
 
@@ -45,6 +45,10 @@ For each new requirement, emit ONE `graph_mutate` batch as Format-E:
 + <FUNC or MOD> -satisfy-> REQ-<slug>
 ```
 Pass `skill: "se:author-req"` on every `graph_mutate` call of this skill, so the audit counts the move under this skill.
+
+`baseVersion` is the `graphVersion` of the latest answer, your own last `graph_mutate` included. Every other command that writes the model moves it (`npx cr new`, `npx cr close`, `npx cr nachschreiben`, a test run that reports through `graph_test_ingest`): read it again before the batch, or the gate rejects the stale base (CR-GC-1108).
+
+An edge names only nodes that the model holds or that this batch creates. To tie the REQ to its change request, add `+ <CR id> -relation-> REQ-<slug>` under `## Edges`: the gate takes only FUNC, REQ, MS, MOD, SCHEMA or UC as target, never the TEST (R-18). If the gate answers `Cannot resolve type of source "<CR id>"`, the CR node is missing in the model: `npx cr nachschreiben` writes a queued one; then read `graphVersion` again.
 
 Every REQ carries exactly ONE `@kinds` value, and that value decides who satisfies it:
 

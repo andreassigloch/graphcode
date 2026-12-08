@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 15
+version: 16
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -28,7 +28,9 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
 3. **Das Modell schreibst du allein**, im Arbeitsordner deines Strangs, nie im Hauptordner des Repos: Kanten und
    `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
    Dein Arbeitsordner hat seinen eigenen Store und Host.
-   Jeder `npx cr new` und `npx cr close` zählt die `graphVersion` um eins weiter: Lies sie danach neu, bevor du `graph_mutate` rufst, sonst lehnt das Gate die alte `baseVersion` ab.
+   Jeder Befehl, der ins Modell schreibt, zählt die `graphVersion` weiter: `npx cr new`, `npx cr close`, `npx cr nachschreiben`, ein Testlauf, der über `graph_test_ingest` meldet, und jeder weitere. Lies sie danach neu, bevor du `graph_mutate` rufst, sonst lehnt das Gate die alte `baseVersion` ab.
+   Die `relation`-Kante eines CR zeigt nur auf FUNC, REQ, MS, MOD, SCHEMA oder UC; für einen TEST hängst du sie an dessen REQ.
+   Löscht oder ersetzt der CR ein Element, rufst du vor dem Löschzug `graph_impact` und `graph_tests` (se-umbau), auch wenn der CR ohne `--wurzel` angelegt ist und sein Abschnitt „Umfang laut `graph_impact`“ keinen Schnitt trägt.
    Vor dem Einhängen in den Hauptzweig setzt du auf ihm auf. Meldet git dabei einen Konflikt in `docs/graph/`, führt graphcode
    das Modell zusammen, nicht git:
    - Sichere vor dem Aufsetzen dein Protokoll: `cp .graphcode/audit.jsonl <strang-ordner>/audit-<repo>-<CR>.jsonl`.
@@ -156,4 +158,4 @@ steht sie am Feld des Vertrags. Die Einschränkung einer Invariante oder eines b
 Beispiel `z.number().max(2)` für `[response_time ≤ 2 s]`. Der Test prüft das gemessene Ergebnis gegen dieses Schema.
 Kein Test trägt die Grenze als eigene Zahl. Die Einheit eines Parameters ist eine SI-Einheit mit Größenart nach ISQ (ISO/IEC 80000), z. B. `V` (elektrische Spannung), `ms` (Zeit), `kW·h` (Energie).
 
-Herkunft: CR-GC-759, CR-GC-974, CR-GC-997, CR-GC-1097, CR-GC-1100. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.
+Herkunft: CR-GC-759, CR-GC-974, CR-GC-997, CR-GC-1097, CR-GC-1100, CR-GC-1108. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.

@@ -16461,17 +16461,18 @@
       ]
     },
     "tests/skill-automaten.test.ts": {
-      "hash": "422ffc93ffd3c76a",
+      "hash": "a0566ea3b7d63ff5",
       "liest": [],
       "laedt": [
         ".claude/commands/se-conops.md",
         ".claude/commands/se/author-req.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "6e74b82f9234526f",
+      "hash": "816a247b5fff3edb",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -16479,6 +16480,7 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -16549,7 +16551,7 @@
       ]
     },
     "tests/skill-faq-angleich.test.ts": {
-      "hash": "608bf938fc61017c",
+      "hash": "783cc57143429f95",
       "liest": [],
       "laedt": [
         ".claude/commands/se-umbau.md",
@@ -16558,6 +16560,7 @@
         ".claude/commands/se/generate.md",
         ".claude/commands/se/import-code.md",
         ".claude/commands/se/top-level.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -17273,7 +17276,7 @@
       ]
     },
     "tests/skill-top-level-ausloeser.test.ts": {
-      "hash": "506a4fbfd24575bc",
+      "hash": "ad2deb54d56a99e2",
       "liest": [],
       "laedt": [
         ".claude/commands/se-fmea.md",
@@ -17304,7 +17307,7 @@
       ]
     },
     "tests/skill-wortlaut-angleich.test.ts": {
-      "hash": "fdcb442acbf470b6",
+      "hash": "ec886b5ff339eb72",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -17312,6 +17315,7 @@
         ".claude/commands/se-laufzeit.md",
         ".claude/commands/se/author-req.md",
         ".claude/commands/se/close-violations.md",
+        ".claude/commands/se/top-level.md",
         ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"

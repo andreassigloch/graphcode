@@ -188,3 +188,37 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-1083): Versionen nach SI mit ISQ',
     expect(version(bau)).toBeGreaterThanOrEqual(11);
   });
 });
+
+/**
+ * CR-GC-1108 — se:author-req nennt `baseVersion` und die Kante von einem CR; se:top-level nennt für R-17
+ * `compose` auf einen UC. Die Sätze zu se-bau prüft `skill-bau.test.ts`.
+ */
+describe('TEST-skill-wortlaut-angleich (CR-GC-1108): Sätze nach Regel und Gate-Protokoll', () => {
+  const topLevel = lies('se', 'top-level.md');
+
+  it('se:author-req: baseVersion ist die graphVersion der jüngsten Antwort, nach jedem anderen Schreiber neu gelesen', () => {
+    expect(authorReq).toMatch(/`baseVersion` is the `graphVersion` of the latest answer, your own last `graph_mutate` included/);
+    expect(authorReq).toMatch(/Every other command that writes the model moves it .*: read it again before the batch/);
+  });
+
+  it('se:author-req: die Kante von einem CR zeigt auf die REQ, nie auf den TEST', () => {
+    expect(authorReq).toMatch(/\+ <CR id> -relation-> REQ-<slug>/);
+    expect(authorReq).toMatch(/takes only FUNC, REQ, MS, MOD, SCHEMA or UC as target, never the TEST/);
+  });
+
+  it('se:author-req: fehlt der CR-Knoten, schreibt ihn cr nachschreiben', () => {
+    expect(authorReq).toMatch(/An edge names only nodes that the model holds or that this batch creates/);
+    expect(authorReq).toMatch(/`Cannot resolve type of source "<CR id>"`, the CR node is missing in the model: `npx cr nachschreiben`/);
+  });
+
+  it('se:top-level: R-17 verlangt compose auf einen UC', () => {
+    expect(topLevel).not.toMatch(/A SYS with no `compose` raises R-17\./);
+    expect(topLevel).toMatch(/A SYS with no `compose` to a UC raises R-17; a REQ or a MOD below the SYS does not stand in for a use case/);
+  });
+
+  it('die drei Skills tragen eine höhere Version als vor CR-GC-1108', () => {
+    expect(version(bau)).toBeGreaterThanOrEqual(16);
+    expect(version(authorReq)).toBeGreaterThanOrEqual(13);
+    expect(version(topLevel)).toBeGreaterThanOrEqual(15);
+  });
+});
