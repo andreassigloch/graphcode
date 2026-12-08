@@ -97,6 +97,17 @@ export function befehlsKoepfe(cmd) {
 }
 
 /**
+ * Exit-Codes, die ein Verb als ANTWORT gibt, nicht als Fehler (CR-GC-1110). `graphcode status` endet mit 1, wenn Host oder
+ * Dashboard nicht laufen (`src/cli.ts`, `statusIsHealthy`): So fragt ein Skript den Zustand ab. Ein Werkzeugbericht, der
+ * jeden Exit ungleich 0 als Fehler zaehlt, zaehlt sonst eine richtige Antwort als Fehler des Werkzeugs.
+ * `kopf` ist ein Kopf aus `befehlsKoepfe`; `tests/exit-antwort.test.ts` haelt die Liste an cli.ts.
+ */
+const ANTWORT_CODES = [{ verb: /^(npx\s+)?graphcode\s+status\b/, codes: [1] }];
+export function exitIstAntwort(kopf, code) {
+  return ANTWORT_CODES.some((a) => a.verb.test(String(kopf).trim()) && a.codes.includes(code));
+}
+
+/**
  * Zerlegt an `&&`, `||`, `;`, Zeilenumbruch und nimmt je Segment den Teil vor der ersten Pipe —
  * aber nur an Trennern AUSSERHALB von Anfuehrungszeichen. Gemessener Anlass: `grep -E "a|b" datei`
  * wurde an dem `|` im Muster zerschnitten, und der Dateiname dahinter ging verloren.

@@ -4488,6 +4488,17 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/exit-antwort.test.ts": {
+      "hash": "89ddaca339edb316",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "scripts/retro-kpi.mjs",
+        "src/cli.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/export-graph-guard.test.ts": {
       "hash": "689bb8e97ba16c94",
       "liest": [
