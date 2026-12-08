@@ -1030,6 +1030,21 @@ ol.steps .meta { font-size: 0.82rem; color: var(--muted); }
 </div>
 <p class="muted" style="margin-top:8px;font-size:0.9rem">Von zehn Arten dokument-belegbarer Anforderungen dieser drei Normen erfüllt das Modell 4 ganz und 5 teilweise. Eine Art, der Sinn einer Anforderung, braucht menschliches Urteil (Stand 2026-11-12).</p>
 
+<h3 style="margin-top:28px" id="v-modell">Das V nach Automotive SPICE</h3>
+<p>Jede Anforderung steht auf genau einer Ebene, und jede Ebene hat ihre Prüfung auf der rechten Seite des V. Die Ebene folgt nur aus der Gliederung (<code>compose</code>): Was direkt unter dem System oder als Anwendungsfall steht, ist Stakeholder-Anforderung; was ein Anwendungsfall gliedert, ist Systemanforderung; was eine Anforderung verfeinert, ist abgeleitet. Steht eine Lösung direkt unter dem System, zeigt die Tabelle sie als Stakeholder-Anforderung und macht den Fehler im Modell damit sichtbar. Die RTM jedes Modells beginnt mit dieser Tabelle.</p>
+<div class="tablewrap">
+<table class="design">
+  <thead><tr><th>Linke Seite: Anforderung</th><th>Träger im Modell</th><th>Zahl</th><th>mit Test</th><th>bestanden</th><th>Rechte Seite: Prüfung</th></tr></thead>
+  <tbody>
+    <tr><td>SYS.1 Stakeholder-Anforderung</td><td>Anwendungsfall und Anforderung direkt unter dem System</td><td>9 UC · 37 REQ</td><td>37</td><td>12</td><td>VAL.1 Validierung</td></tr>
+    <tr><td>SYS.2 Systemanforderung</td><td>Anforderung unter einem Anwendungsfall</td><td>48 REQ</td><td>48</td><td>14</td><td>SYS.5 Systemverifikation</td></tr>
+    <tr><td>SWE.1 abgeleitete Software-Anforderung</td><td>Anforderung unter einer Anforderung</td><td>267 REQ</td><td>267</td><td>99</td><td>SWE.6 Software-Verifikation</td></tr>
+    <tr><td>HWE.1 abgeleitete Hardware-Anforderung</td><td>Anforderung an einem Hardware-Modul</td><td>0 REQ</td><td>0</td><td>0</td><td>HWE.4 Hardware-Verifikation</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="muted" style="margin-top:8px;font-size:0.9rem">Mittlere Stufen des V sind keine Anforderungsebenen: Systemarchitektur (SYS.3: Wirkketten und Schnittstellen, 360 Verbindungen, 113 Datenformate) prüft die Integrationsverifikation (SYS.4), 218 Verbindungen und 111 Datenformate mit Test; Software-Architektur (SWE.2: 7 Module) prüft der Komponententest (SWE.5), 6 von 7; Feinentwurf (SWE.3: 124 Funktionen) prüft der Unit-Test (SWE.4), 124 von 124. „bestanden“ heißt: Jeder Test der Anforderung hat im letzten gemeldeten Lauf bestanden; die meisten Tests tragen noch kein gemeldetes Ergebnis. Hardware erkennt das Modell an einem Modul, dessen Realisierung auf eine CAD-Datei zeigt; graphcode hat keines. Zahlen aus graphcode, Stand 2026-12-08. Normquelle: Automotive SPICE PAM 4.0 (VDA QMC, 2023-12).</p>
+
 <details class="details">
 <summary>Allgemeine Normen für System- und Anforderungsentwicklung, im Prinzip abdeckbar</summary>
 <div class="tablewrap">
