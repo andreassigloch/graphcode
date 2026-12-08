@@ -69,6 +69,15 @@ Die drei Repo-Eigenschaften sind nicht-funktional; ihr Erfüller ist `SYS-graphc
 
 ---
 
+### Folgen am Modell, im Bau behoben
+
+- Eine leere Liste `testRefs []` an `TEST-loop-convergence-monitor` gilt als ungültige Bindung (`tests/mcp.tests-operational.test.ts` rot). Die Bindung steht jetzt auf `null`, also ungebunden; R-19 meldet den TEST.
+- Die drei neuen nicht-funktionalen REQ und `REQ-importe-nur-abwaerts` aus CR-GC-1067 hatten keine Ebene in der RTM (`tests/views.auditor.test.ts`: 4 REQ ohne Anker, erlaubt 1). Ebene entsteht über `compose` von SYS oder UC (FAQ `req-mod-verbindung`); `SYS-graphcode -compose->` hängt jetzt an allen vier.
+
+## Testlauf
+
+Volle Suite am 2026-12-08 auf Commit fd20073d: 9709 Tests bestanden, 2 rot. `tests/distribution.test.ts` ist im Link-Modus erwartet rot (contracts aus der Registry kennt RC-14 noch nicht, siehe CR-GC-1067). `tests/perf.advisory-roundtrip.spike.test.ts` maß unter der Last des vollen Laufs den Wachstumsfaktor 3,10 (Schranke < 3); einzeln gefahren liegt er bei 2,69 und ist grün. Der CR ändert keinen Code. RC-14 = 0 am laufenden Host und am Snapshot; `rules_get_violations` ohne Fehler.
+
 ## Umfang laut `graph_impact`
 
 Der CR löscht kein Element; er ersetzt nur `testRefs`-Einträge an drei TEST (`TEST-generation-statemachine`, `TEST-mutate-violations`, `TEST-loop-convergence-monitor`). Jede abgegebene Datei ist im selben Batch an einen neuen TEST gebunden. Modellzug: 6 neue REQ, 9 neue TEST, `relation` von CR-GC-1113 auf die 6 REQ. Dateien: `tests/testdateien-ausnahmen.json`, `docs/graph/graphcode.graph.json`, dieser CR-Text.
