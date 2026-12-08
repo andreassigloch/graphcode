@@ -60,7 +60,7 @@ keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+keine
 
 ---
 
