@@ -15,7 +15,7 @@
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { readReqRole, type ReqRole } from '@sigloch/contracts/se';
 import { byUid } from './exporter.js';
-import type { TestLevel } from './aspice.js';
+import type { TestLevel, ReqEbene } from './aspice.js';
 
 export function nodesOfType(graph: Graph, type: string): GraphNode[] {
   return graph.nodes.filter((n) => n.type === type).sort(byUid);
@@ -133,64 +133,35 @@ export function levelsOfTest(
   return levels;
 }
 
-/** A-SPICE requirement layer, found by walking to the element that carries it. */
-export type ReqLevel = 'system' | 'functional' | 'component' | 'integration';
-
 /**
- * Which layer(s) a REQ sits on (CR-GC-318). The assignment lives in the REQ's link to a
- * SYS / UC / FUNC / MOD / FCHAIN, and FINDING THOSE PATHS IS THE REPORTER'S JOB — there
- * is no level attribute and there must not be one. The edges are the SSOT.
- *
- * The assignment reaches a REQ over different legs depending on the layer:
- *
- *   SYS  -compose-> REQ   system
- *   UC   -compose-> REQ   functional
- *   FUNC -satisfy-> REQ   component   — also MOD
- *   FCHAIN -satisfy-> REQ integration
- *
- * The process names of these groups are the table in aspice.ts.
- *   REQ  -compose-> REQ   RESOLVED TRANSITIVELY, not a layer of its own
- *
- * That last line is the point. A requirement derived from a system requirement is still a
- * system requirement; bucketing it as "derived" would be the label this function exists to
- * avoid. Same for the satisfy legs: CR-GC-317 read only `compose`, so 68 of 111 REQs came
- * out as "unanchored" when 67 of them were plainly assigned via `satisfy`. The gap was in
- * the reporter, not the model.
- *
- * Precedent: `levelsOfTest` (CR-GC-240) already walks compose AND satisfy for exactly this
- * reason — position over attribute, because real nodes carry no level attribute.
- *
- * A REQ reachable from several elements carries ALL their layers. Picking a winner would
- * invent precision the model does not have.
- *
- * `seen` guards the recursion: R-12 rules out 2-cycles on `compose`, longer ones are not
- * excluded, and a renderer must not hang on a malformed graph.
+ * Die Ebene einer REQ folgt nur aus `compose` (CR-GC-921), nie aus `satisfy`:
+ * Elternteil SYS gibt `stakeholder`; sonst Elternteil UC gibt `system`; sonst ein Elternteil REQ,
+ * dessen compose-Kette ueber REQ eine REQ mit Elternteil SYS oder UC erreicht, gibt `software`;
+ * sonst `ohne-herkunft` (auch: nur MS als Elternteil, kein compose, Kette ohne SYS/UC am Ende).
+ * Bei mehreren Eltern gewinnt die oberste Ebene. Andere Typen als Elternteil zaehlen nicht.
+ * `hardware` kann diese Funktion nicht liefern: am MOD gibt es kein Merkmal fuer Hardware.
+ * Das `seen`-Set schuetzt vor compose-Zyklen zwischen REQ.
  */
-export function reqLevels(
+export function reqEbene(
   reqUid: string,
   idx: Map<string, GraphNode>,
   compose: { rev: Map<string, string[]> },
-  satisfy: { rev: Map<string, string[]> },
-  seen: Set<string> = new Set(),
-): Set<ReqLevel> {
-  const levels = new Set<ReqLevel>();
-  if (seen.has(reqUid)) return levels;
-  seen.add(reqUid);
-
-  for (const parent of compose.rev.get(reqUid) ?? []) {
-    const type = idx.get(parent)?.type;
-    if (type === 'SYS') levels.add('system');
-    else if (type === 'UC') levels.add('functional');
-    else if (type === 'REQ') {
-      for (const l of reqLevels(parent, idx, compose, satisfy, seen)) levels.add(l);
-    }
-  }
-  for (const source of satisfy.rev.get(reqUid) ?? []) {
-    const type = idx.get(source)?.type;
-    if (type === 'FUNC' || type === 'MOD') levels.add('component');
-    else if (type === 'FCHAIN') levels.add('integration');
-  }
-  return levels;
+): ReqEbene | 'ohne-herkunft' {
+  const typen = (uid: string): string[] => (compose.rev.get(uid) ?? []).map((p) => idx.get(p)?.type ?? '');
+  const hatUrsprung = (uid: string, seen: Set<string>): boolean => {
+    if (seen.has(uid)) return false;
+    seen.add(uid);
+    return (compose.rev.get(uid) ?? []).some((p) => {
+      const type = idx.get(p)?.type;
+      return type === 'SYS' || type === 'UC' || (type === 'REQ' && hatUrsprung(p, seen));
+    });
+  };
+  const eltern = typen(reqUid);
+  if (eltern.includes('SYS')) return 'stakeholder';
+  if (eltern.includes('UC')) return 'system';
+  const seen = new Set<string>([reqUid]);
+  const ueberREQ = (compose.rev.get(reqUid) ?? []).some((p) => idx.get(p)?.type === 'REQ' && hatUrsprung(p, seen));
+  return ueberREQ ? 'software' : 'ohne-herkunft';
 }
 
 /** One FUNC↔FUNC interface and the tests that actually cover it (CR-GC-317). */

@@ -117,14 +117,20 @@ const de = {
   icdExternal: 'extern definiert (kein realRef)',
   icdNotBound: 'noch nicht gebunden (Entwurf)',
   icdNoRealRef: '⚠ kein realRef (R-26)',
-  rtmSubtitle: (n: number): string => `${n} REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.`,
-  rtmUnassigned: 'ohne Anker (unassigned)',
+  rtmSubtitle: (n: number): string => `${n} REQ rows, nach Herkunft gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.`,
+  rtmUnassigned: 'ohne Herkunft',
+  rtmHeadCols: '| Anforderungsebene | Träger im Modell | UC | REQ | mit TEST | bestanden | Prüfung |',
+  rtmHeadNoOrigin: 'kein compose von SYS, UC oder REQ',
+  rtmHeadSum: 'Summe',
+  rtmHeadNote: (stakeholder: string): string =>
+    `Die Ebene folgt nur aus compose; eine REQ unter SYS steht unter ${stakeholder}, auch wenn sie eine Lösung beschreibt.`,
+  rtmCols: '| REQ | erfüllt von | verify (TEST) | allocate (MOD) |',
+  rtmLage: (typ: 'FUNC' | 'MOD' | 'FCHAIN' | 'SYS', k: number): string =>
+    typ === 'FUNC' ? `Funktionsbaum Ebene ${k}` : typ === 'MOD' ? `Modulbaum Ebene ${k}` : typ === 'FCHAIN' ? 'Wirkkette' : 'System',
   rtmFooter: (gaps: number): string =>
-    `> Coverage gap = ${gaps} REQ without verify (R-01). Ebene = gefundener Pfad zum ` +
-    `zuordnenden Element: SYS -compose-> System · UC -compose-> funktional · ` +
-    `FCHAIN -satisfy-> Integration · FUNC/MOD -satisfy-> Komponente. REQ -compose-> REQ ` +
-    `erbt die Ebene des Elternteils (keine eigene). Ein REQ, das über mehrere Wege ` +
-    `zugeordnet ist, steht in mehreren Gruppen.`,
+    `> Coverage gap = ${gaps} REQ without verify (R-01). Die Ebene folgt nur aus compose ` +
+    `(SYS, UC, REQ unter REQ); satisfy steht in der Spalte „erfüllt von“ und bestimmt die Ebene nicht. ` +
+    `Jede REQ steht in genau einem Abschnitt.`,
   testConceptSubtitle: (n: number): string =>
     `${n} TEST — Verifikationsstufen nach der Lage der geprüften Anforderung, benannt nach Automotive SPICE. Deterministisch generiert.`,
   testMatrixSubtitle: (n: number): string => `REQ × TEST Coverage, ${n} REQ rows. Deterministisch generiert.`,
@@ -255,14 +261,20 @@ const en: FrameTexts = {
   icdExternal: 'defined externally (no realRef)',
   icdNotBound: 'not yet bound (draft)',
   icdNoRealRef: '⚠ no realRef (R-26)',
-  rtmSubtitle: (n) => `${n} REQ rows, grouped by level, sorted by uid within a group. Generated deterministically.`,
-  rtmUnassigned: 'without anchor (unassigned)',
+  rtmSubtitle: (n) => `${n} REQ rows, grouped by origin, sorted by uid within a group. Generated deterministically.`,
+  rtmUnassigned: 'without origin',
+  rtmHeadCols: '| Requirement level | Carrier in the model | UC | REQ | with TEST | passed | Verification |',
+  rtmHeadNoOrigin: 'no compose from SYS, UC or REQ',
+  rtmHeadSum: 'Total',
+  rtmHeadNote: (stakeholder) =>
+    `The level follows from compose only; a REQ under SYS sits under ${stakeholder} even when it describes a solution.`,
+  rtmCols: '| REQ | satisfied by | verify (TEST) | allocate (MOD) |',
+  rtmLage: (typ, k) =>
+    typ === 'FUNC' ? `function tree level ${k}` : typ === 'MOD' ? `module tree level ${k}` : typ === 'FCHAIN' ? 'function chain' : 'system',
   rtmFooter: (gaps) =>
-    `> Coverage gap = ${gaps} REQ without verify (R-01). Level = path found to the ` +
-    `assigning element: SYS -compose-> system · UC -compose-> functional · ` +
-    `FCHAIN -satisfy-> integration · FUNC/MOD -satisfy-> component. REQ -compose-> REQ ` +
-    `inherits the level of its parent (none of its own). A REQ assigned via several ` +
-    `paths appears in several groups.`,
+    `> Coverage gap = ${gaps} REQ without verify (R-01). The level follows from compose only ` +
+    `(SYS, UC, REQ under REQ); satisfy appears in the column "satisfied by" and does not set the level. ` +
+    `Every REQ appears in exactly one section.`,
   testConceptSubtitle: (n) =>
     `${n} TEST — verification levels by the position of the verified requirement, named after Automotive SPICE. Generated deterministically.`,
   testMatrixSubtitle: (n) => `REQ × TEST coverage, ${n} REQ rows. Generated deterministically.`,

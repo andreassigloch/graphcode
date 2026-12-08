@@ -8,7 +8,7 @@
  * (`TEST -verify-> REQ <-satisfy- FCHAIN -compose-> FUNC`).
  *
  * Two assertions carry the weight and neither is about formatting:
- *   - a REQ under two anchors appears under BOTH layers (no invented winner), and
+ *   - a REQ under two anchors appears once, in the topmost level (CR-GC-921), and
  *   - the render is order-independent — shuffling the input nodes must not change a byte,
  *     because a "deterministic view" that merely doesn't call Date() is not deterministic.
  *
@@ -18,7 +18,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
-import { renderRtm, renderTestMatrix } from '../src/projections/incose.js';
+import { renderTestMatrix } from '../src/projections/incose.js';
+import { renderRtm } from '../src/projections/rtm.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 
 function node(uid: string, type: string, attributes: Record<string, unknown> = {}): GraphNode {
@@ -95,38 +96,37 @@ describe('TEST-views-auditor (CR-GC-317): RTM layers', () => {
     return next === -1 ? rest : rest.slice(0, next);
   };
 
-  it('groups requirements by the element that carries the assignment', () => {
+  it('groups requirements by their compose origin, one section per level', () => {
+    expect(md).toContain('### Stakeholder-Anforderung (SYS.1)');
     expect(md).toContain('### Systemanforderung (SYS.2)');
     expect(md).toContain('### abgeleitete Software-Anforderung (SWE.1)');
-    expect(md).toContain('### Erfüllt von Wirkkette');
-    expect(md).toContain('### Erfüllt von Funktion oder Modul');
-    expect(md).toContain('### ohne Anker (unassigned)');
+    expect(md).toContain('### ohne Herkunft');
+    expect(md).not.toContain('### abgeleitete Hardware-Anforderung');
   });
 
-  it('finds the compose legs — SYS and UC', () => {
-    expect(section('Systemanforderung (SYS.2)')).toContain('REQ-sys');
-    expect(section('abgeleitete Software-Anforderung (SWE.1)')).toContain('REQ-uc');
+  it('reads the compose legs — SYS gives SYS.1, UC gives SYS.2', () => {
+    expect(section('Stakeholder-Anforderung (SYS.1)')).toContain('REQ-sys');
+    expect(section('Systemanforderung (SYS.2)')).toContain('REQ-uc');
   });
 
-  it('finds the SATISFY legs too — this is what CR-GC-317 missed (CR-GC-318)', () => {
-    // 67 of this repo's 111 REQs are assigned ONLY over a satisfy edge. Reading `compose`
-    // alone reported them as unanchored — a reporter gap sold as a model finding.
-    expect(section('Erfüllt von Funktion oder Modul')).toContain('REQ-func'); // FUNC -satisfy->
-    expect(section('Erfüllt von Funktion oder Modul')).toContain('REQ-mod'); // MOD  -satisfy->
-    expect(section('Erfüllt von Wirkkette')).toContain('REQ-chain'); // FCHAIN -satisfy->
+  it('satisfy does not set the level; it is the column "erfüllt von" (CR-GC-921)', () => {
+    // REQ-func / REQ-mod / REQ-chain have no compose parent: they stand without origin,
+    // and the satisfier with its position in the tree is shown beside them.
+    const ohne = section('ohne Herkunft');
+    for (const uid of ['REQ-func', 'REQ-mod', 'REQ-chain']) expect(ohne).toContain(uid);
+    expect(ohne).toContain('`FUNC-a` (Funktionsbaum Ebene 1)');
+    expect(ohne).toContain('`MOD-x` (Modulbaum Ebene 1)');
+    expect(ohne).toContain('`FCHAIN-chain` (Wirkkette)');
   });
 
-  it('resolves REQ→REQ transitively — "derived" is a provenance, not a layer', () => {
-    // REQ-derived hangs under REQ-sys, which hangs under SYS-x. It IS a system
-    // requirement. A separate "derived" bucket would be exactly the label the reporter
-    // must not introduce.
-    expect(section('Systemanforderung (SYS.2)')).toContain('REQ-derived');
-    expect(md).not.toMatch(/^### abgeleitet$/m);
+  it('resolves REQ→REQ transitively — a REQ under a REQ under SYS is derived (SWE.1)', () => {
+    expect(section('abgeleitete Software-Anforderung (SWE.1)')).toContain('REQ-derived');
+    expect(section('Stakeholder-Anforderung (SYS.1)')).not.toContain('REQ-derived');
   });
 
-  it('leaves only a genuinely unattached REQ unassigned', () => {
-    expect(section('ohne Anker (unassigned)')).toContain('REQ-orphan');
-    expect(section('ohne Anker (unassigned)')).not.toContain('REQ-func');
+  it('leaves a REQ without compose origin in its own section', () => {
+    expect(section('ohne Herkunft')).toContain('REQ-orphan');
+    expect(section('Systemanforderung (SYS.2)')).not.toContain('REQ-orphan');
   });
 
   it('terminates on a REQ→REQ cycle instead of hanging', () => {
@@ -138,25 +138,22 @@ describe('TEST-views-auditor (CR-GC-317): RTM layers', () => {
     expect(() => renderRtm(g, 'x', DEFAULT_CONFIG)).not.toThrow();
   });
 
-  it('lists a multi-assigned REQ under EVERY layer that reaches it — no invented winner', () => {
-    // The load-bearing one. Collapsing to a single layer would be a silent modelling
-    // decision made by the renderer.
-    const rows = md.split('\n').filter((l) => l.includes('`REQ-both`'));
-    expect(rows).toHaveLength(2);
+  it('lists a REQ under SYS and UC once, in the topmost level (SYS.1)', () => {
+    const rows = md.split('\n').filter((l) => l.startsWith('| `REQ-both`'));
+    expect(rows).toHaveLength(1);
+    expect(section('Stakeholder-Anforderung (SYS.1)')).toContain('REQ-both');
+    expect(section('Systemanforderung (SYS.2)')).not.toContain('REQ-both');
   });
 
-  it('counts a multi-assigned REQ once in the coverage gap', () => {
+  it('counts each REQ once in the coverage gap', () => {
     // Seven REQs lack verify: sys, uc, derived, both, orphan, func, mod. REQ-chain is
-    // verified by TEST-int. REQ-both appears twice and must not be double-counted.
+    // verified by TEST-int.
     expect(md).toMatch(/Coverage gap = 7 REQ without verify/);
   });
 });
 
 describe('TEST-views-auditor (CR-GC-318): the committed SSOT', () => {
-  it('leaves at most one REQ without a layer — asserted, not claimed', () => {
-    // CR-GC-317 reported 68 unanchored REQs on this graph and called it a finding. It was
-    // the one-hop lookup. Pinned against the real SSOT so the claim cannot drift back
-    // into prose.
+  it('places every REQ of the committed SSOT in a section — none dropped', () => {
     const raw = JSON.parse(
       readFileSync(join(process.cwd(), 'docs/graph/graphcode.graph.json'), 'utf8'),
     ) as { elements: Array<Record<string, unknown>>; traces: Array<Record<string, string>> };
@@ -165,9 +162,8 @@ describe('TEST-views-auditor (CR-GC-318): the committed SSOT', () => {
       edges: raw.traces.map((t) => edge(t.source, t.type, t.target)),
     };
     const md = renderRtm(graph, 'graphcode', DEFAULT_CONFIG);
-    const heading = md.split('\n').find((l) => l.startsWith('### ohne Anker'));
-    const count = heading ? Number(/— (\d+) REQ/.exec(heading)?.[1] ?? 0) : 0;
-    expect(count).toBeLessThanOrEqual(1);
+    const total = md.split('\n').filter((l) => l.startsWith('### ')).reduce((n, l) => n + Number(/— (\d+) REQ$/.exec(l)?.[1] ?? 0), 0);
+    expect(total).toBe(graph.nodes.filter((n) => n.type === 'REQ').length);
   });
 });
 

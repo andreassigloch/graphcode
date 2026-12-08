@@ -65,19 +65,3 @@ export function ebeneLabel(ebene: ReqEbene, language: FrameTextLanguage): string
   const e = REQ_EBENEN[ebene];
   return `${e.name[language]} (${e.prozess})`;
 }
-
-/**
- * Uebergang bis CR-GC-921: die vier Gruppen der RTM (`reqLevels`) lesen ihre Ueberschrift hier.
- * `integration` und `component` sind keine Anforderungsebenen; ihre Ueberschrift nennt keinen Prozess.
- */
-export function rtmGruppeLabel(
-  gruppe: 'system' | 'functional' | 'integration' | 'component',
-  language: FrameTextLanguage,
-): string {
-  switch (gruppe) {
-    case 'system': return ebeneLabel('system', language);
-    case 'functional': return ebeneLabel('software', language);
-    case 'integration': return language === 'de' ? 'Erfüllt von Wirkkette' : 'satisfied by function chain';
-    case 'component': return language === 'de' ? 'Erfüllt von Funktion oder Modul' : 'satisfied by function or module';
-  }
-}

@@ -20,11 +20,11 @@ import { toOntologyGraph } from '../kernel/conformance.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
 import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { generatedHeader, cell } from './exporter.js';
-import { stufeLabel, rtmGruppeLabel } from './aspice.js';
+import { stufeLabel } from './aspice.js';
 // CR-GC-327: DIESELBE Lesart von "was ist das Ergebnis dieses TEST" wie der
 // Prüfreport — inklusive `not-run` statt Leerstring. Kein zweiter Begriff.
 import { resultOf } from './verification-report.js';
-import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, levelsOfTest, reqLevels, rolledUpCoverage, status, ref, refList, topoOrderMilestones, type ReqLevel, type TestLevel } from './helpers.js';
+import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, levelsOfTest, rolledUpCoverage, status, ref, refList, topoOrderMilestones, type TestLevel } from './helpers.js';
 
 // ---------------------------------------------------------------------------
 // 3. NFR Register (RENDER · REQ kind=non-functional). Specimen #3.
@@ -103,82 +103,6 @@ export function renderIcd(graph: Graph, name: string, config: GraphcodeConfig): 
     lines.push(`| ${ref(f.uid)} | ${refList(producers)} | ${refList(consumers)} |`);
   }
   lines.push('');
-  return lines.join('\n');
-}
-
-// ---------------------------------------------------------------------------
-// 6. RTM — Requirements Traceability Matrix (RENDER · REQ × verify/satisfy/allocate).
-//    Specimen #6. Rows sorted by uid; a coverage gap (REQ without verify) is ⚠.
-// ---------------------------------------------------------------------------
-
-/** CR-GC-317/920: the layer label an assessor is looking for; every process name comes from aspice.ts. */
-const reqLevelLabel = (config: GraphcodeConfig): Record<ReqLevel, string> => ({
-  system: rtmGruppeLabel('system', config.frameTextLanguage),
-  functional: rtmGruppeLabel('functional', config.frameTextLanguage),
-  integration: rtmGruppeLabel('integration', config.frameTextLanguage),
-  component: rtmGruppeLabel('component', config.frameTextLanguage),
-});
-/** Top-down, the order an assessor reads them in. */
-const REQ_LEVEL_ORDER: ReqLevel[] = ['system', 'functional', 'integration', 'component'];
-
-export function renderRtm(graph: Graph, name: string, config: GraphcodeConfig): string {
-  const t = frameTexts(config.frameTextLanguage);
-  const reqs = nodesOfType(graph, 'REQ');
-  const idx = nodeIndex(graph);
-  const verify = adjacency(graph, 'verify');
-  const satisfy = adjacency(graph, 'satisfy');
-  const allocate = adjacency(graph, 'allocate');
-  const compose = adjacency(graph, 'compose');
-  const lines: string[] = [
-    generatedHeader(
-      name,
-      'Requirements Traceability Matrix (RTM)',
-      t.rtmSubtitle(reqs.length),
-    ),
-  ];
-
-  // CR-GC-317/318: group by layer instead of one flat uid-sorted list. The layer comes
-  // from WALKING to the SYS/UC/FUNC/MOD/FCHAIN that carries the assignment (reqLevels) —
-  // no attribute, no label. A REQ reachable from several of them appears in BOTH groups;
-  // picking a winner would invent precision. `unassigned` stays its own group rather than
-  // a silent omission: a requirement hanging off nothing is what an assessor wants to see
-  // — and after CR-GC-318 it is one REQ, not the 68 the one-hop version reported.
-  const groups = new Map<string, typeof reqs>();
-  for (const level of REQ_LEVEL_ORDER) groups.set(level, []);
-  groups.set('unassigned', []);
-  for (const r of reqs) {
-    const levels = reqLevels(r.uid, idx, compose, satisfy);
-    if (levels.size === 0) groups.get('unassigned')!.push(r);
-    else for (const l of levels) groups.get(l)!.push(r);
-  }
-
-  let gaps = 0;
-  const seenForGaps = new Set<string>();
-  const renderGroup = (heading: string, rows: typeof reqs): void => {
-    if (rows.length === 0) return;
-    lines.push('', `### ${heading} — ${rows.length} REQ`, '');
-    lines.push('| REQ | verify (TEST) | satisfy (FUNC) | allocate (MOD) |', '|---|---|---|---|');
-    for (const r of rows) {
-      const tests = verify.rev.get(r.uid) ?? [];
-      const satisfiers = satisfy.rev.get(r.uid) ?? [];
-      const mods = new Set<string>();
-      for (const s of satisfiers) for (const m of allocate.fwd.get(s) ?? []) mods.add(m);
-      const modList = [...mods].sort((a, b) => a.localeCompare(b));
-      const verifyCell = tests.length ? refList(tests) : '⚠ R-01 no verify';
-      // Count each REQ once even when it appears under two layers, so the gap number
-      // stays comparable with the pre-CR figure.
-      if (tests.length === 0 && !seenForGaps.has(r.uid)) {
-        gaps += 1;
-        seenForGaps.add(r.uid);
-      }
-      lines.push(`| ${ref(r.uid)} | ${verifyCell} | ${refList(satisfiers)} | ${refList(modList)} |`);
-    }
-  };
-
-  for (const level of REQ_LEVEL_ORDER) renderGroup(reqLevelLabel(config)[level], groups.get(level)!);
-  renderGroup(t.rtmUnassigned, groups.get('unassigned')!);
-
-  lines.push('', t.rtmFooter(gaps), '');
   return lines.join('\n');
 }
 

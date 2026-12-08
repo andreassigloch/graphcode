@@ -9,7 +9,8 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
-import { renderRtm, renderTestConcept } from '../src/projections/incose.js';
+import { renderTestConcept } from '../src/projections/incose.js';
+import { renderRtm } from '../src/projections/rtm.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import { REQ_EBENEN, VERIFIKATIONSSTUFEN, stufeLabel } from '../src/projections/aspice.js';
 
