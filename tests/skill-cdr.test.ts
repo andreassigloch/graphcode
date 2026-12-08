@@ -130,8 +130,8 @@ describe('Felder eines SCHEMA: geforderte Angabe und Leser (Entscheidung des Aut
   const text = readFileSync(join(import.meta.dirname, '..', '.claude', 'commands', 'se-cdr.md'), 'utf8');
   const abgleich = text.slice(text.indexOf('## 3. Across the functions'), text.indexOf('## 4.'));
 
-  it('Version 3', () => {
-    expect(text).toMatch(/^version: 3$/m);
+  it('Version 4', () => {
+    expect(text).toMatch(/^version: 4$/m);
   });
 
   it('der Massstab nennt die FAQ, das Feld je Angabe und das Feld ohne Leser', () => {

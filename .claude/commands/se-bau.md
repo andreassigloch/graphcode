@@ -1,15 +1,14 @@
 ---
 name: se-bau
-version: 17
+version: 18
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
 # se-bau — der Umsetzer nimmt nichts an, der Koordinator schließt nichts vorzeitig
 
 Der Bau ist die Stufe, in der eine Lücke der Spezifikation teuer wird. Gemessen im Bau von immo-infra
-(2026-11-10 bis 11-12): 17 von 20 Rückfragen an den Auftraggeber waren Lücken der Spezifikation. Agenten
-füllten sie mit eigenen Werten: 50 Dateien und 50 MB je Lauf, Title höchstens 70 Zeichen, 2 USD je
-Abgleich, Rolle admin für das Portal. Dieser Skill legt fest, wer was tut. Der Auftrag an den Agenten nennt
+(2026-11-10 bis 11-12): 17 von 20 Rückfragen an den Auftraggeber waren Lücken der Spezifikation; Agenten
+füllten sie mit eigenen Werten (50 Dateien je Lauf, Rolle admin). Dieser Skill legt fest, wer was tut. Der Auftrag an den Agenten nennt
 ihn mit Namen: `se-bau`, Rolle Umsetzer.
 
 Ein Strang ist ein Thema mit seinen CRs und einem eigenen Arbeitsordner je Repo, das er ändert.
@@ -21,7 +20,6 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
 
 1. **Modellstand prüfen, vor dem Start.** Der CR nennt den Modellstand, bei dem er geschnitten wurde.
    Steht das Modell jetzt woanders, lege den CR mit `npx cr new` neu an (neuer Schnitt, neuer Text) und gib dem Agenten den neuen Text.
-   Beispiel: CR-INF-069 wurde bei Modellstand 154 geschnitten und ab Stand 324 gebaut.
 2. **Ein Agent je CR einer Gruppe, jeder in eigenem Arbeitsordner** (git worktree). Die Gruppen stehen in
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
@@ -45,7 +43,7 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    Eine neue Testdatei misst du mit `npm run verify:model:messen`, vor der vollen Suite; es misst nur, was fehlt
    oder sich geändert hat, und braucht Sekunden. Nach dem Einhängen ziehst du den Store im Hauptordner mit `reseed` nach.
 4. **Erst ausrollen, dann schließen:** Du rollst einmal am Abend aus, alle fertigen CRs zusammen. `npx cr close` läuft erst nach
-   dem Testlauf auf der Zielumgebung. Sechs CRs in immo-infra wurden ohne diesen Lauf geschlossen und nachgeholt.
+   dem Testlauf auf der Zielumgebung.
    Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Ein Zug am Tag braucht einen Grund;
    nenne ihn dem Auftraggeber mit der Bitte um Freigabe.
    Zum Testen über eine Repo-Grenze veröffentlichst du nicht: Dein Arbeitsordner liest das Paket aus dem Nachbarordner des Strangs.
@@ -55,22 +53,22 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    Umsetzer startet mit dem ergänzten Text. Im Lauf ohne Mensch (headless) beantwortet niemand die Frage:
    se:author-req schreibt sie als Annahme (REQ mit offenem Zielwert und TEST), und dein Abschlussbericht
    nennt jede Annahme.
+   Vor jeder Rückfrage an den Auftraggeber durchsuchst du die Abschnitte „Entscheidungen“ der CRs des Repos (`docs/cr/open/`, `docs/cr/done/`); steht die Antwort dort, gilt sie.
    Den Auftraggeber fragst du im Bau nur in vier Fällen: Der Schritt ist nicht umkehrbar, er geht nach außen
    (Veröffentlichung, öffentliches Repo), er ändert einen Regeltext oder einen Vertrag, den der CR nicht nennt,
    oder er kostet Geld (kostenpflichtiger Live-Aufruf eines Modells oder Dienstes).
    Alles andere entscheidest du selbst und schreibst es in den Abschnitt „Im Bau entschieden“ des CR; der Auftraggeber liest es am Abend
    mit der Freigabe. Der Abschnitt „Entscheidungen“ bleibt für Festlegungen, die über den CR hinaus gelten. Eine Lücke der Spezifikation hält nur ihren CR an: Du baust den nächsten CR und legst die
    Lücken gesammelt vor, höchstens einmal am Tag.
-6. **Prüfe den Abschlussbericht** auf den Satz zu den Annahmen (Umsetzer Punkt 8). Eine genannte Annahme
-   ist eine Lücke und geht wie in Punkt 5 zurück. Eine gewählte Klasse schreibst du über se:author-req in die Anforderung.
+6. **Prüfe den Abschlussbericht** auf den Satz zu den Annahmen (Umsetzer Punkt 8). Eine Annahme zu einem
+   `behaviour`-Wert ist eine Lücke und geht wie in Punkt 5 zurück; eine `detail`-Annahme trägst du in „Im Bau entschieden“ ein. Eine gewählte Klasse schreibst du über se:author-req in die Anforderung.
 7. **Erzeuge den Vertragstest je neuem oder geändertem SCHEMA**, nachdem der CR zusammengeführt ist und
    das SCHEMA seinen `realRef` auf das Zod-Symbol trägt und exportiert ist:
    - Rufe `npx graphcode vertragstest <SCHEMA-uid …>` auf. Das Verb schreibt je SCHEMA
      `tests/vertrag/<uid>.vertrag.test.ts` aus dem Schema selbst.
    - Binde die Datei: TEST mit `verify` auf das SCHEMA und `testRefs` auf die Datei. Fahre sie.
    - Ein geändertes SCHEMA bekommt die Datei neu. Der Diff der Datei zeigt die Vertragsänderung.
-   - Ein Vertragstest für ein SCHEMA mit Zod-Symbol entsteht nicht von Hand. Gemessen im Spike CR-GC-958:
-     der erzeugte Satz fand 44 von 48 Schemafehlern, die Handtests 27.
+   - Ein Vertragstest für ein SCHEMA mit Zod-Symbol entsteht nicht von Hand: Der erzeugte Satz fand 44 von 48 Schemafehlern, Handtests 27 (CR-GC-958).
    - Ein Vertrag enthält kein `z.custom`, kein `superRefine`, kein `transform`. `refine` nur als
      eine von drei Formen: Vergleich zweier Zahlfelder (`b => b.von <= b.bis`), mindestens eines von N optionalen Feldern
      (`s => s.a !== undefined || s.b !== undefined`), Text ohne Muster (`p => !/^[/~]/.test(p)`). Eine andere
@@ -103,9 +101,7 @@ Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nich
    Einschränkung geprüft wird, wählst du Code, Vertrag oder Test. Der Abschlussbericht nennt jede Wahl unter
    „Werteklassen:“. Das ist Designfreiheit, keine Annahme. Fehlt der Wert oder die Einschränkung selbst, gilt Punkt 5.
 3. **Nimm Felder nur aus dem Vertragspaket mit fester Version.** Braucht der Code ein neues Feld, ändert
-   zuerst das SCHEMA, dann der Code. Beispiel: immo-gate 0.22.0 und 0.23.0 trugen drei Felder außerhalb des
-   Vertragspakets 0.6.0 (Merkmal „extern" am Konto, Adresse des Partnerordners, Auftrag „Offene Freigaben");
-   RC-04 und RC-09 melden das als Befund.
+   zuerst das SCHEMA, dann der Code. RC-04 und RC-09 melden ein Feld außerhalb des Pakets als Befund.
 4. **Prüfe vor jeder neuen Regel oder Datei, ob die Datenart schon eine Quelle hat.** Wenn ja, importiere sie.
    Gehe vor dem Schreiben von Code diese Leiter von oben nach unten und nimm die erste Stufe, die passt:
    - die Quelle der Datenart,
@@ -114,10 +110,11 @@ Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nich
    - eigener Code.
 
    Füge für ein paar Zeilen keine neue Abhängigkeit hinzu.
-   Beispiel: Die Regeln für Entwürfe standen schon in siglochimmo; die Agenten nahmen Werte an, statt sie dort zu lesen.
-5. **Fehlt ein Wert, ein Feld, eine Rolle oder eine Quelle: stoppe und melde es.** Nimm nichts an. Die Meldung
-   nennt, was fehlt, an welchem Träger, und wozu du es brauchst. Beispiel: „50 Dateien und 50 MB je Lauf"
-   stand in keiner REQ. Die Meldung lautet „Obergrenze je Lauf fehlt im Träger", nicht 50 im Code.
+5. **Fehlt ein Wert, ein Feld, eine Rolle oder eine Quelle, entscheidet der Rang aus se-cdr.** Ändert die Antwort das
+   Verhalten (`behaviour`): stoppe und melde es, nimm nichts an. Die Meldung nennt, was fehlt, an welchem Träger, und wozu
+   du es brauchst. Beispiel: „50 Dateien und 50 MB je Lauf" stand in keiner REQ; die Meldung lautet „Obergrenze je Lauf fehlt
+   im Träger", nicht 50 im Code. Betrifft die Lücke nur ein Detail (`detail`): baue mit der engeren Annahme weiter und
+   nenne sie im Abschlussbericht unter „Annahmen:“.
    Eine bewusste Abkürzung steht im Code als Kommentar `shortcut: <Grenze>, ITEM-…`. Ohne Item-ID baust du keine Abkürzung; melde stattdessen.
 6. **Sieh den Test zuerst rot** (se-test): Du hast die Assertion für den richtigen Grund fehlschlagen sehen,
    bevor du dem Grün traust. Löschen und Ersetzen folgt se-umbau: `graph_impact` und `graph_tests` vor

@@ -31,7 +31,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 - Der Koordinator-Punkt 6 (Prüfung des Abschlussberichts) folgt der neuen Regel: Nur eine Annahme zu einem `behaviour`-Wert geht an se-cdr zurück; eine `detail`-Annahme trägt der Koordinator in „Im Bau entschieden“ ein. Ohne diese Angleichung widerspräche Punkt 6 dem geänderten Punkt 5.
 - Größe: Die Summe der vier Skills sank von 42.488 auf 42.312 Byte; neuer Text ersetzt Beispiele und Messzahlen ohne Regelwirkung.
 - Der Skillkopf von se-bau steht auf Version 18, der von se-cdr auf Version 4.
-- Die Regel „Rang entscheidet“ steht im Test `tests/skill-bau-stopp-nach-rang.test.ts` (neu), die Suche in `tests/skill-bau-entscheidungen.test.ts`, die Bündelung in `tests/skill-cdr-regel-statt-einzelfall.test.ts`. Alle drei sah ich vor dem Text rot (18 von 18 Fällen, mit den Skill-Dateien aus dem Stand vor dem Strang).
+- Die Regel „Rang entscheidet“ steht im Test `tests/skill-bau-stopp-nach-rang.test.ts` (neu), die Suche in `tests/skill-bau-entscheidungen.test.ts`, die Bündelung in `tests/skill-cdr-regel-statt-einzelfall.test.ts`. Alle drei sah ich rot (8 von 8 Fällen), als ich die Skill-Dateien auf den Stand vor dem Strang zurücksetzte.
 
 ---
 
