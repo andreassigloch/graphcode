@@ -20,6 +20,18 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Was tut der Umsetzer bei einer Lücke der Spezifikation? | Der Rang aus se-cdr entscheidet: Bei `behaviour` stoppt er und meldet; bei `detail` baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. | Entscheidung des Autors 2026-11-21; ändert die Regel „stoppe und melde, nimm nichts an“ in se-bau, Umsetzer Punkt 5. |
+| Wo sucht der Koordinator vor einer Rückfrage? | In den Abschnitten „Entscheidungen“ der CRs unter `docs/cr/open/` und `docs/cr/done/`; steht die Antwort dort, gilt sie. | Dieselbe Frage wurde am 18.11. und 21.11. gestellt (immo-infra). |
+| Wie fragt se-cdr bei mehreren Fragen derselben Art? | Es bündelt nach Art und erfragt bei zwei Fragen derselben Art die Regel für alle Fälle. | Sechs Einzelfragen zu Schlüsseln, dann eine Regel für alle Läufe (immo-infra). |
+
+---
+
+## Im Bau entschieden
+
+- Der Koordinator-Punkt 6 (Prüfung des Abschlussberichts) folgt der neuen Regel: Nur eine Annahme zu einem `behaviour`-Wert geht an se-cdr zurück; eine `detail`-Annahme trägt der Koordinator in „Im Bau entschieden“ ein. Ohne diese Angleichung widerspräche Punkt 6 dem geänderten Punkt 5.
+- Größe: Die Summe der vier Skills sank von 42.488 auf 42.312 Byte; neuer Text ersetzt Beispiele und Messzahlen ohne Regelwirkung.
+- Der Skillkopf von se-bau steht auf Version 18, der von se-cdr auf Version 4.
+- Die Regel „Rang entscheidet“ steht im Test `tests/skill-bau-stopp-nach-rang.test.ts` (neu), die Suche in `tests/skill-bau-entscheidungen.test.ts`, die Bündelung in `tests/skill-cdr-regel-statt-einzelfall.test.ts`. Alle drei sah ich vor dem Text rot (18 von 18 Fällen, mit den Skill-Dateien aus dem Stand vor dem Strang).
 
 ---
 
@@ -37,4 +49,6 @@ Tests (`graph_tests`, 2):
 - tests/skill-bau.test.ts
 - tests/skill-cdr.test.ts
 
+- Reichweite im Bau unverändert gegenüber dem Schnitt: `.claude/commands/se-bau.md` und `.claude/commands/se-cdr.md`; dazu die Tests `tests/skill-bau.test.ts` (Version 18) und `tests/skill-cdr.test.ts` (Version 4).
+- Es gab keinen Löschzug, daher kein `graph_impact` vor dem Löschen.
 - Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
