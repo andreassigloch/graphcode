@@ -941,6 +941,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1116",
+      "type": "CR",
+      "name": "REQ ohne Herkunft aus den Straengen einhaengen",
+      "description": "docs/cr/open/CR-GC-1116-req-ohne-herkunft-aus-den-straengen-einh.md"
+    },
+    {
       "id": "CR-GC-112",
       "type": "CR",
       "name": "CLI graphcode init|update|remove",
@@ -22147,6 +22153,106 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1116",
+      "target": "REQ-abgenommene-befunde-getrennt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-aufrufkanten-liefern",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-commit-check-vertragshash",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-dateiliste-je-zug",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-ein-leser-je-eingang",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-fmea-liest-modustabelle",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-generation-task-mode",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-kanal-rang-an-einer-stelle",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-kinds-als-liste",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-live-feed-gleich-export",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-skill-automaten-abfragen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-steer-local-optimum",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-suggest-reproduzierbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-suggest-vorschlag-gate-fest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-testdateien-liefern",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-trajectory-ausloeser-gestempelt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-uid-schreibweise-in-startanweisungen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-vorspann-ein-ort-je-frage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1116",
+      "target": "REQ-werkzeugbeschreibung-echte-parameter",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-112",
       "target": "FUNC-harness-cli",
       "type": "relation",
@@ -40391,6 +40497,11 @@
       "type": "compose"
     },
     {
+      "source": "REQ-audit-trail",
+      "target": "REQ-trajectory-ausloeser-gestempelt",
+      "type": "compose"
+    },
+    {
       "source": "REQ-auto-persist-merge",
       "target": "REQ-auto-export-nach-zug",
       "type": "compose"
@@ -40488,6 +40599,11 @@
     {
       "source": "REQ-code-quality",
       "target": "REQ-deterministic-serialization",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-ein-leser-je-eingang",
       "type": "compose"
     },
     {
@@ -40672,6 +40788,11 @@
     },
     {
       "source": "REQ-element-contract-finding",
+      "target": "REQ-kinds-als-liste",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-element-contract-finding",
       "target": "REQ-messpfad-meldet-vertragsfremd",
       "type": "compose"
     },
@@ -40687,7 +40808,17 @@
     },
     {
       "source": "REQ-frame-binding",
+      "target": "REQ-aufrufkanten-liefern",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
       "target": "REQ-code-urteil-mit-reichweite",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
+      "target": "REQ-dateiliste-je-zug",
       "type": "compose"
     },
     {
@@ -40852,6 +40983,11 @@
       "type": "compose"
     },
     {
+      "source": "REQ-interface-change-escalation",
+      "target": "REQ-commit-check-vertragshash",
+      "type": "compose"
+    },
+    {
       "source": "REQ-interface-schema",
       "target": "REQ-bau-vertragstest-erzeugen",
       "type": "compose"
@@ -40884,6 +41020,11 @@
     {
       "source": "REQ-lane-reports-change",
       "target": "REQ-spur-meldet-zurueck",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-messstand-nachvollziehbar",
+      "target": "REQ-abgenommene-befunde-getrennt",
       "type": "compose"
     },
     {
@@ -41039,6 +41180,11 @@
       "type": "compose"
     },
     {
+      "source": "REQ-open-point-asked",
+      "target": "REQ-skill-automaten-abfragen",
+      "type": "compose"
+    },
+    {
       "source": "REQ-plan-gruppen",
       "target": "REQ-cr-gruppen-rechnen",
       "type": "compose"
@@ -41146,6 +41292,16 @@
     {
       "source": "REQ-repo-install",
       "target": "REQ-post-harness-cli",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-repo-install",
+      "target": "REQ-uid-schreibweise-in-startanweisungen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-repo-install",
+      "target": "REQ-vorspann-ein-ort-je-frage",
       "type": "compose"
     },
     {
@@ -41265,6 +41421,11 @@
     },
     {
       "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
       "target": "REQ-top-level-ein-eingangsknoten-je-kette",
       "type": "compose"
     },
@@ -41276,6 +41437,11 @@
     {
       "source": "REQ-risk-skill-instructs-rejected-move",
       "target": "REQ-umbau-modellzug-vor-loeschen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-werkzeugbeschreibung-echte-parameter",
       "type": "compose"
     },
     {
@@ -41385,6 +41551,11 @@
     },
     {
       "source": "REQ-skill-reads-only",
+      "target": "REQ-fmea-liest-modustabelle",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-skill-reads-only",
       "target": "REQ-se-help-erklaert-aus-graph-help",
       "type": "compose"
     },
@@ -41406,6 +41577,16 @@
     {
       "source": "REQ-steering-from-metrics",
       "target": "REQ-generate-nennt-suggest",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
+      "target": "REQ-generation-task-mode",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
+      "target": "REQ-kanal-rang-an-einer-stelle",
       "type": "compose"
     },
     {
@@ -41436,6 +41617,11 @@
     {
       "source": "REQ-steering-from-metrics",
       "target": "REQ-single-measurement-path",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
+      "target": "REQ-steer-local-optimum",
       "type": "compose"
     },
     {
@@ -41471,6 +41657,11 @@
     {
       "source": "REQ-test-runnable-binding",
       "target": "REQ-test-von-hand-ergebnis",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-runnable-binding",
+      "target": "REQ-testdateien-liefern",
       "type": "compose"
     },
     {
@@ -41540,6 +41731,16 @@
     },
     {
       "source": "REQ-umbau-haelt-vorhersage",
+      "target": "REQ-suggest-reproduzierbar",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-umbau-haelt-vorhersage",
+      "target": "REQ-suggest-vorschlag-gate-fest",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-umbau-haelt-vorhersage",
       "target": "REQ-target-shifts-ranking",
       "type": "compose"
     },
@@ -41561,6 +41762,11 @@
     {
       "source": "REQ-versioned-broadcast",
       "target": "REQ-diff-an-viewer",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-versioned-broadcast",
+      "target": "REQ-live-feed-gleich-export",
       "type": "compose"
     },
     {
@@ -45828,5 +46034,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1885
+  "graphVersion": 1887
 }
