@@ -115,7 +115,7 @@ describe('TEST-se-plan-groups (CR-GC-923): se-plan macht nur Reihenfolge und Sch
 
   it('keine Baustufe Contracts; der Plan beginnt bei den Blattfunktionen', () => {
     expect(skill).not.toMatch(/\*\*Contracts\*\*/);
-    expect(skill).toMatch(/1\. \*\*Leaf functions\*\*/);
+    expect(skill).toMatch(/\*\*Leaf functions\*\* of the use case/);
   });
 
   it('Luecke der Spezifikation: Stopp, zurueck zu se-cdr', () => {
