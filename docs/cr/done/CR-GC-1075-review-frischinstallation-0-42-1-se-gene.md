@@ -2,7 +2,7 @@
 
 **Typ:** Review (Laufbeweis Kundensicht)
 **Erstellt:** 2026-12-03
-**Status:** offen, Entwurf — Knoten im Graph über das Gate anlegen (CR-Modus graph)
+**Status:** offen — Review ohne Code; die Befunde B1 bis B4 stehen als Items in bok (Folge-Items unten)
 
 ---
 
@@ -78,6 +78,7 @@ vollständig ist.
 ### Nebenbefund
 
 `init` meldet „Add `.graphcode/` to .gitignore“, obwohl der Eintrag schon steht. Kosmetisch: prüfen und nur bei Fehlen melden.
+Dieser CR baut ihn nicht.
 
 ## Was der Lauf nicht prüft
 
@@ -92,9 +93,18 @@ Angelegt 2026-12-03: B1 ITEM-2026-1860 · B2 ITEM-2026-1861 (sigloch-modules, gr
 
 ---
 
+## Im Bau entschieden
+
+Der CR ist ein Review ohne Code. Er schließt mit dem Bericht und den vier Items; er ändert weder Code noch Modell außer dem
+Status seines eigenen Knotens.
+
+## Umfang laut `graph_impact`
+
+Kein Schnitt: Der CR ändert und löscht kein Element des Modells. Sein Knoten trägt zwei `relation`-Kanten auf die Module
+der Befunde: `MOD-agent-surface` (Skills, B3, B4) und `MOD-surface` (`init`, B1).
+
+---
+
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten.)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
