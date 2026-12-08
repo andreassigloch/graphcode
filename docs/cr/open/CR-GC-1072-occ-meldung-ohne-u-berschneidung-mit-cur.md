@@ -58,7 +58,23 @@ bliebe bei gelöschten Nachbarn ungenau.
 
 ---
 
+## Im Bau entschieden
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+| Woher kommen die berührten UIDs? | Aus dem Paar vorher/nachher, das das Gate herausgibt (`mutateWithStates`); `recordAudit` rechnet sie und schreibt sie als lokalen Stempel `touchedUids` an den angewandten Eintrag. | CLAUDE.md: wer über einen Zug berichtet, rechnet aus dem Paar (CR-GC-778). Das Paar enthält gelöschte Nachbarkanten und umgehängte Kanten von merge-nodes. `AuditEntrySchema` und `StaleDeltaEntrySchema` bleiben unverändert. |
+| Welche Schreibwege tragen das Feld? | graph_mutate und graph_merge (`replayBranchLog` reicht das Paar an `onBatchResult`). | Beide schreiben Batches anderer Sitzungen in das Protokoll. |
+| graph_test_ingest | Bleibt ohne Feld; ein Ingest-Eintrag im Bereich ergibt „re-read“ wie heute. Folge-CR nötig. | Dateigrenze von 10; der Schnitt bleibt für sich grün und ist kein zweiter Weg. |
+| Eintrag ohne Feld (Altbestand, Variante B) | Er trägt `changedUids: []`; die Meldung sagt „re-read“ und nennt, wie viele Batches keine berührten Elemente tragen. | Entscheidung des Autors (Variante B); die Zahl zeigt, warum die Meldung nicht den kurzen Weg nennt. |
+| Angewandter Zug ohne Mutation | Trägt `touchedUids: []`. | Er teilt die Version mit dem Vorgänger; ohne Feld zwänge er die Meldung zu Unrecht auf „re-read“. |
+| Vertragstest `SCHEMA-mutate-input` | Mit `graphcode vertragstest SCHEMA-mutate-input` neu erzeugt; der Diff ist der Fingerabdruck der neuen Beschreibung von `baseVersion`. | se-bau Punkt 7: ein geändertes SCHEMA bekommt die Datei neu, nicht von Hand. |
+| Träger im Modell | Neue `REQ-occ-delta-vollstaendig` (Kind von `REQ-audit-trail`), Erfüller `FUNC-tool-context`, Nachweis `TEST-occ-delta` mit `tests/occ-delta.test.ts`. | Vorher fand `graph_tests` für `FUNC-tool-context` den OCC-Test nicht: `TEST-occ` verifiziert nur `REQ-single-write-door` und `REQ-auto-persist-merge`, deren Erfüller nicht `tool-context.ts` ist. Unter `REQ-single-write-door` meldete RD-02 einen direkten Erfüller am Elternteil. |
+
+---
+
 ## Umfang laut `graph_impact`
 
-Kein Schnitt aus dem Modell: Im Export (graphVersion 1766) bindet keine uid und kein `realRef` `occReject` oder `batchUids`.
-Auch `src/surface/tool-context.ts` und `src/surface/write.ts` bindet kein Knoten; vor der Arbeit `graph_tests` mit diesen Dateien als changeSet.
+Kein Schnitt aus dem Modell beim Anlegen: kein Knoten bindet `occReject` oder `batchUids`, denn beide sind innere Funktionen von `createToolContext`.
+`src/surface/tool-context.ts` trägt `FUNC-tool-context` (realRef `createToolContext`), `src/surface/write.ts` trägt `FUNC-graph-mutate-tool` (`mutiereAmGate`) und `FUNC-graph-merge-tool`.
+`graph_tests` mit `FUNC-tool-context` wählte vor dem CR 11 Testdateien, aber nicht `tests/mcp.occ.test.ts`. Nach dem Modellzug wählt es `tests/occ-delta.test.ts` über `REQ-occ-delta-vollstaendig`.
+Gelöscht wird nur die innere Funktion `batchUids`; sie hat keinen Knoten, `graph_impact` entfällt.

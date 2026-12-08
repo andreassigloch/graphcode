@@ -19,6 +19,7 @@
  */
 import { z } from 'zod/v4';
 import type { MutateCommand, MutateResult } from '@sigloch/contracts/harness';
+import type { GateOutcome } from '../kernel/gate.js';
 import type { ToolPort } from '../kernel/tool-contract.js';
 import type { EditSource, TrajectoryStamps } from '../projections/trajectory.js';
 import type { AuditOrigin } from './tool-context.js';
@@ -33,7 +34,7 @@ export interface ToolContext extends ToolPort {
     consumerId: string,
     result: MutateResult,
     commands?: MutateCommand[],
-    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'>,
+    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'> & { states?: GateOutcome['states'] },
   ): Promise<void>;
   /** Audit a dryRun preview as `operation:'validate'` (CR-GC-276) — the version does NOT move. */
   recordPreview(consumerId: string, result: MutateResult, commands: MutateCommand[], skill?: string): Promise<void>;

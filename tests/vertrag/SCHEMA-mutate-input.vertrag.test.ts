@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { GraphMutateInputSchema as S } from '../../src/surface/write.js';
 
-const INHALT_HASH = '91c20f0772c60fc94c8fe70d7da8fffcb2dffbe2bb1b5e6aff31616a95cb2bed';
+const INHALT_HASH = '78bff8b366c6e8a4b59401224bc7d20354e0110b360f58673c33eeac68cd4c4b';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>

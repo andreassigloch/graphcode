@@ -35,6 +35,7 @@ import {
   type RuleViolation,
 } from '@sigloch/contracts/harness';
 import type { GraphCodeHarness } from './harness.js';
+import type { GateOutcome } from './gate.js';
 import type { AuditEntry } from '@sigloch/graph-api-core';
 
 /** One replayed batch in the report — enough context to resolve it machine-side. */
@@ -196,7 +197,7 @@ export async function replayBranchLog(
   entries: AuditEntry[],
   opts: {
     dryRun: boolean;
-    onBatchResult?: (result: MutateResult, commands: MutateCommand[]) => Promise<void>;
+    onBatchResult?: (result: MutateResult, commands: MutateCommand[], states: GateOutcome['states']) => Promise<void>;
   },
 ): Promise<MergeReport> {
   const report: MergeReport = {
@@ -231,13 +232,14 @@ export async function replayBranchLog(
 
     // The gate IS the conflict detector: a batch that is illegal on the new base
     // (R-08 dangling, R-18 illegal pair, delta errors) blocks and rolls back.
-    const result = await harness.mutate(batch.commands, { dryRun: opts.dryRun });
+    // CR-GC-1072: das Paar vorher/nachher geht an den Aufrufer weiter (berührte UIDs im Audit-Eintrag).
+    const { result, states } = await harness.mutateWithStates(batch.commands, { dryRun: opts.dryRun });
     if (result.success) {
       report.applied.push(batch);
-      await opts.onBatchResult?.(result, batch.commands);
+      await opts.onBatchResult?.(result, batch.commands, states);
     } else {
       report.conflicted.push({ ...batch, violations: result.violations });
-      await opts.onBatchResult?.(result, batch.commands);
+      await opts.onBatchResult?.(result, batch.commands, states);
     }
   }
 

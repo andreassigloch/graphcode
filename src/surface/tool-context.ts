@@ -22,7 +22,8 @@ import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { readSnapshotVersion } from '../kernel/harness-import.js';
 import { ToolContext } from './tool-context-contract.js';
-import type { AuditLog, AuditEntry, OperationsLog } from '@sigloch/graph-api-core';
+import type { AuditLog, AuditEntry, OperationsLog, Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
+import type { GateOutcome } from '../kernel/gate.js';
 import { SE_DESCRIPTOR, FileOperationsLog, AuditEntrySchema } from '@sigloch/graph-api-core';
 // CR-GC-314 REQ-A02: the rule-set version comes from the LOADED package, never from
 // config — otherwise the trail records a claim instead of a fact.
@@ -194,7 +195,49 @@ function templateCommandKey(cmd: MutateCommand): string | null {
 }
 
 /** An audit entry plus the CR-GC-434 trigger stamps (JSONL passes them through verbatim). */
-export type StampedAuditEntry = AuditEntry & TrajectoryStamps;
+export type StampedAuditEntry = AuditEntry & TrajectoryStamps & TouchedStamp;
+
+/**
+ * CR-GC-1072: die UIDs, die ein angewandter Zug berührt hat (aus dem Paar vorher/nachher des Gates).
+ * Lokaler Stempel wie `codeState`; `AuditEntrySchema` kennt ihn nicht. Fehlt = nicht erfasst (Altbestand).
+ */
+export interface TouchedStamp {
+  touchedUids?: string[];
+}
+
+/**
+ * CR-GC-1072: die UIDs, die ein angenommener Zug berührt hat, gerechnet aus dem Paar vorher/nachher des
+ * Gates (CR-GC-778), nicht aus den Befehlen: Knoten angelegt, gelöscht oder geändert; Kante angelegt,
+ * gelöscht oder in den Attributen geändert, beide Enden. So stehen die Nachbarn gelöschter Knoten
+ * (Kaskade) und die Knoten an umgehängten Kanten (merge-nodes) darin.
+ */
+function touchedUidsOf(before: Graph, after: Graph): string[] {
+  const touched = new Set<string>();
+  const nodeKey = (n: GraphNode): string => JSON.stringify([n.type, n.name, n.description ?? '', n.attributes]);
+  const edgeKey = (e: GraphEdge): string => `${e.sourceId}|${e.targetId}|${e.edgeType}`;
+
+  const nodesBefore = new Map(before.nodes.map((n) => [n.uid, n]));
+  const nodesAfter = new Map(after.nodes.map((n) => [n.uid, n]));
+  for (const [uid, n] of nodesAfter) {
+    const old = nodesBefore.get(uid);
+    if (!old || nodeKey(old) !== nodeKey(n)) touched.add(uid);
+  }
+  for (const uid of nodesBefore.keys()) if (!nodesAfter.has(uid)) touched.add(uid);
+
+  const edgesBefore = new Map(before.edges.map((e) => [edgeKey(e), e]));
+  const edgesAfter = new Map(after.edges.map((e) => [edgeKey(e), e]));
+  const ends = (e: GraphEdge): void => {
+    touched.add(e.sourceId);
+    touched.add(e.targetId);
+  };
+  for (const [key, e] of edgesAfter) {
+    const old = edgesBefore.get(key);
+    if (!old || JSON.stringify(old.attributes) !== JSON.stringify(e.attributes)) ends(e);
+  }
+  for (const [key, e] of edgesBefore) if (!edgesAfter.has(key)) ends(e);
+
+  return [...touched];
+}
 
 /** Der Typ des Kontexts lebt an seinem Vertrag (tool-context-contract.ts, CR-GC-523). */
 export type { ToolContext };
@@ -369,7 +412,7 @@ export function createToolContext(
     consumerId: string,
     result: MutateResult,
     commands?: MutateCommand[],
-    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'>,
+    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'> & { states?: GateOutcome['states'] },
   ): Promise<void> {
     // CR-GC-524: an accepted batch with 0 mutations changed no state — the version
     // (= "what a reader must re-read") stays where it is.
@@ -403,6 +446,7 @@ export function createToolContext(
       // CR-GC-943: vom Schreiber genannt, an der Grenze gegen die Skill-Dateien geprueft. Fehlt = nicht erfasst.
       ...(stamps?.skill !== undefined ? { skill: stamps.skill } : {}),
       ...codeStateField(),
+      ...(result.success && stamps?.states ? { touchedUids: touchedUidsOf(stamps.states.before, stamps.states.after) } : {}),
     };
     // CR-GC-1020: der Satz geht in einen anderen Prozess (Leser des Logs) — Vertrag pruefen, das
     // Original schreiben. Das Schema nennt die Stempel nicht; seine Kopie verloere sie.
@@ -475,33 +519,6 @@ export function createToolContext(
     return result;
   }
 
-  /** Elements a command batch touched — the boundary projection into StaleDeltaEntry.changedUids. */
-  function batchUids(commands: MutateCommand[] | undefined): string[] {
-    const uids = new Set<string>();
-    for (const cmd of commands ?? []) {
-      switch (cmd.op) {
-        case 'add-node':
-        case 'update-node':
-          uids.add(cmd.node.uid);
-          break;
-        case 'delete-node':
-          uids.add(cmd.uid);
-          break;
-        case 'add-edge':
-        case 'delete-edge':
-        case 'update-edge':
-          uids.add(cmd.edge.sourceId);
-          uids.add(cmd.edge.targetId);
-          break;
-        case 'merge-nodes':
-          uids.add(cmd.sourceUid);
-          uids.add(cmd.targetUid);
-          break;
-      }
-    }
-    return [...uids];
-  }
-
   /**
    * Reject a write whose base is older than the current graph — with the staleDelta
    * (CR-GC-243, contracts `StaleDeltaSchema`): the applied batches since baseVersion,
@@ -518,10 +535,14 @@ export function createToolContext(
     if (baseVersion === undefined || baseVersion >= _graphVersion) return null;
     const all = (await auditLog.query({})) as AuditEntry[];
     const applied = all.filter((e) => e.result === 'applied' && (e.graphVersion ?? 0) > baseVersion);
+    // CR-GC-1072: die berührten UIDs stehen im Eintrag (aus dem Paar des Gates), nicht aus den Befehlen
+    // nachgerechnet. Ein Eintrag ohne das Feld (Altbestand) trägt [] und zwingt die Meldung auf „re-read“.
+    const touchedOf = (e: AuditEntry): string[] | undefined => (e as StampedAuditEntry).touchedUids;
+    const unknown = applied.filter((e) => touchedOf(e) === undefined).length;
     const entries: StaleDeltaEntry[] = applied.map((e) => ({
       graphVersion: e.graphVersion ?? 0,
       ts: e.timestamp,
-      changedUids: batchUids(e.commands),
+      changedUids: touchedOf(e) ?? [],
     }));
     const changedUids = [...new Set(entries.flatMap((e) => e.changedUids))];
     const staleDelta: StaleDelta = {
@@ -540,8 +561,12 @@ export function createToolContext(
           severity: 'error',
           message:
             `stale baseVersion ${baseVersion}: the graph is at version ${_graphVersion} — ` +
-            `${entries.length} applied batch(es) landed since your read. Re-read (any read tool ` +
-            `returns the current graphVersion), reconcile with the staleDelta, retry.`,
+            `${entries.length} applied batch(es) landed since your read. ` +
+            (unknown === 0 && entries.length > 0
+              ? `If your batch touches none of changedUids, resend it unchanged with baseVersion = ${_graphVersion}; ` +
+                `otherwise re-read those elements and retry. A batch that relies on a value or an absence you read re-reads.`
+              : `Re-read (any read tool returns the current graphVersion), reconcile with the staleDelta, retry. ` +
+                (unknown > 0 ? `${unknown} of ${entries.length} batch(es) carry no list of touched elements.` : '')),
         },
       ],
       confidence: 0,

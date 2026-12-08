@@ -9623,7 +9623,7 @@
       "id": "FUNC-tool-context",
       "type": "FUNC",
       "name": "createToolContext",
-      "description": "Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848)",
+      "description": "Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope) (CR-GC-848). An einen angewandten Eintrag schreibt recordAudit touchedUids, die berührten Elemente aus dem Paar vorher und nachher des Gates; occReject liest sie als changedUids der OCC-Ablehnung (CR-GC-1072).",
       "status": "done",
       "realRef": {
         "file": "src/surface/tool-context.ts",
@@ -11314,6 +11314,15 @@
         "non-functional"
       ],
       "updated_at": "2026-06-18T00:00:00.000Z"
+    },
+    {
+      "id": "REQ-occ-delta-vollstaendig",
+      "type": "REQ",
+      "name": "OCC-Ablehnung nennt alle berührten Elemente",
+      "description": "Wenn graph_mutate einen Batch mit veralteter baseVersion ablehnt, nennt staleDelta.changedUids jedes Element, das die Batches seit baseVersion berührt haben, mit beiden Enden jeder angelegten, geänderten, gelöschten oder umgehängten Kante, und die Meldung sagt: ohne Überschneidung mit changedUids denselben Batch mit baseVersion = currentVersion erneut senden. Trägt ein Gate-Protokoll-Eintrag im Bereich die berührten Elemente nicht, sagt die Meldung „re-read“.",
+      "kinds": [
+        "functional"
+      ]
     },
     {
       "id": "REQ-one-gate-per-repo",
@@ -16002,6 +16011,19 @@
       ]
     },
     {
+      "id": "TEST-occ-delta",
+      "type": "TEST",
+      "name": "OCC-Ablehnung mit vollständigem Delta",
+      "description": "Löscht Batch 1 Knoten N samt Kante X–N, nennt die Ablehnung von Batch 2 auf X X in changedUids; merge-nodes nennt die Knoten an den umgehängten Kanten; die Meldung nennt currentVersion und den Fall ohne Überschneidung; erneutes Senden mit baseVersion = currentVersion wird angenommen; ein Eintrag ohne berührte Elemente ergibt „re-read“.",
+      "testRefs": [
+        {
+          "file": "tests/occ-delta.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
       "id": "TEST-opencode-plugin",
       "type": "TEST",
       "name": "OpenCode-Plugin-Test",
@@ -20486,6 +20508,31 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1072",
+      "target": "FUNC-graph-merge-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1072",
+      "target": "FUNC-graph-mutate-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1072",
+      "target": "FUNC-merge-nodes",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1072",
+      "target": "FUNC-tool-context",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1072",
+      "target": "REQ-occ-delta-vollstaendig",
+      "type": "relation"
     },
     {
       "source": "CR-GC-1075",
@@ -38349,6 +38396,11 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-tool-context",
+      "target": "REQ-occ-delta-vollstaendig",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-typbindung-verb",
       "target": "MOD-surface",
       "type": "allocate"
@@ -38826,6 +38878,11 @@
     {
       "source": "REQ-audit-trail",
       "target": "REQ-audit-trail-liefert-zuege",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-audit-trail",
+      "target": "REQ-occ-delta-vollstaendig",
       "type": "compose"
     },
     {
@@ -41549,6 +41606,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-occ-delta",
+      "target": "REQ-occ-delta-vollstaendig",
+      "type": "verify"
+    },
+    {
       "source": "TEST-opencode-plugin",
       "target": "REQ-repo-install",
       "type": "verify"
@@ -43726,5 +43788,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1848
+  "graphVersion": 2
 }

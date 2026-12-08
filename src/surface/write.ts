@@ -69,7 +69,10 @@ export function resolvedViolations(before: RuleViolation[], after: RuleViolation
  */
 const baseVersionField = GraphVersionSchema.optional().describe(
   'The graphVersion your last read returned. If the graph moved since, the write is REJECTED ' +
-    'with the delta — re-read, adapt, retry. Omitting it skips the check (warning only).',
+    'with the delta (changedUids = every element the batches since touched). If your batch touches none ' +
+    'of changedUids, resend it unchanged with baseVersion = currentVersion; otherwise re-read those ' +
+    'elements and retry. A batch that relies on a value or an absence you read re-reads. ' +
+    'Omitting baseVersion skips the check (warning only).',
 );
 
 export const GraphMutateInputSchema = z
@@ -336,11 +339,8 @@ export async function mutiereAmGate(
     // CR-GC-778: die Berichte zum Zug rechnet diese Schicht aus dem Paar, das das Gate herausgibt.
     // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
     // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
-    const result = mitBericht(
-      await harness.mutateWithStates(commands, { dryRun: input.dryRun, modus }),
-      harness.getMetricPolicy(),
-      { probe: input.dryRun },
-    );
+    const outcome = await harness.mutateWithStates(commands, { dryRun: input.dryRun, modus });
+    const result = mitBericht(outcome, harness.getMetricPolicy(), { probe: input.dryRun });
     if (input.dryRun) {
       // Der Gate-dryRun lässt den Applied-Zustand in-memory (CR-GC-234) —
       // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
@@ -367,6 +367,8 @@ export async function mutiereAmGate(
       respondsTo: afterAll ? resolvedViolations(respondsBaseline!, afterAll) : [],
       editSource: ctx.classifyEditSource(commands),
       skill,
+      // CR-GC-1072: was der Zug berührt hat, aus dem Paar des Gates — der Leser der OCC-Ablehnung rechnet nicht nach.
+      states: outcome.states,
     });
     const out = dropSilentAdvisories(input.violations === 'full' ? result : summarizeViolations(result));
     // CR-GC-729: der Vorschlag an den NUTZER faehrt mit — ein Satz, den ein Client-Plugin ins
@@ -440,10 +442,11 @@ export function bindWriteTools(ctx: ToolContext) {
           // A dry run records NOTHING (byte-identical log guarantee).
           onBatchResult: input.dryRun
             ? undefined
-            : async (result, commands) => {
+            : async (result, commands, states) => {
                 const after = harness.evaluateRules();
                 await recordAudit(input.consumerId, result, commands, {
                   respondsTo: result.success ? resolvedViolations(mergeBaseline!, after) : [],
+                  states,
                 });
                 mergeBaseline = after;
               },
