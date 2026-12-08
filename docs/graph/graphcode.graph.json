@@ -907,7 +907,8 @@
       "id": "CR-GC-1112",
       "type": "CR",
       "name": "graph_test_ingest schreibt touchedUids ins Gate-Protokoll",
-      "description": "docs/cr/open/CR-GC-1112-graph-test-ingest-schreibt-toucheduids-i.md"
+      "description": "docs/cr/done/CR-GC-1112-graph-test-ingest-schreibt-toucheduids-i.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-112",
@@ -43826,5 +43827,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 7
+  "graphVersion": 8
 }
