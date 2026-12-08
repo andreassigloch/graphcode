@@ -555,7 +555,8 @@
       "id": "CR-GC-1067",
       "type": "CR",
       "name": "52 Testdateien ohne TEST-Knoten tragen kein Ergebnis im Modell",
-      "description": "docs/cr/open/CR-GC-1067-52-testdateien-ohne-test-knoten-tragen-k.md"
+      "description": "docs/cr/done/CR-GC-1067-52-testdateien-ohne-test-knoten-tragen-k.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1068",
@@ -620,7 +621,8 @@
       "id": "CR-GC-1075",
       "type": "CR",
       "name": "Review Frischinstallation 0.42.1: se:generate auf leerem Repo, vier Befunde",
-      "description": "docs/cr/open/CR-GC-1075-review-frischinstallation-0-42-1-se-gene.md"
+      "description": "docs/cr/done/CR-GC-1075-review-frischinstallation-0-42-1-se-gene.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1076",
@@ -904,10 +906,38 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1111",
+      "type": "CR",
+      "name": "graphVersion springt in neuem Arbeitsordner auf 0",
+      "description": "docs/cr/done/CR-GC-1111-graphversion-springt-in-neuem-arbeitsord.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-1112",
       "type": "CR",
       "name": "graph_test_ingest schreibt touchedUids ins Gate-Protokoll",
       "description": "docs/cr/done/CR-GC-1112-graph-test-ingest-schreibt-toucheduids-i.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1113",
+      "type": "CR",
+      "name": "Sechs Ausnahmen als Abnahme binden, fuenf Bindungen am Rumpf pruefen",
+      "description": "docs/cr/done/CR-GC-1113-sechs-ausnahmen-als-abnahme-binden-fuenf.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1114",
+      "type": "CR",
+      "name": "Testuebersicht folgt der Zuordnung der RTM",
+      "description": "docs/cr/done/CR-GC-1114-testuebersicht-folgt-der-zuordnung-der-r.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1115",
+      "type": "CR",
+      "name": "REQ ohne Herkunft einhaengen",
+      "description": "docs/cr/done/CR-GC-1115-req-ohne-herkunft-einhaengen.md",
       "status": "done"
     },
     {
@@ -5012,13 +5042,15 @@
       "id": "CR-GC-920",
       "type": "CR",
       "name": "A-SPICE-Darstellung der Anforderungs- und Teststufen",
-      "description": "docs/cr/open/CR-GC-920-a-spice-darstellung-der-anforderungs-und.md"
+      "description": "docs/cr/done/CR-GC-920-a-spice-darstellung-der-anforderungs-und.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-921",
       "type": "CR",
       "name": "RTM: Ebene eindeutig aus der Herkunft, Erfueller als Spalte",
-      "description": "docs/cr/open/CR-GC-921-rtm-ebene-eindeutig-aus-der-herkunft-erf.md"
+      "description": "docs/cr/done/CR-GC-921-rtm-ebene-eindeutig-aus-der-herkunft-erf.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-922",
@@ -5409,19 +5441,22 @@
       "id": "CR-GC-976",
       "type": "CR",
       "name": "Skills: Umzug eines Altbestands — Aufnahme, Zugangsliste, Durchlauf vor dem Schnitt (se-conops, se-cdr, se-plan)",
-      "description": "docs/cr/open/CR-GC-976-skills-umzug-eines-altbestands-aufnahme-.md"
+      "description": "docs/cr/done/CR-GC-976-skills-umzug-eines-altbestands-aufnahme-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-977",
       "type": "CR",
       "name": "Skills: Rückfragen im Bau — Regel statt Einzelfall, Entscheidungen durchsuchen, Stoppen nach Rang (se-cdr, se-bau)",
-      "description": "docs/cr/open/CR-GC-977-skills-ru-ckfragen-im-bau-regel-statt-ei.md"
+      "description": "docs/cr/done/CR-GC-977-skills-ru-ckfragen-im-bau-regel-statt-ei.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-978",
       "type": "CR",
       "name": "se-plan: Meilenstein je Use Case, darin Blätter aufwärts (ändert CR-GC-892)",
-      "description": "docs/cr/open/CR-GC-978-se-plan-meilenstein-je-use-case-darin-bl.md"
+      "description": "docs/cr/done/CR-GC-978-se-plan-meilenstein-je-use-case-darin-bl.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-979",
@@ -8275,7 +8310,7 @@
       "id": "FUNC-auto-export",
       "type": "FUNC",
       "name": "registerAutoExport",
-      "description": "Haengt den Export an die Mutation: nach einer Aenderung folgt der Dateistand dem Store entprellt nach, damit das committete Artefakt nicht zurueckfaellt.",
+      "description": "Haengt den Export an die Mutation: nach einer Aenderung folgt der Dateistand dem Store entprellt nach, damit das committete Artefakt nicht zurueckfaellt. flush() beim Herunterfahren exportiert nur, wenn seit dem Start ein Batch angewandt wurde; ein Start ohne Modellzug aendert den Snapshot nicht. (CR-GC-1111)",
       "status": "done",
       "realRef": {
         "file": "src/projections/auto-export.ts",
@@ -9301,7 +9336,7 @@
       "id": "FUNC-se-bau",
       "type": "FUNC",
       "name": "Skill se-bau",
-      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Koordinator schreibt das Modell allein und schliesst nach dem Testlauf auf der Zielumgebung; der Umsetzer baut aus graph_context, nimmt nichts an und nennt jede Annahme.",
+      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Koordinator schreibt das Modell allein und schliesst nach dem Testlauf auf der Zielumgebung; der Umsetzer baut aus graph_context, stoppt bei einer Luecke zum Verhalten, baut bei einem Detail mit der engeren Annahme weiter und nennt jede Annahme.",
       "realRef": {
         "file": ".claude/commands/se-bau.md"
       }
@@ -9400,7 +9435,7 @@
       "id": "FUNC-se-plan",
       "type": "FUNC",
       "name": "Skill se-plan",
-      "description": "Prompt-realisierter Skill se-plan: ordnet den Bau entlang des Integrationsbaums und schneidet CRs aus graph_context-Slices. Fragt nichts, schreibt keine REQ und keinen TEST und startet keinen Bau; bei einer Lücke stoppt er mit Verweis auf se-cdr, se-conops, se:author-req oder se-bau.",
+      "description": "Prompt-realisierter Skill se-plan: schneidet einen Meilenstein je Use Case, ordnet darin den Bau entlang des Integrationsbaums von den Blaettern aufwaerts und schneidet CRs aus graph_context-Slices. Fragt nichts, schreibt keine REQ und keinen TEST und startet keinen Bau; bei einer Luecke stoppt er mit Verweis auf se-cdr, se-conops, se:author-req oder se-bau.",
       "realRef": {
         "file": ".claude/commands/se-plan.md"
       }
@@ -9472,7 +9507,7 @@
       "id": "FUNC-seed-from-json",
       "type": "FUNC",
       "name": "seedFromJsonFile(target, relPath)",
-      "description": "Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530)",
+      "description": "Erstbefuellung des Stores aus dem committeten Snapshot ueber den Import-Port — eine Operation, kein Edit, deshalb ohne Gate. Prueft jede Kante mit derselben Routine wie R-18 und haelt Kanten ohne Muster zurueck, statt den Boot abbrechen zu lassen; das Ergebnis nennt sie (rejectedTraces), der Host warnt beim Boot. (CR-GC-467, CR-GC-530) Liest auch den Trailer graphVersion desselben Snapshots (readSnapshotVersion, 0 ohne Datei oder Trailer), den Startwert der Versionszaehlung. (CR-GC-1111)",
       "realRef": {
         "file": "src/kernel/harness-import.ts",
         "symbol": "seedFromJsonFile",
@@ -9631,7 +9666,7 @@
       "id": "FUNC-tool-context",
       "type": "FUNC",
       "name": "createToolContext",
-      "description": "Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope) (CR-GC-848). An einen angewandten Eintrag schreibt recordAudit touchedUids, die berührten Elemente aus dem Paar vorher und nachher des Gates; occReject liest sie als changedUids der OCC-Ablehnung (CR-GC-1072).",
+      "description": "Stellt jedem Werkzeugaufruf seinen Kontext bereit: Aufrufer, Repo-Wurzel und die Weiterleitung an den Besitzerprozess. recordAudit schreibt in jeden Eintrag eines graph_mutate, auch in die Vorschau, den Code-Stand codeState mit head (Git-Commit) und dirty (offene Aenderungen unter callScope). (CR-GC-848) Die Versionszaehlung startet bei max(latestVersion des Protokolls, Trailer graphVersion des Snapshots), damit die Version ueber Arbeitsordner hinweg nicht zurueckspringt; die Vorlage des Proxys liest nichts. (CR-GC-1111)",
       "status": "done",
       "realRef": {
         "file": "src/surface/tool-context.ts",
@@ -9846,6 +9881,15 @@
       "status": "draft"
     },
     {
+      "id": "REQ-abgenommene-befunde-getrennt",
+      "type": "REQ",
+      "name": "Abgenommene Befunde getrennt gezaehlt",
+      "description": "rules_get_violations markiert jeden abgenommenen Befund (accepted true) und zaehlt offene und abgenommene Befunde getrennt. (CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-abstraction",
       "type": "REQ",
       "name": "Abstraktion: Blackboxen vom SYS bis zur Funktion",
@@ -9924,6 +9968,15 @@
       ]
     },
     {
+      "id": "REQ-aspice-zuordnung",
+      "type": "REQ",
+      "name": "A-SPICE-Zuordnung an einer Stelle",
+      "description": "Eine Tabelle im Code ordnet je Anforderungsebene nach Automotive SPICE (SYS.1, SYS.2, SWE.1, HWE.1) den Traeger im Modell und die gepaarte Teststufe zu; RTM und Testuebersicht lesen jede Prozessbezeichnung nur aus dieser Tabelle. (CR-GC-920)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-audit-eintrag-code-stand",
       "type": "REQ",
       "name": "Audit-Eintrag trägt den Code-Stand",
@@ -9949,6 +10002,15 @@
       "type": "REQ",
       "name": "audit_trail liefert Zuege",
       "description": "Wenn audit_trail aufgerufen wird, liefert es die Zuege mit Urteil, Urheber, Zeit und Version in zeitlicher Reihenfolge; mit limit die letzten N.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-aufrufkanten-liefern",
+      "type": "REQ",
+      "name": "Aufrufkanten fuer RC-12 und RC-13",
+      "description": "Die Konformanzpruefung liefert RC-12 und RC-13 je Aufruf zwischen verankerten Funktionen genau eine Kante, keine Kante fuer einen Versand ueber mehrere Implementierungen, und rechnet die Kanten nach einer Codeaenderung neu. (CR-GC-846, CR-GC-1067)",
       "kinds": [
         "functional"
       ]
@@ -10031,8 +10093,8 @@
     {
       "id": "REQ-bau-nimmt-nichts-an",
       "type": "REQ",
-      "name": "Bau nimmt nichts an",
-      "description": "se-bau trennt Koordinator und Umsetzer: Der Umsetzer stoppt bei fehlendem Wert, Feld, Rolle oder Quelle, nimmt Felder nur aus dem Vertragspaket und nennt jede Annahme im Abschlussbericht; nur der Koordinator schreibt das Modell und schliesst erst nach dem Testlauf auf der Zielumgebung. (CR-GC-924)",
+      "name": "Bau stoppt nach Rang",
+      "description": "se-bau trennt Koordinator und Umsetzer. Der Umsetzer entscheidet eine Luecke (fehlender Wert, Feld, Rolle oder Quelle) nach dem Rang aus se-cdr: bei einer Frage zum Verhalten (behaviour) stoppt er und meldet sie, bei einem Detail (detail) baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. Felder nimmt er nur aus dem Vertragspaket. Nur der Koordinator schreibt das Modell; vor jeder Rueckfrage an den Auftraggeber durchsucht er die Abschnitte Entscheidungen der CRs des Repos, und er schliesst erst nach dem Testlauf auf der Zielumgebung. (CR-GC-924, CR-GC-977)",
       "kinds": [
         "functional"
       ]
@@ -10115,7 +10177,7 @@
       "id": "REQ-cdr-fragen-vor-dem-bau",
       "type": "REQ",
       "name": "Review listet jede Frage vor dem Bau",
-      "description": "se-cdr stoppt bei einem Befund bis Stufe 8 an den geprueften Blattfunktionen, laesst danach je Blattfunktion einen Agenten ohne Vorwissen jede Frage vor dem Bau in fuenf Arten listen und schreibt selbst nichts ins Modell; eine leere Liste heisst baureif. (CR-GC-922)",
+      "description": "se-cdr stoppt bei einem Befund bis Stufe 8 an den geprueften Blattfunktionen, laesst danach je Blattfunktion einen Agenten ohne Vorwissen jede Frage vor dem Bau in fuenf Arten listen und schreibt selbst nichts ins Modell; eine leere Liste heisst baureif. Es buendelt die Fragen nach Art und erfragt bei zwei Fragen derselben Art die Regel statt des Einzelfalls. Vor dem Schnitt laeuft je Use Case ein Durchlauf mit echten Daten auf der Zielumgebung. (CR-GC-922, CR-GC-976, CR-GC-977)",
       "kinds": [
         "functional"
       ]
@@ -10198,6 +10260,15 @@
       ]
     },
     {
+      "id": "REQ-commit-check-vertragshash",
+      "type": "REQ",
+      "name": "Commit-Pruefung schuetzt den Vertragshash",
+      "description": "Die Commit-Pruefung weist einen Commit ab, der die Zeile INHALT_HASH einer Vertragsdatei aendert, ohne dass die Nachricht eine CR-Kennung des Repos nennt; jede andere Aenderung der Datei braucht keinen CR. (CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-completeness-actor-bounded",
       "type": "REQ",
       "name": "FCHAIN actor-bounded (Trigger + Consumer)",
@@ -10232,7 +10303,7 @@
       "id": "REQ-conops-zugangsliste",
       "type": "REQ",
       "name": "se-conops leitet Zugangsliste ab",
-      "description": "Wenn se-conops laeuft, leitet es aus dem Modell die Zugangsliste ab: Zugang, wer ihn anlegt, Ablageort, Pruefaufruf.",
+      "description": "Wenn se-conops laeuft, leitet es aus dem Modell die Zugangsliste ab: Zugang, wer ihn anlegt, Ablageort, Pruefaufruf. Bei einem Umzug ist der Altbestand Eingabe: die Liste nimmt jeden Schluessel und Benutzer des Altbestands auf (.env, Skripte), und je Use Case steht fest, wie er heute laeuft (Skript, Schluessel, Takt, Format). (CR-GC-895, CR-GC-976)",
       "kinds": [
         "functional"
       ]
@@ -10283,6 +10354,15 @@
       ]
     },
     {
+      "id": "REQ-cr-status-ein-ort",
+      "type": "REQ",
+      "name": "Der Status eines CR steht an einem Ort",
+      "description": "Das Repo traegt den Status eines CR nur im Ordner docs/cr/open oder docs/cr/done und als Spiegel am CR-Knoten; weder die CLAUDE.md noch der Kopf einer CR-Datei in done sagt etwas anderes. (CR-GC-929, CR-GC-930, CR-GC-1113)",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
       "id": "REQ-dashboard-ontology-sync",
       "type": "REQ",
       "name": "Dashboard/Readiness nutzt SE-Ontologie + V3_RULES",
@@ -10302,6 +10382,15 @@
       "created_at": "2026-06-19T00:00:00.000Z",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-dateiliste-je-zug",
+      "type": "REQ",
+      "name": "Dateiliste je Modellzug",
+      "description": "Mit jedem angenommenen Modellzug liefert das System die Liste der zu aendernden Dateien, abgeleitet aus den gebundenen Knoten des Deltas; ohne jede Bindung entsteht keine Liste, und das ist keine Luecke. (CR-GC-490, CR-GC-584, CR-GC-1067)",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -10384,6 +10473,15 @@
       "description": "Die Pruefung der Adapter muss jeden Fluss zu einem Akteur melden, der nicht in genau einem Kind-Modul endet, jedes Kind-Modul, das nicht genau einen Akteur bedient, und jeden Akteur ohne Adapter. Erfuellt ist sie genau dann, wenn alle drei Listen leer sind. (CR-GC-913)",
       "kinds": [
         "functional"
+      ]
+    },
+    {
+      "id": "REQ-ein-leser-je-eingang",
+      "type": "REQ",
+      "name": "Ein Leser je Eingang",
+      "description": "Jede Sprache und jeder Vertrag, die das Repo betreten (zum Beispiel Format-E), hat nur die benannten Leser; ein weiterer Aufrufer in src oder tests ist eine zweite Auslegung und faellt im Test durch. Die Liste darf schrumpfen, nicht wachsen. (CR-GC-634, CR-GC-1067)",
+      "kinds": [
+        "non-functional"
       ]
     },
     {
@@ -10517,6 +10615,15 @@
       ]
     },
     {
+      "id": "REQ-fmea-liest-modustabelle",
+      "type": "REQ",
+      "name": "se-fmea liest die Modustabelle",
+      "description": "Der Skill se-fmea liest die Tabelle Modus mal Ereignis aus graph_get_node (modeMachine), nennt jede offene Zelle (MA-01) und jeden unsicheren Uebergang (MA-04) als Fehlerart und rechnet nicht selbst nach. (CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-fmea-reads-places",
       "type": "REQ",
       "name": "FMEA liest die Orte der Kette",
@@ -10625,6 +10732,15 @@
       ]
     },
     {
+      "id": "REQ-generation-task-mode",
+      "type": "REQ",
+      "name": "Generierung im Task-Modus",
+      "description": "Bei graph_generate mit task nennt das System den Eintrittspunkt der Analyse als Fokus und meldet done, sobald dieser schweigt oder abgenommen ist; der Prompt nennt den Skill des Tasks, und die Sitzung bleibt im Task bis zum Aufruf ohne task. (CR-GC-1113)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-graceful-degradation",
       "type": "REQ",
       "name": "Betrieb ohne LLM (Degraded-Modus)",
@@ -10703,6 +10819,24 @@
       "name": "graph_tests liefert den korrekten selektiven Testset für einen Code-Change",
       "description": "Zu einem Changeset liefert graph_tests den vitest-Aufruf ueber die Testdateien aller betroffenen TEST-Knoten und ueber keine unbeteiligte.",
       "status": "done",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-graph-version-monoton",
+      "type": "REQ",
+      "name": "graphVersion monoton ueber Arbeitsordner",
+      "description": "Die graphVersion ist ueber Arbeitsordner hinweg monoton, und ein Start ohne Modellzug aendert den Snapshot nicht. (CR-GC-1111)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-graph-version-start-ab-trailer",
+      "type": "REQ",
+      "name": "Version startet beim Trailer",
+      "description": "Wenn der Werkzeug-Kontext entsteht, beginnt die graphVersion bei max(latestVersion des Protokolls, Trailer graphVersion des Snapshots); ein leeres Protokoll in einem neuen Arbeitsordner setzt sie nicht unter den Trailer, und der erste Zug zaehlt ab dem Trailer weiter. (CR-GC-1111)",
       "kinds": [
         "functional"
       ]
@@ -10935,6 +11069,15 @@
       ]
     },
     {
+      "id": "REQ-importe-nur-abwaerts",
+      "type": "REQ",
+      "name": "Importe zeigen nur abwaerts",
+      "description": "Kein Import zeigt in der Schichtfolge kernel, loop, projections, surface, index nach oben, ausser den gelisteten Altlasten; die Liste der Altlasten darf nur schrumpfen, ein getilgter Eintrag verlaesst sie. (CR-GC-467, CR-GC-1067)",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
       "id": "REQ-ingest-beruehrte-elemente",
       "type": "REQ",
       "name": "Ingest-Eintrag nennt berührte Elemente",
@@ -11043,6 +11186,24 @@
       ]
     },
     {
+      "id": "REQ-kanal-rang-an-einer-stelle",
+      "type": "REQ",
+      "name": "Rang der Steuerungskanaele an einer Stelle",
+      "description": "Das System fuehrt jeden Steuerungskanal mit Rang und Zeitpunkt; die Rangfolge (das Gate schlaegt alles, ein Vorschlag nichts) steht an genau einer Stelle, und generationStep liest sie von dort. (CR-GC-575, CR-GC-591, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-kinds-als-liste",
+      "type": "REQ",
+      "name": "kinds wird als Liste gespeichert",
+      "description": "Das System speichert das Attribut kinds eines Elements immer als Liste, auch wenn der Schreibende eine Zeichenkette oder kommagetrennte Werte sendet; das gilt fuer add-node und update-node. (CR-GC-551, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-kritikalitaet-je-func",
       "type": "REQ",
       "name": "Kritikalität je FUNC",
@@ -11091,12 +11252,30 @@
       ]
     },
     {
+      "id": "REQ-live-feed-gleich-export",
+      "type": "REQ",
+      "name": "Live-Feed ergibt den Stand des Exports",
+      "description": "Der Live-Feed liefert einem Abonnenten zuerst den ganzen Stand und danach je angewandtem Batch dessen Wirkung als Format-E; eingespielt ergibt das denselben Stand wie der Export, auch bei Kaskaden und Merges. (CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-llm-modell-aus-konfiguration",
       "type": "REQ",
       "name": "LLM-Modell nur aus der Konfiguration",
       "description": "Der Skill se:import-doc darf keinen Modellnamen nennen, auch nicht als Default. Stufe 2 muss das Modell genau aus LLM_MODEL an den LLM-Client geben und ohne LLM_MODEL abbrechen, bevor sie den Store oeffnet, mit der Meldung, was zu setzen ist. (CR-GC-859)",
       "kinds": [
         "functional"
+      ]
+    },
+    {
+      "id": "REQ-lockfile-gleich-package",
+      "type": "REQ",
+      "name": "Lock und package.json driften nicht",
+      "description": "Das Repo haelt package-lock.json und package.json so gleich, dass npm ci auf einem frischen Checkout besteht: der Spiegel der Abhaengigkeiten im Lock ist zeichengleich mit package.json, und jede deklarierte Abhaengigkeit ist aufgeloest. (CR-GC-399, CR-GC-1113)",
+      "kinds": [
+        "non-functional"
       ]
     },
     {
@@ -11389,10 +11568,19 @@
       ]
     },
     {
+      "id": "REQ-plan-meilenstein-je-use-case",
+      "type": "REQ",
+      "name": "Meilenstein je Use Case",
+      "description": "se-plan schneidet einen Meilenstein je Use Case; darin gilt die Reihenfolge von den Blaettern aufwaerts, und der Systemtest des Use Case schliesst ihn. Stufe 0 (Umgebung, Zugaenge) und die Umschaltung bleiben eigene Meilensteine. (CR-GC-978, aendert CR-GC-892)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-plan-stufe-null",
       "type": "REQ",
       "name": "se-plan macht Stufe 0",
-      "description": "se-plan macht jede Zeile der Zugangsliste mit Mensch zur Pflicht-Stufe 0 mit Pruefskript; Stufe 1 beginnt erst, wenn das Skript ganz gruen ist.",
+      "description": "se-plan macht jede Zeile der Zugangsliste mit Mensch zur Pflicht-Stufe 0 mit Pruefskript; Stufe 1 beginnt erst, wenn das Skript ganz gruen ist. se-plan liest die Zugangsliste bei jedem Schnitt neu. (CR-GC-895, CR-GC-976)",
       "kinds": [
         "functional"
       ]
@@ -12137,6 +12325,15 @@
       ]
     },
     {
+      "id": "REQ-rtm-ebene-aus-compose",
+      "type": "REQ",
+      "name": "RTM-Ebene nur aus der Herkunft",
+      "description": "Die RTM zeigt jede REQ in genau einem Abschnitt; die Ebene kommt nur aus compose, die Spalte erfuellt von nennt den Erfueller, die Kopftabelle zaehlt je Ebene REQ, mit TEST und bestanden, und REQ ohne Herkunft stehen im eigenen Abschnitt mit Zahl. (CR-GC-921)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-rule-calibration",
       "type": "REQ",
       "name": "Regel-Kalibrierung aus der Aufzeichnung",
@@ -12229,6 +12426,15 @@
       "type": "REQ",
       "name": "Hilfe aus graph_help",
       "description": "Wenn der Skill se:help aufgerufen wird, gibt er eine Anleitung zurück, die ein Dashboard-Element mit graph_help und token erklärt und die Frage nach dem nächsten Schritt mit rules_get_violations und detail grouped beantwortet.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "REQ",
+      "name": "se-plan haelt Dateigrenze und R-21",
+      "description": "Der Skill se-plan nennt hoechstens 10 Dateien je CR an jeder Stelle und keine andere Grenze, und er nimmt keinen Befund einer nicht abnehmbaren Regel (R-21) ab, sondern nennt Modellzug oder Code als Weg. (CR-GC-1067)",
       "kinds": [
         "functional"
       ]
@@ -12427,6 +12633,15 @@
       ]
     },
     {
+      "id": "REQ-skill-automaten-abfragen",
+      "type": "REQ",
+      "name": "Skills fragen Automaten ab",
+      "description": "Der Skill se-conops fragt Zustandsautomaten ueber einen Fragenkatalog ab, und se:author-req schreibt je Automat eine REQ mit TEST, ein Fall je Tabellenzeile. (CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-skill-import-code-nennt-verb",
       "type": "REQ",
       "name": "Skill se:import-code nennt Verb und Export",
@@ -12531,6 +12746,15 @@
       ]
     },
     {
+      "id": "REQ-start-ohne-zug-snapshot-unveraendert",
+      "type": "REQ",
+      "name": "Start ohne Zug laesst Snapshot stehen",
+      "description": "Wenn der Host ohne angewandten Batch herunterfaehrt, bleibt der Snapshot byteweise unveraendert; nach einem Zug exportiert flush() wie bisher. (CR-GC-1111)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-status-sammeln",
       "type": "REQ",
       "name": "Betriebsstand sammeln",
@@ -12544,6 +12768,15 @@
       "type": "REQ",
       "name": "Stdio führt den Aufruf im Repo aus",
       "description": "Wenn ein MCP-Client über stdio ein Werkzeug aufruft, führt serveStdio das Werkzeug auf dem Store des Repos aus, in dem der Host läuft, und schickt das Ergebnis als Antwort zurück.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-steer-local-optimum",
+      "type": "REQ",
+      "name": "Lokales Optimum beendet die Steuerung",
+      "description": "Das System meldet done mit Vermerk, wenn die Steuersumme ueber 3 Steuerzuege im Kreis laeuft oder um weniger als 5 Prozent sinkt, und nennt dann keine Steuerregel mehr als Fokus; Zuege bei einem Fokus ohne Steuerregel zaehlen nicht mit. (CR-GC-608, CR-GC-1113)",
       "kinds": [
         "functional"
       ]
@@ -12661,6 +12894,24 @@
       ]
     },
     {
+      "id": "REQ-suggest-reproduzierbar",
+      "type": "REQ",
+      "name": "graph_suggest ist reproduzierbar",
+      "description": "graph_suggest liefert fuer einen festgehaltenen Graphen dieselben Vorschlaege in derselben Reihenfolge mit demselben Steuerwert, und das Urteil je Vorschlag gleicht dem Probelauf-Urteil von graph_mutate fuer denselben Zug. (CR-GC-1044, CR-GC-1045, CR-GC-1113)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-suggest-vorschlag-gate-fest",
+      "type": "REQ",
+      "name": "Vorschlag geht als ein Batch durchs Gate",
+      "description": "graph_suggest liefert einen Vorschlag (neuer Knoten mit Kante, Konsolidierung, Umhaengen) nur so, dass er als genau ein Batch durchs Gate geht und das Gate ihn annimmt. (CR-GC-435, CR-GC-444, CR-GC-684, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-target-shifts-ranking",
       "type": "REQ",
       "name": "Die Zielrichtung verschiebt das Suggestion-Ranking",
@@ -12736,6 +12987,24 @@
       ]
     },
     {
+      "id": "REQ-testdateien-liefern",
+      "type": "REQ",
+      "name": "Testdateien fuer RC-14 liefern",
+      "description": "Die Konformanzpruefung liefert RC-14 jede Testdatei (Name .test. oder .spec. unter tests und unter den Quellwurzeln) und die Ausnahmeliste tests/testdateien-ausnahmen.json; eine ungueltige Ausnahmeliste bricht die Pruefung mit Pfad und Grund ab. (CR-SM-468, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-testlauf-schreibt-nicht-ins-repo",
+      "type": "REQ",
+      "name": "Ein Testlauf schreibt nicht in das startende Repo",
+      "description": "Ein Testlauf beschreibt weder Index noch Objektspeicher des Repos, aus dem er gestartet wurde, auch wenn der pre-commit-Hook GIT_DIR und GIT_INDEX_FILE gesetzt hat. (CR-GC-626, CR-GC-1113)",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
       "id": "REQ-testref-kopf-bindung",
       "type": "REQ",
       "name": "Testlauf bindet die Testdatei ueber den Kopf",
@@ -12777,6 +13046,15 @@
       "type": "REQ",
       "name": "Testspur passt zum Diff",
       "description": "Wenn eine Aenderung geprueft wird, faehrt graphcode die Testspur, die zum Diff passt: die feste Modellmenge fuer reine Modell-Aenderungen, die abgeleitete Auswahl fuer Code-Aenderungen, sonst die volle Suite.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-testuebersicht-folgt-rtm",
+      "type": "REQ",
+      "name": "Testuebersicht folgt der RTM",
+      "description": "Die Testuebersicht ordnet den Test einer REQ nach derselben Anforderungsebene wie die RTM ein: REQ direkt unter SYS als VAL.1, REQ unter einem UC als SYS.5, REQ unter einer REQ als SWE.6 oder HWE.4; die Zuordnung steht nur in der Tabelle in aspice.ts. (CR-GC-1114)",
       "kinds": [
         "functional"
       ]
@@ -12828,6 +13106,15 @@
       ]
     },
     {
+      "id": "REQ-trajectory-ausloeser-gestempelt",
+      "type": "REQ",
+      "name": "Trajektorie traegt den Ausloeser",
+      "description": "Das System stempelt jeden Eintrag der Trajektorie mit dem Ausloeser der Mutation oder mit einem ausdruecklich leeren Feld, nie mit einem geratenen Wert. (CR-GC-434, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-trajectory-emit",
       "type": "REQ",
       "name": "Trajectory/Outcome-Emission",
@@ -12852,6 +13139,15 @@
       "type": "REQ",
       "name": "Regeln der Typbindung",
       "description": "Der Erzeuger der Typbindung leitet die Signatur einer FUNC nur aus den sync-FLOW ab, deren Partner sie aufruft (Code vor Kette); eine FUNC der Altlast bekommt ts-expect-error, sodass der Typpruefer eine behobene FUNC meldet. (CR-GC-1027)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-uid-schreibweise-in-startanweisungen",
+      "type": "REQ",
+      "name": "Startanweisungen nennen die uid-Schreibweise",
+      "description": "Die Startanweisungen, die init schreibt, nennen die uid-Schreibweise TYPE-slug und toElementUid, und das Format-E-Beispiel folgt ihr. (CR-GC-1077)",
       "kinds": [
         "functional"
       ]
@@ -13010,6 +13306,24 @@
       "type": "REQ",
       "name": "Vorbereitung liest Kennzahlen und schlaegt vor",
       "description": "Der Skill se-vorbereitung MUSS Bewertbarkeit, Traeger je Risiko und Betrachtungsumfang aus graph_metrics und die Befunde der Verdrahtung aus dem Regelsatz lesen und DARF keine Kennzahl selbst rechnen. Eine nicht bewertbare Kette beendet den Lauf nach dem ersten Schritt. Jeden Zug schlaegt er vor; ohne Wahl des Autors schreibt er nichts.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-vorspann-ein-ort-je-frage",
+      "type": "REQ",
+      "name": "Jede Frage hat einen Ort",
+      "description": "Die Startanweisungen tragen nur Hausregeln, nicht den Werkzeugkatalog, und eine Werkzeugbeschreibung sagt, wann das Werkzeug dient; dieselbe Aussage steht nie an zwei Orten. (CR-GC-612, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-werkzeugbeschreibung-echte-parameter",
+      "type": "REQ",
+      "name": "Werkzeugbeschreibung nennt nur echte Parameter",
+      "description": "Die Beschreibung jedes MCP-Werkzeugs nennt nur Parameter, die sein Eingabeschema enthaelt; eine Abweichung nennt Werkzeug und Parameter. (CR-GC-623, CR-GC-1067)",
       "kinds": [
         "functional"
       ]
@@ -14431,7 +14745,29 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/suggest.ranks-the-delivered-edit.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-apply-commands-kinds",
+      "type": "TEST",
+      "name": "kinds wird beim Schreiben eine Liste",
+      "description": "Bestanden, wenn applyCommands kinds als Liste speichert, ob als Zeichenkette, kommagetrennt oder Liste gesendet, bei add-node und update-node. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/apply-commands.kinds.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -14447,6 +14783,19 @@
           "level": "integration",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-aspice-zuordnung",
+      "type": "TEST",
+      "name": "A-SPICE-Zuordnung Test",
+      "description": "Prueft, dass ausserhalb der Zuordnungstabelle keine Datei in src eine A-SPICE-Prozessbezeichnung traegt und RTM und Testuebersicht ihre Bezeichnungen aus der Tabelle lesen.",
+      "testRefs": [
+        {
+          "file": "tests/aspice-zuordnung.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -14548,7 +14897,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/auto-export.shutdown-flush.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -14625,6 +14981,21 @@
       "concept": true
     },
     {
+      "id": "TEST-call-edges",
+      "type": "TEST",
+      "name": "Aufrufkanten fuer RC-12 und RC-13",
+      "description": "Bestanden, wenn der Lieferant je Aufruf eine Kante erzeugt, fuer Versand ohne Beleg keine, und RC-12 und RC-13 an diesen Kanten urteilen. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/call-edges.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-capture",
       "type": "TEST",
       "name": "Interaktive-Erfassung-Test",
@@ -14636,6 +15007,21 @@
       "level": "integration",
       "tool": "vitest",
       "constraint": "suggest-tier"
+    },
+    {
+      "id": "TEST-claude-md-cr-knoten",
+      "type": "TEST",
+      "name": "CLAUDE.md nennt den Status-Spiegel am CR-Knoten",
+      "description": "Bestanden, wenn die CLAUDE.md sagt, der CR-Knoten trage den Status, den aise cr close aus dem Ordner spiegelt, und nirgends sagt, der Knoten trage keinen Status. (CR-GC-929, CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/claude-md-cr-knoten.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
     },
     {
       "id": "TEST-claude-md-toolsearch",
@@ -14666,6 +15052,21 @@
       ]
     },
     {
+      "id": "TEST-cli-pipe-ausgabe",
+      "type": "TEST",
+      "name": "Grosse Ausgabe kommt durch die Pipe",
+      "description": "Bestanden, wenn import-sysml ueber dist/cli.js mit Pipe und mit Datei als stderr dieselbe vollstaendige und gueltige JSON-Ausgabe liefert. (CR-GC-1101, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/cli-pipe-ausgabe.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-cli-scaffold",
       "type": "TEST",
       "name": "CLI-Scaffold-Test",
@@ -14679,12 +15080,23 @@
         {
           "file": "tests/cli.scaffold.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         },
         {
           "file": "tests/knowledge-binding.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/gitignore.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -14701,14 +15113,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T17:55:45.000Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T17:55:45.000Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/conformance.wrapped-symbols.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -14736,9 +15155,7 @@
         {
           "file": "tests/codec.validation.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -14754,6 +15171,36 @@
           "level": "integration",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-commit-check-vertrag",
+      "type": "TEST",
+      "name": "Commit-Pruefung schuetzt die Vertragsdatei",
+      "description": "Bestanden, wenn im Wegwerf-Repo mit echtem Hook eine geaenderte INHALT_HASH-Zeile nur mit CR-Kennung in der Nachricht angenommen wird und jede andere Aenderung ohne. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/commit-pruefung-vertrag.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-compact-serialization",
+      "type": "TEST",
+      "name": "Werkzeug-Ergebnisse reisen kompakt",
+      "description": "Bestanden, wenn ein Werkzeug-Ergebnis ohne Einrueckung und Zeilenumbruch serialisiert wird, JSON.parse den Inhalt unveraendert liefert, die Antwort an einer readiness-artigen Probe um mehr als 25 Prozent kuerzer ist als mit Einrueckung und der Graph-Export eingerueckt und zeilenweise vergleichbar bleibt. (CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/mcp.compact-serialization.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
         }
       ]
     },
@@ -14814,6 +15261,21 @@
       ]
     },
     {
+      "id": "TEST-cr-done-kein-open-kopf",
+      "type": "TEST",
+      "name": "Kein CR in done nennt sich Open",
+      "description": "Bestanden, wenn keine Datei in docs/cr/done in den ersten 10 Zeilen einen Status Open traegt. (CR-GC-930, CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/cr-done-kein-open-kopf.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-create-harness-smoke",
       "type": "TEST",
       "name": "Produktionsverdrahtung der Fabrik",
@@ -14822,9 +15284,7 @@
         {
           "file": "tests/smoke.create-harness.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -14973,6 +15433,21 @@
       ]
     },
     {
+      "id": "TEST-engpass",
+      "type": "TEST",
+      "name": "Ein Leser je Engpass",
+      "description": "Bestanden, wenn jeder benannte Engpass in src und tests nur seine erlaubten Aufrufer hat; ein neuer Aufrufer faellt durch. (CR-GC-634, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/engpass-ein-leser.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-export-graph-guard",
       "type": "TEST",
       "name": "Kanonizitaets-Wache des Exports",
@@ -14981,9 +15456,7 @@
         {
           "file": "tests/export-graph-guard.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -15011,9 +15484,22 @@
         {
           "file": "tests/flow-contracts.test.ts",
           "tool": "vitest",
-          "level": "integration",
+          "level": "integration"
+        }
+      ]
+    },
+    {
+      "id": "TEST-flow-vertraege",
+      "type": "TEST",
+      "name": "Vertraege an Viewer und Sitzungsende",
+      "description": "Bestanden, wenn ensureViewer und serveStdio einen leeren Repo-Pfad abweisen, end ein fremdes Ereignis abweist, installTriggers nur die Signale der Aufzaehlung bindet und stop mit Argument wirft. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/flow-vertraege.test.ts",
+          "tool": "vitest",
+          "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -15033,6 +15519,21 @@
       ]
     },
     {
+      "id": "TEST-focus-memory-abbruchregel",
+      "type": "TEST",
+      "name": "Abbruchregel stellt wiederholte Fund-Sets zurueck",
+      "description": "Bestanden, wenn ein Fund-Set nach einem wirkungslosen Zug im Fokus bleibt und nach dem zweiten zurueckgestellt wird, Eintrittspunkte nie zurueckgestellt werden, zwei Aufrufe ohne Zug denselben Schritt liefern und peek weder zaehlt noch zurueckstellt. Die Datei prueft dazu den Zustand stalled, den REQ-done-iff-no-focus nicht vorsieht (offene Frage an den Autor, CR-GC-1113).",
+      "testRefs": [
+        {
+          "file": "tests/stagnation.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-formate-binding",
       "type": "TEST",
       "name": "Bindung ueber Format-E kommt an",
@@ -15041,9 +15542,7 @@
         {
           "file": "tests/mutate.formate-binding.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15120,7 +15619,44 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/focus-set.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-generation-task-mode",
+      "type": "TEST",
+      "name": "Task-Modus der Generierung",
+      "description": "Bestanden, wenn ein Task done meldet, sobald sein Eintrittspunkt schweigt oder abgenommen ist, sonst der Eintrittspunkt im Fokus steht und der Prompt den Skill des Tasks nennt, und die Sitzung auf echtem Kuzu im Task bleibt. (CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/generate.task.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-git-env-isolation",
+      "type": "TEST",
+      "name": "Testlauf erbt die git-Umgebung des Hooks nicht",
+      "description": "Bestanden, wenn im Testprozess weder GIT_DIR noch GIT_INDEX_FILE gesetzt sind, git im Wegwerf-Repo dessen Index und HEAD verwendet und die Bereinigung nur die git-Variablen entfernt. (CR-GC-626, CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/git-env-isolation.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
         }
       ]
     },
@@ -15133,9 +15669,7 @@
         {
           "file": "tests/mcp.authoring-guide.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15163,9 +15697,7 @@
         {
           "file": "tests/graph-integrity.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15245,6 +15777,20 @@
           "level": "integration",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-graph-version-start-from-snapshot",
+      "type": "TEST",
+      "name": "graphVersion startet beim Snapshot",
+      "description": "Abnahme der Datei tests/graph-version.start-from-snapshot.test.ts mit Disk-Kuzu und echtem Gate: ein aus dem Snapshot befuellter Store beginnt nicht unter dem Trailer, ein Start ohne Zug aendert den Snapshot auch beim Herunterfahren nicht, der erste Zug ergibt Trailer + 1. (CR-GC-1111)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/graph-version.start-from-snapshot.test.ts",
+          "tool": "vitest",
+          "level": "integration"
         }
       ]
     },
@@ -15479,9 +16025,7 @@
         {
           "file": "tests/harness.import-rejected-traces.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15494,9 +16038,7 @@
         {
           "file": "tests/harness.import-sys-anchor.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15511,6 +16053,21 @@
           "file": "tests/import-sysml.test.ts",
           "tool": "vitest",
           "level": "integration"
+        }
+      ]
+    },
+    {
+      "id": "TEST-importe-nur-abwaerts",
+      "type": "TEST",
+      "name": "Importe zeigen nie nach oben",
+      "description": "Bestanden, wenn kein Import gegen die Schichtfolge zeigt ausser den gelisteten Altlasten, und wenn ein getilgter Eintrag der Liste den Test rot macht. (CR-GC-467, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/import-boundaries.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -15606,6 +16163,28 @@
       "constraint": "direct FLOW mutation rejected"
     },
     {
+      "id": "TEST-kanal-rang",
+      "type": "TEST",
+      "name": "Rang der Steuerungskanaele",
+      "description": "Bestanden, wenn jeder Kanal im Snapshot Rang, Zeitpunkt und Treiber traegt und generate.ts die Rangfolge aus channel-rank.ts bezieht. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/channel-model.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/channel-rank.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-kongruenz",
       "type": "TEST",
       "name": "Code-Urteil",
@@ -15614,9 +16193,7 @@
         {
           "file": "tests/kongruenz.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -15629,9 +16206,7 @@
         {
           "file": "tests/aenderungsmeldung.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15666,7 +16241,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/trajectory.feed-anchor.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -15702,6 +16284,21 @@
       ]
     },
     {
+      "id": "TEST-live-feed-delta",
+      "type": "TEST",
+      "name": "Live-Feed liefert Stand und Delta",
+      "description": "Bestanden, wenn der Abonnent zuerst den Stand und dann je Batch das Delta bekommt und das Eingespielte dem Export gleicht, auch bei Kaskaden und Merges. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/live-feed.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-live-view",
       "type": "TEST",
       "name": "Live-Update-Event-Test",
@@ -15720,10 +16317,26 @@
       ]
     },
     {
+      "id": "TEST-lockfile-sync",
+      "type": "TEST",
+      "name": "package.json und Lock stimmen ueberein",
+      "description": "Bestanden, wenn Name, Version, dependencies und devDependencies im Lock zeichengleich mit package.json sind und jede deklarierte Abhaengigkeit im Lock aufgeloest ist. (CR-GC-399, CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/lockfile-sync.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-loop-convergence-monitor",
       "type": "TEST",
       "name": "Entdeckung meldet Pendeln Plateau Rueckschritt",
-      "description": "Ein Protokoll mit Pendeln, eines mit Plateau und eines mit steigender Befundzahl werden je gemeldet. Ein konvergierender Verlauf bleibt stumm."
+      "description": "Ein Protokoll mit Pendeln, eines mit Plateau und eines mit steigender Befundzahl werden je gemeldet. Ein konvergierender Verlauf bleibt stumm.",
+      "testRefs": null
     },
     {
       "id": "TEST-loop-round-log",
@@ -15745,9 +16358,7 @@
         {
           "file": "tests/mcp.export.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15762,9 +16373,7 @@
         {
           "file": "tests/mcp.export-guard.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15843,9 +16452,7 @@
         {
           "file": "tests/mcp.member-name.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -15878,9 +16485,7 @@
         {
           "file": "tests/mutate.merge-dedupe.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -15930,7 +16535,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/gate.io02-blocks.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/graph-store.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -15971,7 +16590,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/mcp.mutate-violation-grouping.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/mcp.silent-advisories.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16004,9 +16637,7 @@
         {
           "file": "tests/mvp-e2e.test.ts",
           "tool": "vitest",
-          "level": "e2e",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "e2e"
         }
       ]
     },
@@ -16021,7 +16652,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/evaluation.near-duplicate.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16166,7 +16804,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/systemmodell-in-bildern.katalog.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16179,9 +16824,7 @@
         {
           "file": "tests/mcp.read-format.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -16213,9 +16856,7 @@
         {
           "file": "tests/readiness.completeness.test.ts",
           "tool": "vitest",
-          "level": "acceptance",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "acceptance"
         }
       ]
     },
@@ -16261,9 +16902,7 @@
         {
           "file": "tests/export.realref-materialize.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -16271,8 +16910,17 @@
       "id": "TEST-recommend-next-step",
       "type": "TEST",
       "name": "Abnahme Empfehlen",
-      "description": "Konzept: eine Empfehlung erscheint als solche gekennzeichnet und getrennt von Gate-Verdikt und Steuerung; ein ignorierter Vorschlag aendert weder Verdikt noch Kenngroessen.",
-      "concept": true
+      "description": "Nach einem angewandten Zug traegt die Antwort von graph_mutate einen Satz an den Nutzer (vorschlag), getrennt von Gate-Verdikt und Steuerung und ohne Werkzeugaufruf; nach einem geblockten Zug oder einem Probelauf fehlt er. Echter Kuzu-Store und echtes Gate. (CR-GC-1067)",
+      "concept": true,
+      "testRefs": [
+        {
+          "file": "tests/mcp.mutate-next-step.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
     },
     {
       "id": "TEST-reduced-llm",
@@ -16377,14 +17025,21 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
         },
         {
           "file": "tests/retro-verlauf.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/exit-antwort.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16417,7 +17072,27 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-rtm-ebene",
+      "type": "TEST",
+      "name": "RTM-Ebene Test",
+      "description": "Prueft am erzeugten RTM-Markdown, dass jede REQ in genau einem Abschnitt steht und die Zahlen der Kopftabelle mit den Abschnitten uebereinstimmen.",
+      "testRefs": [
+        {
+          "file": "tests/rtm-ebene.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -16439,6 +17114,21 @@
       ]
     },
     {
+      "id": "TEST-rules-abgenommen-getrennt",
+      "type": "TEST",
+      "name": "Abgenommene Befunde getrennt",
+      "description": "Bestanden, wenn rules_get_violations einen abgenommenen Befund mit accepted true zeigt und offene und abgenommene getrennt zaehlt. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/rules-abgenommen-getrennt.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-rules-scope",
       "type": "TEST",
       "name": "Umfang der Regelabfrage",
@@ -16449,7 +17139,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/evaluation.rule-catalog.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/readiness-conformance-skip.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16484,7 +17188,37 @@
         {
           "file": "tests/schema-parse-at-interface.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/rc04.erzeuger-parst-loop-projections.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/rc04.kern-erzeuger-parst.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/rc04.surface-erzeuger-parst.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/readiness.erzeuger-parst.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16498,9 +17232,7 @@
         {
           "file": "tests/se-plan.groups.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -16528,9 +17260,7 @@
         {
           "file": "tests/test-selection.geladen.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -16543,7 +17273,9 @@
         {
           "file": "tests/test-selection.audit.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16585,9 +17317,7 @@
         {
           "file": "tests/views.no-fork.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -16602,7 +17332,21 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/evaluation.reconciliation.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/readiness.steer.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16636,6 +17380,20 @@
       ]
     },
     {
+      "id": "TEST-skill-altbestand",
+      "type": "TEST",
+      "name": "Altbestand im Umzug",
+      "description": "Liest se-conops.md, se-plan.md und se-cdr.md: Altbestand je Use Case aufnehmen, Altbestand als Quelle der Zugangsliste, Zugangsliste bei jedem Schnitt neu lesen, Durchlauf je Use Case mit echten Daten vor dem Schnitt. (CR-GC-976)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-altbestand.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-skill-authors-through-gate",
       "type": "TEST",
       "name": "Autoren-Skill nennt das Gate und keinen Seitenweg",
@@ -16647,6 +17405,21 @@
           "level": "conformance",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-automaten",
+      "type": "TEST",
+      "name": "Skills fragen Automaten ab",
+      "description": "Bestanden, wenn se-conops den Fragenkatalog zu Automaten fuehrt und se:author-req je Automat REQ und TEST mit einem Fall je Tabellenzeile verlangt. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/skill-automaten.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16665,6 +17438,34 @@
       ]
     },
     {
+      "id": "TEST-skill-bau-entscheidungen",
+      "type": "TEST",
+      "name": "se-bau Entscheidungen durchsuchen",
+      "description": "Liest se-bau.md: der Koordinator durchsucht vor jeder Rueckfrage an den Auftraggeber die Abschnitte Entscheidungen der CRs des Repos, und diese Suche steht vor den vier Faellen, in denen er fragt. (CR-GC-977)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-bau-entscheidungen.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-bau-stopp-nach-rang",
+      "type": "TEST",
+      "name": "se-bau stoppt nach Rang",
+      "description": "Liest se-bau.md: Umsetzer Punkt 5 entscheidet nach dem Rang aus se-cdr, behaviour stoppt, detail baut mit der engeren Annahme weiter und nennt sie; Koordinator Punkt 6 schickt nur eine behaviour-Annahme an se-cdr zurueck. (CR-GC-977)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-bau-stopp-nach-rang.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-skill-cdr",
       "type": "TEST",
       "name": "se-cdr Skilltext",
@@ -16677,6 +17478,20 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-cdr-regel-statt-einzelfall",
+      "type": "TEST",
+      "name": "se-cdr Regel statt Einzelfall",
+      "description": "Liest se-cdr.md Abschnitt 5: die Fragen werden nach Art gebuendelt, bei zwei Fragen derselben Art wird die Regel erfragt, nicht der Einzelfall. (CR-GC-977)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-cdr-regel-statt-einzelfall.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -16721,7 +17536,14 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/skill-wortlaut-angleich.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16741,6 +17563,21 @@
       ]
     },
     {
+      "id": "TEST-skill-fmea-automaten",
+      "type": "TEST",
+      "name": "se-fmea liest die Modustabelle",
+      "description": "Bestanden, wenn se-fmea die Modustabelle aus graph_get_node liest und offene Zellen und unsichere Uebergaenge als Fehlerart nennt. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/skill-fmea-automaten.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-skill-import-code-nennt-verb",
       "type": "TEST",
       "name": "Skill nennt das registrierte Verb und graph_export",
@@ -16751,7 +17588,14 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/skill-import-code-recovery.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16821,6 +17665,20 @@
       ]
     },
     {
+      "id": "TEST-skill-plan-meilenstein-je-uc",
+      "type": "TEST",
+      "name": "se-plan Meilenstein je Use Case",
+      "description": "Liest se-plan.md: Meilenstein je Use Case statt je Integrationsebene, darin Blaetter aufwaerts bis zum Systemtest des Use Case, Stufe 0 und Umschaltung als eigene Meilensteine. (CR-GC-978)",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-plan-meilenstein-je-uc.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-skill-red-first",
       "type": "TEST",
       "name": "Test-Skills lehren Red-First",
@@ -16880,6 +17738,28 @@
           "level": "conformance",
           "result": "passed",
           "ranAt": "2026-12-04T11:43:21.364Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-se-plan-regeln",
+      "type": "TEST",
+      "name": "se-plan haelt Dateigrenze und R-21",
+      "description": "Bestanden, wenn se-plan an jeder Stelle hoechstens 10 Dateien je CR nennt und keinen R-21-Befund abnimmt. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/se-plan-r21-offen.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/skill-se-plan-dateigrenze.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -16968,9 +17848,7 @@
         {
           "file": "tests/verlauf.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -16984,6 +17862,21 @@
           "file": "tests/status.test.ts",
           "tool": "vitest",
           "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-steer-optimum-done",
+      "type": "TEST",
+      "name": "Lokales Optimum beendet die Generierung",
+      "description": "Bestanden, wenn drei Steuerzuege im Kreis oder mit weniger als 5 Prozent Senkung der Steuersumme ein lokales Optimum melden, die Maschine danach done mit Vermerk meldet und nie stalled, am Golden keine Steuerregel mehr im Fokus steht und Zuege bei einem Fokus ohne Steuerregel nicht zaehlen. (CR-GC-608, CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/steer-optimum.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
         }
       ]
     },
@@ -17062,6 +17955,57 @@
       ]
     },
     {
+      "id": "TEST-suggest-gate-fest",
+      "type": "TEST",
+      "name": "Vorschlaege gehen durchs Gate",
+      "description": "Bestanden, wenn je ein Vorschlag fuer neuen Knoten, Konsolidierung und Umhaengen am echten Gate als ein Batch angenommen wird, am Fixture und am Repo-Graphen. (CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/suggest.add-node.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/suggest.merge.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/suggest.rehang.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-suggest-gleiche-vorschlaege",
+      "type": "TEST",
+      "name": "graph_suggest liefert gleiche Vorschlaege",
+      "description": "Bestanden, wenn graph_suggest am eingefrorenen Selbstmodell und am Divergenz-Fixture Vorschlaege, Reihenfolge und Steuerwert des festgehaltenen Stands liefert und das Urteil je Zug dem Probelauf-Urteil von graph_mutate gleicht; ein verschobener Wert oder eine vertauschte Reihenfolge schlaegt fehl. (CR-GC-1113)",
+      "testRefs": [
+        {
+          "file": "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        },
+        {
+          "file": "tests/suggest.gleiche-vorschlaege.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:44:00.296Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-target-profile",
       "type": "TEST",
       "name": "Zielprofil als Steuer-Konfiguration",
@@ -17070,9 +18014,7 @@
         {
           "file": "tests/target-profile.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17122,7 +18064,16 @@
         {
           "file": "tests/testreport.ruecknahme.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/commit-ruecknahme.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -17138,9 +18089,7 @@
         {
           "file": "tests/mcp.tests-deduction.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17153,9 +18102,7 @@
         {
           "file": "tests/test-schlupf.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17197,9 +18144,7 @@
         {
           "file": "tests/export.testref-materialize.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17211,6 +18156,28 @@
       "testRefs": [
         {
           "file": "tests/testreport.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/testreport.ungueltige-testrefs.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-testuebersicht-folgt-rtm",
+      "type": "TEST",
+      "name": "Testuebersicht folgt der RTM Test",
+      "description": "Prueft am erzeugten Markdown, dass die Testuebersicht je Anforderungsebene dieselben REQ zaehlt wie die Kopftabelle der RTM und die Stufe aus der Tabelle liest.",
+      "testRefs": [
+        {
+          "file": "tests/testuebersicht-folgt-rtm.test.ts",
           "tool": "vitest",
           "level": "unit"
         }
@@ -17225,7 +18192,30 @@
         {
           "file": "tests/config.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/no-default-policy-when-judging.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/policy-herkunft.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/rig-measured.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -17275,6 +18265,21 @@
       "description": "Prueft, dass eine laufende Sitzung eine geaenderte Werkzeugliste des Hosts erfaehrt."
     },
     {
+      "id": "TEST-trajectory-stamps",
+      "type": "TEST",
+      "name": "Jede Mutation traegt ihren Ausloeser",
+      "description": "Bestanden, wenn jeder Trajektorie-Eintrag den Ausloeser traegt oder ausdruecklich leer ist. (CR-GC-434, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/trajectory-stamps.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-typbindung",
       "type": "TEST",
       "name": "Typbindung-Test",
@@ -17305,6 +18310,21 @@
       ]
     },
     {
+      "id": "TEST-uid-schreibweise",
+      "type": "TEST",
+      "name": "uid-Schreibweise in den Startanweisungen",
+      "description": "Bestanden, wenn guardrailsContent die Schreibweise TYPE-slug und toElementUid nennt und das Format-E-Beispiel ihr folgt. (CR-GC-1077)",
+      "testRefs": [
+        {
+          "file": "tests/uid-schreibweise.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-umbau-ausloeser",
       "type": "TEST",
       "name": "Auslöser für graph_suggest",
@@ -17313,9 +18333,7 @@
         {
           "file": "tests/umbau-ausloeser.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17456,9 +18474,7 @@
         {
           "file": "tests/vertrag-ausdruck.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17471,9 +18487,7 @@
         {
           "file": "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17512,9 +18526,7 @@
         {
           "file": "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17540,9 +18552,7 @@
         {
           "file": "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17555,9 +18565,7 @@
         {
           "file": "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17570,9 +18578,7 @@
         {
           "file": "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17598,9 +18604,7 @@
         {
           "file": "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17614,9 +18618,7 @@
         {
           "file": "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17696,9 +18698,7 @@
         {
           "file": "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17724,9 +18724,7 @@
         {
           "file": "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17888,9 +18886,7 @@
         {
           "file": "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17903,9 +18899,7 @@
         {
           "file": "tests/vertrag/SCHEMA-help-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18039,9 +19033,7 @@
         {
           "file": "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18158,9 +19150,7 @@
         {
           "file": "tests/vertrag/SCHEMA-module-metrics.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18311,9 +19301,7 @@
         {
           "file": "tests/vertrag/SCHEMA-rejected-trace.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18432,9 +19420,7 @@
         {
           "file": "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18462,9 +19448,7 @@
         {
           "file": "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18615,9 +19599,7 @@
         {
           "file": "tests/vertrag/SCHEMA-target-profile.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18631,9 +19613,7 @@
         {
           "file": "tests/vertrag/SCHEMA-test-impact-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18687,9 +19667,7 @@
         {
           "file": "tests/vertrag/SCHEMA-test-selection.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18702,9 +19680,7 @@
         {
           "file": "tests/vertrag/SCHEMA-tests-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18730,9 +19706,7 @@
         {
           "file": "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18813,9 +19787,7 @@
         {
           "file": "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18828,9 +19800,7 @@
         {
           "file": "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18869,9 +19839,7 @@
         {
           "file": "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18938,9 +19906,7 @@
         {
           "file": "tests/view-fmea.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18953,9 +19919,7 @@
         {
           "file": "tests/views.auditor.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18968,9 +19932,7 @@
         {
           "file": "tests/views.conformance.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -19005,6 +19967,21 @@
       ]
     },
     {
+      "id": "TEST-vorspann",
+      "type": "TEST",
+      "name": "Jede Frage hat einen Ort",
+      "description": "Bestanden, wenn die Startanweisungen nur Hausregeln tragen und keine Werkzeugbeschreibung dieselbe Aussage wiederholt. (CR-GC-612, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/vorspann.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-werkzeug-eingang-geparst",
       "type": "TEST",
       "name": "Direkter Aufruf wird geparst",
@@ -19031,6 +20008,36 @@
       ]
     },
     {
+      "id": "TEST-werkzeugbeschreibung-parameter",
+      "type": "TEST",
+      "name": "Werkzeugbeschreibung nennt echte Parameter",
+      "description": "Bestanden, wenn keine Werkzeugbeschreibung einen Parameter nennt, den ihr Eingabeschema nicht kennt; ein erfundener Parameter wird mit Werkzeug gemeldet. (CR-GC-623, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/tool-description-params.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-work-order",
+      "type": "TEST",
+      "name": "Modellzug erzeugt Dateiliste",
+      "description": "Bestanden, wenn aus dem Paar vor und nach einer Mutation die Dateiliste entsteht und in der Antwort steht, und ohne Bindung keine Liste entsteht. (CR-GC-490, CR-GC-584, CR-GC-1067)",
+      "testRefs": [
+        {
+          "file": "tests/work-order.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        }
+      ]
+    },
+    {
       "id": "TEST-working-set-spezlauf",
       "type": "TEST",
       "name": "Umfang-Ausweis waechst nicht mit der Arbeitsmenge",
@@ -19041,7 +20048,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/read-tools.scope.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
+        },
+        {
+          "file": "tests/working-set.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-08T14:16:47.544Z"
         }
       ]
     },
@@ -20505,6 +21526,16 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1067",
+      "target": "FUNC-check-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1067",
+      "target": "REQ-testdateien-liefern",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-107",
       "target": "MOD-kernel",
       "type": "relation"
@@ -20828,6 +21859,291 @@
     {
       "source": "CR-GC-1112",
       "target": "REQ-ingest-beruehrte-elemente",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-cr-status-ein-ort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-generation-task-mode",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-lockfile-gleich-package",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-steer-local-optimum",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-suggest-reproduzierbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1113",
+      "target": "REQ-testlauf-schreibt-nicht-ins-repo",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1114",
+      "target": "FUNC-export-markdown",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1114",
+      "target": "REQ-testuebersicht-folgt-rtm",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-author-actor-kein-eigenes-teil",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-author-req-eine-uid-je-testdatei",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-author-uc-name-nennt-beduerfnis",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-bau-vertragstest-erzeugen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-boot-stempel-prozessstart",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-close-violations-nimmt-nur-guide-regeln",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-code-urteil-mit-reichweite",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-contract-test-cases",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-contract-test-generation",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-contract-test-manual",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-ein-adapter-je-akteur",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-ein-schreibweg",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-eingaenge-nur-aus-liste",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-generate-nennt-suggest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-graph-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-grenze-nur-mit-schema",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-import-code-renames-by-candidate",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-import-red-mode",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-import-sysml",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-init-agent-host",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-kritikalitaet-je-func",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-lane-red-without-report",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-live-event-in-contracts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-llm-modell-aus-konfiguration",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-modulkennzahlen-je-mod",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-profil-laden",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-render-sysml",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-schreiben-nur-mit-lock",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-se-help-erklaert-aus-graph-help",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-se-review-bindung-mit-deckung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-se-status-reihenfolge-aus-werkzeug",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-se-test-red-first",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-se-test-ui-red-first",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-shared-views-no-fork",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-snapshot-drift-notice",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-stand-verlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-structural-rule-shared",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-test-von-hand-auswahl",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-test-von-hand-ergebnis",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-test-von-hand-spur",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-testref-kopf-bindung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-testref-materialized",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-top-level-ein-eingangsknoten-je-kette",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-trade-cr-ueber-aise",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-typbindung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-typbindung-regeln",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-umbau-modellzug-vor-loeschen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1115",
+      "target": "REQ-violations-nennt-suggest",
       "type": "relation"
     },
     {
@@ -28125,6 +29441,11 @@
     },
     {
       "source": "CR-GC-920",
+      "target": "REQ-aspice-zuordnung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-920",
       "target": "REQ-post-export-markdown",
       "type": "relation"
     },
@@ -28136,6 +29457,11 @@
     {
       "source": "CR-GC-921",
       "target": "REQ-post-export-markdown",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-921",
+      "target": "REQ-rtm-ebene-aus-compose",
       "type": "relation"
     },
     {
@@ -29016,6 +30342,11 @@
     {
       "source": "CR-GC-978",
       "target": "FUNC-se-plan",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-978",
+      "target": "REQ-plan-meilenstein-je-use-case",
       "type": "relation"
     },
     {
@@ -35072,6 +36403,11 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-auto-export",
+      "target": "REQ-start-ohne-zug-snapshot-unveraendert",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-bind-tools",
       "target": "MOD-surface",
       "type": "allocate"
@@ -35104,6 +36440,11 @@
     {
       "source": "FUNC-bind-tools",
       "target": "REQ-tool-input-parsed-once",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-bind-tools",
+      "target": "REQ-werkzeugbeschreibung-echte-parameter",
       "type": "satisfy"
     },
     {
@@ -35768,7 +37109,17 @@
     },
     {
       "source": "FUNC-check-code-conformance",
+      "target": "REQ-aufrufkanten-liefern",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-check-code-conformance",
       "target": "REQ-graph-code-conformance",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-check-code-conformance",
+      "target": "REQ-testdateien-liefern",
       "type": "satisfy"
     },
     {
@@ -35944,6 +37295,11 @@
     {
       "source": "FUNC-commit-check",
       "target": "REQ-commit-check-flow-call",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-commit-check",
+      "target": "REQ-commit-check-vertragshash",
       "type": "satisfy"
     },
     {
@@ -36144,6 +37500,11 @@
     },
     {
       "source": "FUNC-emit-trajectory",
+      "target": "REQ-trajectory-ausloeser-gestempelt",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-emit-trajectory",
       "target": "REQ-trajectory-emit",
       "type": "satisfy",
       "weight": 1,
@@ -36160,6 +37521,11 @@
       "type": "io",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "FUNC-emit-update-event",
+      "target": "REQ-live-feed-gleich-export",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-emit-update-event",
@@ -36242,6 +37608,11 @@
     },
     {
       "source": "FUNC-export-markdown",
+      "target": "REQ-aspice-zuordnung",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-export-markdown",
       "target": "REQ-doc-export",
       "type": "satisfy",
       "weight": 1,
@@ -36256,7 +37627,17 @@
     },
     {
       "source": "FUNC-export-markdown",
+      "target": "REQ-rtm-ebene-aus-compose",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-export-markdown",
       "target": "REQ-srs-29148",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-export-markdown",
+      "target": "REQ-testuebersicht-folgt-rtm",
       "type": "satisfy"
     },
     {
@@ -36336,12 +37717,27 @@
     },
     {
       "source": "FUNC-generation-step",
+      "target": "REQ-generation-task-mode",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-generation-step",
+      "target": "REQ-kanal-rang-an-einer-stelle",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-generation-step",
       "target": "REQ-loop-round-log",
       "type": "satisfy"
     },
     {
       "source": "FUNC-generation-step",
       "target": "REQ-schritt-an-gate",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-generation-step",
+      "target": "REQ-steer-local-optimum",
       "type": "satisfy"
     },
     {
@@ -36773,6 +38169,16 @@
     },
     {
       "source": "FUNC-graph-suggest",
+      "target": "REQ-suggest-reproduzierbar",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-graph-suggest",
+      "target": "REQ-suggest-vorschlag-gate-fest",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-graph-suggest",
       "target": "REQ-target-shifts-ranking",
       "type": "satisfy",
       "weight": 1
@@ -36881,12 +38287,22 @@
     },
     {
       "source": "FUNC-harness-cli",
+      "target": "REQ-uid-schreibweise-in-startanweisungen",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-harness-cli",
       "target": "REQ-update-behaelt-store",
       "type": "satisfy"
     },
     {
       "source": "FUNC-harness-cli",
       "target": "REQ-update-entfernt-fremde-skills",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-harness-cli",
+      "target": "REQ-vorspann-ein-ort-je-frage",
       "type": "satisfy"
     },
     {
@@ -37336,6 +38752,11 @@
     },
     {
       "source": "FUNC-mutate",
+      "target": "REQ-kinds-als-liste",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-mutate",
       "target": "REQ-post-apply-gate",
       "type": "satisfy"
     },
@@ -37621,6 +39042,11 @@
     },
     {
       "source": "FUNC-rules-tool",
+      "target": "REQ-abgenommene-befunde-getrennt",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-rules-tool",
       "target": "REQ-rules-scope-all",
       "type": "satisfy"
     },
@@ -37750,6 +39176,11 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-se-conops",
+      "target": "REQ-skill-automaten-abfragen",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-se-constraints",
       "target": "MOD-agent-surface",
       "type": "allocate"
@@ -37777,6 +39208,11 @@
     {
       "source": "FUNC-se-fmea",
       "target": "REQ-fmea-checks-entry",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-fmea",
+      "target": "REQ-fmea-liest-modustabelle",
       "type": "satisfy"
     },
     {
@@ -37886,7 +39322,17 @@
     },
     {
       "source": "FUNC-se-plan",
+      "target": "REQ-plan-meilenstein-je-use-case",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-plan",
       "target": "REQ-plan-stufe-null",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-plan",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
       "type": "satisfy"
     },
     {
@@ -38426,6 +39872,11 @@
     },
     {
       "source": "FUNC-tool-context",
+      "target": "REQ-graph-version-start-ab-trailer",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-tool-context",
       "target": "REQ-occ-delta-vollstaendig",
       "type": "satisfy"
     },
@@ -38566,6 +40017,11 @@
     },
     {
       "source": "FUNC-zug-bericht",
+      "target": "REQ-dateiliste-je-zug",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-zug-bericht",
       "target": "REQ-zug-zeigt-kennzahlen-danach",
       "type": "satisfy"
     },
@@ -38602,6 +40058,11 @@
     {
       "source": "MOD-kernel",
       "target": "REQ-disk-persistence",
+      "type": "satisfy"
+    },
+    {
+      "source": "MOD-kernel",
+      "target": "REQ-ein-leser-je-eingang",
       "type": "satisfy"
     },
     {
@@ -38911,6 +40372,11 @@
     },
     {
       "source": "REQ-audit-trail",
+      "target": "REQ-graph-version-monoton",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-audit-trail",
       "target": "REQ-ingest-beruehrte-elemente",
       "type": "compose"
     },
@@ -39026,6 +40492,11 @@
     },
     {
       "source": "REQ-code-quality",
+      "target": "REQ-ein-schreibweg",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
       "target": "REQ-fmea-checks-entry",
       "type": "compose"
     },
@@ -39092,6 +40563,11 @@
     {
       "source": "REQ-code-quality",
       "target": "REQ-plan-gruppen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-plan-meilenstein-je-use-case",
       "type": "compose"
     },
     {
@@ -39185,6 +40661,11 @@
       "type": "compose"
     },
     {
+      "source": "REQ-ein-schreibweg",
+      "target": "REQ-eingaenge-nur-aus-liste",
+      "type": "compose"
+    },
+    {
       "source": "REQ-element-contract-finding",
       "target": "REQ-gate-weist-vertragsfremd-ab",
       "type": "compose"
@@ -39202,6 +40683,26 @@
     {
       "source": "REQ-export-marker-tracks-drift",
       "target": "REQ-export-marke-setzen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
+      "target": "REQ-code-urteil-mit-reichweite",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
+      "target": "REQ-graph-code-conformance",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
+      "target": "REQ-typbindung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-frame-binding",
+      "target": "REQ-typbindung-regeln",
       "type": "compose"
     },
     {
@@ -39251,6 +40752,11 @@
       "type": "compose"
     },
     {
+      "source": "REQ-graph-is-ssot",
+      "target": "REQ-snapshot-drift-notice",
+      "type": "compose"
+    },
+    {
       "source": "REQ-graph-snapshot-per-commit",
       "target": "REQ-commit-check-flow-call",
       "type": "compose"
@@ -39292,12 +40798,32 @@
     },
     {
       "source": "REQ-graph-tests-operational",
+      "target": "REQ-test-von-hand-auswahl",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-graph-tests-operational",
       "target": "REQ-tests-aus-changeset",
       "type": "compose"
     },
     {
       "source": "REQ-graph-tests-operational",
       "target": "REQ-vitest-aufruf-aus-tests",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-graph-version-monoton",
+      "target": "REQ-graph-version-start-ab-trailer",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-graph-version-monoton",
+      "target": "REQ-start-ohne-zug-snapshot-unveraendert",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-harness-schema-in-contracts",
+      "target": "REQ-live-event-in-contracts",
       "type": "compose"
     },
     {
@@ -39313,6 +40839,41 @@
     {
       "source": "REQ-host-end-visible",
       "target": "REQ-viewer-ueberlebt-host",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-import-se-ontology",
+      "target": "REQ-shared-views-no-fork",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-import-se-ontology",
+      "target": "REQ-structural-rule-shared",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-interface-schema",
+      "target": "REQ-bau-vertragstest-erzeugen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-interface-schema",
+      "target": "REQ-contract-test-cases",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-interface-schema",
+      "target": "REQ-contract-test-generation",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-interface-schema",
+      "target": "REQ-contract-test-manual",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-interface-schema",
+      "target": "REQ-grenze-nur-mit-schema",
       "type": "compose"
     },
     {
@@ -39342,12 +40903,22 @@
     },
     {
       "source": "REQ-messstand-nachvollziehbar",
+      "target": "REQ-kritikalitaet-je-func",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-messstand-nachvollziehbar",
       "target": "REQ-metrics-constraint-carriers",
       "type": "compose"
     },
     {
       "source": "REQ-messstand-nachvollziehbar",
       "target": "REQ-metrics-risk-scope",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-messstand-nachvollziehbar",
+      "target": "REQ-modulkennzahlen-je-mod",
       "type": "compose"
     },
     {
@@ -39363,6 +40934,16 @@
     {
       "source": "REQ-messstand-nachvollziehbar",
       "target": "REQ-readiness-transparent",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-messstand-nachvollziehbar",
+      "target": "REQ-stand-verlauf",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-model-exchange-post",
+      "target": "REQ-import-code-renames-by-candidate",
       "type": "compose"
     },
     {
@@ -39382,6 +40963,21 @@
     },
     {
       "source": "REQ-modellaustausch",
+      "target": "REQ-aspice-zuordnung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
+      "target": "REQ-import-red-mode",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
+      "target": "REQ-import-sysml",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
       "target": "REQ-model-exchange-pre",
       "type": "compose"
     },
@@ -39397,12 +40993,27 @@
     },
     {
       "source": "REQ-modellaustausch",
+      "target": "REQ-render-sysml",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
+      "target": "REQ-rtm-ebene-aus-compose",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
       "target": "REQ-skill-import-code-nennt-verb",
       "type": "compose"
     },
     {
       "source": "REQ-modellaustausch",
       "target": "REQ-srs-29148",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-modellaustausch",
+      "target": "REQ-testuebersicht-folgt-rtm",
       "type": "compose"
     },
     {
@@ -39479,6 +41090,11 @@
     },
     {
       "source": "REQ-reduced-llm",
+      "target": "REQ-llm-modell-aus-konfiguration",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-reduced-llm",
       "target": "REQ-post-agent-query",
       "type": "compose"
     },
@@ -39510,6 +41126,11 @@
     {
       "source": "REQ-repo-install",
       "target": "REQ-cli-hilfe-fuehrt-nicht-aus",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-repo-install",
+      "target": "REQ-init-agent-host",
       "type": "compose"
     },
     {
@@ -39598,8 +41219,18 @@
       "type": "compose"
     },
     {
+      "source": "REQ-risk-owner-ends-with-docked-sessions",
+      "target": "REQ-proxy-alter-code-keine-befoerderung",
+      "type": "compose"
+    },
+    {
       "source": "REQ-risk-partial-store-after-reseed",
       "target": "REQ-export-no-clobber",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-selection-misses-red-test",
+      "target": "REQ-lane-red-without-report",
       "type": "compose"
     },
     {
@@ -39610,6 +41241,41 @@
     {
       "source": "REQ-risk-shared-steering-promise",
       "target": "REQ-steering-promise-one-owner",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-author-actor-kein-eigenes-teil",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-author-req-eine-uid-je-testdatei",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-author-uc-name-nennt-beduerfnis",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-close-violations-nimmt-nur-guide-regeln",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-top-level-ein-eingangsknoten-je-kette",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-trade-cr-ueber-aise",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-risk-skill-instructs-rejected-move",
+      "target": "REQ-umbau-modellzug-vor-loeschen",
       "type": "compose"
     },
     {
@@ -39664,6 +41330,11 @@
     },
     {
       "source": "REQ-single-kuzu-owner",
+      "target": "REQ-boot-stempel-prozessstart",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-single-kuzu-owner",
       "target": "REQ-first-session-claims-store-lock",
       "type": "compose"
     },
@@ -39689,6 +41360,11 @@
     },
     {
       "source": "REQ-single-kuzu-owner",
+      "target": "REQ-schreiben-nur-mit-lock",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-single-kuzu-owner",
       "target": "REQ-session-leaves-nothing-behind",
       "type": "compose"
     },
@@ -39708,13 +41384,38 @@
       "type": "compose"
     },
     {
+      "source": "REQ-skill-reads-only",
+      "target": "REQ-se-help-erklaert-aus-graph-help",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-skill-reads-only",
+      "target": "REQ-se-review-bindung-mit-deckung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-skill-reads-only",
+      "target": "REQ-se-status-reihenfolge-aus-werkzeug",
+      "type": "compose"
+    },
+    {
       "source": "REQ-steering-from-metrics",
       "target": "REQ-done-iff-no-focus",
       "type": "compose"
     },
     {
       "source": "REQ-steering-from-metrics",
+      "target": "REQ-generate-nennt-suggest",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
       "target": "REQ-near-duplicate-detection",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
+      "target": "REQ-profil-laden",
       "type": "compose"
     },
     {
@@ -39753,13 +41454,48 @@
       "type": "compose"
     },
     {
+      "source": "REQ-steering-from-metrics",
+      "target": "REQ-violations-nennt-suggest",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-target-state",
+      "target": "REQ-ein-adapter-je-akteur",
+      "type": "compose"
+    },
+    {
       "source": "REQ-test-runnable-binding",
       "target": "REQ-ingest-je-testref",
       "type": "compose"
     },
     {
       "source": "REQ-test-runnable-binding",
+      "target": "REQ-test-von-hand-ergebnis",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-runnable-binding",
+      "target": "REQ-testref-kopf-bindung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-runnable-binding",
+      "target": "REQ-testref-materialized",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-runnable-binding",
       "target": "REQ-tests-aufloesen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-skill-red-first",
+      "target": "REQ-se-test-red-first",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-test-skill-red-first",
+      "target": "REQ-se-test-ui-red-first",
       "type": "compose"
     },
     {
@@ -39775,6 +41511,11 @@
     {
       "source": "REQ-testspur-passt-zum-diff",
       "target": "REQ-selective-code-lane",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-testspur-passt-zum-diff",
+      "target": "REQ-test-von-hand-spur",
       "type": "compose"
     },
     {
@@ -39933,6 +41674,11 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-cr-status-ein-ort",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-disk-persistence",
       "type": "compose",
       "weight": 1,
@@ -39985,6 +41731,11 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-importe-nur-abwaerts",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-install-idempotent",
       "type": "compose"
     },
@@ -39994,6 +41745,11 @@
       "type": "compose",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-lockfile-gleich-package",
+      "type": "compose"
     },
     {
       "source": "SYS-graphcode",
@@ -40087,6 +41843,11 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-testlauf-schreibt-nicht-ins-repo",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-token-efficiency",
       "type": "compose"
     },
@@ -40151,6 +41912,11 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-cr-status-ein-ort",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-frame-binding",
       "type": "satisfy"
     },
@@ -40161,12 +41927,27 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-importe-nur-abwaerts",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-lockfile-gleich-package",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-npx-distribution",
       "type": "satisfy"
     },
     {
       "source": "SYS-graphcode",
       "target": "REQ-structure-driven",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-testlauf-schreibt-nicht-ins-repo",
       "type": "satisfy"
     },
     {
@@ -40217,8 +41998,18 @@
       "type": "verify"
     },
     {
+      "source": "TEST-apply-commands-kinds",
+      "target": "REQ-kinds-als-liste",
+      "type": "verify"
+    },
+    {
       "source": "TEST-artifact-coupling",
       "target": "REQ-steering-from-metrics",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-aspice-zuordnung",
+      "target": "REQ-aspice-zuordnung",
       "type": "verify"
     },
     {
@@ -40354,6 +42145,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-call-edges",
+      "target": "REQ-aufrufkanten-liefern",
+      "type": "verify"
+    },
+    {
       "source": "TEST-capture",
       "target": "REQ-interactive-capture-suggest",
       "type": "verify",
@@ -40371,6 +42167,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-claude-md-cr-knoten",
+      "target": "REQ-cr-status-ein-ort",
+      "type": "verify"
+    },
+    {
       "source": "TEST-claude-md-toolsearch",
       "target": "REQ-published-counts-match-code",
       "type": "verify"
@@ -40378,6 +42179,11 @@
     {
       "source": "TEST-cli-args",
       "target": "REQ-cli-hilfe-fuehrt-nicht-aus",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-cli-pipe-ausgabe",
+      "target": "REQ-import-sysml",
       "type": "verify"
     },
     {
@@ -40461,6 +42267,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-code-conformance",
+      "target": "REQ-testdateien-liefern",
+      "type": "verify"
+    },
+    {
       "source": "TEST-code-quality",
       "target": "REQ-code-governed-quality",
       "type": "verify",
@@ -40502,6 +42313,16 @@
     {
       "source": "TEST-commit-check",
       "target": "REQ-commit-check-flow-call",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-commit-check-vertrag",
+      "target": "REQ-commit-check-vertragshash",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-compact-serialization",
+      "target": "REQ-token-efficiency",
       "type": "verify"
     },
     {
@@ -40557,6 +42378,11 @@
     {
       "source": "TEST-contracts-surface",
       "target": "SCHEMA-mutate-result",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-cr-done-kein-open-kopf",
+      "target": "REQ-cr-status-ein-ort",
       "type": "verify"
     },
     {
@@ -40690,6 +42516,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-engpass",
+      "target": "REQ-ein-leser-je-eingang",
+      "type": "verify"
+    },
+    {
       "source": "TEST-export-graph-guard",
       "target": "REQ-deterministic-serialization",
       "type": "verify"
@@ -40725,6 +42556,21 @@
       "type": "verify"
     },
     {
+      "source": "TEST-flow-vertraege",
+      "target": "SCHEMA-aufruf-ohne-daten",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-flow-vertraege",
+      "target": "SCHEMA-repo-pfad",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-flow-vertraege",
+      "target": "SCHEMA-sitzungsende",
+      "type": "verify"
+    },
+    {
       "source": "TEST-fmea-reads-places",
       "target": "REQ-fmea-checks-entry",
       "type": "verify"
@@ -40732,6 +42578,11 @@
     {
       "source": "TEST-fmea-reads-places",
       "target": "REQ-fmea-reads-places",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-focus-memory-abbruchregel",
+      "target": "REQ-monotone-convergence",
       "type": "verify"
     },
     {
@@ -40792,6 +42643,16 @@
     {
       "source": "TEST-generation-statemachine",
       "target": "REQ-done-iff-no-focus",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-generation-task-mode",
+      "target": "REQ-generation-task-mode",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-git-env-isolation",
+      "target": "REQ-testlauf-schreibt-nicht-ins-repo",
       "type": "verify"
     },
     {
@@ -40926,6 +42787,21 @@
     {
       "source": "TEST-graph-time-travel",
       "target": "REQ-graph-state-recall",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-graph-version-start-from-snapshot",
+      "target": "REQ-graph-version-monoton",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-graph-version-start-from-snapshot",
+      "target": "REQ-graph-version-start-ab-trailer",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-graph-version-start-from-snapshot",
+      "target": "REQ-start-ohne-zug-snapshot-unveraendert",
       "type": "verify"
     },
     {
@@ -41191,6 +43067,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-importe-nur-abwaerts",
+      "target": "REQ-importe-nur-abwaerts",
+      "type": "verify"
+    },
+    {
       "source": "TEST-ingest-beruehrte-elemente",
       "target": "REQ-ingest-beruehrte-elemente",
       "type": "verify"
@@ -41250,6 +43131,11 @@
     {
       "source": "TEST-interface-escalation",
       "target": "REQ-risk-interface-change-unescalated",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-kanal-rang",
+      "target": "REQ-kanal-rang-an-einer-stelle",
       "type": "verify"
     },
     {
@@ -41317,6 +43203,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-live-feed-delta",
+      "target": "REQ-live-feed-gleich-export",
+      "type": "verify"
+    },
+    {
       "source": "TEST-live-view",
       "target": "REQ-mutation-emits-event",
       "type": "verify",
@@ -41334,6 +43225,11 @@
       "type": "verify",
       "weight": 1,
       "created_at": "2026-06-16T00:00:00.000Z"
+    },
+    {
+      "source": "TEST-lockfile-sync",
+      "target": "REQ-lockfile-gleich-package",
+      "type": "verify"
     },
     {
       "source": "TEST-loop-convergence-monitor",
@@ -41894,8 +43790,18 @@
       "created_at": "2026-06-16T00:00:00.000Z"
     },
     {
+      "source": "TEST-rtm-ebene",
+      "target": "REQ-rtm-ebene-aus-compose",
+      "type": "verify"
+    },
+    {
       "source": "TEST-rule-calibration",
       "target": "REQ-rule-calibration",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-rules-abgenommen-getrennt",
+      "target": "REQ-abgenommene-befunde-getrennt",
       "type": "verify"
     },
     {
@@ -42116,8 +44022,28 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-altbestand",
+      "target": "REQ-cdr-fragen-vor-dem-bau",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-altbestand",
+      "target": "REQ-conops-zugangsliste",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-altbestand",
+      "target": "REQ-plan-stufe-null",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-authors-through-gate",
       "target": "REQ-skill-authors-through-gate",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-automaten",
+      "target": "REQ-skill-automaten-abfragen",
       "type": "verify"
     },
     {
@@ -42131,7 +44057,22 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-bau-entscheidungen",
+      "target": "REQ-bau-nimmt-nichts-an",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-bau-stopp-nach-rang",
+      "target": "REQ-bau-nimmt-nichts-an",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-cdr",
+      "target": "REQ-cdr-fragen-vor-dem-bau",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-cdr-regel-statt-einzelfall",
       "target": "REQ-cdr-fragen-vor-dem-bau",
       "type": "verify"
     },
@@ -42158,6 +44099,11 @@
     {
       "source": "TEST-skill-faq-ergaenzung",
       "target": "REQ-umbau-modellzug-vor-loeschen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-fmea-automaten",
+      "target": "REQ-fmea-liest-modustabelle",
       "type": "verify"
     },
     {
@@ -42201,6 +44147,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-plan-meilenstein-je-uc",
+      "target": "REQ-plan-meilenstein-je-use-case",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-red-first",
       "target": "REQ-se-test-red-first",
       "type": "verify"
@@ -42228,6 +44179,11 @@
     {
       "source": "TEST-skill-se-help",
       "target": "REQ-se-help-erklaert-aus-graph-help",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-se-plan-regeln",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
       "type": "verify"
     },
     {
@@ -42298,6 +44254,11 @@
     {
       "source": "TEST-status-verb",
       "target": "REQ-status-sammeln",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-steer-optimum-done",
+      "target": "REQ-steer-local-optimum",
       "type": "verify"
     },
     {
@@ -42378,6 +44339,16 @@
     {
       "source": "TEST-store-zwei-schreiber",
       "target": "REQ-schreiben-nur-mit-lock",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-suggest-gate-fest",
+      "target": "REQ-suggest-vorschlag-gate-fest",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-suggest-gleiche-vorschlaege",
+      "target": "REQ-suggest-reproduzierbar",
       "type": "verify"
     },
     {
@@ -42538,6 +44509,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-testuebersicht-folgt-rtm",
+      "target": "REQ-testuebersicht-folgt-rtm",
+      "type": "verify"
+    },
+    {
       "source": "TEST-thresholds-from-config",
       "target": "REQ-thresholds-from-config",
       "type": "verify"
@@ -42592,6 +44568,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-trajectory-stamps",
+      "target": "REQ-trajectory-ausloeser-gestempelt",
+      "type": "verify"
+    },
+    {
       "source": "TEST-typbindung",
       "target": "REQ-typbindung",
       "type": "verify"
@@ -42604,6 +44585,11 @@
     {
       "source": "TEST-uc-authoring-style",
       "target": "REQ-interactive-capture-suggest",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-uid-schreibweise",
+      "target": "REQ-uid-schreibweise-in-startanweisungen",
       "type": "verify"
     },
     {
@@ -43277,6 +45263,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vorspann",
+      "target": "REQ-vorspann-ein-ort-je-frage",
+      "type": "verify"
+    },
+    {
       "source": "TEST-werkzeug-eingang-geparst",
       "target": "REQ-tool-input-parsed-once",
       "type": "verify"
@@ -43294,6 +45285,16 @@
     {
       "source": "TEST-werkzeug-register-typ",
       "target": "SCHEMA-mcp-tool-registry",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-werkzeugbeschreibung-parameter",
+      "target": "REQ-werkzeugbeschreibung-echte-parameter",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-work-order",
+      "target": "REQ-dateiliste-je-zug",
       "type": "verify"
     },
     {
@@ -43827,5 +45828,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 8
+  "graphVersion": 1885
 }
