@@ -599,7 +599,8 @@
       "id": "CR-GC-1072",
       "type": "CR",
       "name": "OCC-Meldung: ohne Überschneidung mit currentVersion erneut senden; changedUids mit Nachbarn gelöschter Knoten",
-      "description": "docs/cr/open/CR-GC-1072-occ-meldung-ohne-u-berschneidung-mit-cur.md"
+      "description": "docs/cr/done/CR-GC-1072-occ-meldung-ohne-u-berschneidung-mit-cur.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1073",
@@ -43788,5 +43789,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2
+  "graphVersion": 3
 }
