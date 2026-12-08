@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 16$/m);
+    expect(text).toMatch(/^version: 17$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -48,6 +48,11 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
 
   it('CR-GC-1108: der Koordinator ruft graph_impact und graph_tests vor dem Löschzug, auch ohne Schnitt', () => {
     expect(koordinator()).toMatch(/Löscht oder ersetzt der CR ein Element, rufst du vor dem Löschzug `graph_impact` und `graph_tests` \(se-umbau\), auch wenn der CR ohne `--wurzel` angelegt ist/);
+  });
+
+  it('CR-GC-1109: jede Anforderung bekommt einen Nachweis, der ihr allein gehört; Testdateien je Anforderung', () => {
+    expect(koordinator()).toMatch(/Jede Anforderung bekommt einen Nachweis, der ihr allein gehört: Schneide die Testdateien je Anforderung, damit ein roter Lauf genau eine Anforderung nennt\./);
+    expect(koordinator()).toMatch(/Prüft ein Testfall mehrere Anforderungen untrennbar zusammen, verifiziert ein TEST sie gemeinsam\./);
   });
 
   it('beide Rollen haben einen eigenen Abschnitt', () => {

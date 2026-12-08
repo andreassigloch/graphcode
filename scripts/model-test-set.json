@@ -16472,7 +16472,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "816a247b5fff3edb",
+      "hash": "f0473e185b1ac57a",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -17307,7 +17307,7 @@
       ]
     },
     "tests/skill-wortlaut-angleich.test.ts": {
-      "hash": "ec886b5ff339eb72",
+      "hash": "48463022ef99c58f",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",

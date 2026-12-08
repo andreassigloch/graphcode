@@ -222,3 +222,20 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-1108): Sätze nach Regel und Gate-
     expect(version(topLevel)).toBeGreaterThanOrEqual(15);
   });
 });
+
+/** CR-GC-1109 — se:author-req nennt zuerst den Nachweis je Anforderung, den gemeinsamen TEST nur für den untrennbaren Fall. */
+describe('TEST-skill-wortlaut-angleich (CR-GC-1109): Nachweis je Anforderung', () => {
+  it('se:author-req: Testdateien je Anforderung, ein roter Lauf nennt genau eine Anforderung', () => {
+    expect(authorReq).toMatch(/Every requirement gets evidence of its own: cut the test files per requirement, so that a red run names exactly one requirement\./);
+  });
+
+  it('se:author-req: der gemeinsame TEST gilt nur für den untrennbaren Fall', () => {
+    expect(authorReq).not.toMatch(/A file that already belongs to a TEST gets no second TEST; hang the further REQ on that TEST/);
+    expect(authorReq).toMatch(/Where one test case proves several requirements inseparably, one TEST verifies them together/);
+  });
+
+  it('beide Skills tragen eine höhere Version als vor CR-GC-1109', () => {
+    expect(version(bau)).toBeGreaterThanOrEqual(17);
+    expect(version(authorReq)).toBeGreaterThanOrEqual(14);
+  });
+});

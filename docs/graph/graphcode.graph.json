@@ -880,6 +880,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1109",
+      "type": "CR",
+      "name": "Skills se-bau und se:author-req: Nachweis je Anforderung, Testdateien je Anforderung",
+      "description": "docs/cr/open/CR-GC-1109-skills-se-bau-und-se-author-req-nachweis.md"
+    },
+    {
       "id": "CR-GC-111",
       "type": "CR",
       "name": "MCP-stdio-Server + bin (graphcode mcp)",
@@ -20694,6 +20700,16 @@
     {
       "source": "CR-GC-1108",
       "target": "FUNC-se-top-level",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1109",
+      "target": "FUNC-author-req",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1109",
+      "target": "FUNC-se-bau",
       "type": "relation"
     },
     {
@@ -43702,5 +43718,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1843
+  "graphVersion": 1845
 }
