@@ -20,6 +20,7 @@ import { toOntologyGraph } from '../kernel/conformance.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
 import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { generatedHeader, cell } from './exporter.js';
+import { stufeLabel, rtmGruppeLabel } from './aspice.js';
 // CR-GC-327: DIESELBE Lesart von "was ist das Ergebnis dieses TEST" wie der
 // Prüfreport — inklusive `not-run` statt Leerstring. Kein zweiter Begriff.
 import { resultOf } from './verification-report.js';
@@ -110,18 +111,12 @@ export function renderIcd(graph: Graph, name: string, config: GraphcodeConfig): 
 //    Specimen #6. Rows sorted by uid; a coverage gap (REQ without verify) is ⚠.
 // ---------------------------------------------------------------------------
 
-/**
- * CR-GC-317: the layer label an assessor is looking for. A-SPICE separates system
- * requirements (SYS.2) from software ones (SWE.1); in this ontology that distinction IS
- * the compose anchor, so it needs deriving, not authoring.
- */
-const reqLevelLabel = (t: FrameTexts): Record<ReqLevel, string> => ({
-  system: 'System (SYS.2)',
-  functional: t.rtmLevelFunctional,
-  // CR-GC-762: SWE.4 ist die Unit-VERIFIKATION. Eine Anforderung, die eine Wirkkette erfuellt, liegt
-  // auf der Architekturebene; eine, die Funktion oder Modul erfuellt, auf der des Entwurfs.
-  integration: t.rtmLevelIntegration,
-  component: t.rtmLevelComponent,
+/** CR-GC-317/920: the layer label an assessor is looking for; every process name comes from aspice.ts. */
+const reqLevelLabel = (config: GraphcodeConfig): Record<ReqLevel, string> => ({
+  system: rtmGruppeLabel('system', config.frameTextLanguage),
+  functional: rtmGruppeLabel('functional', config.frameTextLanguage),
+  integration: rtmGruppeLabel('integration', config.frameTextLanguage),
+  component: rtmGruppeLabel('component', config.frameTextLanguage),
 });
 /** Top-down, the order an assessor reads them in. */
 const REQ_LEVEL_ORDER: ReqLevel[] = ['system', 'functional', 'integration', 'component'];
@@ -180,7 +175,7 @@ export function renderRtm(graph: Graph, name: string, config: GraphcodeConfig): 
     }
   };
 
-  for (const level of REQ_LEVEL_ORDER) renderGroup(reqLevelLabel(t)[level], groups.get(level)!);
+  for (const level of REQ_LEVEL_ORDER) renderGroup(reqLevelLabel(config)[level], groups.get(level)!);
   renderGroup(t.rtmUnassigned, groups.get('unassigned')!);
 
   lines.push('', t.rtmFooter(gaps), '');
@@ -342,19 +337,20 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   // Stufen von oben nach unten, benannt nach dem, WAS geprueft wird (CR-GC-762). Die Prozessnummern
   // nennen Software und Hardware: dieselbe Lage gilt fuer beide.
   lines.push('| Level | Element | Verification | Tests | Coverage | Verdict |', '|---|---|---|---|---|---|');
-  lines.push(`| Validation | UC (${ucCount}) | validation (VAL.1) | ${valTests} | ${ucDurchgespielt} / ${ucCount} use cases played through | ${valVerdict} |`);
-  lines.push(`| System | SYS (${sysCount}) | system verification (SYS.5) | ${e2e} | ${sysReqVerified} / ${sysReqs.length} system requirements | ${sysVerdict} |`);
+  // CR-GC-920: jede Bezeichnung dieser Tabelle liest stufeLabel() aus aspice.ts.
+  lines.push(`| Validation | UC (${ucCount}) | ${stufeLabel('validation')} | ${valTests} | ${ucDurchgespielt} / ${ucCount} use cases played through | ${valVerdict} |`);
+  lines.push(`| System | SYS (${sysCount}) | ${stufeLabel('system')} | ${e2e} | ${sysReqVerified} / ${sysReqs.length} system requirements | ${sysVerdict} |`);
   lines.push(
-    `| Use-case | UC (${ucCount}) | requirements verification (SWE.6 · HWE.4) | ${ucLevel} | ${ucScenario} / ${ucCount} use cases | ${ucVerdict} |`,
+    `| Use-case | UC (${ucCount}) | ${stufeLabel('requirements')} | ${ucLevel} | ${ucScenario} / ${ucCount} use cases | ${ucVerdict} |`,
   );
   lines.push(
-    `| Integration | FUNC↔FUNC (${totalConn} conn) | integration verification (SYS.4 · SWE.5) | ${chainLevel} | ${coveredConn} / ${totalConn} connections | ${connVerdict} |`,
+    `| Integration | FUNC↔FUNC (${totalConn} conn) | ${stufeLabel('integration')} | ${chainLevel} | ${coveredConn} / ${totalConn} connections | ${connVerdict} |`,
   );
   lines.push(
-    `| Interface | SCHEMA (${schemas.length}) | integration verification (SYS.4 · SWE.5) | ${schemaTests} | ${schemaVerified} / ${schemas.length} schemas | ${schemas.length === 0 ? '—' : schemaVerified >= schemas.length ? '✓' : `⚠ ${schemas.length - schemaVerified} without a test`} |`,
+    `| Interface | SCHEMA (${schemas.length}) | ${stufeLabel('interface')} | ${schemaTests} | ${schemaVerified} / ${schemas.length} schemas | ${schemas.length === 0 ? '—' : schemaVerified >= schemas.length ? '✓' : `⚠ ${schemas.length - schemaVerified} without a test`} |`,
   );
-  lines.push(`| Module | MOD (${modCount}) | component verification (SWE.5 · HWE.3) | ${modLevel} | ${modVerified} / ${modCount} | ${anteil(modVerified, modCount)} |`);
-  lines.push(`| Function | FUNC (${units.length}) | unit verification (SWE.4 · HWE.3) | ${unit} | ${funcVerified} / ${units.length} | ${anteil(funcVerified, units.length)} |`);
+  lines.push(`| Module | MOD (${modCount}) | ${stufeLabel('component')} | ${modLevel} | ${modVerified} / ${modCount} | ${anteil(modVerified, modCount)} |`);
+  lines.push(`| Function | FUNC (${units.length}) | ${stufeLabel('unit')} | ${unit} | ${funcVerified} / ${units.length} | ${anteil(funcVerified, units.length)} |`);
   lines.push(`| (no position) | TEST | — | ${ohneLage} | verifies no REQ or SCHEMA | ${ohneLage === 0 ? '✓' : `⚠ ${ohneLage} without a position`} |`);
   lines.push('');
   lines.push(

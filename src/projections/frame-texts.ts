@@ -118,9 +118,6 @@ const de = {
   icdNotBound: 'noch nicht gebunden (Entwurf)',
   icdNoRealRef: '⚠ kein realRef (R-26)',
   rtmSubtitle: (n: number): string => `${n} REQ rows, nach Ebene gruppiert, innerhalb sortiert nach uid. Deterministisch generiert.`,
-  rtmLevelFunctional: 'funktional (SWE.1 · HWE.1)',
-  rtmLevelIntegration: 'Architektur (SYS.3 · SWE.2)',
-  rtmLevelComponent: 'Entwurf (SWE.3 · HWE.2)',
   rtmUnassigned: 'ohne Anker (unassigned)',
   rtmFooter: (gaps: number): string =>
     `> Coverage gap = ${gaps} REQ without verify (R-01). Ebene = gefundener Pfad zum ` +
@@ -259,9 +256,6 @@ const en: FrameTexts = {
   icdNotBound: 'not yet bound (draft)',
   icdNoRealRef: '⚠ no realRef (R-26)',
   rtmSubtitle: (n) => `${n} REQ rows, grouped by level, sorted by uid within a group. Generated deterministically.`,
-  rtmLevelFunctional: 'functional (SWE.1 · HWE.1)',
-  rtmLevelIntegration: 'architecture (SYS.3 · SWE.2)',
-  rtmLevelComponent: 'design (SWE.3 · HWE.2)',
   rtmUnassigned: 'without anchor (unassigned)',
   rtmFooter: (gaps) =>
     `> Coverage gap = ${gaps} REQ without verify (R-01). Level = path found to the ` +

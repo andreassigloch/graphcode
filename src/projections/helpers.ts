@@ -15,6 +15,7 @@
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { readReqRole, type ReqRole } from '@sigloch/contracts/se';
 import { byUid } from './exporter.js';
+import type { TestLevel } from './aspice.js';
 
 export function nodesOfType(graph: Graph, type: string): GraphNode[] {
   return graph.nodes.filter((n) => n.type === type).sort(byUid);
@@ -85,23 +86,24 @@ export function testLevel(n: GraphNode): string {
   return typeof top === 'string' ? top : '';
 }
 
-/** The verification level of a test — named after what it verifies, as Automotive SPICE does. */
-export type TestLevel = 'system' | 'requirements' | 'integration' | 'interface' | 'component' | 'unit';
+/** The verification level of a test — its keys and process names live in aspice.ts. */
+export type { TestLevel };
 
 /**
  * Verification level(s) of a TEST, derived from the graph POSITION of the REQ(s) it verifies
  * (CR-GC-240; named after the norm since CR-GC-762). The level says WHAT is verified, not how the
  * test is written — Automotive SPICE orders verification by the left side of the V:
  *
- *   REQ composed or satisfied by the SYS → system verification    (SYS.5)
- *   REQ composed by a UC         → requirements verification      (SWE.6 · HWE.4)
- *   REQ satisfied by an FCHAIN   → integration verification       (SYS.4 · SWE.5)
- *   SCHEMA (the contract of a flow) → integration verification    (SYS.4 · SWE.5): a test on a
- *                                   schema verifies an interface between elements
- *   REQ satisfied by a MOD       → component verification         (SWE.5 · HWE.3)
- *   REQ satisfied by a FUNC      → unit verification              (SWE.4 · HWE.3)
+ *   REQ composed or satisfied by the SYS → system
+ *   REQ composed by a UC         → requirements
+ *   REQ satisfied by an FCHAIN   → integration
+ *   SCHEMA (the contract of a flow) → interface: a test on a schema verifies an interface
+ *                                   between elements
+ *   REQ satisfied by a MOD       → component
+ *   REQ satisfied by a FUNC      → unit
  *
- * Validation (VAL.1) is counted per UC in renderTestConcept: a REQ the UC composes and the SYS carries.
+ * The keys and their process names are the table in aspice.ts. Validation is counted per UC in
+ * renderTestConcept: a REQ the UC composes and the SYS carries.
  * A test inherits every level of every REQ it verifies (multi-assignment allowed).
  */
 export function levelsOfTest(
@@ -141,10 +143,12 @@ export type ReqLevel = 'system' | 'functional' | 'component' | 'integration';
  *
  * The assignment reaches a REQ over different legs depending on the layer:
  *
- *   SYS  -compose-> REQ   system      (A-SPICE SYS.2)
- *   UC   -compose-> REQ   functional  (SWE.1)
- *   FUNC -satisfy-> REQ   component   (SWE.2/3)   — also MOD
- *   FCHAIN -satisfy-> REQ integration (SWE.4/SYS.4)
+ *   SYS  -compose-> REQ   system
+ *   UC   -compose-> REQ   functional
+ *   FUNC -satisfy-> REQ   component   — also MOD
+ *   FCHAIN -satisfy-> REQ integration
+ *
+ * The process names of these groups are the table in aspice.ts.
  *   REQ  -compose-> REQ   RESOLVED TRANSITIVELY, not a layer of its own
  *
  * That last line is the point. A requirement derived from a system requirement is still a
