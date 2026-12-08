@@ -42,6 +42,8 @@ import {
   importCoverage,
   callCoverage,
   normalizeReqKinds,
+  TEST_FILE_EXEMPTIONS_FILE,
+  TestFileExemptionsSchema,
   type CallCoverage,
   type CodeFacts,
   type FileFacts,
@@ -220,6 +222,32 @@ export function extractCodeFacts(graph: CGraph, repoRoot: string): CodeFacts {
   return collectFacts(graph, repoRoot).facts;
 }
 
+// ITEM-2026-948: the import graph is the architecture between modules. A test file next to the
+// code and a non-code target (`import './x.css'`) are no module's endpoint — counted, they land
+// in `importCoverage.unassigned` where no model edit can fix them. Only the edges are narrowed:
+// the file scan keeps the test files, RC-02 resolves testRefs against them; RC-14 lists them.
+const TEST_FILE = /\.(test|spec)\.[^/]+$/;
+
+// CR-GC-1067: every test file under `tests/` and the source roots, for RC-14. `undefined` = nowhere to look.
+function extractTestFiles(repoRoot: string, layout: SourceLayout): string[] | undefined {
+  const testsDir = join(repoRoot, 'tests');
+  const roots = [...(existsSync(testsDir) ? [testsDir] : []), ...layout.roots];
+  if (roots.length === 0) return undefined;
+  const found = roots.flatMap(walkSourceFiles).filter((abs) => TEST_FILE.test(abs)).map((abs) => relative(repoRoot, abs));
+  return [...new Set(found)].sort();
+}
+
+// CR-GC-1067: the exemption list of RC-14. Missing file = no field; broken file = error naming path and reason.
+function readTestFileExemptions(repoRoot: string): Record<string, string> | undefined {
+  const path = join(repoRoot, TEST_FILE_EXEMPTIONS_FILE);
+  if (!existsSync(path)) return undefined;
+  try {
+    return TestFileExemptionsSchema.parse(JSON.parse(readFileSync(path, 'utf8')));
+  } catch (err) {
+    throw new Error(`${TEST_FILE_EXEMPTIONS_FILE} is invalid (${path}): ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 /** Facts und die Reichweite des Modus-Lieferanten aus EINEM Lauf (CR-GC-1090). */
 function collectFacts(graph: CGraph, repoRoot: string): { facts: CodeFacts; modeCoverage: ModeMachineCoverage } {
   const referenced = new Set<string>();
@@ -262,6 +290,8 @@ function collectFacts(graph: CGraph, repoRoot: string): { facts: CodeFacts; mode
     crFiles: extractCrFiles(repoRoot),
     ...extractCallFacts(repoRoot),
     modeMachines: modes.machines,
+    testFiles: extractTestFiles(repoRoot, layout),
+    testFileExemptions: readTestFileExemptions(repoRoot),
   };
   return { facts, modeCoverage: modes.coverage };
 }
@@ -342,12 +372,6 @@ function walkSourceFiles(root: string): string[] {
   visit(root);
   return out;
 }
-
-// ITEM-2026-948: the import graph is the architecture between modules. A test file next to the
-// code and a non-code target (`import './x.css'`) are no module's endpoint — counted, they land
-// in `importCoverage.unassigned` where no model edit can fix them. Only the edges are narrowed:
-// the file scan above keeps the test files, RC-02 resolves testRefs against them.
-const TEST_FILE = /\.(test|spec)\.[^/]+$/;
 
 export function extractImportEdges(repoRoot: string, layout: SourceLayout = sourceLayout(repoRoot)): ImportEdge[] {
   const seen = new Set<string>();

@@ -74,6 +74,8 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
     // RC-09 = 0: jeder lokal gebundene Zod-Vertrag wird nur in seiner modellierten Datei geparst.
     expect(v.filter((x) => x.ruleId === 'RC-08')).toEqual([]);
     expect(v.filter((x) => x.ruleId === 'RC-09')).toEqual([]);
+    // CR-GC-1067: jede Testdatei gehoert einem TEST oder steht mit Grund in tests/testdateien-ausnahmen.json.
+    expect(v.filter((x) => x.ruleId === 'RC-14')).toEqual([]);
     // CR-GC-643: dazu gehoeren die Attributvertraege. Vor der Umstellung auf den Familienleser
     // (CR-SM-360) parsten 6 graphcode-Dateien `TestRefsSchema` und 3 `RealRefSchema` selbst —
     // gemessen an diesem Modell (RC-09 = 2), sobald SCHEMA-test-refs / SCHEMA-real-ref darin standen.
@@ -516,5 +518,76 @@ describe('toOntologyGraph: the canonical order pins the VIOLATION SEQUENCE (CR-S
     const key = (v: { rule_id: string; element_id: string }) => `${v.rule_id}|${v.element_id}`;
     expect(inOrder.length).toBeGreaterThan(0);
     expect(reversed.map(key)).toEqual(inOrder.map(key));
+  });
+});
+
+// ── CR-GC-1067: testFiles + testFileExemptions → RC-14 ──
+describe('TEST-code-conformance: testFiles und Ausnahmeliste speisen RC-14 (CR-GC-1067)', () => {
+  let dir: string;
+  const exemptionsPath = () => join(dir, 'tests', 'testdateien-ausnahmen.json');
+  const facts = (root = dir) => extractCodeFacts({ nodes: [], edges: [] } as never, root);
+
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'graphcode-rc14-'));
+    mkdirSync(join(dir, 'src'), { recursive: true });
+    mkdirSync(join(dir, 'tests'), { recursive: true });
+    writeFileSync(join(dir, 'src', 'x.ts'), 'export const x = 1;\n');
+    writeFileSync(join(dir, 'src', 'x.spec.ts'), "import { x } from './x.js';\nvoid x;\n");
+    writeFileSync(join(dir, 'tests', 'a.test.ts'), 'export {};\n');
+    writeFileSync(join(dir, 'tests', 'b.test.ts'), 'export {};\n');
+    writeFileSync(join(dir, 'tests', 'helper.ts'), 'export {};\n');
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  const graph = () => ({
+    nodes: [
+      { uid: 'SYS-s', type: 'SYS', name: 's', description: '', attributes: {} },
+      { uid: 'TEST-a', type: 'TEST', name: 'a', description: '', attributes: { testRefs: [{ file: 'tests/a.test.ts', tool: 'vitest' }] } },
+    ],
+    edges: [],
+  });
+  const rc14 = () =>
+    conformanceEvaluation({ getGraph: () => graph(), getRepoRoot: () => dir } as never).violations.filter((v) => v.ruleId === 'RC-14');
+
+  it('testFiles lists test files of tests/ and the source roots, not plain sources', () => {
+    expect(facts().testFiles).toEqual(['src/x.spec.ts', 'tests/a.test.ts', 'tests/b.test.ts']);
+  });
+
+  it('without tests/ and source roots testFiles stays undefined', () => {
+    const empty = mkdtempSync(join(tmpdir(), 'graphcode-rc14-empty-'));
+    try {
+      expect(facts(empty).testFiles).toBeUndefined();
+    } finally {
+      rmSync(empty, { recursive: true, force: true });
+    }
+  });
+
+  it('the exemption list is read; without the file the field is absent', () => {
+    expect(facts().testFileExemptions).toBeUndefined();
+    writeFileSync(exemptionsPath(), JSON.stringify({ 'src/x.spec.ts': 'Hilfsmessung' }));
+    try {
+      expect(facts().testFileExemptions).toEqual({ 'src/x.spec.ts': 'Hilfsmessung' });
+    } finally {
+      rmSync(exemptionsPath());
+    }
+  });
+
+  it('an empty reason aborts with the path; broken JSON too', () => {
+    try {
+      writeFileSync(exemptionsPath(), JSON.stringify({ 'src/x.spec.ts': '' }));
+      expect(() => facts()).toThrow(/tests\/testdateien-ausnahmen\.json/);
+      writeFileSync(exemptionsPath(), '{ nope');
+      expect(() => facts()).toThrow(/tests\/testdateien-ausnahmen\.json/);
+    } finally {
+      rmSync(exemptionsPath(), { force: true });
+    }
+  });
+
+  it('end to end: RC-14 names the unbound test files, not the bound one', () => {
+    const v = rc14();
+    expect(v).toHaveLength(2);
+    expect(v.some((x) => x.message.includes('src/x.spec.ts'))).toBe(true);
+    expect(v.some((x) => x.message.includes('tests/b.test.ts'))).toBe(true);
+    expect(v.some((x) => x.message.includes('tests/a.test.ts'))).toBe(false);
   });
 });

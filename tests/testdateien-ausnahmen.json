@@ -1,0 +1,17 @@
+{
+  "tests/arch.optimization-dry-run.spike.test.ts": "Spike: misst den Probelauf einer Architekturoptimierung auf einer eingefrorenen Modellkopie und urteilt nicht; die Zahlen stehen im CR.",
+  "tests/claude-md-cr-knoten.test.ts": "Prüft den Wortlaut der CLAUDE.md dieses Repos zum CR-Knoten; eine Regel für die Doku des Repos, keine Anforderung an graphcode.",
+  "tests/cr-done-kein-open-kopf.test.ts": "Prüft die CR-Ablage dieses Repos (kein CR in done nennt sich Open); Ordnung der Ablage, keine Anforderung an graphcode.",
+  "tests/cr-messung.test.ts": "Prüft das Messwerkzeug scripts/cr-messung.mjs (eine Zeile Werkzeugnutzung je CR-Abschluss); Messung, keine Anforderung an graphcode.",
+  "tests/git-env-isolation.test.ts": "Sichert die Testumgebung: Testläufe schreiben nicht in das Repo, das sie startet; keine Anforderung an graphcode.",
+  "tests/lockfile-sync.test.ts": "Prüft, dass package.json und package-lock.json übereinstimmen, damit npm ci auf einer frischen Maschine gelingt; Ordnung des Repos, keine Anforderung an graphcode.",
+  "tests/messung.test.ts": "Prüft das Messwerkzeug npm run messung (Runner und stand.md); Messung, keine Anforderung an graphcode.",
+  "tests/migrate-req-kinds.test.ts": "Prüft das einmalige Migrationsskript scripts/migrate-req-kinds.mjs; keine dauerhafte Anforderung an graphcode.",
+  "tests/randbreiten.test.ts": "Messung: hält die Verteilung der Randbreite auf den eingefrorenen Familiengraphen fest und urteilt nicht.",
+  "tests/repository-style.spike.test.ts": "Spike (CR-DRAFT-GC-466): Trockenübung im Wegwerf-Store, ob eine Modellkorrektur die Steuerung bewegt.",
+  "tests/sichten-nicht-in-git.test.ts": "Prüft, dass dieses Repo docs/views nicht versioniert; Ordnung des Repos, keine Anforderung an graphcode.",
+  "tests/steering.convergence-witness.spike.test.ts": "Spike (CR-GC-407): misst die Konvergenz der Steuerung; das Ergebnis steht im CR.",
+  "tests/steuerwert.gleich-nach-r6-entfernung.test.ts": "Gleichheitsprüfung des abgeschlossenen Umbaus CR-GC-1045 (Steuerwert vor und nach dem Entfernen der R6-Anzeige); keine eigene Anforderung.",
+  "tests/suggest.gleiche-vorschlaege.test.ts": "Gleichheitsprüfung des abgeschlossenen Umbaus CR-GC-1044 (dieselben Vorschläge in derselben Reihenfolge); keine eigene Anforderung.",
+  "tests/whitebox-messung.test.ts": "Messung (CR-GC-741): Whitebox gegen die geänderten Knoten der CR-Historie; prüft keine Abnahme."
+}

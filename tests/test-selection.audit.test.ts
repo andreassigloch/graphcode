@@ -382,6 +382,8 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
   // hat jetzt einen erzeugten Test mit verify; er prueft genau den Vertrag, den der Uebersetzer erzeugt.
   // CR-GC-1007: plus der erzeugte Vertragstest SCHEMA-format-e (TEST-vertrag-format-e) — der Uebersetzer
   // parst `FormatEInputSchema`, also gehoert der Test dieses Vertrags in die Auswahl.
+  // CR-GC-1067: plus tests/mcp.mutate-klammer-zeilenende.test.ts — jetzt an TEST-roundtrip gebunden; es
+  // prueft, dass eine Beschreibung mit eckiger Klammer durch den Uebersetzer unveraendert zurueckkommt.
   it('src/kernel/format-e-commands.ts waehlt aus dem Graphen genau den Handschnitt aus CR-GC-536', () => {
     const result = selectForChange(['src/kernel/format-e-commands.ts'], ctx);
 
@@ -389,6 +391,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       'tests/codec.roundtrip.test.ts',
       'tests/codec.validation.test.ts',
       'tests/mcp.mutate-input.test.ts',
+      'tests/mcp.mutate-klammer-zeilenende.test.ts',
       'tests/mutate.edge-only-batch.test.ts',
       'tests/mutate.formate-name.test.ts',
       'tests/mutate.schema-guard.test.ts',
