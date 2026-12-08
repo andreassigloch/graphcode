@@ -896,6 +896,13 @@
       "commitRef": "8734ff3"
     },
     {
+      "id": "CR-GC-1110",
+      "type": "CR",
+      "name": "Zählregel: Exit 1 von graphcode status ist eine Antwort, kein Fehler",
+      "description": "docs/cr/done/CR-GC-1110-za-hlregel-exit-1-von-graphcode-status-i.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-112",
       "type": "CR",
       "name": "CLI graphcode init|update|remove",
@@ -43719,5 +43726,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1846
+  "graphVersion": 1848
 }
