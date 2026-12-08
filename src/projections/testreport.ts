@@ -218,9 +218,10 @@ export function bindTestReportTools(ctx: ToolPort) {
             },
           };
         });
-        const result = await harness.mutate(commands);
+        const { result, states } = await harness.mutateWithStates(commands);
         // Kein Audit-Bypass (CR-GC-232): der Ingest wird geloggt wie jeder gated Write.
-        await recordAudit(input.consumerId, result, commands);
+        // Das Paar vorher/nachher liefert touchedUids an den Eintrag (CR-GC-1112), wie bei graph_mutate.
+        await recordAudit(input.consumerId, result, commands, { states });
         return GraphTestIngestAnswerSchema.parse({
           applied: result.success ? plan.assignments.length + plan.bindings.length : 0,
           assignments: plan.assignments,

@@ -9,9 +9,9 @@
  * `ToolPort` ist die Interface-Segregation dazu: die fünf Member, die eine Tool-Fabrik
  * tatsächlich destrukturiert. Den vollen Host-Kontext (`ToolContext` — Codec, Audit-
  * Origin, Session, OCC …) kennt nur die Oberfläche; `ToolContext extends ToolPort`.
- * `recordAudit` steht hier OHNE den optionalen `stamps`-Parameter — den kennt nur der
- * Gate-Pfad der Oberfläche, und keine Fabrik übergibt ihn. Ein Kontext mit dem
- * zusätzlichen optionalen Parameter bleibt dem Port zuweisbar.
+ * `recordAudit` steht hier mit dem Stempel `states` (Paar vorher/nachher des Gates, CR-GC-1112),
+ * den auch der Ingest übergibt; die übrigen Stempel (respondsTo, editSource, skill) kennt nur der
+ * Gate-Pfad der Oberfläche. Ein Kontext mit weiteren optionalen Stempelfeldern bleibt dem Port zuweisbar.
  *
  * CR-GC-547: die drei Vertraege sind **Zod-first**. Vorher standen sie nur als TS-Typen da —
  * zur Laufzeit hielt sie nichts, und R-32/RC-04 hatten recht: ein realisierter SCHEMA ohne
@@ -35,6 +35,7 @@
 import { z, type ZodObject, type ZodRawShape, type ZodType } from 'zod/v4';
 import type { AuditLog } from '@sigloch/graph-api-core';
 import type { MutateCommand, MutateResult } from '@sigloch/contracts/harness';
+import type { GateOutcome } from './gate.js';
 import type { GraphCodeHarness } from './harness.js';
 import type { Arbeitsmenge } from './measure/working-set.js';
 
@@ -112,7 +113,12 @@ export interface ToolPort {
   /** Read accessor for the applied-batch counter (never a settable field). */
   graphVersion(): number;
   /** Der EINE Schreiber von Version und Audit-Log (kein Audit-Bypass, CR-GC-232). */
-  recordAudit(consumerId: string, result: MutateResult, commands?: MutateCommand[]): Promise<void>;
+  recordAudit(
+    consumerId: string,
+    result: MutateResult,
+    commands?: MutateCommand[],
+    stamps?: { states?: GateOutcome['states'] },
+  ): Promise<void>;
   /** Serialisiert Tool-Schreibpfade (OCC, CR-GC-3xx) — eine Schreibkette, nie zwei. */
   serializeToolWrite<T>(body: () => Promise<T>): Promise<T>;
   /**

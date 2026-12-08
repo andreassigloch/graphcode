@@ -904,6 +904,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1112",
+      "type": "CR",
+      "name": "graph_test_ingest schreibt touchedUids ins Gate-Protokoll",
+      "description": "docs/cr/open/CR-GC-1112-graph-test-ingest-schreibt-toucheduids-i.md"
+    },
+    {
       "id": "CR-GC-112",
       "type": "CR",
       "name": "CLI graphcode init|update|remove",
@@ -9598,7 +9604,7 @@
       "id": "FUNC-test-ingest",
       "type": "FUNC",
       "name": "graph_test_ingest",
-      "description": "Das Werkzeug graph_test_ingest, der Rueckweg von graph_tests: ordnet die Ergebnisse eines Testlaufs ueber testRef.file den TEST-Knoten zu und schreibt je Knoten ein update-node mit result und ranAt durch das Apply-Gate. Mit einem changeSet nimmt es das Ergebnis an jedem betroffenen TEST zurueck, ausser derselbe Aufruf liefert ein frisches; die betroffene Menge bezieht es aus der Testauswahl. Den Lauf selbst startet der Aufrufer. (CR-GC-509, CR-GC-799)",
+      "description": "Das Werkzeug graph_test_ingest, der Rueckweg von graph_tests: ordnet die Ergebnisse eines Testlaufs ueber testRef.file den TEST-Knoten zu und schreibt je Knoten ein update-node mit result und ranAt durch das Apply-Gate. Mit einem changeSet nimmt es das Ergebnis an jedem betroffenen TEST zurueck, ausser derselbe Aufruf liefert ein frisches; die betroffene Menge bezieht es aus der Testauswahl. Den Lauf selbst startet der Aufrufer. Das Paar vorher/nachher des Gates gibt es an recordAudit, damit der Eintrag die berührten TEST-Knoten in touchedUids trägt. (CR-GC-509, CR-GC-799, CR-GC-1112)",
       "status": "done",
       "realRef": {
         "file": "src/projections/testreport.ts",
@@ -10923,6 +10929,15 @@
       "type": "REQ",
       "name": "SysML-Text in ein Modell einlesen",
       "description": "Wenn der Auftraggeber graphcode import-sysml <datei> aufruft, dann nennt die Meldung die Befunde des Imports und das Urteil des Gates und die graphVersion bleibt gleich; mit --apply legt das Verb nur fehlende Knoten und Kanten an, ändert und löscht nichts, und der Import einer Datei aus render sysml desselben Graphen legt nichts an. (CR-GC-1084)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-ingest-beruehrte-elemente",
+      "type": "REQ",
+      "name": "Ingest-Eintrag nennt berührte Elemente",
+      "description": "Wenn graph_test_ingest Testergebnisse durch das Gate schreibt, trägt der Eintrag im Gate-Protokoll die berührten TEST-Knoten in touchedUids, sodass eine spätere OCC-Ablehnung sie in changedUids nennt und ohne Überschneidung nicht „re-read“ sagt.",
       "kinds": [
         "functional"
       ]
@@ -15499,6 +15514,19 @@
       ]
     },
     {
+      "id": "TEST-ingest-beruehrte-elemente",
+      "type": "TEST",
+      "name": "Ingest-Eintrag mit berührten Elementen",
+      "description": "Meldet über graph_test_ingest ein Ergebnis an TEST T; der Audit-Eintrag trägt touchedUids mit T; ein Batch mit alter baseVersion auf ein anderes Element bekommt die Meldung mit dem Fall ohne Überschneidung, changedUids enthält T.",
+      "testRefs": [
+        {
+          "file": "tests/testreport.touched-uids.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
       "id": "TEST-init-verb",
       "type": "TEST",
       "name": "init-Verb-Test",
@@ -16514,9 +16542,7 @@
         {
           "file": "tests/test-selection.audit.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17095,9 +17121,7 @@
         {
           "file": "tests/testreport.ruecknahme.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17145,9 +17169,7 @@
         {
           "file": "tests/test-von-hand.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "integration"
         }
       ]
     },
@@ -17159,9 +17181,7 @@
       "testRefs": [
         {
           "file": "tests/testreport.kopf-bindung.test.ts",
-          "tool": "vitest",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "tool": "vitest"
         }
       ]
     },
@@ -17191,9 +17211,7 @@
         {
           "file": "tests/testreport.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -17925,9 +17943,7 @@
         {
           "file": "tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18629,9 +18645,7 @@
         {
           "file": "tests/vertrag/SCHEMA-test-ingest-answer.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -18644,9 +18658,7 @@
         {
           "file": "tests/vertrag/SCHEMA-test-ingest-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-04T11:43:21.364Z"
+          "level": "unit"
         }
       ]
     },
@@ -20806,6 +20818,16 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1112",
+      "target": "FUNC-test-ingest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1112",
+      "target": "REQ-ingest-beruehrte-elemente",
+      "type": "relation"
     },
     {
       "source": "CR-GC-112",
@@ -38333,6 +38355,11 @@
     },
     {
       "source": "FUNC-test-ingest",
+      "target": "REQ-ingest-beruehrte-elemente",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-test-ingest",
       "target": "REQ-ingest-je-testref",
       "type": "satisfy"
     },
@@ -38879,6 +38906,11 @@
     {
       "source": "REQ-audit-trail",
       "target": "REQ-audit-trail-liefert-zuege",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-audit-trail",
+      "target": "REQ-ingest-beruehrte-elemente",
       "type": "compose"
     },
     {
@@ -41155,6 +41187,11 @@
     {
       "source": "TEST-import-sysml",
       "target": "REQ-import-sysml",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-ingest-beruehrte-elemente",
+      "target": "REQ-ingest-beruehrte-elemente",
       "type": "verify"
     },
     {
@@ -43789,5 +43826,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 3
+  "graphVersion": 7
 }
