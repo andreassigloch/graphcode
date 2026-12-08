@@ -5005,7 +5005,7 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "6969e24b50ac7dd4",
+      "hash": "113106e0d2a8b3f8",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -5042,11 +5042,13 @@
         "src/loop/",
         "src/loop/se-plan.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "src/surface/",
@@ -22461,6 +22463,31 @@
         "src/projections/verification-report.ts",
         "src/surface/",
         "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/testuebersicht-folgt-rtm.test.ts": {
+      "hash": "0ad6186f4b9ab952",
+      "liest": [
+        "docs/graph/graphcode.graph.json"
+      ],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/rtm.ts",
+        "src/projections/srs.ts",
+        "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

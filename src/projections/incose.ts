@@ -20,11 +20,11 @@ import { toOntologyGraph } from '../kernel/conformance.js';
 import type { GraphcodeConfig } from '../kernel/config.js';
 import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { generatedHeader, cell } from './exporter.js';
-import { stufeLabel } from './aspice.js';
+import { stufeLabel, REQ_EBENEN, type ReqEbene } from './aspice.js';
 // CR-GC-327: DIESELBE Lesart von "was ist das Ergebnis dieses TEST" wie der
 // Prüfreport — inklusive `not-run` statt Leerstring. Kein zweiter Begriff.
 import { resultOf } from './verification-report.js';
-import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, levelsOfTest, rolledUpCoverage, status, ref, refList, topoOrderMilestones, type TestLevel } from './helpers.js';
+import { nodesOfType, nodeIndex, adjacency, reqKinds, testLevel, testResult, levelsOfTest, reqEbene, rolledUpCoverage, status, ref, refList, topoOrderMilestones, type TestLevel } from './helpers.js';
 
 // ---------------------------------------------------------------------------
 // 3. NFR Register (RENDER · REQ kind=non-functional). Specimen #3.
@@ -120,7 +120,6 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   const t = frameTexts(config.frameTextLanguage);
   const idx = nodeIndex(graph);
   const tests = nodesOfType(graph, 'TEST');
-  const sysCount = nodesOfType(graph, 'SYS').length;
   const ucCount = nodesOfType(graph, 'UC').length;
   const funcCount = nodesOfType(graph, 'FUNC').length;
 
@@ -132,8 +131,9 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   const testsWith = (level: TestLevel): number =>
     tests.filter((t) => levelsByTest.get(t.uid)!.has(level)).length;
 
+  const valLevel = testsWith('validation');
   const e2e = testsWith('system');
-  const ucLevel = testsWith('requirements');
+  const reqLevel = testsWith('requirements');
   const chainLevel = testsWith('integration');
   const modLevel = testsWith('component');
   const unit = testsWith('unit');
@@ -150,35 +150,23 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   const schemas = nodesOfType(graph, 'SCHEMA');
   const schemaVerified = schemas.filter((sc) => (verify.rev.get(sc.uid) ?? []).length > 0).length;
   const schemaTests = testsWith('interface');
-  // Abdeckung der Systemzeile: gepruefte Systemanforderungen, nicht „Tests je System".
-  // compose und satisfy: RD-01 laesst das SYS eine REQ auch tragen (CR-GC-893).
-  const sysReqs = [
-    ...new Set(
-      nodesOfType(graph, 'SYS').flatMap((sy) =>
-        [...(compose.fwd.get(sy.uid) ?? []), ...(satisfy.fwd.get(sy.uid) ?? [])].filter((c) => idx.get(c)?.type === 'REQ'),
-      ),
-    ),
-  ];
-  const sysReqVerified = sysReqs.filter((rq) => (verify.rev.get(rq) ?? []).length > 0).length;
+  // CR-GC-1114: die REQ je Anforderungsebene nach reqEbene — dieselbe Zuordnung wie die RTM (nur compose).
+  const ebeneOf = new Map(nodesOfType(graph, 'REQ').map((rq) => [rq.uid, reqEbene(rq.uid, idx, compose)]));
+  const reqsOf = (...ebenen: ReqEbene[]): string[] =>
+    [...ebeneOf].filter(([, e]) => e !== 'ohne-herkunft' && ebenen.includes(e)).map(([uid]) => uid);
+  const verified = (uids: string[]): number => uids.filter((rq) => (verify.rev.get(rq) ?? []).length > 0).length;
+  const valReqs = reqsOf('stakeholder');
+  const sysReqs = reqsOf('system');
+  const derivedReqs = reqsOf('software', 'hardware');
+  const valVerified = verified(valReqs);
+  const sysReqVerified = verified(sysReqs);
+  const derivedVerified = verified(derivedReqs);
+  const sysUcCount = nodesOfType(graph, 'UC').filter((uc) => (compose.rev.get(uc.uid) ?? []).some((p) => idx.get(p)?.type === 'SYS')).length;
   const funcVerified = units.filter(geprueft).length;
   const modVerified = nodesOfType(graph, 'MOD').filter(geprueft).length;
   // CR-GC-893: ohne Lage ist ein Test, der nichts verifiziert, das die Pyramide einordnen kann —
   // gezaehlt nach der Lage im Graphen, nicht nach dem Attribut testRef.level.
   const ohneLage = tests.filter((t) => levelsByTest.get(t.uid)!.size === 0).length;
-
-  // CR-GC-893: Validierung liegt am UC. Ein UC gilt als durchgespielt, wenn eine von ihm komponierte
-  // REQ vom SYS getragen (das ganze System) und verifiziert ist — der Test spielt ihn als Nutzer durch.
-  const istSys = (uid: string): boolean => idx.get(uid)?.type === 'SYS';
-  const durchspielReqs = new Set<string>();
-  const ucDurchgespielt = nodesOfType(graph, 'UC').filter((uc) => {
-    const reqs = (compose.fwd.get(uc.uid) ?? []).filter(
-      (rq) => idx.get(rq)?.type === 'REQ' && (satisfy.rev.get(rq) ?? []).some(istSys) && (verify.rev.get(rq) ?? []).length > 0,
-    );
-    reqs.forEach((rq) => durchspielReqs.add(rq));
-    return reqs.length > 0;
-  }).length;
-  const valTests = tests.filter((t) => (verify.fwd.get(t.uid) ?? []).some((rq) => durchspielReqs.has(rq))).length;
-  const valVerdict = ucCount === 0 ? '—' : ucDurchgespielt >= ucCount ? '✓' : `⚠ ${ucCount - ucDurchgespielt} UC not played through`;
 
   // UC scenario coverage: a UC is "exercised" if ANY test verifies a REQ it
   // composes — no test-level filter (CR-GC-240 drops the old e2e/acceptance/
@@ -235,9 +223,11 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
     totalConn === 0 ? '—' : coveredConn >= totalConn ? '✓' : `✗ ${totalConn - coveredConn} uncovered`;
 
   // The E2E gap: ✗ MISSING when 0 E2E-level tests exist; ✓ otherwise. COMPUTED.
-  const sysVerdict = e2e === 0 ? '✗ MISSING — must be added' : '✓';
-  const sysGap = e2e === 0 ? `✗ ${e2e} tests — no system requirement is verified.  ← GAP` : `✓ ${e2e} test(s) of system requirements`;
-  const ucVerdict = ucScenario >= ucCount ? '✓' : `⚠ ${ucCount - ucScenario} UC without a verified requirement`;
+  const stufeVerdict = (n: number, von: number): string => (von === 0 ? '—' : n >= von ? '✓' : `⚠ ${von - n} without a test`);
+  const sysVerdict = e2e === 0 && sysReqs.length > 0 ? '✗ MISSING — must be added' : stufeVerdict(sysReqVerified, sysReqs.length);
+  const sysGap =
+    (e2e === 0 ? `✗ ${e2e} tests — no system requirement is verified.  ← GAP` : `✓ ${e2e} test(s) of system requirements`) +
+    ` · ${valLevel} validation test(s)`;
   const anteil = (n: number, von: number): string => (von === 0 ? '—' : n >= von ? '✓' : `⚠ ${von - n} without a verified requirement`);
 
   const lines: string[] = [
@@ -262,10 +252,14 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   // nennen Software und Hardware: dieselbe Lage gilt fuer beide.
   lines.push('| Level | Element | Verification | Tests | Coverage | Verdict |', '|---|---|---|---|---|---|');
   // CR-GC-920: jede Bezeichnung dieser Tabelle liest stufeLabel() aus aspice.ts.
-  lines.push(`| Validation | UC (${ucCount}) | ${stufeLabel('validation')} | ${valTests} | ${ucDurchgespielt} / ${ucCount} use cases played through | ${valVerdict} |`);
-  lines.push(`| System | SYS (${sysCount}) | ${stufeLabel('system')} | ${e2e} | ${sysReqVerified} / ${sysReqs.length} system requirements | ${sysVerdict} |`);
   lines.push(
-    `| Use-case | UC (${ucCount}) | ${stufeLabel('requirements')} | ${ucLevel} | ${ucScenario} / ${ucCount} use cases | ${ucVerdict} |`,
+    `| Validation | ${REQ_EBENEN.stakeholder.prozess} · UC (${sysUcCount}) · REQ (${valReqs.length}) | ${stufeLabel('validation')} | ${valLevel} | ${valVerified} / ${valReqs.length} stakeholder requirements verified | ${stufeVerdict(valVerified, valReqs.length)} |`,
+  );
+  lines.push(
+    `| System | REQ (${sysReqs.length}) | ${stufeLabel('system')} | ${e2e} | ${sysReqVerified} / ${sysReqs.length} system requirements · ${ucScenario} / ${ucCount} use cases | ${sysVerdict} |`,
+  );
+  lines.push(
+    `| Derived requirement | REQ (${derivedReqs.length}) | ${stufeLabel('requirements')} | ${reqLevel} | ${derivedVerified} / ${derivedReqs.length} derived requirements | ${stufeVerdict(derivedVerified, derivedReqs.length)} |`,
   );
   lines.push(
     `| Integration | FUNC↔FUNC (${totalConn} conn) | ${stufeLabel('integration')} | ${chainLevel} | ${coveredConn} / ${totalConn} connections | ${connVerdict} |`,
@@ -278,10 +272,10 @@ export function renderTestConcept(graph: Graph, name: string, config: GraphcodeC
   lines.push(`| (no position) | TEST | — | ${ohneLage} | verifies no REQ or SCHEMA | ${ohneLage === 0 ? '✓' : `⚠ ${ohneLage} without a position`} |`);
   lines.push('');
   lines.push(
-    `> GENERATED — the level of a TEST is the graph position of what it verifies (a REQ under SYS/UC/FCHAIN/MOD/FUNC, or a SCHEMA):`,
+    `> GENERATED — the level of a TEST is the graph position of what it verifies (a REQ by its level, or under FCHAIN/MOD/FUNC, or a SCHEMA):`,
     `> it says WHAT is verified, not how the test is written. A test of a system requirement counts as system`,
     `> verification even if it is a unit-style test — whether it plays the system through, this table cannot say.`,
-    `> Validation = a UC composes a REQ that the SYS carries and a TEST verifies: the use case is played through on the whole system.`,
+    `> Validation = a TEST verifies a stakeholder requirement, a REQ composed directly by the SYS; the level of a REQ comes only from compose, as in the RTM.`,
     `> Whether the intended users accept the result is a sign-off outside the graph.`,
     ...(composite > 0 ? [`> ${composite} composite FUNC without an own REQ are not counted: their children carry the REQ.`] : []),
     `> An untested FUNC↔FUNC connection (R-21) surfaces as ✗ (${coveredConn}/${totalConn} covered).`,

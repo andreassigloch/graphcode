@@ -15,7 +15,7 @@
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import { readReqRole, type ReqRole } from '@sigloch/contracts/se';
 import { byUid } from './exporter.js';
-import type { TestLevel, ReqEbene } from './aspice.js';
+import { REQ_EBENEN, type TestLevel, type ReqEbene } from './aspice.js';
 
 export function nodesOfType(graph: Graph, type: string): GraphNode[] {
   return graph.nodes.filter((n) => n.type === type).sort(byUid);
@@ -91,19 +91,16 @@ export type { TestLevel };
 
 /**
  * Verification level(s) of a TEST, derived from the graph POSITION of the REQ(s) it verifies
- * (CR-GC-240; named after the norm since CR-GC-762). The level says WHAT is verified, not how the
- * test is written — Automotive SPICE orders verification by the left side of the V:
+ * (CR-GC-240; named after the norm since CR-GC-762; one assignment with the RTM since CR-GC-1114).
+ * The level says WHAT is verified, not how the test is written:
  *
- *   REQ composed or satisfied by the SYS → system
- *   REQ composed by a UC         → requirements
+ *   REQ by its level (reqEbene, only from compose, as in the RTM) → the stage of that level in
+ *       aspice.ts: directly under SYS → validation, under a UC → system, under a REQ → requirements
  *   REQ satisfied by an FCHAIN   → integration
  *   SCHEMA (the contract of a flow) → interface: a test on a schema verifies an interface
- *                                   between elements
  *   REQ satisfied by a MOD       → component
  *   REQ satisfied by a FUNC      → unit
  *
- * The keys and their process names are the table in aspice.ts. Validation is counted per UC in
- * renderTestConcept: a REQ the UC composes and the SYS carries.
  * A test inherits every level of every REQ it verifies (multi-assignment allowed).
  */
 export function levelsOfTest(
@@ -117,15 +114,13 @@ export function levelsOfTest(
   for (const reqUid of verify.fwd.get(t.uid) ?? []) {
     // `verify` zeigt auf REQ oder SCHEMA (R-32): der Test am Schema prueft eine Schnittstelle.
     if (idx.get(reqUid)?.type === 'SCHEMA') levels.add('interface');
-    for (const parent of compose.rev.get(reqUid) ?? []) {
-      const type = idx.get(parent)?.type;
-      if (type === 'SYS') levels.add('system');
-      else if (type === 'UC') levels.add('requirements');
+    else {
+      const ebene = reqEbene(reqUid, idx, compose);
+      if (ebene !== 'ohne-herkunft') levels.add(REQ_EBENEN[ebene].stufe);
     }
     for (const satisfier of satisfy.rev.get(reqUid) ?? []) {
       const st = idx.get(satisfier)?.type;
-      if (st === 'SYS') levels.add('system'); // RD-01: SYS traegt eine REQ auch per satisfy (CR-GC-893)
-      else if (st === 'FUNC') levels.add('unit');
+      if (st === 'FUNC') levels.add('unit');
       else if (st === 'MOD') levels.add('component');
       else if (st === 'FCHAIN') levels.add('integration');
     }

@@ -438,9 +438,12 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
         { uid: 'UC-x', type: 'UC', name: 'UC', attributes: {} },
         { uid: 'FUNC-x', type: 'FUNC', name: 'F', attributes: {} },
         { uid: 'REQ-func', type: 'REQ', name: 'r', attributes: {} },
+        { uid: 'REQ-sys-offen', type: 'REQ', name: 'offen', attributes: {} },
         { uid: 'TEST-unit', type: 'TEST', name: 'unit', attributes: {} },
       ],
       edges: [
+        { sourceId: 'SYS-x', targetId: 'UC-x', edgeType: 'compose', attributes: {} },
+        { sourceId: 'UC-x', targetId: 'REQ-sys-offen', edgeType: 'compose', attributes: {} },
         { sourceId: 'FUNC-x', targetId: 'REQ-func', edgeType: 'satisfy', attributes: {} },
         { sourceId: 'TEST-unit', targetId: 'REQ-func', edgeType: 'verify', attributes: {} },
       ],
@@ -449,26 +452,18 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
     expect(md).toContain('✗ MISSING');
     expect(md).toContain('no system requirement is verified');
     // The System row reports 0 tests of system requirements, loudly — named after the norm (CR-GC-762).
-    expect(md).toMatch(/System \| SYS \(1\) \| system verification \(SYS\.5\) \| 0/);
+    expect(md).toMatch(/System \| REQ \(1\) \| system verification \(SYS\.5\) \| 0 \| 0 \/ 1 system requirements · 0 \/ 1 use cases \| ✗ MISSING/);
     expect(md).not.toContain('E2E');
 
-    // Adding a SYS-composed REQ verified by a test flips the row to ✓ — purely
-    // via graph position (CR-GC-240), still no testRef.level anywhere.
+    // A test of the system requirement (a REQ under a UC) flips the row to ✓ — purely
+    // via graph position (CR-GC-240, CR-GC-1114), still no testRef.level anywhere.
     const withE2e: Graph = {
-      nodes: [
-        ...zeroE2e.nodes,
-        { uid: 'REQ-sys', type: 'REQ', name: 'r2', attributes: {} },
-        { uid: 'TEST-e2e', type: 'TEST', name: 'e2e', attributes: {} },
-      ],
-      edges: [
-        ...zeroE2e.edges,
-        { sourceId: 'SYS-x', targetId: 'REQ-sys', edgeType: 'compose', attributes: {} },
-        { sourceId: 'TEST-e2e', targetId: 'REQ-sys', edgeType: 'verify', attributes: {} },
-      ],
+      nodes: [...zeroE2e.nodes, { uid: 'TEST-e2e', type: 'TEST', name: 'e2e', attributes: {} }],
+      edges: [...zeroE2e.edges, { sourceId: 'TEST-e2e', targetId: 'REQ-sys-offen', edgeType: 'verify', attributes: {} }],
     };
     const md2 = exportMarkdownDefault(withE2e, 'testconcept');
     expect(md2).not.toContain('✗ MISSING');
-    expect(md2).toMatch(/System \| SYS \(1\) \| system verification \(SYS\.5\) \| 1 \| 1 \/ 1 system requirements \| ✓/);
+    expect(md2).toMatch(/System \| REQ \(1\) \| system verification \(SYS\.5\) \| 1 \| 1 \/ 1 system requirements · 1 \/ 1 use cases \| ✓/);
   });
 
   it('CR-GC-240: full REQ coverage renders a clean pyramid with ZERO testRef.level attributes anywhere', () => {
@@ -504,11 +499,11 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
     expect(md).not.toContain('✗ MISSING');
     expect(md).not.toContain('GAP');
     expect(md).not.toContain('UC without a verified requirement');
-    expect(md).toMatch(/System \| SYS \(1\) \| system verification \(SYS\.5\) \| 1 \| 1 \/ 1 system requirements \| ✓/);
-    expect(md).toMatch(/Use-case \| UC \(2\) \| requirements verification \(SWE\.6 · HWE\.4\) \| 2 \| 2 \/ 2 use cases \| ✓/);
+    // CR-GC-1114: die Ebene folgt compose wie in der RTM — REQ unter SYS ist Validation, REQ unter UC System.
+    expect(md).toMatch(/Validation \| SYS\.1 · UC \(0\) · REQ \(1\) \| validation \(VAL\.1\) \| 1 \| 1 \/ 1 stakeholder requirements verified \| ✓/);
+    expect(md).toMatch(/System \| REQ \(2\) \| system verification \(SYS\.5\) \| 2 \| 2 \/ 2 system requirements · 2 \/ 2 use cases \| ✓/);
+    expect(md).toMatch(/Derived requirement \| REQ \(0\) \| requirements verification \(SWE\.6 · HWE\.4\) \| 0 \| 0 \/ 0 derived requirements \| —/);
     expect(md).toMatch(/Function \| FUNC \(1\) \| unit verification \(SWE\.4 · HWE\.3\) \| 1 \| 1 \/ 1 \| ✓/);
-    // CR-GC-893: die UC-REQ sind verifiziert, aber nicht vom SYS getragen — kein UC ist durchgespielt.
-    expect(md).toMatch(/Validation \| UC \(2\) \| validation \(VAL\.1\) \| 0 \| 0 \/ 2 use cases played through \| ⚠ 2 UC not played through/);
   });
 
   it('R-21: TestConcept flags a FUNC↔FUNC connection with no integration test as ✗ GAP', () => {
@@ -532,7 +527,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
     const md = exportMarkdownDefault(uncovered, 'testconcept');
     // FUNC↔FUNC integration sits in the integration band — ABOVE the unit row.
     expect(md.indexOf('| Integration | FUNC↔FUNC')).toBeLessThan(md.indexOf('| Function |'));
-    expect(md.indexOf('| Integration | FUNC↔FUNC')).toBeGreaterThan(md.indexOf('| Use-case |'));
+    expect(md.indexOf('| Integration | FUNC↔FUNC')).toBeGreaterThan(md.indexOf('| Derived requirement |'));
     expect(md).toContain('0/1 FUNC↔FUNC connections tested  ← GAP');
     expect(md).toMatch(/Integration \| FUNC↔FUNC \(1 conn\) \| integration verification \(SYS\.4 · SWE\.5\) \| 0 \| 0 \/ 1 connections \| ✗ 1 uncovered/);
 
@@ -591,34 +586,38 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
     expect(md).toContain('1 composite FUNC without an own REQ are not counted');
   });
 
-  it('CR-GC-893: Validierung liegt am UC — seine REQ, vom SYS getragen und verifiziert', () => {
+  it('CR-GC-1114: Validierung prueft die Stakeholder-Anforderung — eine REQ direkt unter SYS', () => {
     const base: Graph = {
       nodes: [
         { uid: 'SYS-s', type: 'SYS', name: 's', attributes: {} },
         { uid: 'UC-a', type: 'UC', name: 'a', attributes: {} },
         { uid: 'UC-b', type: 'UC', name: 'b', attributes: {} },
-        { uid: 'REQ-a-durch', type: 'REQ', name: 'a durchspielen', attributes: {} },
-        { uid: 'REQ-b-teil', type: 'REQ', name: 'b nur verifiziert', attributes: {} },
+        { uid: 'REQ-stake-ok', type: 'REQ', name: 'stakeholder getestet', attributes: {} },
+        { uid: 'REQ-stake-offen', type: 'REQ', name: 'stakeholder ohne Test', attributes: {} },
+        { uid: 'REQ-a', type: 'REQ', name: 'unter UC', attributes: {} },
+        { uid: 'TEST-stake', type: 'TEST', name: 'ts', attributes: {} },
         { uid: 'TEST-a', type: 'TEST', name: 'ta', attributes: {} },
-        { uid: 'TEST-b', type: 'TEST', name: 'tb', attributes: {} },
       ],
       edges: [
-        { sourceId: 'UC-a', targetId: 'REQ-a-durch', edgeType: 'compose', attributes: {} },
-        { sourceId: 'SYS-s', targetId: 'REQ-a-durch', edgeType: 'satisfy', attributes: {} },
-        { sourceId: 'TEST-a', targetId: 'REQ-a-durch', edgeType: 'verify', attributes: {} },
-        // UC-b: verifizierte REQ, aber nicht vom ganzen System getragen → nicht validiert
-        { sourceId: 'UC-b', targetId: 'REQ-b-teil', edgeType: 'compose', attributes: {} },
-        { sourceId: 'TEST-b', targetId: 'REQ-b-teil', edgeType: 'verify', attributes: {} },
+        { sourceId: 'SYS-s', targetId: 'UC-a', edgeType: 'compose', attributes: {} },
+        { sourceId: 'SYS-s', targetId: 'UC-b', edgeType: 'compose', attributes: {} },
+        { sourceId: 'SYS-s', targetId: 'REQ-stake-ok', edgeType: 'compose', attributes: {} },
+        { sourceId: 'SYS-s', targetId: 'REQ-stake-offen', edgeType: 'compose', attributes: {} },
+        { sourceId: 'UC-a', targetId: 'REQ-a', edgeType: 'compose', attributes: {} },
+        { sourceId: 'TEST-stake', targetId: 'REQ-stake-ok', edgeType: 'verify', attributes: {} },
+        { sourceId: 'TEST-a', targetId: 'REQ-a', edgeType: 'verify', attributes: {} },
       ],
     };
     const md = exportMarkdownDefault(base, 'testconcept');
     expect(md).not.toContain('no position in the model');
-    expect(md).toMatch(/Validation \| UC \(2\) \| validation \(VAL\.1\) \| 1 \| 1 \/ 2 use cases played through \| ⚠ 1 UC not played through/);
+    expect(md).toMatch(/Validation \| SYS\.1 · UC \(2\) · REQ \(2\) \| validation \(VAL\.1\) \| 1 \| 1 \/ 2 stakeholder requirements verified \| ⚠ 1 without a test/);
+    // der Test der REQ unter dem UC zaehlt als Systemverifikation, nicht als Validierung
+    expect(md).toMatch(/System \| REQ \(1\) \| system verification \(SYS\.5\) \| 1 \| 1 \/ 1 system requirements · 1 \/ 2 use cases \| ✓/);
     // die Validierung steht ueber der Systemzeile
     expect(md.indexOf('| Validation |')).toBeLessThan(md.indexOf('| System |'));
   });
 
-  it('CR-GC-893: eine vom SYS getragene REQ (satisfy, RD-01) liegt auf Systemebene', () => {
+  it('CR-GC-1114: eine vom SYS nur per satisfy getragene REQ hat keine Ebene — die Ebene kommt nur aus compose', () => {
     const g: Graph = {
       nodes: [
         { uid: 'SYS-s', type: 'SYS', name: 's', attributes: {} },
@@ -631,8 +630,9 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
       ],
     };
     const md = exportMarkdownDefault(g, 'testconcept');
-    expect(md).toMatch(/System \| SYS \(1\) \| system verification \(SYS\.5\) \| 1 \| 1 \/ 1 system requirements \| ✓/);
-    expect(md).toMatch(/\(no position\) \| TEST \| — \| 0 \|/);
+    expect(md).toMatch(/System \| REQ \(0\) \| system verification \(SYS\.5\) \| 0 \| 0 \/ 0 system requirements · 0 \/ 0 use cases \| —/);
+    expect(md).toMatch(/Validation \| SYS\.1 · UC \(0\) · REQ \(0\) \| validation \(VAL\.1\) \| 0 \|/);
+    expect(md).toMatch(/\(no position\) \| TEST \| — \| 1 \|/);
   });
 
   it('CR-GC-893: Zeile ohne Lage zaehlt Tests, die nichts verifizieren — nicht das Attribut level', () => {
