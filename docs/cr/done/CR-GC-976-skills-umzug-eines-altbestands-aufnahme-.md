@@ -34,6 +34,10 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 - Größe: Summe der vier Skills 42.312 Byte, vorher 42.488. Gekürzt sind Beispiele und Messzahlen ohne Regelwirkung (z. B. Zugangsliste, Stempel, Bauplan-Messfall).
 - se-conops steht auf Version 17; `tests/skill-automaten.test.ts` prüft die Zahl.
 - Neuer Test `tests/skill-altbestand.test.ts`; ich sah ihn rot (5 von 5 Fällen), als ich die Skill-Dateien auf den Stand vor dem Strang zurücksetzte.
+- Modell (Koordinator, nachgetragen): `TEST-skill-altbestand` verifiziert drei Anforderungen.
+  - `REQ-conops-zugangsliste`, `REQ-cdr-fragen-vor-dem-bau` und dazu `REQ-plan-stufe-null`, denn die Datei prüft auch den Satz in se-plan §2.
+  - Die drei Beschreibungen nennen jetzt den Altbestand als Eingabe, das erneute Lesen der Zugangsliste je Schnitt und den Durchlauf je Use Case.
+  - Ein TEST für die Datei, weil sie ein Testobjekt ist (FAQ `test-verifiziert-mehrere-req`).
 
 ---
 

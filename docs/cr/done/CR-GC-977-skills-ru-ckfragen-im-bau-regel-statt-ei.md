@@ -32,6 +32,12 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 - Größe: Die Summe der vier Skills sank von 42.488 auf 42.312 Byte; neuer Text ersetzt Beispiele und Messzahlen ohne Regelwirkung.
 - Der Skillkopf von se-bau steht auf Version 18, der von se-cdr auf Version 4.
 - Die Regel „Rang entscheidet“ steht im Test `tests/skill-bau-stopp-nach-rang.test.ts` (neu), die Suche in `tests/skill-bau-entscheidungen.test.ts`, die Bündelung in `tests/skill-cdr-regel-statt-einzelfall.test.ts`. Alle drei sah ich rot (8 von 8 Fällen), als ich die Skill-Dateien auf den Stand vor dem Strang zurücksetzte.
+- Modell (Koordinator, nachgetragen):
+  - `REQ-bau-nimmt-nichts-an` trägt die neue Regel (Verhalten stoppt, Detail baut mit der engeren Annahme weiter und nennt sie) und die Suche in den Entscheidungen.
+  - Sein Name lautet jetzt „Bau stoppt nach Rang“. Die uid bleibt, weil vorhandene uids bleiben; `graph_impact` zeigt nur drei Kanten (satisfy, compose, verify), die der Name nicht berührt.
+  - `TEST-skill-bau-entscheidungen` und `TEST-skill-bau-stopp-nach-rang` verifizieren diese REQ.
+  - `TEST-skill-cdr-regel-statt-einzelfall` verifiziert `REQ-cdr-fragen-vor-dem-bau`, deren Beschreibung die Bündelung nennt.
+  - `FUNC-se-bau` ist beschrieben wie die Regel.
 
 ---
 

@@ -31,6 +31,10 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 - Der Test `tests/skill-zugangsliste.test.ts` schnitt Stufe 0 bis zur Zeile „1. **Leaf functions**“; er endet jetzt an „1. **One milestone per use case.**“. `tests/se-plan.groups.test.ts` prüft „**Leaf functions** of the use case“ statt der Zeile „1. **Leaf functions**“.
 - Neuer Test `tests/skill-plan-meilenstein-je-uc.test.ts`; ich sah ihn rot (5 von 5 Fällen), als ich se-plan.md auf den Stand vor dem Strang zurücksetzte.
 - se-plan.md steht auf Version 18. Dieselbe Version trägt den Satz aus CR-GC-976 („Read the access list of `se-conops` anew at every cut“, §2).
+- Modell (Koordinator, nachgetragen):
+  - Neue `REQ-plan-meilenstein-je-use-case` (Erfüller `FUNC-se-plan`, unter `REQ-code-quality` wie `REQ-plan-gruppen`).
+  - `TEST-skill-plan-meilenstein-je-uc` verifiziert sie, und der CR trägt eine `relation`-Kante auf sie.
+  - Die Beschreibung von `FUNC-se-plan` nennt den Meilenstein je Use Case.
 
 ---
 

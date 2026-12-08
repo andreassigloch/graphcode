@@ -48,6 +48,13 @@ Die graphVersion beginnt in einem neuen Arbeitsordner bei 0 und nicht beim Trail
 - Fehlt der Snapshot oder der Trailer, gilt 0 (alte Snapshots vor CR-GC-300 tragen keinen Trailer). Eine Datei, die kein JSON ist, bricht den Start ab: der Seed liest dieselbe Datei und scheitert ebenso.
 - Der Export beim Herunterfahren entfaellt nur ohne Zug. `mutated` wird mit dem ersten angewandten Batch gesetzt und nicht zurueckgesetzt; ein zweiter Export ohne neuen Zug ist harmlos und bleibt ein einziger Pfad.
 - STRANG.md („Einhaengen“, `sinceVersion: 0`) bleibt richtig: die Eintraege des Strangs haben Versionen ab Trailer + 1 > 0. Kein Vorschlag an bok noetig. Ein engerer Wert (`sinceVersion = Trailer`) waere gleichwertig.
+- `readSnapshotVersion` bekommt keine eigene FUNC, sie laeuft unter `FUNC-seed-from-json`. Beide lesen dieselbe Datei aus derselben Ableitung `graphSnapshotRel`, in derselben Quelldatei. Eine eigene FUNC braeuchte eine eigene REQ fuer eine Zeile Lesen. Die Anforderung an den Startwert traegt der Aufrufer `FUNC-tool-context`.
+- Modell (Strang skills, Koordinator): `REQ-graph-version-monoton` mit dem Satz des Auftrags, unter `REQ-audit-trail`. Er hat zwei Teile in zwei Funktionen, darum zwei Kind-REQ mit je einem Erfueller (FAQ `ein-erfueller-je-anforderung`):
+  - `REQ-graph-version-start-ab-trailer` erfuellt `FUNC-tool-context`.
+  - `REQ-start-ohne-zug-snapshot-unveraendert` erfuellt `FUNC-auto-export`.
+  - `TEST-graph-version-start-from-snapshot` verifiziert alle drei REQ. Die Datei ist ein Testobjekt: ein Aufbau, drei Faelle.
+  - Die Beschreibungen von `FUNC-tool-context`, `FUNC-auto-export` und `FUNC-seed-from-json` sind ergaenzt.
+- Der CR hat keinen Knoten im Graphen: `cr new` lief ohne Host, und `cr nachschreiben` fuehrt ihn nicht. Darum traegt er keine `relation`-Kante; ein CR-Knoten von Hand ist verboten.
 
 ## Umfang
 
@@ -67,10 +74,8 @@ Modell: ohne Schreibzug aus diesem Lauf. Die Arbeitsvorbereitung ergaenzt die Be
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+Kein Schnitt bei `cr new`; nachgetragen aus dem Modell (graphVersion 5, Strang skills). Der CR loescht und ersetzt kein Element, er ergaenzt Beschreibungen und Anforderungen:
+- `FUNC-tool-context` (`src/surface/tool-context.ts`, `createToolContext`): sieben Wirkketten setzen sich aus ihr zusammen (Gate, Host-Start, Schleifenschluss, Zusammenfuehren, Skill-Bericht, Testmeldung, Testspur). Sie erfuellte vorher nur `REQ-audit-eintrag-code-stand`.
+- `FUNC-auto-export` (`src/projections/auto-export.ts`, `registerAutoExport`): vorher ohne Anforderung zum Herunterfahren; Test `tests/auto-export.test.ts`.
+- `FUNC-seed-from-json` (`src/kernel/harness-import.ts`): traegt `readSnapshotVersion`.
+- Tests: `tests/graph-version.start-from-snapshot.test.ts` (neu), mitgefahren `tests/auto-export.test.ts`, `tests/auto-export.shutdown-flush.test.ts`, `tests/mcp.occ.test.ts`.
