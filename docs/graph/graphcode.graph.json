@@ -951,7 +951,8 @@
       "id": "CR-GC-1117",
       "type": "CR",
       "name": "REQ zum Ende der Generierung an den Code angleichen",
-      "description": "docs/cr/open/CR-GC-1117-req-zum-ende-der-generierung-an-den-code.md"
+      "description": "docs/cr/done/CR-GC-1117-req-zum-ende-der-generierung-an-den-code.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1118",
@@ -46057,5 +46058,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1891
+  "graphVersion": 1892
 }

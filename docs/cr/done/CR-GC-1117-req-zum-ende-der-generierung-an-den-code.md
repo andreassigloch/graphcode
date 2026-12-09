@@ -34,7 +34,9 @@ Nur Modell. Beide REQ beschreiben das Verhalten des Codes (Entscheidung des Auto
 
 ## Entscheidungen
 
-1. `stalled` bleibt: Ist jeder offene Fund zurückgestellt, meldet die Generierung `stalled` ohne Fokus und nicht done. Die REQ folgen dem Code (Autor, 2026-12-09).
+| Frage | Festlegung | Begründung |
+|---|---|---|
+| Bleibt `stalled`, wenn jeder offene Fund zurückgestellt ist? | Ja: kein Fokus, nicht done, Übergabe an den Menschen. Die REQ folgen dem Code. | Entscheidung des Autors am 2026-12-09. |
 
 ## Im Bau entschieden
 
