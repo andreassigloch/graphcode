@@ -10051,7 +10051,8 @@
       "description": "Wenn der Skill se:author-actor aufgerufen wird, gibt er eine Anleitung zurück, die einen Teil des eigenen Produkts nie als Akteur gelten lässt und einen eigenen Speicher als sync-Fluss mit SCHEMA statt als Akteur schneidet.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-author-req-eine-uid-je-testdatei",
@@ -10060,7 +10061,8 @@
       "description": "Wenn der Skill se:author-req aufgerufen wird, gibt er eine Anleitung zurück, nach der der Kopfkommentar der Testdatei genau eine TEST-uid nennt und eine Datei, die schon zu einem TEST gehört, keinen zweiten bekommt.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-author-uc-name-nennt-beduerfnis",
@@ -10069,7 +10071,8 @@
       "description": "Wenn der Skill se:author-uc aufgerufen wird, gibt er eine Anleitung zurück, nach der ein UC- und ein Kettenname das Bedürfnis des Akteurs als Verb und Objekt nennt, nicht die Lösung.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-authoring-guide-nennt-kanten",
@@ -10228,7 +10231,8 @@
       "description": "Wenn der Skill se:close-violations aufgerufen wird, gibt er eine Anleitung zurück, die einen Befund nur abnimmt, wenn graph_authoring_guide die Regel als enumValues von acceptedFindings nennt, und jeden anderen im Modell behebt oder dem Nutzer vorlegt.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-code-governed-quality",
@@ -11261,17 +11265,6 @@
       ]
     },
     {
-      "id": "REQ-live-event-in-contracts",
-      "type": "REQ",
-      "name": "Live-Event-Contract in @sigloch/contracts",
-      "description": "LiveUpdateEvent/UpdateDomain (heute nur graphcode src/emit.ts) als Zod-Schema nach @sigloch/contracts publishen, damit Dashboard/Bridge denselben Vertrag importieren (kein Fork). Analog D1.",
-      "status": "done",
-      "created_at": "2026-06-17T00:00:00.000Z",
-      "kinds": [
-        "non-functional"
-      ]
-    },
-    {
       "id": "REQ-live-feed-gleich-export",
       "type": "REQ",
       "name": "Live-Feed ergibt den Stand des Exports",
@@ -12258,7 +12251,7 @@
       "kinds": [
         "non-functional"
       ],
-      "rationale": "FMEA CR-GC-798 FM-17, Quelle E Kreislauf der Analyse-Skills. Zweimal belegt (se-fmea, se-trade). Das Gate entdeckt den Zug sofort. Entscheidung des Autors: gelassen, ohne Gegenmassnahme; ITEM-2026-856.",
+      "rationale": "\"FMEA CR-GC-798 FM-17, Quelle E Kreislauf der Analyse-Skills. Zweimal belegt (se-fmea, se-trade). Das Gate entdeckt den Zug sofort. Zuerst gelassen ohne Gegenmassnahme (ITEM-2026-856); seit CR-GC-1118 wirken sieben Anleitungs-REQ als Gegenmassnahmen (Entscheidung des Autors, 2026-12-09).\"",
       "severity": 4,
       "occurrence": 4,
       "detection": 2
@@ -12559,17 +12552,6 @@
       "description": "Nach dem Ende einer Sitzung muss der Store-Lock freigegeben und der Sitzungseintrag entfernt sein; abgeraeumt wird genau einmal und in umgekehrter Aufbaureihenfolge, der Store-Lock zuletzt.",
       "kinds": [
         "functional"
-      ]
-    },
-    {
-      "id": "REQ-shared-views-no-fork",
-      "type": "REQ",
-      "name": "Geteilte View-Berechnung, kein Regel-Fork",
-      "description": "views.ts (testmatrix/FMEA/RTM/IRR/NFR/arch…) aus aimprove → @sigloch/graph-api-core; lokalen BQ-Regel-Fork (aimpro/src/contracts/se) retiren oder via Familie-Review nach contracts migrieren (Drift-Lock L1/L2).",
-      "status": "done",
-      "created_at": "2026-06-17T00:00:00.000Z",
-      "kinds": [
-        "non-functional"
       ]
     },
     {
@@ -13114,7 +13096,8 @@
       "description": "Wenn der Skill se:top-level aufgerufen wird, gibt er eine Anleitung zurück, nach der jede Kette einen Eingangsknoten hat, parallele Auslöser nur dort mit gleichem Vertrag stehen und ein Akteur in der Mitte erlaubt ist.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-trade-cr-ueber-aise",
@@ -13123,7 +13106,8 @@
       "description": "Wenn der Skill se-trade aufgerufen wird, gibt er eine Anleitung zurück, nach der npx cr new Nummer und CR-Knoten anlegt und npx cr close den Status setzt, und die den Status nie per graph_mutate schreibt. Kein ausgelieferter Skill nennt das Werkzeug aise.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-trajectory-ausloeser-gestempelt",
@@ -13188,7 +13172,8 @@
       "description": "Wenn der Skill se-umbau aufgerufen wird, gibt er eine Anleitung zurück, nach der erst der Ersatz steht, dann alle Verbraucher umziehen, dann das Alte fällt, und der Modellzug vor dem Löschen der Dateien läuft.",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-umfrage-bemerkt-tod",
@@ -16291,7 +16276,7 @@
       "id": "TEST-live-event-contract",
       "type": "TEST",
       "name": "Live-Event-Contract-Test",
-      "description": "LiveUpdateEvent/UpdateDomain sind als Zod-Schema in @sigloch/contracts publiziert und werden von Dashboard und Bridge importiert (kein Fork). (REQ-live-event-in-contracts)",
+      "description": "LiveUpdateEvent/UpdateDomain sind als Zod-Schema in @sigloch/contracts publiziert und werden von Dashboard und Bridge importiert (kein Fork). (REQ-harness-schema-in-contracts, CR-GC-1118)",
       "status": "done",
       "created_at": "2026-06-19T00:00:00.000Z",
       "method": "test",
@@ -17329,13 +17314,26 @@
       "id": "TEST-shared-views-no-fork",
       "type": "TEST",
       "name": "Shared-Views-No-Fork-Test",
-      "description": "Die View-Berechnung liegt in @sigloch/graph-api-core; kein lokaler BQ-Regel-Fork (aimpro/src/contracts/se) mehr referenziert. (REQ-shared-views-no-fork)",
+      "description": "Die View-Berechnung liegt in @sigloch/graph-api-core; kein lokaler BQ-Regel-Fork (aimpro/src/contracts/se) mehr referenziert. (REQ-import-se-ontology, CR-GC-1118)",
       "status": "done",
       "created_at": "2026-06-19T00:00:00.000Z",
       "method": "test",
       "testRefs": [
         {
           "file": "tests/views.no-fork.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
+      "id": "TEST-sichten-nicht-in-git",
+      "type": "TEST",
+      "name": "Sichten stehen nicht in git",
+      "description": "Bestanden, wenn git ls-files docs/views leer ist, jede erzeugte Sicht und der Dashboard-Verweis ignoriert sind, das Modell docs/graph/graphcode.graph.json nicht ignoriert ist und scripts/regel-matrix.mjs die Regel-Matrix ohne graph_export neu erzeugt. (CR-GC-1099, CR-GC-1118)",
+      "testRefs": [
+        {
+          "file": "tests/sichten-nicht-in-git.test.ts",
           "tool": "vitest",
           "level": "integration"
         }
@@ -21696,13 +21694,6 @@
     },
     {
       "source": "CR-GC-109",
-      "target": "REQ-live-event-in-contracts",
-      "type": "relation",
-      "weight": 1,
-      "created_at": "2026-06-17T00:00:00.000Z"
-    },
-    {
-      "source": "CR-GC-109",
       "target": "REQ-versioned-broadcast",
       "type": "relation",
       "weight": 1,
@@ -21746,13 +21737,6 @@
     {
       "source": "CR-GC-110",
       "target": "MS-4-mvp2",
-      "type": "relation",
-      "weight": 1,
-      "created_at": "2026-06-17T00:00:00.000Z"
-    },
-    {
-      "source": "CR-GC-110",
-      "target": "REQ-shared-views-no-fork",
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
@@ -22033,11 +22017,6 @@
     },
     {
       "source": "CR-GC-1115",
-      "target": "REQ-live-event-in-contracts",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-1115",
       "target": "REQ-llm-modell-aus-konfiguration",
       "type": "relation"
     },
@@ -22089,11 +22068,6 @@
     {
       "source": "CR-GC-1115",
       "target": "REQ-se-test-ui-red-first",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-1115",
-      "target": "REQ-shared-views-no-fork",
       "type": "relation"
     },
     {
@@ -22274,6 +22248,66 @@
     {
       "source": "CR-GC-1117",
       "target": "REQ-steer-local-optimum",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-author-actor-kein-eigenes-teil",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-author-req-eine-uid-je-testdatei",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-author-uc-name-nennt-beduerfnis",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-close-violations-nimmt-nur-guide-regeln",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-doc-export",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-docs-taxonomy",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-harness-schema-in-contracts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-import-se-ontology",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-risk-skill-instructs-rejected-move",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-top-level-ein-eingangsknoten-je-kette",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-trade-cr-ueber-aise",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1118",
+      "target": "REQ-umbau-modellzug-vor-loeschen",
       "type": "relation"
     },
     {
@@ -29187,11 +29221,6 @@
     {
       "source": "CR-GC-903",
       "target": "REQ-readiness-transparent",
-      "type": "relation"
-    },
-    {
-      "source": "CR-GC-903",
-      "target": "REQ-shared-views-no-fork",
       "type": "relation"
     },
     {
@@ -40302,11 +40331,6 @@
     },
     {
       "source": "MOD-projections",
-      "target": "REQ-shared-views-no-fork",
-      "type": "satisfy"
-    },
-    {
-      "source": "MOD-projections",
       "target": "REQ-testref-materialized",
       "type": "satisfy"
     },
@@ -40338,11 +40362,6 @@
     {
       "source": "MOD-surface",
       "target": "REQ-install-idempotent",
-      "type": "satisfy"
-    },
-    {
-      "source": "MOD-surface",
-      "target": "REQ-live-event-in-contracts",
       "type": "satisfy"
     },
     {
@@ -40407,24 +40426,10 @@
     },
     {
       "source": "MS-4-mvp2",
-      "target": "REQ-live-event-in-contracts",
-      "type": "compose",
-      "weight": 1,
-      "created_at": "2026-06-18T00:00:00.000Z"
-    },
-    {
-      "source": "MS-4-mvp2",
       "target": "REQ-readiness-model",
       "type": "compose",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
-    },
-    {
-      "source": "MS-4-mvp2",
-      "target": "REQ-shared-views-no-fork",
-      "type": "compose",
-      "weight": 1,
-      "created_at": "2026-06-18T00:00:00.000Z"
     },
     {
       "source": "MS-4-mvp2",
@@ -40977,11 +40982,6 @@
       "type": "compose"
     },
     {
-      "source": "REQ-harness-schema-in-contracts",
-      "target": "REQ-live-event-in-contracts",
-      "type": "compose"
-    },
-    {
       "source": "REQ-host-end-visible",
       "target": "REQ-host-abbau-3s",
       "type": "compose"
@@ -40994,11 +40994,6 @@
     {
       "source": "REQ-host-end-visible",
       "target": "REQ-viewer-ueberlebt-host",
-      "type": "compose"
-    },
-    {
-      "source": "REQ-import-se-ontology",
-      "target": "REQ-shared-views-no-fork",
       "type": "compose"
     },
     {
@@ -43422,10 +43417,8 @@
     },
     {
       "source": "TEST-live-event-contract",
-      "target": "REQ-live-event-in-contracts",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-19T00:00:00.000Z"
+      "target": "REQ-harness-schema-in-contracts",
+      "type": "verify"
     },
     {
       "source": "TEST-live-event-contract",
@@ -44171,10 +44164,13 @@
     },
     {
       "source": "TEST-shared-views-no-fork",
-      "target": "REQ-shared-views-no-fork",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-19T00:00:00.000Z"
+      "target": "REQ-import-se-ontology",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sichten-nicht-in-git",
+      "target": "REQ-docs-taxonomy",
+      "type": "verify"
     },
     {
       "source": "TEST-single-measurement-path",
@@ -45468,11 +45464,6 @@
       "type": "verify"
     },
     {
-      "source": "TEST-views-conformance",
-      "target": "REQ-shared-views-no-fork",
-      "type": "verify"
-    },
-    {
       "source": "TEST-violation-context",
       "target": "REQ-precise-context",
       "type": "verify"
@@ -46058,5 +46049,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1892
+  "graphVersion": 1896
 }

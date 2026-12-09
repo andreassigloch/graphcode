@@ -5,7 +5,6 @@
   "tests/migrate-req-kinds.test.ts": "Prüft das einmalige Migrationsskript scripts/migrate-req-kinds.mjs; keine dauerhafte Anforderung an graphcode.",
   "tests/randbreiten.test.ts": "Messung: hält die Verteilung der Randbreite auf den eingefrorenen Familiengraphen fest und urteilt nicht.",
   "tests/repository-style.spike.test.ts": "Spike (CR-DRAFT-GC-466): Trockenübung im Wegwerf-Store, ob eine Modellkorrektur die Steuerung bewegt.",
-  "tests/sichten-nicht-in-git.test.ts": "Prüft, dass dieses Repo docs/views nicht versioniert; Ordnung des Repos, keine Anforderung an graphcode.",
   "tests/steering.convergence-witness.spike.test.ts": "Spike (CR-GC-407): misst die Konvergenz der Steuerung; das Ergebnis steht im CR.",
   "tests/whitebox-messung.test.ts": "Messung (CR-GC-741): Whitebox gegen die geänderten Knoten der CR-Historie; prüft keine Abnahme."
 }
