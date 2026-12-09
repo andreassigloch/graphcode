@@ -978,6 +978,18 @@
       "commitRef": "d8c554d"
     },
     {
+      "id": "CR-GC-1120",
+      "type": "CR",
+      "name": "stalled-Test und zwei Gegenmassnahmen im Modell",
+      "description": "docs/cr/open/CR-GC-1120-stalled-test-und-zwei-gegenmassnahmen-im.md"
+    },
+    {
+      "id": "CR-GC-1121",
+      "type": "CR",
+      "name": "Volle Suite an graph_test_ingest melden",
+      "description": "docs/cr/open/CR-GC-1121-volle-suite-an-graph-test-ingest-melden.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -12458,7 +12470,8 @@
       "description": "Der Skill se-plan nennt hoechstens 10 Dateien je CR an jeder Stelle und keine andere Grenze, und er nimmt keinen Befund einer nicht abnehmbaren Regel (R-21) ab, sondern nennt Modellzug oder Code als Weg. (CR-GC-1067)",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-se-plan-nennt-gruppen",
@@ -13339,7 +13352,8 @@
       "description": "Die Beschreibung jedes MCP-Werkzeugs nennt nur Parameter, die sein Eingabeschema enthaelt; eine Abweichung nennt Werkzeug und Parameter. (CR-GC-623, CR-GC-1067)",
       "kinds": [
         "functional"
-      ]
+      ],
+      "role": "mitigation"
     },
     {
       "id": "REQ-werkzeuge-wirken-im-repo",
@@ -15573,7 +15587,7 @@
       "id": "TEST-focus-memory-abbruchregel",
       "type": "TEST",
       "name": "Abbruchregel stellt wiederholte Fund-Sets zurueck",
-      "description": "Bestanden, wenn ein Fund-Set nach einem wirkungslosen Zug im Fokus bleibt und nach dem zweiten zurueckgestellt wird, Eintrittspunkte nie zurueckgestellt werden, zwei Aufrufe ohne Zug denselben Schritt liefern und peek weder zaehlt noch zurueckstellt. Die Datei prueft dazu den Zustand stalled, den REQ-done-iff-no-focus nicht vorsieht (offene Frage an den Autor, CR-GC-1113).",
+      "description": "Bestanden, wenn ein Fund-Set nach einem wirkungslosen Zug im Fokus bleibt und nach dem zweiten zurueckgestellt wird, Eintrittspunkte nie zurueckgestellt werden, zwei Aufrufe ohne Zug denselben Schritt liefern und peek weder zaehlt noch zurueckstellt. Die Datei fuehrt dazu gezielt den Zustand stalled herbei, den REQ-done-iff-no-focus beschreibt (CR-GC-1120).",
       "testRefs": [
         {
           "file": "tests/stagnation.test.ts",
@@ -22761,6 +22775,21 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1120",
+      "target": "REQ-done-iff-no-focus",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1120",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1120",
+      "target": "REQ-werkzeugbeschreibung-echte-parameter",
+      "type": "relation"
     },
     {
       "source": "CR-GC-113",
@@ -43233,6 +43262,11 @@
     },
     {
       "source": "TEST-focus-memory-abbruchregel",
+      "target": "REQ-done-iff-no-focus",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-focus-memory-abbruchregel",
       "target": "REQ-monotone-convergence",
       "type": "verify"
     },
@@ -46475,5 +46509,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1902
+  "graphVersion": 1907
 }
