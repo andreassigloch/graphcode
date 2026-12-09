@@ -40,6 +40,7 @@
     "build": "rm -rf dist && tsc && chmod +x dist/cli.js",
     "watch": "tsc --watch",
     "test": "vitest run",
+    "test:melden": "node scripts/suite-melden.mjs",
     "verify:model": "node scripts/verify-model.mjs",
     "verify:model:messen": "node scripts/model-test-set.measure.mjs",
     "verify:code": "node scripts/verify-code.mjs",

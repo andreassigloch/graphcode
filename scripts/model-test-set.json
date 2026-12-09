@@ -20195,6 +20195,23 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/suite-melden.test.ts": {
+      "hash": "7fdf590c8ebd25d1",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "scripts/aenderung-melden.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "scripts/suite-melden.mjs",
+        "src/kernel/measure/readiness.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/panels.ts",
+        "src/projections/tool-help.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/systemmodell-in-bildern.katalog.test.ts": {
       "hash": "5e5fc9ea8b304561",
       "liest": [],

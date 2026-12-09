@@ -179,6 +179,22 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'die häufigste Regel. `full` liefert alle Befunde ungekürzt mit `context` (`candidate_targets`), ' +
       '`summary` ohne `context`. `total` zählt die gelieferten Befunde; `umbau` gilt immer über das ganze Modell.',
   },
+  graph_test_ingest: {
+    plain:
+      'Trägt das Ergebnis eines Testlaufs an die TEST-Knoten ein, damit das Modell weiß, welcher Test ' +
+      'zuletzt bestanden hat oder rot war. Für die volle Suite gibt es einen Befehl: `npm run test:melden`.',
+    se:
+      'Die Eingabe `ingest` trägt genau eine von drei Arten, gewählt über `art` (CR-GC-992):\n' +
+      '• `report` — der rohe Bericht von `vitest --reporter=json`; je Datei und Testfall ein Ergebnis.\n' +
+      '• `results` — eine Liste je Datei mit `result`; `tool` und `evidence` kennzeichnen einen Lauf von Hand.\n' +
+      '• `withdraw` — nur eine Änderung (`changeSet`), kein Lauf: jeder betroffene TEST verliert sein Ergebnis.\n' +
+      '`report` und `results` nehmen ein `changeSet` mit; dann verliert jeder betroffene TEST ohne frisches ' +
+      'Ergebnis seines. Die Datei wird über `testRefs.file` dem TEST zugeordnet; eine ungebundene Datei, deren ' +
+      'Kopf genau eine TEST-uid nennt, wird gebunden (`bindings`), sonst steht sie in `unresolved`.\n' +
+      'Den Bericht der vollen Suite (mehrere MB) übergibt kein Agent als Parameter: `npm run test:melden` ' +
+      'fährt `vitest run` mit JSON-Bericht und meldet ihn als `report` über denselben MCP-Weg wie ' +
+      '`verify:code`. Der Befehl nennt angewandt, ungebunden und den Ausgang der Suite (CR-GC-1121).',
+  },
   graph_suggest: {
     plain:
       'Welcher Umbau zahlt sich aus: Kandidaten-Edits, gerankt danach, wie weit jeder den Abstand zu ' +
