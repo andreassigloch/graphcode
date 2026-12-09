@@ -958,7 +958,8 @@
       "id": "CR-GC-1118",
       "type": "CR",
       "name": "Offene Modellfragen aus den Straengen umsetzen",
-      "description": "docs/cr/open/CR-GC-1118-offene-modellfragen-aus-den-straengen-um.md"
+      "description": "docs/cr/done/CR-GC-1118-offene-modellfragen-aus-den-straengen-um.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-112",
@@ -46049,5 +46050,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1896
+  "graphVersion": 1897
 }
