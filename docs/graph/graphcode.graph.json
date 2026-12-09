@@ -988,7 +988,8 @@
       "id": "CR-GC-1121",
       "type": "CR",
       "name": "Volle Suite an graph_test_ingest melden",
-      "description": "docs/cr/open/CR-GC-1121-volle-suite-an-graph-test-ingest-melden.md"
+      "description": "docs/cr/done/CR-GC-1121-volle-suite-an-graph-test-ingest-melden.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-113",
@@ -46475,5 +46476,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1912
+  "graphVersion": 1913
 }
