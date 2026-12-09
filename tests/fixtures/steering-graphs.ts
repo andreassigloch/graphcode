@@ -323,6 +323,9 @@ export function scriptedActor(focus: ParsedFocus, seq: number): unknown[] | null
         );
         cmds.push(edge(test, 'verify', req));
         cmds.push(edge(fn, 'satisfy', req));
+        // CR-GC-1119: RD-08 — die REQ braucht eine Herkunft. Das System traegt sie, kein UC:
+        // an einem UC ausserhalb der Kette von ${fn} meldete RD-09.
+        cmds.push(edge('SYS-steering', 'compose', req));
       }
       return cmds;
 

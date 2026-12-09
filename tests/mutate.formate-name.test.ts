@@ -68,9 +68,12 @@ const SEED = {
 /**
  * Die Kanten, die jeden neuen REQ sofort verifiziert und aufgeloest machen —
  * sonst blockt das Gate an R-01 und der Namensfall waere gar nicht messbar.
+ * CR-GC-1119: das System traegt die REQ als Herkunft, sonst meldet RD-08 und der Zug
+ * bekommt `suggest` statt des Pass-Tiers.
  */
 const BINDING_EDGES =
   '\n## Edges\n' +
+  '+ SYS-x -compose-> REQ-alpha, REQ-beta\n' +
   '+ TEST-seed -verify-> REQ-alpha, REQ-beta\n' +
   '+ FUNC-seed -satisfy-> REQ-alpha, REQ-beta\n';
 
@@ -139,7 +142,7 @@ describe('TEST-formate-name: der stille name=uid-Fallback wird laut (CR-GC-321)'
 
     expect(res.success, JSON.stringify(res.violations)).toBe(true);
     expect(res.tier).toBe('auto-apply'); // das Pass-Tier des 3-Tier-Verdicts
-    expect(res.mutations).toBe(6); // 2 Knoten + 4 Kanten
+    expect(res.mutations).toBe(8); // 2 Knoten + 6 Kanten
     // Der Fallback selbst bleibt, wie er ist — gemeldet, nicht repariert.
     expect(harness.getGraph().nodes.find((n) => n.uid === 'REQ-alpha')?.name).toBe('REQ-alpha');
   });

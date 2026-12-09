@@ -1467,7 +1467,7 @@
       ]
     },
     "tests/claims.conformance.test.ts": {
-      "hash": "f27a5a92826c414e",
+      "hash": "15afd40f632dc823",
       "liest": [
         "README.md",
         "docs/articles/00-intro.md",
@@ -1481,6 +1481,7 @@
         "docs/articles/09-the-systems-engineer-view.md"
       ],
       "laedt": [
+        ".env",
         "docs/articles/",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1538,6 +1539,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -1551,6 +1553,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -5629,9 +5632,10 @@
       ]
     },
     "tests/generate.statemachine.test.ts": {
-      "hash": "99665be8c29f4ca0",
+      "hash": "fb9430f493b4eab8",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.audit.jsonl",
         "beispielgraphen/sigllm-v98.graph.json",
         "beispielgraphen/todo-referenz/frontier/graph.json",
@@ -12991,9 +12995,10 @@
       ]
     },
     "tests/mutate.formate-name.test.ts": {
-      "hash": "d62843c157b0e196",
+      "hash": "a4e124e9522d0cdd",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -13050,6 +13055,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -13063,6 +13069,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",

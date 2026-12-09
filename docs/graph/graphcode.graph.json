@@ -962,6 +962,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1119",
+      "type": "CR",
+      "name": "Tests an RD-08 und RD-09 angleichen",
+      "description": "docs/cr/open/CR-GC-1119-tests-an-rd-08-und-rd-09-angleichen.md"
+    },
+    {
       "id": "CR-GC-112",
       "type": "CR",
       "name": "CLI graphcode init|update|remove",
@@ -15601,9 +15607,7 @@
         {
           "file": "tests/mutate.formate-name.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-09T07:38:15.471Z"
+          "level": "integration"
         }
       ]
     },
@@ -15667,16 +15671,12 @@
         {
           "file": "tests/generate.statemachine.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-09T07:38:15.471Z"
+          "level": "unit"
         },
         {
           "file": "tests/focus-set.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-09T07:38:15.471Z"
+          "level": "integration"
         }
       ]
     },
@@ -16922,16 +16922,12 @@
         {
           "file": "tests/claims.conformance.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-09T07:38:15.471Z"
+          "level": "unit"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-09T07:38:15.471Z"
+          "level": "unit"
         }
       ]
     },
@@ -22717,6 +22713,26 @@
     {
       "source": "CR-GC-1118",
       "target": "REQ-umbau-modellzug-vor-loeschen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1119",
+      "target": "REQ-done-iff-no-focus",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1119",
+      "target": "REQ-formatE-diff-dialect",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1119",
+      "target": "REQ-monotone-convergence",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1119",
+      "target": "REQ-published-counts-match-code",
       "type": "relation"
     },
     {
@@ -46458,5 +46474,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1898
+  "graphVersion": 1901
 }
