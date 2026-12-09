@@ -948,6 +948,18 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1117",
+      "type": "CR",
+      "name": "REQ zum Ende der Generierung an den Code angleichen",
+      "description": "docs/cr/open/CR-GC-1117-req-zum-ende-der-generierung-an-den-code.md"
+    },
+    {
+      "id": "CR-GC-1118",
+      "type": "CR",
+      "name": "Offene Modellfragen aus den Straengen umsetzen",
+      "description": "docs/cr/open/CR-GC-1118-offene-modellfragen-aus-den-straengen-um.md"
+    },
+    {
       "id": "CR-GC-112",
       "type": "CR",
       "name": "CLI graphcode init|update|remove",
@@ -10467,8 +10479,8 @@
     {
       "id": "REQ-done-iff-no-focus",
       "type": "REQ",
-      "name": "Freigabe genau dann, wenn kein Fokus",
-      "description": "Die Generierung muss done genau dann melden, wenn kein offener Fund einer Gate-Regel (ohne info, ohne Praesenzregeln bei Bindung 0, ohne abgenommene Funde) mehr existiert — und muss in jedem anderen Zustand genau einen Fokus nennen. Kein Zustand darf \"nichts zu tun\" und \"nicht fertig\" zugleich sagen.",
+      "name": "Freigabe nur ohne offenen Fund",
+      "description": "Die Generierung meldet done genau dann, wenn kein Fund der Fokusmenge offen ist. Nicht zur Fokusmenge zählen info-Funde, Präsenzregeln bei Bindung 0, abgenommene Funde und am lokalen Optimum die Steuerregeln. Ist jeder offene Fund zurückgestellt, meldet sie stalled: kein Fokus, nicht done, mit der Liste der Funde und der Übergabe an den Menschen. In jedem anderen Zustand nennt sie genau einen Fokus. (CR-GC-593, CR-GC-596, CR-GC-1117)",
       "kinds": [
         "functional"
       ]
@@ -12783,7 +12795,7 @@
       "id": "REQ-steer-local-optimum",
       "type": "REQ",
       "name": "Lokales Optimum beendet die Steuerung",
-      "description": "Das System meldet done mit Vermerk, wenn die Steuersumme ueber 3 Steuerzuege im Kreis laeuft oder um weniger als 5 Prozent sinkt, und nennt dann keine Steuerregel mehr als Fokus; Zuege bei einem Fokus ohne Steuerregel zaehlen nicht mit. (CR-GC-608, CR-GC-1113)",
+      "description": "Erreicht der Steuerwert ein lokales Optimum, nimmt das System die Steuerregeln aus dem Fokus: Ein Zustand der letzten 3 Steuerzüge kehrt wieder, oder der Steuerwert sinkt über 3 Steuerzüge um weniger als 5 Prozent. Ist dann kein anderer Fund offen, meldet es done mit Vermerk der verbliebenen Terme, nie stalled; sonst nennt es den nächsten Fokus. Züge bei einem Fokus ohne Steuerregel zählen nicht mit. (CR-GC-608, CR-GC-1113, CR-GC-1117)",
       "kinds": [
         "functional"
       ]
@@ -22251,6 +22263,16 @@
     {
       "source": "CR-GC-1116",
       "target": "REQ-werkzeugbeschreibung-echte-parameter",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1117",
+      "target": "REQ-done-iff-no-focus",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1117",
+      "target": "REQ-steer-local-optimum",
       "type": "relation"
     },
     {
@@ -46035,5 +46057,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1888
+  "graphVersion": 1891
 }
