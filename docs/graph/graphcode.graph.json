@@ -965,7 +965,8 @@
       "id": "CR-GC-1119",
       "type": "CR",
       "name": "Tests an RD-08 und RD-09 angleichen",
-      "description": "docs/cr/open/CR-GC-1119-tests-an-rd-08-und-rd-09-angleichen.md"
+      "description": "docs/cr/done/CR-GC-1119-tests-an-rd-08-und-rd-09-angleichen.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-112",
@@ -46474,5 +46475,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1901
+  "graphVersion": 1902
 }
