@@ -981,7 +981,8 @@
       "id": "CR-GC-1120",
       "type": "CR",
       "name": "stalled-Test und zwei Gegenmassnahmen im Modell",
-      "description": "docs/cr/open/CR-GC-1120-stalled-test-und-zwei-gegenmassnahmen-im.md"
+      "description": "docs/cr/done/CR-GC-1120-stalled-test-und-zwei-gegenmassnahmen-im.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1121",
@@ -46509,5 +46510,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1907
+  "graphVersion": 1908
 }
