@@ -36,7 +36,6 @@ import { SessionEntrySchema as SessionEntrySchema_SCHEMA_session_registry } from
 import { liveSessions as fn_FUNC_gve_sessions } from '../../src/surface/gve-sessions.js';
 import { HealthPayloadSchema as HealthPayloadSchema_SCHEMA_health_report } from '../../src/surface/health.js';
 import { serveHost as fn_FUNC_serve_sse } from '../../src/surface/host.js';
-import { ImportDocStructureInputSchema as ImportDocStructureInputSchema_SCHEMA_import_doc_structure_input, ImportDocStructureResultSchema as ImportDocStructureResultSchema_SCHEMA_import_doc_structure_result, importDocStructure as fn_FUNC_graph_import_doc_structure } from '../../src/surface/import-doc-tool.js';
 import { InitReportSchema as InitReportSchema_SCHEMA_init_report, executeInit as fn_FUNC_init_verb } from '../../src/surface/init-verb.js';
 import { serveStdio as fn_FUNC_serve_stdio } from '../../src/surface/mcp-server.js';
 import { bindToolsToHarness as fn_FUNC_bind_tools } from '../../src/surface/mcp-tools.js';
@@ -125,8 +124,7 @@ export const _FUNC_generation_step: (p1: z.infer<typeof GenerationRequestSchema_
 // FUNC-graph-generate-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-help: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-impact: nicht prüfbar — nicht exportiert
-// FUNC-graph-import-doc-structure — src/surface/import-doc-tool.ts#importDocStructure
-export const _FUNC_graph_import_doc_structure: (p1: z.infer<typeof ImportDocStructureInputSchema_SCHEMA_import_doc_structure_input>) => (z.infer<typeof ImportDocStructureResultSchema_SCHEMA_import_doc_structure_result>) | Promise<z.infer<typeof ImportDocStructureResultSchema_SCHEMA_import_doc_structure_result>> = fn_FUNC_graph_import_doc_structure;
+// FUNC-graph-import-doc-structure: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-merge-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-metrics: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-mutate-tool: nicht prüfbar — Richtung offen: FLOW-mutate-answer-import-code-verb, FLOW-mutate-cmd-import-code-verb
