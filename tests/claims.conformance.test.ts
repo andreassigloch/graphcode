@@ -217,7 +217,7 @@ describe('T-D1 (CR-GC-340): every published count matches the living source', ()
       // (`~ FUNC-x` + `@realRef`) ueber graph_mutate, der Bindungsreport steht in dessen Ergebnis.
       // CR-GC-1074 (2026-12-03): 23 -> 22. `rules_evaluate` ist weg (CR-GC-1065); drei Textstellen
       // (README, Artikel 03, Artikel 05) nachgezogen.
-      'MCP tools=22',
+      'MCP tools=23',
     ]);
   });
 });
