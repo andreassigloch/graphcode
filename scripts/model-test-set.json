@@ -1467,7 +1467,7 @@
       ]
     },
     "tests/claims.conformance.test.ts": {
-      "hash": "15afd40f632dc823",
+      "hash": "1ff128c887ecfaf0",
       "liest": [
         "README.md",
         "docs/articles/00-intro.md",
@@ -1481,7 +1481,6 @@
         "docs/articles/09-the-systems-engineer-view.md"
       ],
       "laedt": [
-        ".env",
         "docs/articles/",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -1565,6 +1564,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
