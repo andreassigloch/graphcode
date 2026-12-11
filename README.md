@@ -141,6 +141,7 @@ live registry so it cannot silently fall behind the code.
 | **test evidence** | `graph_test_ingest` | feed a test run's results back into the graph |
 | | `graph_test_report` | the report over those results |
 | | `graph_tests` | which tests exist, and what they are bound to |
+| **import** | `graph_import_doc_structure` | stage 1 of `se:import-doc`: the outline of a document (Markdown, text, PDF as Base64) with a type suggestion per node, deterministic, no LLM, writes nothing |
 | **export** | `graph_export` | re-export the live graph to `docs/graph` + `docs/views` |
 | **help** | `graph_help` | explain any rule ID, gate, or dashboard token (read-only) |
 
@@ -158,7 +159,7 @@ semantics**:
 | Skill | Source | Semantics |
 |---|---|---|
 | `se:import-code` | an existing TypeScript codebase | deterministic extraction — **no LLM**. Produces functions, modules, flows and schemas, never use cases or requirements (nobody can read intent out of code). **Reseed, not merge**: the imported part is replaced, a backup is written first. |
-| `se:import-doc` | a document (PDF / Markdown / text) | two-stage: you see the skeleton and decide the element types in chat, then an LLM extract goes through the gate like any other write. **Merge (adds only)** — nothing existing is removed. |
+| `se:import-doc` | a document (PDF / Markdown / text) | two-stage: stage 1 is the tool `graph_import_doc_structure` (works in any MCP host, no shell); you see the skeleton and decide the element types in chat, then an LLM extract goes through the gate like any other write. **Merge (adds only)** — nothing existing is removed. |
 
 Use `import-code` to bootstrap a brownfield repo's architecture, then `import-doc` to bring the
 specification in on top.

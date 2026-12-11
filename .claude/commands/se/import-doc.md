@@ -1,6 +1,6 @@
 ---
 name: se:import-doc
-version: 4
+version: 5
 description: Dokument (PDF/Markdown/Text) zweistufig in den Graph importieren (»Struktur vor KI«) — Skelett zeigen, Typ-Entscheidungen im Chat, LLM-Extract durchs Apply-Gate; Merge (adds-only), nie Reseed
 ---
 
@@ -33,37 +33,34 @@ UI); Stufe 2 extrahiert mit LLM und importiert durchs Apply-Gate.
 - `@sigloch/graphify` ≥ 0.6: `graphify_structure`-API (CR-GF-139), `verifies` an der
   TEST-Entscheidung samt `rejectedVerifies` (CR-GF-144) und das Modell nur aus der Konfiguration
   (CR-GF-153).
-- PDF-Eingang braucht poppler `pdftotext` auf dem PATH.
+- PDF-Eingang braucht poppler `pdftotext` auf dem PATH des Hosts (Stufe 1 meldet es, wenn es fehlt).
 
 ## Stufe 1 — Skelett zeigen (deterministisch, 0 LLM)
 
-Schreibe dieses Skript nach `.graphcode/tmp/import-doc-structure.mts` (im Repo — bare imports
-lösen über die Repo-`node_modules`) und führe es vom Repo-Root aus:
-`npx tsx .graphcode/tmp/import-doc-structure.mts <datei> [...]`
+Rufe das Werkzeug `graph_import_doc_structure` (Schema in der MCP-Werkzeugliste, deferred in Claude Code:
+vorher per ToolSearch laden). Kein Skript, keine Shell:
 
-```ts
-import { readFileSync } from 'node:fs';
-import { basename, extname } from 'node:path';
-import { handleMcpStructure, pdfToText } from '@sigloch/graphify';
+- `dokumenttyp`: `datenblatt`, `betriebsanleitung`, `installationshandbuch` oder `lastenheft`. Schlage
+  ihn aus dem Dokument vor; der Nutzer bestätigt ihn (Frage (a) unten) — bei einem anderen Typ rufe neu.
+- `documents`: je Dokument `{art: "text", id, filename, text}` (Markdown oder Text) oder
+  `{art: "pdf", id, filename, base64}`. Der Text kommt als Argument des Aufrufs; das Dokument wird
+  nicht gespeichert.
 
-const files = process.argv.slice(2);
-const read = (p: string): string => (extname(p).toLowerCase() === '.pdf' ? pdfToText(p) : readFileSync(p, 'utf8'));
-const documents = files.map((p) => ({ id: basename(p), filename: basename(p), text: read(p) }));
-console.log(JSON.stringify(handleMcpStructure({ documents }), null, 1));
-```
+Das Ergebnis trägt je Dokument das Skelett (`nodes`: `number`, `name`, `depth`, `blockTokens`, `vorschlag`)
+und `rejected` (Dokumente ohne Text oder ohne lesbares PDF, mit Grund). Steht dort `pdftotext`, fehlt
+poppler im Host: sage es dem Nutzer; Text-Dokumente liefen weiter.
 
-Dann dem Nutzer **rendern** (kompakter Markdown-Baum, nicht das rohe JSON): pro Knoten
-`number`/`name`, Einrückung nach `depth`, `blockTokens` als Größenindiz. Knoten ohne `name` sind
-nicht adressierbar (vom Harvest gefiltert) — weglassen.
+Dem Nutzer **rendern** (kompakter Markdown-Baum, nicht das rohe JSON): pro Knoten `number`/`name`,
+Einrückung nach `depth`, `blockTokens` als Größenindiz, `vorschlag` als Typ-Vorschlag (mehrere Einträge
+sind Alternativen). Knoten ohne `name` sind nicht adressierbar — weglassen.
 
-Dazu einen **Typ-Vorschlag** machen (Draft-Zuordnung nach Dokumenttyp, Familie-Heuristik:
-Manual-Knoten = MOD-Anker, SYS nur komponentenübergreifend):
+Der Typ-Vorschlag kommt vom Werkzeug nach dem Dokumenttyp. Was der Blocktext darunter liefert, steht hier:
 
-| Dokumenttyp | Gliederungsknoten → | Blocktext liefert → |
+| Dokumenttyp | Vorschlag je Gliederungsknoten | Blocktext liefert → |
 |---|---|---|
 | Datenblatt | MOD (Baugruppe/Peripherie) | SCHEMA, REQ, FUNC |
 | Betriebsanleitung | MOD-Anker, semantisch FUNC/UC | UC, REQ, MOD |
-| Installationshandbuch | FCHAIN/UC (Ablauf) | REQ, MOD |
+| Installationshandbuch | FCHAIN oder UC (Ablauf) | REQ, MOD |
 | Lastenheft/Spec | REQ-Gruppen | REQ, TEST |
 
 Mit AskUserQuestion klären: (a) Dokumenttyp bestätigen, (b) abweichende Knoten-Typen, (c) Knoten

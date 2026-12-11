@@ -71,6 +71,17 @@ wird als Folge-CR geteilt.
 `tests/import-doc-tool.test.ts` (neu), `tests/fixtures/import-doc/*.md` (ein Testdokument),
 `tests/skill-import-doc-modell.test.ts`, `README.md`.
 
+## Im Bau entschieden
+
+Lauf 1 (nur Stufe 1; Stufe 2, Akzeptanz 3 und 4 offen):
+
+- Aufrufwert `dokumenttyp` (Pflicht): `datenblatt`, `betriebsanleitung`, `installationshandbuch`, `lastenheft`. Die Tabelle des Skills braucht ihn für den Typ-Vorschlag; der Skill fragt ihn vor dem Aufruf, der Nutzer bestätigt ihn.
+- Typ-Vorschlag `vorschlag` je Knoten ist eine Liste: Installationshandbuch gibt `["FCHAIN","UC"]` (die Tabelle nennt beide), die anderen genau einen Typ.
+- Eingabe je Dokument als Variante `art: "text"` (`text`) oder `art: "pdf"` (`base64`). Fehlt `pdftotext`, steht das PDF in `rejected` mit Grund; Text-Dokumente laufen weiter.
+- Kein Größenlimit der Eingabe, weil keine Entscheidung vorliegt. Offen: Obergrenze je Aufruf (Zeichen, PDF-Bytes) für gehostete Eingänge.
+- Die Ratsche in `tests/mcp.agent-agnostic.test.ts` (d) steigt von 23.600 auf 24.300 Zeichen: das neue Werkzeug trägt 716 Zeichen in `tools/list`.
+- Stufe 2 des Skills (Sidecar, `LLM_*`) bleibt bis zur Vergleichsmessung und zur Entscheidung des Auftraggebers. Akzeptanz 2 gilt deshalb nur für Stufe 1; `tests/skill-import-doc-modell.test.ts` prüft nur Stufe 1.
+
 ---
 
 ## Umfang laut `graph_impact`

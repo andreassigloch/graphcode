@@ -39,6 +39,7 @@ import { bindExportTools } from '../projections/export.js';
 import { bindSuggestTools, batchFor, type GraphSuggestResult } from '../loop/suggest.js';
 import { bindMetricsTools } from '../projections/metrics.js';
 import { bindTestReportTools } from '../projections/testreport.js';
+import { bindImportDocTools } from './import-doc-tool.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -133,7 +134,8 @@ export type ToolRegistry = CallableRegistry<
     ReturnType<typeof bindExportTools> &
     ReturnType<typeof bindSuggestTools> &
     ReturnType<typeof bindMetricsTools> &
-    ReturnType<typeof bindTestReportTools>
+    ReturnType<typeof bindTestReportTools> &
+    ReturnType<typeof bindImportDocTools>
 >;
 
 // ---------------------------------------------------------------------------
@@ -188,6 +190,7 @@ export function bindToolsWithContext(
       ...bindSuggestTools(ctx),
       ...bindMetricsTools(ctx),
       ...bindTestReportTools(ctx),
+      ...bindImportDocTools(),
     }),
     ctx,
   );
