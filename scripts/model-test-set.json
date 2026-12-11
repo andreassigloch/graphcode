@@ -15485,9 +15485,10 @@
       ]
     },
     "tests/readiness.erzeuger-parst.test.ts": {
-      "hash": "fd511ab11fc1e2f4",
+      "hash": "91da5608a9278d26",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/evaluation.ts",

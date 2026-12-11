@@ -39,6 +39,9 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      # pdftotext fuer graph_import_doc_structure: PDF-Eingang (CR-GC-910)
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - run: npm ci
 
       - name: Type-check
