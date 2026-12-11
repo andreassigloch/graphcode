@@ -65,7 +65,10 @@ wird als Folge-CR geteilt.
    entscheiden, Knoten durchs Gate, Ergebnis im Protokoll des CR.
 4. Vergleichsmessung Sidecar gegen Host-Agent dokumentiert im CR, mit Entscheidung.
 
-## Umfang (≤ 10 Dateien)
+## Umfang (13 Dateien, Überschreitung der Grenze von 10)
+
+Begründung: Ein neues Werkzeug ändert die Zahl der Werkzeuge. Drei Dateien nennen diese Zahl und werden im selben Zug nachgezogen (`tests/claims.conformance.test.ts` prüft sie gegen zwei Artikel); ein Schnitt dort hätte einen roten Zwischenstand. Dazu kommen die Messung `scripts/model-test-set.json` und die Schranke in `tests/mcp.agent-agnostic.test.ts`.
+
 
 `src/surface/import-doc-tool.ts` (neu), `src/surface/mcp-tools.ts`, `.claude/commands/se/import-doc.md`,
 `tests/import-doc-tool.test.ts` (neu), `tests/fixtures/import-doc/*.md` (ein Testdokument),
@@ -76,9 +79,8 @@ wird als Folge-CR geteilt.
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Nennt der Aufruf von `graph_import_doc_structure` den Dokumenttyp? | Ja, `dokumenttyp` ist Pflichtfeld neben `documents`. | Entscheidung des Autors am 2026-12-11; die Typ-Tabelle haengt vom Dokumenttyp ab, das Werkzeug raet ihn nicht. |
-| Obergrenze Text je Aufruf? | Höchstens 1 000 000 Zeichen, summiert über alle Text-Dokumente des Aufrufs. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
-| Obergrenze je PDF? | Höchstens 5 MB je Datei (dekodierte Bytes, nicht Base64-Zeichen); PDF bleibt in jedem Eingang unterstützt. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
-| Werteklasse und Folge einer Überschreitung? | Start-Konfiguration (`importDoc.maxTextChars`, `importDoc.maxPdfBytes` in `graphcode.config.jsonc`). Ein Aufruf über der Grenze wird als Ganzes abgelehnt, die Meldung nennt Grenze, Messwert und Feld; kein Kürzen, kein Teilergebnis. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
+| Darf die Schranke der Werkzeugliste steigen? | Ja, von 23 600 auf 24 300 Zeichen. Nutzung und Kürzungen untersucht CR-GC-1123. | Entscheidung des Autors am 2026-12-11; ein neues Werkzeug braucht seinen Eintrag in der Liste. |
+| Gehören die Eingabegrenzen zu diesem CR? | Nein, sie sind CR-GC-1122. | Schnitt im Bau am 2026-12-11: Mit den Grenzen berührte dieser CR 24 Dateien; das Werkzeug ist ohne Grenze für sich grün (FAQ `cr-dateigrenze-ausnahme`). |
 
 ## Im Bau entschieden
 
@@ -87,9 +89,6 @@ Lauf 1 (nur Stufe 1; Stufe 2, Akzeptanz 3 und 4 offen):
 - Aufrufwert `dokumenttyp` (Pflicht): `datenblatt`, `betriebsanleitung`, `installationshandbuch`, `lastenheft`. Die Tabelle des Skills braucht ihn für den Typ-Vorschlag; der Skill fragt ihn vor dem Aufruf, der Nutzer bestätigt ihn.
 - Typ-Vorschlag `vorschlag` je Knoten ist eine Liste: Installationshandbuch gibt `["FCHAIN","UC"]` (die Tabelle nennt beide), die anderen genau einen Typ.
 - Eingabe je Dokument als Variante `art: "text"` (`text`) oder `art: "pdf"` (`base64`). Fehlt `pdftotext`, steht das PDF in `rejected` mit Grund; Text-Dokumente laufen weiter.
-- Eingabegrenzen (Lauf 2, nach „Entscheidungen"): `importDoc` ist ein Pflichtobjekt in `GraphcodeConfigSchema`; ohne Config-Datei gilt der Standard aus `DEFAULT_CONFIG`, mit Datei ist das Feld Pflicht (Muster `frameTextLanguage`). Das Werkzeug liest die Grenze über `harness.getGraphcodeConfig()`, kein zweites Laden.
-- `upgrade` trägt `importDoc` mit dem Standard nach (`config-nachziehen.ts`, `OBERSTE_PFLICHTFELDER`); `openMeasured` mit Inline-Config schreibt `frameTextLanguage` und `importDoc` aus `DEFAULT_CONFIG` mit (fehlten dort bisher).
-- Skill und README nennen den Grundsatz (eine Grenze, in der Config), keine Zahl.
 - Die Ratsche in `tests/mcp.agent-agnostic.test.ts` (d) steigt von 23.600 auf 24.300 Zeichen: das neue Werkzeug trägt 716 Zeichen in `tools/list`.
 - Stufe 2 des Skills (Sidecar, `LLM_*`) bleibt bis zur Vergleichsmessung und zur Entscheidung des Auftraggebers. Akzeptanz 2 gilt deshalb nur für Stufe 1; `tests/skill-import-doc-modell.test.ts` prüft nur Stufe 1.
 
