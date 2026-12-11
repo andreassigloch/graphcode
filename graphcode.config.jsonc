@@ -29,6 +29,11 @@
   // Sprache der Rahmentexte generierter Dokumente (CR-GC-1093, CR-GC-1081).
   "frameTextLanguage": "de",
 
+  // Eingabegrenzen von graph_import_doc_structure (CR-GC-910): Schutz des Hosts, kein Nutzmass.
+  // maxTextChars: Zeichen, summiert ueber alle Text-Dokumente eines Aufrufs.
+  // maxPdfBytes: dekodierte Bytes je PDF. Ein Aufruf darueber wird als Ganzes abgelehnt.
+  "importDoc": { "maxTextChars": 1000000, "maxPdfBytes": 5242880 },
+
   "metricPolicy": {
     // MT-01 (Instabilitaet, fanOut / (fanIn + fanOut)) ist unvalidiert: die 0.7 ist
     // gesetzt, nicht gemessen (CR-SM-223, "Validation ... is deferred"). null heisst

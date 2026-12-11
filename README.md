@@ -141,7 +141,7 @@ live registry so it cannot silently fall behind the code.
 | **test evidence** | `graph_test_ingest` | feed a test run's results back into the graph |
 | | `graph_test_report` | the report over those results |
 | | `graph_tests` | which tests exist, and what they are bound to |
-| **import** | `graph_import_doc_structure` | stage 1 of `se:import-doc`: the outline of a document (Markdown, text, PDF as Base64) with a type suggestion per node, deterministic, no LLM, writes nothing |
+| **import** | `graph_import_doc_structure` | stage 1 of `se:import-doc`: the outline of a document (Markdown, text, PDF as Base64) with a type suggestion per node, deterministic, no LLM, writes nothing; input size is capped by `importDoc` in `graphcode.config.jsonc` (a call over the cap is refused whole) |
 | **export** | `graph_export` | re-export the live graph to `docs/graph` + `docs/views` |
 | **help** | `graph_help` | explain any rule ID, gate, or dashboard token (read-only) |
 

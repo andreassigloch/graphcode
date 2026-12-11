@@ -13,7 +13,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, realpathSync } from 'node:fs';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, loadGraphcodeConfig } from '../src/kernel/config.js';
+import { CONFIG_FILENAME, DEFAULT_CONFIG, loadGraphcodeConfig } from '../src/kernel/config.js';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { executeUpgrade, formatUpgrade, UpgradeError, type UpgradeDeps } from '../src/surface/upgrade.js';
@@ -135,6 +135,8 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       const report = await executeUpgrade({ repoRoot: repo }, { ...skills(), run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
       expect(readFileSync(path, 'utf8')).toContain('"frameTextLanguage": "de"');
       expect(loadGraphcodeConfig(repo).config.frameTextLanguage).toBe('de');
+      expect(readFileSync(path, 'utf8')).toContain('"importDoc"');
+      expect(loadGraphcodeConfig(repo).config.importDoc).toEqual(DEFAULT_CONFIG.importDoc);
       expect(report.steps.join('\n')).toContain('frameTextLanguage');
       expect(calls.filter((c) => c.includes('install') || c.includes('cli.js'))).toEqual([]);
     });
@@ -144,7 +146,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       const path = alteConfig();
       const vorher = readFileSync(path, 'utf8');
       const report = await executeUpgrade({ repoRoot: repo, check: true }, { ...skills(), run: runner(), cliVersion: '0.17.0' });
-      expect(report.missingPolicy).toEqual(['frameTextLanguage']);
+      expect(report.missingPolicy).toEqual(['frameTextLanguage', 'importDoc']);
       expect(report.drift).toBe(true);
       expect(readFileSync(path, 'utf8')).toBe(vorher);
     });
@@ -349,7 +351,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     writeRepoInstall('0.17.0');
     const { needNameTerms: _weg, ...alt } = DEFAULT_METRIC_POLICY;
     const pfad = join(repo, CONFIG_FILENAME);
-    writeFileSync(pfad, JSON.stringify({ metricPolicy: alt, focusThreshold: 0.8, frameTextLanguage: 'de' }));
+    writeFileSync(pfad, JSON.stringify({ metricPolicy: alt, focusThreshold: 0.8, frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 } }));
     const vorher = readFileSync(pfad, 'utf8');
     const report = await executeUpgrade(
       { repoRoot: repo, check: true },

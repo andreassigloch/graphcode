@@ -163,6 +163,8 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
     const merged = {
       metricPolicy: { ...DEFAULT_CONFIG.metricPolicy, ...opts.config.metricPolicy },
       focusThreshold: opts.config.focusThreshold ?? DEFAULT_CONFIG.focusThreshold,
+      frameTextLanguage: DEFAULT_CONFIG.frameTextLanguage,
+      importDoc: DEFAULT_CONFIG.importDoc,
     };
     writeFileSync(join(repoRoot, CONFIG_FILENAME), JSON.stringify(merged));
     policySource = { source: 'inline', from: null };

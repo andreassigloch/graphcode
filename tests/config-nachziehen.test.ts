@@ -14,7 +14,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, ConfigError, loadGraphcodeConfig } from '../src/kernel/config.js';
+import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, loadGraphcodeConfig } from '../src/kernel/config.js';
 import { policyNachziehen } from '../src/surface/config-nachziehen.js';
 import { scaffold } from '../src/surface/scaffold.js';
 
@@ -35,7 +35,8 @@ function alteConfig(): { root: string; text: string } {
     ...Object.entries(policy).map(([k, v]) => `    "${k}": ${JSON.stringify(v)},`),
     '  },',
     '  "focusThreshold": 0.8,',
-    '  "frameTextLanguage": "de"',
+    '  "frameTextLanguage": "de",',
+    '  "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 }',
     '}',
     '',
   ].join('\n');
@@ -82,10 +83,10 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
     const root = mkdtempSync(join(tmpdir(), 'graphcode-nachziehen-'));
     roots.push(root);
     const pfad = join(root, CONFIG_FILENAME);
-    writeFileSync(pfad, '{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de" }');
+    writeFileSync(pfad, '{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     expect(policyNachziehen(root, { dry: true })).toEqual([]);
     expect(policyNachziehen(root)).toEqual([]);
-    expect(readFileSync(pfad, 'utf8')).toBe('{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de" }');
+    expect(readFileSync(pfad, 'utf8')).toBe('{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
   });
 
   it('ohne Config gibt es nichts nachzuziehen', () => {
@@ -130,8 +131,10 @@ describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
     const { root, pfad } = ohneFeld();
     const res = await scaffold('update', { repoRoot: root });
     expect(res.updated).toContain(`${CONFIG_FILENAME}#frameTextLanguage`);
+    expect(res.updated).toContain(`${CONFIG_FILENAME}#importDoc`);
 
     expect(loadGraphcodeConfig(root).config.frameTextLanguage).toBe('de');
+    expect(loadGraphcodeConfig(root).config.importDoc).toEqual(DEFAULT_CONFIG.importDoc);
     const neu = readFileSync(pfad, 'utf8');
     for (const zeile of OHNE_FELD.split('\n')) expect(neu).toContain(zeile);
     expect(loadGraphcodeConfig(root).config.focusThreshold).toBe(0.7);
@@ -141,7 +144,7 @@ describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
   });
 
   it('ein vorhandenes Feld bleibt byte-gleich, auch "en"', () => {
-    const text = '{ "frameTextLanguage": "en" }';
+    const text = '{ "frameTextLanguage": "en", "importDoc": { "maxTextChars": 5, "maxPdfBytes": 6 } }';
     const { root, pfad } = ohneFeld(text);
     expect(policyNachziehen(root)).toEqual([]);
     expect(readFileSync(pfad, 'utf8')).toBe(text);
@@ -149,8 +152,17 @@ describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
 
   it('dry meldet das Feld und schreibt nichts', () => {
     const { root, pfad } = ohneFeld();
-    expect(policyNachziehen(root, { dry: true })).toEqual(['frameTextLanguage']);
+    expect(policyNachziehen(root, { dry: true })).toEqual(['frameTextLanguage', 'importDoc']);
     expect(readFileSync(pfad, 'utf8')).toBe(OHNE_FELD);
+  });
+
+  it('CR-GC-910: fehlt nur importDoc, trägt das Nachziehen den Standard ein und lässt den Rest zeichengleich', () => {
+    const text = '{ "frameTextLanguage": "en" }';
+    const { root, pfad } = ohneFeld(text);
+    expect(policyNachziehen(root)).toEqual(['importDoc']);
+    expect(loadGraphcodeConfig(root).config.importDoc).toEqual(DEFAULT_CONFIG.importDoc);
+    expect(loadGraphcodeConfig(root).config.frameTextLanguage).toBe('en');
+    expect(readFileSync(pfad, 'utf8')).toContain(text.slice(1, -1).trim());
   });
 
   it('beide Felder fehlen: beide werden in einem Lauf eingetragen', () => {

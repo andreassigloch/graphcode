@@ -76,6 +76,9 @@ wird als Folge-CR geteilt.
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Nennt der Aufruf von `graph_import_doc_structure` den Dokumenttyp? | Ja, `dokumenttyp` ist Pflichtfeld neben `documents`. | Entscheidung des Autors am 2026-12-11; die Typ-Tabelle haengt vom Dokumenttyp ab, das Werkzeug raet ihn nicht. |
+| Obergrenze Text je Aufruf? | Höchstens 1 000 000 Zeichen, summiert über alle Text-Dokumente des Aufrufs. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
+| Obergrenze je PDF? | Höchstens 5 MB je Datei (dekodierte Bytes, nicht Base64-Zeichen); PDF bleibt in jedem Eingang unterstützt. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
+| Werteklasse und Folge einer Überschreitung? | Start-Konfiguration (`importDoc.maxTextChars`, `importDoc.maxPdfBytes` in `graphcode.config.jsonc`). Ein Aufruf über der Grenze wird als Ganzes abgelehnt, die Meldung nennt Grenze, Messwert und Feld; kein Kürzen, kein Teilergebnis. | Entscheidung des Autors am 2026-12-11; Schutz des Hosts im Mandanten-Container. |
 
 ## Im Bau entschieden
 
@@ -84,7 +87,9 @@ Lauf 1 (nur Stufe 1; Stufe 2, Akzeptanz 3 und 4 offen):
 - Aufrufwert `dokumenttyp` (Pflicht): `datenblatt`, `betriebsanleitung`, `installationshandbuch`, `lastenheft`. Die Tabelle des Skills braucht ihn für den Typ-Vorschlag; der Skill fragt ihn vor dem Aufruf, der Nutzer bestätigt ihn.
 - Typ-Vorschlag `vorschlag` je Knoten ist eine Liste: Installationshandbuch gibt `["FCHAIN","UC"]` (die Tabelle nennt beide), die anderen genau einen Typ.
 - Eingabe je Dokument als Variante `art: "text"` (`text`) oder `art: "pdf"` (`base64`). Fehlt `pdftotext`, steht das PDF in `rejected` mit Grund; Text-Dokumente laufen weiter.
-- Kein Größenlimit der Eingabe, weil keine Entscheidung vorliegt. Offen: Obergrenze je Aufruf (Zeichen, PDF-Bytes) für gehostete Eingänge.
+- Eingabegrenzen (Lauf 2, nach „Entscheidungen"): `importDoc` ist ein Pflichtobjekt in `GraphcodeConfigSchema`; ohne Config-Datei gilt der Standard aus `DEFAULT_CONFIG`, mit Datei ist das Feld Pflicht (Muster `frameTextLanguage`). Das Werkzeug liest die Grenze über `harness.getGraphcodeConfig()`, kein zweites Laden.
+- `upgrade` trägt `importDoc` mit dem Standard nach (`config-nachziehen.ts`, `OBERSTE_PFLICHTFELDER`); `openMeasured` mit Inline-Config schreibt `frameTextLanguage` und `importDoc` aus `DEFAULT_CONFIG` mit (fehlten dort bisher).
+- Skill und README nennen den Grundsatz (eine Grenze, in der Config), keine Zahl.
 - Die Ratsche in `tests/mcp.agent-agnostic.test.ts` (d) steigt von 23.600 auf 24.300 Zeichen: das neue Werkzeug trägt 716 Zeichen in `tools/list`.
 - Stufe 2 des Skills (Sidecar, `LLM_*`) bleibt bis zur Vergleichsmessung und zur Entscheidung des Auftraggebers. Akzeptanz 2 gilt deshalb nur für Stufe 1; `tests/skill-import-doc-modell.test.ts` prüft nur Stufe 1.
 

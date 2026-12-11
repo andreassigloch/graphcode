@@ -45,6 +45,10 @@ vorher per ToolSearch laden). Kein Skript, keine Shell:
 - `documents`: je Dokument `{art: "text", id, filename, text}` (Markdown oder Text) oder
   `{art: "pdf", id, filename, base64}`. Der Text kommt als Argument des Aufrufs; das Dokument wird
   nicht gespeichert.
+- **Es gibt eine Grenze je Aufruf**, für Text (summiert über alle Text-Dokumente) und für jedes PDF. Sie
+  steht in der Config des Repos (`graphcode.config.jsonc`, Feld `importDoc`), nicht hier. Ein Aufruf
+  darüber wird als Ganzes abgelehnt; die Meldung nennt Grenze, Messwert und Feld. Teile das Dokument dann
+  nach Kapiteln auf mehrere Aufrufe oder bitte den Nutzer, die Grenze in der Config anzuheben.
 
 Das Ergebnis trägt je Dokument das Skelett (`nodes`: `number`, `name`, `depth`, `blockTokens`, `vorschlag`)
 und `rejected` (Dokumente ohne Text oder ohne lesbares PDF, mit Grund). Steht dort `pdftotext`, fehlt

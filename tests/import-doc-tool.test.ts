@@ -16,8 +16,11 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
 import { importDocStructure, ImportDocStructureResultSchema } from '../src/surface/import-doc-tool.js';
+import { DEFAULT_CONFIG, CONFIG_FILENAME } from '../src/kernel/config.js';
 
 const FIXTURE = readFileSync(join(__dirname, 'fixtures', 'import-doc', 'lastenheft.md'), 'utf8');
+/** Die Grenzen kommen aus der Config; ohne Datei gilt der Standard. */
+const GRENZEN = DEFAULT_CONFIG.importDoc;
 const DOC = { art: 'text' as const, id: 'lastenheft.md', filename: 'lastenheft.md', text: FIXTURE };
 
 /** Ein PDF von Hand: eine Seite, drei Textzeilen. pdftotext baut die fehlende xref-Tabelle selbst auf. */
@@ -34,9 +37,19 @@ function pdfBase64(): string {
   return Buffer.from(pdf, 'latin1').toString('base64');
 }
 
+/** Der Fehler eines Aufrufs, der abgelehnt werden muss; ein Erfolg ist hier selbst der Fehler. */
+async function fehler(aufruf: Promise<unknown>): Promise<Error> {
+  try {
+    await aufruf;
+  } catch (e) {
+    return e as Error;
+  }
+  throw new Error('der Aufruf hätte abgelehnt werden müssen');
+}
+
 describe('CR-GC-910: graph_import_doc_structure', () => {
   it('Known-Answer: Skelett der Markdown-Fixture wie das bisherige Skript, mit Typ-Vorschlag je Knoten', async () => {
-    const r = await importDocStructure({ dokumenttyp: 'lastenheft', documents: [DOC] });
+    const r = await importDocStructure({ dokumenttyp: 'lastenheft', documents: [DOC] }, GRENZEN);
     expect(r.rejected).toEqual([]);
     expect(r.documents).toHaveLength(1);
     const sk = r.documents[0].skeleton;
@@ -53,7 +66,7 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
 
   it('der Typ-Vorschlag folgt dem Dokumenttyp', async () => {
     const je = async (dokumenttyp: 'datenblatt' | 'betriebsanleitung' | 'installationshandbuch') =>
-      (await importDocStructure({ dokumenttyp, documents: [DOC] })).documents[0].skeleton.nodes[1].vorschlag;
+      (await importDocStructure({ dokumenttyp, documents: [DOC] }, GRENZEN)).documents[0].skeleton.nodes[1].vorschlag;
     expect(await je('datenblatt')).toEqual(['MOD']);
     expect(await je('betriebsanleitung')).toEqual(['MOD']);
     expect(await je('installationshandbuch')).toEqual(['FCHAIN', 'UC']);
@@ -63,7 +76,7 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
     const r = await importDocStructure({
       dokumenttyp: 'lastenheft',
       documents: [{ art: 'pdf', id: 'a.pdf', filename: 'a.pdf', base64: pdfBase64() }],
-    });
+    }, GRENZEN);
     expect(r.rejected).toEqual([]);
     expect(r.documents[0].skeleton.nodes.map((n) => n.name)).toContain('Ladesteuerung');
   });
@@ -75,7 +88,7 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
       const r = await importDocStructure({
         dokumenttyp: 'lastenheft',
         documents: [DOC, { art: 'pdf', id: 'a.pdf', filename: 'a.pdf', base64: pdfBase64() }],
-      });
+      }, GRENZEN);
       expect(r.documents.map((d) => d.id)).toEqual(['lastenheft.md']);
       expect(r.rejected).toHaveLength(1);
       expect(r.rejected[0]).toMatchObject({ id: 'a.pdf', filename: 'a.pdf' });
@@ -83,6 +96,50 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
     } finally {
       process.env.PATH = pfad;
     }
+  });
+
+  describe('Eingabegrenzen aus der Config (CR-GC-910)', () => {
+    const textLaenge = FIXTURE.length;
+    const grenzen = { maxTextChars: textLaenge, maxPdfBytes: Buffer.from(pdfBase64(), 'base64').length };
+
+    it('Text genau an der Grenze läuft, ein Zeichen darüber wird als Ganzes abgelehnt', async () => {
+      await expect(importDocStructure({ dokumenttyp: 'lastenheft', documents: [DOC] }, grenzen)).resolves.toBeDefined();
+      const zuLang = { ...DOC, text: FIXTURE + 'x' };
+      await expect(importDocStructure({ dokumenttyp: 'lastenheft', documents: [zuLang] }, grenzen)).rejects.toThrow();
+    });
+
+    it('die Grenze gilt für die Summe über alle Text-Dokumente', async () => {
+      const zwei = [DOC, { ...DOC, id: 'b.md', filename: 'b.md' }];
+      await expect(importDocStructure({ dokumenttyp: 'lastenheft', documents: zwei }, grenzen)).rejects.toThrow();
+      await expect(
+        importDocStructure({ dokumenttyp: 'lastenheft', documents: zwei }, { ...grenzen, maxTextChars: 2 * textLaenge }),
+      ).resolves.toBeDefined();
+    });
+
+    it('die Meldung nennt Grenze, gemessenen Wert und das Feld der Config', async () => {
+      const zuLang = { ...DOC, text: FIXTURE + 'x' };
+      const err = await fehler(importDocStructure({ dokumenttyp: 'lastenheft', documents: [zuLang] }, grenzen));
+      expect(err.message).toContain(String(grenzen.maxTextChars));
+      expect(err.message).toContain(String(textLaenge + 1));
+      expect(err.message).toContain('importDoc.maxTextChars');
+      expect(err.message).toContain(CONFIG_FILENAME);
+    });
+
+    it('PDF: dekodierte Bytes zählen, genau an der Grenze läuft, ein Byte darunter als Grenze lehnt ab', async () => {
+      const pdf = { art: 'pdf' as const, id: 'a.pdf', filename: 'a.pdf', base64: pdfBase64() };
+      await expect(importDocStructure({ dokumenttyp: 'lastenheft', documents: [pdf] }, grenzen)).resolves.toBeDefined();
+      const err = await fehler(importDocStructure({ dokumenttyp: 'lastenheft', documents: [pdf] }, { ...grenzen, maxPdfBytes: grenzen.maxPdfBytes - 1 }));
+      expect(err.message).toContain(String(grenzen.maxPdfBytes - 1));
+      expect(err.message).toContain(String(grenzen.maxPdfBytes));
+      expect(err.message).toContain('importDoc.maxPdfBytes');
+    });
+
+    it('ein Aufruf über der Grenze liefert kein Teilergebnis, auch wenn ein anderes Dokument passt', async () => {
+      const pdf = { art: 'pdf' as const, id: 'a.pdf', filename: 'a.pdf', base64: pdfBase64() };
+      await expect(
+        importDocStructure({ dokumenttyp: 'lastenheft', documents: [DOC, pdf] }, { ...grenzen, maxPdfBytes: 1 }),
+      ).rejects.toThrow(/importDoc\.maxPdfBytes/);
+    });
   });
 
   it('ein Ergebnis, das den Vertrag bricht, wird vom Erzeuger abgewiesen', () => {
@@ -101,6 +158,8 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
       harness = new GraphCodeHarness(
         { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'agent', preCommitTimeout: 5000 },
         storage,
+        undefined,
+        { graphcodeConfig: { config: { ...DEFAULT_CONFIG, importDoc: { maxTextChars: FIXTURE.length, maxPdfBytes: 1 } }, source: 'config', path: join(tmp, CONFIG_FILENAME) } },
       );
       await harness.initialize();
       tools = bindToolsToHarness(harness);
@@ -115,6 +174,11 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
       expect(r.documents[0].skeleton.nodes.map((n) => n.name)).toEqual([
         'Wallbox-Ladestation', 'Ladesteuerung', 'Lastmanagement', 'Sicherheit', 'Abnahme',
       ]);
+    });
+
+    it('das Werkzeug liest die Grenze aus der Config des Harness', async () => {
+      const zuLang = { ...DOC, text: FIXTURE + 'x' };
+      await expect(tools.graph_import_doc_structure.handler({ dokumenttyp: 'lastenheft', documents: [zuLang] })).rejects.toThrow(/importDoc\.maxTextChars/);
     });
 
     it('ein unbekannter Dokumenttyp wird am Eingang abgewiesen', async () => {

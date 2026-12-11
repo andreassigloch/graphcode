@@ -17,7 +17,8 @@ import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { handleMcpStructure, pdfToText, pdftotextAvailable } from '@sigloch/graphify';
 import { ElementType } from '@sigloch/contracts/se';
-import type { MCPTool } from '../kernel/tool-contract.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
+import { CONFIG_FILENAME, type ImportDocLimits } from '../kernel/config.js';
 
 /** Dokumenttyp → Typ-Vorschlag für jeden Gliederungsknoten (Tabelle des Skills `se:import-doc`). */
 const TYP_VORSCHLAG = {
@@ -84,8 +85,30 @@ function pdfText(base64: string): string {
   }
 }
 
-export async function importDocStructure(rawInput: ImportDocStructureInput): Promise<ImportDocStructureResult> {
+/** Ein Aufruf über einer Grenze wird als Ganzes abgelehnt: Grenze, Messwert und Feld der Config stehen in der Meldung. */
+function pruefeGrenzen(input: z.output<typeof ImportDocStructureInputSchema>, grenzen: ImportDocLimits): void {
+  const zeichen = input.documents.reduce((summe, d) => summe + (d.art === 'text' ? d.text.length : 0), 0);
+  if (zeichen > grenzen.maxTextChars) {
+    throw new Error(
+      `graph_import_doc_structure: Text ${zeichen} Zeichen über allen Text-Dokumenten, Grenze ${grenzen.maxTextChars} ` +
+        `(Feld importDoc.maxTextChars in ${CONFIG_FILENAME}); nichts gelesen.`,
+    );
+  }
+  for (const d of input.documents) {
+    if (d.art !== 'pdf') continue;
+    const bytes = Buffer.from(d.base64, 'base64').length;
+    if (bytes > grenzen.maxPdfBytes) {
+      throw new Error(
+        `graph_import_doc_structure: PDF ${d.filename} hat ${bytes} Bytes, Grenze ${grenzen.maxPdfBytes} ` +
+          `(Feld importDoc.maxPdfBytes in ${CONFIG_FILENAME}); nichts gelesen.`,
+      );
+    }
+  }
+}
+
+export async function importDocStructure(rawInput: ImportDocStructureInput, grenzen: ImportDocLimits): Promise<ImportDocStructureResult> {
   const input = ImportDocStructureInputSchema.parse(rawInput);
+  pruefeGrenzen(input, grenzen);
   const vorschlag = [...TYP_VORSCHLAG[input.dokumenttyp]];
   const pdfOk = input.documents.some((d) => d.art === 'pdf') ? pdftotextAvailable() : true;
 
@@ -118,14 +141,14 @@ export async function importDocStructure(rawInput: ImportDocStructureInput): Pro
   return result;
 }
 
-export function bindImportDocTools() {
+export function bindImportDocTools(ctx: Pick<ToolPort, 'harness'>) {
   const graph_import_doc_structure: MCPTool<typeof ImportDocStructureInputSchema, ImportDocStructureResult> = {
     name: 'graph_import_doc_structure',
     description:
       'import-doc Stufe 1: Gliederungs-Skelett eines Dokuments (Text, PDF als Base64) mit Typ-Vorschlag ' +
       'je Knoten, ohne LLM, schreibt nichts. Fehlt pdftotext, steht das in `rejected`. Anleitung: Skill se:import-doc.',
     inputSchema: ImportDocStructureInputSchema,
-    handler: importDocStructure,
+    handler: (input) => importDocStructure(input, ctx.harness.getGraphcodeConfig().config.importDoc),
   };
   return { graph_import_doc_structure };
 }

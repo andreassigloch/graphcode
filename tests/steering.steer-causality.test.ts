@@ -74,7 +74,7 @@ interface Rig {
 /** A fresh disk store with the shared fixture — one per A/B arm, never shared. */
 async function makeRig(config?: Record<string, unknown>): Promise<Rig> {
   const tmp = mkdtempSync(join(tmpdir(), 'graphcode-arch-causality-'));
-  if (config) writeFileSync(join(tmp, CONFIG_FILENAME), JSON.stringify({ frameTextLanguage: 'de', ...config }, null, 2));
+  if (config) writeFileSync(join(tmp, CONFIG_FILENAME), JSON.stringify({ frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 }, ...config }, null, 2));
   const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
   // The config is an explicit constructor opt (production wiring does this in
   // `createHarness`). Writing the file without passing it loads the DEFAULT policy —

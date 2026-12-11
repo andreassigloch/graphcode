@@ -47,6 +47,16 @@ export const DEFAULT_FOCUS_THRESHOLD = 0.8;
 export const FrameTextLanguageSchema = z.enum(['de', 'en']);
 export type FrameTextLanguage = z.infer<typeof FrameTextLanguageSchema>;
 
+/**
+ * Eingabegrenzen des Werkzeugs `graph_import_doc_structure` (CR-GC-910): Schutz des Hosts, nicht Nutzgröße.
+ * `maxTextChars` gilt summiert über alle Text-Dokumente eines Aufrufs, `maxPdfBytes` je PDF (dekodierte Bytes).
+ */
+export const ImportDocLimitsSchema = z.strictObject({
+  maxTextChars: z.number().int().positive(),
+  maxPdfBytes: z.number().int().positive(),
+});
+export type ImportDocLimits = z.infer<typeof ImportDocLimitsSchema>;
+
 export const GraphcodeConfigSchema = z.object({
   /** Urteilsschwellen der Architektur-Metriken (contracts). `null` = messen, nicht urteilen. Fehlt das Feld: Startwert (CR-GC-937). */
   metricPolicy: MetricPolicySchema.optional(),
@@ -56,9 +66,11 @@ export const GraphcodeConfigSchema = z.object({
   knowledgeFile: z.string().min(1).optional(),
   /** Sprache der Rahmentexte. Pflicht, sobald die Datei da ist; ohne Datei gilt `de` (CR-GC-1081). */
   frameTextLanguage: FrameTextLanguageSchema,
+  /** Eingabegrenzen von import-doc. Pflicht, sobald die Datei da ist; ohne Datei gilt der Standard (CR-GC-910). */
+  importDoc: ImportDocLimitsSchema,
 });
 
-/** Die geltende Config: `metricPolicy`, `focusThreshold` und `frameTextLanguage` sind aufgelöst, nie leer. */
+/** Die geltende Config: `metricPolicy`, `focusThreshold`, `frameTextLanguage` und `importDoc` sind aufgelöst, nie leer. */
 export type GraphcodeConfig = z.infer<typeof GraphcodeConfigSchema> & {
   metricPolicy: MetricPolicy;
   focusThreshold: number;
@@ -81,6 +93,7 @@ export const DEFAULT_CONFIG: GraphcodeConfig = {
   metricPolicy: DEFAULT_METRIC_POLICY,
   focusThreshold: DEFAULT_FOCUS_THRESHOLD,
   frameTextLanguage: 'de',
+  importDoc: { maxTextChars: 1_000_000, maxPdfBytes: 5_242_880 },
 };
 
 /**
@@ -135,7 +148,7 @@ export class ConfigError extends Error {
 
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
- * Fehlt in der Datei `metricPolicy` oder `focusThreshold`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage`, scheitert das Laden mit Pfad und Feld (CR-GC-1081);
+ * Fehlt in der Datei `metricPolicy` oder `focusThreshold`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage` (CR-GC-1081) oder `importDoc` (CR-GC-910), scheitert das Laden mit Pfad und Feld;
  * `source` ist dann `'default'`, wenn `metricPolicy` fehlt (CR-GC-937).
  * Ist sie da und kaputt → `ConfigError` (kein Fallback).
  */

@@ -1,6 +1,6 @@
 /**
  * config-nachziehen.ts — fehlende Pflichtfelder in eine bestehende `graphcode.config.jsonc`
- * eintragen: Felder der Metrik-Policy (CR-GC-915) und `frameTextLanguage` (CR-GC-1095).
+ * eintragen: Felder der Metrik-Policy (CR-GC-915), `frameTextLanguage` (CR-GC-1095) und `importDoc` (CR-GC-910).
  *
  * WARUM: contracts fuehrt neue Felder an `MetricPolicy` als Pflichtfeld ein (zuletzt
  * `needNameTerms`, CR-SM-434). Eine Config, die vor dem Feld entstand, ist danach
@@ -22,6 +22,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, stripJsonComments } from '../kernel/config.js';
+
+/** Pflichtfelder der obersten Ebene, die `upgrade` mit dem Startwert nachträgt, mit dem CR, der sie einführte. */
+const OBERSTE_PFLICHTFELDER = { frameTextLanguage: 'CR-GC-1095', importDoc: 'CR-GC-910' } as const;
 
 const OEFFNUNG = /"metricPolicy"\s*:\s*\{/;
 
@@ -53,7 +56,7 @@ export function policyNachziehen(repoRoot: string, options: { dry?: boolean } = 
   if (!existsSync(path)) return [];
   const raw = readFileSync(path, 'utf8');
 
-  let parsed: { metricPolicy?: Record<string, unknown>; frameTextLanguage?: unknown };
+  let parsed: { metricPolicy?: Record<string, unknown> };
   try {
     parsed = JSON.parse(stripJsonComments(raw));
   } catch (err) {
@@ -66,8 +69,10 @@ export function policyNachziehen(repoRoot: string, options: { dry?: boolean } = 
   }
 
   const fehlendePolicy = vorhanden === undefined ? [] : Object.keys(DEFAULT_METRIC_POLICY).filter((k) => !(k in vorhanden));
-  const sprachFehlt = !('frameTextLanguage' in parsed);
-  const fehlend = [...fehlendePolicy.map((k) => `metricPolicy.${k}`), ...(sprachFehlt ? ['frameTextLanguage'] : [])];
+  // Pflichtfelder auf oberster Ebene mit Startwert aus DEFAULT_CONFIG (CR-GC-1095 frameTextLanguage, CR-GC-910 importDoc).
+  const feldFehlt = (name: keyof typeof OBERSTE_PFLICHTFELDER): boolean => !(name in parsed);
+  const fehlendeFelder = (Object.keys(OBERSTE_PFLICHTFELDER) as Array<keyof typeof OBERSTE_PFLICHTFELDER>).filter(feldFehlt);
+  const fehlend = [...fehlendePolicy.map((k) => `metricPolicy.${k}`), ...fehlendeFelder];
   if (fehlend.length === 0 || options.dry) return fehlend;
 
   const einzug = fehlendePolicy.length > 0 ? '    ' : '  ';
@@ -83,11 +88,13 @@ export function policyNachziehen(repoRoot: string, options: { dry?: boolean } = 
     const ende = treffer.index + treffer[0].length;
     neu = raw.slice(0, ende) + zeilen.join('') + raw.slice(ende);
   }
-  if (sprachFehlt) {
+  if (fehlendeFelder.length > 0) {
     const ende = ersteKlammerEnde(raw);
     if (ende < 0) throw new ConfigError(path, 'oeffnende `{` der Datei nicht gefunden — nichts eingetragen');
-    const zeile = `\n  // frameTextLanguage: Startwert, von graphcode upgrade eingetragen (CR-GC-1095).\n  "frameTextLanguage": ${JSON.stringify(DEFAULT_CONFIG.frameTextLanguage)},\n`;
-    neu = neu.slice(0, ende) + zeile + neu.slice(ende);
+    const zeilen = fehlendeFelder.map(
+      (k) => `\n  // ${k}: Startwert, von graphcode upgrade eingetragen (${OBERSTE_PFLICHTFELDER[k]}).\n  "${k}": ${JSON.stringify(DEFAULT_CONFIG[k])},\n`,
+    );
+    neu = neu.slice(0, ende) + zeilen.join('') + neu.slice(ende);
   }
   const pruefung = GraphcodeConfigSchema.safeParse(JSON.parse(stripJsonComments(neu)));
   if (!pruefung.success) {

@@ -149,7 +149,7 @@ describe('CR-GC-629 (2): kein Messaufbau fällt still auf Default-Budgets', () =
     writeFileSync(graphPfad, readFileSync(GOLDEN));
     // Ein gewandertes Budget — genau der Fall, in dem die stille Default-Ruecknahme invertiert.
     const eigene: MetricPolicy = { ...DEFAULT_METRIC_POLICY, boundaryWidth: { warning: 7 } };
-    writeFileSync(join(fremd, CONFIG_FILENAME), JSON.stringify({ metricPolicy: eigene, focusThreshold: 0.8, frameTextLanguage: 'de' }));
+    writeFileSync(join(fremd, CONFIG_FILENAME), JSON.stringify({ metricPolicy: eigene, focusThreshold: 0.8, frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 } }));
 
     const m = await openMeasured({ graph: graphPfad, systemId: 'sigllm', workspaceId: 'gc-629' });
     try {
@@ -240,7 +240,7 @@ describe('CR-GC-937: Datei ohne metricPolicy', () => {
   it('openMeasured nennt den Startwert als Herkunft, wenn die Config die Policy nicht traegt', async () => {
     const root = mkdtempSync(join(tmpdir(), 'gc-937-'));
     try {
-      writeFileSync(join(root, CONFIG_FILENAME), '{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de" }');
+      writeFileSync(join(root, CONFIG_FILENAME), '{ "knowledgeFile": "~/w.md", "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
       const m = await openMeasured({ repoRoot: root, systemId: 'gc937', workspaceId: 'gc-937' });
       try {
         expect(m.provenance.policy.source).toBe('default');

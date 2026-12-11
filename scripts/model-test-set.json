@@ -1935,7 +1935,7 @@
       ]
     },
     "tests/config-nachziehen.test.ts": {
-      "hash": "960731459ba9bce7",
+      "hash": "1ab883a1dc2a874f",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -1993,7 +1993,7 @@
       ]
     },
     "tests/config.test.ts": {
-      "hash": "53c96797497d7b83",
+      "hash": "d4d009c71ae5ea53",
       "liest": [],
       "laedt": [
         "graphcode.config.jsonc",
@@ -2056,6 +2056,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -2071,6 +2072,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -2094,6 +2096,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -7996,7 +7999,7 @@
       ]
     },
     "tests/import-doc-tool.test.ts": {
-      "hash": "bfb33a2022169995",
+      "hash": "180f0d23cc7ba261",
       "liest": [
         "tests/fixtures/import-doc/lastenheft.md"
       ],
@@ -8420,7 +8423,7 @@
       ]
     },
     "tests/knowledge-binding.test.ts": {
-      "hash": "1be6072a243a5c0c",
+      "hash": "df5bec18977abb6d",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -14401,8 +14404,10 @@
       ]
     },
     "tests/policy-herkunft.test.ts": {
-      "hash": "6b6520b221e4729d",
-      "liest": [],
+      "hash": "e5f1af641416f99b",
+      "liest": [
+        "docs/graph/graphcode.graph.json"
+      ],
       "laedt": [
         ".claude/commands/",
         ".claude/commands/se-bau.md",
@@ -14458,6 +14463,7 @@
         "scripts/regel-matrix.mjs",
         "scripts/retro-kpi.mjs",
         "scripts/schlupf-aus-ci.mjs",
+        "scripts/suite-melden.mjs",
         "scripts/test-selection-audit.mjs",
         "scripts/verify-code.mjs",
         "scripts/verify-model.mjs",
@@ -14522,6 +14528,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -14537,6 +14544,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/se-author-uc.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -14569,6 +14577,7 @@
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
         "src/surface/import-code-verb.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/init-verb.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
@@ -16634,7 +16643,7 @@
       ]
     },
     "tests/rig-measured.test.ts": {
-      "hash": "8007af5fee5013ad",
+      "hash": "962199fd7f7f94e9",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -16699,6 +16708,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -16712,6 +16722,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -16725,6 +16736,7 @@
         "src/surface/audit.ts",
         "src/surface/create-harness.ts",
         "src/surface/emit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/measured.ts",
         "src/surface/mutate-answer.ts",
@@ -19409,7 +19421,7 @@
       ]
     },
     "tests/steering.steer-causality.test.ts": {
-      "hash": "3fd2228fd08f8981",
+      "hash": "46ed54234cbf2bf7",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -19468,6 +19480,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -19481,6 +19494,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -19492,6 +19506,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -23844,7 +23859,7 @@
       ]
     },
     "tests/upgrade.test.ts": {
-      "hash": "1123acdcb9de950b",
+      "hash": "3452cd2a3f65c28f",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -23934,6 +23949,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -23948,6 +23964,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -23971,6 +23988,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",

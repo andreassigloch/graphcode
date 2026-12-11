@@ -190,7 +190,7 @@ export function bindToolsWithContext(
       ...bindSuggestTools(ctx),
       ...bindMetricsTools(ctx),
       ...bindTestReportTools(ctx),
-      ...bindImportDocTools(),
+      ...bindImportDocTools(ctx),
     }),
     ctx,
   );

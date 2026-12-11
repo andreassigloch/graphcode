@@ -128,6 +128,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
       },
       "focusThreshold": 0.75,
       "frameTextLanguage": "de",
+      "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 },
     }`);
     const loaded = loadGraphcodeConfig(root);
 
@@ -144,7 +145,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('schemawidrige Datei → Abbruch mit Pfad UND Feld, kein stiller Default', () => {
-    const root = repo('{ "metricPolicy": { "instability": 1.5, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de" }');
+    const root = repo('{ "metricPolicy": { "instability": 1.5, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
 
     let err: unknown;
     try { loadGraphcodeConfig(root); } catch (e) { err = e; }
@@ -155,7 +156,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('CR-GC-937: Config nur mit knowledgeFile → Startwerte, Herkunft default', () => {
-    const root = repo('{ "knowledgeFile": "~/wissen.md", "frameTextLanguage": "de" }');
+    const root = repo('{ "knowledgeFile": "~/wissen.md", "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const loaded = loadGraphcodeConfig(root);
 
     expect(loaded.source).toBe('default');
@@ -165,7 +166,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('CR-GC-937: metricPolicy ohne focusThreshold → Policy aus Datei (config), Schwelle aus Startwert', () => {
-    const root = repo('{ "metricPolicy": { "instability": 0.7, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "frameTextLanguage": "de" }');
+    const root = repo('{ "metricPolicy": { "instability": 0.7, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const loaded = loadGraphcodeConfig(root);
 
     expect(loaded.source).toBe('config');
@@ -174,7 +175,7 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
   });
 
   it('CR-GC-937: vorhandenes, falsches focusThreshold bricht weiter ab', () => {
-    const root = repo('{ "focusThreshold": 2, "frameTextLanguage": "de" }');
+    const root = repo('{ "focusThreshold": 2, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     expect(() => loadGraphcodeConfig(root)).toThrow(/focusThreshold/);
   });
 
@@ -191,8 +192,30 @@ describe('CR-GC-329: Config laden — fehlend, gueltig, kaputt', () => {
     expect((err as ConfigError).message).toContain('frameTextLanguage');
   });
 
+  it('CR-GC-910: ohne Datei gilt der Standard der Eingabegrenzen von import-doc', () => {
+    // Der eine Test, der die Standardwerte als Zahl nennt (FAQ schwelle-einmal-in-config).
+    expect(loadGraphcodeConfig(repo()).config.importDoc).toEqual({ maxTextChars: 1_000_000, maxPdfBytes: 5_242_880 });
+    expect(DEFAULT_CONFIG.importDoc).toEqual({ maxTextChars: 1_000_000, maxPdfBytes: 5_242_880 });
+  });
+
+  it('CR-GC-910: Datei ohne importDoc → Abbruch mit Pfad UND Feld', () => {
+    const root = repo('{ "frameTextLanguage": "de" }');
+    let err: unknown;
+    try { loadGraphcodeConfig(root); } catch (e) { err = e; }
+    expect(err).toBeInstanceOf(ConfigError);
+    expect((err as ConfigError).message).toContain(CONFIG_FILENAME);
+    expect((err as ConfigError).message).toContain('importDoc');
+  });
+
+  it('CR-GC-910: importDoc aus der Datei wird gelesen; ein Teilobjekt oder eine Null-Grenze bricht ab', () => {
+    const loaded = loadGraphcodeConfig(repo('{ "frameTextLanguage": "de", "importDoc": { "maxTextChars": 11, "maxPdfBytes": 22 } }'));
+    expect(loaded.config.importDoc).toEqual({ maxTextChars: 11, maxPdfBytes: 22 });
+    expect(() => loadGraphcodeConfig(repo('{ "frameTextLanguage": "de", "importDoc": { "maxTextChars": 11 } }'))).toThrow(/importDoc\.maxPdfBytes/);
+    expect(() => loadGraphcodeConfig(repo('{ "frameTextLanguage": "de", "importDoc": { "maxTextChars": 0, "maxPdfBytes": 22 } }'))).toThrow(/importDoc\.maxTextChars/);
+  });
+
   it('CR-GC-1093: Datei mit en wird gelesen', () => {
-    expect(loadGraphcodeConfig(repo('{ "frameTextLanguage": "en" }')).config.frameTextLanguage).toBe('en');
+    expect(loadGraphcodeConfig(repo('{ "frameTextLanguage": "en", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }')).config.frameTextLanguage).toBe('en');
   });
 
   it('CR-GC-1093: frameTextLanguage fr → Abbruch mit Pfad UND Feld', () => {
@@ -239,7 +262,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
   });
 
   it('"instability": null → MT-01 schweigt im GATE, die Zahl bleibt in der Modulzeile', async () => {
-    const root = repo('{ "metricPolicy": { "instability": null, "lcom4": { "info": 4, "warning": 6 }, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de" }');
+    const root = repo('{ "metricPolicy": { "instability": null, "lcom4": { "info": 4, "warning": 6 }, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const harness = await harnessOn(root);
     expect((await harness.mutate(SEED)).success).toBe(true);
     const tools = bindToolsToHarness(harness);
@@ -257,7 +280,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
   });
 
   it('Wert und Schwelle kommen aus DERSELBEN Antwort — ein Konsument braucht keinen eigenen Zielwert', async () => {
-    const root = repo('{ "metricPolicy": { "instability": 0.5, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de" }');
+    const root = repo('{ "metricPolicy": { "instability": 0.5, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const harness = await harnessOn(root);
     expect((await harness.mutate(SEED)).success).toBe(true);
     const tools = bindToolsToHarness(harness);
@@ -292,7 +315,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
   });
 
   it('kaputte Config bricht den Harness-Start ab, statt still auf Defaults zu fallen', async () => {
-    const root = repo('{ "metricPolicy": { "instability": 2, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de" }');
+    const root = repo('{ "metricPolicy": { "instability": 2, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     await expect(createHarness({ repoRoot: root, scope: { workspaceId: 'cfg-ws', systemId: 'cfg' } }))
       .rejects.toThrow(ConfigError);
   });

@@ -41,7 +41,7 @@ function fixtureRepo(): { dir: string; graph: string } {
   // die da ist, muss stimmen; kein stilles Auffuellen). Nur `boundaryWidth` weicht vom Default ab.
   writeFileSync(
     join(dir, 'graphcode.config.jsonc'),
-    JSON.stringify({ metricPolicy: { ...DEFAULT_METRIC_POLICY, boundaryWidth: { warning: 2 } }, focusThreshold: 0.5, frameTextLanguage: 'de' }),
+    JSON.stringify({ metricPolicy: { ...DEFAULT_METRIC_POLICY, boundaryWidth: { warning: 2 } }, focusThreshold: 0.5, frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 } }),
   );
   return { dir, graph };
 }
