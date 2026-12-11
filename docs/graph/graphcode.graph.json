@@ -992,6 +992,18 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1122",
+      "type": "CR",
+      "name": "Eingabegrenzen von graph_import_doc_structure aus der Config (aus CR-GC-910 geschnitten)",
+      "description": "docs/cr/open/CR-GC-1122-eingabegrenzen-von-graph-import-doc-stru.md"
+    },
+    {
+      "id": "CR-GC-1123",
+      "type": "CR",
+      "name": "Werkzeugliste: Nutzung je Werkzeug messen und Kuerzungen untersuchen",
+      "description": "docs/cr/open/CR-GC-1123-werkzeugliste-nutzung-je-werkzeug-messen.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -22631,6 +22643,11 @@
     {
       "source": "CR-GC-1121",
       "target": "REQ-volle-suite-meldet-zurueck",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1123",
+      "target": "REQ-mcp-liste-ohne-service-operationen",
       "type": "relation"
     },
     {
@@ -46476,5 +46493,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1913
+  "graphVersion": 1916
 }
