@@ -8956,7 +8956,7 @@
       "description": "Das Werkzeug graph_import_doc_structure, Stufe 1 von import-doc: nimmt Dokumenttyp und Dokumente als Text oder als PDF in Base64 entgegen und liefert je Dokument das Skelett aus graphify samt Typ-Vorschlag je Knoten, ohne LLM. Vor dem Lesen prueft es die Eingabegrenzen aus der Config. (CR-GC-910, CR-GC-1122)",
       "realRef": {
         "file": "src/surface/import-doc-tool.ts",
-        "symbol": "importDocStructure",
+        "symbol": "graph_import_doc_structure",
         "lang": "ts"
       }
     },
@@ -17555,37 +17555,27 @@
         {
           "file": "tests/schema-parse-at-interface.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-11T12:18:47.360Z"
+          "level": "integration"
         },
         {
           "file": "tests/rc04.erzeuger-parst-loop-projections.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-11T12:18:47.360Z"
+          "level": "unit"
         },
         {
           "file": "tests/rc04.kern-erzeuger-parst.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-11T12:18:47.360Z"
+          "level": "unit"
         },
         {
           "file": "tests/rc04.surface-erzeuger-parst.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-11T12:18:47.360Z"
+          "level": "integration"
         },
         {
           "file": "tests/readiness.erzeuger-parst.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-11T12:18:47.360Z"
+          "level": "unit"
         }
       ]
     },
@@ -35798,11 +35788,6 @@
     },
     {
       "source": "FLOW-read-bind",
-      "target": "FUNC-graph-import-doc-structure",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-read-bind",
       "target": "FUNC-read-tools",
       "type": "io"
     },
@@ -47103,5 +47088,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1921
+  "graphVersion": 1919
 }

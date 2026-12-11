@@ -8,7 +8,7 @@ import { ReadinessReportSchema } from '@sigloch/graphcode-client';
 import { readinessOf, type Evaluation, type Finding } from '../src/kernel/evaluation.js';
 
 function evaluation(findings: Finding[]): Evaluation {
-  return { findings, skipped: [], notInGate: [], importCoverage: null, callCoverage: null } as Evaluation;
+  return { findings, skipped: [], notInGate: [], importCoverage: null, callCoverage: null, modeCoverage: null };
 }
 
 const echterBefund = {
