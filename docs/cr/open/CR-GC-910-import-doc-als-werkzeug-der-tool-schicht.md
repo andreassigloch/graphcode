@@ -71,6 +71,12 @@ wird als Folge-CR geteilt.
 `tests/import-doc-tool.test.ts` (neu), `tests/fixtures/import-doc/*.md` (ein Testdokument),
 `tests/skill-import-doc-modell.test.ts`, `README.md`.
 
+## Entscheidungen
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+| Nennt der Aufruf von `graph_import_doc_structure` den Dokumenttyp? | Ja, `dokumenttyp` ist Pflichtfeld neben `documents`. | Entscheidung des Autors am 2026-12-11; die Typ-Tabelle haengt vom Dokumenttyp ab, das Werkzeug raet ihn nicht. |
+
 ## Im Bau entschieden
 
 Lauf 1 (nur Stufe 1; Stufe 2, Akzeptanz 3 und 4 offen):
