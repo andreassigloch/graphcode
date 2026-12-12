@@ -19,10 +19,11 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { buildContext, recall, loadedShare } from '../dist/projections/test-selection-audit.js';
 import { leseSchlupfZeilen, schlupfFreieFolge } from '../dist/projections/test-schlupf.js';
 import {
   parseStand, mitVorwert, alsStand, wochenTabelle, renderStand as renderStandDatei,
-  wertSteuer, wertTests, wertKetten, wertSchlupf, wertZusage, wertDauer, zeileLoeschung,
+  wertSteuer, wertTests, wertKetten, wertSchlupf, wertZusage, wertDauer, wertTestauswahl, zeileLoeschung,
 } from './messung-stand.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,16 +34,16 @@ export const STAND_JSON = join(REPO, 'docs', 'messung', 'stand.json');
 export const S1 = ['T-V2', 'T-V4', 'T-M3', 'T-M4', 'T-E1', 'T-E2', 'T-E8', 'T-H2'];
 
 /**
- * Zeilen im Messstand, die die Leitlinie §9.4 (noch) nicht in der S1-Zeile fuehrt: T-O1 (CR-GC-767) und
+ * Zeilen im Messstand, die die Leitlinie §9.4 (noch) nicht in der S1-Zeile fuehrt: T-O1 (CR-GC-767), T-O5 (CR-GC-1129) und
  * die Groessen aus `kennzahlen.md`, die kein S1-Test sind (CR-GC-948).
  */
-export const WEITERE = ['T-O1', 'G3', 'G4', 'G5', 'G6', 'G7', 'G9'];
+export const WEITERE = ['T-O1', 'T-O5', 'G3', 'G4', 'G5', 'G6', 'G7', 'G9', 'G13'];
 
 /** Reihenfolge im Messstand = Reihenfolge der Groessen in `kennzahlen.md`. */
-export const ZEILEN = ['T-M3', 'G3', 'G4', 'G5', 'G6', 'G7', 'T-V4', 'G9', 'T-E8', 'T-E1', 'T-V2', 'T-M4', 'T-E2', 'T-H2', 'T-O1'];
+export const ZEILEN = ['T-M3', 'G3', 'G4', 'G5', 'G6', 'G7', 'T-V4', 'G9', 'T-E8', 'T-E1', 'T-V2', 'T-M4', 'T-E2', 'T-H2', 'T-O1', 'T-O5', 'G13'];
 
 /** Nummer der Groesse in `kennzahlen.md` je Zeile; „—" = ein Test ohne Groesse. */
-const NR = { 'T-M3': '1, 2', G3: '3', G4: '4', G5: '5', G6: '6', G7: '7', 'T-V4': '8', G9: '9', 'T-E8': '10', 'T-E1': '12' };
+const NR = { 'T-M3': '1, 2', G3: '3', G4: '4', G5: '5', G6: '6', G7: '7', 'T-V4': '8', G9: '9', 'T-E8': '10', 'T-E1': '12', G13: '13' };
 
 // ---------------------------------------------------------------------------
 // Reine Teile (getestet)
@@ -232,6 +233,13 @@ async function erhebe() {
   });
   zeile('T-O1', 'Referenzkette reproduziert; ≥ 90 % der Ketten auswertbar', o1.wert, o1.urteil);
 
+  // T-O5: die Greedy-Kette auf der eingefrorenen Modellkopie im Wegwerf-Store (scripts/umbau-messung.mjs, ersetzt den Spike-Test).
+  const { umbauMessung, urteilT_O5 } = await import(join(REPO, 'scripts', 'umbau-messung.mjs'));
+  const um = await umbauMessung();
+  if (um.hashVorher !== um.hashNachher || !um.storeGeloescht) throw new Error('messung T-O5: die Modellkopie hat sich geaendert oder der Wegwerf-Store blieb stehen');
+  const o5 = urteilT_O5(um.laeufe);
+  zeile('T-O5', 'Modularität Q und Innenanteil steigen nach den Umbauzügen (Probelauf im Wegwerf-Store)', o5.wert, o5.urteil);
+
   // T-M3 und die Groessen 3 bis 5: der Verlauf der committeten Staende, gerechnet vom Host-Paket
   // (`verlaufFuerRepo`, wie graph_readiness). Die Wochentabelle liest alle Staende, T-M3 die juengsten 24.
   const verlauf = dist.verlaufFuerRepo(REPO, null).states;
@@ -249,6 +257,10 @@ async function erhebe() {
   zeile('G6', 'Folge ohne Schlupf, bereinigt (keine Schwelle)', wertSchlupf(auswahl, schlupfFreieFolge(auswahl)), 'ohne Schwelle');
   zeile('G7', 'Bindung der Blackbox- und Schnittstellen-Tests (keine Schwelle)', wertZusage(auswahl.at(-1)), 'ohne Schwelle');
   zeile('G9', 'Dauer Auswahl gegen Volllauf (keine Schwelle)', dauer, 'ohne Schwelle');
+
+  // Groesse 13: wie weit der Graph-Anteil der Testauswahl reicht (CR-GC-1129) — dieselben Funktionen wie `scripts/test-selection-audit.mjs`.
+  const actx = buildContext(REPO);
+  zeile('G13', 'Reichweite des Graph-Anteils der Testauswahl (keine Schwelle)', wertTestauswahl(recall(actx), loadedShare(actx)), 'ohne Schwelle');
 
   return { zeilen, stempel, verlauf };
 }

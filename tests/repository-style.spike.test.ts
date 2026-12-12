@@ -54,7 +54,7 @@ const REPO_GRAPH = fileURLToPath(new URL('../docs/graph/graphcode.graph.json', i
 /**
  * CR-GC-861: die Profildatei traegt keine Gewichte mehr. Das Kill-Kriterium dieser Messung (|Δ·w| < 0,05) lief
  * gegen die Gewichte, die von 2026-08-26 bis zum Rueckbau in .graphcode/target-profile.json standen — hier fest
- * (Muster tests/arch.optimization-dry-run.spike.test.ts).
+ * (Muster scripts/umbau-messung.mjs).
  */
 const WEIGHTS: Record<string, number> = { coherence: 1, modifiability: 0, faultTolerance: 0, flowEfficiency: 0.4, viability: 0.4, scalability: -0.2 };
 const sha256 = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');

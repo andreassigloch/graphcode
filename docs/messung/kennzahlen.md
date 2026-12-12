@@ -14,7 +14,7 @@ Prompt), **Anzeige** — dazu die Stufe **Empfehlen** (Leitlinie §3), die als e
 
 ![Messgrößen-Landschaft: Quellen, Projektionen und wer darauf handelt](../articles/img/measurement-landscape.svg)
 
-## Die zwölf Größen
+## Die dreizehn Größen
 
 Jede Größe beantwortet eine Frage des Nutzers. Der Verlauf kommt aus einer von vier Quellen:
 
@@ -151,6 +151,14 @@ ergibt das den Verlauf. Die Messung urteilt nicht; die Lesart steht hier:
 - **Rechenstelle:** `scripts/cr-messung.mjs` (Hook `post-commit`); die Zählung steht in `werkzeugNutzung` in `scripts/retro-kpi.mjs`.
 - **Wer handelt:** Der Autor des Skills `se-umbau`.
 - **Verlauf:** `.graphcode/cr-messung.jsonl`. Die Zeile T-E1 in `stand.md` fasst die jüngsten CRs mit Löschung zusammen.
+
+### 13 · Reichweite des Graph-Anteils der Testauswahl
+
+- **Frage:** Trifft der Graph die Tests, die die geänderte Datei laden?
+- **Definition:** Zwei Verhältnisse über alle Quelldateien mit Knoten im Modell, ohne Schwelle. Erstens: direkt importierende Tests, die der Graph-Anteil der Auswahl trifft ÷ alle Tests, die eine Quelldatei direkt importieren. Zweitens: vom Graph-Anteil gewählte Tests, deren gemessener Lauf die geänderte Datei lädt ÷ alle vom Graph-Anteil gewählten Tests (Quelle der Lade-Karte: `scripts/model-test-set.json`; ein Test ohne Messung zählt als gewählt, nicht als ladend). Der Graph-Anteil ist die Auswahl allein aus `impactedTests`, ohne die gemessenen Leser (CR-GC-1040).
+- **Rechenstelle:** `recall` und `loadedShare` in `src/projections/test-selection-audit.ts`; `scripts/messung.mjs` ruft sie aus `dist` und setzt den Satz mit `wertTestauswahl` in `scripts/messung-stand.mjs`.
+- **Wer handelt:** Der Schreiber des CR: er schließt die Lücke im Modell, die einen roten Test außerhalb der Auswahl lässt (CR-GC-1129).
+- **Verlauf:** `stand.md`, je Release; die Git-Historie der Datei trägt die Reihe.
 
 ## Weitere Rechengrößen — Gate, Treiber, Anzeige
 

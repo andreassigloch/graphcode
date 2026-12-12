@@ -43,11 +43,11 @@ Gegenprobe am ganzen Modell: Der Graph-Anteil trifft 38 % der Tests, die eine Qu
 
 ## Auftrag
 
-0. **Messzeile zuerst.** `npm run messung` schreibt eine Zeile ohne Schwelle nach `docs/messung/stand.json`: Anteil der direkt importierenden Tests, den der Graph-Anteil trifft (`recall`), und Anteil der vom Graphen gewählten Tests, die die geänderte Datei laden. `docs/messung/kennzahlen.md` bekommt die Definition. Stand 2026-12-12: 280 von 738 und 2028 von 5176.
+0. **Messzeile zuerst (gebaut, Zeile G13).** `npm run messung` schreibt eine Zeile ohne Schwelle nach `docs/messung/stand.json`: Anteil der direkt importierenden Tests, den der Graph-Anteil trifft (`recall`), und Anteil der vom Graphen gewählten Tests, die die geänderte Datei laden. `docs/messung/kennzahlen.md` bekommt die Definition. Stand 2026-12-12: 280 von 738 und 2028 von 5176.
 1. **Auswahl messen, dann ändern (Fall 1).** Messen, wie groß die Auswahl je Quelldatei wird, wenn `impactedTests` von einer geänderten FUNC auch zu den REQ ihres MOD geht. Obergrenze nach heutigem Modell: 24 Testdateien mehr (`MOD-kernel`). Ergebnis im CR nennen und dem Auftraggeber vorlegen: Median der Auswahl je Datei vorher und nachher, getroffene direkt importierende Tests vorher und nachher. Nach seiner Freigabe den Weg in `impactedTests` aufnehmen, mit Testfall für Fall 1.
 2. **Eigenschaft über mehrere Module (Fälle 2 bis 5).** Die Regeln melden diese Lücken nicht (siehe Befund). Je Fall den Code-Beleg nennen (Datei und Zeile), über den die geänderte Datei den Test erreicht, und den Modellzug danach wählen: fehlender Fluss, fehlende `satisfy`-Kante, oder REQ an den Träger hängen, dessen Teile sie alle betreffen (FAQ `keine-kette-fuer-eigenschaft`, `req-mod-verbindung`). Keine Kante nur für die Zahl.
 3. **Dateien ohne eigenen Knoten (Fälle 6 bis 8).** Je Datei nach FAQ `was-ins-modell-code` entscheiden: Knoten anlegen oder begründet ohne Knoten lassen. Betroffen: `src/surface/scaffold-docs.ts`, `scripts/model-test-set.trace.cjs`, `scripts/model-test-set.mjs`.
-4. **Spike-Test.** Dem Auftraggeber vorlegen: `tests/arch.optimization-dry-run.spike.test.ts` aus der Suite nehmen und als Messung in `npm run messung` führen (Zeile T-O5), oder in der Suite lassen.
+4. **Spike-Test.** Entscheidung des Auftraggebers: als Messzeile T-O5, 2026-12-12. `tests/arch.optimization-dry-run.spike.test.ts` ist aus der Suite genommen und läuft als `scripts/umbau-messung.mjs` in `npm run messung` (Zeile T-O5). Gebaut.
 5. **`REQ-testspur-passt-zum-diff`.** Erfüller eintragen.
 6. **Nachmessen.** Die acht Fälle mit dem neuen Stand nachrechnen und im CR nennen, welche der Graph-Anteil jetzt trifft.
 
@@ -77,6 +77,19 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+Punkt 0 und Punkt 4:
+
+- **Kennung G13.** Die Kennung folgt der Nummer der Größe in `kennzahlen.md` (G3 = Größe 3 … G9 = Größe 9). Die Größe ist die dreizehnte; G8 wäre die Kennung von Größe 8, die schon als T-V4 läuft. Das Dokument heißt jetzt „Die dreizehn Größen".
+- **Zwei Zahlen in einer Zeile, nicht zwei Zeilen.** Der Auftrag nennt eine Zeile; beide Verhältnisse stehen im Wert. Eine Schwelle gibt es nicht (`ohne Schwelle`).
+- **Funktion `loadedShare` neben `recall`** in `src/projections/test-selection-audit.ts`: dieselbe Schleife über die Quelldateien mit Knoten, dazu die Lade-Karte aus `ctx.loadedByTest`. Ein Test ohne Messung zählt als gewählt, nicht als ladend. Die Datei hat dadurch mehr als 500 Zeilen (vorher 547, jetzt 570); ich habe sie nicht umgebaut, weil der Auftrag nur die neue Funktion nennt. Schnitt der Datei: eigener Punkt.
+- **T-O5 steht in `WEITERE`, nicht in `S1`.** Die S1-Zeile der Leitlinie §9.4 nennt T-O5 nicht; `tests/messung.test.ts` hält S1 gleich dieser Zeile. Wie T-O1.
+- **Modularität Q = Q des deklarierten Schnitts** (`qDeklariert`, wie der Spike es als erste Zahl druckte); die CNM-Referenz steht nicht im Wert. Innenanteil = Blatt-Verbindungen innerhalb eines MOD ÷ alle Blatt-Verbindungen, wie im Spike.
+- **Urteil.** Bestanden, wenn je Lauf mindestens ein Zug angewendet ist und Q und Innenanteil beide steigen (strikt). Ohne Zug steigt nichts: „nicht bestanden", im Wert als „0 Züge angewendet". Das Kriterium der Leitlinie nennt den Fall nicht; ich lese „steigen" wörtlich.
+- **Messbasis bleibt die eingefrorene Kopie** `tests/fixtures/arch-dry-run.graph.json` (FAQ `test-kein-live-zustand`), damit der Verlauf der Zeile Änderungen an Regeln und Vorschlägen zeigt und nicht Modellwachstum. Die Zeile misst deshalb nicht das lebende Modell.
+- **Nur Lauf A.** Der Spike kannte nur diesen einen Lauf (Lauf B ist seit CR-GC-446 zurückgebaut). Nicht übernommen: Befund-Bilanz vor/nach, Projektion auf das Zielprofil und die Reißleinen auf bekannte Vorschlagsklassen. Sie waren feste Erwartungen oder Ausgabe ohne Urteil.
+- **Invarianten als Test** `tests/umbau-messung.test.ts`: Hash der Kopie vorher gleich nachher, Wegwerf-Store gelöscht, Store des Repos unberührt (Verzeichnisliste mit Änderungszeit), Kette endet vor der Obergrenze. Eingetragen in `tests/testdateien-ausnahmen.json` als Messung.
+- **`scripts/model-test-set.json`** über `npm run verify:model:messen` neu gemessen. Sechs andere Tests führen die gelöschte Spike-Datei noch unter `laedt`, weil sie das Verzeichnis `tests/` lesen und ihre Datei sich nicht änderte; die Einträge sind nach dem Löschen wirkungslos.
 
 ---
 

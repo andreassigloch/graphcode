@@ -33,6 +33,7 @@ import {
   buildContext,
   coverage,
   recall,
+  loadedShare,
   potential,
   selectForChange,
   planCodeLane,
@@ -304,6 +305,26 @@ describe('Audit über das echte Repo', () => {
     expect(rec.ratio).toBeLessThanOrEqual(1);
     // Jede getroffene Datei existiert wirklich — ein Recall über Phantompfade wäre wertlos.
     for (const row of rec.rows) expect(existsSync(join(REPO_ROOT, row.file))).toBe(true);
+  });
+
+  it('loadedShare: zählt, wie viele vom Graphen gewählte Tests die geänderte Datei laden (CR-GC-1129)', () => {
+    const base = { ...ctx, graph: fixtureGraph(), byFile: new Map([['src/a.ts', ['FUNC-1']]]), mods: [], allSources: ['src/a.ts'] };
+    // FUNC-1 → REQ-1 ← TEST-CODE: der Graph wählt tests/alpha.test.ts; ob der Lauf src/a.ts lädt, sagt allein die Messung.
+    const laedt = loadedShare({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])]]) });
+    expect(laedt).toMatchObject({ selected: 1, loaded: 1, ratio: 1 });
+    const laedtNicht = loadedShare({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/b.ts'])]]) });
+    expect(laedtNicht).toMatchObject({ selected: 1, loaded: 0, ratio: 0 });
+    // Ein Test ohne Messung zählt als gewählt, nicht als ladend: kein stilles Aufrunden.
+    expect(loadedShare({ ...base, loadedByTest: new Map() })).toMatchObject({ selected: 1, loaded: 0 });
+  });
+
+  it('loadedShare: wählt dieselben Tests wie recall und liegt nie darüber', () => {
+    const rec = recall(ctx);
+    const share = loadedShare(ctx);
+
+    expect(share.selected).toBe(rec.selected);
+    expect(share.loaded).toBeLessThanOrEqual(share.selected);
+    expect(share.ratio).toBeCloseTo(share.selected === 0 ? 1 : share.loaded / share.selected, 10);
   });
 
   it('eine nicht auflösbare Quelldatei erzwingt den VOLLLAUF, nie die leere Auswahl', () => {

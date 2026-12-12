@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { S1, WEITERE, ZEILEN, regelMatrixAktuell, urteilT_H2, urteilT_O1, urteilT_M3, renderStand, medianAusLog } from '../scripts/messung.mjs';
-import { mitVorwert, parseStand, alsStand, kalenderwoche, wochenTabelle, crsMitLoeschung, wertLoeschung, zeileLoeschung, wertDauer } from '../scripts/messung-stand.mjs';
+import { mitVorwert, parseStand, alsStand, kalenderwoche, wochenTabelle, crsMitLoeschung, wertLoeschung, zeileLoeschung, wertDauer, wertTestauswahl } from '../scripts/messung-stand.mjs';
 
 const zeile = (id: string) => ({ id, nr: '—', kriterium: 'k', wert: '1', urteil: 'bestanden', datum: '2026-09-27', seit: '2026-09-27', vorwert: null as string | null, stempel: 's' });
 
@@ -37,6 +37,16 @@ describe('messung: Runner-Kern', () => {
     expect(WEITERE).toContain('T-O1');
     expect(renderStand(alle, 'stempel')).toContain('| T-O1 |');
     expect(() => renderStand(S1.map(zeile), 'stempel')).toThrow(/T-O1/);
+  });
+
+  // CR-GC-1129: T-O5 (Umbauzüge) und Größe 13 (Testauswahl) stehen im Messstand, ohne in der S1-Zeile zu stehen.
+  it('T-O5 und G13 haben je eine Zeile im Messstand und fehlen nicht still', () => {
+    const alle = [...S1, ...WEITERE].map(zeile);
+    for (const id of ['T-O5', 'G13']) {
+      expect(WEITERE).toContain(id);
+      expect(renderStand(alle, 'stempel')).toContain(`| ${id} |`);
+      expect(() => renderStand(alle.filter((z) => z.id !== id), 'stempel')).toThrow(new RegExp(id));
+    }
   });
 
   it('T-O1: bestanden erst mit reproduzierter Referenzkette UND ≥ 90 % bewertbaren Ketten', () => {
@@ -195,5 +205,11 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
     const z = (cr: string, spur: string, a: number, v: number) => ({ cr, spur, dauer: { auswahlMs: a, vollMs: v } });
     expect(wertDauer([z('CR-1', 'CODE', 100000, 300000), z('CR-2', 'VOLL', 300000, 300000)])).toBe('Auswahl 100 s gegen Volllauf 300 s, Rechenzeit (CR-1)');
     expect(wertDauer([z('CR-2', 'VOLL', 300000, 300000)])).toBeNull();
+  });
+
+  it('Nr 13: Testauswahl nennt beide Verhältnisse mit Zähler und Nenner, und rechnet nur, was `recall` und `loadedShare` liefern', () => {
+    const wert = wertTestauswahl({ hit: 280, coupled: 738 }, { loaded: 2028, selected: 5176 });
+    expect(wert).toBe('Graph-Anteil trifft 280 von 738 direkt importierenden Tests (38 %); 2028 von 5176 gewählten Tests laden die geänderte Datei (39 %)');
+    expect(wertTestauswahl({ hit: 0, coupled: 0 }, { loaded: 0, selected: 0 })).toContain('0 von 0');
   });
 });

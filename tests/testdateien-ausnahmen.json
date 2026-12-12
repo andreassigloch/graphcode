@@ -1,5 +1,4 @@
 {
-  "tests/arch.optimization-dry-run.spike.test.ts": "Spike: misst den Probelauf einer Architekturoptimierung auf einer eingefrorenen Modellkopie und urteilt nicht; die Zahlen stehen im CR.",
   "tests/cr-messung.test.ts": "Prüft das Messwerkzeug scripts/cr-messung.mjs (eine Zeile Werkzeugnutzung je CR-Abschluss); Messung, keine Anforderung an graphcode.",
   "tests/grenzmenge.test.ts": "Messung (CR-GC-1128): prüft das Messwerkzeug scripts/grenzmenge.mjs auf Wegwerf-Repos; Messung, keine Anforderung an graphcode.",
   "tests/messung.test.ts": "Prüft das Messwerkzeug npm run messung (Runner und stand.md); Messung, keine Anforderung an graphcode.",
@@ -7,5 +6,6 @@
   "tests/randbreiten.test.ts": "Messung: hält die Verteilung der Randbreite auf den eingefrorenen Familiengraphen fest und urteilt nicht.",
   "tests/repository-style.spike.test.ts": "Spike (CR-DRAFT-GC-466): Trockenübung im Wegwerf-Store, ob eine Modellkorrektur die Steuerung bewegt.",
   "tests/steering.convergence-witness.spike.test.ts": "Spike (CR-GC-407): misst die Konvergenz der Steuerung; das Ergebnis steht im CR.",
+  "tests/umbau-messung.test.ts": "Messung (CR-GC-1129): prüft das Messskript scripts/umbau-messung.mjs (Zeile T-O5 in npm run messung) auf einer eingefrorenen Modellkopie im Wegwerf-Store; Messung, keine Anforderung an graphcode.",
   "tests/whitebox-messung.test.ts": "Messung (CR-GC-741): Whitebox gegen die geänderten Knoten der CR-Historie; prüft keine Abnahme."
 }

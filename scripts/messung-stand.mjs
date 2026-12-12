@@ -174,6 +174,15 @@ export function wertDauer(zeilen) {
 }
 
 /**
+ * Nr 13 — Testauswahl, zwei Verhaeltnisse ueber alle Quelldateien mit Knoten (CR-GC-1129): `rec` ist `recall(ctx)`,
+ * `laed` ist `loadedShare(ctx)` aus `src/projections/test-selection-audit.ts`. Hier steht nur der Satz, keine Rechnung.
+ */
+export function wertTestauswahl(rec, laed) {
+  const pct = (a, b) => (b === 0 ? '—' : `${Math.round((100 * a) / b)} %`);
+  return `Graph-Anteil trifft ${rec.hit} von ${rec.coupled} direkt importierenden Tests (${pct(rec.hit, rec.coupled)}); ${laed.loaded} von ${laed.selected} gewählten Tests laden die geänderte Datei (${pct(laed.loaded, laed.selected)})`;
+}
+
+/**
  * Nr 12 — `graph_impact` bei CRs mit Loeschung. Je CR eine Aussage, auch bei mehreren Sitzungen: der CR
  * hat eine Loeschung, wenn eine Zeile Dateien als geloescht fuehrt, und `graph_impact` aufgerufen, wenn
  * irgendeine Sitzung ihn rief. Zeilen ohne Protokoll (`sitzung: null`) sagen nichts ueber den Aufruf.

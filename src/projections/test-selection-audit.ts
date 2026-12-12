@@ -451,6 +451,29 @@ export function recall(ctx: AuditContext): Recall {
   return { selected, coupled, hit, ratio: coupled === 0 ? 1 : hit / coupled, rows };
 }
 
+export interface LoadedShare {
+  /** Summe über alle Quelldateien mit Knoten: vom Graph-Anteil gewählte Testdateien (wie `Recall.selected`). */
+  selected: number;
+  /** Davon Testdateien, deren gemessener Lauf die geänderte Datei lädt (`ctx.loadedByTest`). */
+  loaded: number;
+  ratio: number;
+}
+
+/** CR-GC-1129 — wie viele der vom Graph-Anteil gewählten Tests die geänderte Datei wirklich laden. Ein Test ohne Messung zählt nicht als ladend. */
+export function loadedShare(ctx: AuditContext): LoadedShare {
+  const { graph, byFile, mods, loadedByTest: loaded, allSources } = ctx;
+  let selected = 0;
+  let loadedCount = 0;
+  for (const file of allSources) {
+    const nodes = nodesForFile(file, byFile, mods);
+    if (nodes.length === 0) continue;
+    const picked = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds).files;
+    selected += picked.length;
+    loadedCount += picked.filter((t) => loaded.get(t)?.has(file)).length;
+  }
+  return { selected, loaded: loadedCount, ratio: selected === 0 ? 1 : loadedCount / selected };
+}
+
 export interface Potential {
   commits: number;
   /** Dateiläufe mit dem heutigen Modell UND dem ehrlichen Fallback (Volllauf bei Lücke). */
