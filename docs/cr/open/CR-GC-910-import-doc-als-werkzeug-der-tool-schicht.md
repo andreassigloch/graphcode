@@ -65,6 +65,23 @@ wird als Folge-CR geteilt.
    entscheiden, Knoten durchs Gate, Ergebnis im Protokoll des CR.
 4. Vergleichsmessung Sidecar gegen Host-Agent dokumentiert im CR, mit Entscheidung.
 
+## Stand beim Schließen (2026-12-12)
+
+Gebaut und in der CI grün: Zielbild 1 (Werkzeug `graph_import_doc_structure`), Zielbild 3 für Stufe 1 des Skills, Akzeptanz 1, Akzeptanz 2 für Stufe 1.
+
+Nicht gebaut, übergegangen in **CR-GC-1125**:
+
+- Zielbild 2 und Zielbild 3 für Stufe 2: Stufe 2 läuft weiter über den Sidecar (`LLM_*`, Skript unter `.graphcode/tmp/`).
+- Akzeptanz 2 für Stufe 2: Der Skill enthält in Stufe 2 noch `LLM_*`-Variablen; `tests/skill-import-doc-modell.test.ts` prüft nur Stufe 1.
+- Akzeptanz 3: kein Durchlauf in Claude Desktop.
+- Akzeptanz 4: keine Vergleichsmessung Sidecar gegen Host-Agent, keine Entscheidung.
+
+Abweichung von Zielbild 4: `FUNC-import-doc` trägt nicht den `realRef` auf das Werkzeug. Das Werkzeug ist ein eigener Knoten `FUNC-graph-import-doc-structure`; beide sind Glieder der neuen Kette `FCHAIN-import-doc` unter `UC-consolidate-requirements`. Die Reihenfolge zu CR-GC-905 ist nicht entschieden.
+
+Offene Differenz zwischen Modell und Code: R-21 an `FUNC-load-config` → `FUNC-graph-import-doc-structure` (die Grenzen kommen aus der Config, beide teilen keine Kette; FAQ `r21-uebergabe-ohne-kette`).
+
+Die Eingabegrenzen sind CR-GC-1122.
+
 ## Umfang (13 Dateien, Überschreitung der Grenze von 10)
 
 Begründung: Ein neues Werkzeug ändert die Zahl der Werkzeuge. Drei Dateien nennen diese Zahl und werden im selben Zug nachgezogen (`tests/claims.conformance.test.ts` prüft sie gegen zwei Artikel); ein Schnitt dort hätte einen roten Zwischenstand. Dazu kommen die Messung `scripts/model-test-set.json` und die Schranke in `tests/mcp.agent-agnostic.test.ts`.

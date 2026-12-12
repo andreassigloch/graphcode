@@ -1011,6 +1011,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1125",
+      "type": "CR",
+      "name": "import-doc Stufe 2 durch den Host-Agenten, Vergleichsmessung, Durchlauf",
+      "description": "docs/cr/open/CR-GC-1125-import-doc-stufe-2-durch-den-host-agente.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -23105,6 +23111,16 @@
     {
       "source": "CR-GC-1124",
       "target": "MOD-kernel-measure",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1125",
+      "target": "FUNC-graph-import-doc-structure",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1125",
+      "target": "FUNC-import-doc",
       "type": "relation"
     },
     {
@@ -47110,5 +47126,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1921
+  "graphVersion": 1923
 }
