@@ -1004,6 +1004,12 @@
       "description": "docs/cr/open/CR-GC-1123-werkzeugliste-nutzung-je-werkzeug-messen.md"
     },
     {
+      "id": "CR-GC-1124",
+      "type": "CR",
+      "name": "Nachzug CR-SM-520: Akteur-Datenformate zaehlen zum Rand",
+      "description": "docs/cr/open/CR-GC-1124-nachzug-cr-sm-520-akteur-datenformate-za.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -47088,5 +47094,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1919
+  "graphVersion": 1920
 }
