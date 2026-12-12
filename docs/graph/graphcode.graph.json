@@ -5035,7 +5035,8 @@
       "id": "CR-GC-910",
       "type": "CR",
       "name": "import-doc als Werkzeug der Tool-Schicht statt Skript: Bestand einlesen in jedem MCP-Host",
-      "description": "docs/cr/open/CR-GC-910-import-doc-als-werkzeug-der-tool-schicht.md"
+      "description": "docs/cr/done/CR-GC-910-import-doc-als-werkzeug-der-tool-schicht.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-911",
@@ -47126,5 +47127,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1923
+  "graphVersion": 1924
 }
