@@ -170,7 +170,7 @@ async function erhebe() {
     const deckung = gm.r.map((x) => `${x.typ} ${x.da}/${x.pflicht}`).join(', ');
     const voll = gm.r.every((x) => x.da === x.pflicht);
     zeile('T-V4', 'Urteil `kongruent`, Bindungsquote 100 %, Grenzmenge 100 % modelliert',
-      `${v.verdict}, Bindung ${v.binding.bound}/${v.binding.leafFuncs} (${v.binding.pct} %), Grenzmenge ${deckung}`,
+      `${v.verdict}, Bindung ${v.binding.bound}/${v.binding.leafFuncs} (${v.binding.pct} %), Grenzmenge ${deckung}, ${gm.feste.length} feste Werte nicht gezählt`,
       v.verdict === 'kongruent' && v.binding.pct === 100 && voll ? 'bestanden' : 'nicht bestanden');
   } finally {
     await m.close();

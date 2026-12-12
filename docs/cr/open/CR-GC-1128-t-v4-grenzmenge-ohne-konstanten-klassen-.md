@@ -62,10 +62,20 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Zählen feste Werte (Konstanten) zur Grenzmenge? | Nein. Ihre Zahl steht getrennt neben der Pflichtmenge. | Ein SCHEMA bindet nur an ein Zod-Schema (RC-08); für einen festen Wert gibt es zur Laufzeit nichts zu prüfen. Die FAQ `konstante-einmal` verlangt einen Besitzer und Importe, also ein Grenzsymbol. |
+| Was ist eine Klasse in der Grenzmenge? | Eine FUNC. Gedeckt, wenn eine FUNC `realRef {file, symbol}` auf sie trägt. | FAQ `was-ins-modell-code`: eine Klasse ist eine FUNC. |
+| Zählen Typen weiter? | Ja. Ein Typ aus `z.infer`/`z.input`/`z.output` eines Schemas derselben Datei ist dasselbe Symbol wie das Schema, auch bei anderem Namen. | Zwei Namen für einen Vertrag sind ein Vertrag (CR-GC-547 für `X`/`XSchema`, hier verallgemeinert). |
+| Ist eine Sicht auf einen gebundenen Vertrag gedeckt? | Ja. Ein Interface, das ein gebundener Vertrag per `extends` erweitert, gilt als gedeckt; die Messung nennt den Vertrag. | CR-GC-547: `ToolPort` hat begründet kein eigenes Schema, der Vertrag ist `SCHEMA-tool-context`. |
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Punkt 5 (Quelle der Art): Textanalyse in `scripts/grenzmenge-deklaration.mjs`.** `extractCodeFacts` liefert nur Namen (`declaredSymbols`, `zodSymbols`), keine Art (Klasse, Typ, fester Wert), und liegt in TS unter `dist`; die Messung ist ein Skript. Leiter des Skills: Quelle der Datenart gesichtet, deckt die Art nicht ab, also eigener Code, wie der Bestand. Die Deklaration kommt als eigene Datei, damit `grenzmenge.mjs` unter 500 Zeilen bleibt.
+- **Punkt 5 (Re-Exporte):** `export { X } from`, `export { X }` und `export *` werden zur deklarierenden Datei verfolgt (Tiefe 8). Der Schlüssel und die MOD-Grenze gelten für die deklarierende Datei, nicht für die Sammeldatei. Liegt die Deklaration nicht im Repo (Re-Export aus `@sigloch/contracts`, `@sigloch/graphcode-client`), steht das Symbol getrennt als „nicht zugeordnet", in keiner Pflichtmenge. `ReadinessReport` ist so ein Fall: `export type { ReadinessReport }` kommt aus `@sigloch/contracts/se`. Das sind heute 4 Symbole: `ReadinessReport`, `MARK_LABELS`, `summarizeReadiness`, `VIEW_FILENAMES`.
+- **Punkt 3 (nur dieselbe Datei):** Liegt das Schema eines `z.infer`-Typs in einer anderen Datei, bleibt der Typ ein eigenes Symbol (heute `FrameTextLanguage`).
+- **Punkt 3 (Deckung):** Die Faltung gilt auch auf der Modellseite: ein `realRef.symbol` auf den Typ oder auf das Schema bindet dasselbe Grenzsymbol.
+- **Punkt 4 (eine Stufe):** Eine Sicht zählt nur, wenn der erweiternde Vertrag selbst gebunden ist; Ketten über mehrere Interfaces folgt die Messung nicht. Hat das erweiternde Interface ein Zod-Wert gleichen Namens (`ToolContext`), behält die Deklaration ihr `extends`.
+- **Punkt 1 (Ausgabe):** Die Zeile je CR (`SchlupfZeileSchema`) bleibt unverändert; die Zahl der festen Werte steht nur im Ergebnis, in der Ausgabe von `grenzmenge.mjs` und im Wert der Zeile T-V4 in `stand.md`.
+- **Name `MEMBER`:** Der Snapshot heißt nach dem Ordnernamen des Repos (Bestand). In einem Worktree mit anderem Ordnernamen liest die Messung keinen Snapshot; die Probeläufe liefen über einen Link namens `graphcode`.
 
 ---
 

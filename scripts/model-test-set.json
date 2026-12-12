@@ -6335,6 +6335,17 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/grenzmenge.test.ts": {
+      "hash": "85a72b815410cccb",
+      "liest": [],
+      "laedt": [
+        "scripts/grenzmenge-deklaration.mjs",
+        "scripts/grenzmenge.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/gve-autostart.test.ts": {
       "hash": "d5de192de4483de2",
       "liest": [],
@@ -28118,7 +28129,7 @@
       ]
     },
     "tests/whitebox-messung.test.ts": {
-      "hash": "4e938ed3b0f6f0e9",
+      "hash": "ecd3f9e99b70f954",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
