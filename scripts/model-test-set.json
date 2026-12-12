@@ -120,7 +120,7 @@
       ]
     },
     "tests/arch.optimization-dry-run.spike.test.ts": {
-      "hash": "c2bc68769ba34943",
+      "hash": "abd952afed8f8375",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -179,6 +179,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -192,6 +193,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -203,6 +205,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -5635,10 +5638,9 @@
       ]
     },
     "tests/generate.statemachine.test.ts": {
-      "hash": "fb9430f493b4eab8",
+      "hash": "08b59d6247a5599d",
       "liest": [],
       "laedt": [
-        ".env",
         "beispielgraphen/sigllm-v98.audit.jsonl",
         "beispielgraphen/sigllm-v98.graph.json",
         "beispielgraphen/todo-referenz/frontier/graph.json",
@@ -14711,7 +14713,7 @@
       ]
     },
     "tests/randbreiten.test.ts": {
-      "hash": "55b788948ef2d500",
+      "hash": "fd3e0a7b953dfda6",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -19635,7 +19637,7 @@
       ]
     },
     "tests/steuerwert.gleich-nach-r6-entfernung.test.ts": {
-      "hash": "e9eb9164929e03c0",
+      "hash": "674b27dc8c14a1c2",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -19694,6 +19696,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -19707,6 +19710,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -19718,6 +19722,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",

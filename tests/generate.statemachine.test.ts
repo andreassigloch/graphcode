@@ -140,7 +140,8 @@ describe('CR-GC-593/594: das Golden und die benannten Abnahmen', () => {
     // Seit contracts 12.15 (CR-SM-436, CR-GC-955) dazu RD-07: Anforderungen im Golden springen ueber eine Ebene.
     // Seit contracts 12.22 (CR-SM-514/515, CR-GC-1119) dazu RD-08 und RD-09: Anforderungen im Golden haben keine
     // Herkunft, oder ihr Anwendungsfall ist nicht der ihres Erfuellers.
-    expect(offeneRegeln()).toEqual(['AF-05', 'BW-02', 'FC-06', 'FM-03', 'MS-01', 'R-19', 'R-20', 'R-35', 'RD-05', 'RD-06', 'RD-07', 'RD-08', 'RD-09']);
+    // Seit contracts 12.23 (CR-SM-520, CR-GC-1124) dazu R-04: Flüsse zu Akteuren zählen zum Modulrand des Goldens.
+    expect(offeneRegeln()).toEqual(['AF-05', 'BW-02', 'FC-06', 'FM-03', 'MS-01', 'R-04', 'R-19', 'R-20', 'R-35', 'RD-05', 'RD-06', 'RD-07', 'RD-08', 'RD-09']);
   });
 
   /** Nimmt an jedem Fund der genannten Regeln ab — am betroffenen Element, graphweit am SYS. */

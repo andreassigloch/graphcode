@@ -22,6 +22,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { moduleCrossings } from '@sigloch/contracts/se';
 import { randbreiten, SCHWELLEN } from '../scripts/randbreiten.mjs';
 
 interface Zeile {
@@ -41,14 +43,15 @@ const zeilen = randbreiten(REPO) as Zeile[];
 const nach = (name: string): Zeile | undefined => zeilen.find((z) => z.name === name);
 
 /**
- * Der gemessene Stand der eingefrorenen Graphen, 2026-09-23 — `FUNC MOD WB | BW>=5 BW>=7 BWmax |
+ * Der gemessene Stand der eingefrorenen Graphen, 2026-09-23, neu verankert 2026-12-12 (CR-GC-1124:
+ * Fluesse zu Akteuren zaehlen zum Rand, CR-SM-520) — `FUNC MOD WB | BW>=5 BW>=7 BWmax |
  * MOD>=5 MOD>=7 MODmax`. Die Quelle ist `node scripts/randbreiten.mjs`; wer bewusst neu
  * verankert, faehrt es und schreibt die neue Zahl in den CR, der sie verankert.
  */
 const STAND: Record<string, [number, number, number, number, number, number, number, number, number]> = {
-  'sigllm-v98 (golden)': [24, 7, 4, 1, 0, 6, 0, 0, 4],
+  'sigllm-v98 (golden)': [24, 7, 4, 4, 0, 6, 3, 1, 8],
   moneyflow: [306, 155, 0, 0, 0, 0, 8, 5, 17],
-  graphcode: [115, 7, 20, 12, 9, 19, 6, 6, 16],
+  graphcode: [115, 7, 20, 14, 11, 23, 6, 6, 18],
 };
 
 const FELDER = ['FUNC', 'MOD', 'WB', 'BW>=5', 'BW>=7', 'BWmax', 'MOD>=5', 'MOD>=7', 'MODmax'] as const;
@@ -125,5 +128,34 @@ describe('CR-GC-629: die Verteilung wird laufend gemessen, nicht je CR einmal', 
     // Der Befund, der diesen CR ausgeloest hat: graphcode traegt den Loewenanteil aller
     // BW-02-Funde. Solange das gilt, misst die Regel dieses Repo und kaum sonst etwas.
     expect(live!.wb).toBeGreaterThan(0);
+  });
+
+  it('CR-GC-1124: ein Datenformat an einem Fluss zu einem Akteur zaehlt zum Rand — Wert aus contracts', () => {
+    const graph = JSON.parse(readFileSync(join(REPO, 'beispielgraphen/sigllm-v98.graph.json'), 'utf8')) as {
+      elements: { id: string; type: string }[];
+      traces: { type: string; source: string; target: string }[];
+    };
+    const typ = new Map(graph.elements.map((e) => [e.id, e.type]));
+    // Die Fluesse, die an einem Akteur haengen, und ihre SCHEMA.
+    const akteurFluesse = new Set<string>();
+    for (const t of graph.traces) {
+      if (t.type !== 'io') continue;
+      if (typ.get(t.source) === 'ACTOR') akteurFluesse.add(t.target);
+      if (typ.get(t.target) === 'ACTOR') akteurFluesse.add(t.source);
+    }
+    const akteurSchemas = new Set(
+      graph.traces
+        .filter((t) => t.type === 'relation' && akteurFluesse.has(t.source) && typ.get(t.target) === 'SCHEMA')
+        .map((t) => t.target),
+    );
+    // FUNC-dalowoze-tejigonefa: 6 Vertraege am Rand, davon 3 an Akteur-Fluessen. Vor CR-SM-520 waren es 3.
+    const rand = moduleCrossings(graph as never).byFunc.get('FUNC-dalowoze-tejigonefa');
+    expect(rand, 'die FUNC hat keinen Rand — der Graph ist nicht der gemessene').toBeDefined();
+    expect([...rand!].filter((s) => akteurSchemas.has(s)).sort()).toEqual([
+      'SCHEMA-fasib-rulolo',
+      'SCHEMA-hosagov-lodur',
+      'SCHEMA-sahep-dalowoze-kamosam',
+    ]);
+    expect(rand!.size).toBe(6);
   });
 });

@@ -21,13 +21,16 @@ import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { makeSteeringConfig } from './fixtures/steering-graphs.js';
 import type { GraphSuggestResult } from '../src/loop/suggest.js';
 
-/** Vor der Entfernung am alten Code gemessen. */
+/**
+ * Vor der Entfernung am alten Code gemessen; neu verankert 2026-12-12 (CR-GC-1124): Seit CR-SM-520 zaehlen
+ * Datenformate an Fluessen zu Akteuren zum Rand (BW-02, R-04), der Start-Steuerwert stieg von 3,75 auf 5,75.
+ */
 const STEUERWERT_VOR_UMBAU: string[] = [
-  'BW-02|FUNC-block-abfrage|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":3.7511137566137567,"after":3.501080687830688,"improvement":0.25003306878306875,"worstAt":{"ruleId":"R-04","elementId":"MOD-kernel"},"removesElements":false}',
-  'CR-01|MOD-agent-surface|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":3.7511137566137567,"after":3.7510982384823848,"improvement":0.000015518131371905497,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
-  'R-04|MOD-agent-surface|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":3.7511137566137567,"after":3.7510982384823848,"improvement":0.000015518131371905497,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
+  'BW-02|FUNC-block-abfrage|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":5.7514470899470895,"after":5.50143253968254,"improvement":0.25001455026454966,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
+  'CR-01|MOD-agent-surface|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":5.7514470899470895,"after":5.751417328042328,"improvement":0.000029761904761116398,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
+  'R-04|MOD-agent-surface|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":5.7514470899470895,"after":5.751417328042328,"improvement":0.000029761904761116398,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
   'IO-01|FUNC-mutate|-',
-  'CR-R01|CR-GC-540|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":3.7511137566137567,"after":3.7511137566137567,"improvement":0,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
+  'CR-R01|CR-GC-540|{"rules":["RD-04","BW-02","R-04","CR-01","MT-02"],"before":5.7514470899470895,"after":5.7514470899470895,"improvement":0,"worstAt":{"ruleId":"BW-02","elementId":"FUNC-block-grounding"},"removesElements":false}',
 ];
 
 async function messe(): Promise<string[]> {

@@ -582,13 +582,11 @@ describe('CR-GC-436 Nachtrag 2: Trockenübung am echten Gate (Repo-Graph, Disk-K
       // gingen (HarnessConfig, Auftrag an ownKuzu, Verlaufsauftrag, Harness-Griff; Steuerwert am Start 13,50 -> 14,00):
       // sechs Zuege statt neun, dieselben vier vorn, dann goal-steerer und graph_mutate. Weiter derselbe Befund
       // (ITEM-2026-798).
+      // CR-GC-1124 (contracts 12.23, CR-SM-520) — NEU GEMESSEN: Datenformate an Fluessen zu Akteuren zaehlen jetzt
+      // zum Rand (BW-02, R-04). Der Engpass liegt woanders; ein Zug statt sechs: goal-steerer nimmt graph_readiness
+      // auf. Weiter derselbe Befund — Bloecke werden umgehaengt, keiner ist fachlich begruendet (ITEM-2026-798).
       expect(steps.map((s) => s.edit), 'die Zuege am Engpass haben sich geaendert — bitte neu messen').toEqual([
-        'FUNC-block-abfrage -compose-> FUNC-agent-loop',
-        'FUNC-block-abfrage -compose-> FUNC-block-host-sitzung (retire FUNC-block-host-sitzung)',
-        'FUNC-block-abfrage -compose-> FUNC-block-ruestzeug (retire FUNC-block-ruestzeug)',
-        'FUNC-read-tools -allocate-> MOD-agent-surface (retire MOD-surface)',
-        'FUNC-block-abfrage -compose-> FUNC-goal-steerer',
-        'FUNC-block-abfrage -compose-> FUNC-graph-mutate-tool (retire FUNC-graph-mutate-tool)',
+        'FUNC-goal-steerer -compose-> FUNC-graph-readiness (retire FUNC-graph-readiness)',
       ]);
       expect(
         rest

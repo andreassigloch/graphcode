@@ -44,7 +44,12 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- `scripts/randbreiten.mjs` bleibt unverändert: Es ruft `moduleCrossings` aus contracts und hat keine eigene Definition von „Rand“ (die Grundgesamtheit WB zählt zerlegte FUNC, nicht Kreuzungen).
+- Texte: Kein Text im Repo nennt für BW-02 oder R-04 die Zählbasis `FUNC io FLOW io FUNC` (grep aus dem Auftrag: nur `src/projections/srs.ts:92` und `.claude/commands/se/top-level.md:70`, beide ohne Bezug zum Rand). Keine Textänderung nötig.
+- Feste Zahlen: nur `tests/randbreiten.test.ts` hält sie (eingefrorene Graphen). Neu: sigllm-v98 BW>=5 1→4, MOD>=5 0→3, MOD>=7 0→1, MODmax 4→8; graphcode BW>=5 12→14, BW>=7 9→11, BWmax 19→23, MODmax 16→18; moneyflow unverändert. Der Test hält zusätzlich den Rand von `FUNC-dalowoze-tejigonefa` (6, davon 3 an Akteur-Flüssen; alte Zählung 3).
+- Selbstmodell live: größter Rand FUNC 68, MOD 69 (gemessen mit `node scripts/randbreiten.mjs`); `docs/messung/` trägt diese Werte nicht, keine Änderung dort.
+- Untergrenze `@sigloch/contracts` auf `^12.23.0`; `package-lock.json` unberührt, `lockfile-sync` und `distribution` bleiben bis zur Veröffentlichung rot.
+- `@sigloch/se-engine` im Link-Modus mit `dist` vom 2026-12-09: CR-SM-520 ändert in se-engine nur einen Test, nichts im Quelltext; kein Neubau nötig.
 
 ---
 
