@@ -80,6 +80,17 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- **Punkt 1 (Laufstempel).** `aenderungen` vergleicht den Inhalt mit einem `JSON.stringify`-Replacer, der `ranAt` und `result` überall weglässt. Grund: Nur `testRefs[]` trägt diese Schlüssel am Element; ein Replacer braucht keine Sonderbehandlung je Typ.
+- **Punkt 2 (CR/MS).** Die Ausnahme geht über den Typ (`CR`, `MS`), nicht über die uid. Der Parameter `ohne` ist gelöscht. Typen kommen aus Vorher- und Nachher-Graph, damit auch ein entfernter CR- oder MS-Knoten zählt. Ein CR- oder MS-Knoten als relation-Ziel bleibt Seed (der Umfang kommt unverändert aus den Kanten).
+- **Punkt 3 (gelöscht).** Jeder entfernte Knoten (kein CR/MS) ist Seed, auch wenn der CR ihn nicht als relation-Ziel nennt. Sein Blast-Radius wird im Vorher-Graphen gerechnet, dort gibt es den Knoten noch.
+- **Punkt 5 (geändert).** `geaendert` im Job = Inhalt geändert, entfernt, Kante verloren (Klasse `kanteVerloren`). Eine Kante zu einem entfernten Knoten zählt als verlorene Kante des Nachbarn. Jeder Knoten hat genau eine Klasse: Inhalt geändert vor Kante verloren vor angehängt. Ein Knoten mit geändertem Inhalt und neuer Kante ist `geaendert`, kein Anhängepunkt.
+- **Punkt 6 (Anhängepunkte).** Die Zeile nennt je CR die Zahl und davon die Zahl außerhalb der Whitebox, ohne Urteil. Anhängepunkte, die zugleich Umfangsknoten sind, zählen mit (die Zahl ist die des Auftrags „nur neue Kanten", nicht „außerhalb des Umfangs").
+- **Punkt 7 (Größe).** Die Größe ist `|W|/|G|` mit W = `graph_impact` Tiefe 1 (Umfang eingeschlossen). Die Zeile nennt je CR `|W|`, `|C|`, `|W+C|` und den Anteil von W am Modell. Die Zeile im Messstand steht jetzt: „außerhalb a/b in W (graph_impact), c/b in C (graph_context), d/b in W+C".
+- **Jobauswahl.** Ein Job braucht Seeds und mindestens einen geänderten oder angehängten Knoten (vorher: mindestens ein geänderter, entfernter oder berührter Knoten). Ein Commit, dessen einzige Änderung Laufstempel sind, ist damit kein Job mehr. Folge: Das Fenster `--n=30` liefert andere CRs als die Gegenmessung (siehe Abschlussbericht).
+- **Kalibrier-Fixture.** Bleibt als berichtete Zeile ohne Urteil. Sie hat jetzt keinen geänderten Knoten außerhalb des Umfangs (der Seed ist der einzige geänderte Knoten).
+
+**Punkt 8 (Tiefe 2), Ergebnis:** Das Werkzeug wirkt. Ein Aufruf von `graph_context` am Stand dieses Commits liefert für `FUNC-graph-import-doc-structure` bei Tiefe 1/2/3 `nodeCount` 14/66/196. Die Messung las die Antwort mit `uidsAus` (`scripts/whitebox-messung.mjs:136`), und die liest nur den Format-E-Teil. Der äußere Ring steht ab Tiefe 2 unter `## Rand (Ring 2 …)` als Liste `QUELLE kante> ZIEL,…` (`src/surface/read.ts:290`, angehängt in `src/surface/read.ts:649`, Innenring aus `src/surface/read.ts:640`), und `codec.parse` übergeht diese Zeilen: `uidsAus` ergab bei Tiefe 2 weiter 14 uids, bei Tiefe 3 66. Kein Fehler im Werkzeug, kein eigener CR. Die Messung nutzt Tiefe 1 und ist davon nicht berührt; wer Tiefe 2 messen will, muss den Rand-Abschnitt selbst lesen.
+
 ---
 
 ## Umfang laut `graph_impact`

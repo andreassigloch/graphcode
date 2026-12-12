@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 /**
- * whitebox-messung.mjs — T-E2 (Leitlinie §9.4): Enthält die Whitebox, was sich tatsächlich ändert?
+ * whitebox-messung.mjs — T-E2 (Leitlinie §9.4): Enthält die Whitebox die geänderten Nachbarn des Umfangs?
  *
- * Je Job: W = die Spec-Closure der Seeds, wie `graph_context` sie liefert (das reale Werkzeug, kein Nachbau);
- * B = der Blast-Radius (`harness.impact`, die Traversierung hinter `graph_impact`) als Kontrolle; Ground Truth = die
- * Knoten, die der Schluss-Commit des Jobs tatsächlich geändert hat. Kriterium: 100 % der geänderten Knoten liegen in W,
- * und |W|/|G| ≤ 0,05.
+ * Je Job: W = die Whitebox = `graph_impact` Tiefe 1 je Umfangsknoten (`harness.impact`, die Traversierung hinter dem
+ * Werkzeug); C = die Spec-Closure, wie `graph_context` sie liefert (das reale Werkzeug, kein Nachbau), und W+C = ihre
+ * Vereinigung — beide nur als Zahl, ohne Urteil. Ground Truth = die Knoten, die der Schluss-Commit des Jobs tatsächlich
+ * geändert hat (Inhalt ohne Laufstempel, entfernt, Kante verloren); CR- und MS-Knoten zählen nie. Der Umfang (Seeds)
+ * ist trivial in W und zählt nicht als Treffer. Urteil: 100 % der geänderten Knoten außerhalb des Umfangs liegen in W,
+ * und |W|/|G| ≤ 0,05. Anhängepunkte (bestehender Knoten, gleicher Inhalt, nur neue Kanten) zählen getrennt, ohne Urteil.
  *
  * Die Jobs kommen aus der Historie, nicht aus einer Liste: jeder Commit an der SSOT, dessen Nachricht einen CR des
- * Modells in Klammern nennt (`feat: … (CR-GC-123)`), ist ein Job — Seeds sind die relation-Ziele des CR im Graphen VOR dem Commit, Ground Truth die
- * dort vorhandenen Knoten, die der Commit geändert oder entfernt hat (neue Knoten kann keine Scheibe vorhersehen).
+ * Modells in Klammern nennt (`feat: … (CR-GC-123)`), ist ein Job — Seeds sind die relation-Ziele des CR im Graphen VOR
+ * dem Commit plus die Knoten, die der Commit entfernt (neue Knoten kann keine Scheibe vorhersehen).
  * Gemessen wird am Graphen vor dem Commit in einem Wegwerf-Store (`openMeasured`), mit der Policy des Repos; der
  * Live-Store wird nie angefasst. Dazu die eingefrorene Kalibrier-Fixture (`beispielgraphen/dummy-slicer.graph.json`,
  * 13 Knoten) — berichtet, nicht beurteilt: auf 13 Knoten ist |W|/|G| keine Aussage.
  *
  * Herkunft: rig/minimal-whitebox Phase 1 (SPIKE-GC-minimal-whitebox, Arme A0/A/B) mit handgepflegtem Job-Set, das
  * gegen das heutige Modell gedriftet war (MOD-host-bridge, FUNC-render-* gibt es nicht mehr); hierher als S1-Messung
- * mit CR-GC-741. Die Executor-Arme des Spikes sind gefallen (CR-GC-740).
+ * mit CR-GC-741. Die Executor-Arme des Spikes sind gefallen (CR-GC-740). Whitebox = `graph_impact` seit CR-GC-1126.
  *
  * Aufruf: node scripts/whitebox-messung.mjs [--json] [--n=10]   ·   aus `npm run messung` (Zeile T-E2)
  * @author andreas@siglochconsulting
@@ -40,60 +42,74 @@ export const KALIBRIERUNG = {
   kalibrierung: true,
   fixture: { graph: 'beispielgraphen/dummy-slicer.graph.json', systemId: 'dummy-slicer' },
   seeds: ['FN-slice'],
-  groundTruth: ['FN-slice'],
+  geaendert: ['FN-slice'],
+  angehaengt: [],
 };
 
+/** Typen, die nie als geänderter Knoten zählen und deren Kanten keinen anderen Knoten ändern (CR-GC-1126). */
+const VERWALTUNG = new Set(['CR', 'MS']);
+
+/** Der Inhalt eines Knotens ohne die Laufstempel der Testspur: `ranAt` und `result` je Eintrag von `testRefs` (CR-GC-800). */
+const inhalt = (e) => JSON.stringify(e, (k, v) => (k === 'ranAt' || k === 'result' ? undefined : v));
+
 /**
- * Rein: die geänderten Knoten zwischen zwei Exporten — hinzugefügt, geändert (Inhalt ungleich), entfernt, und
- * `beruehrt`: vorhandene Knoten, deren Kanten sich geändert haben (eine neue REQ hängt sich an einen UC, eine neue
- * FUNC an ein MOD — der Agent musste diese Knoten kennen). Kanten zu Knoten aus `ohne` zählen nicht (die relation-Kanten
- * des CR selbst machten sonst jeden Umfangsknoten trivial zum Treffer).
+ * Rein: die Änderungen zwischen zwei Exporten, je Knoten genau eine Klasse.
+ * `hinzu` neu · `entfernt` weg · `geaendert` Inhalt ungleich (ohne Laufstempel in `testRefs`) · `kanteVerloren` Inhalt gleich,
+ * aber mindestens eine Kante weg · `angehaengt` Inhalt gleich, keine Kante weg, mindestens eine neue (eine neue REQ hängt
+ * sich an einen UC, eine neue FUNC an ein MOD — der Agent musste diesen Knoten kennen, verfehlt hat er ihn nicht).
+ * Knoten vom Typ CR und MS kommen nirgends vor, und Kanten von oder zu ihnen zählen nicht.
  *
- * @param {{ elements: { id: string }[], traces: { source: string, target: string, type: string }[] }} vorher
- * @param {{ elements: { id: string }[], traces: { source: string, target: string, type: string }[] }} nachher
- * @param {{ ohne?: string[] }} [opts]
+ * @param {{ elements: { id: string, type: string }[], traces: { source: string, target: string, type: string }[] }} vorher
+ * @param {{ elements: { id: string, type: string }[], traces: { source: string, target: string, type: string }[] }} nachher
  */
-export function aenderungen(vorher, nachher, { ohne = [] } = {}) {
-  const a = new Map(vorher.elements.map((e) => [e.id, JSON.stringify(e)]));
-  const b = new Map(nachher.elements.map((e) => [e.id, JSON.stringify(e)]));
-  const aus = new Set(ohne);
+export function aenderungen(vorher, nachher) {
+  const verwaltung = new Set([...vorher.elements, ...nachher.elements].filter((e) => VERWALTUNG.has(e.type)).map((e) => e.id));
+  const elemente = (g) => new Map(g.elements.filter((e) => !verwaltung.has(e.id)).map((e) => [e.id, inhalt(e)]));
+  const a = elemente(vorher), b = elemente(nachher);
   const kanten = (g) => {
     const m = new Map();
     for (const t of g.traces) {
-      if (aus.has(t.source) || aus.has(t.target)) continue;
+      if (verwaltung.has(t.source) || verwaltung.has(t.target)) continue;
       const k = `${t.source} ${t.type} ${t.target}`;
       for (const id of [t.source, t.target]) m.set(id, (m.get(id) ?? new Set()).add(k));
     }
     return m;
   };
   const ka = kanten(vorher), kb = kanten(nachher);
-  const gleich = (x, y) => x.size === y.size && [...x].every((k) => y.has(k));
-  const geaendert = [...b.keys()].filter((id) => a.has(id) && a.get(id) !== b.get(id));
+  const bestehend = [...b.keys()].filter((id) => a.has(id));
+  const geaendert = bestehend.filter((id) => a.get(id) !== b.get(id));
+  const gleich = bestehend.filter((id) => a.get(id) === b.get(id));
+  const verlust = (id) => [...(ka.get(id) ?? [])].some((k) => !kb.get(id)?.has(k));
+  const zugang = (id) => [...(kb.get(id) ?? [])].some((k) => !ka.get(id)?.has(k));
   return {
     hinzu: [...b.keys()].filter((id) => !a.has(id)),
     geaendert,
     entfernt: [...a.keys()].filter((id) => !b.has(id)),
-    beruehrt: [...a.keys()].filter((id) => b.has(id) && !geaendert.includes(id) && !gleich(ka.get(id) ?? new Set(), kb.get(id) ?? new Set())),
+    kanteVerloren: gleich.filter(verlust),
+    angehaengt: gleich.filter((id) => !verlust(id) && zugang(id)),
   };
 }
 
 /**
- * Rein: der Job eines CR-Commits. Seeds = der erklärte Umfang des CR (seine relation-Ziele im Graphen NACH dem Commit),
- * soweit er vor dem Commit schon da war — vorher trägt der CR-Knoten meist noch keine Kanten, sie kommen mit der Arbeit.
- * Ground Truth = die vorher vorhandenen Knoten, die der Commit geändert, entfernt oder an neue Kanten gehängt hat —
- * ohne den CR-Knoten selbst (sein Status kippt immer). Neue Knoten zählen nicht: die kann keine Scheibe vorhersehen.
+ * Rein: der Job eines CR-Commits. Seeds = der Umfang: die relation-Ziele des CR im Graphen NACH dem Commit, soweit vorher
+ * da (vorher trägt der CR-Knoten meist noch keine Kanten, sie kommen mit der Arbeit), und jeder Knoten, den der Commit
+ * entfernt — nach dem Commit zeigt keine Kante mehr auf ihn. `geaendert` = die vorher vorhandenen Knoten, die der Commit
+ * im Inhalt geändert, entfernt oder um eine Kante gebracht hat; Umfangsknoten sind darin enthalten und werden erst im
+ * Ergebnis herausgerechnet. `angehaengt` = vorhandene Knoten, an die der Commit nur Neues hängt. Neue Knoten zählen nicht:
+ * die kann keine Scheibe vorhersehen.
  */
 export function jobAusCommit(crId, vorher, nachher, commit) {
-  const d = aenderungen(vorher, nachher, { ohne: [crId] });
+  const d = aenderungen(vorher, nachher);
   const vorhanden = new Set(vorher.elements.map((e) => e.id));
-  const seeds = [...new Set(nachher.traces.filter((t) => t.source === crId && t.type === 'relation' && vorhanden.has(t.target)).map((t) => t.target))];
-  const groundTruth = [...new Set([...d.geaendert, ...d.entfernt, ...d.beruehrt])].filter((id) => id !== crId && vorhanden.has(id));
-  return { name: crId, titel: `${crId} @ ${commit.slice(0, 7)}`, commit, seeds, groundTruth, hinzu: d.hinzu.length, fixture: { graph: vorher, systemId: 'graphcode' } };
+  const erklaert = nachher.traces.filter((t) => t.source === crId && t.type === 'relation' && vorhanden.has(t.target)).map((t) => t.target);
+  const seeds = [...new Set([...erklaert, ...d.entfernt])];
+  const geaendert = [...new Set([...d.geaendert, ...d.entfernt, ...d.kanteVerloren])];
+  return { name: crId, titel: `${crId} @ ${commit.slice(0, 7)}`, commit, seeds, geaendert, angehaengt: d.angehaengt, hinzu: d.hinzu.length, fixture: { graph: vorher, systemId: 'graphcode' } };
 }
 
 /**
  * Die Jobs aus der Historie: die jüngsten `n` Commits an der SSOT, deren Nachricht einen CR des heutigen Modells in
- * Klammern nennt und die mindestens einen Seed und einen geänderten vorhandenen Knoten haben. CR-GC-844: vorher las
+ * Klammern nennt und die mindestens einen Seed und einen geänderten oder angehängten vorhandenen Knoten haben. CR-GC-844: vorher las
  * das Skript `commitRef` am CR-Knoten. Den schreibt seit BOK-CR-060 niemand mehr, die Jobs liefen aus dem Fenster.
  */
 export function jobsAusHistorie(repo = REPO, { n = 10, tiefe = 120 } = {}) {
@@ -111,7 +127,7 @@ export function jobsAusHistorie(repo = REPO, { n = 10, tiefe = 120 } = {}) {
     let vorher, nachher;
     try { vorher = JSON.parse(git('show', `${c}^:${SSOT}`)); nachher = JSON.parse(git('show', `${c}:${SSOT}`)); } catch { continue; }
     const job = jobAusCommit(cr.id, vorher, nachher, c);
-    if (job.seeds.length && job.groundTruth.length) jobs.push(job);
+    if (job.seeds.length && (job.geaendert.length || job.angehaengt.length)) jobs.push(job);
   }
   return jobs;
 }
@@ -127,24 +143,39 @@ export function uidsAus(codec, formatE) {
   return uids;
 }
 
-/** Rein: das Ergebnis eines Jobs aus seinen Mengen. `fehlt` = Seeds oder Ground Truth, die der Graph nicht kennt. */
-export function jobErgebnis(job, { G, whitebox, blast, vorhanden }) {
-  const fehlt = [...new Set([...job.seeds, ...job.groundTruth].filter((u) => !vorhanden.has(u)))];
-  const inW = job.groundTruth.filter((u) => whitebox.has(u));
-  const wZuG = G ? +(whitebox.size / G).toFixed(3) : null;
+/**
+ * Rein: das Ergebnis eines Jobs aus seinen Mengen. `impact` = W (Whitebox), `context` = C, beide mit den Seeds.
+ * `fehlt` = Seeds oder geänderte Knoten, die der Graph nicht kennt. Das Urteil liest nur W und nur die Knoten
+ * außerhalb des Umfangs; C, W+C und die Anhängepunkte stehen als Zahl daneben.
+ */
+export function jobErgebnis(job, { G, impact, context, vorhanden }) {
+  const fehlt = [...new Set([...job.seeds, ...job.geaendert].filter((u) => !vorhanden.has(u)))];
+  const umfang = new Set(job.seeds);
+  const draussen = job.geaendert.filter((u) => !umfang.has(u));
+  const inW = draussen.filter((u) => impact.has(u));
+  const vereinigung = new Set([...impact, ...context]);
+  const wZuG = G ? +(impact.size / G).toFixed(3) : null;
   return {
     job: job.name, titel: job.titel, kalibrierung: job.kalibrierung === true, commit: job.commit ?? null, G,
-    seeds: job.seeds.length, W: whitebox.size, B: blast.size, wZuG,
-    groundTruth: { total: job.groundTruth.length, inW: inW.length, fehltInW: job.groundTruth.filter((u) => !whitebox.has(u)) },
+    seeds: job.seeds.length, W: impact.size, C: context.size, V: vereinigung.size, wZuG,
+    geaendert: {
+      total: job.geaendert.length, umfang: job.geaendert.length - draussen.length, ausserhalb: draussen.length,
+      ausserhalbInW: inW.length, fehltInW: draussen.filter((u) => !impact.has(u)),
+      ausserhalbInC: draussen.filter((u) => context.has(u)).length, ausserhalbInV: draussen.filter((u) => vereinigung.has(u)).length,
+    },
+    angehaengt: { total: job.angehaengt.length, ausserhalbW: job.angehaengt.filter((u) => !impact.has(u)).length },
     fehlt,
-    bestanden: fehlt.length === 0 && inW.length === job.groundTruth.length && wZuG !== null && wZuG <= W_ZU_G_MAX,
+    bestanden: fehlt.length === 0 && inW.length === draussen.length && wZuG !== null && wZuG <= W_ZU_G_MAX,
   };
 }
 
 /** Rein: die Zeile für den Messstand — ein Urteil über die Jobs der Historie, die Kalibrierung wird nur genannt. */
 export function urteil(ergebnisse) {
   const jobs = ergebnisse.filter((e) => !e.kalibrierung);
-  const kurz = (e) => `${e.job}: ${e.groundTruth.inW}/${e.groundTruth.total} in W, |W|/|G| ${e.wZuG ?? '—'}${e.fehlt.length ? ` (fehlt ${e.fehlt.join(', ')})` : ''}`;
+  const kurz = (e) => {
+    const g = e.geaendert;
+    return `${e.job}: Umfang ${e.seeds}, außerhalb ${g.ausserhalbInW}/${g.ausserhalb} in W (graph_impact), ${g.ausserhalbInC}/${g.ausserhalb} in C (graph_context), ${g.ausserhalbInV}/${g.ausserhalb} in W+C; |W| ${e.W} (${e.wZuG ?? '—'} des Modells), |C| ${e.C}, |W+C| ${e.V}; Anhängepunkte ${e.angehaengt.total}, davon ${e.angehaengt.ausserhalbW} außerhalb W${e.fehlt.length ? ` (fehlt ${e.fehlt.join(', ')})` : ''}`;
+  };
   const kal = ergebnisse.filter((e) => e.kalibrierung).map((e) => `Kalibrierung ${kurz(e)}`);
   if (jobs.length === 0) return { wert: ['kein CR-Commit mit Seeds und geänderten Knoten in der Historie', ...kal].join('; '), urteil: 'nicht erhoben' };
   const bestanden = jobs.filter((e) => e.bestanden).length;
@@ -167,11 +198,11 @@ export async function messeJob(job, repo = REPO) {
     const graph = m.graph();
     const vorhanden = new Set(graph.nodes.map((n) => n.uid));
     const seeds = job.seeds.filter((s) => vorhanden.has(s));
-    const blast = new Set();
-    for (const s of seeds) for (const n of (await m.harness.impact(s, 1)).nodes) blast.add(n.uid);
-    const whitebox = new Set(seeds);
-    for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ id: s, depth: 1 })).formatE)) whitebox.add(u);
-    return jobErgebnis(job, { G: graph.nodes.length, whitebox, blast, vorhanden });
+    const impact = new Set(seeds);
+    for (const s of seeds) for (const n of (await m.harness.impact(s, 1)).nodes) impact.add(n.uid);
+    const context = new Set(seeds);
+    for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ id: s, depth: 1 })).formatE)) context.add(u);
+    return jobErgebnis(job, { G: graph.nodes.length, impact, context, vorhanden });
   } finally {
     await m.close();
     if (tmp) rmSync(tmp, { recursive: true, force: true });
@@ -189,7 +220,10 @@ if (process.argv[1] && process.argv[1].endsWith('whitebox-messung.mjs')) {
   const r = await whiteboxMessung(REPO, { n });
   if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 1));
   else {
-    for (const e of r.ergebnisse) console.log(`${e.job.padEnd(10)} ${e.commit ? e.commit.slice(0, 7) : 'fixture'} G=${e.G} Seeds=${e.seeds} |B|=${e.B} |W|=${e.W} |W|/|G|=${e.wZuG} GT in W ${e.groundTruth.inW}/${e.groundTruth.total}${e.groundTruth.fehltInW.length ? ` (nicht in W: ${e.groundTruth.fehltInW.join(', ')})` : ''} → ${e.kalibrierung ? 'Kalibrierung' : e.bestanden ? 'bestanden' : 'nicht bestanden'}`);
+    for (const e of r.ergebnisse) {
+      const g = e.geaendert;
+      console.log(`${e.job.padEnd(10)} ${e.commit ? e.commit.slice(0, 7) : 'fixture'} G=${e.G} Umfang=${e.seeds} |W|=${e.W} |C|=${e.C} |W+C|=${e.V} |W|/|G|=${e.wZuG} außerhalb in W ${g.ausserhalbInW}/${g.ausserhalb} in C ${g.ausserhalbInC}/${g.ausserhalb} in W+C ${g.ausserhalbInV}/${g.ausserhalb}${g.fehltInW.length ? ` (nicht in W: ${g.fehltInW.join(', ')})` : ''} Anhängepunkte ${e.angehaengt.total} (außerhalb W ${e.angehaengt.ausserhalbW}) → ${e.kalibrierung ? 'Kalibrierung' : e.bestanden ? 'bestanden' : 'nicht bestanden'}`);
+    }
     console.log(`T-E2 ${r.urteil}`);
   }
 }

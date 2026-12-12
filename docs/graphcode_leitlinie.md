@@ -147,7 +147,8 @@ Stellgrößen gemessen werden, steht bei den Tests (§9.3 Effizienz).
   Geschwindigkeit — lokal beim Faktor 2 zu Frontier als Ziel. Im Modell (T-E3) und im Code (T-E4).
 - Statistik
 - Jede Suche, die der Graph beantwortet hätte, ist als Optimierungspotenzial erkannt (T-E1), und der Agent bekommt eine
-  Whitebox, die die tatsächlich betroffenen Knoten vollständig enthält (T-E2). 
+  Whitebox (`graph_impact`, Tiefe 1), die die tatsächlich geänderten Nachbarn des Umfangs vollständig enthält (T-E2);
+  wie viele Anhängepunkte der CR außerhalb der Whitebox wählte, steht als Zahl daneben.
   Der Kontext ist auf seinen Kipppunkt eingestellt: kleiner wird er nur, solange die Ausbeute hält (T-E6).
 - Die lokal erzeugte Spec trifft den Auftrag so gut wie die Frontier-Spec und erfindet keinen
   offenen Wert — im Blindurteil gegen die Auftragspunkte, nicht an der Readiness (T-E10).
@@ -364,7 +365,7 @@ Readiness trennt die Arme nicht.
 | Test | Frage | Aufbau | Kriterium |
 |---|---|---|---|
 | **T-E1** Graph statt Grep | Nutzt der Agent den Graphen, wo der Graph die Antwort hat? | S1: `scripts/cr-messung.mjs` je Commit, Anteil der CRs mit Löschung, die `graph_impact` riefen. Je CR auf Abruf: `scripts/retro-kpi.mjs`, Graph-Leseaufrufe gegen Suchoperationen | ohne Schwelle: der Anteil ist ausgewiesen, und jede Suche, die der Graph beantwortet hätte, ist als Potenzial ausgewiesen |
-| **T-E2** Whitebox-Kontext | Enthält die Whitebox, was sich tatsächlich ändert? | `scripts/whitebox-messung.mjs`, Ground Truth aus dem git-Diff | 100 % der geänderten Knoten in W bei \|W\|/\|G\| ≤ 0,05 |
+| **T-E2** Whitebox-Kontext | Enthält die Whitebox (`graph_impact`, Tiefe 1) die geänderten Nachbarn des Umfangs? Wie viele Anhängepunkte (bestehender Knoten, gleicher Inhalt, nur neue Kanten) wählte der CR außerhalb der Whitebox? | `scripts/whitebox-messung.mjs`, Ground Truth aus dem git-Diff; Laufstempel in `testRefs`, CR- und MS-Knoten und der Umfang selbst zählen nicht; gelöschte Knoten gehören zum Umfang | Urteil: 100 % der geänderten Knoten außerhalb des Umfangs in W bei \|W\|/\|G\| ≤ 0,05. Anhängepunkte: Zahl, ohne Schwelle |
 | **T-E3** Lokal ≈ Frontier (Modell) | Nivelliert der Graph den Modellunterschied beim interaktiven Modellieren? | Rig in graphanalyze: Nutzer-Simulator, Arme `lokal` (qwen3.8, OpenCode) und `frontier` (Opus, Claude Code), Stufe `modellieren` | in dieser Rangfolge: **1.** jeder lokale Lauf erreicht das Ziel der Stufe · **2.** das Blindurteil trennt die Arme nicht · **3.** Zeit bis zum Ziel als Faktor lokal zu Frontier; Faktor 2 gilt als sehr gut, keine Bestehensschwelle |
 | **T-E4** Lokal ≈ Frontier (Code) | Dasselbe bis zum Code? | Rig in graphanalyze, Stufe `bauen`, beide Arme | Rangfolge wie T-E3; Ziel der Stufe ist die Marke Bau |
 | **T-E5** Normalisierte Effizienz | Ist die geführte Lieferung billiger als die freie? | Faustregel §9.2; kein Aufbau | `K_geführt ≤ K_frei` bei gleicher Abnahme |

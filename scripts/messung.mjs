@@ -214,11 +214,11 @@ async function erhebe() {
   const e1 = zeileLoeschung(existsSync(jsonl) ? readFileSync(jsonl, 'utf8') : null);
   zeile('T-E1', '`graph_impact` bei CRs mit Löschung aufgerufen (keine Schwelle)', e1.wert, 'ohne Schwelle', e1.extra);
 
-  // T-E2: die Whitebox gegen die tatsächlich geänderten Knoten der jüngsten CR-Commits (scripts/whitebox-messung.mjs).
+  // T-E2: die Whitebox (graph_impact) gegen die tatsächlich geänderten Knoten außerhalb des Umfangs der jüngsten CR-Commits (scripts/whitebox-messung.mjs).
   const { whiteboxMessung } = await import(join(REPO, 'scripts', 'whitebox-messung.mjs'));
   const wb = await whiteboxMessung(REPO);
   if (wb.urteil === 'nicht erhoben') throw new Error(`messung T-E2: nicht erhoben — ${wb.wert}`);
-  zeile('T-E2', '100 % der geänderten Knoten in W bei |W|/|G| ≤ 0,05 (jüngste 10 CR-Commits)', wb.wert, wb.urteil);
+  zeile('T-E2', '100 % der geänderten Knoten außerhalb des Umfangs in der Whitebox aus `graph_impact` (Tiefe 1) bei |W|/|G| ≤ 0,05; Anhängepunkte als Zahl, ohne Schwelle (jüngste 10 CR-Commits)', wb.wert, wb.urteil);
 
   // T-O1: Kontrolle und Familie-Korpus aus scripts/kettenkennzahlen.mjs, gerechnet von `chainMetrics` (contracts).
   const { kontrolle, messeKorpus } = await import(join(REPO, 'scripts', 'kettenkennzahlen.mjs'));
