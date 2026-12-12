@@ -1030,6 +1030,18 @@
       "description": "docs/cr/open/CR-GC-1127-zeile-je-cr-ci-rechnet-npm-run-messung-s.md"
     },
     {
+      "id": "CR-GC-1128",
+      "type": "CR",
+      "name": "T-V4: Grenzmenge ohne Konstanten, Klassen als FUNC, Sichten gedeckt",
+      "description": "docs/cr/open/CR-GC-1128-t-v4-grenzmenge-ohne-konstanten-klassen-.md"
+    },
+    {
+      "id": "CR-GC-1129",
+      "type": "CR",
+      "name": "Testauswahl: zehn verfehlte rote Tests am Modell und an der Auswahl schließen",
+      "description": "docs/cr/open/CR-GC-1129-testauswahl-zehn-verfehlte-rote-tests-am.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -23165,6 +23177,51 @@
     {
       "source": "CR-GC-1127",
       "target": "SCHEMA-schlupf-zeile",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1128",
+      "target": "MOD-dev-scripts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1128",
+      "target": "REQ-messstand-nachvollziehbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "FUNC-select-tests",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-agent-agnostic",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-formatE-parity",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-graph-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-import-doc-skelett",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-post-impact-testing",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-testspur-passt-zum-diff",
       "type": "relation"
     },
     {
@@ -47170,5 +47227,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1929
+  "graphVersion": 1932
 }

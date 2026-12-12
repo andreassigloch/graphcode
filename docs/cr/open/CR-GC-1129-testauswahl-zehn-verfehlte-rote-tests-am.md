@@ -1,0 +1,85 @@
+# CR-GC-1129: Testauswahl: zehn verfehlte rote Tests am Modell und an der Auswahl schließen
+
+**Erstellt:** 2026-12-12
+
+---
+
+Entscheidung des Auftraggebers am 2026-12-12: Die zehn roten Tests, die der Graph-Anteil der Testauswahl hätte treffen müssen und verfehlt hat, werden geschlossen.
+
+---
+
+## Befund
+
+Auswertung von `docs/messung/testauswahl.jsonl` am 2026-12-12, Spur CODE, ohne die Umgebungstests `distribution` und `lockfile-sync`: 74 rote Tests, 8 im Graph-Anteil, 66 außerhalb. Von den 66:
+
+| Ursache | Fälle |
+|---|---|
+| Änderung des CR in git nicht auffindbar | 22 |
+| Test liest nur geänderte Nicht-Quelldateien (Skill-Text, Modell, Doku) | 21 |
+| Test liest keine geänderte Datei | 10 |
+| schon im Lauf davor rot | 2 |
+| der CR ändert die Testdatei selbst | 1 |
+| **Graph hätte treffen müssen** | **10** |
+
+Die zehn Fälle, mit dem Modell vom 2026-12-12 nachgerechnet:
+
+| Nr. | CR | Roter Test | TEST verifiziert | Geänderte Datei, die der Test lädt | Lücke |
+|---|---|---|---|---|---|
+| 1 | CR-GC-722 | `mutate.formate-ops` | `REQ-formatE-parity` (erfüllt von `MOD-projections`) | `src/projections/report.ts` | Auswahl: Von einer geänderten FUNC geht `impactedTests` nicht zu den REQ, die ihr MOD erfüllt. |
+| 2, 3 | CR-GC-934, CR-GC-964 | `mcp.agent-agnostic` | `REQ-agent-agnostic` (erfüllt von `MOD-surface`), `REQ-mcp-liste-ohne-service-operationen` | `src/loop/generate.ts`, `src/loop/suggest.ts`, `src/projections/report.ts`, `src/projections/testreport.ts`, `src/kernel/measure/test-selection.ts` | Modell: Die Werkzeugliste entsteht aus Werkzeugen von vier Modulen; die REQ hängt nur an `MOD-surface`. |
+| 4 | CR-GC-896 | `conformance` | `REQ-graph-code-conformance` | `src/loop/se-plan.ts`, `src/projections/graphcode.ts` | Modell: Der Test prüft jede Quelldatei gegen das Modell; kein Weg von der Datei zur REQ. |
+| 5 | CR-GC-1006 | `import-doc-tool` | `REQ-import-doc-skelett` | `src/kernel/conformance.ts`, `src/kernel/evaluation.ts`, `src/kernel/measure/readiness.ts` | Modell: Kein Fluss von `FUNC-graph-import-doc-structure` zu den geladenen Kernfunktionen. |
+| 6 | CR-GC-897 | `vorspann` | `REQ-vorspann-ein-ort-je-frage` | `src/surface/scaffold-docs.ts` | Modell: Datei ohne eigenen Knoten. |
+| 7, 8 | CR-GC-1048, CR-GC-1006 | `verify-model.completeness` | `REQ-model-lane-fixed-set` | `scripts/model-test-set.trace.cjs`, `scripts/model-test-set.mjs` | Modell: Dateien ohne eigenen Knoten. |
+| 9, 10 | CR-GC-888, CR-GC-896 | `arch.optimization-dry-run.spike` | kein TEST-Knoten | `src/projections/help.ts`, `src/loop/se-plan.ts` | Modell: Testdatei ohne TEST-Knoten. |
+
+Dazu: `REQ-testspur-passt-zum-diff` hat keinen Erfüller.
+
+Gegenprobe am ganzen Modell: Der Graph-Anteil trifft 38 % der Tests, die eine Quelldatei direkt importieren (280 von 738). 44 von 129 Quelldateien haben keinen eigenen Knoten; für sie wählt der Graph die Tests des ganzen Moduls.
+
+## Auftrag
+
+1. **Auswahl messen, dann ändern (Fall 1).** Messen, wie groß die Auswahl je Quelldatei wird, wenn `impactedTests` von einer geänderten FUNC auch zu den REQ ihres MOD geht. Obergrenze nach heutigem Modell: 24 Testdateien mehr (`MOD-kernel`). Ergebnis im CR nennen und dem Auftraggeber vorlegen: Median der Auswahl je Datei vorher und nachher, getroffene direkt importierende Tests vorher und nachher. Nach seiner Freigabe den Weg in `impactedTests` aufnehmen, mit Testfall für Fall 1.
+2. **Eigenschaft über mehrere Module (Fälle 2 bis 5).** Je Fall den Code-Beleg nennen (Datei und Zeile), über den die geänderte Datei den Test erreicht, und den Modellzug danach wählen: fehlender Fluss, fehlende `satisfy`-Kante, oder REQ an den Träger hängen, dessen Teile sie alle betreffen (FAQ `keine-kette-fuer-eigenschaft`, `req-mod-verbindung`). Keine Kante nur für die Zahl.
+3. **Dateien ohne eigenen Knoten (Fälle 6 bis 8).** Je Datei nach FAQ `was-ins-modell-code` entscheiden: Knoten anlegen oder begründet ohne Knoten lassen. Betroffen: `src/surface/scaffold-docs.ts`, `scripts/model-test-set.trace.cjs`, `scripts/model-test-set.mjs`.
+4. **Test ohne TEST-Knoten (Fälle 9, 10).** `tests/arch.optimization-dry-run.spike.test.ts` war in zehn CRs rot. Dem Auftraggeber vorlegen: binden oder löschen.
+5. **`REQ-testspur-passt-zum-diff`.** Erfüller eintragen.
+6. **Nachmessen.** Die zehn Fälle mit dem neuen Stand nachrechnen und im CR nennen, welche der Graph-Anteil jetzt trifft.
+
+## Akzeptanz
+
+1. Je Fall steht im CR: Code-Beleg, gewählter Zug, Ergebnis der Nachrechnung.
+2. Fall 1 hat einen Testfall in der Suite der Testauswahl, der vorher rot war.
+3. Die Gegenprobe (direkt importierende Tests getroffen) steht vorher und nachher im CR.
+4. `rules_get_violations` mit `scope: "all"` meldet keinen neuen Fehler.
+
+## Abgrenzung
+
+- Die 21 Fälle mit Skill-Texten, Modell und Doku bleiben bei der gemessenen Auswahl (CR-GC-1040).
+- Die 22 nicht auffindbaren Änderungen untersucht dieser CR nicht.
+- Die 44 Quelldateien ohne eigenen Knoten als Ganzes sind Arbeit an der Grenzmenge (T-V4), nicht dieser CR.
+
+---
+
+## Entscheidungen
+
+_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+
+## Im Bau entschieden
+
+_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+---
+
+## Umfang laut `graph_impact`
+
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+
+_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+
+- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
+- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
+- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
