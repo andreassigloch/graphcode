@@ -39,8 +39,7 @@ graphcode läuft gegen contracts mit CR-SM-520 grün und nennt nirgends mehr die
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine. Die Festlegung zur Zählbasis steht in CR-SM-520 (sigloch-modules).
 
 ## Im Bau entschieden
 
