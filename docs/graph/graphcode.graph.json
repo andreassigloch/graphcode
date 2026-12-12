@@ -1024,6 +1024,12 @@
       "description": "docs/cr/open/CR-GC-1126-t-e2-whitebox-an-graph-impact-messen-anh.md"
     },
     {
+      "id": "CR-GC-1127",
+      "type": "CR",
+      "name": "Zeile je CR: CI rechnet, npm run messung sammelt ein",
+      "description": "docs/cr/open/CR-GC-1127-zeile-je-cr-ci-rechnet-npm-run-messung-s.md"
+    },
+    {
       "id": "CR-GC-113",
       "type": "CR",
       "name": "Graph→Markdown Re-Exporter",
@@ -23139,6 +23145,26 @@
     {
       "source": "CR-GC-1126",
       "target": "REQ-messstand-nachvollziehbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1127",
+      "target": "FUNC-schlupf-aus-ci",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1127",
+      "target": "REQ-schlupf-aus-ci",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1127",
+      "target": "REQ-schlupf-ci-zeile",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1127",
+      "target": "SCHEMA-schlupf-zeile",
       "type": "relation"
     },
     {
@@ -47144,5 +47170,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1927
+  "graphVersion": 1929
 }
