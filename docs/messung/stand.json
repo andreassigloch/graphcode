@@ -1,5 +1,5 @@
 {
-  "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty",
+  "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578",
   "zeilen": [
     {
       "id": "T-V4",
@@ -9,7 +9,7 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-V2",
@@ -19,7 +19,7 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-12",
       "seit": "2026-11-15",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-H2",
@@ -29,7 +29,7 @@
       "urteil": "bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-05",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-M4",
@@ -39,17 +39,17 @@
       "urteil": "bestanden",
       "datum": "2026-12-12",
       "seit": "2026-11-15",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-E8",
       "nr": "10",
       "kriterium": "Runde lesen → Status → Vorschlag → Anwenden < 200 ms (feste Eingabe)",
-      "wert": "Median 2675.1 ms bei 2000 Knoten",
+      "wert": "Median 2630.7 ms bei 2000 Knoten",
       "urteil": "nicht bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-E1",
@@ -69,7 +69,7 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-O1",
@@ -79,7 +79,17 @@
       "urteil": "nicht bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
+    },
+    {
+      "id": "T-O5",
+      "nr": "—",
+      "kriterium": "Modularität Q und Innenanteil steigen nach den Umbauzügen (Probelauf im Wegwerf-Store)",
+      "wert": "Lauf A (greedy): 1 Zug; Q -0.072 → -0.072; Innenanteil 46.2 % → 46.2 %",
+      "urteil": "nicht bestanden",
+      "datum": "2026-12-12",
+      "seit": "2026-12-12",
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "T-M3",
@@ -89,7 +99,7 @@
       "urteil": "bestanden",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G3",
@@ -99,7 +109,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G4",
@@ -109,7 +119,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G5",
@@ -119,7 +129,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G6",
@@ -129,7 +139,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G7",
@@ -139,7 +149,7 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     },
     {
       "id": "G9",
@@ -149,7 +159,17 @@
       "urteil": "ohne Schwelle",
       "datum": "2026-12-12",
       "seit": "2026-12-12",
-      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code ea076101+dirty"
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
+    },
+    {
+      "id": "G13",
+      "nr": "13",
+      "kriterium": "Reichweite des Graph-Anteils der Testauswahl (keine Schwelle)",
+      "wert": "Graph-Anteil trifft 280 von 734 direkt importierenden Tests (38 %); 2028 von 5176 gewählten Tests laden die geänderte Datei (39 %)",
+      "urteil": "ohne Schwelle",
+      "datum": "2026-12-12",
+      "seit": "2026-12-12",
+      "stempel": "graph 17ef22f4ea9a (2097/5141) · policy graphcode.config.jsonc · rules 54.7.0 · code c285a578"
     }
   ]
 }
