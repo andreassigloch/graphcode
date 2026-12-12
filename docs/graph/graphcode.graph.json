@@ -995,7 +995,8 @@
       "id": "CR-GC-1122",
       "type": "CR",
       "name": "Eingabegrenzen von graph_import_doc_structure aus der Config (aus CR-GC-910 geschnitten)",
-      "description": "docs/cr/open/CR-GC-1122-eingabegrenzen-von-graph-import-doc-stru.md"
+      "description": "docs/cr/done/CR-GC-1122-eingabegrenzen-von-graph-import-doc-stru.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1123",
@@ -47127,5 +47128,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1924
+  "graphVersion": 1925
 }
