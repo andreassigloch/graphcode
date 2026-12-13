@@ -9933,7 +9933,8 @@
       "id": "MOD-dev-scripts",
       "type": "MOD",
       "name": "dev-scripts — Entwicklerskripte",
-      "description": "Die Node-Skripte unter scripts/: die npm-Spur verify:code, die Zeile je CR aus CI, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder im CI-Lauf gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host."
+      "description": "Die Node-Skripte unter scripts/: die npm-Spur verify:code, die Zeile je CR aus CI, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder im CI-Lauf gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host.",
+      "path": "scripts"
     },
     {
       "id": "MOD-kernel",
@@ -47227,5 +47228,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1935
+  "graphVersion": 1936
 }

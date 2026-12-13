@@ -51,6 +51,38 @@ Gegenprobe am ganzen Modell: Der Graph-Anteil trifft 38 % der Tests, die eine Qu
 5. **`REQ-testspur-passt-zum-diff`.** Erfüller eintragen.
 6. **Nachmessen.** Die acht Fälle mit dem neuen Stand nachrechnen und im CR nennen, welche der Graph-Anteil jetzt trifft.
 
+## Ergebnis Punkt 1 (gemessen 2026-12-13, Modellstand 1933)
+
+Variante: Von jeder geänderten FUNC geht die Auswahl zusätzlich zu ihrem MOD und von dort zu den REQ, die das MOD erfüllt, und deren TEST. Die anderen FUNC des MOD nimmt sie nicht mit. Gerechnet über die 129 Quelldateien mit Knoten.
+
+| Größe | heute | Variante |
+|---|---|---|
+| Median der gewählten Testdateien je Quelldatei (Graph-Anteil) | 13 | 28 |
+| Summe der gewählten Testdateien | 5176 | 6011 |
+| getroffene direkt importierende Tests | 280 von 734 (38 %) | 309 von 734 (42 %) |
+| gewählte Tests, die die geänderte Datei laden | 2028 von 5176 (39 %) | 2430 von 6011 (40 %) |
+| Fall 1 (`mutate.formate-ops` bei Änderung an `src/projections/report.ts`) | nicht getroffen | getroffen |
+
+64 der 129 Dateien bekommen eine größere Auswahl. Die Variante verdoppelt den Median und trifft 29 Tests mehr. `verify:code` wählt den Test aus Fall 1 heute schon über die Messung (`laedt`, CR-GC-1040). Dem Auftraggeber vorgelegt; `impactedTests` bleibt bis zu seiner Entscheidung unverändert.
+
+## Ergebnis Punkte 2, 3 und 5 (2026-12-13)
+
+Alle acht roten Tests wählt `verify:code` heute über die Messung (`laedt` in `scripts/model-test-set.json` nennt je Test die geänderte Datei). Die Lücke betrifft nur den Graph-Anteil.
+
+| Fall | Code-Beleg | Urteil | Zug |
+|---|---|---|---|
+| 2, 3 `mcp.agent-agnostic` gegen `report.ts`, `suggest.ts`, `testreport.ts` | `src/surface/mcp-tools.ts:185-193` setzt die Werkzeugliste aus `bindReportTools`, `bindSuggestTools`, `bindTestReportTools` zusammen; der Test prüft Namen, Eingabeschema und Größe der Liste. | Modellfehler: `FLOW-mcp-tool` hat nur `FUNC-graph-suggest` als Erzeuger; fünf weitere Werkzeug-FUNC reichen ihr Werkzeug ebenso an `FUNC-bind-tools`. | Offen, dem Auftraggeber vorgelegt: IO-02 verlangt je Erzeuger einen eigenen FLOW. Das wären fünf neue Flüsse über die Modulgrenze (mehr mit `export.ts` und `metrics.ts`), und der Test hinge dann nur mit einer zusätzlichen `verify`-Kante auf `SCHEMA-mcp-tool` am Weg. |
+| 2, 3 gegen `generate.ts`, `test-selection.ts` | Nur über `suggest.ts:38` und `report.ts:43` geladen; keine Assertion liest ihr Ergebnis. | Kein Modellfehler. | keiner; die Messung trägt. |
+| 4 `conformance` | `tests/conformance.test.ts:59-78` liest jede Datei, die ein `realRef` nennt. | Eigenschaft über allen gebundenen Code. | keiner (FAQ `ein-erfueller-je-anforderung`, `keine-kette-fuer-eigenschaft`); die Messung trägt. |
+| 5 `import-doc-tool` | Die drei Kerndateien lädt der Test über `mcp-tools.ts:36` und `report.ts:28/36/39`; `import-doc-tool.ts` ruft keine davon. | Kein Aufruf, kein Fluss (FAQ `fluss-nur-mit-codebeleg`). | keiner; die Messung trägt. |
+| 6 `vorspann` gegen `scaffold-docs.ts` | `tests/vorspann.test.ts:25` importiert `guardrailsContent`; `scaffold.ts:75` ruft es. | Offen, dem Auftraggeber vorgelegt: eigene FUNC für `guardrailsContent`, die fünf REQ von `FUNC-harness-cli` übernimmt, oder kein Knoten (Datei ist Teil der Realisierung von `FUNC-harness-cli`). | noch keiner |
+| 7 `verify-model.completeness` gegen `model-test-set.mjs` | `tests/verify-model.completeness.test.ts:21` importiert acht Exporte der Datei. | Modellfehler: `MOD-dev-scripts` hatte kein `path` (FAQ `datei-zu-mod-zuordnung` Punkt 2). | `path: scripts` an `MOD-dev-scripts` gesetzt (Modellstand 1936). |
+| 8 gegen `model-test-set.trace.cjs` | Der Test lädt die Datei nicht; er liest ihr Ergebnis `scripts/model-test-set.json`. | Messwerkzeug, erfüllt keine REQ. | derselbe Zug wie Fall 7 ordnet die Datei dem MOD zu. |
+
+**Punkt 5 berichtigt.** `REQ-testspur-passt-zum-diff` ist eine geteilte REQ mit fünf Kindern; jedes Kind hat genau einen Erfüller. Eine geteilte REQ erfüllen nur ihre Teile (FAQ `req-elternteil`, `ein-erfueller-je-anforderung`). Ein Erfüller an der Eltern-REQ wäre falsch und entsteht nicht. Offen und dem Auftraggeber vorgelegt: Kein Kind deckt die Wahl „Spur MODELL oder nicht" im pre-commit-Hook (`scripts/githooks/pre-commit:91-134`); das wäre eine neue Kind-REQ mit FUNC für den Hook.
+
+**Punkt 6, Nachrechnung am Modellstand 1936.** Der Graph-Anteil trifft jetzt Fall 7 und Fall 8 (Weg: Datei, `MOD-dev-scripts`, `FUNC-verify-lane-model`, `REQ-model-lane-fixed-set`, `TEST-verify-model-set`). Die Fälle 1 bis 6 trifft er weiter nicht. Folge des Zugs: Jede Änderung an einem Skript ohne eigenen Knoten wählt zusätzlich die 25 Testdateien des Moduls.
+
 ## Akzeptanz
 
 1. Je Fall steht im CR: Code-Beleg, gewählter Zug, Ergebnis der Nachrechnung.
