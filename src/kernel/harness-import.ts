@@ -261,7 +261,7 @@ export async function seedFromJsonFile(
   const result = await importOntologyGraph(target, JSON.parse(raw), opts);
   // CR-GC-931: der Store stammt jetzt aus dieser Datei — Stempel, damit der naechste Start eine
   // spaetere Aenderung der Datei (pull, checkout) erkennt. Nur fuer den Snapshot des Systems.
-  if (relPath === graphSnapshotRel(target.systemId)) writeSnapshotStamp(target.repoRoot, relPath);
+  if (relPath === graphSnapshotRel(target.systemId)) writeSnapshotStamp({ repoRoot: target.repoRoot, snapshotRel: relPath });
   return result;
 }
 

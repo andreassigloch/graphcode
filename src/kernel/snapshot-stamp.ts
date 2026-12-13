@@ -36,8 +36,11 @@ function hashFile(abs: string): string {
   return createHash('sha256').update(readFileSync(abs)).digest('hex');
 }
 
+/** Anfrage von `writeSnapshotStamp`: Repo-Wurzel und Snapshot-Pfad relativ dazu. */
+export const WriteSnapshotStampAnfrageSchema = z.object({ repoRoot: z.string(), snapshotRel: z.string() });
+
 /** Die Datei und der Store sind jetzt gleich: Stempel auf den aktuellen Dateiinhalt. */
-export function writeSnapshotStamp(repoRoot: string, snapshotRel: string): void {
+export function writeSnapshotStamp({ repoRoot, snapshotRel }: z.infer<typeof WriteSnapshotStampAnfrageSchema>): void {
   const stamp = join(repoRoot, SNAPSHOT_STAMP_REL);
   mkdirSync(dirname(stamp), { recursive: true });
   writeFileSync(stamp, `${hashFile(join(repoRoot, snapshotRel))}\n`, 'utf8');

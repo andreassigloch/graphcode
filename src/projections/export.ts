@@ -265,7 +265,7 @@ export function bindExportTools(ctx: ToolPort) {
           JSON.stringify({ ...JSON.parse(json), graphVersion: ctx.graphVersion() }, null, 2) + '\n';
         writeFileAtomic(jsonAbs, jsonWithVersion);
         // CR-GC-931: Datei und Store sind jetzt gleich — Stempel fuer den Vergleich beim naechsten Start.
-        if (name === harness.getScope().systemId) writeSnapshotStamp(repoRoot, jsonRel);
+        if (name === harness.getScope().systemId) writeSnapshotStamp({ repoRoot, snapshotRel: jsonRel });
 
         const views = input.views ?? MARKDOWN_VIEWS;
         const written = views.map((v) => {

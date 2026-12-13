@@ -2,7 +2,7 @@
  * TEST-constraint-ein-schreibweg (CR-GC-851) — der Constraint „Ein Schreibweg" an FUNC-graph-store.
  *
  * Inhalt kommt in den Store nur über das Apply-Gate (FLOW-graph-delta), die Import-Operation
- * (FLOW-imported-graph) und die sieben Lebenszyklus-Flüsse. Ein zehnter Eingang wäre ein zweiter
+ * (FLOW-imported-graph), die sieben Lebenszyklus-Flüsse und den Stempel des Snapshots. Ein elfter Eingang wäre ein zweiter
  * Schreibweg — und den legt ein Zug am Modell an, ohne dass sich Code ändert.
  *
  * Liest den committeten Snapshot. Eine Modelländerung kann ihn rot machen — das ist der Zweck,
@@ -35,14 +35,15 @@ const ERLAUBT = [
   'FLOW-store-close-render', // FUNC-render-verb — schließen nach dem Rendern (CR-GC-909, Entscheidung des Autors 2026-11-12)
   'FLOW-store-close-render-sysml', // FUNC-render-sysml-verb — schließen nach dem Export (CR-GC-1084, Entscheidung des Autors 2026-12-04)
   'FLOW-store-close-import-sysml', // FUNC-import-sysml-verb — schließen nach dem Import (CR-GC-1084, Entscheidung des Autors 2026-12-04)
+  'FLOW-snapshot-stempel', // FUNC-write-snapshot-stamp — der Stempel des Snapshots, den der Start liest; kein Inhalt (CR-GC-1134, Entscheidung des Autors 2026-12-13)
 ];
 
 describe('CR-GC-851: Constraint „Ein Schreibweg" an FUNC-graph-store', () => {
-  it('am committeten Modell: nur die neun erlaubten Eingänge, keiner fehlt', () => {
+  it('am committeten Modell: nur die zehn erlaubten Eingänge, keiner fehlt', () => {
     expect(eingaengeNurAus(lies(), STORE, ERLAUBT)).toEqual({ fremd: [], fehlend: [] });
   });
 
-  it('Positivkontrolle: ein zehnter Fluss von einer anderen FUNC ist rot und nennt den Absender', () => {
+  it('Positivkontrolle: ein elfter Fluss von einer anderen FUNC ist rot und nennt den Absender', () => {
     const g = lies();
     g.elements.push({ id: 'FLOW-zweiter-schreibweg', type: 'FLOW', name: 'Zweiter Schreibweg' } as OntologyGraph['elements'][number]);
     g.traces.push(

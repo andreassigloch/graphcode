@@ -3095,11 +3095,12 @@
       ]
     },
     "tests/constraint-ein-schreibweg.test.ts": {
-      "hash": "ddacb377e1efd416",
+      "hash": "dc5a5af3f9e419c0",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/measure/constraints.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -23018,6 +23019,19 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/to-ontology-graph.test.ts": {
+      "hash": "152806c255cc75b1",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/tool-context.test.ts": {
       "hash": "9b3c849d4781026b",
       "liest": [],
@@ -27841,6 +27855,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-store-graph.vertrag.test.ts": {
+      "hash": "d7ee43a12b882fec",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts": {
       "hash": "8362f6efe63e145c",
       "liest": [],
@@ -28343,6 +28366,18 @@
       "liest": [],
       "laedt": [
         "src/kernel/measure/working-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-write-snapshot-stamp-anfrage.vertrag.test.ts": {
+      "hash": "593ce17cb008249c",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/snapshot-stamp.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

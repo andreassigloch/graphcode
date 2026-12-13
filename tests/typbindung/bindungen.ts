@@ -2,6 +2,7 @@
 // Nicht von Hand ändern, neu erzeugen. Der Typprüfer (npm run type-check) meldet jede Abweichung (CR-GC-1026).
 import { z } from 'zod/v4';
 import { loadGraphcodeConfig as fn_FUNC_load_config } from '../../src/kernel/config.js';
+import { toOntologyGraph as fn_FUNC_to_ontology_graph } from '../../src/kernel/conformance.js';
 import { EvaluateAllAnfrageSchema as EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage, EvaluationSchema as EvaluationSchema_SCHEMA_evaluation, GroupViolationsByRuleAnfrageSchema as GroupViolationsByRuleAnfrageSchema_SCHEMA_group_violations_anfrage, GroupViolationsByRuleAntwortSchema as GroupViolationsByRuleAntwortSchema_SCHEMA_group_violations_antwort, evaluateAll as fn_FUNC_evaluate_all, groupViolationsByRule as fn_FUNC_group_violations, readinessOf as fn_FUNC_compute_readiness } from '../../src/kernel/evaluation.js';
 import { clearExportPending as fn_FUNC_export_marker_clear, setExportPending as fn_FUNC_export_marker } from '../../src/kernel/export-marker.js';
 import { ExportPending as ExportPending_SCHEMA_export_pending } from '../../src/kernel/export-pending-contract.js';
@@ -18,6 +19,7 @@ import { MergeReportSchema as MergeReportSchema_SCHEMA_branch_merge_report, repl
 import { ExtractModeMachinesAnfrageSchema as ExtractModeMachinesAnfrageSchema_SCHEMA_extract_mode_machines_anfrage, ModeMachineExtractionSchema as ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction, ModeMachineOfAnfrageSchema as ModeMachineOfAnfrageSchema_SCHEMA_mode_machine_of_anfrage, ModeMachineOfAntwortSchema as ModeMachineOfAntwortSchema_SCHEMA_mode_machine_of_antwort, extractModeMachines as fn_FUNC_extract_mode_machines, modeMachineOf as fn_FUNC_mode_machine_of } from '../../src/kernel/mode-machines.js';
 import { SchemaFingerprintSchema as SchemaFingerprintSchema_SCHEMA_schema_fingerprint } from '../../src/kernel/schema-fingerprint-contract.js';
 import { schemaFingerprint as fn_FUNC_schema_guard } from '../../src/kernel/schema-guard.js';
+import { WriteSnapshotStampAnfrageSchema as WriteSnapshotStampAnfrageSchema_SCHEMA_write_snapshot_stamp_anfrage, writeSnapshotStamp as fn_FUNC_write_snapshot_stamp } from '../../src/kernel/snapshot-stamp.js';
 import { MCPToolRegistrySchema as MCPToolRegistrySchema_SCHEMA_mcp_tool_registry } from '../../src/kernel/tool-contract.js';
 import { GenerationRequestSchema as GenerationRequestSchema_SCHEMA_generation_request, GenerationStep as GenerationStep_SCHEMA_generation_step, generationStep as fn_FUNC_generation_step } from '../../src/loop/generate.js';
 import { vorschlagNachAnwendung as fn_FUNC_vorschlag } from '../../src/loop/next-step.js';
@@ -56,7 +58,7 @@ import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationSchema as RuleViolationSchema_SCHEMA_rule_violation } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, FunctionCriticality as FunctionCriticality_SCHEMA_function_criticality, MetricPolicySchema as MetricPolicySchema_SCHEMA_metric_policy, ModuleMetrics as ModuleMetrics_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
-import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e } from '@sigloch/graph-api-core';
+import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e, GraphSchema as GraphSchema_SCHEMA_store_graph } from '@sigloch/graph-api-core';
 import { ReadinessMarkSchema as ReadinessMarkSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
 
 // FUNC-apply-reseed — src/kernel/harness-import.ts#applyReseed
@@ -252,6 +254,8 @@ export const _FUNC_take_steering_snapshot: (p1: z.infer<typeof OntologyGraph_SCH
 export const _FUNC_target_profile_load: () => (z.infer<typeof TargetProfileSchema_SCHEMA_target_profile>) | Promise<z.infer<typeof TargetProfileSchema_SCHEMA_target_profile>> = fn_FUNC_target_profile_load;
 // FUNC-test-ingest: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-test-report: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
+// FUNC-to-ontology-graph — src/kernel/conformance.ts#toOntologyGraph
+export const _FUNC_to_ontology_graph: (p1: z.infer<typeof GraphSchema_SCHEMA_store_graph>) => (z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) | Promise<z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>> = fn_FUNC_to_ontology_graph;
 // FUNC-tool-context: nicht prüfbar — mehrere Operationen: SCHEMA-audit-record, SCHEMA-export-answer, SCHEMA-harness-handle, SCHEMA-mutate-command
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
@@ -266,6 +270,8 @@ export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_c
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
 // FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor
 export const _FUNC_vorschlag_als_batch: (p1: z.infer<typeof BatchForAnfrageSchema_SCHEMA_batch_for_anfrage>) => (z.infer<typeof BatchForAntwortSchema_SCHEMA_batch_for_antwort>) | Promise<z.infer<typeof BatchForAntwortSchema_SCHEMA_batch_for_antwort>> = fn_FUNC_vorschlag_als_batch;
+// FUNC-write-snapshot-stamp — src/kernel/snapshot-stamp.ts#writeSnapshotStamp
+export const _FUNC_write_snapshot_stamp: (p1: z.infer<typeof WriteSnapshotStampAnfrageSchema_SCHEMA_write_snapshot_stamp_anfrage>) => (void) | Promise<void> = fn_FUNC_write_snapshot_stamp;
 // FUNC-zug-bericht — src/kernel/measure/zug-bericht.ts#zugBericht
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_zug_bericht: (p1: z.infer<typeof ZugAnfrage_SCHEMA_zug_anfrage>) => (z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>) | Promise<z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>> = fn_FUNC_zug_bericht;

@@ -67,8 +67,9 @@ Nach dem Zusammenführen legt der Koordinator SCHEMA, Vertragstests, die FUNC f�
 
 - Typbindung: Die Typprüfung der Bindungsdatei (`npm run type-check`, CR-GC-1026) lehnt 14 neue FUNC ab, weil ihre Signatur nicht „ein Anfrage-Vertrag rein, ein Antwort-Vertrag raus" ist. Sie stehen in `tests/typbindung/altlast.json` (40 → 54 Einträge): `FUNC-arbeitsmenge-ableiten`, `-erweitern`, `-schneiden`, `FUNC-config-nachziehen`, `FUNC-evaluate-all`, `FUNC-extract-mode-machines`, `FUNC-fokusmenge-bilden`, `FUNC-graph-json-serialisieren`, `FUNC-group-violations`, `FUNC-hook-system`, `FUNC-intent-abdeckung`, `FUNC-mode-machine-of`, `FUNC-umbau-hinweis-ableiten`, `FUNC-vorschlag-als-batch`. Der erste Push (4776e6a7) war in CI deshalb rot; lokal lief nur `tsc --noEmit` ohne die Tests.
 - `ImportCoverageSchema` und `CallCoverageSchema` bilden zwei Interfaces aus contracts in `evaluation.ts` nach, weil contracts dafür kein Zod-Schema hat. Sie haben kein SCHEMA im Modell. Ändert contracts die Form, meldet es `tsc`.
-- `writeSnapshotStamp` hat keinen Knoten: Sein Ausgang, der Stempel auf der Platte, ginge an `FUNC-graph-store` und wäre dort ein zehnter Eingang; `tests/constraint-ein-schreibweg.test.ts` wurde rot. `SCHEMA-snapshot-stamp` mit Vertragstest bleibt.
-- `toOntologyGraph` hat keinen Knoten: Der Graph des Stores hat kein eigenes SCHEMA neben `SCHEMA-ontology-graph`, und die Funktion hat über zehn Aufrufer.
+- `writeSnapshotStamp` ist nachgezogen: Anfrage-Vertrag `WriteSnapshotStampAnfrageSchema`, `FUNC-write-snapshot-stamp` mit `REQ-export-stempelt-snapshot`. Der Ausgang `FLOW-snapshot-stempel` steht als zehnter Eingang in `tests/constraint-ein-schreibweg.test.ts` (Entscheidung des Autors am 2026-12-13).
+- `toOntologyGraph` ist nachgezogen: `SCHEMA-store-graph` bindet `GraphSchema` aus graph-api-core, `FUNC-to-ontology-graph` erfüllt `REQ-store-graph-als-ontologie`, geprüft von der neuen Datei `tests/to-ontology-graph.test.ts`. Die drei Fälle waren an der verfälschten Funktion rot.
+- Stand danach (graphVersion 2009): FUNC der Grenzmenge 38 von 44, SCHEMA 40 von 44. Es fehlen `readBranchLog` und die fünf unklaren Funktionen sowie `AppliedDelta`, `HookData`, `AutoExportHandle` und `CallableRegistry`. Steuerwert 20,25; neu ist RD-04 an `FUNC-block-gate` (10 Kinder).
 
 ## Entscheidungen
 
@@ -76,6 +77,8 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Bekommt der Graph des Stores ein eigenes SCHEMA neben `SCHEMA-ontology-graph`? | Ja: `SCHEMA-store-graph`, gebunden an `GraphSchema` aus graph-api-core, mit erzeugtem Vertragstest. | Entscheidung des Auftraggebers am 2026-12-13. |
+| Ist der Stempel des Snapshots ein Eingang des Stores? | Ja, als zehnter erlaubter Eingang; er ist kein Inhalt. | Entscheidung des Auftraggebers am 2026-12-13. |
 | Darf ein Modellzug dem Store einen weiteren Eingang geben? | Nur mit Aufnahme in die Liste des Tests `tests/constraint-ein-schreibweg.test.ts` durch den Autor. Bis dahin bleibt die Funktion ohne Knoten. | Der Constraint „Ein Schreibweg" (CR-GC-851) ist eine Ratsche des Autors. |
 
 ## Im Bau entschieden
