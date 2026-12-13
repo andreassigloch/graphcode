@@ -20,6 +20,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { z } from 'zod/v4';
 import type { AuditLog } from '@sigloch/graph-api-core';
 import { projectTrajectory, TrajectorySchema } from '@sigloch/learning-core';
 // Der Feed-Dateiname steht einmal (scaffold-templates) — dieselbe Konstante, die
@@ -33,11 +34,12 @@ import { readCallScope } from '../kernel/call-edges.js';
 // ---------------------------------------------------------------------------
 
 /** One violation a mutation answered — identified, never guessed (CR-GC-434). */
-export interface RespondsToViolation {
-  ruleId: string;
+export const RespondsToViolationSchema = z.object({
+  ruleId: z.string(),
   /** Absent when the violation carried no elementId (graph-level finding). */
-  elementId?: string;
-}
+  elementId: z.string().optional(),
+});
+export type RespondsToViolation = z.infer<typeof RespondsToViolationSchema>;
 
 /**
  * 'human-order' = the FIRST mutation under a NEW verbatim human prompt;
@@ -45,14 +47,19 @@ export interface RespondsToViolation {
  * own round). Purely mechanical — derived from prompt identity (CR-GC-354/356
  * provenance), never from interpreting the prompt text.
  */
-export type MutationTrigger = 'human-order' | 'agent-round';
+export const MutationTriggerSchema = z.enum(['human-order', 'agent-round']);
+export type MutationTrigger = z.infer<typeof MutationTriggerSchema>;
 
 /**
  * 'suggestion-template' = the batch IS a template edit graph_suggest delivered in
  * this session; 'authored' = the author's own formulation. This is the circularity
  * stamp CR-GC-432 was missing: whether the fix template was actually used.
  */
-export type EditSource = 'suggestion-template' | 'authored';
+export const EditSourceSchema = z.enum(['suggestion-template', 'authored']);
+export type EditSource = z.infer<typeof EditSourceSchema>;
+
+/** Der Code-Stand einer Mutation (CR-GC-848). */
+export const CodeStateSchema = z.object({ head: z.string(), dirty: z.boolean() });
 
 /**
  * The four trigger stamps of CR-GC-434, recorded per mutation on the audit entry
@@ -69,27 +76,25 @@ export type EditSource = 'suggestion-template' | 'authored';
  * its own and must not grow a second audit surface), but it is now COUNTED, not
  * trusted: `countUnfedMutations` below, surfaced by `graph_export`.
  */
-export interface TrajectoryStamps {
+export const TrajectoryStampsSchema = z.object({
   /** Pre-existing gate violations (error/warning) this mutation closed; [] = none. */
-  respondsTo?: RespondsToViolation[];
-  trigger?: MutationTrigger;
+  respondsTo: z.array(RespondsToViolationSchema).optional(),
+  trigger: MutationTriggerSchema.optional(),
   /** Read tools that ran since the last recorded mutation; [] = provably no consultation. */
-  consultedTools?: string[];
-  editSource?: EditSource;
+  consultedTools: z.array(z.string()).optional(),
+  editSource: EditSourceSchema.optional(),
   /**
    * Gegen welchen Code-Stand die Mutation lief (CR-GC-848): `head` ist der Git-Commit, `dirty` sagt, ob unter
    * `callScope` ungespeicherte Änderungen offen waren. Fehlt, wenn das Repo keinen Commit hat (kein Git, leeres Repo).
    */
-  codeState?: CodeState;
+  codeState: CodeStateSchema.optional(),
   /** CR-GC-943: der Skill, den der Schreiber an `graph_mutate` genannt hat. Fehlt = nicht erfasst. */
-  skill?: string;
-}
+  skill: z.string().optional(),
+});
+export type TrajectoryStamps = z.infer<typeof TrajectoryStampsSchema>;
 
 /** Der Code-Stand einer Mutation (CR-GC-848). */
-export interface CodeState {
-  head: string;
-  dirty: boolean;
-}
+export type CodeState = z.infer<typeof CodeStateSchema>;
 
 /**
  * Der Code-Stand von `repoRoot` jetzt (CR-GC-848): der Commit, auf dem der Arbeitsbaum steht, und ob unter

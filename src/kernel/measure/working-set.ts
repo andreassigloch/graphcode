@@ -96,9 +96,9 @@ export function arbeitsmengeAusAudit(entries: readonly AuditEntry[]): Arbeitsmen
  * zweite Hälfte derselben Zusage — ein Gate, das ohne Abdeckung grün meldet, ist schlimmer als
  * keins (Leitlinie).
  */
-export interface Umfang {
+export const UmfangSchema = z.object({
   /** 'arbeitsmenge' = auf die eigenen Schreibzüge geschnitten · 'ganzes-modell' = kein Schnitt. */
-  art: 'arbeitsmenge' | 'ganzes-modell';
+  art: z.enum(['arbeitsmenge', 'ganzes-modell']),
   /**
    * Wie viele uids die Scheibe umfasst (0 bei 'ganzes-modell') — die ZAHL, nicht die Liste.
    *
@@ -107,10 +107,11 @@ export interface Umfang {
    * `ausserhalb: 0`), und der Ausweis kostete 8.418 bzw. 9.557 der 12.509 bzw. 12.039 Zeichen der
    * Antwort. Die Liste sagte dem Agenten nichts Neues — es sind seine eigenen Schreibzuege.
    */
-  elemente: number;
+  elemente: z.number(),
   /** Wie viele Treffer AUSSERHALB der Scheibe liegen — die Zahl, nicht der Inhalt. */
-  ausserhalb: number;
-}
+  ausserhalb: z.number(),
+});
+export type Umfang = z.infer<typeof UmfangSchema>;
 
 /**
  * Die Scheibe anwenden — oder eben nicht.

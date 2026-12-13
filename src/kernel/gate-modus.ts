@@ -8,10 +8,12 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import type { RuleViolation } from '@sigloch/contracts/harness';
 import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
 
-export type GateModus = 'normal' | 'import';
+export const GateModusSchema = z.enum(['normal', 'import']);
+export type GateModus = z.infer<typeof GateModusSchema>;
 
 /** Die Art jeder error-Regel des Katalogs, einmal gelesen. */
 const ART = new Map(ALL_RULE_DEFS.map((r) => [r.id, r.art] as const));

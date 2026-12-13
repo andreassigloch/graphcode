@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 // CR-GC-488: `tokens` kommt aus contracts, nicht aus dem lokalen ND-Modul — dort stand
 // bis hierher eine zweite, zeichengleiche Kopie (die Naht aus CR-SM-286 fiel, die
 // Bausteine blieben liegen).
+import { z } from 'zod/v4';
 import { tokens } from '@sigloch/contracts/se';
 import { TargetProfileSchema, type TargetProfile } from './target-profile-contract.js';
 
@@ -215,12 +216,13 @@ export interface CoverageElement {
   description?: string;
 }
 
-export interface AnchorCoverage {
-  anchor: string;
-  addressed: boolean;
+export const AnchorCoverageSchema = z.object({
+  anchor: z.string(),
+  addressed: z.boolean(),
   /** Bis zu 3 adressierende Element-ids (sortiert) — "wo", nicht "wie gut". */
-  elements: string[];
-}
+  elements: z.array(z.string()),
+});
+export type AnchorCoverage = z.infer<typeof AnchorCoverageSchema>;
 
 const COVERAGE_TYPES = new Set(['UC', 'REQ', 'FUNC']);
 

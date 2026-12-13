@@ -10,6 +10,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import type { MutateCommand, MutateResult } from '@sigloch/contracts/harness';
 import type { GraphDelta } from '@sigloch/graph-api-core';
 
@@ -17,13 +18,14 @@ import type { GraphDelta } from '@sigloch/graph-api-core';
 export type HookType = 'pre-commit' | 'post-apply' | 'post-reset' | 'nightly';
 
 /** A pre-commit hook may veto the mutation by returning `{ block: true }`. */
-export interface HookResult {
-  hookId: string;
+export const HookResultSchema = z.object({
+  hookId: z.string(),
   /** true → abort the apply (pre-commit only). */
-  block?: boolean;
+  block: z.boolean().optional(),
   /** Human-readable reason, surfaced on block. */
-  message?: string;
-}
+  message: z.string().optional(),
+});
+export type HookResult = z.infer<typeof HookResultSchema>;
 
 /** What an applied batch did to the store (CR-GC-809). Absent where the batch never reached it. */
 export interface AppliedDelta {

@@ -15,6 +15,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
+import { z } from 'zod/v4';
 import {
   readRealRef,
   ModeTableSchema,
@@ -28,16 +29,17 @@ import type { Graph } from '@sigloch/graph-api-core';
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 
 /** Die Reichweite des Lieferanten — das Geschwister von `importCoverage`/`callCoverage`. */
-export interface ModeMachineCoverage {
+export const ModeMachineCoverageSchema = z.object({
   /** Die SCHEMA (uids), deren Automaten MA-01..MA-04 beurteilt haben — dort liefert `graph_get_node` den Automaten. */
-  schemas: string[];
+  schemas: z.array(z.string()),
   /** Tabellen oder Aufzählungen, die gefunden, aber nicht lesbar waren — `datei#symbol: grund`. */
-  unreadable: string[];
+  unreadable: z.array(z.string()),
   /** Tabellen, deren `mode` kein SCHEMA per `realRef` bindet — `datei#mode`. Hinweis, kein Befund. */
-  withoutSchema: string[];
+  withoutSchema: z.array(z.string()),
   /** SCHEMA-Bindungen je Sprache ohne Adapter — diese Verträge sind nicht geprüft. */
-  unknownLang: Record<string, number>;
-}
+  unknownLang: z.record(z.string(), z.number()),
+});
+export type ModeMachineCoverage = z.infer<typeof ModeMachineCoverageSchema>;
 
 export interface ModeMachineExtraction {
   machines: ModeMachineFact[];

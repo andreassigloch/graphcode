@@ -70,7 +70,8 @@ type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 export type FindingSource = 'rules' | 'conformance';
 
 /** Ein Regelbefund mit seiner Herkunft. */
-export type Finding = RuleViolation & { source: FindingSource };
+export const FindingSchema = RuleViolationSchema.extend({ source: z.enum(['rules', 'conformance']) });
+export type Finding = z.infer<typeof FindingSchema>;
 
 /**
  * Präfix der REGEL-Ebene in `skipped` (CR-GC-428) — `rule:BQ-01` neben der
@@ -181,14 +182,15 @@ function nearDuplicateFindings(graph: CGraph): Finding[] {
 }
 
 /** Ein Regelkatalog als Herkunftsangabe: wer, wie viele, für welche Zahlen. */
-export interface RuleCatalogProvenance {
+export const RuleCatalogProvenanceSchema = z.object({
   /** Der Katalog samt Paket — die Antwort auf „woher kommt diese Zahl?". */
-  catalog: string;
+  catalog: z.string(),
   /** Wie viele Regeln er auswertet — gezählt, nie notiert. */
-  ruleCount: number;
+  ruleCount: z.number(),
   /** Die Ergebnisfelder, die aus ihm entstehen. */
-  fields: string[];
-}
+  fields: z.array(z.string()),
+});
+export type RuleCatalogProvenance = z.infer<typeof RuleCatalogProvenanceSchema>;
 
 /**
  * Die Katalog-Herkunft je Zahlenblock (CR-GC-428).
@@ -199,11 +201,11 @@ export interface RuleCatalogProvenance {
  * verschieden — deshalb reist die Herkunft ab jetzt AM ERGEBNIS mit, nicht nur
  * im Beschreibungstext des Werkzeugs.
  */
-export interface RuleCatalogs {
+export const RuleCatalogsSchema = z.object({
   /** Gate-/Diagnosepfad: `SE_DESCRIPTOR.rules` + die RC-Konformanzregeln. */
-  gate: RuleCatalogProvenance;
+  gate: RuleCatalogProvenanceSchema,
   /** Steering-Pfad: `evaluateAllRules` über den vollen contracts-Katalog. */
-  steering: RuleCatalogProvenance;
+  steering: RuleCatalogProvenanceSchema,
   /**
    * Die contracts-Regeln, die der Gate-Katalog nicht kennt — abgeleitet, dieselbe
    * Menge wie `Evaluation.notInGate` (CR-GC-519), aus derselben Funktion.
@@ -212,8 +214,9 @@ export interface RuleCatalogs {
    * Gate kann an ihnen nicht blockieren), werden aber inzwischen ausgewertet und
    * fehlen deshalb in `skipped`.
    */
-  notInGate: string[];
-}
+  notInGate: z.array(z.string()),
+});
+export type RuleCatalogs = z.infer<typeof RuleCatalogsSchema>;
 
 /** Herkunft der Zahlenblöcke, aus dem LIVE geladenen Katalog gezählt. */
 export function ruleCatalogs(harness: Pick<EvaluationHarness, 'getLoadedRuleIds'>): RuleCatalogs {
