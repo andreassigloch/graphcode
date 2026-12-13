@@ -47,12 +47,35 @@ Nach dem Zusammenführen legt der Koordinator SCHEMA, Vertragstests, die FUNC f�
 
 ---
 
+## Ergebnis (2026-12-13, graphVersion 1972)
+
+- Code: `TestReportRowSchema`, `RequirementVerificationSchema`, `VerificationReportSchema`, `GraphTestReportAnswerSchema`, `EvaluationSchema`, `ModeMachineExtractionSchema`, `ModeMachineFindingSchema` und `ModeMachineOfSchema` sind Zod; `GraphTestReportInputSchema` ist exportiert. Der Handler von `graph_test_report` parst seine Antwort. `npx tsc --noEmit` läuft ohne Fehler. Der neue Fall in `tests/testreport.test.ts` war vor dem Bau rot.
+- Modell: fünf FUNC mit je einer REQ, sechs SCHEMA mit erzeugtem Vertragstest.
+
+| Funktion | FUNC | REQ |
+|---|---|---|
+| Werkzeug `graph_test_report` | `FUNC-test-report` | `REQ-test-report-je-req` |
+| `mitGetragenenReq` | `FUNC-arbeitsmenge-erweitern` | `REQ-arbeitsmenge-mit-req` |
+| `evaluateAll` | `FUNC-evaluate-all` | `REQ-volle-auswertung` |
+| `extractModeMachines` | `FUNC-extract-mode-machines` | `REQ-modus-automaten-lesen` |
+| `modeMachineOf` | `FUNC-mode-machine-of` | `REQ-automat-am-schema` |
+
+- Grenzmenge: FUNC 36 von 71, SCHEMA 39 von 44.
+- Folgen: keine neue Warnung zu R-02, R-21, R-30, R-31, RD-06 oder RD-07. Der Steuerwert stieg von 17,00 auf 18,00; die schlechteste Stelle ist jetzt BW-02 an `FUNC-block-grounding` mit 76 Verträgen.
+
+## Im Bau entschieden
+
+- `ImportCoverageSchema` und `CallCoverageSchema` bilden zwei Interfaces aus contracts in `evaluation.ts` nach, weil contracts dafür kein Zod-Schema hat. Sie haben kein SCHEMA im Modell. Ändert contracts die Form, meldet es `tsc`.
+- `writeSnapshotStamp` hat keinen Knoten: Sein Ausgang, der Stempel auf der Platte, ginge an `FUNC-graph-store` und wäre dort ein zehnter Eingang; `tests/constraint-ein-schreibweg.test.ts` wurde rot. `SCHEMA-snapshot-stamp` mit Vertragstest bleibt.
+- `toOntologyGraph` hat keinen Knoten: Der Graph des Stores hat kein eigenes SCHEMA neben `SCHEMA-ontology-graph`, und die Funktion hat über zehn Aufrufer.
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Darf ein Modellzug dem Store einen weiteren Eingang geben? | Nur mit Aufnahme in die Liste des Tests `tests/constraint-ein-schreibweg.test.ts` durch den Autor. Bis dahin bleibt die Funktion ohne Knoten. | Der Constraint „Ein Schreibweg" (CR-GC-851) ist eine Ratsche des Autors. |
 
 ## Im Bau entschieden
 

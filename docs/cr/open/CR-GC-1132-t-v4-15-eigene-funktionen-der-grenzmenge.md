@@ -75,12 +75,7 @@ Neun der 15 Funktionen stehen im Modell, jede mit eigener REQ, verifizierendem T
 | `intentCoverage` | `FUNC-intent-abdeckung` | `REQ-anker-abdeckung` |
 | `exportGraphJson` | `FUNC-graph-json-serialisieren` | `REQ-graph-als-json`; `REQ-deterministic-serialization` bleibt nicht-funktional an `MOD-projections` |
 
-Offen bleiben sechs:
-
-- `mitGetragenenReq`: Der Aufrufer, das Werkzeug `graph_test_report`, hat keine FUNC und keinen Vertrag für seine Antwort. Braucht Code.
-- `evaluateAll`, `extractModeMachines`, `modeMachineOf`: Das Ergebnis hat kein Zod-Schema. Braucht Code.
-- `writeSnapshotStamp`: `SnapshotStampSchema` ist an kein SCHEMA gebunden; eine eigene REQ fehlt.
-- `toOntologyGraph`: Für den Graphen des Stores gibt es kein eigenes SCHEMA neben `SCHEMA-ontology-graph`.
+Die übrigen sechs führt CR-GC-1134: vier davon stehen dort im Modell, `writeSnapshotStamp` und `toOntologyGraph` bleiben mit Grund ohne Knoten.
 
 Folgen im Modell: keine neue Warnung zu R-02, R-21, R-30, R-31, RD-06 oder RD-07. Der Steuerwert stieg von 16,50 auf 17,00, weil drei Modulgrenzen je einen Vertrag mehr tragen; MT-02 an `MOD-kernel-measure` ist jetzt Warnung (6 Gruppen ohne gemeinsamen Vertrag).
 
