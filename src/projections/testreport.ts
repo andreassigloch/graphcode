@@ -36,9 +36,9 @@ import {
   type KopfZugang,
   type TestResultWithdrawal,
   fasseZusammen,
-  type VerificationReport,
+  VerificationReportSchema,
 } from './verification-report.js';
-import { mitGetragenenReq, schneide, type Umfang } from '../kernel/measure/working-set.js';
+import { mitGetragenenReq, schneide, UmfangSchema } from '../kernel/measure/working-set.js';
 import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
 
 /** Geänderte Knoten, wie bei graph_tests. */
@@ -93,7 +93,15 @@ export const GraphTestIngestAnswerSchema = z.object({
 });
 export type GraphTestIngestAnswer = z.infer<typeof GraphTestIngestAnswerSchema>;
 
-const GraphTestReportInputSchema = z.looseObject({});
+export const GraphTestReportInputSchema = z.looseObject({});
+
+/** Die Antwort von graph_test_report (CR-GC-1134): der Prüfbericht über die gelieferten Zeilen, die Modellversion, der Umfang. */
+export const GraphTestReportAnswerSchema = z.object({
+  ...VerificationReportSchema.shape,
+  graphVersion: z.number().int().nonnegative(),
+  umfang: UmfangSchema,
+});
+export type GraphTestReportAnswer = z.infer<typeof GraphTestReportAnswerSchema>;
 
 export function bindTestReportTools(ctx: ToolPort) {
   const { harness, graphVersion, recordAudit, serializeToolWrite, arbeitsmenge } = ctx;
@@ -237,10 +245,7 @@ export function bindTestReportTools(ctx: ToolPort) {
     },
   };
 
-  const graph_test_report: MCPTool<
-    typeof GraphTestReportInputSchema,
-    VerificationReport & { graphVersion: number; umfang: Umfang }
-  > = {
+  const graph_test_report: MCPTool<typeof GraphTestReportInputSchema, GraphTestReportAnswer> = {
     name: 'graph_test_report',
     description:
       'Verification report per REQ (CR-GC-327): which TESTs verify it, their testRef, and their ' +
@@ -264,7 +269,7 @@ export function bindTestReportTools(ctx: ToolPort) {
       const { genommen, umfang } = schneide(voll.requirements, menge, (r) => r.reqUid);
       // Die Kopfzahlen gelten ueber GENAU die gelieferten Zeilen — sonst stuenden zwei Wahrheiten
       // in einer Antwort.
-      return { requirements: genommen, summary: fasseZusammen(genommen), umfang, graphVersion: graphVersion() };
+      return GraphTestReportAnswerSchema.parse({ requirements: genommen, summary: fasseZusammen(genommen), umfang, graphVersion: graphVersion() });
     },
   };
 

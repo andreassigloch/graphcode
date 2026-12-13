@@ -263,46 +263,49 @@ export function parseVitestJson(raw: string): RunnerFileResult[] {
   return out;
 }
 
-/** Eine TEST-Zeile im Prüfreport. */
-export interface TestReportRow {
-  testUid: string;
-  testName: string;
+/**
+ * Eine TEST-Zeile im Prüfreport.
+ *
+ * `result`: `not-run`, solange kein Lauf ein Ergebnis geschrieben hat — nie ein Default auf grün.
+ * CR-GC-338/CR-SM-231b: das Ergebnis haengt PRO EINTRAG. Die Abnahme gilt als bestanden,
+ * wenn JEDER Eintrag `passed` ist — "irgendeiner gruen" liesse einen gruenen Unit-Lauf
+ * einen roten Visual-Lauf verdecken. Ein Eintrag ohne Ergebnis ist nicht bestanden.
+ */
+export const TestReportRowSchema = z.object({
+  testUid: z.string(),
+  testName: z.string(),
   /** Die gebundenen Dateien — leer bei konzeptionellem TEST. */
-  testRefs: string[];
-  /**
-   * `not-run`, solange kein Lauf ein Ergebnis geschrieben hat — nie ein Default auf grün.
-   *
-   * CR-GC-338/CR-SM-231b: das Ergebnis haengt PRO EINTRAG. Die Abnahme gilt als bestanden,
-   * wenn JEDER Eintrag `passed` ist — "irgendeiner gruen" liesse einen gruenen Unit-Lauf
-   * einen roten Visual-Lauf verdecken. Ein Eintrag ohne Ergebnis ist nicht bestanden.
-   */
-  result: TestResultValue | 'not-run';
-}
+  testRefs: z.array(z.string()),
+  result: z.union([TestResult, z.literal('not-run')]),
+});
+export type TestReportRow = z.infer<typeof TestReportRowSchema>;
 
 /** Eine REQ-Zeile im Prüfreport: Kante vorhanden ist nicht dasselbe wie bestanden. */
-export interface RequirementVerification {
-  reqUid: string;
-  reqName: string;
+export const RequirementVerificationSchema = z.object({
+  reqUid: z.string(),
+  reqName: z.string(),
   /** Es existiert mindestens eine verify-Kante. Sagt NICHTS über einen Lauf aus. */
-  hasVerifyTrace: boolean;
+  hasVerifyTrace: z.boolean(),
   /** Jeder verifizierende TEST bestand — nur dann ist Verifikation belegt. */
-  passed: boolean;
-  tests: TestReportRow[];
-}
+  passed: z.boolean(),
+  tests: z.array(TestReportRowSchema),
+});
+export type RequirementVerification = z.infer<typeof RequirementVerificationSchema>;
 
-export interface VerificationReport {
-  requirements: RequirementVerification[];
-  summary: {
-    requirements: number;
+export const VerificationReportSchema = z.object({
+  requirements: z.array(RequirementVerificationSchema),
+  summary: z.object({
+    requirements: z.number(),
     /** REQ mit verify-Kante — der Wert, den die VCRM bisher als „verified" zeigte. */
-    withVerifyTrace: number;
+    withVerifyTrace: z.number(),
     /** REQ, deren TESTs alle bestanden haben — der Wert, der Verifikation BELEGT. */
-    passed: number;
+    passed: z.number(),
     /** REQ mit Kante, aber ohne einen einzigen Lauf. Die Lücke, um die es geht. */
-    neverRun: number;
-    failed: number;
-  };
-}
+    neverRun: z.number(),
+    failed: z.number(),
+  }),
+});
+export type VerificationReport = z.infer<typeof VerificationReportSchema>;
 
 /**
  * Das Ergebnis einer Abnahme ueber ALLE ihre Eintraege — oder `not-run`.

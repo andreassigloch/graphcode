@@ -24,6 +24,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
 import { parseVitestJson, verificationReport } from '../src/projections/verification-report.js';
+import { GraphTestReportAnswerSchema } from '../src/projections/testreport.js';
 import { renderTestMatrix } from '../src/projections/incose.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
@@ -168,6 +169,14 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
 
     expect(res.unresolved.map((u) => u.file)).toEqual(['tests/orphan.test.ts']);
     expect(res.unresolved[0].reason).toMatch(/testRefs/);
+  });
+
+  it('die Antwort von graph_test_report besteht GraphTestReportAnswerSchema (CR-GC-1134)', async () => {
+    const voll = await tools.graph_test_report.handler({});
+    expect(GraphTestReportAnswerSchema.parse(voll)).toEqual(voll);
+    await tools.graph_test_ingest.handler({ ingest: { art: 'report', report: VITEST_JSON }, consumerId: 'runner' });
+    const nachZug = await tools.graph_test_report.handler({});
+    expect(GraphTestReportAnswerSchema.parse(nachZug)).toEqual(nachZug);
   });
 
   it('laesst einen TEST ohne Lauf als `not-run` stehen — nicht als bestanden, nicht weg', async () => {

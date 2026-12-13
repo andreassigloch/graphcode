@@ -60,8 +60,7 @@ import {
   evaluateNDRules,
 } from '@sigloch/contracts/se';
 import { conformanceEvaluation, toOntologyGraph, type ConformanceHarness } from './conformance.js';
-import type { CallCoverage, ImportCoverage } from '@sigloch/contracts/se';
-import type { ModeMachineCoverage } from './mode-machines.js';
+import { ModeMachineCoverageSchema } from './mode-machines.js';
 import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from './measure/readiness.js';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
@@ -91,47 +90,43 @@ export interface EvaluationHarness extends ConformanceHarness {
   getLoadedRuleIds(): string[];
 }
 
-export interface Evaluation {
+/** Die Reichweite des Import-Graphen (CR-GC-429 §2): Endpunkte, davon zugeordnete, und die Namen der übrigen. */
+export const ImportCoverageSchema = z.object({
+  endpoints: z.number(),
+  assigned: z.number(),
+  unassigned: z.array(z.string()),
+});
+
+/** Die Reichweite von RC-12 (CR-GC-846): die Fluss-Paare je Grund. */
+export const CallCoverageSchema = z.object({
+  checked: z.number(),
+  unbound: z.number(),
+  outOfScope: z.number(),
+  async: z.number(),
+  syncUnknown: z.number(),
+  anchored: z.number(),
+});
+
+/**
+ * Das Ergebnis von `evaluateAll` (CR-GC-1134). `skipped`, `notInGate` und die drei Reichweiten:
+ *   - `skipped`: alles, was NICHT in `findings` einfließen konnte — eine nicht befragbare QUELLE und jede
+ *     nicht geladene REGEL (`rule:BQ-01`). Leer heißt „vollständig ausgewertet" (CR-GC-398/428).
+ *   - `notInGate`: die contracts-Regeln, die das GATE nicht kennt (CR-GC-442/519); `skipped` ist eine Teilmenge.
+ *   - `importCoverage`: ausgewertet, und ein Teil fällt trotzdem durch (CR-GC-429 §2). `null` genau dann,
+ *     wenn die Quelle `conformance` ausgelassen wurde — nie eine stille 0.
+ *   - `callCoverage`: die Reichweite von RC-12 (CR-GC-846); `null` genau dann, wenn `importCoverage` `null` ist.
+ *   - `modeCoverage`: die Reichweite von MA-01..MA-04 (CR-GC-1090); `null` genau dann, wenn `importCoverage` `null` ist.
+ */
+export const EvaluationSchema = z.object({
   /** Die EINE Ergebnisliste. Jede Fläche filtert daraus, keine erhebt selbst. */
-  findings: Finding[];
-  /**
-   * Alles, was NICHT in `findings` einfließen konnte — auf BEIDEN Ebenen:
-   * eine nicht befragbare QUELLE (`conformance`) und jede nicht geladene REGEL
-   * (`rule:BQ-01`). Leer heißt „vollständig ausgewertet", und nur mit dieser
-   * Zusicherung ist eine Compliance-Zahl interpretierbar: man sieht ihr sonst
-   * weder an, welche Fläche gefragt wurde, noch mit welchem Katalog.
-   */
-  skipped: string[];
-  /**
-   * Die contracts-Regeln, die das GATE nicht kennt (CR-GC-442/519) — die ZWEITE
-   * Lage neben `skipped`, abgeleitet aus `unevaluatedRuleIds`. Eine Regel kann hier
-   * stehen und trotzdem ausgewertet sein (ND lokal, RC bei gelaufener Konformanz):
-   * sie feuert dann in `findings`, blockiert aber keine Mutation. `skipped` ist
-   * stets eine Teilmenge hiervon — nie umgekehrt.
-   */
-  notInGate: string[];
-  /**
-   * Abdeckung des Import-Graphen (CR-GC-429 §2 / CR-SM-268 Teil 2) — das
-   * GESCHWISTER von `skipped`, nie damit zusammengelegt: `skipped` heißt „diese
-   * Quelle wurde GAR NICHT ausgewertet", die Abdeckung heißt „ausgewertet, und
-   * ein Teil fällt trotzdem durch" (`unassigned` benennt die Dateien, die weder
-   * über eine realRef-gebundene FUNC noch über ein `MOD.path`-Präfix einer MOD
-   * zuzuordnen waren — RC-05 war für sie blind). `null` genau dann, wenn die
-   * Quelle `conformance` in `skipped` steht — nie eine stille 0.
-   */
-  importCoverage: ImportCoverage | null;
-  /**
-   * Die Reichweite von RC-12 (CR-GC-846): die Fluss-Paare je Grund — beurteilt, ohne Bindung, außerhalb
-   * `callScope`, asynchron, ohne `sync`. „RC-12: 0 Befunde" heißt nur zusammen mit `checked` etwas.
-   * `null` genau dann, wenn auch `importCoverage` `null` ist.
-   */
-  callCoverage: CallCoverage | null;
-  /**
-   * Die Reichweite von MA-01..MA-04 (CR-GC-1090): beurteilte Automaten, unlesbare Tabellen, Tabellen ohne
-   * SCHEMA, Verträge in Sprachen ohne Adapter. `null` genau dann, wenn auch `importCoverage` `null` ist.
-   */
-  modeCoverage: ModeMachineCoverage | null;
-}
+  findings: z.array(FindingSchema),
+  skipped: z.array(z.string()),
+  notInGate: z.array(z.string()),
+  importCoverage: ImportCoverageSchema.nullable(),
+  callCoverage: CallCoverageSchema.nullable(),
+  modeCoverage: z.nullable(ModeMachineCoverageSchema),
+});
+export type Evaluation = z.infer<typeof EvaluationSchema>;
 
 /**
  * Die contracts-Regeln, die der übergebene Katalog NICHT enthält — sortiert.
@@ -256,9 +251,9 @@ export function evaluateAll(harness: EvaluationHarness): Evaluation {
   // Die Konformanz laeuft VOR der Auslassungs-Rechnung, weil ihr Gelingen mitentscheidet,
   // welche Regeln als ausgelassen gelten (CR-GC-489).
   const repoRoot = harness.getRepoRoot();
-  let importCoverage: ImportCoverage | null = null;
-  let callCoverage: CallCoverage | null = null;
-  let modeCoverage: ModeMachineCoverage | null = null;
+  let importCoverage: Evaluation['importCoverage'] = null;
+  let callCoverage: Evaluation['callCoverage'] = null;
+  let modeCoverage: Evaluation['modeCoverage'] = null;
   let conformanceRan = false;
   if (repoRoot && existsSync(repoRoot)) {
     try {

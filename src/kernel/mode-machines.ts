@@ -19,6 +19,7 @@ import { z } from 'zod/v4';
 import {
   readRealRef,
   ModeTableSchema,
+  ModeMachineFactSchema,
   CODE_CONFORMANCE_RULES,
   type OntologyGraph,
   type ModeMachineFact,
@@ -41,10 +42,11 @@ export const ModeMachineCoverageSchema = z.object({
 });
 export type ModeMachineCoverage = z.infer<typeof ModeMachineCoverageSchema>;
 
-export interface ModeMachineExtraction {
-  machines: ModeMachineFact[];
-  coverage: ModeMachineCoverage;
-}
+export const ModeMachineExtractionSchema = z.object({
+  machines: z.array(ModeMachineFactSchema),
+  coverage: ModeMachineCoverageSchema,
+});
+export type ModeMachineExtraction = z.infer<typeof ModeMachineExtractionSchema>;
 
 /** Was ein Sprach-Adapter aus EINER Datei liest. */
 interface FileModes {
@@ -274,18 +276,21 @@ export function extractModeMachines(graph: CGraph, repoRoot: string, files: Iter
 }
 
 /** Ein Befund der Regeln MA-01..MA-04 an genau einem Automaten. */
-export interface ModeMachineFinding {
-  ruleId: string;
-  severity: string;
-  message: string;
-  fixHint?: string;
-}
+export const ModeMachineFindingSchema = z.object({
+  ruleId: z.string(),
+  severity: z.string(),
+  message: z.string(),
+  fixHint: z.string().optional(),
+});
+export type ModeMachineFinding = z.infer<typeof ModeMachineFindingSchema>;
+
 /** Was `graph_get_node` an einem SCHEMA mit Modus-Automat mitliefert (CR-GC-1091). */
-export interface ModeMachineOfSchema {
-  modes: string[];
-  table: ModeTable;
-  findings: ModeMachineFinding[];
-}
+export const ModeMachineOfSchema = z.object({
+  modes: z.array(z.string()),
+  table: ModeTableSchema,
+  findings: z.array(ModeMachineFindingSchema),
+});
+export type ModeMachineOf = z.infer<typeof ModeMachineOfSchema>;
 
 const MA_RULES = CODE_CONFORMANCE_RULES.filter((r) => r.id.startsWith('MA-'));
 
@@ -295,7 +300,7 @@ const MA_RULES = CODE_CONFORMANCE_RULES.filter((r) => r.id.startsWith('MA-'));
  * `onto` ist derselbe Graph in der Form der Regeln: an ihm entscheidet der Katalog, ob die Regeln fällig sind
  * (`whenDue`, CR-SM-395) — genau wie in der vollen Auswertung.
  */
-export function modeMachineOf(graph: CGraph, onto: OntologyGraph, repoRoot: string, uid: string): ModeMachineOfSchema | undefined {
+export function modeMachineOf(graph: CGraph, onto: OntologyGraph, repoRoot: string, uid: string): ModeMachineOf | undefined {
   const node = graph.nodes.find((n) => n.uid === uid && n.type === 'SCHEMA');
   if (!node) return undefined;
   const { machines } = extractModeMachines({ nodes: [node], edges: [] }, repoRoot, []);
