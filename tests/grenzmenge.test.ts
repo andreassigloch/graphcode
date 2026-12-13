@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, basename, join } from 'node:path';
 import { messeGrenzmenge } from '../scripts/grenzmenge.mjs';
 
-type Bindung = { id: string; type: 'FUNC' | 'SCHEMA'; file: string; symbol: string };
+type Bindung = { id: string; type: 'FUNC' | 'SCHEMA' | 'FLOW'; file: string; symbol: string };
 const aufraeumen: string[] = [];
 afterEach(() => { while (aufraeumen.length) rmSync(aufraeumen.pop()!, { recursive: true, force: true }); });
 
@@ -151,5 +151,60 @@ describe('Punkt 5: die Art kommt aus der Deklaration, nicht aus dem ersten Buchs
     expect(zeile(gm, 'SCHEMA').pflicht).toBe(0);
     expect(zeile(gm, 'FUNC').pflicht).toBe(0);
     expect(gm.nichtZugeordnet).toEqual(['src/a/r.ts#Fremd']);
+  });
+});
+
+describe('CR-GC-1130: eine Huelle um eine gebundene FUNC ist gedeckt', () => {
+  const importiert = (name: string, datei: string) =>
+    `import { ${name} } from '../a/${datei}.js';\nexport const t = [${name}];\n`;
+
+  it('Registrierfunktion: das Werkzeug im Rumpf ist gebunden, die Funktion gedeckt', () => {
+    const gm = messeGrenzmenge(repo({
+      'src/a/reg.ts': "export function bindX() {\n  const graph_x = { name: 'graph_x' };\n  return { graph_x };\n}\n",
+      'src/b/n.ts': importiert('bindX', 'reg'),
+    }, [{ id: 'FUNC-x', type: 'FUNC', file: 'src/a/reg.ts', symbol: 'graph_x' }]));
+    expect(zeile(gm, 'FUNC').pflicht).toBe(1);
+    expect(zeile(gm, 'FUNC').da).toBe(1);
+    expect(zeile(gm, 'FUNC').fehlt).toEqual([]);
+    expect(gm.huellen).toEqual([{ key: 'src/a/reg.ts#bindX', func: ['FUNC-x'] }]);
+  });
+
+  it('Klasse: eine gebundene Methode deckt die Klasse', () => {
+    const gm = messeGrenzmenge(repo({
+      'src/a/h.ts': 'export class Harness {\n  async impact(id: string): Promise<number> {\n    return 1;\n  }\n}\n',
+      'src/b/n.ts': importiert('Harness', 'h'),
+    }, [{ id: 'FUNC-impact', type: 'FUNC', file: 'src/a/h.ts', symbol: 'impact' }]));
+    expect(zeile(gm, 'FUNC').da).toBe(1);
+    expect(gm.huellen).toEqual([{ key: 'src/a/h.ts#Harness', func: ['FUNC-impact'] }]);
+  });
+
+  it('Klasse ohne gebundene Methode fehlt', () => {
+    const gm = messeGrenzmenge(repo({
+      'src/a/h.ts': 'export class Harness {\n  async impact(id: string): Promise<number> {\n    return 1;\n  }\n}\n',
+      'src/b/n.ts': importiert('Harness', 'h'),
+    }, [{ id: 'FUNC-anders', type: 'FUNC', file: 'src/a/h.ts', symbol: 'andere' }]));
+    expect(zeile(gm, 'FUNC').da).toBe(0);
+    expect(zeile(gm, 'FUNC').fehlt).toEqual(['src/a/h.ts#Harness']);
+    expect(gm.huellen).toEqual([]);
+  });
+
+  it('ein Symbol der obersten Ebene deckt keine andere Deklaration', () => {
+    const gm = messeGrenzmenge(repo({
+      'src/a/h.ts': 'export function impact() { return 2; }\nexport class Harness {\n  impact() {\n    return 1;\n  }\n}\n',
+      'src/b/n.ts': "import { Harness } from '../a/h.js';\nexport const t = [Harness];\n",
+    }, [{ id: 'FUNC-impact', type: 'FUNC', file: 'src/a/h.ts', symbol: 'impact' }]));
+    expect(zeile(gm, 'FUNC').da).toBe(0);
+    expect(zeile(gm, 'FUNC').fehlt).toEqual(['src/a/h.ts#Harness']);
+    expect(gm.huellen).toEqual([]);
+  });
+
+  it('ein FLOW mit realRef deckt nicht', () => {
+    const gm = messeGrenzmenge(repo({
+      'src/a/h.ts': 'export class Harness {\n  async impact(id: string): Promise<number> {\n    return 1;\n  }\n}\n',
+      'src/b/n.ts': importiert('Harness', 'h'),
+    }, [{ id: 'FLOW-impact', type: 'FLOW', file: 'src/a/h.ts', symbol: 'impact' }]));
+    expect(zeile(gm, 'FUNC').da).toBe(0);
+    expect(zeile(gm, 'FUNC').fehlt).toEqual(['src/a/h.ts#Harness']);
+    expect(gm.huellen).toEqual([]);
   });
 });

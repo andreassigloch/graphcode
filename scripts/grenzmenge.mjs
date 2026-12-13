@@ -15,7 +15,8 @@
 // Zod-Schema, Typ, fester Wert), nicht sein Name (`grenzmenge-deklaration.mjs`). Feste Werte zaehlen
 // nicht zur Pflichtmenge, Klassen sind FUNC, ein per z.infer/z.input/z.output abgeleiteter Typ ist das
 // Symbol seines Schemas, und ein Interface, das ein gebundener Vertrag per `extends` erweitert, gilt
-// als gedeckt.
+// als gedeckt. CR-GC-1130: eine Funktion oder Klasse, in deren Rumpf eine FUNC als Methode oder
+// Objekt-Schluessel gebunden ist, gilt ebenfalls als gedeckt (`huellen`).
 //
 // Aufruf aus dem graphcode-Repo: node scripts/grenzmenge.mjs
 // Read-only: liest den committeten Snapshot und die Quellen, schreibt nichts.
@@ -237,12 +238,28 @@ for (const k of pflicht.SCHEMA.sort()) {
 }
 const sichtGedeckt = new Set(sichten.map((s) => s.key));
 
-const zeile = (typ, menge, modell, gedeckt = new Set()) => {
+// CR-GC-1130: eine Funktion oder Klasse ist gedeckt, wenn eine FUNC auf dieselbe Datei an ein Symbol gebunden ist,
+// das ihr Rumpf als Methode oder Objekt-Schluessel deklariert. Ein Symbol der obersten Ebene deckt nichts; nur FUNC deckt.
+const huellen = [];
+for (const k of pflicht.FUNC.sort()) {
+  if (funcGebunden.has(k)) continue;
+  const i = k.indexOf('#');
+  const datei = k.slice(0, i);
+  const glieder = info(datei)?.decls.get(k.slice(i + 1))?.glieder;
+  if (!glieder?.size) continue;
+  const func = graph.elements
+    .filter((e) => e.type === 'FUNC' && e.realRef?.file === datei && glieder.has(e.realRef.symbol) && !info(datei).decls.has(e.realRef.symbol))
+    .map((e) => e.id);
+  if (func.length > 0) huellen.push({ key: k, func });
+}
+const huelleGedeckt = new Set(huellen.map((h) => h.key));
+
+const zeile =(typ, menge, modell, gedeckt = new Set()) => {
   const da = menge.filter((k) => modell.has(k) || gedeckt.has(k));
   const fehlt = menge.filter((k) => !modell.has(k) && !gedeckt.has(k));
   return { typ, pflicht: menge.length, da: da.length, fehlt, extra: [...modell.keys()].filter((k) => !grenze.has(k)) };
 };
-const r = [zeile('FUNC', pflicht.FUNC, funcGebunden), zeile('SCHEMA', pflicht.SCHEMA, schemaGebunden, sichtGedeckt)];
+const r = [zeile('FUNC', pflicht.FUNC, funcGebunden, huelleGedeckt), zeile('SCHEMA', pflicht.SCHEMA, schemaGebunden, sichtGedeckt)];
   // REICHWEITE der Aussage, nicht nur ihr Ergebnis (CR-GC-548). Ohne `MOD.path` loesen kaum
   // Dateien zu einem MOD auf, fast nichts gilt als grenzueberschreitend — und die Deckung
   // meldet ein schmeichelhaftes 100 % auf einem winzigen Nenner. graph-view-edit: 2 von 2.
@@ -250,7 +267,7 @@ const r = [zeile('FUNC', pflicht.FUNC, funcGebunden), zeile('SCHEMA', pflicht.SC
   const mitMod = dateien.filter((f) => modOf(f) !== undefined).length;
   const arten = new Map([...grenze.keys()].map((k) => [k, artVonKey(k)]));
   return { MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, fmt,
-    feste: [...feste].sort(), nichtZugeordnet: [...nichtZugeordnet].sort(), sichten, arten,
+    feste: [...feste].sort(), nichtZugeordnet: [...nichtZugeordnet].sort(), sichten, huellen, arten,
     aufloesung: dateien.length === 0 ? 0 : mitMod / dateien.length,
     mitMod,
     leer: !existsSync(snapshotPfad) || dateien.length === 0 };
@@ -259,7 +276,7 @@ const r = [zeile('FUNC', pflicht.FUNC, funcGebunden), zeile('SCHEMA', pflicht.SC
 const fmt = (n, d) => (d === 0 ? '—' : `${((100 * n) / d).toFixed(1)} %`);
 
 /** Der Bericht — nur beim direkten Aufruf. */
-function bericht({ MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, aufloesung, mitMod, feste, nichtZugeordnet, sichten, arten }) {
+function bericht({ MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, aufloesung, mitMod, feste, nichtZugeordnet, sichten, huellen, arten }) {
 console.log(`# Grenzmenge — ${MEMBER} (graphVersion ${graph.graphVersion})\n`);
 console.log(`Datei→MOD: ${direkt.size} Dateien direkt gebunden, ${pfade.length} MOD mit \`path\`.`);
 console.log(`${dateien.length} Quelldateien unter \`src/\`, ${innen} modul-INTERNE Import-Bindungen ` +
@@ -279,6 +296,10 @@ for (const k of feste) console.log(`- \`${k}\``);
 if (sichten.length > 0) {
   console.log(`\nGedeckte Sichten (Interface erweitert einen gebundenen Vertrag): **${sichten.length}**`);
   for (const s of sichten) console.log(`- \`${s.key}\` — gedeckt durch \`${s.vertrag}\``);
+}
+if (huellen.length > 0) {
+  console.log(`\nGedeckte Hüllen (Funktion oder Klasse, in deren Rumpf eine FUNC gebunden ist): **${huellen.length}**`);
+  for (const h of huellen) console.log(`- \`${h.key}\` — gedeckt durch ${h.func.map((f) => `\`${f}\``).join(', ')}`);
 }
 if (nichtZugeordnet.length > 0) {
   console.log(`\nNicht zugeordnet (Deklaration liegt nicht im Repo, z. B. Re-Export aus einem Paket): **${nichtZugeordnet.length}**`);
