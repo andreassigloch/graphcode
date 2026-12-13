@@ -6426,6 +6426,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-automaten-anfrage-konformanz",
+      "type": "FLOW",
+      "name": "Automaten-Anfrage aus der Konformanzpruefung",
+      "description": "Graph, Repo-Wurzel und Dateien, die die Konformanzpruefung an extractModeMachines gibt. Beleg: src/kernel/conformance.ts, collectFacts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-automaten-gelesen",
       "type": "FLOW",
       "name": "Gelesene Automaten",
@@ -6437,7 +6444,12 @@
       "type": "FLOW",
       "name": "Batch-Anfrage",
       "description": "Ein Vorschlag aus der Antwort von graph_suggest, den withConsultationTracking an batchFor gibt. Beleg: src/surface/mcp-tools.ts. (CR-GC-1132)",
-      "sync": "sync"
+      "sync": "sync",
+      "realRef": {
+        "file": "src/surface/mcp-tools.ts",
+        "symbol": "withConsultationTracking",
+        "lang": "ts"
+      }
     },
     {
       "id": "FLOW-batch-anfrage-suggest",
@@ -6451,7 +6463,12 @@
       "type": "FLOW",
       "name": "Kommandos des Vorschlags",
       "description": "Die MutateCommands eines Vorschlags, die batchFor an withConsultationTracking zurueckgibt. Beleg: src/surface/mcp-tools.ts. (CR-GC-1132)",
-      "sync": "sync"
+      "sync": "sync",
+      "realRef": {
+        "file": "src/surface/mcp-tools.ts",
+        "symbol": "withConsultationTracking",
+        "lang": "ts"
+      }
     },
     {
       "id": "FLOW-bind-request",
@@ -7919,6 +7936,20 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-ontologie-anfrage-konformanz",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus der Konformanzpruefung",
+      "description": "Der Graph des Stores, den die Konformanzpruefung an toOntologyGraph gibt. Beleg: src/kernel/conformance.ts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-ontologie-anfrage-markdown",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus dem Markdown-Export",
+      "description": "Der Graph des Stores, den der Markdown-Export an toOntologyGraph gibt. Beleg: src/projections/graphcode.ts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-ontologie-anfrage-metrics",
       "type": "FLOW",
       "name": "Ontologie-Anfrage aus graph_metrics",
@@ -7940,10 +7971,38 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-ontologie-anfrage-snapshot",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus dem Steuerungs-Snapshot",
+      "description": "Der Graph des Stores, den takeSteeringSnapshot an toOntologyGraph gibt. Beleg: src/kernel/measure/steering-snapshot.ts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-ontologie-anfrage-suggest",
       "type": "FLOW",
       "name": "Ontologie-Anfrage aus graph_suggest",
       "description": "Der Graph des Stores, den graph_suggest an toOntologyGraph gibt. Beleg: src/loop/suggest.ts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-ontologie-anfrage-typbindung",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus dem Verb typbindung",
+      "description": "Der Graph des Snapshots, den das Verb typbindung an toOntologyGraph gibt. Beleg: src/surface/typbindung-verb.ts. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-ontologie-anfrage-verlauf",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus dem Verlauf",
+      "description": "Der Graph je Stand, den der Verlauf an toOntologyGraph gibt. Beleg: src/projections/verlauf.ts, messeStand. (CR-GC-1134)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-ontologie-anfrage-zug-bericht",
+      "type": "FLOW",
+      "name": "Ontologie-Anfrage aus dem Zugbericht",
+      "description": "Der Graph davor und danach, den zugBericht an toOntologyGraph gibt. Beleg: src/kernel/measure/zug-bericht.ts. (CR-GC-1134)",
       "sync": "sync"
     },
     {
@@ -34720,6 +34779,11 @@
       "type": "compose"
     },
     {
+      "source": "FCHAIN-doc-export",
+      "target": "FUNC-to-ontology-graph",
+      "type": "compose"
+    },
+    {
       "source": "FCHAIN-docked-session",
       "target": "FUNC-agent-loop",
       "type": "compose"
@@ -35839,6 +35903,11 @@
     },
     {
       "source": "FCHAIN-skill-report",
+      "target": "FUNC-extract-mode-machines",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-skill-report",
       "target": "FUNC-function-criticality",
       "type": "compose"
     },
@@ -36136,6 +36205,11 @@
       "target": "FUNC-target-profile-load",
       "type": "compose",
       "weight": 1
+    },
+    {
+      "source": "FCHAIN-steering-loop",
+      "target": "FUNC-to-ontology-graph",
+      "type": "compose"
     },
     {
       "source": "FCHAIN-steering-loop",
@@ -36901,6 +36975,21 @@
       "source": "FLOW-automaten-anfrage-automat",
       "target": "SCHEMA-extract-mode-machines-anfrage",
       "type": "relation"
+    },
+    {
+      "source": "FLOW-automaten-anfrage-konformanz",
+      "target": "FUNC-extract-mode-machines",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-automaten-anfrage-konformanz",
+      "target": "SCHEMA-extract-mode-machines-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-automaten-gelesen",
+      "target": "FUNC-check-code-conformance",
+      "type": "io"
     },
     {
       "source": "FLOW-automaten-gelesen",
@@ -39169,6 +39258,26 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-ontologie-anfrage-konformanz",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-konformanz",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-markdown",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-markdown",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-ontologie-anfrage-metrics",
       "target": "FUNC-to-ontology-graph",
       "type": "io"
@@ -39199,18 +39308,68 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-ontologie-anfrage-snapshot",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-snapshot",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-ontologie-anfrage-suggest",
       "target": "FUNC-to-ontology-graph",
       "type": "io"
     },
     {
       "source": "FLOW-ontologie-anfrage-suggest",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-typbindung",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-typbindung",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-verlauf",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-verlauf",
+      "target": "SCHEMA-store-graph",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-zug-bericht",
+      "target": "FUNC-to-ontology-graph",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-anfrage-zug-bericht",
       "target": "SCHEMA-store-graph",
       "type": "relation"
     },
     {
       "source": "FLOW-ontologie-graph",
+      "target": "FUNC-check-code-conformance",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
       "target": "FUNC-evaluate-all",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
+      "target": "FUNC-export-markdown",
       "type": "io"
     },
     {
@@ -39231,6 +39390,26 @@
     {
       "source": "FLOW-ontologie-graph",
       "target": "FUNC-rules-tool",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
+      "target": "FUNC-stand-verlauf",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
+      "target": "FUNC-take-steering-snapshot",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
+      "target": "FUNC-typbindung-verb",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-ontologie-graph",
+      "target": "FUNC-zug-bericht",
       "type": "io"
     },
     {
@@ -41979,7 +42158,17 @@
     },
     {
       "source": "FUNC-check-code-conformance",
+      "target": "FLOW-automaten-anfrage-konformanz",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-check-code-conformance",
       "target": "FLOW-conformance-findings",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-check-code-conformance",
+      "target": "FLOW-ontologie-anfrage-konformanz",
       "type": "io"
     },
     {
@@ -42529,6 +42718,11 @@
     {
       "source": "FUNC-export-markdown",
       "target": "FLOW-markdown-text",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-export-markdown",
+      "target": "FLOW-ontologie-anfrage-markdown",
       "type": "io"
     },
     {
@@ -44922,6 +45116,11 @@
     },
     {
       "source": "FUNC-stand-verlauf",
+      "target": "FLOW-ontologie-anfrage-verlauf",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-stand-verlauf",
       "target": "FLOW-verlauf-bereitschaft",
       "type": "io"
     },
@@ -44978,6 +45177,11 @@
     {
       "source": "FUNC-take-steering-snapshot",
       "target": "FLOW-fokusmenge-anfrage-snapshot",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-take-steering-snapshot",
+      "target": "FLOW-ontologie-anfrage-snapshot",
       "type": "io"
     },
     {
@@ -45207,6 +45411,11 @@
     },
     {
       "source": "FUNC-typbindung-verb",
+      "target": "FLOW-ontologie-anfrage-typbindung",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-typbindung-verb",
       "target": "FLOW-typbindung-bericht",
       "type": "io"
     },
@@ -45389,6 +45598,11 @@
       "source": "FUNC-zug-bericht",
       "target": "MOD-kernel-measure",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-zug-bericht",
+      "target": "FLOW-ontologie-anfrage-zug-bericht",
+      "type": "io"
     },
     {
       "source": "FUNC-zug-bericht",
@@ -51770,5 +51984,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2020
+  "graphVersion": 2022
 }
