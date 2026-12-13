@@ -6939,6 +6939,19 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/hooks.pre-commit-spurwahl.test.ts": {
+      "hash": "1573e87c629dc18a",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "scripts/commit-ruecknahme.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/hooks.prompt-relay.test.ts": {
       "hash": "69a692b3e2319532",
       "liest": [],

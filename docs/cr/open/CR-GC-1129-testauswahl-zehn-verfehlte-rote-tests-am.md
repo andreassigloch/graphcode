@@ -83,6 +83,21 @@ Alle acht roten Tests wählt `verify:code` heute über die Messung (`laedt` in `
 
 **Punkt 6, Nachrechnung am Modellstand 1936.** Der Graph-Anteil trifft jetzt Fall 7 und Fall 8 (Weg: Datei, `MOD-dev-scripts`, `FUNC-verify-lane-model`, `REQ-model-lane-fixed-set`, `TEST-verify-model-set`). Die Fälle 1 bis 6 trifft er weiter nicht. Folge des Zugs: Jede Änderung an einem Skript ohne eigenen Knoten wählt zusätzlich die 25 Testdateien des Moduls.
 
+## Ergebnis nach den Entscheidungen vom 2026-12-13 (Modellstand 1938)
+
+Entscheidungen des Auftraggebers: Werkzeugliste beheben; `scaffold-docs.ts` bekommt eine eigene FUNC; die Spurwahl im pre-commit-Hook bekommt eine Kind-REQ mit Test.
+
+| Punkt | Zug | Nachrechnung |
+|---|---|---|
+| Fälle 2, 3 | Neun FLOW `FLOW-mcp-tool-…` von den Werkzeug-FUNC außerhalb von `MOD-surface` zu `FUNC-bind-tools`, je mit `relation` auf `SCHEMA-mcp-tool`: `rules_get_violations`, `graph_readiness`, `graph_tests`, `graph_help`, `graph_authoring_guide`, `graph_test_ingest`, `graph_generate`, `graph_export`, `graph_metrics`. Je Erzeuger ein FLOW (IO-02). Kein neuer Befund. | Eine Änderung an `report.ts`, `suggest.ts` oder `testreport.ts` wählt jetzt die drei Tests des Werkzeug-Vertrags (`tool-contract`, `SCHEMA-mcp-tool.vertrag`, `werkzeug-register-typ`). `mcp.agent-agnostic` wählt der Graph-Anteil weiter nicht: Der Test ist kein Vertragstest, eine `verify`-Kante auf `SCHEMA-mcp-tool` wäre eine Kante nur für die Zahl. Die Messung wählt ihn. |
+| Fall 6 | `FUNC-guardrails-content` (`src/surface/scaffold-docs.ts`, `guardrailsContent`) mit Anfrage- und Antwort-FLOW zu `FUNC-harness-cli`; sie übernimmt fünf REQ von `FUNC-harness-cli`: `REQ-graphcode-md-einstieg`, `REQ-graphcode-md-testauswahl`, `REQ-graphcode-md-zuege`, `REQ-uid-schreibweise-in-startanweisungen`, `REQ-vorspann-ein-ort-je-frage`. Code unverändert: Das Symbol war schon eine eigene Datei mit eigenen Tests. | Getroffen. Eine Änderung an `scaffold-docs.ts` wählt 5 Testdateien, darunter `vorspann`, `sitzung-kpi`, `uid-schreibweise`. |
+| Punkt 5 | `REQ-hook-nennt-spur` als sechstes Kind von `REQ-testspur-passt-zum-diff`, erfüllt von `FUNC-precommit-spurwahl` (`scripts/githooks/pre-commit`), verifiziert von `TEST-precommit-spurwahl` (`tests/hooks.pre-commit-spurwahl.test.ts`, vier Fälle am echten Hook im Wegwerf-Repo). Rot gesehen mit verfälschter Spurwahl (2 von 4), grün am unveränderten Hook. | Eine Änderung an einem Skript ohne eigenen Knoten wählt den Test über `MOD-dev-scripts`. |
+| Punkt 1 | Entscheidung des Auftraggebers steht aus; `impactedTests` unverändert. | Fall 1 trifft der Graph-Anteil nicht; die Messung wählt den Test. |
+
+Stand der acht Fälle im Graph-Anteil: 6, 7 und 8 getroffen; 1, 2 und 3 nicht; 4 und 5 sind kein Fall für das Modell. `verify:code` wählt alle acht über die Messung.
+
+Zeile G13 vorher: 280 von 734 (38 %), Summe der Auswahl 5176. Nachher: 281 von 734 (38 %), Summe der Auswahl 5085.
+
 ## Akzeptanz
 
 1. Je Fall steht im CR: Code-Beleg, gewählter Zug, Ergebnis der Nachrechnung.

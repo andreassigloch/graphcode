@@ -135,6 +135,7 @@ export const _FUNC_generation_step: (p1: z.infer<typeof GenerationRequestSchema_
 // FUNC-grenze-nur-mit-schema — src/kernel/measure/constraints.ts#grenzeNurMitSchema
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_grenze_nur_mit_schema: () => (z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>) | Promise<z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>> = fn_FUNC_grenze_nur_mit_schema;
+// FUNC-guardrails-content: nicht prüfbar — SCHEMA ohne realRef: FLOW-guardrails-text
 // FUNC-gve-sessions — src/surface/gve-sessions.ts#liveSessions
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_gve_sessions: () => (z.infer<typeof SessionEntrySchema_SCHEMA_session_registry>) | Promise<z.infer<typeof SessionEntrySchema_SCHEMA_session_registry>> = fn_FUNC_gve_sessions;

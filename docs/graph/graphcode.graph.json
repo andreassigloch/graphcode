@@ -6860,6 +6860,20 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-guardrails-anfrage",
+      "type": "FLOW",
+      "name": "Anfrage Text der GRAPHCODE.md",
+      "description": "scaffold ruft guardrailsContent ohne Argument, bei init und bei update. Beleg: src/surface/scaffold.ts. (CR-GC-1129)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-guardrails-text",
+      "type": "FLOW",
+      "name": "Text der GRAPHCODE.md",
+      "description": "Der Text der GRAPHCODE.md, den guardrailsContent an scaffold zurueckgibt. Beleg: src/surface/scaffold.ts, scaffold ruft guardrailsContent. (CR-GC-1129)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-gve-attach",
       "type": "FLOW",
       "name": "Dashboard anhaengen",
@@ -7005,6 +7019,27 @@
       "type": "FLOW",
       "name": "Aufruf graph_help",
       "description": "Der Aufruf von graph_help durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hook-modell-aufruf",
+      "type": "FLOW",
+      "name": "Modell-Spur-Aufruf aus dem pre-commit",
+      "description": "Der Hook ruft verify:model, sobald ein Snapshot gestaged ist. Beleg: scripts/githooks/pre-commit, npm run verify:model. (CR-GC-535)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hook-plan-aufruf",
+      "type": "FLOW",
+      "name": "Plan-Aufruf aus dem pre-commit",
+      "description": "Der Hook ruft verify:code im Planmodus auf dem gestagten Diff. Beleg: scripts/githooks/pre-commit, node scripts/verify-code.mjs --plan --staged. (CR-GC-541)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hook-spur-ansage",
+      "type": "FLOW",
+      "name": "Spur-Ansage des pre-commit",
+      "description": "Die Ansage des pre-commit-Hooks auf stderr: Spur MODELL, oder der erste Pfad ausserhalb mit Testmenge oder voller Suite. Beleg: scripts/githooks/pre-commit. (CR-GC-1129)",
       "sync": "sync"
     },
     {
@@ -7254,6 +7289,69 @@
       "type": "FLOW",
       "name": "Werkzeug",
       "description": "Traegt MCPTool ueber die Modulgrenze.",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-authoring-guide",
+      "type": "FLOW",
+      "name": "Werkzeug graph_authoring_guide",
+      "description": "Das Werkzeug graph_authoring_guide, das bindReportTools aus bindHelpTools an das Register uebergibt. Beleg: src/projections/report.ts und src/surface/mcp-tools.ts. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-export",
+      "type": "FLOW",
+      "name": "Werkzeug graph_export",
+      "description": "Das Werkzeug graph_export, das bindExportTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-generate",
+      "type": "FLOW",
+      "name": "Werkzeug graph_generate",
+      "description": "Das Werkzeug graph_generate, das bindSuggestTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-help",
+      "type": "FLOW",
+      "name": "Werkzeug graph_help",
+      "description": "Das Werkzeug graph_help, das bindReportTools aus bindHelpTools an das Register uebergibt. Beleg: src/projections/report.ts und src/surface/mcp-tools.ts. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-metrics",
+      "type": "FLOW",
+      "name": "Werkzeug graph_metrics",
+      "description": "Das Werkzeug graph_metrics, das bindMetricsTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-readiness",
+      "type": "FLOW",
+      "name": "Werkzeug graph_readiness",
+      "description": "Das Werkzeug graph_readiness, das bindReportTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-rules",
+      "type": "FLOW",
+      "name": "Werkzeug rules_get_violations",
+      "description": "Das Werkzeug rules_get_violations, das bindReportTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-test-ingest",
+      "type": "FLOW",
+      "name": "Werkzeug graph_test_ingest",
+      "description": "Das Werkzeug graph_test_ingest, das bindTestReportTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-mcp-tool-tests",
+      "type": "FLOW",
+      "name": "Werkzeug graph_tests",
+      "description": "Das Werkzeug graph_tests, das bindReportTools an das Register uebergibt. Beleg: src/surface/mcp-tools.ts, bindToolsToHarness. (CR-GC-1129)",
       "sync": "async"
     },
     {
@@ -9089,6 +9187,17 @@
       }
     },
     {
+      "id": "FUNC-guardrails-content",
+      "type": "FUNC",
+      "name": "GRAPHCODE.md verfassen",
+      "description": "Verfasst den Text der GRAPHCODE.md, den init und update ins Repo schreiben: Hausregeln, Sitzungsbeginn, Testauswahl und uid-Schreibweise. Beleg: src/surface/scaffold-docs.ts, guardrailsContent. (CR-GC-1129)",
+      "realRef": {
+        "file": "src/surface/scaffold-docs.ts",
+        "symbol": "guardrailsContent",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "FUNC-gve-sessions",
       "type": "FUNC",
       "name": "liveSessions",
@@ -9367,6 +9476,15 @@
         "file": "src/projections/test-selection-audit.ts",
         "symbol": "planCodeLane",
         "lang": "ts"
+      }
+    },
+    {
+      "id": "FUNC-precommit-spurwahl",
+      "type": "FUNC",
+      "name": "Spur im pre-commit waehlen",
+      "description": "Die Spurwahl im pre-commit-Hook: liest die gestagten Pfade, nennt die Spur MODELL bei reinem Modell-Diff und sonst den ersten Pfad ausserhalb mit der Testmenge der Code-Spur oder der vollen Suite. Welche Pfade zur Modell-Spur gehoeren, entscheidet isModelLanePath in scripts/model-test-set.mjs. Beleg: scripts/githooks/pre-commit, Abschnitt 3. (CR-GC-399, CR-GC-1129)",
+      "realRef": {
+        "file": "scripts/githooks/pre-commit"
       }
     },
     {
@@ -11126,6 +11244,15 @@
       "created_at": "2026-06-16T00:00:00.000Z",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-hook-nennt-spur",
+      "type": "REQ",
+      "name": "pre-commit nennt die Spur zum Diff",
+      "description": "Wenn ein Commit ansteht, nennt der pre-commit-Hook die Spur MODELL, falls jeder gestagte Pfad Modell, Sicht, CR oder Markdown ausserhalb von .claude/ ist; sonst nennt er den ersten Pfad ausserhalb der Modell-Spur und die Testmenge der Code-Spur oder die volle Suite. (CR-GC-1129)",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -15043,7 +15170,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15263,7 +15390,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15278,7 +15405,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15359,7 +15486,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -15373,7 +15500,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15418,7 +15545,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15433,7 +15560,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15463,7 +15590,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15523,7 +15650,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15538,7 +15665,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15560,7 +15687,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15662,7 +15789,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15703,7 +15830,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15718,7 +15845,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15748,7 +15875,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15973,7 +16100,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -15991,7 +16118,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16006,7 +16133,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16037,7 +16164,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16229,7 +16356,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16281,7 +16408,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16311,7 +16438,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16403,7 +16530,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16464,7 +16591,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16528,7 +16655,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -16655,7 +16782,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -16877,7 +17004,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17153,6 +17280,19 @@
       ]
     },
     {
+      "id": "TEST-precommit-spurwahl",
+      "type": "TEST",
+      "name": "Spurwahl im pre-commit",
+      "description": "Der echte Hook in einem Wegwerf-Repo: reiner Modell-Diff nennt die Spur MODELL; ein Skript, ein Skill-Text unter .claude/ und ein gemischter Diff nennen den Pfad ausserhalb und nicht die Spur MODELL.",
+      "testRefs": [
+        {
+          "file": "tests/hooks.pre-commit-spurwahl.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
       "id": "TEST-prompt-provenance",
       "type": "TEST",
       "name": "Prompt-Provenienz-Test",
@@ -17189,7 +17329,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -17262,7 +17402,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17398,7 +17538,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17455,7 +17595,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17475,7 +17615,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -17497,7 +17637,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17560,7 +17700,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17582,7 +17722,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17671,7 +17811,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17686,7 +17826,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17749,7 +17889,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17771,14 +17911,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -17840,7 +17980,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18152,7 +18292,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18277,7 +18417,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18389,7 +18529,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18426,14 +18566,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/suggest.rehang.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18529,7 +18669,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18562,7 +18702,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18647,7 +18787,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18669,21 +18809,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18764,7 +18904,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18779,7 +18919,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18846,7 +18986,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -18861,7 +19001,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -20650,7 +20790,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-12T13:51:25.412Z"
+          "ranAt": "2026-12-13T10:28:59.892Z"
         }
       ]
     },
@@ -23192,6 +23332,16 @@
     },
     {
       "source": "CR-GC-1129",
+      "target": "FUNC-guardrails-content",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "FUNC-precommit-spurwahl",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
       "target": "FUNC-select-tests",
       "type": "relation"
     },
@@ -23208,6 +23358,11 @@
     {
       "source": "CR-GC-1129",
       "target": "REQ-graph-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1129",
+      "target": "REQ-hook-nennt-spur",
       "type": "relation"
     },
     {
@@ -32584,6 +32739,11 @@
     },
     {
       "source": "FCHAIN-model-lane",
+      "target": "FUNC-precommit-spurwahl",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-model-lane",
       "target": "FUNC-verify-lane-model",
       "type": "compose"
     },
@@ -32678,6 +32838,11 @@
       "target": "FUNC-collect-status",
       "type": "compose",
       "weight": 1
+    },
+    {
+      "source": "FCHAIN-repo-lifecycle",
+      "target": "FUNC-guardrails-content",
+      "type": "compose"
     },
     {
       "source": "FCHAIN-repo-lifecycle",
@@ -33537,6 +33702,11 @@
     },
     {
       "source": "FCHAIN-verify-lane",
+      "target": "FUNC-precommit-spurwahl",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-verify-lane",
       "target": "FUNC-resolve-tests-from-code",
       "type": "compose"
     },
@@ -34233,6 +34403,11 @@
     {
       "source": "FLOW-cli-invocation",
       "target": "FUNC-commit-check",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-cli-invocation",
+      "target": "FUNC-precommit-spurwahl",
       "type": "io"
     },
     {
@@ -35023,6 +35198,26 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-guardrails-anfrage",
+      "target": "FUNC-guardrails-content",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-guardrails-anfrage",
+      "target": "SCHEMA-aufruf-ohne-daten",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-guardrails-text",
+      "target": "FUNC-harness-cli",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-guardrails-text",
+      "target": "SCHEMA-steering-channel",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-gve-attach",
       "target": "FUNC-gve-supervise",
       "type": "io"
@@ -35230,6 +35425,36 @@
     {
       "source": "FLOW-help-call",
       "target": "SCHEMA-help-input",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hook-modell-aufruf",
+      "target": "FUNC-verify-lane-model",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hook-modell-aufruf",
+      "target": "SCHEMA-cli-command",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hook-plan-aufruf",
+      "target": "FUNC-verify-lane-code",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hook-plan-aufruf",
+      "target": "SCHEMA-cli-command",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hook-spur-ansage",
+      "target": "ACTOR-auftraggeber",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hook-spur-ansage",
+      "target": "SCHEMA-code-lane-plan",
       "type": "relation"
     },
     {
@@ -35593,6 +35818,96 @@
     },
     {
       "source": "FLOW-mcp-tool",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-authoring-guide",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-authoring-guide",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-export",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-export",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-generate",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-generate",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-help",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-help",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-metrics",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-metrics",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-readiness",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-readiness",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-rules",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-rules",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-test-ingest",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-test-ingest",
+      "target": "SCHEMA-mcp-tool",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mcp-tool-tests",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mcp-tool-tests",
       "target": "SCHEMA-mcp-tool",
       "type": "relation"
     },
@@ -37577,6 +37892,11 @@
     },
     {
       "source": "FUNC-authoring-guide",
+      "target": "FLOW-mcp-tool-authoring-guide",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-authoring-guide",
       "target": "REQ-authoring-guide-nennt-kanten",
       "type": "satisfy"
     },
@@ -37837,6 +38157,11 @@
     },
     {
       "source": "FUNC-block-bedienung",
+      "target": "FUNC-guardrails-content",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
       "target": "FUNC-harness-cli",
       "type": "compose"
     },
@@ -37858,6 +38183,11 @@
     {
       "source": "FUNC-block-bedienung",
       "target": "FUNC-plan-code-lane",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-precommit-spurwahl",
       "type": "compose"
     },
     {
@@ -38634,6 +38964,11 @@
     },
     {
       "source": "FUNC-deduce-tests",
+      "target": "FLOW-mcp-tool-tests",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-deduce-tests",
       "target": "FLOW-test-impact-request",
       "type": "io"
     },
@@ -39027,6 +39362,11 @@
     },
     {
       "source": "FUNC-graph-export-snapshot",
+      "target": "FLOW-mcp-tool-export",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-graph-export-snapshot",
       "target": "FLOW-query-export",
       "type": "io"
     },
@@ -39072,6 +39412,11 @@
     },
     {
       "source": "FUNC-graph-generate-tool",
+      "target": "FLOW-mcp-tool-generate",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-graph-generate-tool",
       "target": "REQ-generate-nennt-suggest",
       "type": "satisfy"
     },
@@ -39083,6 +39428,11 @@
     {
       "source": "FUNC-graph-help",
       "target": "FLOW-help-answer",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-graph-help",
+      "target": "FLOW-mcp-tool-help",
       "type": "io"
     },
     {
@@ -39163,6 +39513,11 @@
       "source": "FUNC-graph-metrics",
       "target": "MOD-projections",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-graph-metrics",
+      "target": "FLOW-mcp-tool-metrics",
+      "type": "io"
     },
     {
       "source": "FUNC-graph-metrics",
@@ -39267,6 +39622,11 @@
     {
       "source": "FUNC-graph-readiness",
       "target": "FLOW-held-back-request-readiness",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-graph-readiness",
+      "target": "FLOW-mcp-tool-readiness",
       "type": "io"
     },
     {
@@ -39432,6 +39792,41 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-guardrails-content",
+      "target": "MOD-surface",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "FLOW-guardrails-text",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "REQ-graphcode-md-einstieg",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "REQ-graphcode-md-testauswahl",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "REQ-graphcode-md-zuege",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "REQ-uid-schreibweise-in-startanweisungen",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-guardrails-content",
+      "target": "REQ-vorspann-ein-ort-je-frage",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-gve-sessions",
       "target": "MOD-surface",
       "type": "allocate"
@@ -39488,23 +39883,13 @@
     },
     {
       "source": "FUNC-harness-cli",
-      "target": "FLOW-install-result-harness-cli",
+      "target": "FLOW-guardrails-anfrage",
       "type": "io"
     },
     {
       "source": "FUNC-harness-cli",
-      "target": "REQ-graphcode-md-einstieg",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-harness-cli",
-      "target": "REQ-graphcode-md-testauswahl",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-harness-cli",
-      "target": "REQ-graphcode-md-zuege",
-      "type": "satisfy"
+      "target": "FLOW-install-result-harness-cli",
+      "type": "io"
     },
     {
       "source": "FUNC-harness-cli",
@@ -39520,22 +39905,12 @@
     },
     {
       "source": "FUNC-harness-cli",
-      "target": "REQ-uid-schreibweise-in-startanweisungen",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-harness-cli",
       "target": "REQ-update-behaelt-store",
       "type": "satisfy"
     },
     {
       "source": "FUNC-harness-cli",
       "target": "REQ-update-entfernt-fremde-skills",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-harness-cli",
-      "target": "REQ-vorspann-ein-ort-je-frage",
       "type": "satisfy"
     },
     {
@@ -40104,6 +40479,31 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "MOD-dev-scripts",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "FLOW-hook-modell-aufruf",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "FLOW-hook-plan-aufruf",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "FLOW-hook-spur-ansage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "REQ-hook-nennt-spur",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-read-tools",
       "target": "MOD-surface",
       "type": "allocate"
@@ -40277,6 +40677,11 @@
       "source": "FUNC-rules-tool",
       "target": "MOD-projections",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-rules-tool",
+      "target": "FLOW-mcp-tool-rules",
+      "type": "io"
     },
     {
       "source": "FUNC-rules-tool",
@@ -41026,6 +41431,11 @@
     {
       "source": "FUNC-test-ingest",
       "target": "FLOW-audit-entry-test-ingest",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-test-ingest",
+      "target": "FLOW-mcp-tool-test-ingest",
       "type": "io"
     },
     {
@@ -42840,6 +43250,11 @@
     {
       "source": "REQ-testspur-passt-zum-diff",
       "target": "REQ-auswahl-folgt-ladung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-testspur-passt-zum-diff",
+      "target": "REQ-hook-nennt-spur",
       "type": "compose"
     },
     {
@@ -44955,6 +45370,11 @@
     {
       "source": "TEST-phase-gate-not-skippable",
       "target": "REQ-phase-gate-not-skippable",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-precommit-spurwahl",
+      "target": "REQ-hook-nennt-spur",
       "type": "verify"
     },
     {
@@ -47228,5 +47648,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1936
+  "graphVersion": 1941
 }
