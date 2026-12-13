@@ -114,9 +114,9 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   suite, repeatedly).
 - **The commitment behind the selection:** the tests of every blackbox and of its interfaces are
   bound 100 % (`testRefs`); what runs inside a blackbox (unit tests) the blackbox knows itself — in
-  the selection that is the direct import. `npm run schlupf:ci` records both ratios per CR (CR-GC-718).
+  the selection that is the direct import. The CI job `schlupf-zeilen` records both ratios per CR (CR-GC-718).
 - **No full run per CR** (CR-GC-1047). CI runs the whole suite on every push to master; the release
-  train runs it before publish. `npm run schlupf:ci` reads the CI reports and writes one line per CR to
+  train runs it before publish. The CI job `schlupf-zeilen` computes one line per CR at the run's commit; `npm run messung` appends the lines of new runs to
   `docs/messung/testauswahl.jsonl`: whether a red test lay **outside** the selection `verify:code`
   makes for that CR's change (Schlupf). A Schlupf is a gap in the selection — fix the selection, not
   the lane.

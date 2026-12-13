@@ -11,13 +11,17 @@
  * Jede Zeile ist erhoben, sonst bricht der Lauf ab: ein Adapter, der wirft, oder eine Quelle ohne Wert
  * lassen keine Zeile mit verschlucktem Fehler zurueck.
  *
- * Aufruf: npm run messung   (braucht ein gebautes dist; lokal, kein Modell, ~1 min)
+ * Zuerst sammelt der Lauf die Zeilen je CR ein (CR-GC-1127): jeder CI-Lauf auf master, dessen ID noch nicht in
+ * `docs/messung/testauswahl.jsonl` steht, hat das Artefakt `schlupf-zeilen`; der Lauf hängt es an. Ohne `gh`
+ * oder ohne Netz bricht er ab (kein stiller Erfolg); ein Lauf ohne Artefakt steht mit Grund in der Meldung.
+ *
+ * Aufruf: npm run messung   (braucht ein gebautes dist und `gh`; kein Modell, ~1 min)
  * @author andreas@siglochconsulting
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildContext, recall, loadedShare } from '../dist/projections/test-selection-audit.js';
 import { leseSchlupfZeilen, schlupfFreieFolge } from '../dist/projections/test-schlupf.js';
@@ -129,6 +133,68 @@ export function urteilT_M3(staende) {
     ].join('; '),
     urteil: maxFehler === 0 && zurueck.length === 0 ? 'bestanden' : 'nicht bestanden',
   };
+}
+
+/**
+ * CR-GC-1127: hängt die Zeilen der noch nicht erfassten CI-Läufe an `testauswahl.jsonl`. Rein: keine Netzzugriffe,
+ * die Artefakte kommen als Argument. `text: null` = der Lauf hat kein Artefakt (mit `grund`). Ein Artefakt mit
+ * kaputter Zeile oder fremder Lauf-ID wirft, bevor die Datei geändert wird.
+ * @param {string} ziel Pfad der JSONL-Datei
+ * @param {Array<{ ciRun: number, text: string | null, grund?: string }>} artefakte
+ * @returns {{ neu: number[], zeilen: number, uebersprungen: Array<{ ciRun: number, grund: string }> }}
+ */
+export function haengeAn(ziel, artefakte) {
+  const bestehend = readFileSync(ziel, 'utf8');
+  const bekannt = new Set(leseSchlupfZeilen(bestehend).flatMap((z) => (z.ciRun === undefined ? [] : [z.ciRun])));
+  const neu = [];
+  const uebersprungen = [];
+  let anhang = '';
+  let zeilen = 0;
+  for (const a of [...artefakte].sort((x, y) => x.ciRun - y.ciRun)) {
+    if (bekannt.has(a.ciRun)) continue;
+    if (a.text === null) { uebersprungen.push({ ciRun: a.ciRun, grund: a.grund ?? 'kein Artefakt' }); continue; }
+    const rows = leseSchlupfZeilen(a.text);
+    const fremd = rows.find((z) => z.ciRun !== a.ciRun);
+    if (fremd) throw new Error(`Artefakt von Lauf ${a.ciRun} enthält eine Zeile mit ciRun ${fremd.ciRun} (${fremd.cr})`);
+    if (rows.length === 0) { uebersprungen.push({ ciRun: a.ciRun, grund: 'Artefakt ohne Zeile (keine CR-Kennung oder Lauf abgebrochen)' }); continue; }
+    anhang += rows.map((z) => JSON.stringify(z) + '\n').join('');
+    zeilen += rows.length;
+    neu.push(a.ciRun);
+  }
+  if (anhang) appendFileSync(ziel, (bestehend === '' || bestehend.endsWith('\n') ? '' : '\n') + anhang);
+  return { neu, zeilen, uebersprungen };
+}
+
+/** So viele jüngste CI-Läufe auf master prüft `npm run messung` auf ein Artefakt. */
+const LAEUFE = 30;
+
+/**
+ * Das Holen (dünn): die Artefakte `schlupf-zeilen` der CI-Läufe, deren ID nicht in `bekannt` steht. Fehlt `gh`,
+ * das Netz oder die Anmeldung, wirft die Funktion mit der Meldung von `gh`; nur „kein Artefakt" ist ein Befund je Lauf.
+ */
+function holeArtefakte(bekannt) {
+  const laeufe = JSON.parse(execFileSync('gh', ['run', 'list', '--branch', 'master', '--workflow', 'CI', '--status', 'completed',
+    '--limit', String(LAEUFE), '--json', 'databaseId'], { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+  const tmp = mkdtempSync(join(tmpdir(), 'messung-ci-'));
+  try {
+    return laeufe.map((l) => l.databaseId).filter((id) => !bekannt.has(id)).map((id) => {
+      const dir = join(tmp, String(id));
+      const r = spawnSync('gh', ['run', 'download', String(id), '--name', 'schlupf-zeilen', '--dir', dir], { cwd: REPO, encoding: 'utf8' });
+      if (r.status === 0) return { ciRun: id, text: readFileSync(join(dir, 'schlupf-zeilen.jsonl'), 'utf8') };
+      if (/no artifact|no valid artifacts|not found|expired/i.test(r.stderr)) return { ciRun: id, text: null, grund: 'kein Artefakt schlupf-zeilen (Lauf vor CR-GC-1127 oder abgelaufen)' };
+      throw new Error(`gh run download ${id}: ${r.stderr.trim() || `Exit ${r.status}`}`);
+    });
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+function sammleEin() {
+  const ziel = join(REPO, 'docs', 'messung', 'testauswahl.jsonl');
+  const bekannt = new Set(leseSchlupfZeilen(readFileSync(ziel, 'utf8')).flatMap((z) => (z.ciRun === undefined ? [] : [z.ciRun])));
+  const r = haengeAn(ziel, holeArtefakte(bekannt));
+  console.log(`[messung] ${r.zeilen} Zeile(n) aus ${r.neu.length} CI-Lauf/Läufen an docs/messung/testauswahl.jsonl angehängt.`);
+  for (const u of r.uebersprungen) console.log(`[messung] Lauf ${u.ciRun}: ${u.grund}`);
 }
 
 /** Die Datei aus den Zeilen mit Vorwert; wirft bei fehlender Zeile oder fehlendem Stempel. */
@@ -249,7 +315,7 @@ async function erhebe() {
   zeile('G4', 'Testergebnis je Anforderung (keine Schwelle)', wertTests(jung), 'ohne Schwelle');
   zeile('G5', 'Ketten bewertbar im eigenen Modell (keine Schwelle)', wertKetten(jung), 'ohne Schwelle');
 
-  // Groessen 6, 7, 9: die jeweils juengste Zeile je CR aus `docs/messung/testauswahl.jsonl` (`npm run schlupf:ci`, CI-Läufe auf master).
+  // Groessen 6, 7, 9: die jeweils juengste Zeile je CR aus `docs/messung/testauswahl.jsonl` (Zeilen der CI-Läufe auf master, oben eingesammelt).
   const auswahl = leseSchlupfZeilen(readFileSync(join(REPO, 'docs', 'messung', 'testauswahl.jsonl'), 'utf8'));
   const dauer = wertDauer(auswahl);
   if (dauer === null) throw new Error('messung G9: keine Zeile in testauswahl.jsonl traegt `dauer`');
@@ -266,6 +332,7 @@ async function erhebe() {
 
 if (process.argv[1] && process.argv[1].endsWith('messung.mjs')) {
   const vorher = existsSync(STAND_JSON) ? parseStand(readFileSync(STAND_JSON, 'utf8')) : null;
+  sammleEin();
   const { zeilen, stempel, verlauf } = await erhebe();
   const mitVor = mitVorwert(zeilen, vorher);
   mkdirSync(dirname(STAND), { recursive: true });

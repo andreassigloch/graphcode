@@ -52,7 +52,15 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Kein Netz, kein `gh`: `npm run messung` bricht ab** (Exit 1, Meldung von `gh`), kein stiller Erfolg und keine Messung mit veralteter Datei (FAQ `kein-stiller-default`, `nicht-gemessen-sichtbar`). Das Skript `version` (Release) braucht damit Netz; der Release braucht es ohnehin zum Publizieren.
+- **Ein Lauf ohne Artefakt ist ein Befund je Lauf, kein Abbruch.** Die Meldung nennt Lauf-ID und Grund („kein Artefakt schlupf-zeilen"). Das betrifft alle Läufe vor diesem CR; sie erscheinen bei jedem Aufruf, solange sie unter den jüngsten 30 liegen, und werden nie erfunden. Ein Artefakt ohne Zeile (Push ohne CR-Kennung, abgebrochener Lauf) wird ebenso gemeldet; seine ID steht nie in der Datei und wird deshalb erneut geholt.
+- **Holen und Anhängen getrennt:** `holeArtefakte` (dünn, `gh`) und `haengeAn(ziel, artefakte)` (rein, mit Dateien getestet) in `scripts/messung.mjs`. `haengeAn` prüft alle Artefakte, bevor es schreibt; eine fremde Lauf-ID oder kaputte Zeile bricht ab und lässt die Datei unverändert.
+- **Punkt 4:** neues optionales Feld `grund` an `SchlupfZeileSchema`; die Spur `KEINE` gab es schon (Commit ohne Quelldatei), mit `grund` bedeutet sie „Lauf ohne Test". Die Zeile trägt `ausgewaehlt`, `ausGraph`, `gesamt` gleich 0, leere Listen, die Zusage des Commits. Der Grund kommt aus der Job-Liste der GitHub-API (erster Schritt mit Ergebnis failure), sonst „gescheiterter Schritt nicht ermittelt". `zeilenAusLauf` bekommt dafür den Parameter `ohneTestGrund`; kein zweiter Rechenweg. Fehlt eine der zwei Hälften, zählt der ganze Lauf als ohne Test.
+- **Basis der Commits:** wie bisher `basisVon`, der Vorlauf mit Urteil (success oder failure) unter den jüngsten 30 Läufen auf master. Ein Lauf, der am Type-check scheiterte, hat ein Urteil; seine CRs bekommen die Zeile `KEINE`. Ein abgebrochener Lauf bekommt eine leere Datei; seine Commits prüft der nächste Lauf. Ohne Vorlauf scheitert der Job.
+- **Job nur bei `push`** (nicht bei Pull Request), mit `if: always()`; er baut selbst (`npm ci`, `npm run build`), weil `zeilenAusLauf` `dist` braucht, und lädt beide Berichte mit `download-artifact` (Muster `vitest-*`).
+- **Einstieg:** `scripts/schlupf-aus-ci.mjs` bleibt als Datei (das FUNC trägt sie als `realRef`), der Befehl `npm run schlupf:ci` und das Nachrechnen von Hand sind gelöscht. Das Skript läuft nur noch im Job (`--lauf`, `--ergebnis`, `--berichte`, `--aus`).
+- **Eine Testdatei:** alle neuen Tests stehen in `tests/test-schlupf.test.ts` (Grenze von 10 Dateien je CR).
+- **Akzeptanz 1 bleibt bis zum Push offen:** der Workflow ist lokal nicht ausführbar. Geprüft: YAML lädt, die Rechenstelle lief lokal mit den echten Berichten von Lauf 48994509559 und schrieb drei Zeilen.
 
 ---
 

@@ -8,7 +8,9 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { buildContext, planCodeLane } from '../src/projections/test-selection-audit.js';
-import { basisVon, zeilenAusLauf } from '../scripts/schlupf-aus-ci.mjs';
+import { basisVon, grundOhneBericht, zeilenAusLauf } from '../scripts/schlupf-aus-ci.mjs';
+import { haengeAn } from '../scripts/messung.mjs';
+import { INCLUDED as MODEL_TESTS } from '../scripts/model-test-set.mjs';
 import type { Graph } from '@sigloch/graph-api-core';
 import {
   blackboxBindung,
@@ -306,5 +308,95 @@ describe('CR-GC-1047: Schlupf aus CI-Läufen', () => {
     expect(rot.beleg).toBe(false);
     const ohne = lauf([bericht], true, 'chore: nichts');
     expect(ohne.beleg).toBe(false);
+  });
+
+  it('CR-GC-1127: dieselbe Auswahl wie verify:code --plan am selben Stand', () => {
+    const wurzel = join(__dirname, '..');
+    const cli = spawnSync(process.execPath, ['scripts/verify-code.mjs', '--plan', ...GEAENDERT], { cwd: wurzel, encoding: 'utf8' });
+    const n = /Spur: CODE — (\d+) von (\d+) Testdateien/.exec(`${cli.stdout}${cli.stderr}`);
+    if (!n) throw new Error(`verify:code --plan ohne Spur-Zeile: ${cli.stdout}${cli.stderr}`);
+    const r = zeilenAusLauf({
+      ciRun: 4711, at: '2026-12-01T10:00:00Z', code: 'abcd1234', nachricht: 'x (CR-GC-1127)', erfolg: true, berichte: [bericht],
+      dateienJeCr: () => GEAENDERT, ctx, zusage: ZUSAGE, modelTests: MODEL_TESTS,
+    });
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen[0].spur).toBe('CODE');
+    expect(r.zeilen[0].ausgewaehlt).toBe(Number(n[1]));
+  }, 60_000);
+
+  it('CR-GC-1127: Lauf ohne Testbericht ergibt je CR eine Zeile der Spur KEINE mit Grund', () => {
+    const r = zeilenAusLauf({
+      ciRun: 4712, at: '2026-12-05T10:00:00Z', code: 'abcd1234', nachricht: 'fix: a (CR-GC-1041)\n\nfeat: b (CR-GC-1042)', erfolg: false,
+      berichte: [], ohneTestGrund: 'Schritt Type-check scheiterte', dateienJeCr: () => GEAENDERT, ctx, zusage: ZUSAGE,
+    });
+    if (!r.beleg) throw new Error(r.grund);
+    expect(r.zeilen.map((z) => z.cr)).toEqual(['CR-GC-1041', 'CR-GC-1042']);
+    expect(r.zeilen[0]).toMatchObject({ spur: 'KEINE', grund: 'Schritt Type-check scheiterte', ciRun: 4712, gesamt: 0, rot: [], schlupf: [] });
+    expect(() => leseSchlupfZeilenSync(JSON.stringify(r.zeilen[0]) + '\n')).not.toThrow();
+  });
+
+  it('CR-GC-1127: ohne Bericht und ohne Grund keine Zeile mit erfundenem Inhalt', () => {
+    expect(() => lauf([], false)).toThrow(/Bericht/);
+  });
+
+  it('CR-GC-1127: grundOhneBericht nennt den gescheiterten Schritt aus der Job-Liste, sonst „nicht ermittelt"', () => {
+    const jobs = { jobs: [{ name: 'build-test (1/2)', steps: [{ name: 'Type-check', conclusion: 'failure' }, { name: 'Build', conclusion: 'skipped' }] }] };
+    expect(grundOhneBericht(jobs)).toBe('Lauf ohne Testbericht: Schritt „Type-check" in „build-test (1/2)" scheiterte');
+    expect(grundOhneBericht({ jobs: [] })).toBe('Lauf ohne Testbericht: gescheiterter Schritt nicht ermittelt');
+  });
+});
+
+describe('CR-GC-1127: npm run messung sammelt die Zeilen der CI-Läufe ein', () => {
+  const jsonl = (ciRun: number, crs: string[]) =>
+    crs.map((cr) => JSON.stringify({ ...zeile(cr, '2026-12-13T10:00:00Z', 'CODE'), ciRun })).join('\n') + '\n';
+  const mitDatei = (inhalt: string, f: (pfad: string) => void): void => {
+    const dir = mkdtempSync(join(tmpdir(), 'einsammeln-'));
+    try {
+      const pfad = join(dir, 'testauswahl.jsonl');
+      writeFileSync(pfad, inhalt);
+      f(pfad);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  it('hängt genau die Zeilen der noch nicht erfassten Läufe an; ein zweiter Lauf hängt nichts an', () => {
+    mitDatei(jsonl(1, ['CR-GC-1']), (pfad) => {
+      const artefakte = [
+        { ciRun: 1, text: jsonl(1, ['CR-GC-1']) },
+        { ciRun: 2, text: jsonl(2, ['CR-GC-2', 'CR-GC-3']) },
+      ];
+      const erst = haengeAn(pfad, artefakte);
+      expect(erst.neu).toEqual([2]);
+      expect(leseSchlupfZeilenSync(readFileSync(pfad, 'utf8')).map((z) => z.cr)).toEqual(['CR-GC-1', 'CR-GC-2', 'CR-GC-3']);
+      const zweit = haengeAn(pfad, artefakte);
+      expect(zweit.neu).toEqual([]);
+      expect(leseSchlupfZeilenSync(readFileSync(pfad, 'utf8'))).toHaveLength(3);
+    });
+  });
+
+  it('ein Lauf ohne Artefakt steht mit Grund in der Meldung und wird nicht erfunden', () => {
+    mitDatei(jsonl(1, ['CR-GC-1']), (pfad) => {
+      const r = haengeAn(pfad, [{ ciRun: 7, text: null, grund: 'kein Artefakt schlupf-zeilen' }]);
+      expect(r.neu).toEqual([]);
+      expect(r.uebersprungen).toEqual([{ ciRun: 7, grund: 'kein Artefakt schlupf-zeilen' }]);
+      expect(leseSchlupfZeilenSync(readFileSync(pfad, 'utf8'))).toHaveLength(1);
+    });
+  });
+
+  it('ein Artefakt mit fremder Lauf-ID oder kaputter Zeile bricht laut ab und ändert die Datei nicht', () => {
+    mitDatei(jsonl(1, ['CR-GC-1']), (pfad) => {
+      const vorher = readFileSync(pfad, 'utf8');
+      expect(() => haengeAn(pfad, [{ ciRun: 5, text: jsonl(6, ['CR-GC-9']) }])).toThrow(/5/);
+      expect(() => haengeAn(pfad, [{ ciRun: 5, text: '{"cr":"x"}\n' }])).toThrow();
+      expect(readFileSync(pfad, 'utf8')).toBe(vorher);
+    });
+  });
+
+  it('die Datei ohne Schlusszeilenumbruch bekommt einen, bevor angehängt wird', () => {
+    mitDatei(jsonl(1, ['CR-GC-1']).trimEnd(), (pfad) => {
+      haengeAn(pfad, [{ ciRun: 2, text: jsonl(2, ['CR-GC-2']) }]);
+      expect(leseSchlupfZeilenSync(readFileSync(pfad, 'utf8'))).toHaveLength(2);
+    });
   });
 });

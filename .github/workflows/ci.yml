@@ -53,7 +53,7 @@ jobs:
       - name: Test (half ${{ matrix.shard }} of 2)
         run: npx vitest run --shard=${{ matrix.shard }}/2 --reporter=default --reporter=json --outputFile.json=${{ runner.temp }}/vitest-report.json
 
-      # CR-GC-1047: der Bericht je Hälfte ist die Messquelle des Schlupfs (`npm run schlupf:ci`). Auch bei roter Suite.
+      # CR-GC-1047: der Bericht je Hälfte ist die Messquelle des Schlupfs (Job `schlupf-zeilen`, CR-GC-1127). Auch bei roter Suite.
       - name: Upload test report (half ${{ matrix.shard }} of 2)
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,4 +61,50 @@ jobs:
           name: vitest-${{ matrix.shard }}
           path: ${{ runner.temp }}/vitest-report.json
           if-no-files-found: warn
+          retention-days: 90
+
+  # CR-GC-1127: die Zeile je CR rechnet CI selbst, am Commit des Laufs (Checkout, Build, Snapshot dieses Commits).
+  # Der Job committet nichts; `npm run messung` holt das Artefakt `schlupf-zeilen` und hängt es an
+  # docs/messung/testauswahl.jsonl. Läuft auch bei roter Suite und bei einem Lauf, der vor dem Testschritt scheiterte
+  # (dann Zeile der Spur KEINE mit Grund). Nur nach einem Push auf master; ein Pull Request misst keinen Schlupf.
+  schlupf-zeilen:
+    name: schlupf-zeilen
+    needs: build-test
+    if: ${{ always() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Berichte beider Hälften laden
+        uses: actions/download-artifact@v4
+        with:
+          pattern: vitest-*
+          path: ${{ runner.temp }}/berichte
+
+      - name: Zeilen je CR rechnen
+        run: node scripts/schlupf-aus-ci.mjs --lauf ${{ github.run_id }} --ergebnis ${{ needs.build-test.result }} --berichte ${{ runner.temp }}/berichte --aus ${{ runner.temp }}/schlupf-zeilen.jsonl
+
+      - name: Zeilen hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: schlupf-zeilen
+          path: ${{ runner.temp }}/schlupf-zeilen.jsonl
+          if-no-files-found: error
           retention-days: 90

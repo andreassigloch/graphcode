@@ -3,7 +3,8 @@
  *
  * WARUM: Die Frage ist, ob die volle Suite je einen roten Test fand, den die Auswahl derselben
  * Änderung nicht enthielt — der **Schlupf**. Seit CR-GC-1047 fährt niemand die Suite je CR lokal;
- * `scripts/schlupf-aus-ci.mjs` liest die Berichte der CI-Läufe auf master und schreibt je CR eine Zeile.
+ * rechnet der CI-Job `schlupf-zeilen` (`scripts/schlupf-aus-ci.mjs`) je CR eine Zeile am Commit des Laufs;
+ * `npm run messung` hängt sie an `docs/messung/testauswahl.jsonl` (CR-GC-1127).
  *
  * DIE ZUSAGE dahinter: die Tests der Blackboxen und ihrer Schnittstellen sind zu 100 % an
  * Laufadressen gebunden; was innerhalb einer Blackbox an Unit-Tests läuft, kennt die Blackbox
@@ -42,6 +43,8 @@ export const SchlupfZeileSchema = z.object({
   zusage: BlackboxBindungSchema,
   /** CR-GC-947 — fehlt in älteren Zeilen; fehlend heißt „nicht erfasst", nie 0 oder `false`. */
   linkModus: z.boolean().optional(),
+  /** CR-GC-1127: warum ein CI-Lauf keinen Test fuhr (Spur `KEINE`, z. B. Schritt Type-check rot). Fehlt in Zeilen mit Test. */
+  grund: z.string().min(1).optional(),
   /** CR-GC-1047: ID des CI-Laufs auf master, dessen Bericht die Zeile misst. Fehlt in Zeilen des lokalen Volllaufs. */
   ciRun: z.number().int().positive().optional(),
   /**
