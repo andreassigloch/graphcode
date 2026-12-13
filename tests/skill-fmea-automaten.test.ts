@@ -14,7 +14,7 @@ const quelleG = skill.slice(skill.indexOf('**Quelle G'), skill.indexOf('Danach, 
 
 describe('se-fmea Quelle G: Modus-Automaten (CR-GC-1102)', () => {
   it('Version 18', () => {
-    expect(skill).toMatch(/^version: 18$/m);
+    expect(skill).toMatch(/^version: 19$/m);
   });
   it('Quelle G steht in Step 4 nach Quelle F, vor der freien Ableitung', () => {
     expect(quelleG.length).toBeGreaterThan(400);

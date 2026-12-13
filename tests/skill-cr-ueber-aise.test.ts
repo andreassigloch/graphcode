@@ -92,4 +92,13 @@ describe('TEST-skill-cr-ueber-aise (CR-GC-938)', () => {
       expect(t, `${n}: Commit`).toMatch(/one commit per CR|ein Commit je CR/);
     }
   });
+
+  it('fmea, plan, laufzeit, optimize, author-req: cr vorlage vor cr new, der eine Commit nach cr close (CR-GC-1145)', () => {
+    for (const n of ['se-fmea.md', 'se-plan.md', 'se-laufzeit.md', join('se', 'optimize.md'), join('se', 'author-req.md')]) {
+      const t = DATEIEN.find((d) => d.name === n)!.text;
+      if (/npx cr new --/.test(t)) expect(t, `${n}: cr vorlage`).toMatch(/`cr vorlage` (prints|gibt)/);
+      expect(t, `${n}: cr close`).toMatch(/`cr close` (stages and does not commit|stellt bereit und committet nicht)/);
+      expect(t, `${n}: Commit`).toMatch(/one commit per CR|ein Commit je CR/);
+    }
+  });
 });

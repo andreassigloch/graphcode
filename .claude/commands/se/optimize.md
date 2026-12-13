@@ -1,6 +1,6 @@
 ---
 name: se:optimize
-version: 13
+version: 14
 description: Einen Umbauvorschlag proben und seinen Gesamt-Impact als Vorlage zeigen — Vorschläge aus einer Analyse (feste Form) und Vorschläge von graph_suggest, getrennt. Trockenlauf durchs Gate, Vorlage davor und danach, Wahl durch den Autor. Nach CDR, vor den Kettentests. Kein Auto-Apply; Anwenden und Nachmessen gehören dem CR des Umbaus.
 ---
 
@@ -177,11 +177,11 @@ Vorschlag mit dem Grund des Autors. Der CR des Umbaus
 2. misst nach: dieselben Aufrufe wie in Schritt 3 am geschriebenen Modell bestätigen die Spalte „danach" und füllen, was offen blieb,
 3. prüft das Gemessene gegen die Prognose und hält das Ergebnis fest.
 
-Seine Nummer vergibt `npx cr new --titel "<Titel>" --text <Datei>`, nicht du. Der Knoten trägt je eine
+Seine Nummer vergibt `npx cr new --titel "<Titel>" --text <Datei>`, nicht du. `cr vorlage` gibt Gliederung und Regeln des CR-Textes aus; schreibe den Text danach. Der Knoten trägt je eine
 `relation`-Kante auf jedes Element, das der Zug geändert hat (`CR relation → FUNC`, `→ MOD`, `→ REQ`,
 `→ UC`, `→ SCHEMA`; ein FLOW oder TEST nimmt das Gate nicht als Ziel, der Text nennt ihn).
 `npx cr close <CR-Kennung>` legt den Text unter `docs/cr/done/` und setzt den Status; du schreibst
-`status` nie. Zieht der Zug Code-Arbeit nach sich,
+`status` nie. `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR (Code, Test, Modell, CR-Datei, Nachricht mit CR-Nummer). Zieht der Zug Code-Arbeit nach sich,
 schneidet `se-plan` den Bauauftrag.
 
 Nach einem angewandten Umbau ist das Modell ein anderes: jeder weitere Vorschlag wird neu geprobt.

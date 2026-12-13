@@ -1,6 +1,6 @@
 ---
 name: se-laufzeit
-version: 7
+version: 8
 description: Laufzeitanalyse einer Wirkkette — liest den Antwortweg (die Glieder, auf die die Antwort an den Akteur wartet) aus graph_metrics, nennt Befunde je Ort, fehlende Anforderungen an das Datenalter und Vorschläge mit Preis. Auf Stufe 8, nach se-vorbereitung. Setzt kein Merkmal, schätzt keine Zeit, wendet keinen Umbau an.
 ---
 
@@ -115,7 +115,7 @@ geteilten Funktion lädst du keinen weiteren Fluss auf, ohne das zu nennen.
 Schreib die Analyse als Text eines geschlossenen CR. Leg ihn so an: Text in eine Datei schreiben, dann
 `npx cr new --titel "Laufzeit: <Kette>" --text <Datei>`.
 cr vergibt die Nummer mit Repo-Präfix und legt `docs/cr/open/<CR-Kennung>-<slug>.md` samt CR-Knoten
-an; du wählst keine Nummer. Eine neue Analyse ist ein neuer CR. Abschnitte der Datei:
+an; du wählst keine Nummer. `cr vorlage` gibt Gliederung und Regeln des CR-Textes aus; schreibe den Text danach. Eine neue Analyse ist ein neuer CR. Abschnitte der Datei:
 
 1. Kette, Laufzeitanforderung, `graphVersion`
 2. Betrachtungsumfang: die gelesenen `requirements`
@@ -147,7 +147,7 @@ Nenne bei jedem `graph_mutate` dieses Skills `skill: "se-laufzeit"`; so zählt d
 Lies `violations` im Ergebnis; ein Fehler blockt den ganzen Batch. Dazu je eine `relation`-Kante vom
 CR-Knoten auf jede REQ, die dieser Lauf schrieb (`CR relation → REQ`; auf einen TEST nimmt das Gate
 keine Kante, er hängt an seiner REQ). Danach `npx cr close <CR-Kennung>`: es verschiebt die Datei
-nach `docs/cr/done/` und setzt den Status; du schreibst `status` nie. Ohne Wahl des Autors schreibst du nichts; die Lücke steht dann im CR unter „offen".
+nach `docs/cr/done/` und setzt den Status; du schreibst `status` nie. `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR (Code, Test, Modell, CR-Datei, Nachricht mit CR-Nummer). Ohne Wahl des Autors schreibst du nichts; die Lücke steht dann im CR unter „offen".
 
 ---
 
