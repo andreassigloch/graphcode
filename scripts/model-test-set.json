@@ -1836,7 +1836,7 @@
       ]
     },
     "tests/config-nachziehen.test.ts": {
-      "hash": "1ab883a1dc2a874f",
+      "hash": "e2157ed68910404f",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -1871,11 +1871,15 @@
         ".claude/hooks/",
         ".claude/hooks/deny-binary-source.sh",
         ".claude/hooks/deny-graph-write.sh",
+        ".claude/hooks/deny-hand-test-selection.sh",
         ".claude/hooks/deny-headless-question.sh",
+        ".claude/hooks/deny-snapshot-read.sh",
         ".claude/hooks/deny-stale-prose-read.sh",
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
+        ".claude/hooks/warn-context-size.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
@@ -1884,6 +1888,7 @@
         "src/surface/artifact-io.ts",
         "src/surface/config-nachziehen.ts",
         "src/surface/gitignore.ts",
+        "src/surface/repo-pfad-contract.ts",
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
@@ -4782,22 +4787,25 @@
       ]
     },
     "tests/export-graph-guard.test.ts": {
-      "hash": "689bb8e97ba16c94",
+      "hash": "05f2bbdb5d131726",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/element-node.ts",
         "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
@@ -4999,11 +5007,12 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "113106e0d2a8b3f8",
+      "hash": "816522aee240c080",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5182,9 +5191,10 @@
       ]
     },
     "tests/focus-set.test.ts": {
-      "hash": "4038638f2e79ffc1",
+      "hash": "5fe76c40e01e8d71",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/index.ts",
@@ -5244,6 +5254,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -5259,6 +5270,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -5282,6 +5294,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -5442,9 +5455,10 @@
       ]
     },
     "tests/gate.single-door.test.ts": {
-      "hash": "387e3cfb0740bd97",
+      "hash": "197eb7b348ef1812",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -5477,11 +5491,13 @@
         "src/loop/",
         "src/loop/se-plan.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "src/surface/",
@@ -5536,9 +5552,10 @@
       ]
     },
     "tests/generate.statemachine.test.ts": {
-      "hash": "08b59d6247a5599d",
+      "hash": "d6001d3f08c4ee5f",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.audit.jsonl",
         "beispielgraphen/sigllm-v98.graph.json",
         "beispielgraphen/todo-referenz/frontier/graph.json",
@@ -5594,9 +5611,10 @@
       ]
     },
     "tests/generate.task.test.ts": {
-      "hash": "b7a363cba0718643",
+      "hash": "61313f21aa854270",
       "liest": [],
       "laedt": [
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -5657,6 +5675,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -5672,6 +5691,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -5695,6 +5715,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -8518,9 +8539,10 @@
       ]
     },
     "tests/intent-anchors.wortart.test.ts": {
-      "hash": "45aa3dc7e630d4a8",
+      "hash": "f0b1255103b6cb61",
       "liest": [],
       "laedt": [
+        ".env",
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
         "tests/setup/git-env.setup.ts",
@@ -9139,9 +9161,10 @@
       ]
     },
     "tests/mcp.compact-serialization.test.ts": {
-      "hash": "a476abc00239471d",
+      "hash": "263e1cff5b4da31e",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -9200,6 +9223,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -9214,6 +9238,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -9234,6 +9259,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -10365,9 +10391,10 @@
       ]
     },
     "tests/mcp.merge.test.ts": {
-      "hash": "7a061fccbb7414f4",
+      "hash": "56465834dadc39c7",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -10424,6 +10451,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -10437,6 +10465,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -10448,6 +10477,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -12824,9 +12854,10 @@
       ]
     },
     "tests/mode-machines.test.ts": {
-      "hash": "9dd6c16d92e8f31c",
+      "hash": "04f5be8df6c618c2",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
@@ -13407,9 +13438,10 @@
       ]
     },
     "tests/mutate.merge-dedupe.test.ts": {
-      "hash": "333103e510f489c9",
+      "hash": "1c77ad6c0e8cd7e9",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -13442,11 +13474,13 @@
         "src/loop/",
         "src/loop/se-plan.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "src/surface/",
@@ -13554,7 +13588,7 @@
       ]
     },
     "tests/mvp-e2e.test.ts": {
-      "hash": "8efe42c86f88fa20",
+      "hash": "c4d1cda304a1050b",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -13589,11 +13623,15 @@
         ".claude/hooks/",
         ".claude/hooks/deny-binary-source.sh",
         ".claude/hooks/deny-graph-write.sh",
+        ".claude/hooks/deny-hand-test-selection.sh",
         ".claude/hooks/deny-headless-question.sh",
+        ".claude/hooks/deny-snapshot-read.sh",
         ".claude/hooks/deny-stale-prose-read.sh",
         ".claude/hooks/inject-graph-slice.sh",
         ".claude/hooks/record-prompt.sh",
+        ".claude/hooks/warn-context-size.sh",
         ".claude/settings.json",
+        ".env",
         ".opencode/plugin/graphcode-vorschlag.js",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -13654,6 +13692,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -13669,6 +13708,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -13692,6 +13732,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -14420,11 +14461,12 @@
       ]
     },
     "tests/perf.advisory-roundtrip.spike.test.ts": {
-      "hash": "e1f14ebfbf0554d1",
+      "hash": "06feb95d2e6a0bf0",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -14457,11 +14499,13 @@
         "src/loop/",
         "src/loop/se-plan.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "src/surface/",
@@ -17389,9 +17433,10 @@
       ]
     },
     "tests/service-verbs.test.ts": {
-      "hash": "db25c1ffd22a5c54",
+      "hash": "7cffc1aef5c34981",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -17448,6 +17493,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -17461,6 +17507,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -17473,6 +17520,7 @@
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "src/surface/host-shim.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -19249,9 +19297,10 @@
       ]
     },
     "tests/steering-snapshot.test.ts": {
-      "hash": "ee11ab75d86c336f",
+      "hash": "2de5a8bb8e8f4d09",
       "liest": [],
       "laedt": [
+        ".env",
         "src/kernel/call-edges.ts",
         "src/kernel/conformance.ts",
         "src/kernel/measure/focus-set.ts",
@@ -19259,11 +19308,13 @@
         "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
@@ -19939,9 +19990,10 @@
       ]
     },
     "tests/suggest.add-node.test.ts": {
-      "hash": "ce39319bbfa94685",
+      "hash": "a923077ec4f2c6bf",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -19998,6 +20050,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -20011,6 +20064,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -20022,6 +20076,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -20038,9 +20093,10 @@
       ]
     },
     "tests/suggest.gleiche-vorschlaege.test.ts": {
-      "hash": "1f38a52153205668",
+      "hash": "e6fd79ef10164803",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20097,6 +20153,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -20110,6 +20167,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -20121,6 +20179,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -20463,9 +20522,10 @@
       ]
     },
     "tests/target-profile.test.ts": {
-      "hash": "6dfa6aecf114172d",
+      "hash": "c1d300e11da6984c",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20522,6 +20582,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -20535,6 +20596,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -20546,6 +20608,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -25256,6 +25319,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts": {
+      "hash": "3be1ca810e8e3871",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/working-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts": {
       "hash": "a62d7127e4cf6062",
       "liest": [],
@@ -25315,6 +25388,64 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/tool-help.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts": {
+      "hash": "28c238d0128f3881",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-batch-for-antwort.vertrag.test.ts": {
+      "hash": "a2f83c1b95dd171c",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -25453,6 +25584,21 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts": {
+      "hash": "881da5dce771bdd1",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts": {
       "hash": "ecc0c987d19aecab",
       "liest": [],
@@ -25509,6 +25655,52 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts": {
+      "hash": "21fe355bbf46e040",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/rtm.ts",
+        "src/projections/srs.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts": {
+      "hash": "7c37b3be84b08c3a",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/rtm.ts",
+        "src/projections/srs.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-export-input.vertrag.test.ts": {
       "hash": "f861b36aaa75ed03",
       "liest": [],
@@ -25546,6 +25738,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-extract-mode-machines-anfrage.vertrag.test.ts": {
+      "hash": "db0f5eece31ef33e",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/mode-machines.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-finding.vertrag.test.ts": {
       "hash": "5ec31b651eb85723",
       "liest": [],
@@ -25557,6 +25759,26 @@
         "src/kernel/measure/readiness.ts",
         "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-focus-violations-anfrage.vertrag.test.ts": {
+      "hash": "19e7ccc7156f780d",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/focus-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-focus-violations-antwort.vertrag.test.ts": {
+      "hash": "16b1d4782f4df0e5",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/focus-set.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -25762,6 +25984,36 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-group-violations-anfrage.vertrag.test.ts": {
+      "hash": "9b030307f64a177a",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts": {
+      "hash": "7659e827dbe03098",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts": {
       "hash": "33e8bcc40f7ca523",
       "liest": [],
@@ -25829,6 +26081,26 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/tool-help.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-hinweis-aus-anfrage.vertrag.test.ts": {
+      "hash": "851c57816d342038",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/umbau-ausloeser.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-hinweis-aus-antwort.vertrag.test.ts": {
+      "hash": "b3607b11ab0618b5",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/umbau-ausloeser.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -26304,6 +26576,28 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts": {
+      "hash": "370cd0c410729f43",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts": {
+      "hash": "b316522e07077418",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts": {
       "hash": "a99ec7263fd3c40a",
       "liest": [],
@@ -26416,6 +26710,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-mit-getragenen-req-anfrage.vertrag.test.ts": {
+      "hash": "1aee8207b312ba5a",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/working-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-mode-machine-coverage.vertrag.test.ts": {
       "hash": "a6bddbda7c76daea",
       "liest": [],
@@ -26428,6 +26732,26 @@
     },
     "tests/vertrag/SCHEMA-mode-machine-extraction.vertrag.test.ts": {
       "hash": "07f9bff60f30d119",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/mode-machines.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-mode-machine-of-anfrage.vertrag.test.ts": {
+      "hash": "d0eab81573533c15",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/mode-machines.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-mode-machine-of-antwort.vertrag.test.ts": {
+      "hash": "87000ad16dc42792",
       "liest": [],
       "laedt": [
         ".env",
@@ -26569,6 +26893,30 @@
       "laedt": [
         "src/kernel/harness-handle-contract.ts",
         "src/kernel/own-kuzu.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-policy-nachziehen-anfrage.vertrag.test.ts": {
+      "hash": "e4aa62e3192b69e9",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/repo-pfad-contract.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-policy-nachziehen-antwort.vertrag.test.ts": {
+      "hash": "086e51ec10b73ead",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/repo-pfad-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

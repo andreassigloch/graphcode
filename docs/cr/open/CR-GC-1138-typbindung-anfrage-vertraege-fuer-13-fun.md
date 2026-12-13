@@ -56,20 +56,21 @@ Die neun Quelldateien der Tabelle, ihre Aufrufer unter `src/` und `scripts/`, di
 
 ---
 
-## Stand zur Übergabe (2026-12-13)
+## Ergebnis (2026-12-13, graphVersion 2004)
 
-Der Code ist gebaut, aber nicht zusammengeführt: Commit c0f44f6b auf dem Zweig `worktree-agent-a1951839c67dd3a57` (Arbeitsordner `.claude/worktrees/agent-a1951839c67dd3a57`), aufgesetzt auf 57e7f2fb.
+- Code: 12 von 13 Funktionen nehmen genau einen Anfrage-Vertrag und liefern einen Antwort-Vertrag. `npx tsc --noEmit` und `npm run type-check` laufen ohne Fehler.
+- Modell: 20 neue SCHEMA (12 Anfrage, 8 Antwort) mit erzeugtem Vertragstest; die Flüsse der zwölf FUNC tragen jetzt diese SCHEMA. `FUNC-config-nachziehen` hat zusätzlich den Antwort-Fluss `FLOW-config-nachziehen-felder`.
+- Fünf Aufrufe ohne Fluss (RC-13) aus CR-GC-1132 und CR-GC-1134 sind als FLOW modelliert: `FUNC-evaluate-all` an `FUNC-check-code-conformance`, `FUNC-generation-step` an `FUNC-intent-abdeckung`, `FUNC-graph-suggest` an `FUNC-vorschlag-als-batch`, `FUNC-mode-machine-of` an `FUNC-extract-mode-machines`, `FUNC-take-steering-snapshot` an `FUNC-fokusmenge-bilden`.
+- Altlast der Typbindung: 41 Einträge (vorher 54): die 40 älteren und `FUNC-arbeitsmenge-schneiden`. `FUNC-hook-system` ist an die Methode `runPreCommitHooks` gebunden und damit nicht prüfbar.
+- Der Steuerwert stieg von 18,00 auf 20,00: 20 Verträge mehr an Modulgrenzen.
 
-Gebaut sind 12 von 13 Funktionen, je mit `<Name>AnfrageSchema` und, wo nötig, `<Name>AntwortSchema` in der Datei der Funktion. `npx tsc --noEmit` und `npm run type-check` liefen im Arbeitsordner ohne Fehler; 260 von 261 Testdateien grün (rot: `tests/skill-kinds-werte.test.ts`, findet im Arbeitsordner keine Skill-Texte).
+## Im Bau entschieden
 
-Offen, in dieser Reihenfolge:
-
-1. **Entscheidung des Autors:** `exportGraphJson` steht in `src/index.ts`. Die öffentliche Signatur ändert sich von `exportGraphJson(graph)` zu `exportGraphJson({ graph })`. Das bricht externe Aufrufer und braucht einen Versionssprung. Ohne Freigabe diesen Teil aus dem Commit nehmen.
-2. **`schneide`** bleibt unverändert und in der Altlast: Ein Vertrag mit `z.array(z.unknown())` nähme den Aufrufern die Zeilentypen. Geprüft ist das nur aus den Typen, nicht mit dem Typprüfer.
-3. **Zusammenführen** des Commits, dann `npm run type-check`.
-4. **Modellzug:** je neuem Vertrag ein SCHEMA mit erzeugtem Vertragstest; die Anfrage- und Antwort-Flüsse der zwölf FUNC auf diese SCHEMA umhängen; die FUNC aus `tests/typbindung/altlast.json` nehmen; Bindungsdatei neu erzeugen.
-5. **Fünf Aufrufe ohne Fluss (RC-13)**, die der Commit-Hook am gestagten Stand meldet: `FUNC-evaluate-all` ruft `FUNC-check-code-conformance`, `FUNC-generation-step` ruft `FUNC-intent-abdeckung`, `FUNC-graph-suggest` ruft `FUNC-vorschlag-als-batch`, `FUNC-mode-machine-of` ruft `FUNC-extract-mode-machines`, `FUNC-take-steering-snapshot` ruft `FUNC-fokusmenge-bilden`. Je Aufruf fehlt ein Anfrage-FLOW; die Lücke stammt aus CR-GC-1132 und CR-GC-1134.
-6. **Noch ohne Knoten:** `toOntologyGraph` (braucht erst einen Test, der die Funktion direkt prüft, und ein SCHEMA für den Graphen des Stores, gebunden an `GraphSchema` aus graph-api-core) und `writeSnapshotStamp` (braucht einen Anfrage-Vertrag; der Ausgang `FLOW-snapshot-stempel` kommt als zehnter Eingang in `tests/constraint-ein-schreibweg.test.ts`, Entscheidung des Autors am 2026-12-13).
+- `schneide` bleibt unverändert und in der Altlast: Die Funktion ist generisch und nimmt eine Funktion als Parameter; ein Vertrag mit `z.array(z.unknown())` nähme den Aufrufern die Zeilentypen. Geprüft aus den Typen, nicht mit dem Typprüfer.
+- `exportGraphJson` steht in `src/index.ts`. Der Aufruf heißt jetzt `exportGraphJson({ graph })` statt `exportGraphJson(graph)`. Eine Fassade mit alter Signatur gibt es nicht. In graphanalyze, graph-view-edit, graphify und sigllm fand die Suche keinen Aufrufer. Der nächste Release-Zug braucht dafür einen Versionssprung, der die geänderte Schnittstelle nennt.
+- `evaluateAll` bekommt einen eigenen Anfrage-Vertrag mit vier getypten Funktionsmitgliedern; `HarnessHandle` passt nicht ohne Cast. `EvaluationHarness` ist jetzt der Typ dieses Vertrags.
+- `CoverageElement` ist jetzt ein Zod-Schema (`CoverageElementSchema`).
+- Die 20 TEST der Vertragstests tragen ihre uid als Namen.
 
 ## Entscheidungen
 
@@ -77,6 +78,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie bindet eine neue FUNC an Code, wenn die Typbindung ihre Signatur ablehnt? | Mit einem eigenen Anfrage-Vertrag `<Name>AnfrageSchema` und, wo nötig, einem Antwort-Vertrag in der Datei der Funktion; die Funktion nimmt genau einen Parameter. Kein neuer Eintrag in `tests/typbindung/altlast.json`. | Entscheidung des Auftraggebers am 2026-12-13. |
 
 ## Im Bau entschieden
 

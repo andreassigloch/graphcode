@@ -1135,6 +1135,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1141",
+      "type": "CR",
+      "name": "Bereich @sigloch/cr fuer 0.3.0 oeffnen",
+      "description": "docs/cr/open/CR-GC-1141-bereich-sigloch-cr-fuer-0-3-0-oeffnen.md"
+    },
+    {
       "id": "CR-GC-115",
       "type": "CR",
       "name": "Dashboard-Viewer-App (Hybrid)",
@@ -6031,6 +6037,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-abdeckung-anfrage-generate",
+      "type": "FLOW",
+      "name": "Abdeckungs-Anfrage aus generationStep",
+      "description": "Anker und Elemente, die stepCore an intentCoverage gibt. Beleg: src/loop/generate-step-core.ts. (CR-GC-1138)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-abdeckung-ergebnis",
       "type": "FLOW",
       "name": "Abdeckung je Anker",
@@ -6353,6 +6366,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-auswertung-konformanz-anfrage",
+      "type": "FLOW",
+      "name": "Konformanz-Anfrage aus der Auswertung",
+      "description": "Der Graph, mit dem evaluateAll die Konformanzpruefung ruft. Beleg: src/kernel/evaluation.ts. (CR-GC-1138)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-authoring-guide-call",
       "type": "FLOW",
       "name": "Aufruf graph_authoring_guide",
@@ -6388,6 +6408,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-automaten-anfrage-automat",
+      "type": "FLOW",
+      "name": "Automaten-Anfrage aus modeMachineOf",
+      "description": "Graph, Repo-Wurzel und Dateien, die modeMachineOf an extractModeMachines gibt. Beleg: src/kernel/mode-machines.ts. (CR-GC-1138)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-automaten-gelesen",
       "type": "FLOW",
       "name": "Gelesene Automaten",
@@ -6399,6 +6426,13 @@
       "type": "FLOW",
       "name": "Batch-Anfrage",
       "description": "Ein Vorschlag aus der Antwort von graph_suggest, den withConsultationTracking an batchFor gibt. Beleg: src/surface/mcp-tools.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-batch-anfrage-suggest",
+      "type": "FLOW",
+      "name": "Batch-Anfrage aus graph_suggest",
+      "description": "Der Zug eines Vorschlags, den graph_suggest an batchFor gibt. Beleg: src/loop/suggest.ts. (CR-GC-1138)",
       "sync": "sync"
     },
     {
@@ -6696,6 +6730,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-config-nachziehen-felder",
+      "type": "FLOW",
+      "name": "Nachgezogene Felder",
+      "description": "Die Namen der nachgetragenen oder im Probelauf fehlenden Felder, die policyNachziehen zurueckgibt. Beleg: src/surface/upgrade.ts, src/surface/scaffold.ts. (CR-GC-1138)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-config-request",
       "type": "FLOW",
       "name": "Konfiguration laden",
@@ -6949,6 +6990,13 @@
       "type": "FLOW",
       "name": "Fokusmenge-Anfrage",
       "description": "Befunde samt Arbeitsschritt, die stepCore im Task an focusViolations gibt. Beleg: src/loop/generate-step-core.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-fokusmenge-anfrage-snapshot",
+      "type": "FLOW",
+      "name": "Fokusmenge-Anfrage aus dem Snapshot",
+      "description": "Graph und Befunde, die takeSteeringSnapshot an focusViolations gibt. Beleg: src/kernel/measure/steering-snapshot.ts. (CR-GC-1138)",
       "sync": "sync"
     },
     {
@@ -14347,6 +14395,17 @@
       }
     },
     {
+      "id": "SCHEMA-arbeitsmenge-aus-audit-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Arbeitsmenge aus Audit",
+      "description": "Anfrage an arbeitsmengeAusAudit: die Liste der Audit-Eintraege der Sitzung. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/measure/working-set.ts",
+        "symbol": "ArbeitsmengeAusAuditAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-audit-record",
       "type": "SCHEMA",
       "name": "Audit-Eintrag (aufgezeichnete Gate-Entscheidung)",
@@ -14418,6 +14477,28 @@
       "realRef": {
         "file": "src/projections/report-help.ts",
         "symbol": "GraphAuthoringGuideInputSchema"
+      }
+    },
+    {
+      "id": "SCHEMA-batch-for-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Vorschlag als Batch",
+      "description": "Anfrage an batchFor: edit, der Zug eines Vorschlags. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/suggest.ts",
+        "symbol": "BatchForAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-batch-for-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Vorschlag als Batch",
+      "description": "Antwort von batchFor: die MutateCommands des Vorschlags als Liste. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/suggest.ts",
+        "symbol": "BatchForAntwortSchema",
+        "lang": "ts"
       }
     },
     {
@@ -14572,6 +14653,17 @@
       }
     },
     {
+      "id": "SCHEMA-evaluate-all-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage volle Auswertung",
+      "description": "Anfrage an evaluateAll: der Zugang mit evaluateRules, getGraph, getRepoRoot und getLoadedRuleIds. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/evaluation.ts",
+        "symbol": "EvaluateAllAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-evaluation",
       "type": "SCHEMA",
       "name": "Ergebnis der vollen Auswertung",
@@ -14604,6 +14696,28 @@
       }
     },
     {
+      "id": "SCHEMA-export-graph-json-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Graph als JSON",
+      "description": "Anfrage an exportGraphJson: graph. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/projections/exporter.ts",
+        "symbol": "ExportGraphJsonAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-export-graph-json-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Graph als JSON",
+      "description": "Antwort von exportGraphJson: der kanonische JSON-Text. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/projections/exporter.ts",
+        "symbol": "ExportGraphJsonAntwortSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-export-input",
       "type": "SCHEMA",
       "name": "Eingabe graph_export",
@@ -14625,6 +14739,17 @@
       }
     },
     {
+      "id": "SCHEMA-extract-mode-machines-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Modus-Automaten lesen",
+      "description": "Anfrage an extractModeMachines: graph, repoRoot und files. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/mode-machines.ts",
+        "symbol": "ExtractModeMachinesAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-finding",
       "type": "SCHEMA",
       "name": "Befund mit Quelle",
@@ -14632,6 +14757,28 @@
       "realRef": {
         "file": "src/kernel/evaluation.ts",
         "symbol": "FindingSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-focus-violations-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Fokusmenge",
+      "description": "Anfrage an focusViolations: og, violations und optional task. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/measure/focus-set.ts",
+        "symbol": "FocusViolationsAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-focus-violations-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Fokusmenge",
+      "description": "Antwort von focusViolations: die Befunde der Fokusmenge als Liste. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/measure/focus-set.ts",
+        "symbol": "FocusViolationsAntwortSchema",
         "lang": "ts"
       }
     },
@@ -14794,6 +14941,28 @@
       }
     },
     {
+      "id": "SCHEMA-group-violations-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Befunde falten",
+      "description": "Anfrage an groupViolationsByRule: die Befunde als Liste. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/evaluation.ts",
+        "symbol": "GroupViolationsByRuleAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-group-violations-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Befunde falten",
+      "description": "Antwort von groupViolationsByRule: die gefalteten Befunde als Liste. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/evaluation.ts",
+        "symbol": "GroupViolationsByRuleAntwortSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-grouped-violation",
       "type": "SCHEMA",
       "name": "Gefalteter Befund",
@@ -14858,6 +15027,28 @@
       "realRef": {
         "file": "src/projections/report-help.ts",
         "symbol": "GraphHelpInputSchema"
+      }
+    },
+    {
+      "id": "SCHEMA-hinweis-aus-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Umbau-Hinweis",
+      "description": "Anfrage an hinweisAus: die Befunde mit ruleId und optional elementId. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/umbau-ausloeser.ts",
+        "symbol": "HinweisAusAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-hinweis-aus-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Umbau-Hinweis",
+      "description": "Antwort von hinweisAus: der Umbau-Hinweis oder null. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/umbau-ausloeser.ts",
+        "symbol": "HinweisAusAntwortSchema",
+        "lang": "ts"
       }
     },
     {
@@ -15005,6 +15196,28 @@
       }
     },
     {
+      "id": "SCHEMA-intent-coverage-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Abdeckung der Anker",
+      "description": "Anfrage an intentCoverage: anchors und elements. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/target-profile.ts",
+        "symbol": "IntentCoverageAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-intent-coverage-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Abdeckung der Anker",
+      "description": "Antwort von intentCoverage: die Abdeckung je Anker als Liste. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/loop/target-profile.ts",
+        "symbol": "IntentCoverageAntwortSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-lauf-urteil",
       "type": "SCHEMA",
       "name": "LaufUrteil",
@@ -15110,6 +15323,17 @@
       }
     },
     {
+      "id": "SCHEMA-mit-getragenen-req-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Arbeitsmenge erweitern",
+      "description": "Anfrage an mitGetragenenReq: arbeitsmenge und edges mit sourceId, targetId und edgeType. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/measure/working-set.ts",
+        "symbol": "MitGetragenenReqAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-mode-machine-coverage",
       "type": "SCHEMA",
       "name": "Abdeckung der Modus-Pruefung",
@@ -15139,6 +15363,28 @@
       "realRef": {
         "file": "src/kernel/mode-machines.ts",
         "symbol": "ModeMachineOfSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-mode-machine-of-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Automat am SCHEMA",
+      "description": "Anfrage an modeMachineOf: graph, onto, repoRoot und uid. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/mode-machines.ts",
+        "symbol": "ModeMachineOfAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-mode-machine-of-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Automat am SCHEMA",
+      "description": "Antwort von modeMachineOf: der Automat am SCHEMA oder nichts. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/kernel/mode-machines.ts",
+        "symbol": "ModeMachineOfAntwortSchema",
         "lang": "ts"
       }
     },
@@ -15252,6 +15498,28 @@
       "realRef": {
         "file": "src/kernel/own-kuzu.ts",
         "symbol": "OwnKuzuOptionsSchema"
+      }
+    },
+    {
+      "id": "SCHEMA-policy-nachziehen-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage Config nachziehen",
+      "description": "Anfrage an policyNachziehen: repoRoot und optional options mit dry. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/surface/config-nachziehen.ts",
+        "symbol": "PolicyNachziehenAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-policy-nachziehen-antwort",
+      "type": "SCHEMA",
+      "name": "Antwort Config nachziehen",
+      "description": "Antwort von policyNachziehen: die Namen der nachgetragenen oder fehlenden Felder. (CR-GC-1138)",
+      "realRef": {
+        "file": "src/surface/config-nachziehen.ts",
+        "symbol": "PolicyNachziehenAntwortSchema",
+        "lang": "ts"
       }
     },
     {
@@ -16083,7 +16351,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16303,7 +16571,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16318,7 +16586,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16393,7 +16661,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -16407,7 +16675,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16452,7 +16720,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16467,7 +16735,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16495,7 +16763,9 @@
         {
           "file": "tests/constraint-ein-schreibweg.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16553,7 +16823,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16568,7 +16838,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16590,7 +16860,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16722,7 +16992,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16763,7 +17033,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16778,7 +17048,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -16808,7 +17078,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17031,7 +17301,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17049,7 +17319,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17064,7 +17334,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17095,7 +17365,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17287,7 +17557,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17339,7 +17609,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17369,7 +17639,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17461,7 +17731,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17522,7 +17792,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17586,7 +17856,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -17711,7 +17981,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -17933,7 +18203,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18215,7 +18485,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18256,7 +18526,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -18329,7 +18599,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18465,7 +18735,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18522,7 +18792,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18542,7 +18812,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -18564,7 +18834,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18627,7 +18897,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18649,7 +18919,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18738,7 +19008,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18753,7 +19023,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18816,7 +19086,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18838,14 +19108,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -18905,7 +19175,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19217,7 +19487,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19342,7 +19612,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19454,7 +19724,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19491,14 +19761,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/suggest.rehang.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19594,7 +19864,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19627,7 +19897,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19712,7 +19982,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19734,21 +20004,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19829,7 +20099,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:11.135Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19844,7 +20114,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19909,7 +20179,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19924,7 +20194,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:54:21.704Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -19953,6 +20223,19 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-13T17:01:30.400Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-arbeitsmenge-aus-audit-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-arbeitsmenge-aus-audit-anfrage",
+      "description": "Vertragstest SCHEMA-arbeitsmenge-aus-audit-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20056,6 +20339,32 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-13T17:01:30.400Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-batch-for-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-batch-for-anfrage",
+      "description": "Vertragstest SCHEMA-batch-for-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-batch-for-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-batch-for-antwort",
+      "description": "Vertragstest SCHEMA-batch-for-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-batch-for-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20248,6 +20557,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-evaluate-all-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-evaluate-all-anfrage",
+      "description": "Vertragstest SCHEMA-evaluate-all-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-evaluation",
       "type": "TEST",
       "name": "Vertragstest Ergebnis der vollen Auswertung",
@@ -20291,6 +20613,32 @@
       ]
     },
     {
+      "id": "TEST-vertrag-export-graph-json-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-export-graph-json-anfrage",
+      "description": "Vertragstest SCHEMA-export-graph-json-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-export-graph-json-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-export-graph-json-antwort",
+      "description": "Vertragstest SCHEMA-export-graph-json-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-export-input",
       "type": "TEST",
       "name": "Vertragstest Eingabe graph_export",
@@ -20321,6 +20669,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-extract-mode-machines-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-extract-mode-machines-anfrage",
+      "description": "Vertragstest SCHEMA-extract-mode-machines-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-extract-mode-machines-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-finding",
       "type": "TEST",
       "name": "Vertragstest Befund mit Quelle",
@@ -20332,6 +20693,32 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-13T17:01:30.400Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-focus-violations-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-focus-violations-anfrage",
+      "description": "Vertragstest SCHEMA-focus-violations-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-focus-violations-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-focus-violations-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-focus-violations-antwort",
+      "description": "Vertragstest SCHEMA-focus-violations-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-focus-violations-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20538,6 +20925,32 @@
       ]
     },
     {
+      "id": "TEST-vertrag-group-violations-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-group-violations-anfrage",
+      "description": "Vertragstest SCHEMA-group-violations-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-group-violations-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-group-violations-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-group-violations-antwort",
+      "description": "Vertragstest SCHEMA-group-violations-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-grouped-violation",
       "type": "TEST",
       "name": "Vertragstest Gefalteter Befund",
@@ -20624,6 +21037,32 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-13T17:01:30.400Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-hinweis-aus-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-hinweis-aus-anfrage",
+      "description": "Vertragstest SCHEMA-hinweis-aus-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-hinweis-aus-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-hinweis-aus-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-hinweis-aus-antwort",
+      "description": "Vertragstest SCHEMA-hinweis-aus-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-hinweis-aus-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20823,6 +21262,32 @@
       ]
     },
     {
+      "id": "TEST-vertrag-intent-coverage-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-intent-coverage-anfrage",
+      "description": "Vertragstest SCHEMA-intent-coverage-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-intent-coverage-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-intent-coverage-antwort",
+      "description": "Vertragstest SCHEMA-intent-coverage-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-lauf-urteil",
       "type": "TEST",
       "name": "Vertragstest LaufUrteil",
@@ -20954,6 +21419,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-mit-getragenen-req-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-mit-getragenen-req-anfrage",
+      "description": "Vertragstest SCHEMA-mit-getragenen-req-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-mit-getragenen-req-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-mode-machine-coverage",
       "type": "TEST",
       "name": "Vertragstest Abdeckung der Modus-Pruefung",
@@ -20989,6 +21467,32 @@
       "testRefs": [
         {
           "file": "tests/vertrag/SCHEMA-mode-machine-of.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-mode-machine-of-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-mode-machine-of-anfrage",
+      "description": "Vertragstest SCHEMA-mode-machine-of-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-mode-machine-of-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-mode-machine-of-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-mode-machine-of-antwort",
+      "description": "Vertragstest SCHEMA-mode-machine-of-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-mode-machine-of-antwort.vertrag.test.ts",
           "tool": "vitest",
           "level": "unit"
         }
@@ -21130,6 +21634,32 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-12T13:51:25.412Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-policy-nachziehen-anfrage",
+      "type": "TEST",
+      "name": "TEST-vertrag-policy-nachziehen-anfrage",
+      "description": "Vertragstest SCHEMA-policy-nachziehen-anfrage, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-policy-nachziehen-anfrage.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-policy-nachziehen-antwort",
+      "type": "TEST",
+      "name": "TEST-vertrag-policy-nachziehen-antwort",
+      "description": "Vertragstest SCHEMA-policy-nachziehen-antwort, erzeugt aus dem Zod-Schema. (CR-GC-1138)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-policy-nachziehen-antwort.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -22032,7 +22562,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "ranAt": "2026-12-13T18:22:54.386Z"
         }
       ]
     },
@@ -24877,6 +25407,106 @@
     {
       "source": "CR-GC-1136",
       "target": "REQ-testspur-passt-zum-diff",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-arbeitsmenge-aus-audit-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-batch-for-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-batch-for-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-evaluate-all-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-export-graph-json-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-export-graph-json-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-extract-mode-machines-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-focus-violations-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-focus-violations-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-group-violations-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-group-violations-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-hinweis-aus-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-hinweis-aus-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-intent-coverage-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-intent-coverage-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-mit-getragenen-req-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-mode-machine-of-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-mode-machine-of-antwort",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-policy-nachziehen-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1138",
+      "target": "SCHEMA-policy-nachziehen-antwort",
       "type": "relation"
     },
     {
@@ -33455,6 +34085,11 @@
     },
     {
       "source": "FCHAIN-agent-query",
+      "target": "FUNC-extract-mode-machines",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-agent-query",
       "target": "FUNC-graph-expand",
       "type": "compose",
       "weight": 1,
@@ -35138,6 +35773,11 @@
     },
     {
       "source": "FCHAIN-steering-loop",
+      "target": "FUNC-vorschlag-als-batch",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-steering-loop",
       "target": "FUNC-zug-bericht",
       "type": "compose"
     },
@@ -35338,8 +35978,23 @@
     },
     {
       "source": "FLOW-abdeckung-anfrage",
-      "target": "SCHEMA-target-profile",
+      "target": "SCHEMA-intent-coverage-anfrage",
       "type": "relation"
+    },
+    {
+      "source": "FLOW-abdeckung-anfrage-generate",
+      "target": "FUNC-intent-abdeckung",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-abdeckung-anfrage-generate",
+      "target": "SCHEMA-intent-coverage-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-abdeckung-ergebnis",
+      "target": "FUNC-generation-step",
+      "type": "io"
     },
     {
       "source": "FLOW-abdeckung-ergebnis",
@@ -35348,7 +36003,7 @@
     },
     {
       "source": "FLOW-abdeckung-ergebnis",
-      "target": "SCHEMA-anchor-coverage",
+      "target": "SCHEMA-intent-coverage-antwort",
       "type": "relation"
     },
     {
@@ -35658,7 +36313,7 @@
     },
     {
       "source": "FLOW-audit-eintraege-anfrage",
-      "target": "SCHEMA-audit-record",
+      "target": "SCHEMA-arbeitsmenge-aus-audit-anfrage",
       "type": "relation"
     },
     {
@@ -35763,7 +36418,7 @@
     },
     {
       "source": "FLOW-auswertung-anfrage-readiness",
-      "target": "SCHEMA-harness-handle",
+      "target": "SCHEMA-evaluate-all-anfrage",
       "type": "relation"
     },
     {
@@ -35773,7 +36428,7 @@
     },
     {
       "source": "FLOW-auswertung-anfrage-rules",
-      "target": "SCHEMA-harness-handle",
+      "target": "SCHEMA-evaluate-all-anfrage",
       "type": "relation"
     },
     {
@@ -35783,7 +36438,7 @@
     },
     {
       "source": "FLOW-auswertung-anfrage-verlauf",
-      "target": "SCHEMA-harness-handle",
+      "target": "SCHEMA-evaluate-all-anfrage",
       "type": "relation"
     },
     {
@@ -35804,6 +36459,16 @@
     {
       "source": "FLOW-auswertung-ergebnis",
       "target": "SCHEMA-evaluation",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-auswertung-konformanz-anfrage",
+      "target": "FUNC-check-code-conformance",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-auswertung-konformanz-anfrage",
+      "target": "SCHEMA-ontology-graph",
       "type": "relation"
     },
     {
@@ -35833,7 +36498,7 @@
     },
     {
       "source": "FLOW-automat-anfrage",
-      "target": "SCHEMA-get-node-input",
+      "target": "SCHEMA-mode-machine-of-anfrage",
       "type": "relation"
     },
     {
@@ -35843,7 +36508,7 @@
     },
     {
       "source": "FLOW-automat-ergebnis",
-      "target": "SCHEMA-mode-machine-of",
+      "target": "SCHEMA-mode-machine-of-antwort",
       "type": "relation"
     },
     {
@@ -35853,8 +36518,23 @@
     },
     {
       "source": "FLOW-automaten-anfrage",
-      "target": "SCHEMA-repo-pfad",
+      "target": "SCHEMA-extract-mode-machines-anfrage",
       "type": "relation"
+    },
+    {
+      "source": "FLOW-automaten-anfrage-automat",
+      "target": "FUNC-extract-mode-machines",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-automaten-anfrage-automat",
+      "target": "SCHEMA-extract-mode-machines-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-automaten-gelesen",
+      "target": "FUNC-mode-machine-of",
+      "type": "io"
     },
     {
       "source": "FLOW-automaten-gelesen",
@@ -35873,7 +36553,17 @@
     },
     {
       "source": "FLOW-batch-anfrage",
-      "target": "SCHEMA-suggest-answer",
+      "target": "SCHEMA-batch-for-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-batch-anfrage-suggest",
+      "target": "FUNC-vorschlag-als-batch",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-batch-anfrage-suggest",
+      "target": "SCHEMA-batch-for-anfrage",
       "type": "relation"
     },
     {
@@ -35883,7 +36573,12 @@
     },
     {
       "source": "FLOW-batch-kommandos",
-      "target": "SCHEMA-mutate-command",
+      "target": "FUNC-graph-suggest",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-batch-kommandos",
+      "target": "SCHEMA-batch-for-antwort",
       "type": "relation"
     },
     {
@@ -36338,7 +37033,7 @@
     },
     {
       "source": "FLOW-config-nachziehen-aufruf",
-      "target": "SCHEMA-cli-command",
+      "target": "SCHEMA-policy-nachziehen-anfrage",
       "type": "relation"
     },
     {
@@ -36348,7 +37043,22 @@
     },
     {
       "source": "FLOW-config-nachziehen-aufruf-scaffold",
-      "target": "SCHEMA-cli-command",
+      "target": "SCHEMA-policy-nachziehen-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-config-nachziehen-felder",
+      "target": "FUNC-harness-cli",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-nachziehen-felder",
+      "target": "FUNC-upgrade",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-nachziehen-felder",
+      "target": "SCHEMA-policy-nachziehen-antwort",
       "type": "relation"
     },
     {
@@ -36364,6 +37074,11 @@
     {
       "source": "FLOW-conformance-findings",
       "target": "FUNC-commit-check",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-conformance-findings",
+      "target": "FUNC-evaluate-all",
       "type": "io"
     },
     {
@@ -36533,7 +37248,7 @@
     },
     {
       "source": "FLOW-erweiterung-anfrage",
-      "target": "SCHEMA-work-set",
+      "target": "SCHEMA-mit-getragenen-req-anfrage",
       "type": "relation"
     },
     {
@@ -36643,7 +37358,7 @@
     },
     {
       "source": "FLOW-faltung-anfrage",
-      "target": "SCHEMA-rule-violation",
+      "target": "SCHEMA-group-violations-anfrage",
       "type": "relation"
     },
     {
@@ -36653,7 +37368,7 @@
     },
     {
       "source": "FLOW-faltung-befunde",
-      "target": "SCHEMA-grouped-violation",
+      "target": "SCHEMA-group-violations-antwort",
       "type": "relation"
     },
     {
@@ -36673,7 +37388,12 @@
     },
     {
       "source": "FLOW-fokusmenge",
-      "target": "SCHEMA-rule-violation",
+      "target": "FUNC-take-steering-snapshot",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-fokusmenge",
+      "target": "SCHEMA-focus-violations-antwort",
       "type": "relation"
     },
     {
@@ -36683,7 +37403,17 @@
     },
     {
       "source": "FLOW-fokusmenge-anfrage",
-      "target": "SCHEMA-rule-violation",
+      "target": "SCHEMA-focus-violations-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-fokusmenge-anfrage-snapshot",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-fokusmenge-anfrage-snapshot",
+      "target": "SCHEMA-focus-violations-anfrage",
       "type": "relation"
     },
     {
@@ -37240,7 +37970,7 @@
     },
     {
       "source": "FLOW-hinweis-anfrage",
-      "target": "SCHEMA-rule-violation",
+      "target": "SCHEMA-hinweis-aus-anfrage",
       "type": "relation"
     },
     {
@@ -37250,7 +37980,7 @@
     },
     {
       "source": "FLOW-hinweis-anfrage-generate",
-      "target": "SCHEMA-rule-violation",
+      "target": "SCHEMA-hinweis-aus-anfrage",
       "type": "relation"
     },
     {
@@ -37265,7 +37995,7 @@
     },
     {
       "source": "FLOW-hinweis-ergebnis",
-      "target": "SCHEMA-umbau-hinweis",
+      "target": "SCHEMA-hinweis-aus-antwort",
       "type": "relation"
     },
     {
@@ -37510,7 +38240,7 @@
     },
     {
       "source": "FLOW-json-anfrage-export",
-      "target": "SCHEMA-ontology-graph",
+      "target": "SCHEMA-export-graph-json-anfrage",
       "type": "relation"
     },
     {
@@ -37520,7 +38250,7 @@
     },
     {
       "source": "FLOW-json-anfrage-import-code",
-      "target": "SCHEMA-ontology-graph",
+      "target": "SCHEMA-export-graph-json-anfrage",
       "type": "relation"
     },
     {
@@ -37535,7 +38265,7 @@
     },
     {
       "source": "FLOW-json-text",
-      "target": "SCHEMA-ontology-json",
+      "target": "SCHEMA-export-graph-json-antwort",
       "type": "relation"
     },
     {
@@ -41008,6 +41738,11 @@
     },
     {
       "source": "FUNC-config-nachziehen",
+      "target": "FLOW-config-nachziehen-felder",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-config-nachziehen",
       "target": "REQ-update-traegt-policy-ein",
       "type": "satisfy"
     },
@@ -41255,6 +41990,11 @@
     },
     {
       "source": "FUNC-evaluate-all",
+      "target": "FLOW-auswertung-konformanz-anfrage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-evaluate-all",
       "target": "REQ-volle-auswertung",
       "type": "satisfy"
     },
@@ -41408,6 +42148,11 @@
       "source": "FUNC-generation-step",
       "target": "MOD-loop",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-generation-step",
+      "target": "FLOW-abdeckung-anfrage-generate",
+      "type": "io"
     },
     {
       "source": "FUNC-generation-step",
@@ -41949,6 +42694,11 @@
       "source": "FUNC-graph-suggest",
       "target": "MOD-loop",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-graph-suggest",
+      "target": "FLOW-batch-anfrage-suggest",
+      "type": "io"
     },
     {
       "source": "FUNC-graph-suggest",
@@ -42590,6 +43340,11 @@
     {
       "source": "FUNC-mode-machine-of",
       "target": "FLOW-automat-ergebnis",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-mode-machine-of",
+      "target": "FLOW-automaten-anfrage-automat",
       "type": "io"
     },
     {
@@ -43693,6 +44448,11 @@
       "source": "FUNC-take-steering-snapshot",
       "target": "MOD-kernel-measure",
       "type": "allocate"
+    },
+    {
+      "source": "FUNC-take-steering-snapshot",
+      "target": "FLOW-fokusmenge-anfrage-snapshot",
+      "type": "io"
     },
     {
       "source": "FUNC-take-steering-snapshot",
@@ -48979,6 +49739,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-arbeitsmenge-aus-audit-anfrage",
+      "target": "SCHEMA-arbeitsmenge-aus-audit-anfrage",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-audit-record",
       "target": "SCHEMA-audit-record",
       "type": "verify"
@@ -49011,6 +49776,16 @@
     {
       "source": "TEST-vertrag-authoring-guide-input",
       "target": "SCHEMA-authoring-guide-input",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-batch-for-anfrage",
+      "target": "SCHEMA-batch-for-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-batch-for-antwort",
+      "target": "SCHEMA-batch-for-antwort",
       "type": "verify"
     },
     {
@@ -49079,6 +49854,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-evaluate-all-anfrage",
+      "target": "SCHEMA-evaluate-all-anfrage",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-evaluation",
       "target": "SCHEMA-evaluation",
       "type": "verify"
@@ -49094,6 +49874,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-export-graph-json-anfrage",
+      "target": "SCHEMA-export-graph-json-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-export-graph-json-antwort",
+      "target": "SCHEMA-export-graph-json-antwort",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-export-input",
       "target": "SCHEMA-export-input",
       "type": "verify"
@@ -49104,8 +49894,23 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-extract-mode-machines-anfrage",
+      "target": "SCHEMA-extract-mode-machines-anfrage",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-finding",
       "target": "SCHEMA-finding",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-focus-violations-anfrage",
+      "target": "SCHEMA-focus-violations-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-focus-violations-antwort",
+      "target": "SCHEMA-focus-violations-antwort",
       "type": "verify"
     },
     {
@@ -49179,6 +49984,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-group-violations-anfrage",
+      "target": "SCHEMA-group-violations-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-group-violations-antwort",
+      "target": "SCHEMA-group-violations-antwort",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-grouped-violation",
       "target": "SCHEMA-grouped-violation",
       "type": "verify"
@@ -49206,6 +50021,16 @@
     {
       "source": "TEST-vertrag-help-input",
       "target": "SCHEMA-help-input",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-hinweis-aus-anfrage",
+      "target": "SCHEMA-hinweis-aus-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-hinweis-aus-antwort",
+      "target": "SCHEMA-hinweis-aus-antwort",
       "type": "verify"
     },
     {
@@ -49274,6 +50099,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-intent-coverage-anfrage",
+      "target": "SCHEMA-intent-coverage-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-intent-coverage-antwort",
+      "target": "SCHEMA-intent-coverage-antwort",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-lauf-urteil",
       "target": "SCHEMA-lauf-urteil",
       "type": "verify"
@@ -49319,6 +50154,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-mit-getragenen-req-anfrage",
+      "target": "SCHEMA-mit-getragenen-req-anfrage",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-mode-machine-coverage",
       "target": "SCHEMA-mode-machine-coverage",
       "type": "verify"
@@ -49331,6 +50171,16 @@
     {
       "source": "TEST-vertrag-mode-machine-of",
       "target": "SCHEMA-mode-machine-of",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-mode-machine-of-anfrage",
+      "target": "SCHEMA-mode-machine-of-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-mode-machine-of-antwort",
+      "target": "SCHEMA-mode-machine-of-antwort",
       "type": "verify"
     },
     {
@@ -49376,6 +50226,16 @@
     {
       "source": "TEST-vertrag-own-kuzu-options",
       "target": "SCHEMA-own-kuzu-options",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-policy-nachziehen-anfrage",
+      "target": "SCHEMA-policy-nachziehen-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-policy-nachziehen-antwort",
+      "target": "SCHEMA-policy-nachziehen-antwort",
       "type": "verify"
     },
     {
@@ -50324,5 +51184,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2002
+  "graphVersion": 2007
 }
