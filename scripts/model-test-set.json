@@ -27322,6 +27322,18 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-snapshot-stamp.vertrag.test.ts": {
+      "hash": "806b01240d86a1c7",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-steer-advisory.vertrag.test.ts": {
       "hash": "98a07869cf7d2be5",
       "liest": [],
