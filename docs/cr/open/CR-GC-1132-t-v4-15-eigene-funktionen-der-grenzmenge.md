@@ -43,6 +43,22 @@ Nach CR-GC-1130 fehlen 48 FUNC der Grenzmenge. Die Prüfung am Code (2026-12-13)
 
 ---
 
+## Befund aus dem Probelauf (2026-12-13, graphVersion 1955)
+
+Zwei Entwürfe für alle 15 Funktionen liefen als Probelauf durchs Gate, ohne Fehler. Angewandt ist keiner: Zusammen brächten sie rund 40 neue Warnungen und hoben den Steuerwert von 16,50 auf 16,75.
+
+| Was fehlt | Funktionen | Folge im Probelauf |
+|---|---|---|
+| keine REQ, die genau diese Leistung beschreibt | `toOntologyGraph`, `groupViolationsByRule`, `extractModeMachines`, `modeMachineOf`, `arbeitsmengeAusAudit`, `schneide`, `mitGetragenenReq`, `intentCoverage` | R-02; über `schneide` 22-mal R-21 an `FCHAIN-skill-report` |
+| passende REQ ist nicht-funktional, eine FUNC darf sie nicht erfüllen (R-18) | `HookSystem` (drei REQ an `MOD-kernel`), `exportGraphJson` (`REQ-deterministic-serialization` an `MOD-projections`) | R-02 |
+| passende REQ hat schon einen Erfüller | `focusViolations`, `batchFor`, `hinweisAus` (zwei REQ), `writeSnapshotStamp` | RD-06 bei zweiter Kante; Umhängen nähme dem Werkzeug die Leistung |
+| kein SCHEMA für Ein- oder Ausgang | Ergebnis von `evaluateAll`, `extractModeMachines`, `intentCoverage`; `Umfang` bei `schneide`; Stempel bei `writeSnapshotStamp`; Handler bei `HookSystem` | R-31, oder ein stellvertretendes SCHEMA, das die Form nicht trifft |
+| Aufrufer ohne FUNC | `mitGetragenenReq`, `schneide`: das Werkzeug `graph_test_report` hat keine FUNC | R-30, R-31 |
+
+Ohne Lücke ging nur `evaluateAll` an `REQ-near-duplicate-detection` durch, und auch dort mit einem stellvertretenden SCHEMA für das Ergebnis.
+
+Die Entwürfe liegen nicht im Repo. Der CR bleibt offen, bis je Funktion entschieden ist: eigene REQ mit TEST und Vertrag, oder kein Knoten.
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
