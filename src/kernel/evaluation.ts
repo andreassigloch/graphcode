@@ -70,7 +70,7 @@ type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 export type FindingSource = 'rules' | 'conformance';
 
 /** Ein Regelbefund mit seiner Herkunft. */
-export const FindingSchema = RuleViolationSchema.extend({ source: z.enum(['rules', 'conformance']) });
+export const FindingSchema = z.object({ ...RuleViolationSchema.shape, source: z.enum(['rules', 'conformance']) });
 export type Finding = z.infer<typeof FindingSchema>;
 
 /**

@@ -53,12 +53,25 @@ Die acht Quelldateien der Tabelle, bei Bedarf `src/index.ts`; nach dem Zusammenf
 
 ---
 
+## Ergebnis (2026-12-13, graphVersion 1962)
+
+- 12 von 14 Typen sind Zod-Schemas mit SCHEMA und erzeugtem Vertragstest. `npx tsc --noEmit` läuft ohne Fehler.
+- `AppliedDelta` und `HookData` bleiben TS: `AppliedDelta` enthält `GraphDelta` aus graph-api-core, das kein Zod-Schema hat, und eine Funktion; `HookData` enthält `AppliedDelta`.
+- SCHEMA der Grenzmenge: 39 von 44 im Modell. Es fehlen fünf: `AppliedDelta`, `HookData`, `EvaluationHarness`, `AutoExportHandle` und `CallableRegistry`.
+
+## Im Bau entschieden
+
+- Zwei Hilfsschemas kamen dazu, weil ein umgebauter Typ sie enthält: `RuleCatalogProvenanceSchema` und `CodeStateSchema`.
+- `FindingSchema` ist `z.object` mit der Form von `RuleViolationSchema` und `source`; `GateOutcomeSchema` nutzt `z` aus `zod`. Grund: Der Extraktor der Konformanzprüfung erkennt ein Zod-Schema nur an der Wurzel `z` oder an einem Zod-Wert derselben Datei; RC-08 meldete beide in der ersten Fassung.
+- In `gate.ts` hatte der Umbau zwei Typ-Importe aus graph-api-core zu Wert-Importen gemacht; das Laden der Datei ohne Bundler scheiterte. Die Importe tragen wieder `type`.
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wird ein reiner TS-Datentyp, der eine Modulgrenze kreuzt, auf Zod umgebaut, auch wenn ihn niemand parst? | Ja: Zod-Schema in derselben Datei, Typ per `z.infer`, SCHEMA mit erzeugtem Vertragstest, kein neuer Parse-Aufruf. Ein CR darf dabei über 10 Dateien gehen. | Entscheidung des Auftraggebers am 2026-12-13; FAQ `rc04-parse-an-der-grenze`, Punkt 4. |
 
 ## Im Bau entschieden
 

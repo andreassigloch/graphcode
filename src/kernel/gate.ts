@@ -12,9 +12,8 @@
  *
  * @author andreas@siglochconsulting
  */
-import { GraphSchema, type Graph, type OntologyDescriptor, RuleViolation as CoreRuleViolation, DefaultRuleEngine } from '@sigloch/graph-api-core';
+import { GraphSchema, type Graph, type OntologyDescriptor, type RuleViolation as CoreRuleViolation, type DefaultRuleEngine } from '@sigloch/graph-api-core';
 import { z } from 'zod';
-import { z as z4 } from 'zod/v4';
 import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
 import type { HookSystem } from './hooks.js';
 import type { GraphStore } from './graph-store.js';
@@ -33,11 +32,11 @@ export interface GateDeps {
 }
 
 /** Das Urteil und, bei einem angenommenen Zug, der Stand davor und danach (CR-GC-778). */
-export const GateOutcomeSchema = z4.object({
+export const GateOutcomeSchema = z.object({
   result: MutateResultSchema,
-  states: z4.object({ before: GraphSchema, after: GraphSchema }).nullable(),
+  states: z.object({ before: GraphSchema, after: GraphSchema }).nullable(),
 });
-export type GateOutcome = z4.infer<typeof GateOutcomeSchema>;
+export type GateOutcome = z.infer<typeof GateOutcomeSchema>;
 
 /**
  * Der Gate-Katalog auf einem Graphen — maps graph-api-core RuleViolation to the contracts harness

@@ -59,12 +59,40 @@ Ohne Lücke ging nur `evaluateAll` an `REQ-near-duplicate-detection` durch, und 
 
 Die Entwürfe liegen nicht im Repo. Der CR bleibt offen, bis je Funktion entschieden ist: eigene REQ mit TEST und Vertrag, oder kein Knoten.
 
+## Ergebnis (2026-12-13, graphVersion 1962)
+
+Neun der 15 Funktionen stehen im Modell, jede mit eigener REQ, verifizierendem TEST, Ein- und Ausgang:
+
+| Funktion | FUNC | REQ |
+|---|---|---|
+| `batchFor` | `FUNC-vorschlag-als-batch` | `REQ-vorschlag-als-ein-batch` (Kind von `REQ-suggest-vorschlag-gate-fest`; zweites Kind `REQ-vorschlag-vom-gate-angenommen` bei `FUNC-graph-suggest`) |
+| `hinweisAus` | `FUNC-umbau-hinweis-ableiten` | `REQ-umbau-hinweis-aus-befunden` |
+| `focusViolations` | `FUNC-fokusmenge-bilden` | `REQ-fokusmenge-filtert` |
+| `HookSystem` | `FUNC-hook-system` | `REQ-hooks-je-phase`, `REQ-precommit-timeout` (beide Kind von `REQ-hook-extension-points`, funktional); `REQ-hook-order-deterministic` bleibt nicht-funktional an `MOD-kernel` |
+| `groupViolationsByRule` | `FUNC-group-violations` | `REQ-befunde-gefaltet` |
+| `arbeitsmengeAusAudit` | `FUNC-arbeitsmenge-ableiten` | `REQ-arbeitsmenge-aus-audit` |
+| `schneide` | `FUNC-arbeitsmenge-schneiden` | `REQ-schnitt-auf-arbeitsmenge` |
+| `intentCoverage` | `FUNC-intent-abdeckung` | `REQ-anker-abdeckung` |
+| `exportGraphJson` | `FUNC-graph-json-serialisieren` | `REQ-graph-als-json`; `REQ-deterministic-serialization` bleibt nicht-funktional an `MOD-projections` |
+
+Offen bleiben sechs:
+
+- `mitGetragenenReq`: Der Aufrufer, das Werkzeug `graph_test_report`, hat keine FUNC und keinen Vertrag für seine Antwort. Braucht Code.
+- `evaluateAll`, `extractModeMachines`, `modeMachineOf`: Das Ergebnis hat kein Zod-Schema. Braucht Code.
+- `writeSnapshotStamp`: `SnapshotStampSchema` ist an kein SCHEMA gebunden; eine eigene REQ fehlt.
+- `toOntologyGraph`: Für den Graphen des Stores gibt es kein eigenes SCHEMA neben `SCHEMA-ontology-graph`.
+
+Folgen im Modell: keine neue Warnung zu R-02, R-21, R-30, R-31, RD-06 oder RD-07. Der Steuerwert stieg von 16,50 auf 17,00, weil drei Modulgrenzen je einen Vertrag mehr tragen; MT-02 an `MOD-kernel-measure` ist jetzt Warnung (6 Gruppen ohne gemeinsamen Vertrag).
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Bekommt jede Funktion, die eine Modulgrenze kreuzt, eine FUNC? | Nein. Jede wird am Code geprüft; nur eine Funktion mit eigener Leistung und eigenem Fluss bekommt eine FUNC, mit eigener REQ, TEST und Verträgen. Abfragen ohne Fluss, Teile einer modellierten FUNC und Fehlerklassen bleiben ohne Knoten und zählen in T-V4 weiter als fehlend. | Entscheidung des Auftraggebers am 2026-12-13; FAQ `was-ins-modell-code`, `zwei-func-ein-symbol`. |
+| Eine REQ nennt Werkzeug und Funktion in einem Satz, und das Werkzeug erfüllt sie. Wohin geht die Kante? | Die REQ wird geteilt: eine Kind-REQ für die Leistung der Funktion, erfüllt von der neuen FUNC. Trägt die Eltern-REQ Kinder, erfüllt sie niemand mehr direkt (RD-02). | Entscheidung des Auftraggebers am 2026-12-13: die Kante geht an die Funktion, die die Leistung erbringt. |
+| Funktional oder nicht-funktional? | Beschreibt die REQ ein Verhalten, ist sie funktional und eine FUNC erfüllt sie. Lässt sie sich nicht in einer Funktion abbilden, ist sie nicht-funktional und bleibt an Modul, Kette oder System. | Entscheidung des Auftraggebers am 2026-12-13. |
 
 ## Im Bau entschieden
 
