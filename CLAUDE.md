@@ -85,6 +85,11 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   order fails the suite unless it is listed as known debt, and listed debt that no longer exists
   fails it too.
 - **No binary / NUL corruption in source** — PreToolUse hook `.claude/hooks/deny-binary-source.sh`.
+- **No reading of the model snapshot past the graph tools** — PreToolUse hook
+  `.claude/hooks/deny-snapshot-read.sh` blocks it and names the call that answers (CR-GC-1135).
+- **No test selection by hand** — PreToolUse hook `.claude/hooks/deny-hand-test-selection.sh` blocks
+  a full run and a `vitest run` on files the change does not touch; it points to `npm run verify:code`.
+  A test file being edited runs directly (CR-GC-1136).
 
 ## Working on the model
 

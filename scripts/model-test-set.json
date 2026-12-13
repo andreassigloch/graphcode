@@ -6596,6 +6596,22 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/hooks.deny-hand-test-selection.test.ts": {
+      "hash": "c215349945a7b809",
+      "liest": [],
+      "laedt": [
+        ".claude/hooks/",
+        ".claude/settings.json",
+        ".env",
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/config.ts",
+        "src/kernel/package-version.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/wissensdatei.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/hooks.deny-headless-question.test.ts": {
       "hash": "d955b34cf4400039",
       "liest": [],
