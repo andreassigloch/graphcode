@@ -1065,7 +1065,8 @@
       "id": "CR-GC-1131",
       "type": "CR",
       "name": "T-V4: sieben Zod-Schemas der Grenzmenge modellieren",
-      "description": "docs/cr/open/CR-GC-1131-t-v4-sieben-zod-schemas-der-grenzmenge-m.md"
+      "description": "docs/cr/done/CR-GC-1131-t-v4-sieben-zod-schemas-der-grenzmenge-m.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1132",
@@ -1139,6 +1140,12 @@
       "type": "CR",
       "name": "Bereich @sigloch/cr fuer 0.3.0 oeffnen",
       "description": "docs/cr/open/CR-GC-1141-bereich-sigloch-cr-fuer-0-3-0-oeffnen.md"
+    },
+    {
+      "id": "CR-GC-1142",
+      "type": "CR",
+      "name": "mitHarness: ein Weg zum Store fuer vier CLI-Verben",
+      "description": "docs/cr/open/CR-GC-1142-mitharness-ein-weg-zum-store-fuer-vier-c.md"
     },
     {
       "id": "CR-GC-115",
@@ -25835,6 +25842,31 @@
     {
       "source": "CR-GC-1140",
       "target": "MOD-kernel",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "FUNC-create-harness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "FUNC-import-code-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "FUNC-import-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "FUNC-render-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "FUNC-render-verb",
       "type": "relation"
     },
     {
@@ -51671,5 +51703,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2011
+  "graphVersion": 2014
 }
