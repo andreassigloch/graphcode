@@ -32,6 +32,7 @@ import { VerlaufSchema as VerlaufSchema_SCHEMA_verlauf, rechneVerlauf as fn_FUNC
 import { VertragstestBerichtSchema as VertragstestBerichtSchema_SCHEMA_vertragstest_bericht, VertragstestSatzSchema as VertragstestSatzSchema_SCHEMA_vertragstest_satz, erzeugeVertragstests as fn_FUNC_erzeuge_vertragstests } from '../../src/projections/vertragstest.js';
 import { AuditTrailInputSchema as AuditTrailInputSchema_SCHEMA_audit_trail_input, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
 import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/surface/cli-args.js';
+import { policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
 import { SessionEntrySchema as SessionEntrySchema_SCHEMA_session_registry } from '../../src/surface/gve-session-contract.js';
 import { liveSessions as fn_FUNC_gve_sessions } from '../../src/surface/gve-sessions.js';
 import { HealthPayloadSchema as HealthPayloadSchema_SCHEMA_health_report } from '../../src/surface/health.js';
@@ -82,6 +83,8 @@ export const _FUNC_compute_readiness: (p1: z.infer<typeof RuleViolationSchema_SC
 // FUNC-compute-steering-delta — src/kernel/measure/steering-snapshot.ts#computeSteeringDelta
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_compute_steering_delta: (p1: z.infer<typeof SteeringSnapshotSchema_SCHEMA_steering_snapshot>) => (z.infer<typeof SteeringDelta_SCHEMA_steering_delta>) | Promise<z.infer<typeof SteeringDelta_SCHEMA_steering_delta>> = fn_FUNC_compute_steering_delta;
+// FUNC-config-nachziehen — src/surface/config-nachziehen.ts#policyNachziehen
+export const _FUNC_config_nachziehen: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (void) | Promise<void> = fn_FUNC_config_nachziehen;
 // FUNC-cr-groups — src/loop/se-plan.ts#crGroups
 export const _FUNC_cr_groups: (p1: z.infer<typeof CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage>) => (z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>) | Promise<z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>> = fn_FUNC_cr_groups;
 // FUNC-create-harness: nicht prüfbar — Richtung offen: FLOW-harness-handle, FLOW-harness-request-own-kuzu

@@ -45,12 +45,26 @@ Entscheidung des Auftraggebers am 2026-12-13: Die Zod-Schemas, die eine Modulgre
 
 ---
 
+## Ergebnis (2026-12-13, graphVersion 1951)
+
+- Sieben SCHEMA, sieben TEST, sieben Vertragstests mit zusammen 297 Fällen, alle grün und gemeldet.
+- SCHEMA: 27 von 45 im Modell, 18 fehlen (vorher 20 von 45). Es fehlt kein Zod-Schema und kein abgeleiteter Typ mehr.
+- `rules_get_violations` mit `scope: "all"`: kein Fehler.
+
+## Im Bau entschieden
+
+- Der Erzeuger verwarf bei `SCHEMA-graphcode-config` drei Fälle an `metricPolicy.apTable` (Obergrenze 10 wird angenommen). Die Stelle gehört zum Vertrag `MetricPolicySchema` aus contracts, nicht zu diesem CR.
+- Kein bestehender FLOW trägt genau eine dieser sieben Formen; keiner wurde umgehängt.
+- RC-09 meldete nach der Bindung von `SCHEMA-graphcode-config`: `src/surface/config-nachziehen.ts` parst den Vertrag, das Modell kannte die Datei nicht. Neu sind `FUNC-config-nachziehen` (`policyNachziehen`), `FLOW-config-nachziehen-aufruf` von `FUNC-upgrade` und `FLOW-config-nachgezogen` zu `FUNC-load-config`. `REQ-update-traegt-policy-ein` erfüllt jetzt `FUNC-config-nachziehen` statt `FUNC-upgrade`. `FUNC-load-config` steht zusätzlich in `FCHAIN-repo-lifecycle`; `tests/config-nachziehen.test.ts` prüft die Übergabe.
+- Der Steuerwert steigt von 16,25 auf 16,50: Die Grenze von `MOD-surface` trägt einen Vertrag mehr (70 statt 69).
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Bekommt ein Zod-Schema, das eine Modulgrenze kreuzt, aber nur Teil eines größeren Vertrags ist, einen eigenen Knoten? | Ja, als SCHEMA mit erzeugtem Vertragstest, ohne eigenen FLOW. | FAQ `flow-ein-schema`, Punkt 5. Entscheidung des Auftraggebers am 2026-12-13. |
 
 ## Im Bau entschieden
 

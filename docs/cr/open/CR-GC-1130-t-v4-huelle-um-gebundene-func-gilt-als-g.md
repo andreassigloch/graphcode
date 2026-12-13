@@ -55,12 +55,25 @@ Gedeckt werden die fünf Registrierfunktionen und `GraphCodeHarness`. Es fehlen 
 
 ---
 
+## Ergebnis (2026-12-13, graphVersion 1949)
+
+- FUNC: 24 von 72 im Modell, 48 fehlen (vorher 18 von 72, 54 fehlen).
+- Gedeckt sind sechs Hüllen: `GraphCodeHarness` und die fünf Registrierfunktionen. `HookSystem`, `ConfigError` und `StoreOwnershipError` fehlen weiter.
+- Die fünf Testfälle waren vor dem Bau rot; danach 17 von 17 grün. Die sechs Tests, die das Messskript laden, sind grün.
+- Akzeptanz 3: Die Zeile T-V4 schreibt der nächste Lauf von `npm run messung`.
+
+## Im Bau entschieden
+
+- Ein Name im Rumpf zählt, wenn er dort als Methode oder als Schlüssel eines Objekts steht, auf jeder Tiefe. Ein nur aufgerufener Name zählt nicht.
+- Die Erkennung des Rumpfs ist Textanalyse; Kommentare und Inhalte von Zeichenketten sind vorher entfernt.
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Zählt eine Registrierfunktion oder Klasse als fehlend, wenn ein Werkzeug oder eine Methode in ihr schon FUNC ist? | Nein, sie gilt als gedeckt. Nur ein Knoten vom Typ FUNC deckt; ein Symbol der obersten Ebene deckt nichts. | Die FAQ `zwei-func-ein-symbol` verbietet einen zweiten Knoten für dieselbe Implementierung. Entscheidung des Auftraggebers am 2026-12-13. |
 
 ## Im Bau entschieden
 

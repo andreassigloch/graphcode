@@ -6511,6 +6511,20 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-config-nachgezogen",
+      "type": "FLOW",
+      "name": "Nachgezogene Config",
+      "description": "Die nachgezogene graphcode.config.jsonc auf der Platte, gegen den Vertrag der Config geprueft; der naechste Start laedt sie. Beleg: src/surface/config-nachziehen.ts, writeFileSync; tests/config-nachziehen.test.ts laedt sie danach. (CR-GC-1131)",
+      "sync": "async"
+    },
+    {
+      "id": "FLOW-config-nachziehen-aufruf",
+      "type": "FLOW",
+      "name": "Aufruf Config nachziehen",
+      "description": "upgrade ruft policyNachziehen mit der Repo-Wurzel, erst im Probelauf, dann schreibend. Beleg: src/surface/upgrade.ts. (CR-GC-1131)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-config-request",
       "type": "FLOW",
       "name": "Konfiguration laden",
@@ -8820,6 +8834,17 @@
       "realRef": {
         "file": "src/kernel/measure/steering-snapshot.ts",
         "symbol": "computeSteeringDelta",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "FUNC-config-nachziehen",
+      "type": "FUNC",
+      "name": "Config nachziehen",
+      "description": "Traegt fehlende Pflichtfelder in eine bestehende graphcode.config.jsonc ein: Felder der Metrik-Policy, frameTextLanguage und importDoc, je mit dem Startwert. Liest die Datei roh, prueft das Ergebnis gegen den Vertrag der Config und laesst gesetzte Werte und Kommentare zeichengleich. Im Probelauf nennt sie nur die fehlenden Felder. (CR-GC-915, CR-GC-1131)",
+      "realRef": {
+        "file": "src/surface/config-nachziehen.ts",
+        "symbol": "policyNachziehen",
         "lang": "ts"
       }
     },
@@ -19483,7 +19508,9 @@
         {
           "file": "tests/vertrag/SCHEMA-frame-text-language.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -19616,7 +19643,9 @@
         {
           "file": "tests/vertrag/SCHEMA-graphcode-config.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -19644,7 +19673,9 @@
         {
           "file": "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -20177,7 +20208,9 @@
         {
           "file": "tests/vertrag/SCHEMA-policy-source.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -20492,7 +20525,9 @@
         {
           "file": "tests/vertrag/SCHEMA-steer-advisory.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -20764,7 +20799,9 @@
         {
           "file": "tests/vertrag/SCHEMA-umbau-hinweis.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -20882,7 +20919,9 @@
         {
           "file": "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-13T15:32:02.445Z"
         }
       ]
     },
@@ -23596,6 +23635,11 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "FUNC-config-nachziehen",
+      "type": "relation"
     },
     {
       "source": "CR-GC-1131",
@@ -33060,6 +33104,11 @@
     },
     {
       "source": "FCHAIN-repo-lifecycle",
+      "target": "FUNC-config-nachziehen",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-repo-lifecycle",
       "target": "FUNC-guardrails-content",
       "type": "compose"
     },
@@ -33071,6 +33120,11 @@
     {
       "source": "FCHAIN-repo-lifecycle",
       "target": "FUNC-init-verb",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-repo-lifecycle",
+      "target": "FUNC-load-config",
       "type": "compose"
     },
     {
@@ -34817,6 +34871,26 @@
     {
       "source": "FLOW-completeness-request",
       "target": "SCHEMA-rule-violation",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-config-nachgezogen",
+      "target": "FUNC-load-config",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-nachgezogen",
+      "target": "SCHEMA-graphcode-config",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-config-nachziehen-aufruf",
+      "target": "FUNC-config-nachziehen",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-nachziehen-aufruf",
+      "target": "SCHEMA-cli-command",
       "type": "relation"
     },
     {
@@ -38356,6 +38430,11 @@
     },
     {
       "source": "FUNC-block-bedienung",
+      "target": "FUNC-config-nachziehen",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
       "target": "FUNC-graph-import-doc-structure",
       "type": "compose"
     },
@@ -39102,6 +39181,21 @@
     {
       "source": "FUNC-compute-steering-delta",
       "target": "REQ-steering-delta-in-answer-tested",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-config-nachziehen",
+      "target": "MOD-surface",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-config-nachziehen",
+      "target": "FLOW-config-nachgezogen",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-config-nachziehen",
+      "target": "REQ-update-traegt-policy-ein",
       "type": "satisfy"
     },
     {
@@ -41779,13 +41873,13 @@
     },
     {
       "source": "FUNC-upgrade",
-      "target": "FLOW-install-result-upgrade",
+      "target": "FLOW-config-nachziehen-aufruf",
       "type": "io"
     },
     {
       "source": "FUNC-upgrade",
-      "target": "REQ-update-traegt-policy-ein",
-      "type": "satisfy"
+      "target": "FLOW-install-result-upgrade",
+      "type": "io"
     },
     {
       "source": "FUNC-upgrade",
@@ -47902,5 +47996,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1949
+  "graphVersion": 1951
 }
