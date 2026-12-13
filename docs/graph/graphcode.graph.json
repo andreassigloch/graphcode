@@ -1151,7 +1151,8 @@
       "id": "CR-GC-1142",
       "type": "CR",
       "name": "mitHarness: ein Weg zum Store fuer vier CLI-Verben",
-      "description": "docs/cr/open/CR-GC-1142-mitharness-ein-weg-zum-store-fuer-vier-c.md"
+      "description": "docs/cr/done/CR-GC-1142-mitharness-ein-weg-zum-store-fuer-vier-c.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1143",
@@ -7254,17 +7255,10 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-harness-request-import-code",
+      "id": "FLOW-harness-request-mit-harness",
       "type": "FLOW",
-      "name": "Harness-Anfrage (import-code)",
-      "description": "Repo-Wurzel und Scope, mit denen import-code createHarness ruft. Beleg: src/surface/import-code-verb.ts.",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-harness-request-import-sysml",
-      "type": "FLOW",
-      "name": "Harness-Anfrage (import-sysml)",
-      "description": "Repo-Wurzel und Scope, mit denen graphcode import-sysml createHarness ruft. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
+      "name": "Harness-Anfrage (mitHarness)",
+      "description": "Repo-Wurzel und Scope, mit denen mitHarness createHarness ruft. Beleg: src/surface/mit-harness.ts. (CR-GC-1142)",
       "sync": "sync"
     },
     {
@@ -7278,20 +7272,6 @@
         "symbol": "ownKuzu",
         "lang": "ts"
       }
-    },
-    {
-      "id": "FLOW-harness-request-render",
-      "type": "FLOW",
-      "name": "Harness-Anfrage (render)",
-      "description": "Repo-Wurzel und Scope, mit denen graphcode render createHarness ruft. Beleg: src/surface/render-verb.ts. (CR-GC-909)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-harness-request-render-sysml",
-      "type": "FLOW",
-      "name": "Harness-Anfrage (render sysml)",
-      "description": "Repo-Wurzel und Scope, mit denen graphcode render sysml createHarness ruft. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
-      "sync": "sync"
     },
     {
       "id": "FLOW-harness-request-rewind",
@@ -7804,6 +7784,34 @@
       "type": "FLOW",
       "name": "Kennzahl-Anfrage",
       "description": "Der Graph der Arbeitskopie, den graph_metrics an die Kennzahl-Rechnungen gibt. Beleg: src/projections/metrics.ts.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-mit-harness-anfrage-import-code",
+      "type": "FLOW",
+      "name": "Auftrag an mitHarness (import-code)",
+      "description": "Repo und Arbeit, mit denen graphcode import-code mitHarness ruft. Beleg: src/surface/import-code-verb.ts. (CR-GC-1142)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-mit-harness-anfrage-import-sysml",
+      "type": "FLOW",
+      "name": "Auftrag an mitHarness (import-sysml)",
+      "description": "Repo und Arbeit, mit denen graphcode import-sysml mitHarness ruft. Beleg: src/surface/sysml-verbs.ts. (CR-GC-1142)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-mit-harness-anfrage-render",
+      "type": "FLOW",
+      "name": "Auftrag an mitHarness (render)",
+      "description": "Repo und Arbeit, mit denen graphcode render mitHarness ruft. Beleg: src/surface/render-verb.ts. (CR-GC-1142)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-mit-harness-anfrage-render-sysml",
+      "type": "FLOW",
+      "name": "Auftrag an mitHarness (render sysml)",
+      "description": "Repo und Arbeit, mit denen graphcode render sysml mitHarness ruft. Beleg: src/surface/sysml-verbs.ts. (CR-GC-1142)",
       "sync": "sync"
     },
     {
@@ -8325,31 +8333,10 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-seed-request-import-code",
+      "id": "FLOW-seed-request-mit-harness",
       "type": "FLOW",
-      "name": "Erstbefuellung (import-code)",
-      "description": "Die Erstbefuellung eines leeren Stores vor dem Code-Import. Beleg: src/surface/import-code-verb.ts.",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-seed-request-import-sysml",
-      "type": "FLOW",
-      "name": "Erstbefuellung (import-sysml)",
-      "description": "Die Erstbefuellung eines leeren Stores, bevor graphcode import-sysml den Bestand liest. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-seed-request-render",
-      "type": "FLOW",
-      "name": "Erstbefuellung (render)",
-      "description": "Die Erstbefuellung eines leeren Stores, bevor graphcode render die Sicht rendert. Beleg: src/surface/render-verb.ts. (CR-GC-909)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-seed-request-render-sysml",
-      "type": "FLOW",
-      "name": "Erstbefuellung (render sysml)",
-      "description": "Die Erstbefuellung eines leeren Stores, bevor graphcode render sysml exportiert. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
+      "name": "Erstbefuellung (mitHarness)",
+      "description": "Die Erstbefuellung eines leeren Stores, bevor mitHarness die Arbeit des Verbs faehrt. Beleg: src/surface/mit-harness.ts. (CR-GC-1142)",
       "sync": "sync"
     },
     {
@@ -8554,24 +8541,10 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-store-close-import-sysml",
+      "id": "FLOW-store-close-mit-harness",
       "type": "FLOW",
-      "name": "Store schliessen (import-sysml)",
-      "description": "Das Schliessen des Stores am Ende von graphcode import-sysml: harness.close ruft GraphStore.close. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-store-close-render",
-      "type": "FLOW",
-      "name": "Store schliessen (render)",
-      "description": "Das Schliessen des Stores am Ende von graphcode render: harness.close ruft GraphStore.close. Beleg: src/surface/render-verb.ts. (CR-GC-909)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-store-close-render-sysml",
-      "type": "FLOW",
-      "name": "Store schliessen (render sysml)",
-      "description": "Das Schliessen des Stores am Ende von graphcode render sysml: harness.close ruft GraphStore.close. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
+      "name": "Store schliessen (mitHarness)",
+      "description": "Das Schliessen des Stores am Ende von mitHarness: harness.close ruft GraphStore.close. Beleg: src/surface/mit-harness.ts. (CR-GC-1142)",
       "sync": "sync"
     },
     {
@@ -8596,17 +8569,10 @@
       "sync": "sync"
     },
     {
-      "id": "FLOW-store-open-import-code",
+      "id": "FLOW-store-open-mit-harness",
       "type": "FLOW",
-      "name": "Store oeffnen (import-code)",
-      "description": "Der Aufruf harness.initialize aus import-code. Beleg: src/surface/import-code-verb.ts.",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-store-open-import-sysml",
-      "type": "FLOW",
-      "name": "Store oeffnen (import-sysml)",
-      "description": "Der Aufruf harness.initialize aus graphcode import-sysml. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
+      "name": "Store oeffnen (mitHarness)",
+      "description": "Der Aufruf harness.initialize aus mitHarness. Beleg: src/surface/mit-harness.ts. (CR-GC-1142)",
       "sync": "sync"
     },
     {
@@ -8614,20 +8580,6 @@
       "type": "FLOW",
       "name": "Store oeffnen (ownKuzu)",
       "description": "Der Aufruf harness.initialize aus ownKuzu. Beleg: src/kernel/own-kuzu.ts.",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-store-open-render",
-      "type": "FLOW",
-      "name": "Store oeffnen (render)",
-      "description": "Der Aufruf harness.initialize aus graphcode render. Beleg: src/surface/render-verb.ts. (CR-GC-909)",
-      "sync": "sync"
-    },
-    {
-      "id": "FLOW-store-open-render-sysml",
-      "type": "FLOW",
-      "name": "Store oeffnen (render sysml)",
-      "description": "Der Aufruf harness.initialize aus graphcode render sysml. Beleg: src/surface/sysml-verbs.ts, mitHarness. (CR-GC-1084)",
       "sync": "sync"
     },
     {
@@ -10077,6 +10029,18 @@
       "realRef": {
         "file": "src/kernel/merge.ts",
         "symbol": "replayBranchLog",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "FUNC-mit-harness",
+      "type": "FUNC",
+      "name": "mitHarness",
+      "description": "Der eine Weg, auf dem ein Verb der CLI den Store fuer einen Lauf benutzt: Harness auf dem Repo oeffnen, einen leeren Store aus dem committeten Snapshot fuellen, die Arbeit des Verbs fahren, den Store immer schliessen. (CR-GC-1142)",
+      "status": "done",
+      "realRef": {
+        "file": "src/surface/mit-harness.ts",
+        "symbol": "mitHarness",
         "lang": "ts"
       }
     },
@@ -12511,6 +12475,15 @@
       "type": "REQ",
       "name": "Risikotraeger und Betrachtungsumfang in graph_metrics",
       "description": "graph_metrics MUSS in jeder Antwort die Risikotraeger liefern, je Risiko seine Traeger und Erfueller und je Traeger seine Risiken, und auf Anfrage den Betrachtungsumfang der genannten Funktionen oder Ketten: ihre Module, die Ketten durch sie und jede Anforderung daran und am System. Gerechnet wird an EINER Stelle in contracts; das Werkzeug reicht durch. Eine angefragte Kennung, die keine Funktion oder Kette des Modells ist, MUSS es mit ihrem Namen ablehnen statt einen Umfang zu liefern.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-mit-harness-schliesst-store",
+      "type": "REQ",
+      "name": "Store nach dem Lauf eines Verbs geschlossen",
+      "description": "Wenn ein Verb der CLI seine Arbeit ueber mitHarness faehrt, dann ist der Store nach dem Lauf geschlossen, auch wenn die Arbeit einen Fehler wirft. (CR-GC-1142)",
       "kinds": [
         "functional"
       ]
@@ -15530,6 +15503,17 @@
       }
     },
     {
+      "id": "SCHEMA-mit-harness-anfrage",
+      "type": "SCHEMA",
+      "name": "Anfrage mitHarness",
+      "description": "Anfrage an mitHarness: repoRoot und fn, die Arbeit am geoeffneten Harness; die Arbeit gibt nichts zurueck. (CR-GC-1142)",
+      "realRef": {
+        "file": "src/surface/mit-harness.ts",
+        "symbol": "MitHarnessAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-mode-machine-coverage",
       "type": "SCHEMA",
       "name": "Abdeckung der Modus-Pruefung",
@@ -16450,7 +16434,7 @@
           "tool": "vitest",
           "level": "performance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16468,7 +16452,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16489,7 +16473,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16504,14 +16488,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/suggest.ranks-the-delivered-edit.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16541,7 +16525,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16556,7 +16540,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16572,7 +16556,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16587,7 +16571,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16617,7 +16601,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16636,7 +16620,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16651,7 +16635,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16666,14 +16650,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/auto-export.shutdown-flush.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16689,7 +16673,7 @@
           "tool": "vitest",
           "level": "performance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16724,7 +16708,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16739,7 +16723,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16792,7 +16776,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16807,7 +16791,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16835,9 +16819,7 @@
         {
           "file": "tests/cli-pipe-ausgabe.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -16855,23 +16837,17 @@
         {
           "file": "tests/cli.scaffold.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "integration"
         },
         {
           "file": "tests/knowledge-binding.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "integration"
         },
         {
           "file": "tests/gitignore.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "integration"
         }
       ]
     },
@@ -16888,7 +16864,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -16902,7 +16878,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16947,7 +16923,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16962,7 +16938,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16977,7 +16953,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -16990,9 +16966,7 @@
         {
           "file": "tests/constraint-ein-schreibweg.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "unit"
         }
       ]
     },
@@ -17020,9 +16994,7 @@
         {
           "file": "tests/contracts.kernel.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -17037,7 +17009,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17052,7 +17024,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17067,7 +17039,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17089,7 +17061,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17108,7 +17080,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17201,7 +17173,7 @@
           "tool": "vitest",
           "level": "e2e",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17219,9 +17191,7 @@
         {
           "file": "tests/exporter.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "conformance"
         }
       ]
     },
@@ -17247,7 +17217,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17262,7 +17232,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17277,7 +17247,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17292,7 +17262,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17307,7 +17277,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17322,7 +17292,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17352,7 +17322,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17367,7 +17337,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17382,7 +17352,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17397,7 +17367,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17418,7 +17388,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17455,7 +17425,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17470,7 +17440,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17500,7 +17470,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17515,7 +17485,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17532,7 +17502,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17550,7 +17520,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17565,7 +17535,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17580,7 +17550,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17596,7 +17566,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17613,7 +17583,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17629,7 +17599,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17672,9 +17642,7 @@
         {
           "file": "tests/harness-handle.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -17719,7 +17687,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17738,7 +17706,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17768,7 +17736,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17788,7 +17756,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17801,16 +17769,12 @@
         {
           "file": "tests/import-code-umbenennung.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         },
         {
           "file": "tests/import-code-befund-element.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -17823,9 +17787,7 @@
         {
           "file": "tests/import-code-verb.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -17840,7 +17802,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17870,7 +17832,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17900,7 +17862,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17914,9 +17876,7 @@
         {
           "file": "tests/import-modus.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -17931,7 +17891,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17946,7 +17906,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17960,9 +17920,7 @@
         {
           "file": "tests/import-sysml.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "integration"
         }
       ]
     },
@@ -17977,7 +17935,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -17992,7 +17950,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18023,7 +17981,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18087,7 +18045,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -18109,7 +18067,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18159,14 +18117,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/trajectory.feed-anchor.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18181,7 +18139,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18199,7 +18157,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18214,7 +18172,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18234,7 +18192,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18282,7 +18240,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18299,7 +18257,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18319,7 +18277,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18339,7 +18297,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18359,7 +18317,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18384,7 +18342,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18406,7 +18364,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18421,7 +18379,22 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-mit-harness",
+      "type": "TEST",
+      "name": "Abnahme von mitHarness",
+      "description": "Abnahme von mitHarness am echten Store: leerer Store wird gefuellt, nach dem Lauf und nach einem Fehler der Arbeit laesst sich der Store neu oeffnen, waehrend der Arbeit nicht; dazu der Vertrag der Anfrage. (CR-GC-1142)",
+      "method": "test",
+      "level": "integration",
+      "testRefs": [
+        {
+          "file": "tests/mit-harness.test.ts",
+          "tool": "vitest",
+          "level": "integration"
         }
       ]
     },
@@ -18436,7 +18409,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18451,7 +18424,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18471,21 +18444,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/gate.io02-blocks.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/graph-store.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18500,7 +18473,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18513,9 +18486,7 @@
         {
           "file": "tests/mutate.schema-guard.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -18530,21 +18501,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/mcp.mutate-violation-grouping.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/mcp.silent-advisories.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18559,7 +18530,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18579,7 +18550,7 @@
           "tool": "vitest",
           "level": "e2e",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18601,7 +18572,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18616,7 +18587,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18631,7 +18602,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18647,7 +18618,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18662,7 +18633,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18677,7 +18648,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18692,7 +18663,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18707,7 +18678,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18722,7 +18693,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18741,14 +18712,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/hooks.prompt-relay.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18763,7 +18734,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -18785,7 +18756,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18800,7 +18771,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18836,7 +18807,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18854,7 +18825,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18869,7 +18840,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18885,7 +18856,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18907,7 +18878,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18921,9 +18892,7 @@
         {
           "file": "tests/render-sysml.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -18938,9 +18907,7 @@
         {
           "file": "tests/render-verb.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -18957,7 +18924,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -18972,7 +18939,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19029,7 +18996,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19049,14 +19016,14 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19071,7 +19038,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19090,7 +19057,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19105,7 +19072,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19120,21 +19087,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/evaluation.rule-catalog.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/readiness-conformance-skip.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19156,7 +19123,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19171,7 +19138,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/rc04.erzeuger-parst-loop-projections.test.ts",
@@ -19245,7 +19212,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19260,7 +19227,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19275,7 +19242,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19308,7 +19275,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19323,7 +19290,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19338,21 +19305,21 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/evaluation.reconciliation.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19367,7 +19334,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19414,7 +19381,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19537,7 +19504,9 @@
         {
           "file": "tests/skill-cr-ueber-aise.test.ts",
           "tool": "vitest",
-          "level": "conformance"
+          "level": "conformance",
+          "result": "passed",
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19602,14 +19571,14 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/skill-import-code-recovery.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19720,7 +19689,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19738,7 +19707,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19826,7 +19795,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19845,7 +19814,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19866,7 +19835,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19881,7 +19850,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19938,7 +19907,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19957,7 +19926,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19972,7 +19941,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -19987,21 +19956,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/suggest.merge.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/suggest.rehang.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20016,14 +19985,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/suggest.gleiche-vorschlaege.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20038,7 +20007,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20053,7 +20022,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20075,7 +20044,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20090,14 +20059,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/commit-ruecknahme.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20115,7 +20084,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20130,7 +20099,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20147,7 +20116,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20161,7 +20130,7 @@
           "file": "tests/testreport.kopf-bindung.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20178,7 +20147,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20193,14 +20162,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/testreport.ungueltige-testrefs.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20215,7 +20184,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20230,28 +20199,28 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/no-default-policy-when-judging.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20294,7 +20263,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20309,7 +20278,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20330,7 +20299,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20347,7 +20316,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20362,7 +20331,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20392,7 +20361,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20407,7 +20376,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/config-nachziehen.test.ts",
@@ -20429,7 +20398,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20444,7 +20413,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -20682,9 +20651,7 @@
         {
           "file": "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -20893,9 +20860,7 @@
         {
           "file": "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -20908,9 +20873,7 @@
         {
           "file": "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -20923,9 +20886,7 @@
         {
           "file": "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -20953,9 +20914,7 @@
         {
           "file": "tests/vertrag/SCHEMA-extract-mode-machines-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21268,9 +21227,7 @@
         {
           "file": "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21283,9 +21240,7 @@
         {
           "file": "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21493,9 +21448,7 @@
         {
           "file": "tests/vertrag/SCHEMA-import-summary.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21509,9 +21462,7 @@
         {
           "file": "tests/vertrag/SCHEMA-import-sysml-optionen.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21525,9 +21476,7 @@
         {
           "file": "tests/vertrag/SCHEMA-import-sysml-summary.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21630,9 +21579,7 @@
         {
           "file": "tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21645,9 +21592,7 @@
         {
           "file": "tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21765,9 +21710,7 @@
         {
           "file": "tests/vertrag/SCHEMA-mode-machine-extraction.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21840,16 +21783,12 @@
         {
           "file": "tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         },
         {
           "file": "tests/mcp.mutate-answer.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         }
       ]
     },
@@ -21862,9 +21801,7 @@
         {
           "file": "tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21923,9 +21860,7 @@
         {
           "file": "tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -21938,9 +21873,7 @@
         {
           "file": "tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -22073,9 +22006,7 @@
         {
           "file": "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -22089,9 +22020,7 @@
         {
           "file": "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -22105,9 +22034,7 @@
         {
           "file": "tests/vertrag/SCHEMA-render-sysml-summary.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -22137,7 +22064,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -22182,7 +22109,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -22741,7 +22668,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -22938,7 +22865,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -22968,7 +22895,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -23013,7 +22940,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -23043,7 +22970,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -23073,7 +23000,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -23088,7 +23015,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -23103,14 +23030,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/read-tools.scope.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         },
         {
           "file": "tests/working-set.test.ts",
@@ -23132,7 +23059,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "ranAt": "2026-12-13T21:43:59.111Z"
         }
       ]
     },
@@ -26004,12 +25931,27 @@
     },
     {
       "source": "CR-GC-1142",
+      "target": "FUNC-mit-harness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
       "target": "FUNC-render-sysml-verb",
       "type": "relation"
     },
     {
       "source": "CR-GC-1142",
       "target": "FUNC-render-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "REQ-mit-harness-schliesst-store",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1142",
+      "target": "SCHEMA-mit-harness-anfrage",
       "type": "relation"
     },
     {
@@ -35136,6 +35078,11 @@
       "type": "compose"
     },
     {
+      "source": "FCHAIN-import-sysml",
+      "target": "FUNC-mit-harness",
+      "type": "compose"
+    },
+    {
       "source": "FCHAIN-live-update",
       "target": "FUNC-agent-loop",
       "type": "compose"
@@ -35307,6 +35254,11 @@
     },
     {
       "source": "FCHAIN-model-import",
+      "target": "FUNC-mit-harness",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-model-import",
       "target": "FUNC-mutate",
       "type": "compose"
     },
@@ -35428,12 +35380,22 @@
     },
     {
       "source": "FCHAIN-render-document",
+      "target": "FUNC-mit-harness",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-render-document",
       "target": "FUNC-render-verb",
       "type": "compose"
     },
     {
       "source": "FCHAIN-render-sysml",
       "target": "FUNC-extract-mode-machines",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-render-sysml",
+      "target": "FUNC-mit-harness",
       "type": "compose"
     },
     {
@@ -35865,6 +35827,11 @@
     {
       "source": "FCHAIN-skill-import-code",
       "target": "FUNC-import-code-verb",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-skill-import-code",
+      "target": "FUNC-mit-harness",
       "type": "compose"
     },
     {
@@ -38166,6 +38133,11 @@
     },
     {
       "source": "FLOW-graph-state",
+      "target": "FUNC-import-sysml-verb",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-graph-state",
       "target": "FUNC-merge-nodes",
       "type": "io",
       "weight": 1,
@@ -38181,6 +38153,16 @@
     {
       "source": "FLOW-graph-state",
       "target": "FUNC-read-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-graph-state",
+      "target": "FUNC-render-sysml-verb",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-graph-state",
+      "target": "FUNC-render-verb",
       "type": "io"
     },
     {
@@ -38267,7 +38249,7 @@
     },
     {
       "source": "FLOW-harness-handle",
-      "target": "FUNC-import-code-verb",
+      "target": "FUNC-mit-harness",
       "type": "io"
     },
     {
@@ -38311,22 +38293,12 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-harness-request-import-code",
+      "source": "FLOW-harness-request-mit-harness",
       "target": "FUNC-create-harness",
       "type": "io"
     },
     {
-      "source": "FLOW-harness-request-import-code",
-      "target": "SCHEMA-harness-config",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-harness-request-import-sysml",
-      "target": "FUNC-create-harness",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-harness-request-import-sysml",
+      "source": "FLOW-harness-request-mit-harness",
       "target": "SCHEMA-harness-config",
       "type": "relation"
     },
@@ -38337,26 +38309,6 @@
     },
     {
       "source": "FLOW-harness-request-own-kuzu",
-      "target": "SCHEMA-harness-config",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-harness-request-render",
-      "target": "FUNC-create-harness",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-harness-request-render",
-      "target": "SCHEMA-harness-config",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-harness-request-render-sysml",
-      "target": "FUNC-create-harness",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-harness-request-render-sysml",
       "target": "SCHEMA-harness-config",
       "type": "relation"
     },
@@ -39130,6 +39082,46 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-mit-harness-anfrage-import-code",
+      "target": "FUNC-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-import-code",
+      "target": "SCHEMA-mit-harness-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-import-sysml",
+      "target": "FUNC-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-import-sysml",
+      "target": "SCHEMA-mit-harness-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-render",
+      "target": "FUNC-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-render",
+      "target": "SCHEMA-mit-harness-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-render-sysml",
+      "target": "FUNC-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-mit-harness-anfrage-render-sysml",
+      "target": "SCHEMA-mit-harness-anfrage",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-module-metrics",
       "target": "FUNC-graph-metrics",
       "type": "io"
@@ -39900,42 +39892,12 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-seed-request-import-code",
+      "source": "FLOW-seed-request-mit-harness",
       "target": "FUNC-seed-from-json",
       "type": "io"
     },
     {
-      "source": "FLOW-seed-request-import-code",
-      "target": "SCHEMA-ontology-json",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-seed-request-import-sysml",
-      "target": "FUNC-seed-from-json",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-seed-request-import-sysml",
-      "target": "SCHEMA-ontology-json",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-seed-request-render",
-      "target": "FUNC-seed-from-json",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-seed-request-render",
-      "target": "SCHEMA-ontology-json",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-seed-request-render-sysml",
-      "target": "FUNC-seed-from-json",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-seed-request-render-sysml",
+      "source": "FLOW-seed-request-mit-harness",
       "target": "SCHEMA-ontology-json",
       "type": "relation"
     },
@@ -40350,32 +40312,12 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-store-close-import-sysml",
+      "source": "FLOW-store-close-mit-harness",
       "target": "FUNC-graph-store",
       "type": "io"
     },
     {
-      "source": "FLOW-store-close-import-sysml",
-      "target": "SCHEMA-harness-handle",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-store-close-render",
-      "target": "FUNC-graph-store",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-store-close-render",
-      "target": "SCHEMA-harness-handle",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-store-close-render-sysml",
-      "target": "FUNC-graph-store",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-store-close-render-sysml",
+      "source": "FLOW-store-close-mit-harness",
       "target": "SCHEMA-harness-handle",
       "type": "relation"
     },
@@ -40410,22 +40352,12 @@
       "type": "relation"
     },
     {
-      "source": "FLOW-store-open-import-code",
+      "source": "FLOW-store-open-mit-harness",
       "target": "FUNC-open-store",
       "type": "io"
     },
     {
-      "source": "FLOW-store-open-import-code",
-      "target": "SCHEMA-harness-handle",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-store-open-import-sysml",
-      "target": "FUNC-open-store",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-store-open-import-sysml",
+      "source": "FLOW-store-open-mit-harness",
       "target": "SCHEMA-harness-handle",
       "type": "relation"
     },
@@ -40436,26 +40368,6 @@
     },
     {
       "source": "FLOW-store-open-own-kuzu",
-      "target": "SCHEMA-harness-handle",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-store-open-render",
-      "target": "FUNC-open-store",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-store-open-render",
-      "target": "SCHEMA-harness-handle",
-      "type": "relation"
-    },
-    {
-      "source": "FLOW-store-open-render-sysml",
-      "target": "FUNC-open-store",
-      "type": "io"
-    },
-    {
-      "source": "FLOW-store-open-render-sysml",
       "target": "SCHEMA-harness-handle",
       "type": "relation"
     },
@@ -41656,6 +41568,11 @@
     {
       "source": "FUNC-block-bedienung",
       "target": "FUNC-measure-test-schlupf",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-mit-harness",
       "type": "compose"
     },
     {
@@ -43815,11 +43732,6 @@
     },
     {
       "source": "FUNC-import-code-verb",
-      "target": "FLOW-harness-request-import-code",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-code-verb",
       "target": "FLOW-import-summary",
       "type": "io"
     },
@@ -43830,17 +43742,12 @@
     },
     {
       "source": "FUNC-import-code-verb",
+      "target": "FLOW-mit-harness-anfrage-import-code",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-import-code-verb",
       "target": "FLOW-mutate-cmd-import-code-verb",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-code-verb",
-      "target": "FLOW-seed-request-import-code",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-code-verb",
-      "target": "FLOW-store-open-import-code",
       "type": "io"
     },
     {
@@ -43900,32 +43807,17 @@
     },
     {
       "source": "FUNC-import-sysml-verb",
-      "target": "FLOW-harness-request-import-sysml",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-sysml-verb",
       "target": "FLOW-import-sysml-summary",
       "type": "io"
     },
     {
       "source": "FUNC-import-sysml-verb",
+      "target": "FLOW-mit-harness-anfrage-import-sysml",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-import-sysml-verb",
       "target": "FLOW-mutate-cmd-import-sysml-verb",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-sysml-verb",
-      "target": "FLOW-seed-request-import-sysml",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-sysml-verb",
-      "target": "FLOW-store-close-import-sysml",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-import-sysml-verb",
-      "target": "FLOW-store-open-import-sysml",
       "type": "io"
     },
     {
@@ -44067,6 +43959,36 @@
     {
       "source": "FUNC-merge-nodes",
       "target": "REQ-merge-ohne-konflikt",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "MOD-surface",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "FLOW-harness-request-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "FLOW-seed-request-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "FLOW-store-close-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "FLOW-store-open-mit-harness",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-mit-harness",
+      "target": "REQ-mit-harness-schliesst-store",
       "type": "satisfy"
     },
     {
@@ -44343,27 +44265,12 @@
     },
     {
       "source": "FUNC-render-sysml-verb",
-      "target": "FLOW-harness-request-render-sysml",
+      "target": "FLOW-mit-harness-anfrage-render-sysml",
       "type": "io"
     },
     {
       "source": "FUNC-render-sysml-verb",
       "target": "FLOW-render-sysml-summary",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-sysml-verb",
-      "target": "FLOW-seed-request-render-sysml",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-sysml-verb",
-      "target": "FLOW-store-close-render-sysml",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-sysml-verb",
-      "target": "FLOW-store-open-render-sysml",
       "type": "io"
     },
     {
@@ -44378,7 +44285,7 @@
     },
     {
       "source": "FUNC-render-verb",
-      "target": "FLOW-harness-request-render",
+      "target": "FLOW-mit-harness-anfrage-render",
       "type": "io"
     },
     {
@@ -44389,21 +44296,6 @@
     {
       "source": "FUNC-render-verb",
       "target": "FLOW-render-view-request",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-verb",
-      "target": "FLOW-seed-request-render",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-verb",
-      "target": "FLOW-store-close-render",
-      "type": "io"
-    },
-    {
-      "source": "FUNC-render-verb",
-      "target": "FLOW-store-open-render",
       "type": "io"
     },
     {
@@ -47072,6 +46964,11 @@
     },
     {
       "source": "REQ-single-kuzu-owner",
+      "target": "REQ-mit-harness-schliesst-store",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-single-kuzu-owner",
       "target": "REQ-proxy-reicht-an-host",
       "type": "compose"
     },
@@ -49237,6 +49134,16 @@
     {
       "source": "TEST-merge-no-duplicate-edge",
       "target": "REQ-graph-integrity",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-mit-harness",
+      "target": "REQ-mit-harness-schliesst-store",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-mit-harness",
+      "target": "SCHEMA-mit-harness-anfrage",
       "type": "verify"
     },
     {
@@ -52016,5 +51923,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2040
+  "graphVersion": 2047
 }

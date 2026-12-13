@@ -16,8 +16,7 @@
  * `harness.reseed()` (dessen Kontrakt ist „Store ← committetes SSOT", am Gate
  * vorbei) — Gate-only-writes gilt auch hier.
  *
- * Harness-Lifecycle (Election/Lock, seedFromJson-Parität, close im finally)
- * exakt wie `executeRun` (run-verb.ts) — kein Parallelweg.
+ * Den Store öffnet, füllt und schließt `mitHarness` (mit-harness.ts).
  *
  * @author andreas@siglochconsulting
  */
@@ -34,7 +33,8 @@ import {
 } from '@sigloch/graphify';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 import { commandsToFormatE, type Graph } from '@sigloch/graph-api-core';
-import { createHarness } from './create-harness.js';
+import type { GraphCodeHarness } from '../kernel/harness.js';
+import { mitHarness } from './mit-harness.js';
 import { GraphMutateAnswerSchema } from './mutate-answer.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 import { deriveMemberName } from './mcp-server.js';
@@ -125,20 +125,8 @@ export async function executeImportCode(opts: {
   }
 
   const member = deriveMemberName(opts.repoRoot);
-  const harness = await createHarness({
-    repoRoot: opts.repoRoot,
-    scope: { workspaceId: member, systemId: member },
-  });
-  await harness.initialize();
-  try {
-    if (harness.getGraph().nodes.length === 0) {
-      try {
-        await harness.seedFromJson(); // Parität zu `graphcode mcp`: seed-on-empty
-      } catch {
-        // frisches Repo ohne committeten Graphen — Erstlauf, nichts zu sichern
-      }
-    }
-
+  // Erstlauf in einem frischen Repo: der Store bleibt leer, es gibt nichts zu sichern.
+  const arbeit = async (harness: GraphCodeHarness): Promise<ImportCodeSummary> => {
     // 1. Backup VOR jeder Änderung — der Recovery-Pfad (Entscheidung 2026-08-05).
     const prev = harness.getGraph();
     let backupPath: string | undefined;
@@ -199,9 +187,10 @@ export async function executeImportCode(opts: {
     // CR-GC-986: die Zusammenfassung quert die Grenze zur CLI — der Erzeuger prueft sie (RC-04), zurueck geht das Original.
     ImportCodeSummarySchema.parse(summary);
     return summary;
-  } finally {
-    await harness.close();
-  }
+  };
+  let summary!: ImportCodeSummary; // mitHarness fährt die Arbeit zu Ende oder wirft
+  await mitHarness({ repoRoot: opts.repoRoot, fn: async (harness) => { summary = await arbeit(harness); } });
+  return summary;
 }
 
 /**

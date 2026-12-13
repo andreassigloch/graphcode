@@ -12,8 +12,7 @@
  * eines Repos liegt dort, nicht im Paket. Fehlt die Datei, rendert pandoc mit seinem eigenen Stil,
  * und die Zusammenfassung sagt `vorlage: null`.
  *
- * Harness-Lifecycle (createHarness, seedFromJson-Paritaet, close im finally) wie
- * `executeImportCode` — kein Parallelweg. Das Verb liest nur; es schreibt nichts in den Graphen.
+ * Den Store öffnet, füllt und schließt `mitHarness` (mit-harness.ts). Das Verb liest nur; es schreibt nichts in den Graphen.
  *
  * @author andreas@siglochconsulting
  */
@@ -21,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { z } from 'zod/v4';
-import { createHarness } from './create-harness.js';
+import { mitHarness } from './mit-harness.js';
 import { deriveMemberName } from './mcp-server.js';
 import { exportMarkdown, MarkdownViewSchema, VIEW_FILENAMES } from '../projections/exporter.js';
 
@@ -92,21 +91,13 @@ export async function executeRender(opts: {
   const vorlage = format === 'pdf' && existsSync(stylesheet) ? STYLESHEET_REL : null;
 
   const member = deriveMemberName(opts.repoRoot);
-  const harness = await createHarness({ repoRoot: opts.repoRoot, scope: { workspaceId: member, systemId: member } });
-  await harness.initialize();
-  let markdown: string;
-  try {
-    if (harness.getGraph().nodes.length === 0) {
-      try {
-        await harness.seedFromJson(); // Paritaet zu `graphcode mcp`: seed-on-empty
-      } catch {
-        // frisches Repo ohne committeten Graphen — die Sicht zeigt den leeren Stand
-      }
-    }
-    markdown = exportMarkdown(harness.getGraph(), view, harness.getGraphcodeConfig().config, member);
-  } finally {
-    await harness.close();
-  }
+  let markdown!: string; // mitHarness fährt die Arbeit zu Ende oder wirft
+  await mitHarness({
+    repoRoot: opts.repoRoot,
+    fn: async (harness) => {
+      markdown = exportMarkdown(harness.getGraph(), view, harness.getGraphcodeConfig().config, member);
+    },
+  });
 
   mkdirSync(dirname(out), { recursive: true });
   if (format === 'md') {

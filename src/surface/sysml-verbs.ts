@@ -7,7 +7,7 @@
  * `render sysml` schreibt `docs/views/<name>.sysml` und nichts in den Graphen. `import-sysml` legt nur an,
  * was im Graphen fehlt — Knoten nach uid, Kanten nach Quelle, Typ und Ziel —, aendert und loescht nichts und
  * ist nie ein Reseed. Ohne `--apply` faehrt es den Trockenlauf; geschrieben wird ueber `graph_mutate` der
- * Tool-Schicht (Audit, Feed), danach `graph_export`. Harness-Lifecycle wie `executeImportCode`.
+ * Tool-Schicht (Audit, Feed), danach `graph_export`. Den Store öffnet, füllt und schließt `mitHarness` (mit-harness.ts).
  *
  * @author andreas@siglochconsulting
  */
@@ -17,7 +17,8 @@ import { z } from 'zod/v4';
 import { BefundSchema, exportiereSysml, importiereSysml, NichtExportiertSchema, type ImportErgebnis } from '@sigloch/sysml';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 import { commandsToFormatE, toExportedGraph, type Graph } from '@sigloch/graph-api-core';
-import { createHarness } from './create-harness.js';
+import type { GraphCodeHarness } from '../kernel/harness.js';
+import { mitHarness } from './mit-harness.js';
 import { bindToolsWithContext } from './mcp-tools.js';
 import { mutiereAmGate } from './write.js';
 import { blocktAmGate } from '../kernel/gate-modus.js';
@@ -88,34 +89,14 @@ export const ImportSysmlSummarySchema = z.object({
 });
 export type ImportSysmlSummary = z.infer<typeof ImportSysmlSummarySchema>;
 
-type Harness = Awaited<ReturnType<typeof createHarness>>;
-
-/** Harness auf repoRoot oeffnen, leeren Store aus dem Snapshot fuellen, `fn` fahren, Store immer schliessen. */
-async function mitHarness<T>(repoRoot: string, fn: (h: Harness, member: string) => Promise<T>): Promise<T> {
-  const member = deriveMemberName(repoRoot);
-  const harness = await createHarness({ repoRoot, scope: { workspaceId: member, systemId: member } });
-  await harness.initialize();
-  try {
-    if (harness.getGraph().nodes.length === 0) {
-      try {
-        await harness.seedFromJson(); // Paritaet zu `graphcode mcp`: seed-on-empty
-      } catch {
-        // frisches Repo ohne committeten Graphen — der leere Stand
-      }
-    }
-    return await fn(harness, member);
-  } finally {
-    await harness.close();
-  }
-}
-
 export async function executeRenderSysml(optionen: RenderSysmlOptionen): Promise<RenderSysmlSummary> {
   const opts = RenderSysmlOptionenSchema.parse(optionen);
   // Die Tabelle eines Automaten steht nicht im Graphen, sondern im Vertrag der Realisierung (FAQ modus-automat-tabelle, CR-GC-1105).
-  const ergebnis = await mitHarness(opts.repoRoot, async (harness) => {
+  let ergebnis!: ReturnType<typeof exportiereSysml>; // mitHarness fährt die Arbeit zu Ende oder wirft
+  await mitHarness({ repoRoot: opts.repoRoot, fn: async (harness) => {
     const graph = harness.getGraph();
-    return exportiereSysml({ ...toExportedGraph(graph), automaten: extractModeMachines({ graph, repoRoot: opts.repoRoot, files: [] }).machines });
-  });
+    ergebnis = exportiereSysml({ ...toExportedGraph(graph), automaten: extractModeMachines({ graph, repoRoot: opts.repoRoot, files: [] }).machines });
+  } });
   const out = resolve(opts.repoRoot, opts.out ?? join('docs', 'views', `${deriveMemberName(opts.repoRoot)}.sysml`));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, ergebnis.text);
@@ -193,7 +174,7 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
   ];
   const apply = opts.apply === true;
 
-  return mitHarness(opts.repoRoot, async (harness) => {
+  const arbeit = async (harness: GraphCodeHarness): Promise<ImportSysmlSummary> => {
     const bestand = harness.getGraph();
     const kommandos = fehlendeKommandos(bestand, ergebnis.graph);
     const neu = {
@@ -248,5 +229,8 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
     };
     ImportSysmlSummarySchema.parse(summary);
     return summary;
-  });
+  };
+  let summary!: ImportSysmlSummary; // mitHarness fährt die Arbeit zu Ende oder wirft
+  await mitHarness({ repoRoot: opts.repoRoot, fn: async (harness) => { summary = await arbeit(harness); } });
+  return summary;
 }
