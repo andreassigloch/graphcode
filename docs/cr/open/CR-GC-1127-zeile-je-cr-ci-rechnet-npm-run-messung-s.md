@@ -49,6 +49,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wer rechnet die Zeile je CR? | Der CI-Job `schlupf-zeilen` je Push auf master; `npm run messung` sammelt die Zeilen ein. | Auftraggeber, 2026-12-12: CI fährt die volle Suite ohnehin und hat deren Berichte. |
 
 ## Im Bau entschieden
 

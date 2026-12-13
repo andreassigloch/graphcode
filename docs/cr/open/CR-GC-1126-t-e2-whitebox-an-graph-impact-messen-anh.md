@@ -75,6 +75,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Woran misst T-E2 die Whitebox? | An `graph_impact`. Ein bestehender Knoten, an den der CR nur Neues hängt, ist keine Verfehlung. | Auftraggeber, 2026-12-12: `graph_impact` liefert die richtige Whitebox; neue Elemente außerhalb können nicht darin sein. |
 
 ## Im Bau entschieden
 
