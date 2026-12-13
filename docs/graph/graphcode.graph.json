@@ -16660,9 +16660,7 @@
         {
           "file": "tests/hooks.deny-snapshot-read.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T17:36:09.708Z"
+          "level": "integration"
         }
       ]
     },
@@ -50317,5 +50315,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1989
+  "graphVersion": 1990
 }

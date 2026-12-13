@@ -59,6 +59,7 @@ describe('TEST-deny-snapshot-read: CR-GC-1135 Snapshot nur ueber die Graph-Werkz
     ['Fixture ausserhalb von docs/graph', `cat tests/fixtures/klein.graph.json`],
     ['Groesse und Liste', `ls -la docs/graph && wc -c ${SNAP}`],
     ['Befehl ohne Snapshot', `grep -rn "graph.json" src | head`],
+    ['Interpreter auf einer anderen Datei, git add des Snapshots dahinter', `python3 - "docs/cr/open/CR-x.md" <<'EOF'\nopen('x').read()\nEOF\ngit add ${SNAP} && git commit -m x`],
   ])('Shell, %s: erlaubt, exit 0, keine Ausgabe', (_name, command) => {
     const r = bash(command);
     expect(r.stderr).toBe('');

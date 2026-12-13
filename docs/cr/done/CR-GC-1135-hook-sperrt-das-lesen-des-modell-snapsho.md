@@ -24,6 +24,8 @@ Ein Agent liest den Modell-Snapshot des eigenen Repos nicht mehr an den Graph-We
    - einen Stand aus der Historie (`git show <rev>:docs/graph/…`), den der lebende Graph nicht kennt,
    - Snapshots anderer Repos, auf die der Host der Sitzung nicht zeigt,
    - Fixtures außerhalb von `docs/graph/`.
+
+> **Korrektur 2026-12-13:** Der erste Stand sperrte jeden Befehl, der einen Inline-Interpreter und den Snapshot zugleich nannte, auch einen Interpreter auf einer anderen Datei mit `git add` des Snapshots dahinter. Gemessen: ein Fehlalarm beim Commit von CR-GC-1136. Seitdem zählt für den Interpreter nur, was nach Abzug der Abschnitte mit `git`, Dateiwerkzeug oder Repo-Befehl übrig bleibt.
 4. `GRAPHCODE.md` (Scaffold) nennt den Hook an der Regel.
 5. Modell: ein TEST mit `testRefs` an `REQ-token-efficiency`.
 
