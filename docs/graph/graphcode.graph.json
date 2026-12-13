@@ -1028,7 +1028,8 @@
       "id": "CR-GC-1127",
       "type": "CR",
       "name": "Zeile je CR: CI rechnet, npm run messung sammelt ein",
-      "description": "docs/cr/open/CR-GC-1127-zeile-je-cr-ci-rechnet-npm-run-messung-s.md"
+      "description": "docs/cr/done/CR-GC-1127-zeile-je-cr-ci-rechnet-npm-run-messung-s.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1128",
@@ -47649,5 +47650,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1942
+  "graphVersion": 1943
 }
