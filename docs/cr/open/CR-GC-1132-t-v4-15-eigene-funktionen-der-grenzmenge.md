@@ -1,0 +1,67 @@
+# CR-GC-1132: T-V4: 15 eigene Funktionen der Grenzmenge modellieren
+
+**Erstellt:** 2026-12-13
+
+---
+
+Entscheidung des Auftraggebers am 2026-12-13: Funktionen der Grenzmenge werden einzeln am Code geprüft; nur die mit eigener Leistung und eigenem Fluss bekommen eine FUNC. Der Rest bleibt als offene Zahl in T-V4 stehen. Ein CR darf dabei über 10 Dateien gehen.
+
+---
+
+## Befund
+
+Nach CR-GC-1130 fehlen 48 FUNC der Grenzmenge. Die Prüfung am Code (2026-12-13) ordnet sie so:
+
+| Einordnung | Zahl | Symbole |
+|---|---|---|
+| eigene Funktion | 15 | `toOntologyGraph`, `evaluateAll`, `groupViolationsByRule`, `HookSystem`, `extractModeMachines`, `modeMachineOf`, `writeSnapshotStamp`, `focusViolations`, `arbeitsmengeAusAudit`, `mitGetragenenReq`, `schneide`, `batchFor`, `intentCoverage`, `hinweisAus`, `exportGraphJson` |
+| Abfrage ohne Fluss | 17 | `installierteContracts`, `neuesteAenderung`, `readCallScope`, `ruleCatalogs`, `isExportPending`, `blocktAmGate`, `readSnapshotVersion`, `packageRootDir`, `readPackageVersion`, `steerAdvisoryIsSilent`, `abgenommenIn`, `blockingOf`, `workOrderIsSilent`, `stufenRang`, `focusMemoryOf`, `gedaempft`, `snapshotPathOf` |
+| Teil einer modellierten FUNC | 9 | `stripJsonComments`, `extractCodeFacts`, `readExportPending`, `gateViolations`, `graphSnapshotRel`, `readBranchLog`, `readLockOwner`, `messeDavor`, `mitBericht` |
+| Fehlerklasse | 2 | `ConfigError`, `StoreOwnershipError` |
+| unklar | 5 | `stripViolationContext`, `strengesSchema`, `steerSpaceOf`, `snapshotToGraph`, `codeStateOf` |
+
+## Auftrag
+
+1. Je eigener Funktion eine FUNC mit `realRef`, `allocate`, Funktionsblock, Kette, Ein- und Ausgang über bestehende SCHEMA.
+2. Die `satisfy`-Kante geht auf eine bestehende REQ, deren Text die Leistung beschreibt. Erfüllt heute das aufrufende Werkzeug die REQ nur über diese Funktion, zieht die Kante um. Gibt es keine passende REQ, bleibt R-02 als Befund stehen; der CR nennt die Funktion.
+3. Die 33 anderen Symbole bekommen keinen Knoten. Der CR nennt sie; T-V4 zählt sie weiter als fehlend.
+
+## Akzeptanz
+
+1. `node scripts/grenzmenge.mjs` nennt keine der 15 Funktionen mehr als fehlend.
+2. `rules_get_violations` mit `scope: "all"` meldet keinen Fehler; neue Warnungen je Regel stehen im CR.
+3. Die Tests der Modell-Spur und `tests/typbindung.test.ts` sind grün.
+
+## Abgrenzung
+
+- Kein Code ändert sich.
+- Keine neue REQ, kein neues SCHEMA. Eine Lücke steht im CR.
+
+## Dateien
+
+`docs/graph/graphcode.graph.json`, `tests/typbindung/bindungen.ts`.
+
+---
+
+## Entscheidungen
+
+_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+
+## Im Bau entschieden
+
+_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+---
+
+## Umfang laut `graph_impact`
+
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+
+_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+
+- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
+- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
+- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
