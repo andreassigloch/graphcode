@@ -9,6 +9,7 @@ import { formatEToCommands as fn_FUNC_decode } from '../../src/kernel/format-e-c
 import { HarnessHandle as HarnessHandle_SCHEMA_harness_handle } from '../../src/kernel/harness-handle-contract.js';
 import { OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, RejectedTraceSchema as RejectedTraceSchema_SCHEMA_rejected_trace, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, seedFromJsonFile as fn_FUNC_seed_from_json } from '../../src/kernel/harness-import.js';
 import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EingangsBefund as EingangsBefund_SCHEMA_eingangs_befund, GrenzBefund as GrenzBefund_SCHEMA_grenz_befund, einAdapterJeAkteur as fn_FUNC_ein_adapter_je_akteur, eingaengeNurAus as fn_FUNC_eingaenge_nur_aus, grenzeNurMitSchema as fn_FUNC_grenze_nur_mit_schema } from '../../src/kernel/measure/constraints.js';
+import { focusViolations as fn_FUNC_fokusmenge_bilden } from '../../src/kernel/measure/focus-set.js';
 import { SteeringDelta as SteeringDelta_SCHEMA_steering_delta, SteeringSnapshotSchema as SteeringSnapshotSchema_SCHEMA_steering_snapshot, computeSteeringDelta as fn_FUNC_compute_steering_delta, takeSteeringSnapshot as fn_FUNC_take_steering_snapshot } from '../../src/kernel/measure/steering-snapshot.js';
 import { CodeLanePlanSchema as CodeLanePlanSchema_SCHEMA_code_lane_plan, TestImpactAnfrageSchema as TestImpactAnfrageSchema_SCHEMA_test_impact_anfrage, TestImpactResultSchema as TestImpactResultSchema_SCHEMA_impacted_tests, impactedTests as fn_FUNC_select_tests } from '../../src/kernel/measure/test-selection.js';
 import { BerichtFehlt as BerichtFehlt_SCHEMA_bericht_fehlt, ZugAnfrage as ZugAnfrage_SCHEMA_zug_anfrage, ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
@@ -19,8 +20,10 @@ import { MCPToolRegistrySchema as MCPToolRegistrySchema_SCHEMA_mcp_tool_registry
 import { GenerationRequestSchema as GenerationRequestSchema_SCHEMA_generation_request, GenerationStep as GenerationStep_SCHEMA_generation_step, generationStep as fn_FUNC_generation_step } from '../../src/loop/generate.js';
 import { vorschlagNachAnwendung as fn_FUNC_vorschlag } from '../../src/loop/next-step.js';
 import { CrGroupsAnfrageSchema as CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage, CrGroupsSchema as CrGroupsSchema_SCHEMA_cr_groups, crGroups as fn_FUNC_cr_groups } from '../../src/loop/se-plan.js';
+import { GraphSuggestAnswerSchema as GraphSuggestAnswerSchema_SCHEMA_suggest_answer, batchFor as fn_FUNC_vorschlag_als_batch } from '../../src/loop/suggest.js';
 import { TargetProfileSchema as TargetProfileSchema_SCHEMA_target_profile } from '../../src/loop/target-profile-contract.js';
 import { loadTargetProfile as fn_FUNC_target_profile_load } from '../../src/loop/target-profile.js';
+import { UmbauHinweis as UmbauHinweis_SCHEMA_umbau_hinweis, hinweisAus as fn_FUNC_umbau_hinweis_ableiten } from '../../src/loop/umbau-ausloeser.js';
 import { MarkdownTextSchema as MarkdownTextSchema_SCHEMA_markdown_text, MarkdownViewSchema as MarkdownViewSchema_SCHEMA_markdown_view, exportMarkdown as fn_FUNC_export_markdown } from '../../src/projections/exporter.js';
 import { CodeVerdictSchema as CodeVerdictSchema_SCHEMA_code_urteil, codeVerdict as fn_FUNC_code_urteil } from '../../src/projections/kongruenz.js';
 import { LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfZeileSchema as SchlupfZeileSchema_SCHEMA_schlupf_zeile, VitestLaufSchema as VitestLaufSchema_SCHEMA_vitest_lauf, laufUrteil as fn_FUNC_lauf_urteil, schlupfVon as fn_FUNC_measure_test_schlupf } from '../../src/projections/test-schlupf.js';
@@ -117,6 +120,8 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // FUNC-export-marker-clear — src/kernel/export-marker.ts#clearExportPending
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
+// FUNC-fokusmenge-bilden — src/kernel/measure/focus-set.ts#focusViolations
+export const _FUNC_fokusmenge_bilden: (p1: z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) => (z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) | Promise<z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>> = fn_FUNC_fokusmenge_bilden;
 // FUNC-function-criticality — packages/contracts/src/se/function-criticality.ts#functionCriticality
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_function_criticality: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>) | Promise<z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>> = fn_FUNC_function_criticality;
@@ -227,6 +232,8 @@ export const _FUNC_target_profile_load: () => (z.infer<typeof TargetProfileSchem
 // FUNC-tool-context: nicht prüfbar — mehrere Operationen: SCHEMA-audit-record, SCHEMA-export-answer, SCHEMA-harness-handle, SCHEMA-mutate-command
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
+// FUNC-umbau-hinweis-ableiten — src/loop/umbau-ausloeser.ts#hinweisAus
+export const _FUNC_umbau_hinweis_ableiten: (p1: z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) => (z.infer<typeof UmbauHinweis_SCHEMA_umbau_hinweis>) | Promise<z.infer<typeof UmbauHinweis_SCHEMA_umbau_hinweis>> = fn_FUNC_umbau_hinweis_ableiten;
 // FUNC-upgrade: nicht prüfbar — Richtung offen: FLOW-skill-sync-result-upgrade
 // FUNC-vertragstest-verb — src/surface/vertragstest-verb.ts#executeVertragstest
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -234,6 +241,8 @@ export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_c
 // FUNC-vorschlag — src/loop/next-step.ts#vorschlagNachAnwendung
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
+// FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor
+export const _FUNC_vorschlag_als_batch: (p1: z.infer<typeof GraphSuggestAnswerSchema_SCHEMA_suggest_answer>) => (z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>) | Promise<z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>> = fn_FUNC_vorschlag_als_batch;
 // FUNC-zug-bericht — src/kernel/measure/zug-bericht.ts#zugBericht
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_zug_bericht: (p1: z.infer<typeof ZugAnfrage_SCHEMA_zug_anfrage>) => (z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>) | Promise<z.infer<typeof ZugBericht_SCHEMA_zug_bericht> | z.infer<typeof BerichtFehlt_SCHEMA_bericht_fehlt>> = fn_FUNC_zug_bericht;

@@ -6257,6 +6257,20 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-batch-anfrage",
+      "type": "FLOW",
+      "name": "Batch-Anfrage",
+      "description": "Ein Vorschlag aus der Antwort von graph_suggest, den withConsultationTracking an batchFor gibt. Beleg: src/surface/mcp-tools.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-batch-kommandos",
+      "type": "FLOW",
+      "name": "Kommandos des Vorschlags",
+      "description": "Die MutateCommands eines Vorschlags, die batchFor an withConsultationTracking zurueckgibt. Beleg: src/surface/mcp-tools.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-bind-request",
       "type": "FLOW",
       "name": "Werkzeuge binden",
@@ -6765,6 +6779,20 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-fokusmenge",
+      "type": "FLOW",
+      "name": "Fokusmenge",
+      "description": "Die Funde der Fokusmenge, die focusViolations an stepCore zurueckgibt. Beleg: src/loop/generate-step-core.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-fokusmenge-anfrage",
+      "type": "FLOW",
+      "name": "Fokusmenge-Anfrage",
+      "description": "Befunde samt Arbeitsschritt, die stepCore im Task an focusViolations gibt. Beleg: src/loop/generate-step-core.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-formatE-artifact-agent",
       "type": "FLOW",
       "name": "Format-E-Artefakt (Agent)",
@@ -7068,6 +7096,27 @@
       "type": "FLOW",
       "name": "Aufruf graph_help",
       "description": "Der Aufruf von graph_help durch die Ablaufsteuerung ueber MCP-stdio. Beleg: src/projections/report.ts. (CR-GC-1014)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hinweis-anfrage",
+      "type": "FLOW",
+      "name": "Hinweis-Anfrage aus rules_get_violations",
+      "description": "Die offenen Befunde, die rules_get_violations an hinweisAus gibt. Beleg: src/projections/report.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hinweis-anfrage-generate",
+      "type": "FLOW",
+      "name": "Hinweis-Anfrage aus generationStep",
+      "description": "Die Befunde des Snapshots, die generationStep an hinweisAus gibt. Beleg: src/loop/generate.ts. (CR-GC-1132)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-hinweis-ergebnis",
+      "type": "FLOW",
+      "name": "Umbau-Hinweis",
+      "description": "Der Umbau-Hinweis oder nichts, den hinweisAus zurueckgibt. Beleg: src/loop/umbau-ausloeser.ts. (CR-GC-1132)",
       "sync": "sync"
     },
     {
@@ -9051,6 +9100,17 @@
       }
     },
     {
+      "id": "FUNC-fokusmenge-bilden",
+      "type": "FUNC",
+      "name": "Fokusmenge bilden",
+      "description": "Filtert die Funde eines Graphen auf die Fokusmenge des Arbeitsschritts: ohne info-Funde, ohne abgenommene Funde, im Kern die zaehlenden Kernregeln, im Task seine Regeln und sein Eintrittspunkt. Beleg: src/kernel/measure/focus-set.ts, focusViolations. (CR-GC-1132)",
+      "realRef": {
+        "file": "src/kernel/measure/focus-set.ts",
+        "symbol": "focusViolations",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "FUNC-function-criticality",
       "type": "FUNC",
       "name": "functionCriticality(graph)",
@@ -10022,6 +10082,17 @@
       }
     },
     {
+      "id": "FUNC-umbau-hinweis-ableiten",
+      "type": "FUNC",
+      "name": "Umbau-Hinweis ableiten",
+      "description": "Leitet aus den offenen Befunden den Hinweis auf graph_suggest ab: gesetzt, sobald ein Befund einer Regel mit Zug offen ist, sonst leer. Das Daempfen nach einem Aufruf liegt beim Werkzeug. Beleg: src/loop/umbau-ausloeser.ts, hinweisAus. (CR-GC-1132)",
+      "realRef": {
+        "file": "src/loop/umbau-ausloeser.ts",
+        "symbol": "hinweisAus",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "FUNC-upgrade",
       "type": "FUNC",
       "name": "executeUpgrade(opts)",
@@ -10084,6 +10155,17 @@
       "realRef": {
         "file": "src/loop/next-step.ts",
         "symbol": "vorschlagNachAnwendung",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "FUNC-vorschlag-als-batch",
+      "type": "FUNC",
+      "name": "Vorschlag als Batch",
+      "description": "Uebersetzt einen Vorschlag von graph_suggest in die MutateCommands eines Batches: Umhaengen, Konsolidieren oder neuer Knoten mit Einbindung. Beleg: src/loop/suggest.ts, batchFor. (CR-GC-1132)",
+      "realRef": {
+        "file": "src/loop/suggest.ts",
+        "symbol": "batchFor",
         "lang": "ts"
       }
     },
@@ -10980,6 +11062,15 @@
       "type": "REQ",
       "name": "FMEA liest die Orte der Kette",
       "description": "Der Skill se-fmea MUSS das Kettenprofil und die Orte einer Wirkkette aus graph_metrics lesen und DARF keine Kettenkennzahl selbst rechnen. Eine nicht bewertbare Kette analysiert er nicht; die Reichweite einer Funktion geht nicht in die Schwere ein.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-fokusmenge-filtert",
+      "type": "REQ",
+      "name": "Fokusmenge ohne info und ohne Abgenommenes",
+      "description": "Wenn Befunde und ein Arbeitsschritt eingehen, liefert die Fokusmenge die Befunde der Regeln dieses Schritts ohne info-Funde und ohne abgenommene Funde. (CR-GC-1132)",
       "kinds": [
         "functional"
       ]
@@ -13531,6 +13622,15 @@
       ]
     },
     {
+      "id": "REQ-umbau-hinweis-aus-befunden",
+      "type": "REQ",
+      "name": "Umbau-Hinweis aus offenen Befunden",
+      "description": "Wenn offene Befunde eingehen und mindestens einer zu einer Regel gehoert, fuer die graph_suggest einen Zug hat, liefert die Ableitung den Hinweis mit dem Werkzeug graph_suggest und den Befunden dieser Regeln, sortiert; sonst liefert sie nichts. (CR-GC-1132)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-umbau-modellzug-vor-loeschen",
       "type": "REQ",
       "name": "Modellzug vor dem Löschen",
@@ -13685,6 +13785,24 @@
       "type": "REQ",
       "name": "Vorbereitung liest Kennzahlen und schlaegt vor",
       "description": "Der Skill se-vorbereitung MUSS Bewertbarkeit, Traeger je Risiko und Betrachtungsumfang aus graph_metrics und die Befunde der Verdrahtung aus dem Regelsatz lesen und DARF keine Kennzahl selbst rechnen. Eine nicht bewertbare Kette beendet den Lauf nach dem ersten Schritt. Jeden Zug schlaegt er vor; ohne Wahl des Autors schreibt er nichts.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-vorschlag-als-ein-batch",
+      "type": "REQ",
+      "name": "Vorschlag wird genau ein Batch",
+      "description": "Wenn ein Vorschlag aus der Antwort von graph_suggest eingeht, liefert die Uebersetzung die MutateCommands fuer genau einen Batch: Umhaengen, Konsolidieren oder neuer Knoten mit seiner Kante. (CR-GC-1132)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-vorschlag-vom-gate-angenommen",
+      "type": "REQ",
+      "name": "Vorschlag ist vom Gate angenommen",
+      "description": "Wenn graph_suggest einen Vorschlag liefert, hat das Gate dessen Batch im Probelauf angenommen; einen Vorschlag, den das Gate ablehnt, liefert graph_suggest nicht. (CR-GC-1132)",
       "kinds": [
         "functional"
       ]
@@ -15307,7 +15425,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15527,7 +15645,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15542,7 +15660,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15623,7 +15741,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -15637,7 +15755,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15727,7 +15845,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15787,7 +15905,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15802,7 +15920,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15824,7 +15942,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15926,7 +16044,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15967,7 +16085,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -15982,7 +16100,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16237,7 +16355,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16255,7 +16373,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16270,7 +16388,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16301,7 +16419,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16493,7 +16611,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16545,7 +16663,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16575,7 +16693,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16667,7 +16785,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16728,7 +16846,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -16792,7 +16910,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -16919,7 +17037,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17141,7 +17259,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17468,7 +17586,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -17541,7 +17659,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17677,7 +17795,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17734,7 +17852,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17754,7 +17872,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -17776,7 +17894,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17839,7 +17957,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17861,7 +17979,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17950,7 +18068,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -17965,7 +18083,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18028,7 +18146,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18050,14 +18168,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18119,7 +18237,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18431,7 +18549,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18556,7 +18674,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18668,7 +18786,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18705,14 +18823,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/suggest.rehang.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18841,7 +18959,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18926,7 +19044,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -18955,14 +19073,14 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -19043,7 +19161,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -19058,7 +19176,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -19125,7 +19243,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -21034,7 +21152,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-13T15:43:09.930Z"
+          "ranAt": "2026-12-13T16:03:37.327Z"
         }
       ]
     },
@@ -23700,6 +23818,21 @@
     {
       "source": "CR-GC-1131",
       "target": "SCHEMA-work-order",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1132",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1132",
+      "target": "FUNC-umbau-hinweis-ableiten",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1132",
+      "target": "FUNC-vorschlag-als-batch",
       "type": "relation"
     },
     {
@@ -32248,6 +32381,11 @@
     },
     {
       "source": "FCHAIN-advisory-roundtrip",
+      "target": "FUNC-umbau-hinweis-ableiten",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-advisory-roundtrip",
       "target": "FUNC-zug-bericht",
       "type": "compose"
     },
@@ -32573,6 +32711,11 @@
     },
     {
       "source": "FCHAIN-generation-states",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-generation-states",
       "target": "FUNC-generation-step",
       "type": "compose"
     },
@@ -32724,6 +32867,11 @@
     {
       "source": "FCHAIN-host-start",
       "target": "FUNC-tool-context",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-host-start",
+      "target": "FUNC-vorschlag-als-batch",
       "type": "compose"
     },
     {
@@ -33820,6 +33968,11 @@
     },
     {
       "source": "FCHAIN-steering-loop",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-steering-loop",
       "target": "FUNC-generation-step",
       "type": "compose"
     },
@@ -34462,6 +34615,26 @@
     {
       "source": "FLOW-auto-export-register",
       "target": "SCHEMA-harness-handle",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-batch-anfrage",
+      "target": "FUNC-vorschlag-als-batch",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-batch-anfrage",
+      "target": "SCHEMA-suggest-answer",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-batch-kommandos",
+      "target": "FUNC-bind-tools",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-batch-kommandos",
+      "target": "SCHEMA-mutate-command",
       "type": "relation"
     },
     {
@@ -35215,6 +35388,26 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-fokusmenge",
+      "target": "FUNC-generation-step",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-fokusmenge",
+      "target": "SCHEMA-rule-violation",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-fokusmenge-anfrage",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-fokusmenge-anfrage",
+      "target": "SCHEMA-rule-violation",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-formatE-artifact-agent",
       "target": "FUNC-graph-mutate-tool",
       "type": "io"
@@ -35754,6 +35947,41 @@
     {
       "source": "FLOW-help-call",
       "target": "SCHEMA-help-input",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hinweis-anfrage",
+      "target": "FUNC-umbau-hinweis-ableiten",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hinweis-anfrage",
+      "target": "SCHEMA-rule-violation",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hinweis-anfrage-generate",
+      "target": "FUNC-umbau-hinweis-ableiten",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hinweis-anfrage-generate",
+      "target": "SCHEMA-rule-violation",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-hinweis-ergebnis",
+      "target": "FUNC-generation-step",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hinweis-ergebnis",
+      "target": "FUNC-rules-tool",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-hinweis-ergebnis",
+      "target": "SCHEMA-umbau-hinweis",
       "type": "relation"
     },
     {
@@ -38266,6 +38494,11 @@
     },
     {
       "source": "FUNC-bind-tools",
+      "target": "FLOW-batch-anfrage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-bind-tools",
       "target": "FLOW-context-request",
       "type": "io"
     },
@@ -38751,6 +38984,11 @@
     },
     {
       "source": "FUNC-block-messwerk",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-messwerk",
       "target": "FUNC-function-criticality",
       "type": "compose"
     },
@@ -38797,6 +39035,16 @@
     {
       "source": "FUNC-block-optimierung",
       "target": "FUNC-se-vorbereitung",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-optimierung",
+      "target": "FUNC-umbau-hinweis-ableiten",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-optimierung",
+      "target": "FUNC-vorschlag-als-batch",
       "type": "compose"
     },
     {
@@ -39568,6 +39816,21 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-fokusmenge-bilden",
+      "target": "MOD-kernel-measure",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-fokusmenge-bilden",
+      "target": "FLOW-fokusmenge",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-fokusmenge-bilden",
+      "target": "REQ-fokusmenge-filtert",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-function-criticality",
       "target": "MOD-projections",
       "type": "allocate"
@@ -39589,7 +39852,17 @@
     },
     {
       "source": "FUNC-generation-step",
+      "target": "FLOW-fokusmenge-anfrage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-generation-step",
       "target": "FLOW-generation-step-vorschlag",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-generation-step",
+      "target": "FLOW-hinweis-anfrage-generate",
       "type": "io"
     },
     {
@@ -40116,14 +40389,14 @@
     },
     {
       "source": "FUNC-graph-suggest",
-      "target": "REQ-suggest-vorschlag-gate-fest",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-graph-suggest",
       "target": "REQ-target-shifts-ranking",
       "type": "satisfy",
       "weight": 1
+    },
+    {
+      "source": "FUNC-graph-suggest",
+      "target": "REQ-vorschlag-vom-gate-angenommen",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-grenze-nur-mit-schema",
@@ -41034,6 +41307,11 @@
     },
     {
       "source": "FUNC-rules-tool",
+      "target": "FLOW-hinweis-anfrage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-rules-tool",
       "target": "FLOW-mcp-tool-rules",
       "type": "io"
     },
@@ -41908,6 +42186,21 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-umbau-hinweis-ableiten",
+      "target": "MOD-loop",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-umbau-hinweis-ableiten",
+      "target": "FLOW-hinweis-ergebnis",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-umbau-hinweis-ableiten",
+      "target": "REQ-umbau-hinweis-aus-befunden",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-upgrade",
       "target": "MOD-surface",
       "type": "allocate"
@@ -42025,6 +42318,21 @@
     {
       "source": "FUNC-vorschlag",
       "target": "REQ-recommend-next-step",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-vorschlag-als-batch",
+      "target": "MOD-loop",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-vorschlag-als-batch",
+      "target": "FLOW-batch-kommandos",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-vorschlag-als-batch",
+      "target": "REQ-vorschlag-als-ein-batch",
       "type": "satisfy"
     },
     {
@@ -43488,6 +43796,11 @@
     },
     {
       "source": "REQ-steering-from-metrics",
+      "target": "REQ-fokusmenge-filtert",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
       "target": "REQ-generate-nennt-suggest",
       "type": "compose"
     },
@@ -43553,7 +43866,22 @@
     },
     {
       "source": "REQ-steering-from-metrics",
+      "target": "REQ-umbau-hinweis-aus-befunden",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-steering-from-metrics",
       "target": "REQ-violations-nennt-suggest",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-suggest-vorschlag-gate-fest",
+      "target": "REQ-vorschlag-als-ein-batch",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-suggest-vorschlag-gate-fest",
+      "target": "REQ-vorschlag-vom-gate-angenommen",
       "type": "compose"
     },
     {
@@ -44771,6 +45099,11 @@
     {
       "source": "TEST-generation-statemachine",
       "target": "REQ-done-iff-no-focus",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-generation-statemachine",
+      "target": "REQ-fokusmenge-filtert",
       "type": "verify"
     },
     {
@@ -46496,6 +46829,16 @@
       "type": "verify"
     },
     {
+      "source": "TEST-suggest-gate-fest",
+      "target": "REQ-vorschlag-als-ein-batch",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-suggest-gate-fest",
+      "target": "REQ-vorschlag-vom-gate-angenommen",
+      "type": "verify"
+    },
+    {
       "source": "TEST-suggest-gleiche-vorschlaege",
       "target": "REQ-suggest-reproduzierbar",
       "type": "verify"
@@ -46744,6 +47087,11 @@
     {
       "source": "TEST-umbau-ausloeser",
       "target": "REQ-generate-nennt-suggest",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-umbau-ausloeser",
+      "target": "REQ-umbau-hinweis-aus-befunden",
       "type": "verify"
     },
     {
@@ -48037,5 +48385,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1955
+  "graphVersion": 1958
 }
