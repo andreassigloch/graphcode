@@ -5873,7 +5873,7 @@
       "id": "FCHAIN-schlupf-aus-ci",
       "type": "FCHAIN",
       "name": "Schlupf aus CI messen",
-      "description": "Der Entwickler faehrt npm run schlupf:ci auf aktuellem master; die Messung liest die Berichte der CI-Laeufe, plant je CR die Auswahl ueber planCodeLane und schreibt je CR eine Schlupf-Zeile nach docs/messung/testauswahl.jsonl."
+      "description": "Der CI-Lauf nach einem Push auf master rechnet im Job schlupf-zeilen am Commit des Laufs: er liest beide Testberichte, plant je CR die Auswahl ueber planCodeLane und laedt je CR eine Schlupf-Zeile als Artefakt hoch. npm run messung haengt die Zeilen der noch nicht erfassten Laeufe an docs/messung/testauswahl.jsonl. (CR-GC-1047, CR-GC-1127)"
     },
     {
       "id": "FCHAIN-session-end",
@@ -5940,7 +5940,7 @@
       "id": "FCHAIN-verify-lane",
       "type": "FCHAIN",
       "name": "Code-Test-Spur fahren (npm)",
-      "description": "Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. Die volle Suite faehrt CI bei jedem Push; npm run schlupf:ci liest deren Berichte (CR-GC-1047)."
+      "description": "Der Entwickler oder der pre-commit-Hook faehrt npm run verify:code; die Spur plant ueber planCodeLane aus dem committeten Snapshot, faehrt vitest auf der Auswahl oder der vollen Suite und meldet das Ergebnis ueber graph_test_ingest zurueck. Die volle Suite faehrt CI bei jedem Push; der Job schlupf-zeilen liest deren Berichte (CR-GC-1047, CR-GC-1127)."
     },
     {
       "id": "FCHAIN-volle-suite-melden",
@@ -7486,8 +7486,8 @@
     {
       "id": "FLOW-plan-request-full",
       "type": "FLOW",
-      "name": "Spur-Anfrage (schlupf:ci)",
-      "description": "Die Dateien der Aenderung eines CR und der Kontext, mit denen schlupf:ci planCodeLane ruft. Beleg: scripts/schlupf-aus-ci.mjs.",
+      "name": "Spur-Anfrage (CI-Job schlupf-zeilen)",
+      "description": "Die Dateien der Aenderung eines CR und der Kontext, mit denen der CI-Job schlupf-zeilen planCodeLane ruft. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
@@ -7684,29 +7684,29 @@
     {
       "id": "FLOW-schlupf-ci-ausgabe",
       "type": "FLOW",
-      "name": "Ausgabe (schlupf:ci)",
-      "description": "Je CI-Lauf auf stderr: geschriebene Zeilen, Schlupf je CR und uebersprungene Laeufe mit Grund. Beleg: scripts/schlupf-aus-ci.mjs.",
+      "name": "Ausgabe (CI-Job schlupf-zeilen)",
+      "description": "Je CI-Lauf auf stderr: geschriebene Zeilen und Schlupf je CR, oder der Grund eines Laufs ohne Test. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
       "id": "FLOW-schlupf-request",
       "type": "FLOW",
       "name": "Schlupf-Anfrage",
-      "description": "Rote Tests, Auswahl und reine Graph-Treffer, die schlupf:ci an schlupfVon gibt. Beleg: scripts/schlupf-aus-ci.mjs.",
+      "description": "Rote Tests, Auswahl und reine Graph-Treffer, die der CI-Job schlupf-zeilen an schlupfVon gibt. Beleg: scripts/schlupf-aus-ci.mjs.",
       "sync": "sync"
     },
     {
       "id": "FLOW-schlupf-result",
       "type": "FLOW",
       "name": "Schlupf",
-      "description": "Der Schlupf, den schlupfVon an schlupf:ci zurueckgibt. Beleg: src/projections/test-schlupf.ts.",
+      "description": "Der Schlupf, den schlupfVon an den CI-Job schlupf-zeilen zurueckgibt. Beleg: src/projections/test-schlupf.ts.",
       "sync": "sync"
     },
     {
       "id": "FLOW-schlupf-zeile",
       "type": "FLOW",
       "name": "Schlupf-Zeile",
-      "description": "Die Zeile in docs/messung/testauswahl.jsonl und auf stderr, die schlupf:ci je CR und CI-Lauf schreibt.",
+      "description": "Die Zeile je CR und CI-Lauf: im Artefakt schlupf-zeilen des Laufs und, von npm run messung angehaengt, in docs/messung/testauswahl.jsonl.",
       "sync": "async"
     },
     {
@@ -9249,7 +9249,7 @@
       "id": "FUNC-lauf-urteil",
       "type": "FUNC",
       "name": "Lauf beurteilen",
-      "description": "Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und schlupf:ci gemeinsam genutzt.",
+      "description": "Urteilt ueber einen vitest-Lauf: gruen nur mit Bericht, ohne rote Datei und mit Exit 0, sonst rot. Von verify:code und dem CI-Job schlupf-zeilen gemeinsam genutzt.",
       "realRef": {
         "file": "src/projections/test-schlupf.ts",
         "symbol": "laufUrteil",
@@ -9467,8 +9467,8 @@
     {
       "id": "FUNC-schlupf-aus-ci",
       "type": "FUNC",
-      "name": "npm run schlupf:ci",
-      "description": "Liest je CI-Lauf auf master die zwei vitest-Berichte (Artefakte vitest-1, vitest-2), nimmt die CR-Kennungen aus der Commit-Nachricht, plant je CR die Auswahl wie verify:code und schreibt je CR eine Schlupf-Zeile mit der ID des CI-Laufs. Meldet nichts an graph_test_ingest.",
+      "name": "Zeile je CR aus CI rechnen",
+      "description": "Rechnet im CI-Job schlupf-zeilen am Commit des Laufs: liest die zwei vitest-Berichte (Artefakte vitest-1, vitest-2), nimmt die CR-Kennungen aus der Commit-Nachricht, plant je CR die Auswahl wie verify:code und schreibt je CR eine Schlupf-Zeile mit der ID des CI-Laufs in das Artefakt schlupf-zeilen. Fehlt ein Bericht, schreibt sie je CR eine Zeile der Spur KEINE mit dem Grund. Meldet nichts an graph_test_ingest.",
       "realRef": {
         "file": "scripts/schlupf-aus-ci.mjs",
         "symbol": "zeilenAusLauf",
@@ -9933,7 +9933,7 @@
       "id": "MOD-dev-scripts",
       "type": "MOD",
       "name": "dev-scripts — Entwicklerskripte",
-      "description": "Die Node-Skripte unter scripts/: die npm-Spur verify:code, schlupf:ci, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder nach CI gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host."
+      "description": "Die Node-Skripte unter scripts/: die npm-Spur verify:code, die Zeile je CR aus CI, der Export, die Messungen. Vom Entwickler, vom pre-commit-Hook oder im CI-Lauf gefahren, nicht im Paket ausgeliefert; sie rufen graphcode ueber dist/ und den MCP-Host."
     },
     {
       "id": "MOD-kernel",
@@ -11416,7 +11416,7 @@
       "id": "REQ-lane-red-without-report",
       "type": "REQ",
       "name": "Spur ohne Bericht ist rot",
-      "description": "Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot und schlupf:ci schreibt fuer diesen Lauf keine Messzeile. (CR-GC-854, CR-GC-1047)",
+      "description": "Eine Test-Spur meldet gruen nur, wenn vitest einen Bericht schrieb, der Bericht keine rote Datei nennt und vitest mit 0 endete. Endet vitest ohne Bericht oder rot ohne rote Datei, ist die Spur rot. Fehlt einem CI-Lauf ein Testbericht, traegt seine Messzeile die Spur KEINE und den Grund. (CR-GC-854, CR-GC-1047, CR-GC-1127)",
       "kinds": [
         "functional"
       ]
@@ -12577,8 +12577,8 @@
     {
       "id": "REQ-schlupf-ci-zeile",
       "type": "REQ",
-      "name": "schlupf:ci schreibt eine Zeile je CR und Lauf",
-      "description": "Wenn ein CI-Lauf auf master beide Testberichte hochgeladen hat, schreibt npm run schlupf:ci je CR, den ein Commit seit dem vorigen CI-Lauf mit Ergebnis nennt, eine Zeile nach docs/messung/testauswahl.jsonl, die die ID des CI-Laufs traegt; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile.",
+      "name": "Zeile je CR und CI-Lauf",
+      "description": "Nach einem Push auf master laedt der CI-Lauf je CR, den ein Commit seit dem vorigen CI-Lauf mit Ergebnis nennt, eine Zeile mit der ID des CI-Laufs als Artefakt schlupf-zeilen hoch; ein Lauf ohne beide Testberichte ergibt je CR eine Zeile der Spur KEINE mit Grund. npm run messung haengt die Zeilen an docs/messung/testauswahl.jsonl; ein Lauf, dessen ID dort schon steht, ergibt keine weitere Zeile. (CR-GC-1047, CR-GC-1127)",
       "kinds": [
         "functional"
       ]
@@ -14493,7 +14493,7 @@
       "id": "SCHEMA-schlupf-zeile",
       "type": "SCHEMA",
       "name": "Schlupf-Zeile (Vertrag)",
-      "description": "Vertrag der Schlupf-Zeile: cr, at, code, spur, ausgewaehlt, ausGraph, gesamt, rot, schlupf, schlupfNurGraph, zusage (blackbox, schnittstelle). Optional, in alten Zeilen nicht erfasst (nie 0): linkModus, umgebung (rote Dateien, im Link-Modus erwartet, nicht im Schlupf), dauer (auswahlMs, vollMs), grenzmenge (FUNC und SCHEMA je pflicht und da). (CR-GC-947)",
+      "description": "Vertrag der Schlupf-Zeile: cr, at, code, spur, ausgewaehlt, ausGraph, gesamt, rot, schlupf, schlupfNurGraph, zusage (blackbox, schnittstelle). Optional, in alten Zeilen nicht erfasst (nie 0): linkModus, umgebung (rote Dateien, im Link-Modus erwartet, nicht im Schlupf), dauer (auswahlMs, vollMs), grenzmenge (FUNC und SCHEMA je pflicht und da), ciRun. Optional grund: nur an einer Zeile der Spur KEINE fuer einen CI-Lauf ohne Test, nennt den gescheiterten Schritt. (CR-GC-947, CR-GC-1127)",
       "realRef": {
         "file": "src/projections/test-schlupf.ts",
         "symbol": "SchlupfZeileSchema",
@@ -47227,5 +47227,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1933
+  "graphVersion": 1935
 }
