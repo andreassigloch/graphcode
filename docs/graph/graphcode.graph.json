@@ -1128,6 +1128,13 @@
       "commitRef": "3ffd4f6"
     },
     {
+      "id": "CR-GC-1140",
+      "type": "CR",
+      "name": "MOD-kernel nennt vier Tueren statt zwei",
+      "description": "docs/cr/done/CR-GC-1140-mod-kernel-nennt-vier-tueren-statt-zwei.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-115",
       "type": "CR",
       "name": "Dashboard-Viewer-App (Hybrid)",
@@ -10556,7 +10563,7 @@
       "id": "MOD-kernel",
       "type": "MOD",
       "name": "kernel — Store, Gate, Regeln, OpLog",
-      "description": "Der einzige Kuzu-Owner. Zwei Tueren nach aussen: apply(Command[]) liefert ein Verdict, query(TypedQuery) liefert eine Scheibe. Ausserhalb dieses Moduls sieht niemand den Graphen; Lifecycle, Sperre, Regel-Lauf, Konformitaets-Fakten, Migration und das Operations-Log liegen hier. (CR-GC-446)",
+      "description": "Der einzige Kuzu-Owner. Vier Tueren nach aussen. Aenderung: apply(Command[]) liefert ein Verdict und den Bericht zum Zug. Abfrage: der Harness-Griff liefert Scheiben und den ganzen Graphen. Messung: die Funktionen unter measure rechnen ueber einen uebergebenen Graphen, ohne Store-Zugriff. Host: Sperre, Griff und Einstellung. Lifecycle, Sperre, Regel-Lauf, Konformitaets-Fakten, Migration und das Operations-Log liegen hier. (CR-GC-446, CR-GC-1140)",
       "status": "done",
       "path": "src/kernel"
     },
@@ -24937,6 +24944,11 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1140",
+      "target": "MOD-kernel",
+      "type": "relation"
     },
     {
       "source": "CR-GC-115",
@@ -50312,5 +50324,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1999
+  "graphVersion": 2002
 }
