@@ -1042,7 +1042,8 @@
       "id": "CR-GC-1129",
       "type": "CR",
       "name": "Testauswahl: acht verfehlte rote Tests am Modell und an der Auswahl schließen",
-      "description": "docs/cr/open/CR-GC-1129-testauswahl-zehn-verfehlte-rote-tests-am.md"
+      "description": "docs/cr/done/CR-GC-1129-testauswahl-zehn-verfehlte-rote-tests-am.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-113",
@@ -47651,5 +47652,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1944
+  "graphVersion": 1945
 }
