@@ -65,6 +65,7 @@ Nach dem Zusammenführen legt der Koordinator SCHEMA, Vertragstests, die FUNC f�
 
 ## Im Bau entschieden
 
+- Typbindung: Die Typprüfung der Bindungsdatei (`npm run type-check`, CR-GC-1026) lehnt 14 neue FUNC ab, weil ihre Signatur nicht „ein Anfrage-Vertrag rein, ein Antwort-Vertrag raus" ist. Sie stehen in `tests/typbindung/altlast.json` (40 → 54 Einträge): `FUNC-arbeitsmenge-ableiten`, `-erweitern`, `-schneiden`, `FUNC-config-nachziehen`, `FUNC-evaluate-all`, `FUNC-extract-mode-machines`, `FUNC-fokusmenge-bilden`, `FUNC-graph-json-serialisieren`, `FUNC-group-violations`, `FUNC-hook-system`, `FUNC-intent-abdeckung`, `FUNC-mode-machine-of`, `FUNC-umbau-hinweis-ableiten`, `FUNC-vorschlag-als-batch`. Der erste Push (4776e6a7) war in CI deshalb rot; lokal lief nur `tsc --noEmit` ohne die Tests.
 - `ImportCoverageSchema` und `CallCoverageSchema` bilden zwei Interfaces aus contracts in `evaluation.ts` nach, weil contracts dafür kein Zod-Schema hat. Sie haben kein SCHEMA im Modell. Ändert contracts die Form, meldet es `tsc`.
 - `writeSnapshotStamp` hat keinen Knoten: Sein Ausgang, der Stempel auf der Platte, ginge an `FUNC-graph-store` und wäre dort ein zehnter Eingang; `tests/constraint-ein-schreibweg.test.ts` wurde rot. `SCHEMA-snapshot-stamp` mit Vertragstest bleibt.
 - `toOntologyGraph` hat keinen Knoten: Der Graph des Stores hat kein eigenes SCHEMA neben `SCHEMA-ontology-graph`, und die Funktion hat über zehn Aufrufer.

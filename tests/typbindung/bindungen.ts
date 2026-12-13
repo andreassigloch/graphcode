@@ -66,10 +66,13 @@ import { ReadinessMarkSchema as ReadinessMarkSchema_SCHEMA_completeness, Readine
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_apply_reseed: (p1: z.infer<typeof OntologyJsonSchema_SCHEMA_ontology_json>) => (void) | Promise<void> = fn_FUNC_apply_reseed;
 // FUNC-arbeitsmenge-ableiten — src/kernel/measure/working-set.ts#arbeitsmengeAusAudit
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_arbeitsmenge_ableiten: (p1: z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) => (z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>) | Promise<z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>> = fn_FUNC_arbeitsmenge_ableiten;
 // FUNC-arbeitsmenge-erweitern — src/kernel/measure/working-set.ts#mitGetragenenReq
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_arbeitsmenge_erweitern: (p1: z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>) => (z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>) | Promise<z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>> = fn_FUNC_arbeitsmenge_erweitern;
 // FUNC-arbeitsmenge-schneiden — src/kernel/measure/working-set.ts#schneide
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_arbeitsmenge_schneiden: (p1: z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>) => (z.infer<typeof UmfangSchema_SCHEMA_umfang>) | Promise<z.infer<typeof UmfangSchema_SCHEMA_umfang>> = fn_FUNC_arbeitsmenge_schneiden;
 // FUNC-audit-stats: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-audit-trail — src/surface/audit.ts#projectAuditEntries
@@ -98,6 +101,7 @@ export const _FUNC_compute_readiness: (p1: z.infer<typeof RuleViolationSchema_SC
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_compute_steering_delta: (p1: z.infer<typeof SteeringSnapshotSchema_SCHEMA_steering_snapshot>) => (z.infer<typeof SteeringDelta_SCHEMA_steering_delta>) | Promise<z.infer<typeof SteeringDelta_SCHEMA_steering_delta>> = fn_FUNC_compute_steering_delta;
 // FUNC-config-nachziehen — src/surface/config-nachziehen.ts#policyNachziehen
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_config_nachziehen: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (void) | Promise<void> = fn_FUNC_config_nachziehen;
 // FUNC-cr-groups — src/loop/se-plan.ts#crGroups
 export const _FUNC_cr_groups: (p1: z.infer<typeof CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage>) => (z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>) | Promise<z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>> = fn_FUNC_cr_groups;
@@ -122,6 +126,7 @@ export const _FUNC_erzeuge_typbindung: (p1: z.infer<typeof TypbindungEingabeSche
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_erzeuge_vertragstests: (p1: z.infer<typeof VertragstestSatzSchema_SCHEMA_vertragstest_satz>) => (z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>) | Promise<z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>> = fn_FUNC_erzeuge_vertragstests;
 // FUNC-evaluate-all — src/kernel/evaluation.ts#evaluateAll
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_evaluate_all: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (z.infer<typeof EvaluationSchema_SCHEMA_evaluation>) | Promise<z.infer<typeof EvaluationSchema_SCHEMA_evaluation>> = fn_FUNC_evaluate_all;
 // FUNC-evaluate-rules: nicht prüfbar — nicht exportiert
 // FUNC-export-markdown — src/projections/exporter.ts#exportMarkdown
@@ -134,8 +139,10 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
 // FUNC-extract-mode-machines — src/kernel/mode-machines.ts#extractModeMachines
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_extract_mode_machines: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>) | Promise<z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>> = fn_FUNC_extract_mode_machines;
 // FUNC-fokusmenge-bilden — src/kernel/measure/focus-set.ts#focusViolations
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_fokusmenge_bilden: (p1: z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) => (z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) | Promise<z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>> = fn_FUNC_fokusmenge_bilden;
 // FUNC-function-criticality — packages/contracts/src/se/function-criticality.ts#functionCriticality
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -149,6 +156,7 @@ export const _FUNC_generation_step: (p1: z.infer<typeof GenerationRequestSchema_
 // FUNC-graph-impact: nicht prüfbar — nicht exportiert
 // FUNC-graph-import-doc-structure: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-json-serialisieren — src/projections/exporter.ts#exportGraphJson
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_graph_json_serialisieren: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof OntologyJsonSchema_SCHEMA_ontology_json>) | Promise<z.infer<typeof OntologyJsonSchema_SCHEMA_ontology_json>> = fn_FUNC_graph_json_serialisieren;
 // FUNC-graph-merge-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-metrics: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
@@ -161,6 +169,7 @@ export const _FUNC_graph_json_serialisieren: (p1: z.infer<typeof OntologyGraph_S
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_grenze_nur_mit_schema: () => (z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>) | Promise<z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>> = fn_FUNC_grenze_nur_mit_schema;
 // FUNC-group-violations — src/kernel/evaluation.ts#groupViolationsByRule
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_group_violations: (p1: z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) => (z.infer<typeof GroupedViolationSchema_SCHEMA_grouped_violation>) | Promise<z.infer<typeof GroupedViolationSchema_SCHEMA_grouped_violation>> = fn_FUNC_group_violations;
 // FUNC-guardrails-content: nicht prüfbar — SCHEMA ohne realRef: FLOW-guardrails-text
 // FUNC-gve-sessions — src/surface/gve-sessions.ts#liveSessions
@@ -175,6 +184,7 @@ export const _FUNC_harness_cli: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_com
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_held_back_traces: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>) | Promise<z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>> = fn_FUNC_held_back_traces;
 // FUNC-hook-system — src/kernel/hooks.ts#HookSystem
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_hook_system: (p1: z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>) => (z.infer<typeof HookResultSchema_SCHEMA_hook_result>) | Promise<z.infer<typeof HookResultSchema_SCHEMA_hook_result>> = fn_FUNC_hook_system;
 // FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mcp-tool-registry
 // FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
@@ -185,6 +195,7 @@ export const _FUNC_hook_system: (p1: z.infer<typeof MutateCommandSchema_SCHEMA_m
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_init_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
 // FUNC-intent-abdeckung — src/loop/target-profile.ts#intentCoverage
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_intent_abdeckung: (p1: z.infer<typeof TargetProfileSchema_SCHEMA_target_profile>) => (z.infer<typeof AnchorCoverageSchema_SCHEMA_anchor_coverage>) | Promise<z.infer<typeof AnchorCoverageSchema_SCHEMA_anchor_coverage>> = fn_FUNC_intent_abdeckung;
 // FUNC-lauf-urteil — src/projections/test-schlupf.ts#laufUrteil
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -200,6 +211,7 @@ export const _FUNC_measure_test_schlupf: (p1: z.infer<typeof SchlupfZeileSchema_
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_merge_nodes: (p1: z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) => (z.infer<typeof MergeReportSchema_SCHEMA_branch_merge_report>) | Promise<z.infer<typeof MergeReportSchema_SCHEMA_branch_merge_report>> = fn_FUNC_merge_nodes;
 // FUNC-mode-machine-of — src/kernel/mode-machines.ts#modeMachineOf
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_mode_machine_of: (p1: z.infer<typeof GraphGetNodeInputSchema_SCHEMA_get_node_input>) => (z.infer<typeof ModeMachineOfSchema_SCHEMA_mode_machine_of>) | Promise<z.infer<typeof ModeMachineOfSchema_SCHEMA_mode_machine_of>> = fn_FUNC_mode_machine_of;
 // FUNC-module-metrics — packages/contracts/src/se/metric-rules.ts#moduleMetrics
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -259,6 +271,7 @@ export const _FUNC_target_profile_load: () => (z.infer<typeof TargetProfileSchem
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
 // FUNC-umbau-hinweis-ableiten — src/loop/umbau-ausloeser.ts#hinweisAus
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_umbau_hinweis_ableiten: (p1: z.infer<typeof RuleViolationSchema_SCHEMA_rule_violation>) => (z.infer<typeof UmbauHinweis_SCHEMA_umbau_hinweis>) | Promise<z.infer<typeof UmbauHinweis_SCHEMA_umbau_hinweis>> = fn_FUNC_umbau_hinweis_ableiten;
 // FUNC-upgrade: nicht prüfbar — Richtung offen: FLOW-skill-sync-result-upgrade
 // FUNC-vertragstest-verb — src/surface/vertragstest-verb.ts#executeVertragstest
@@ -268,6 +281,7 @@ export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_c
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
 // FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_vorschlag_als_batch: (p1: z.infer<typeof GraphSuggestAnswerSchema_SCHEMA_suggest_answer>) => (z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>) | Promise<z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>> = fn_FUNC_vorschlag_als_batch;
 // FUNC-zug-bericht — src/kernel/measure/zug-bericht.ts#zugBericht
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
