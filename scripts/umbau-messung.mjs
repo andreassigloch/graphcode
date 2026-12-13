@@ -4,7 +4,7 @@
  *
  * Löst `tests/arch.optimization-dry-run.spike.test.ts` ab. Der Spike war ein Test mit festen Zahlen und stand in zehn CRs rot,
  * weil fast jede Änderung an Regeln oder Vorschlägen eine Zahl verschiebt. Hier steht dieselbe Messung ohne Erwartung: sie
- * berichtet, und `npm run messung` urteilt nach dem Kriterium der Leitlinie (Modularität Q und Innenanteil steigen).
+ * berichtet Züge, Modularität Q und Innenanteil, und `npm run messung` führt sie als Zeile ohne Schwelle.
  *
  * Lauf A (greedy): auf einer eingefrorenen Kopie des Modells (`tests/fixtures/arch-dry-run.graph.json`) nimmt die Kette je
  * Runde den bestbewerteten anwendbaren Vorschlag von `graph_suggest` (Zielprofil unten, Ebene `arch`), der das
@@ -102,17 +102,17 @@ export function messeSchnitt(graph) {
 const prozent = (x) => `${(100 * x).toFixed(1)} %`;
 
 /**
- * Das Urteil der Zeile T-O5 aus den Läufen. Kriterium der Leitlinie: Modularität Q und Innenanteil steigen. Ein Lauf ohne
- * angewendeten Zug lässt beide stehen, also steigt keiner: „nicht bestanden". Der Wert nennt je Lauf Züge und Kennzahlen.
+ * Der Wert der Zeile T-O5 aus den Läufen: je Lauf die Züge und die Kennzahlen vorher und nachher. Die Zeile urteilt nicht
+ * (Entscheidung des Auftraggebers, 2026-12-13): der Wert hilft, Züge zu beurteilen.
  */
-export function urteilT_O5(laeufe) {
-  if (laeufe.length === 0) return { wert: 'kein Lauf', urteil: 'nicht bestanden' };
-  const teile = laeufe.map((l) => {
-    const zuege = l.zuege === 0 ? '0 Züge angewendet' : `${l.zuege} ${l.zuege === 1 ? 'Zug' : 'Züge'}`;
-    return `Lauf ${l.name} (${l.titel}): ${zuege}; Q ${l.vor.qDeklariert.toFixed(3)} → ${l.nach.qDeklariert.toFixed(3)}; Innenanteil ${prozent(l.vor.innenanteil)} → ${prozent(l.nach.innenanteil)}`;
-  });
-  const steigt = (l) => l.zuege > 0 && l.nach.qDeklariert > l.vor.qDeklariert && l.nach.innenanteil > l.vor.innenanteil;
-  return { wert: teile.join('; '), urteil: laeufe.every(steigt) ? 'bestanden' : 'nicht bestanden' };
+export function wertT_O5(laeufe) {
+  if (laeufe.length === 0) return 'kein Lauf';
+  return laeufe
+    .map((l) => {
+      const zuege = l.zuege === 0 ? '0 Züge angewendet' : `${l.zuege} ${l.zuege === 1 ? 'Zug' : 'Züge'}`;
+      return `Lauf ${l.name} (${l.titel}): ${zuege}; Q ${l.vor.qDeklariert.toFixed(3)} → ${l.nach.qDeklariert.toFixed(3)}; Innenanteil ${prozent(l.vor.innenanteil)} → ${prozent(l.nach.innenanteil)}`;
+    })
+    .join('; ');
 }
 
 /** Lauf A: die Greedy-Kette durchs Gate. Schreibt nur in den Store von `m`. */
@@ -160,10 +160,10 @@ export async function umbauMessung(graph = FIXTURE) {
 
 if (process.argv[1] && process.argv[1].endsWith('umbau-messung.mjs')) {
   const r = await umbauMessung();
-  const u = urteilT_O5(r.laeufe);
-  if (process.argv.includes('--json')) console.log(JSON.stringify({ ...r, ...u }, null, 1));
+  const wert = wertT_O5(r.laeufe);
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ ...r, wert }, null, 1));
   else {
     for (const l of r.laeufe) for (const z of l.zugListe) console.log(`Lauf ${l.name} [${z.regel}] ${z.zug}`);
-    console.log(`T-O5 ${u.urteil}: ${u.wert} (${Math.round(r.dauerMs / 1000)} s)`);
+    console.log(`T-O5: ${wert} (${Math.round(r.dauerMs / 1000)} s)`);
   }
 }

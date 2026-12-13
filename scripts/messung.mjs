@@ -234,11 +234,10 @@ async function erhebe() {
   zeile('T-O1', 'Referenzkette reproduziert; ≥ 90 % der Ketten auswertbar', o1.wert, o1.urteil);
 
   // T-O5: die Greedy-Kette auf der eingefrorenen Modellkopie im Wegwerf-Store (scripts/umbau-messung.mjs, ersetzt den Spike-Test).
-  const { umbauMessung, urteilT_O5 } = await import(join(REPO, 'scripts', 'umbau-messung.mjs'));
+  const { umbauMessung, wertT_O5 } = await import(join(REPO, 'scripts', 'umbau-messung.mjs'));
   const um = await umbauMessung();
   if (um.hashVorher !== um.hashNachher || !um.storeGeloescht) throw new Error('messung T-O5: die Modellkopie hat sich geaendert oder der Wegwerf-Store blieb stehen');
-  const o5 = urteilT_O5(um.laeufe);
-  zeile('T-O5', 'Modularität Q und Innenanteil steigen nach den Umbauzügen (Probelauf im Wegwerf-Store)', o5.wert, o5.urteil);
+  zeile('T-O5', 'Modularität Q und Innenanteil vor und nach den Umbauzügen (Probelauf im Wegwerf-Store, keine Schwelle)', wertT_O5(um.laeufe), 'ohne Schwelle');
 
   // T-M3 und die Groessen 3 bis 5: der Verlauf der committeten Staende, gerechnet vom Host-Paket
   // (`verlaufFuerRepo`, wie graph_readiness). Die Wochentabelle liest alle Staende, T-M3 die juengsten 24.

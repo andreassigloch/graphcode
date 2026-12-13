@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { snapshotToGraph } from '../src/projections/test-selection-audit.js';
-import { senktMaximum, zugText, messeSchnitt, urteilT_O5, umbauMessung, MAX_ZUEGE } from '../scripts/umbau-messung.mjs';
+import { senktMaximum, zugText, messeSchnitt, wertT_O5, umbauMessung, MAX_ZUEGE } from '../scripts/umbau-messung.mjs';
 
 const kenn = (q: number, innenanteil: number) => ({ qDeklariert: q, innenanteil });
 const lauf = (zuege: number, vor: ReturnType<typeof kenn>, nach: ReturnType<typeof kenn>) => ({ name: 'A', titel: 'greedy', zuege, vor, nach });
@@ -45,20 +45,14 @@ describe('umbau-messung: reine Teile', () => {
     expect(m.innenanteil).toBe(0.5);
   });
 
-  it('urteilT_O5: bestanden nur, wenn Q und Innenanteil steigen; der Wert nennt Züge und Kennzahlen', () => {
-    const ok = urteilT_O5([lauf(2, kenn(0.1, 0.4), kenn(0.2, 0.5))]);
-    expect(ok.urteil).toBe('bestanden');
-    expect(ok.wert).toBe('Lauf A (greedy): 2 Züge; Q 0.100 → 0.200; Innenanteil 40.0 % → 50.0 %');
-    expect(urteilT_O5([lauf(1, kenn(0.1, 0.4), kenn(0.2, 0.4))]).urteil).toBe('nicht bestanden'); // Innenanteil steht
-    expect(urteilT_O5([lauf(1, kenn(0.1, 0.4), kenn(0.1, 0.5))]).urteil).toBe('nicht bestanden'); // Q steht
-    expect(urteilT_O5([lauf(1, kenn(0.2, 0.5), kenn(0.1, 0.4))]).urteil).toBe('nicht bestanden'); // beide fallen
+  it('wertT_O5: der Wert nennt je Lauf Züge und Kennzahlen, ob sie steigen, stehen oder fallen', () => {
+    expect(wertT_O5([lauf(2, kenn(0.1, 0.4), kenn(0.2, 0.5))])).toBe('Lauf A (greedy): 2 Züge; Q 0.100 → 0.200; Innenanteil 40.0 % → 50.0 %');
+    expect(wertT_O5([lauf(1, kenn(0.2, 0.5), kenn(0.1, 0.4))])).toBe('Lauf A (greedy): 1 Zug; Q 0.200 → 0.100; Innenanteil 50.0 % → 40.0 %');
   });
 
-  it('urteilT_O5: kein angewendeter Zug ist „nicht bestanden" und steht im Wert; kein Lauf ebenso', () => {
-    const r = urteilT_O5([lauf(0, kenn(0.1, 0.4), kenn(0.1, 0.4))]);
-    expect(r.urteil).toBe('nicht bestanden');
-    expect(r.wert).toContain('0 Züge angewendet');
-    expect(urteilT_O5([])).toEqual({ wert: 'kein Lauf', urteil: 'nicht bestanden' });
+  it('wertT_O5: kein angewendeter Zug steht im Wert; kein Lauf ebenso', () => {
+    expect(wertT_O5([lauf(0, kenn(0.1, 0.4), kenn(0.1, 0.4))])).toContain('0 Züge angewendet');
+    expect(wertT_O5([])).toBe('kein Lauf');
   });
 });
 
@@ -80,6 +74,6 @@ describe('umbau-messung: der Probelauf an der eingefrorenen Modellkopie', () => 
     expect(a.vor.verbindungen).toBeGreaterThan(0);
     // Die Zahlen nach der Kette stammen aus dem Store (loadGraph) und sind Zahlen, kein Platzhalter.
     expect(Number.isFinite(a.nach.qDeklariert)).toBe(true);
-    expect(urteilT_O5(r.laeufe).wert).toContain(`${a.zuege} Zug`);
+    expect(wertT_O5(r.laeufe)).toContain(`${a.zuege} Zug`);
   }, 120_000);
 });
