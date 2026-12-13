@@ -1142,7 +1142,8 @@
       "id": "CR-GC-1141",
       "type": "CR",
       "name": "Bereich @sigloch/cr fuer 0.3.0 oeffnen",
-      "description": "docs/cr/open/CR-GC-1141-bereich-sigloch-cr-fuer-0-3-0-oeffnen.md"
+      "description": "docs/cr/done/CR-GC-1141-bereich-sigloch-cr-fuer-0-3-0-oeffnen.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1142",
@@ -51769,5 +51770,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2019
+  "graphVersion": 2020
 }
