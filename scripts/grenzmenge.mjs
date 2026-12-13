@@ -18,23 +18,58 @@
 // als gedeckt. CR-GC-1130: eine Funktion oder Klasse, in deren Rumpf eine FUNC als Methode oder
 // Objekt-Schluessel gebunden ist, gilt ebenfalls als gedeckt (`huellen`).
 //
+// CR-GC-1137: Symbole ohne eigene Leistung stehen in `scripts/grenzmenge-nicht-pflichtig.json` (Abfrage ohne Fluss,
+// Teil einer modellierten FUNC, Fehlerklasse). Sie zaehlen nicht zur Pflichtmenge FUNC, getrennt gefuehrt wie die festen Werte.
+//
 // Aufruf aus dem graphcode-Repo: node scripts/grenzmenge.mjs
 // Read-only: liest den committeten Snapshot und die Quellen, schreibt nichts.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
+import { z } from 'zod/v4';
 import { liesDeklarationen, falteSchema } from './grenzmenge-deklaration.mjs';
 
 const IMPORT = /import\s+(type\s+)?\{([^}]*)\}\s+from\s+'([^']+)'/g;
 /** Art im Sinn der Pflichtmenge: FUNC, SCHEMA oder WERT (kein Vertrag, keine Pflicht). */
 const gruppeVon = (art) => (art === 'funktion' || art === 'klasse' ? 'FUNC' : art === 'wert' ? 'WERT' : 'SCHEMA');
 const ANZEIGE = { funktion: 'Funktion', klasse: 'Klasse', zod: 'Zod-Schema', typ: 'TS-Typ', abgeleitet: 'abgeleiteter Typ', wert: 'fester Wert' };
+
+/**
+ * CR-GC-1137 — die Liste der nicht pflichtigen Symbole (Konfiguration des Messskripts, keine Regel am Gate):
+ * Abfragen ohne Fluss, Teile einer modellierten FUNC und Fehlerklassen. Sie zaehlen nicht zur Pflichtmenge FUNC.
+ */
+const SymbolKey = z.string().regex(/^[^#]+#[^#]+$/, 'erwartet datei#Symbol');
+const Grund = z.string().min(1);
+export const NichtPflichtigSchema = z.array(z.discriminatedUnion('klasse', [
+  z.strictObject({ symbol: SymbolKey, klasse: z.literal('abfrage'), grund: Grund }),
+  z.strictObject({ symbol: SymbolKey, klasse: z.literal('fehlerklasse'), grund: Grund }),
+  z.strictObject({ symbol: SymbolKey, klasse: z.literal('teil'), func: z.string().min(1), grund: Grund }),
+]));
+const KLASSEN = ['abfrage', 'teil', 'fehlerklasse'];
+
+/** Liest und prueft die Liste; fehlende Datei oder falsche Form bricht mit Pfad und Feld ab. */
+function liesNichtPflichtig(pfad) {
+  if (!existsSync(pfad)) throw new Error(`${pfad}: Liste der nicht pflichtigen Symbole fehlt`);
+  let roh;
+  try { roh = JSON.parse(readFileSync(pfad, 'utf8')); } catch (e) { throw new Error(`${pfad}: kein JSON (${e.message})`); }
+  const r = NichtPflichtigSchema.safeParse(roh);
+  if (!r.success) {
+    const i = r.error.issues[0];
+    throw new Error(`${pfad}: Feld ${i.path.join('.') || '(Wurzel)'}: ${i.message}`);
+  }
+  const doppelt = r.data.map((e) => e.symbol).find((k, n, a) => a.indexOf(k) !== n);
+  if (doppelt) throw new Error(`${pfad}: Feld symbol: ${doppelt} steht zweimal`);
+  return r.data;
+}
 const RANG = ['funktion', 'klasse', 'zod', 'abgeleitet', 'typ', 'wert'];
 
 /**
  * Die Messung als Funktion — CR-GC-546 braucht dieselben Zahlen fuer den Kennzahlen-Verlauf,
  * und eine zweite Rechnung waere ein zweites Ergebnis. Ein Rechenweg, zwei Aufrufer.
+ * `nichtPflichtigPfad`: die Liste nach CR-GC-1137; ohne Pfad gibt es keine Liste (fremde Repos).
+ * @param {string} [REPO]
+ * @param {string} [nichtPflichtigPfad]
  */
-export function messeGrenzmenge(REPO = process.cwd()) {
+export function messeGrenzmenge(REPO = process.cwd(), nichtPflichtigPfad) {
 const MEMBER = REPO.replace(/\/+$/, '').split('/').pop();
 // Greenfield: noch kein Snapshot, noch kein src/. Das ist ein ZUSTAND, kein Fehler — die
 // Null-Zeile eines neuen Projekts muss gezogen werden koennen, sonst hat „start -> ende"
@@ -211,6 +246,27 @@ const schemaGebunden = gebunden('SCHEMA');
 const pflicht = { FUNC: [], SCHEMA: [] };
 for (const k of grenze.keys()) pflicht[gruppeVonKey(k)].push(k);
 
+// CR-GC-1137: nicht pflichtige Symbole verlassen die Pflichtmenge FUNC und werden je Klasse getrennt gefuehrt.
+// Ratsche: ein Eintrag ohne kreuzendes FUNC-Symbol oder ein `teil` ohne gebundene FUNC derselben Datei ist ein Verstoss.
+const nichtPflichtig = Object.fromEntries(KLASSEN.map((k) => [k, []]));
+const verstoesse = [];
+if (nichtPflichtigPfad) {
+  const pflichtFunc = new Set(pflicht.FUNC);
+  for (const e of liesNichtPflichtig(nichtPflichtigPfad)) {
+    if (!pflichtFunc.has(e.symbol)) { verstoesse.push({ symbol: e.symbol, grund: 'kreuzt keine Grenze als Funktion oder Klasse' }); continue; }
+    if (e.klasse === 'teil') {
+      const datei = e.symbol.slice(0, e.symbol.indexOf('#'));
+      const f = graph.elements.find((x) => x.id === e.func && x.type === 'FUNC');
+      if (!f) { verstoesse.push({ symbol: e.symbol, grund: `${e.func} steht nicht im Modell` }); continue; }
+      if (f.realRef?.file !== datei) { verstoesse.push({ symbol: e.symbol, grund: `${e.func} ist nicht an ${datei} gebunden` }); continue; }
+    }
+    nichtPflichtig[e.klasse].push(e.symbol);
+  }
+  const raus = new Set(Object.values(nichtPflichtig).flat());
+  pflicht.FUNC = pflicht.FUNC.filter((k) => !raus.has(k));
+  for (const k of KLASSEN) nichtPflichtig[k].sort();
+}
+
 // Punkt 4: ein Interface, das ein gebundener Vertrag per `extends` erweitert, ist gedeckt.
 // Der Erweiterer steht in irgendeiner Quelldatei; sein `extends`-Name wird dort aufgeloest.
 const erweiterer = new Map(); // Grenzsymbol -> [{ datei, name }]
@@ -267,7 +323,7 @@ const r = [zeile('FUNC', pflicht.FUNC, funcGebunden, huelleGedeckt), zeile('SCHE
   const mitMod = dateien.filter((f) => modOf(f) !== undefined).length;
   const arten = new Map([...grenze.keys()].map((k) => [k, artVonKey(k)]));
   return { MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, fmt,
-    feste: [...feste].sort(), nichtZugeordnet: [...nichtZugeordnet].sort(), sichten, huellen, arten,
+    feste: [...feste].sort(), nichtPflichtig, verstoesse, nichtZugeordnet: [...nichtZugeordnet].sort(), sichten, huellen, arten,
     aufloesung: dateien.length === 0 ? 0 : mitMod / dateien.length,
     mitMod,
     leer: !existsSync(snapshotPfad) || dateien.length === 0 };
@@ -276,7 +332,7 @@ const r = [zeile('FUNC', pflicht.FUNC, funcGebunden, huelleGedeckt), zeile('SCHE
 const fmt = (n, d) => (d === 0 ? '—' : `${((100 * n) / d).toFixed(1)} %`);
 
 /** Der Bericht — nur beim direkten Aufruf. */
-function bericht({ MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, aufloesung, mitMod, feste, nichtZugeordnet, sichten, huellen, arten }) {
+function bericht({ MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, r, aufloesung, mitMod, feste, nichtPflichtig, verstoesse, nichtZugeordnet, sichten, huellen, arten }) {
 console.log(`# Grenzmenge — ${MEMBER} (graphVersion ${graph.graphVersion})\n`);
 console.log(`Datei→MOD: ${direkt.size} Dateien direkt gebunden, ${pfade.length} MOD mit \`path\`.`);
 console.log(`${dateien.length} Quelldateien unter \`src/\`, ${innen} modul-INTERNE Import-Bindungen ` +
@@ -292,6 +348,18 @@ for (const x of r) {
 }
 console.log(`\nFeste Werte, die eine Grenze kreuzen (nicht in der Pflichtmenge): **${feste.length}**`);
 for (const k of feste) console.log(`- \`${k}\``);
+
+const np = Object.values(nichtPflichtig).flat().length;
+console.log(`\nNicht pflichtige Symbole (Liste \`scripts/grenzmenge-nicht-pflichtig.json\`, nicht in der Pflichtmenge FUNC): **${np}**`);
+for (const [klasse, keys] of Object.entries(nichtPflichtig)) {
+  console.log(`- ${klasse}: ${keys.length}`);
+  for (const k of keys) console.log(`  - \`${k}\``);
+}
+if (verstoesse.length > 0) {
+  console.log(`\n## ROT — Einträge der Liste, die nicht mehr stimmen (${verstoesse.length})\n`);
+  for (const v of verstoesse) console.log(`- \`${v.symbol}\` — ${v.grund}`);
+  process.exitCode = 1;
+}
 
 if (sichten.length > 0) {
   console.log(`\nGedeckte Sichten (Interface erweitert einen gebundenen Vertrag): **${sichten.length}**`);
@@ -330,4 +398,7 @@ if (blind.size > 0) {
 }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) bericht(messeGrenzmenge(process.argv[2] ?? undefined));
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const wurzel = process.argv[2] ?? process.cwd();
+  bericht(messeGrenzmenge(wurzel, join(wurzel, 'scripts/grenzmenge-nicht-pflichtig.json')));
+}

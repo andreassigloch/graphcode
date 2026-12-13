@@ -233,11 +233,11 @@ async function erhebe() {
       elements: g.nodes.map((n) => ({ id: n.uid, type: n.type, attributes: n.attributes ?? {} })),
       traces: g.edges.map((e) => ({ source: e.sourceId, target: e.targetId, type: e.edgeType })),
     });
-    const gm = messeGrenzmenge(REPO);
+    const gm = messeGrenzmenge(REPO, join(REPO, 'scripts', 'grenzmenge-nicht-pflichtig.json'));
     const deckung = gm.r.map((x) => `${x.typ} ${x.da}/${x.pflicht}`).join(', ');
-    const voll = gm.r.every((x) => x.da === x.pflicht);
+    const voll = gm.r.every((x) => x.da === x.pflicht) && gm.verstoesse.length === 0;
     zeile('T-V4', 'Urteil `kongruent`, Bindungsquote 100 %, Grenzmenge 100 % modelliert',
-      `${v.verdict}, Bindung ${v.binding.bound}/${v.binding.leafFuncs} (${v.binding.pct} %), Grenzmenge ${deckung}, ${gm.feste.length} feste Werte nicht gezählt`,
+      `${v.verdict}, Bindung ${v.binding.bound}/${v.binding.leafFuncs} (${v.binding.pct} %), Grenzmenge ${deckung}, ${gm.feste.length} feste Werte und ${Object.values(gm.nichtPflichtig).flat().length} nicht pflichtige Symbole nicht gezählt, ${gm.verstoesse.length} Verstöße der Liste`,
       v.verdict === 'kongruent' && v.binding.pct === 100 && voll ? 'bestanden' : 'nicht bestanden');
   } finally {
     await m.close();

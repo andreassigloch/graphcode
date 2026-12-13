@@ -1,0 +1,145 @@
+[
+  {
+    "symbol": "src/kernel/build-stamp.ts#installierteContracts",
+    "klasse": "abfrage",
+    "grund": "Liest die installierte contracts-Version; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/build-stamp.ts#neuesteAenderung",
+    "klasse": "abfrage",
+    "grund": "Liest den Zeitpunkt der jüngsten Änderung; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/call-edges.ts#readCallScope",
+    "klasse": "abfrage",
+    "grund": "Liest den Aufrufumfang aus der Konfiguration; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/evaluation.ts#ruleCatalogs",
+    "klasse": "abfrage",
+    "grund": "Liefert die geladenen Regelkataloge; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/export-marker.ts#isExportPending",
+    "klasse": "abfrage",
+    "grund": "Fragt die Marke ab, ob ein Export aussteht; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/gate-modus.ts#blocktAmGate",
+    "klasse": "abfrage",
+    "grund": "Beantwortet, ob ein Modus am Gate blockt; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/harness-import.ts#readSnapshotVersion",
+    "klasse": "abfrage",
+    "grund": "Liest die Version aus dem Snapshot; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/package-version.ts#packageRootDir",
+    "klasse": "abfrage",
+    "grund": "Liefert das Paketwurzel-Verzeichnis; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/package-version.ts#readPackageVersion",
+    "klasse": "abfrage",
+    "grund": "Liest die Paketversion; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/measure/fit-advisory.ts#steerAdvisoryIsSilent",
+    "klasse": "abfrage",
+    "grund": "Fragt ab, ob der Steuerhinweis schweigt; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/measure/focus-set.ts#abgenommenIn",
+    "klasse": "abfrage",
+    "grund": "Fragt ab, in welchem Stand ein Befund abgenommen ist; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/measure/focus-set.ts#blockingOf",
+    "klasse": "abfrage",
+    "grund": "Fragt ab, was einen Befund blockiert; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/measure/work-order.ts#workOrderIsSilent",
+    "klasse": "abfrage",
+    "grund": "Fragt ab, ob der Arbeitsauftrag schweigt; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/loop/generate-step-core.ts#stufenRang",
+    "klasse": "abfrage",
+    "grund": "Ordnet einer Stufe ihren Rang zu; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/loop/stagnation.ts#focusMemoryOf",
+    "klasse": "abfrage",
+    "grund": "Liest das Fokusgedächtnis; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/loop/umbau-ausloeser.ts#gedaempft",
+    "klasse": "abfrage",
+    "grund": "Fragt ab, ob ein Auslöser gedämpft ist; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/projections/test-selection-audit.ts#snapshotPathOf",
+    "klasse": "abfrage",
+    "grund": "Bildet den Snapshot-Pfad; kein eigener Fluss."
+  },
+  {
+    "symbol": "src/kernel/config.ts#stripJsonComments",
+    "klasse": "teil",
+    "func": "FUNC-load-config",
+    "grund": "Hilfsschritt beim Laden der Konfiguration."
+  },
+  {
+    "symbol": "src/kernel/conformance.ts#extractCodeFacts",
+    "klasse": "teil",
+    "func": "FUNC-check-code-conformance",
+    "grund": "Hilfsschritt der Code-Konformanzprüfung."
+  },
+  {
+    "symbol": "src/kernel/export-marker.ts#readExportPending",
+    "klasse": "teil",
+    "func": "FUNC-export-marker",
+    "grund": "Lesender Teil der Exportmarke."
+  },
+  {
+    "symbol": "src/kernel/gate.ts#gateViolations",
+    "klasse": "teil",
+    "func": "FUNC-evaluate-rules",
+    "grund": "Teil der Regelauswertung am Gate."
+  },
+  {
+    "symbol": "src/kernel/harness-import.ts#graphSnapshotRel",
+    "klasse": "teil",
+    "func": "FUNC-seed-from-json",
+    "grund": "Hilfsschritt beim Einspielen aus dem Snapshot."
+  },
+  {
+    "symbol": "src/kernel/store-lock.ts#readLockOwner",
+    "klasse": "teil",
+    "func": "FUNC-claim-store-lock",
+    "grund": "Lesender Teil der Eigentümerprüfung des Stores."
+  },
+  {
+    "symbol": "src/kernel/measure/zug-bericht.ts#messeDavor",
+    "klasse": "teil",
+    "func": "FUNC-zug-bericht",
+    "grund": "Messschritt vor dem Zug im Zugbericht."
+  },
+  {
+    "symbol": "src/kernel/measure/zug-bericht.ts#mitBericht",
+    "klasse": "teil",
+    "func": "FUNC-zug-bericht",
+    "grund": "Umhüllt einen Zug mit dem Zugbericht."
+  },
+  {
+    "symbol": "src/kernel/config.ts#ConfigError",
+    "klasse": "fehlerklasse",
+    "grund": "Fehlerklasse; trägt keine Leistung."
+  },
+  {
+    "symbol": "src/kernel/store-lock.ts#StoreOwnershipError",
+    "klasse": "fehlerklasse",
+    "grund": "Fehlerklasse; trägt keine Leistung."
+  }
+]

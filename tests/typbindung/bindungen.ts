@@ -8,7 +8,6 @@ import { ExportPending as ExportPending_SCHEMA_export_pending } from '../../src/
 import { formatEToCommands as fn_FUNC_decode } from '../../src/kernel/format-e-commands.js';
 import { HarnessHandle as HarnessHandle_SCHEMA_harness_handle } from '../../src/kernel/harness-handle-contract.js';
 import { OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, RejectedTraceSchema as RejectedTraceSchema_SCHEMA_rejected_trace, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, seedFromJsonFile as fn_FUNC_seed_from_json } from '../../src/kernel/harness-import.js';
-import { HookResultSchema as HookResultSchema_SCHEMA_hook_result, HookSystem as fn_FUNC_hook_system } from '../../src/kernel/hooks.js';
 import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EingangsBefund as EingangsBefund_SCHEMA_eingangs_befund, GrenzBefund as GrenzBefund_SCHEMA_grenz_befund, einAdapterJeAkteur as fn_FUNC_ein_adapter_je_akteur, eingaengeNurAus as fn_FUNC_eingaenge_nur_aus, grenzeNurMitSchema as fn_FUNC_grenze_nur_mit_schema } from '../../src/kernel/measure/constraints.js';
 import { focusViolations as fn_FUNC_fokusmenge_bilden } from '../../src/kernel/measure/focus-set.js';
 import { SteeringDelta as SteeringDelta_SCHEMA_steering_delta, SteeringSnapshotSchema as SteeringSnapshotSchema_SCHEMA_steering_snapshot, computeSteeringDelta as fn_FUNC_compute_steering_delta, takeSteeringSnapshot as fn_FUNC_take_steering_snapshot } from '../../src/kernel/measure/steering-snapshot.js';
@@ -183,9 +182,7 @@ export const _FUNC_harness_cli: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_com
 // FUNC-held-back-traces — src/kernel/harness-import.ts#heldBackTraces
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_held_back_traces: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>) | Promise<z.infer<typeof RejectedTraceSchema_SCHEMA_rejected_trace>> = fn_FUNC_held_back_traces;
-// FUNC-hook-system — src/kernel/hooks.ts#HookSystem
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_hook_system: (p1: z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>) => (z.infer<typeof HookResultSchema_SCHEMA_hook_result>) | Promise<z.infer<typeof HookResultSchema_SCHEMA_hook_result>> = fn_FUNC_hook_system;
+// FUNC-hook-system: nicht prüfbar — nicht exportiert
 // FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mcp-tool-registry
 // FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph

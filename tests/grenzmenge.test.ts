@@ -208,3 +208,52 @@ describe('CR-GC-1130: eine Huelle um eine gebundene FUNC ist gedeckt', () => {
     expect(gm.huellen).toEqual([]);
   });
 });
+
+describe('CR-GC-1137: nicht pflichtige Symbole stehen in einer Liste und zaehlen getrennt', () => {
+  const LISTE = 'scripts/grenzmenge-nicht-pflichtig.json';
+  const quellen = {
+    'src/a/q.ts': 'export function liesX() { return 1; }\nexport function tuY() { return 2; }\n',
+    'src/b/n.ts': "import { liesX, tuY } from '../a/q.js';\nexport const t = [liesX, tuY];\n",
+  };
+  const mitListe = (liste: unknown, gebunden: Bindung[] = []) => {
+    const wurzel = repo({ ...quellen, [LISTE]: typeof liste === 'string' ? liste : JSON.stringify(liste) }, gebunden);
+    return messeGrenzmenge(wurzel, join(wurzel, LISTE));
+  };
+  const abfrage = { symbol: 'src/a/q.ts#liesX', klasse: 'abfrage', grund: 'liest einen Wert, kein Fluss' };
+
+  it('ein Symbol der Liste zaehlt nicht zur Pflichtmenge FUNC und steht getrennt je Klasse', () => {
+    const gm = mitListe([abfrage]);
+    expect(zeile(gm, 'FUNC').pflicht).toBe(1);
+    expect(zeile(gm, 'FUNC').fehlt).toEqual(['src/a/q.ts#tuY']);
+    expect(gm.nichtPflichtig.abfrage).toEqual(['src/a/q.ts#liesX']);
+    expect(gm.verstoesse).toEqual([]);
+  });
+
+  it('ohne Liste zaehlt dasselbe Symbol zur Pflichtmenge', () => {
+    expect(zeile(messeGrenzmenge(repo(quellen)), 'FUNC').pflicht).toBe(2);
+  });
+
+  it('ein Eintrag, dessen Symbol keine Grenze kreuzt, macht die Messung rot und wird genannt', () => {
+    const gm = mitListe([abfrage, { symbol: 'src/a/q.ts#nirgends', klasse: 'fehlerklasse', grund: 'gibt es nicht' }]);
+    expect(gm.verstoesse.map((v: any) => v.symbol)).toEqual(['src/a/q.ts#nirgends']);
+    expect(zeile(gm, 'FUNC').pflicht).toBe(1);
+  });
+
+  it('teil ohne im Modell stehende, an dieselbe Datei gebundene FUNC ist rot', () => {
+    const teil = { symbol: 'src/a/q.ts#liesX', klasse: 'teil', func: 'FUNC-ganz', grund: 'Teil von FUNC-ganz' };
+    expect(mitListe([teil]).verstoesse.map((v: any) => v.symbol)).toEqual(['src/a/q.ts#liesX']);
+    const andereDatei = mitListe([teil], [{ id: 'FUNC-ganz', type: 'FUNC', file: 'src/a/anders.ts', symbol: 'ganz' }]);
+    expect(andereDatei.verstoesse).toHaveLength(1);
+    const gut = mitListe([teil], [{ id: 'FUNC-ganz', type: 'FUNC', file: 'src/a/q.ts', symbol: 'ganz' }]);
+    expect(gut.verstoesse).toEqual([]);
+    expect(gut.nichtPflichtig.teil).toEqual(['src/a/q.ts#liesX']);
+  });
+
+  it('eine formfremde oder fehlende Liste bricht mit Pfad und Feld ab', () => {
+    expect(() => mitListe([{ symbol: 'src/a/q.ts#liesX', klasse: 'sonstiges', grund: 'x' }])).toThrow(/grenzmenge-nicht-pflichtig\.json.*klasse/s);
+    expect(() => mitListe([{ symbol: 'src/a/q.ts#liesX', klasse: 'teil', grund: 'x' }])).toThrow(/func/);
+    expect(() => mitListe('kein json')).toThrow(/grenzmenge-nicht-pflichtig\.json/);
+    const wurzel = repo(quellen);
+    expect(() => messeGrenzmenge(wurzel, join(wurzel, LISTE))).toThrow(/grenzmenge-nicht-pflichtig\.json/);
+  });
+});

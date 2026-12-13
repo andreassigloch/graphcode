@@ -155,7 +155,7 @@ function main(argv) {
   const pfade = [1, 2].map((n) => join(berichteDir, `vitest-${n}`, 'vitest-report.json'));
   const da = pfade.filter((p) => existsSync(p));
   const ctx = buildContext(repoRoot);
-  const gm = messeGrenzmenge(repoRoot);
+  const gm = messeGrenzmenge(repoRoot, join(repoRoot, 'scripts', 'grenzmenge-nicht-pflichtig.json'));
   const r = zeilenAusLauf({
     ciRun: id, at: lauf.createdAt, code: lauf.headSha.slice(0, 8), nachricht: git(['log', '--format=%B', `${basis}..${lauf.headSha}`]),
     erfolg: ergebnis === 'success', berichte: da.map((p) => readFileSync(p, 'utf8')),
