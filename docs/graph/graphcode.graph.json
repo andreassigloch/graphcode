@@ -1035,7 +1035,8 @@
       "id": "CR-GC-1128",
       "type": "CR",
       "name": "T-V4: Grenzmenge ohne Konstanten, Klassen als FUNC, Sichten gedeckt",
-      "description": "docs/cr/open/CR-GC-1128-t-v4-grenzmenge-ohne-konstanten-klassen-.md"
+      "description": "docs/cr/done/CR-GC-1128-t-v4-grenzmenge-ohne-konstanten-klassen-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1129",
@@ -47650,5 +47651,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1943
+  "graphVersion": 1944
 }
