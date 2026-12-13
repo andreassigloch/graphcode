@@ -1079,6 +1079,12 @@
       "description": "docs/cr/open/CR-GC-1133-t-v4-14-datentypen-der-grenzmenge-auf-zo.md"
     },
     {
+      "id": "CR-GC-1134",
+      "type": "CR",
+      "name": "T-V4: Vertraege fuer graph_test_report, Auswertung und Modus-Automaten",
+      "description": "docs/cr/open/CR-GC-1134-t-v4-vertraege-fuer-graph-test-report-au.md"
+    },
+    {
       "id": "CR-GC-114",
       "type": "CR",
       "name": "Host + SSE/WS-Bridge",
@@ -49364,5 +49370,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1965
+  "graphVersion": 1966
 }
