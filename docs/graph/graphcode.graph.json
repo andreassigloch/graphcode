@@ -1055,6 +1055,12 @@
       "commitRef": "5536bdf"
     },
     {
+      "id": "CR-GC-1130",
+      "type": "CR",
+      "name": "T-V4: Huelle um gebundene FUNC gilt als gedeckt",
+      "description": "docs/cr/open/CR-GC-1130-t-v4-huelle-um-gebundene-func-gilt-als-g.md"
+    },
+    {
       "id": "CR-GC-114",
       "type": "CR",
       "name": "Host + SSE/WS-Bridge",
@@ -47652,5 +47658,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1945
+  "graphVersion": 1946
 }
