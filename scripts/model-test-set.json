@@ -17763,11 +17763,12 @@
       ]
     },
     "tests/skill-automaten.test.ts": {
-      "hash": "19d6cfe7a48cc984",
+      "hash": "f616788c8ac71479",
       "liest": [],
       "laedt": [
         ".claude/commands/se-conops.md",
         ".claude/commands/se/author-req.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -17839,7 +17840,7 @@
       ]
     },
     "tests/skill-cr-ueber-aise.test.ts": {
-      "hash": "9e5d3ccb5d72b7af",
+      "hash": "b57f722057c6c005",
       "liest": [
         "CLAUDE.md"
       ],
@@ -17974,10 +17975,11 @@
       ]
     },
     "tests/skill-irr-fremde-quellen.test.ts": {
-      "hash": "16ab4a36cbf1e614",
+      "hash": "e5e47383a87b2ab7",
       "liest": [],
       "laedt": [
         ".claude/commands/se-irr.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

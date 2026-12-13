@@ -83,4 +83,13 @@ describe('TEST-skill-cr-ueber-aise (CR-GC-938)', () => {
     expect(absatz).toMatch(/`cr vorlage` runs before `cr new`/);
     expect(absatz).toMatch(/one commit per CR/);
   });
+
+  it('Skills mit cr new nennen cr vorlage, Skills mit cr close den einen Commit je CR (CR-GC-1144)', () => {
+    for (const n of ['se-conops.md', 'se-irr.md', 'se-trade.md']) {
+      const t = DATEIEN.find((d) => d.name === n)!.text;
+      expect(t, `${n}: cr vorlage`).toMatch(/`cr vorlage` (prints|gibt)/);
+      expect(t, `${n}: cr close`).toMatch(/`cr close` (stages and does not commit|stellt bereit und committet nicht)/);
+      expect(t, `${n}: Commit`).toMatch(/one commit per CR|ein Commit je CR/);
+    }
+  });
 });
