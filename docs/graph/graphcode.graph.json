@@ -1021,7 +1021,8 @@
       "id": "CR-GC-1126",
       "type": "CR",
       "name": "T-E2: Whitebox an graph_impact messen, Anhängepunkte getrennt, Laufstempel nicht zählen",
-      "description": "docs/cr/open/CR-GC-1126-t-e2-whitebox-an-graph-impact-messen-anh.md"
+      "description": "docs/cr/done/CR-GC-1126-t-e2-whitebox-an-graph-impact-messen-anh.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1127",
@@ -47648,5 +47649,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1941
+  "graphVersion": 1942
 }
