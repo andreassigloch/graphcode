@@ -1112,7 +1112,8 @@
       "id": "CR-GC-1138",
       "type": "CR",
       "name": "Typbindung: Anfrage-Vertraege fuer 13 Funktionen der Altlast",
-      "description": "docs/cr/open/CR-GC-1138-typbindung-anfrage-vertraege-fuer-13-fun.md"
+      "description": "docs/cr/done/CR-GC-1138-typbindung-anfrage-vertraege-fuer-13-fun.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1139",
@@ -51768,5 +51769,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2018
+  "graphVersion": 2019
 }
