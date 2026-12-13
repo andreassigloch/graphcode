@@ -6234,9 +6234,10 @@
       ]
     },
     "tests/grenzmenge.test.ts": {
-      "hash": "85a72b815410cccb",
+      "hash": "11aa6fe7b805bb64",
       "liest": [],
       "laedt": [
+        ".env",
         "scripts/grenzmenge-deklaration.mjs",
         "scripts/grenzmenge.mjs",
         "scripts/model-test-set.trace.cjs",
