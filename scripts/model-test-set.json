@@ -28788,6 +28788,22 @@
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
+    },
+    "tests/hooks.warn-context-size.test.ts": {
+      "hash": "fa2a6517f229f2fc",
+      "liest": [],
+      "laedt": [
+        ".claude/hooks/",
+        ".claude/settings.json",
+        ".env",
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/config.ts",
+        "src/kernel/package-version.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/wissensdatei.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
     }
   }
 }

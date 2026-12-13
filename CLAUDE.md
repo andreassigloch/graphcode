@@ -90,6 +90,9 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
 - **No test selection by hand** — PreToolUse hook `.claude/hooks/deny-hand-test-selection.sh` blocks
   a full run and a `vitest run` on files the change does not touch; it points to `npm run verify:code`.
   A test file being edited runs directly (CR-GC-1136).
+- **Session size is announced** — UserPromptSubmit hook `.claude/hooks/warn-context-size.sh` tells user
+  and agent when the context passes the limit, which stands once in `.claude/settings.json` as the
+  hook's argument. Then: close the current CR and start a new session (CR-GC-1139).
 
 ## Working on the model
 

@@ -1058,7 +1058,8 @@
       "id": "CR-GC-1130",
       "type": "CR",
       "name": "T-V4: Huelle um gebundene FUNC gilt als gedeckt",
-      "description": "docs/cr/open/CR-GC-1130-t-v4-huelle-um-gebundene-func-gilt-als-g.md"
+      "description": "docs/cr/done/CR-GC-1130-t-v4-huelle-um-gebundene-func-gilt-als-g.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1131",
@@ -1114,7 +1115,8 @@
       "id": "CR-GC-1139",
       "type": "CR",
       "name": "Hook meldet die Kontextgroesse der Sitzung ueber der Grenze",
-      "description": "docs/cr/open/CR-GC-1139-hook-meldet-die-kontextgroesse-der-sitzu.md"
+      "description": "docs/cr/done/CR-GC-1139-hook-meldet-die-kontextgroesse-der-sitzu.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-114",
@@ -22093,9 +22095,7 @@
         {
           "file": "tests/hooks.warn-context-size.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T17:51:10.483Z"
+          "level": "integration"
         }
       ]
     },
@@ -50298,5 +50298,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1995
+  "graphVersion": 1998
 }
