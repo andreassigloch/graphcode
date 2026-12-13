@@ -1061,6 +1061,12 @@
       "description": "docs/cr/open/CR-GC-1130-t-v4-huelle-um-gebundene-func-gilt-als-g.md"
     },
     {
+      "id": "CR-GC-1131",
+      "type": "CR",
+      "name": "T-V4: sieben Zod-Schemas der Grenzmenge modellieren",
+      "description": "docs/cr/open/CR-GC-1131-t-v4-sieben-zod-schemas-der-grenzmenge-m.md"
+    },
+    {
       "id": "CR-GC-114",
       "type": "CR",
       "name": "Host + SSE/WS-Bridge",
@@ -13977,6 +13983,17 @@
       }
     },
     {
+      "id": "SCHEMA-frame-text-language",
+      "type": "SCHEMA",
+      "name": "Sprache der Rahmentexte",
+      "description": "Sprache der Rahmentexte erzeugter Dokumente: de oder en. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/config.ts",
+        "symbol": "FrameTextLanguageSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-function-criticality",
       "type": "SCHEMA",
       "name": "FunctionCriticality",
@@ -14065,6 +14082,17 @@
       }
     },
     {
+      "id": "SCHEMA-graphcode-config",
+      "type": "SCHEMA",
+      "name": "Graphcode-Config",
+      "description": "Die Config-Datei des Repos: metricPolicy und focusThreshold optional, knowledgeFile optional, frameTextLanguage und importDoc Pflicht. Geladen im Kern, gelesen von Projektionen und Oberflaeche. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/config.ts",
+        "symbol": "GraphcodeConfigSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-grenz-befund",
       "type": "SCHEMA",
       "name": "Grenz-Befund",
@@ -14072,6 +14100,17 @@
       "realRef": {
         "file": "src/kernel/measure/constraints.ts",
         "symbol": "GrenzBefund",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-grouped-violation",
+      "type": "SCHEMA",
+      "name": "Gefalteter Befund",
+      "description": "Ein Befund je Regel und Meldungsmuster: ruleId, severity, message mit Platzhalter fuer das Element, fixHint optional, elements als Liste. Steht in der Antwort von graph_mutate. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/evaluation.ts",
+        "symbol": "GroupedViolationSchema",
         "lang": "ts"
       }
     },
@@ -14471,6 +14510,17 @@
       }
     },
     {
+      "id": "SCHEMA-policy-source",
+      "type": "SCHEMA",
+      "name": "Herkunft der Schwellen",
+      "description": "Herkunft der geltenden Schwellen: config oder default. Geht mit den Kennzahlen an den Konsumenten. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/config.ts",
+        "symbol": "PolicySourceSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-readiness-input",
       "type": "SCHEMA",
       "name": "Eingabe graph_readiness",
@@ -14696,6 +14746,17 @@
       }
     },
     {
+      "id": "SCHEMA-steer-advisory",
+      "type": "SCHEMA",
+      "name": "Steuerwert zum Zug",
+      "description": "Der Steuerwert zu einem Zug: rules, before, after, improvement, worstAt mit ruleId und elementId oder null, removesElements. Teil des Berichts zum Zug. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/measure/fit-advisory.ts",
+        "symbol": "SteerAdvisory",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-steering-channel",
       "type": "SCHEMA",
       "name": "Kanalbeitrag zum Rundenprompt",
@@ -14898,6 +14959,17 @@
       }
     },
     {
+      "id": "SCHEMA-umbau-hinweis",
+      "type": "SCHEMA",
+      "name": "Umbau-Hinweis",
+      "description": "Der Hinweis auf einen offenen Befund mit Zug: werkzeug graph_suggest und befunde mit ruleId und elementId, sortiert. Steht in graph_generate und rules_get_violations. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/loop/umbau-ausloeser.ts",
+        "symbol": "UmbauHinweis",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-update-event",
       "type": "SCHEMA",
       "name": "UpdateEvent",
@@ -14974,6 +15046,17 @@
       "realRef": {
         "file": "src/projections/test-schlupf.ts",
         "symbol": "VitestLaufSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-work-order",
+      "type": "SCHEMA",
+      "name": "Dateiliste zum Zug",
+      "description": "Die Dateiliste zu einem Zug: moves mit file, funcId, fromMod, toMod und blind mit funcId und reason fuer jede FUNC ohne ableitbare Datei. Teil des Berichts zum Zug. (CR-GC-1131)",
+      "realRef": {
+        "file": "src/kernel/measure/work-order.ts",
+        "symbol": "WorkOrder",
         "lang": "ts"
       }
     },
@@ -19392,6 +19475,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-frame-text-language",
+      "type": "TEST",
+      "name": "Vertragstest Sprache der Rahmentexte",
+      "description": "Vertragstest SCHEMA-frame-text-language, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-frame-text-language.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-function-criticality",
       "type": "TEST",
       "name": "Vertragstest Funktionskritikalität",
@@ -19512,6 +19608,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-graphcode-config",
+      "type": "TEST",
+      "name": "Vertragstest Graphcode-Config",
+      "description": "Vertragstest SCHEMA-graphcode-config, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-graphcode-config.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-grenz-befund",
       "type": "TEST",
       "name": "Vertragstest Grenz-Befund",
@@ -19523,6 +19632,19 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-12T13:51:25.412Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-grouped-violation",
+      "type": "TEST",
+      "name": "Vertragstest Gefalteter Befund",
+      "description": "Vertragstest SCHEMA-grouped-violation, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20047,6 +20169,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-policy-source",
+      "type": "TEST",
+      "name": "Vertragstest Herkunft der Schwellen",
+      "description": "Vertragstest SCHEMA-policy-source, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-policy-source.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-readiness-input",
       "type": "TEST",
       "name": "Vertragstest Eingabe graph_readiness",
@@ -20349,6 +20484,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-steer-advisory",
+      "type": "TEST",
+      "name": "Vertragstest Steuerwert zum Zug",
+      "description": "Vertragstest SCHEMA-steer-advisory, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-steer-advisory.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-steering-delta",
       "type": "TEST",
       "name": "Vertragstest SteeringDelta",
@@ -20608,6 +20756,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-umbau-hinweis",
+      "type": "TEST",
+      "name": "Vertragstest Umbau-Hinweis",
+      "description": "Vertragstest SCHEMA-umbau-hinweis, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-umbau-hinweis.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-update-event",
       "type": "TEST",
       "name": "Vertragstest UpdateEvent",
@@ -20709,6 +20870,19 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-12T13:51:25.412Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-vertrag-work-order",
+      "type": "TEST",
+      "name": "Vertragstest Dateiliste zum Zug",
+      "description": "Vertragstest SCHEMA-work-order, erzeugt aus dem Zod-Schema. (CR-GC-1131)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -23422,6 +23596,41 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-frame-text-language",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-graphcode-config",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-grouped-violation",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-policy-source",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-steer-advisory",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-umbau-hinweis",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1131",
+      "target": "SCHEMA-work-order",
+      "type": "relation"
     },
     {
       "source": "CR-GC-114",
@@ -46573,6 +46782,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-frame-text-language",
+      "target": "SCHEMA-frame-text-language",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-function-criticality",
       "target": "SCHEMA-function-criticality",
       "type": "verify"
@@ -46613,8 +46827,18 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-graphcode-config",
+      "target": "SCHEMA-graphcode-config",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-grenz-befund",
       "target": "SCHEMA-grenz-befund",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-grouped-violation",
+      "target": "SCHEMA-grouped-violation",
       "type": "verify"
     },
     {
@@ -46788,6 +47012,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-policy-source",
+      "target": "SCHEMA-policy-source",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-readiness-input",
       "target": "SCHEMA-readiness-input",
       "type": "verify"
@@ -46888,6 +47117,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-steer-advisory",
+      "target": "SCHEMA-steer-advisory",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-steering-delta",
       "target": "SCHEMA-steering-delta",
       "type": "verify"
@@ -46973,6 +47207,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-umbau-hinweis",
+      "target": "SCHEMA-umbau-hinweis",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-update-event",
       "target": "SCHEMA-update-event",
       "type": "verify"
@@ -47005,6 +47244,11 @@
     {
       "source": "TEST-vertrag-vitest-lauf",
       "target": "SCHEMA-vitest-lauf",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-work-order",
+      "target": "SCHEMA-work-order",
       "type": "verify"
     },
     {
@@ -47658,5 +47902,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1946
+  "graphVersion": 1949
 }

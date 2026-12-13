@@ -25431,6 +25431,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-frame-text-language.vertrag.test.ts": {
+      "hash": "48e9c3cae3b8a6d2",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts": {
       "hash": "fc2b10885776dc07",
       "liest": [],
@@ -25571,11 +25581,36 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-graphcode-config.vertrag.test.ts": {
+      "hash": "895365ea20424163",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts": {
       "hash": "517b4fac04afdcb3",
       "liest": [],
       "laedt": [
         "src/kernel/measure/constraints.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts": {
+      "hash": "33e8bcc40f7ca523",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -26318,6 +26353,16 @@
       "laedt": [
         "src/kernel/harness-handle-contract.ts",
         "src/kernel/own-kuzu.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-policy-source.vertrag.test.ts": {
+      "hash": "727602f68ad7c8c3",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -27149,6 +27194,20 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-steer-advisory.vertrag.test.ts": {
+      "hash": "98a07869cf7d2be5",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-steering-delta.vertrag.test.ts": {
       "hash": "a72b5dfc030d7f8a",
       "liest": [],
@@ -27398,6 +27457,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-umbau-hinweis.vertrag.test.ts": {
+      "hash": "0eb0f1636099764b",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/umbau-ausloeser.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-update-event.vertrag.test.ts": {
       "hash": "2616b4fcf73d2c48",
       "liest": [],
@@ -27602,6 +27671,16 @@
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-work-order.vertrag.test.ts": {
+      "hash": "1b2986b5476e85fe",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/measure/work-order.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
