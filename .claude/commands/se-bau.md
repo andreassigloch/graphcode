@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 18
+version: 19
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -44,6 +44,7 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    oder sich geändert hat, und braucht Sekunden. Nach dem Einhängen ziehst du den Store im Hauptordner mit `reseed` nach.
 4. **Erst ausrollen, dann schließen:** Du rollst einmal am Abend aus, alle fertigen CRs zusammen. `npx cr close` läuft erst nach
    dem Testlauf auf der Zielumgebung.
+   `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR mit Code, Test, Modell, CR-Datei und der CR-Nummer in der Nachricht.
    Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Ein Zug am Tag braucht einen Grund;
    nenne ihn dem Auftraggeber mit der Bitte um Freigabe.
    Zum Testen über eine Repo-Grenze veröffentlichst du nicht: Dein Arbeitsordner liest das Paket aus dem Nachbarordner des Strangs.

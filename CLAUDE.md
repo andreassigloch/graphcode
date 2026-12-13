@@ -6,7 +6,7 @@ rules live in the user's global instructions; only what is specific to this repo
 
 **CR-Modus: graph** — CR text in `docs/cr/`, a lean CR node (id, title, status, scope edges) in the graph;
 status derives from `open/`/`done/`; `aise cr close` mirrors it onto the node. `aise dispatch prepare` creates the node;
-the scope edges go through `graph_mutate`. Family rule for items and CRs: `bok/docs/governance/ITEM-UND-CR.md`.
+the scope edges go through `graph_mutate`. `cr vorlage` runs before `cr new`; one commit per CR (`cr close` stages, it does not commit). Family rule for items and CRs: `bok/docs/governance/ITEM-UND-CR.md`.
 
 ## What graphcode is / is not
 

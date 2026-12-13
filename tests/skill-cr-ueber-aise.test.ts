@@ -68,4 +68,19 @@ describe('TEST-skill-cr-ueber-aise (CR-GC-938)', () => {
   it('kein ausgelieferter Skill nennt das Werkzeug aise (CR-GC-1039)', () => {
     expect(zeilen(/\baise\b/)).toEqual([]);
   });
+
+  it('se-bau sagt: cr close stellt bereit, danach ein Commit je CR (CR-GC-1143)', () => {
+    const t = DATEIEN.find((d) => d.name === 'se-bau.md')!.text;
+    expect(t).toMatch(/`cr close` stellt bereit und committet nicht/);
+    expect(t).toMatch(/danach folgt ein Commit je CR/);
+  });
+
+  it('CLAUDE.md nennt cr vorlage und den einen Commit je CR in der Zeile CR-Modus (CR-GC-1143)', () => {
+    const zeile = readFileSync(join(__dirname, '..', 'CLAUDE.md'), 'utf8')
+      .split('\n')
+      .find((z) => z.startsWith('**CR-Modus: graph**'))!;
+    const absatz = readFileSync(join(__dirname, '..', 'CLAUDE.md'), 'utf8').split('\n\n').find((a) => a.includes(zeile))!;
+    expect(absatz).toMatch(/`cr vorlage` runs before `cr new`/);
+    expect(absatz).toMatch(/one commit per CR/);
+  });
 });
