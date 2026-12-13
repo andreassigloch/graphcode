@@ -73,7 +73,7 @@ describe('TEST-compact-serialization: eine Repo-Datei liest ein Mensch (CR-GC-57
       ],
       edges: [{ sourceId: 'SYS-x', targetId: 'UC-a', edgeType: 'compose', attributes: {} }],
     } as never;
-    const json = exportGraphJson(graph);
+    const json = exportGraphJson({ graph });
     expect(json).toContain('\n  ');
     expect(json.endsWith('\n')).toBe(true);
     // Und er bleibt lesbar dasselbe Objekt — die Einrueckung ist Form, nicht Inhalt.

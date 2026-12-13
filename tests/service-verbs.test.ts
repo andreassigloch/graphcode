@@ -128,7 +128,7 @@ describe('TEST-service-verbs (CR-GC-1058): merge, reseed, audit-trail, audit-sta
   it('reseed: setzt den Store auf den committeten Stand; Eingabe prueft das Schema des Werkzeugs', async () => {
     const snapshot = join(repo, 'docs', 'graph', 'sv-svc.graph.json');
     mkdirSync(join(repo, 'docs', 'graph'), { recursive: true });
-    writeFileSync(snapshot, exportGraphJson(host.getGraph()));
+    writeFileSync(snapshot, exportGraphJson({ graph: host.getGraph() }));
     await tools.graph_mutate.handler({ formatE: alsFormatE(reqSet('lost')), consumerId: 'x', baseVersion: 1 });
     expect(host.getGraph().nodes.some((n) => n.uid === 'REQ-lost')).toBe(true);
 

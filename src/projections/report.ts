@@ -316,10 +316,10 @@ export function bindReportTools(ctx: ToolPort) {
       const anchors = loadTargetProfile(harness.getRepoRoot())?.profile.intentAnchors ?? [];
       const coverage =
         anchors.length > 0
-          ? intentCoverage(
+          ? intentCoverage({
               anchors,
-              harness.getGraph().nodes.map((n) => ({ id: n.uid, type: n.type, name: n.name, description: n.description })),
-            )
+              elements: harness.getGraph().nodes.map((n) => ({ id: n.uid, type: n.type, name: n.name, description: n.description })),
+            })
           : null;
       /*
        * CR-GC-613 — hier steht der Umfang als AUSWEIS, und die Zahlen bleiben global.

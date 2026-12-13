@@ -92,7 +92,7 @@ describe('Modus-Automaten: Lieferant und Regeln end-to-end (CR-GC-1090)', () => 
 describe('Adapter ts: Formen der Aufzählung', () => {
   const modesFor = (enumSource: string) => {
     write('src/m.ts', enumSource + table(K0_ROWS));
-    const r = extractModeMachines(graph({ file: 'src/m.ts', symbol: 'LampModus' }), dir, ['src/m.ts']);
+    const r = extractModeMachines({ graph: graph({ file: 'src/m.ts', symbol: 'LampModus' }), repoRoot: dir, files: ['src/m.ts'] });
     return r.machines[0]?.modes;
   };
   it.each([
@@ -105,7 +105,7 @@ describe('Adapter ts: Formen der Aufzählung', () => {
   });
   it('Symbol ohne lesbare Aufzählung — unlesbar statt geraten', () => {
     write('src/m.ts', 'export const LampModus = makeModes();\n' + table(K0_ROWS));
-    const r = extractModeMachines(graph({ file: 'src/m.ts', symbol: 'LampModus' }), dir, ['src/m.ts']);
+    const r = extractModeMachines({ graph: graph({ file: 'src/m.ts', symbol: 'LampModus' }), repoRoot: dir, files: ['src/m.ts'] });
     expect(r.machines).toEqual([]);
     expect(r.coverage.unreadable).toEqual(['src/m.ts#LampModus: no readable enumeration of modes']);
   });
@@ -114,7 +114,7 @@ describe('Adapter ts: Formen der Aufzählung', () => {
 describe('Automat je SCHEMA (CR-GC-1091) — was graph_get_node mitliefert', () => {
   it('Zwilling: Modi, Tabelle und genau die MA-Befunde dieses SCHEMA', () => {
     write('src/lamp.ts', ENUM + table(K0_ROWS.slice(0, 3)));
-    const m = modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus');
+    const m = modeMachineOf({ graph: graph(LAMP), onto: toOntologyGraph(graph(LAMP)), repoRoot: dir, uid: 'SCHEMA-lamp-modus' });
     expect(m?.modes).toEqual(['Aus', 'An', 'Fehler']);
     expect(m?.table).toMatchObject({ kind: 'ModeTable', mode: 'LampModus', start: 'Aus', safe: 'Fehler' });
     expect(m?.table.transitions).toHaveLength(3);
@@ -124,16 +124,16 @@ describe('Automat je SCHEMA (CR-GC-1091) — was graph_get_node mitliefert', () 
   it('dieselben Befunde wie die Konformanz-Auswertung', () => {
     write('src/lamp.ts', ENUM + table(K0_ROWS.slice(0, 3)));
     const viaRegeln = evaluate(graph(LAMP)).ma.map((v) => [v.ruleId, v.message]);
-    const viaKnoten = modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')!.findings.map((f) => [f.ruleId, f.message]);
+    const viaKnoten = modeMachineOf({ graph: graph(LAMP), onto: toOntologyGraph(graph(LAMP)), repoRoot: dir, uid: 'SCHEMA-lamp-modus' })!.findings.map((f) => [f.ruleId, f.message]);
     expect(viaKnoten).toEqual(viaRegeln);
   });
   it('K0: Automat ohne Befund', () => {
     write('src/lamp.ts', ENUM + table(K0_ROWS));
-    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')?.findings).toEqual([]);
+    expect(modeMachineOf({ graph: graph(LAMP), onto: toOntologyGraph(graph(LAMP)), repoRoot: dir, uid: 'SCHEMA-lamp-modus' })?.findings).toEqual([]);
   });
   it('SCHEMA ohne Tabelle, unbekannte uid — kein Automat', () => {
     write('src/lamp.ts', ENUM);
-    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-lamp-modus')).toBeUndefined();
-    expect(modeMachineOf(graph(LAMP), toOntologyGraph(graph(LAMP)), dir, 'SCHEMA-gibtesnicht')).toBeUndefined();
+    expect(modeMachineOf({ graph: graph(LAMP), onto: toOntologyGraph(graph(LAMP)), repoRoot: dir, uid: 'SCHEMA-lamp-modus' })).toBeUndefined();
+    expect(modeMachineOf({ graph: graph(LAMP), onto: toOntologyGraph(graph(LAMP)), repoRoot: dir, uid: 'SCHEMA-gibtesnicht' })).toBeUndefined();
   });
 });

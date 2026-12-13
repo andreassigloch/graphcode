@@ -209,12 +209,13 @@ export function persistIntentAnchors(repoRoot: string, anchors: string[]): boole
 }
 
 /** Minimaler Element-Blick für die Coverage — og-Elemente (id) und Graph-Nodes (uid→id gemappt). */
-export interface CoverageElement {
-  id: string;
-  type: string;
-  name: string;
-  description?: string;
-}
+export const CoverageElementSchema = z.object({
+  id: z.string(),
+  type: z.string(),
+  name: z.string(),
+  description: z.string().optional(),
+});
+export type CoverageElement = z.infer<typeof CoverageElementSchema>;
 
 export const AnchorCoverageSchema = z.object({
   anchor: z.string(),
@@ -224,6 +225,15 @@ export const AnchorCoverageSchema = z.object({
 });
 export type AnchorCoverage = z.infer<typeof AnchorCoverageSchema>;
 
+/** Anfrage von `intentCoverage`: die bestätigten Anker und die Elemente, an denen sie gemessen werden. */
+export const IntentCoverageAnfrageSchema = z.object({
+  anchors: z.array(z.string()),
+  elements: z.array(CoverageElementSchema),
+});
+
+/** Antwort von `intentCoverage`: je Anker, ob und wo er adressiert ist. */
+export const IntentCoverageAntwortSchema = z.array(AnchorCoverageSchema);
+
 const COVERAGE_TYPES = new Set(['UC', 'REQ', 'FUNC']);
 
 /**
@@ -232,7 +242,7 @@ const COVERAGE_TYPES = new Set(['UC', 'REQ', 'FUNC']);
  * vorkommen. KPI/Read-out, NIE ein Gate-Blocker: Abdeckung sagt "adressiert",
  * nicht "gut gelöst".
  */
-export function intentCoverage(anchors: string[], elements: CoverageElement[]): AnchorCoverage[] {
+export function intentCoverage({ anchors, elements }: z.infer<typeof IntentCoverageAnfrageSchema>): z.infer<typeof IntentCoverageAntwortSchema> {
   const indexed = elements
     .filter((e) => COVERAGE_TYPES.has(e.type))
     .map((e) => ({ id: e.id, toks: tokens(`${e.name} ${e.description ?? ''}`) }));

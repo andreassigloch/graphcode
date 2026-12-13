@@ -30,7 +30,7 @@ describe('CR-GC-687: deutsche Anker nur aus Substantiven und Eigennamen', () => 
     // Die Wirkung, nicht der Mechanismus: was intentCoverage als offen meldet, landet
     // woertlich in „Noch nirgends beschrieben: …".
     const anker = extractIntentAnchors(RIG_AUFTRAG);
-    const offen = intentCoverage(anker, []).map((c) => c.anchor);
+    const offen = intentCoverage({ anchors: anker, elements: [] }).map((c) => c.anchor);
     expect(offen).not.toEqual(expect.arrayContaining(['spezifiziere']));
     expect(offen).not.toEqual(expect.arrayContaining(['liegt']));
     expect(offen).not.toEqual(expect.arrayContaining(['bis']));

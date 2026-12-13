@@ -417,7 +417,7 @@ export async function scaffold(
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
       // CR-GC-915/1095: ein neues Pflichtfeld (Policy, frameTextLanguage) wuerde den Host am Start brechen.
-      for (const feld of policyNachziehen(repoRoot)) res.updated.push(`${CONFIG_FILENAME}#${feld}`);
+      for (const feld of policyNachziehen({ repoRoot })) res.updated.push(`${CONFIG_FILENAME}#${feld}`);
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
       return res;
     }

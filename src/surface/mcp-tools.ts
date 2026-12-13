@@ -89,7 +89,7 @@ function withConsultationTracking<R extends MCPToolRegistry>(registry: R, ctx: T
           // merges included) — the same `batchFor` the dryRun judged, not the mirrored edge.
           const { suggestions } = out as GraphSuggestResult;
           ctx.noteTemplateEdits(
-            (suggestions ?? []).flatMap((s) => (s.edit ? batchFor(s.edit) : [])),
+            (suggestions ?? []).flatMap((s) => (s.edit ? batchFor({ edit: s.edit }) : [])),
           );
         }
         return out;

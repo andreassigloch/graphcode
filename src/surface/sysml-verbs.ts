@@ -114,7 +114,7 @@ export async function executeRenderSysml(optionen: RenderSysmlOptionen): Promise
   // Die Tabelle eines Automaten steht nicht im Graphen, sondern im Vertrag der Realisierung (FAQ modus-automat-tabelle, CR-GC-1105).
   const ergebnis = await mitHarness(opts.repoRoot, async (harness) => {
     const graph = harness.getGraph();
-    return exportiereSysml({ ...toExportedGraph(graph), automaten: extractModeMachines(graph, opts.repoRoot, []).machines });
+    return exportiereSysml({ ...toExportedGraph(graph), automaten: extractModeMachines({ graph, repoRoot: opts.repoRoot, files: [] }).machines });
   });
   const out = resolve(opts.repoRoot, opts.out ?? join('docs', 'views', `${deriveMemberName(opts.repoRoot)}.sysml`));
   mkdirSync(dirname(out), { recursive: true });

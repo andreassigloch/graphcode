@@ -24,7 +24,7 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { AuditEntry } from '@sigloch/graph-api-core';
+import { AuditEntrySchema } from '@sigloch/graph-api-core';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 
 /**
@@ -39,6 +39,9 @@ export const ArbeitsmengeSchema = z.object({
   zuege: z.number().int().nonnegative(),
 });
 export type Arbeitsmenge = z.infer<typeof ArbeitsmengeSchema>;
+
+/** Anfrage von `arbeitsmengeAusAudit`: die Audit-Einträge der Sitzung. */
+export const ArbeitsmengeAusAuditAnfrageSchema = z.array(AuditEntrySchema);
 
 /** Die uids, die ein einzelnes Kommando anfasst. */
 function beruehrt(cmd: MutateCommand): string[] {
@@ -75,7 +78,7 @@ function beruehrt(cmd: MutateCommand): string[] {
  * Rein: keine Uhr, kein Store, kein Graph. Die Grenze "seit Sitzungsstart" zieht der Aufrufer
  * über `auditLog.query({ since })`.
  */
-export function arbeitsmengeAusAudit(entries: readonly AuditEntry[]): Arbeitsmenge {
+export function arbeitsmengeAusAudit(entries: z.infer<typeof ArbeitsmengeAusAuditAnfrageSchema>): Arbeitsmenge {
   const uids = new Set<string>();
   let zuege = 0;
   for (const e of entries) {
@@ -155,10 +158,13 @@ export function schneide<T>(
  */
 const REQ_KANTEN = new Set(['satisfy', 'verify']);
 
-export function mitGetragenenReq(
-  arbeitsmenge: Arbeitsmenge,
-  edges: readonly { sourceId: string; targetId: string; edgeType: string }[],
-): Arbeitsmenge {
+/** Anfrage von `mitGetragenenReq`: die Arbeitsmenge und die Kanten des Graphen. */
+export const MitGetragenenReqAnfrageSchema = z.object({
+  arbeitsmenge: ArbeitsmengeSchema,
+  edges: z.array(z.object({ sourceId: z.string(), targetId: z.string(), edgeType: z.string() })),
+});
+
+export function mitGetragenenReq({ arbeitsmenge, edges }: z.infer<typeof MitGetragenenReqAnfrageSchema>): Arbeitsmenge {
   if (arbeitsmenge.uids.length === 0) return arbeitsmenge;
   const menge = new Set(arbeitsmenge.uids);
   for (const e of edges) {

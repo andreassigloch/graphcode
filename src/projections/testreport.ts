@@ -265,7 +265,7 @@ export function bindTestReportTools(ctx: ToolPort) {
       // das ganze Modell. Gemessen im Code-Test: 25.602 Zeichen fuer 81 REQ, von denen 70 nie
       // gelaufen waren — die Scheibe hatte ~10, und der Bericht kam NACH dem Export und loeste
       // gar nichts mehr aus. Ein Schritt ueber `satisfy`, weil ein Agent FUNCs realisiert, nicht REQ.
-      const menge = mitGetragenenReq(await arbeitsmenge(), graph.edges);
+      const menge = mitGetragenenReq({ arbeitsmenge: await arbeitsmenge(), edges: graph.edges });
       const { genommen, umfang } = schneide(voll.requirements, menge, (r) => r.reqUid);
       // Die Kopfzahlen gelten ueber GENAU die gelieferten Zeilen — sonst stuenden zwei Wahrheiten
       // in einer Antwort.

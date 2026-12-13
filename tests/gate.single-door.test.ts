@@ -97,7 +97,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
   });
 
   it('2 — the same mutation without its mandatory verify edge is blocked, and the store is unchanged', async () => {
-    const before = exportGraphJson(harness.getGraph());
+    const before = exportGraphJson({ graph: harness.getGraph() });
 
     const res = await harness.mutate([
       {
@@ -119,7 +119,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
 
     // Nothing landed — compared over the FULL deterministic export, not a spot check.
     await harness.loadGraph();
-    expect(exportGraphJson(harness.getGraph())).toBe(before);
+    expect(exportGraphJson({ graph: harness.getGraph() })).toBe(before);
     expect(harness.getGraph().nodes.some((n) => n.uid === 'REQ-unverified')).toBe(false);
   });
 

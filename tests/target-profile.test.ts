@@ -90,7 +90,7 @@ describe('Intentions-Anker — Extraktion + Coverage (KPI, nie Veto)', () => {
       { id: 'UC-bestellen', type: 'UC', name: 'bestellen', description: 'Kunde bestellt Ersatzteile.' },
       { id: 'MOD-x', type: 'MOD', name: 'zauberdrache', description: 'zählt nicht — kein UC/REQ/FUNC' },
     ];
-    const cov = intentCoverage(['ersatzteile', 'zauberdrache', 'bestellen'], elements);
+    const cov = intentCoverage({ anchors: ['ersatzteile', 'zauberdrache', 'bestellen'], elements });
     expect(cov).toEqual([
       { anchor: 'ersatzteile', addressed: true, elements: ['UC-bestellen'] },
       { anchor: 'zauberdrache', addressed: false, elements: [] },

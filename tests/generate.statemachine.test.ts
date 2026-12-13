@@ -122,7 +122,7 @@ describe('CR-GC-593/594: das Golden und die benannten Abnahmen', () => {
   const golden = lade(GOLDEN);
 
   const og = { elements: golden.elements, traces: golden.traces } as never;
-  const offeneRegeln = (): string[] => [...new Set(focusViolations(og, evaluateAllRules(og, DEFAULT_METRIC_POLICY)).map((v) => v.rule_id))].sort();
+  const offeneRegeln = (): string[] => [...new Set(focusViolations({ og, violations: evaluateAllRules(og, DEFAULT_METRIC_POLICY) }).map((v) => v.rule_id))].sort();
 
   it('ohne Abnahmen: nicht done, und der Rest ist eine kurze Liste', () => {
     const s = step(golden);

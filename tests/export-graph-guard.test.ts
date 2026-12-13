@@ -49,7 +49,7 @@ function canonical(): { raw: string; graph: Graph } {
     ],
     traces: [{ source: 'SYS-x', target: 'REQ-a', type: 'compose' }],
   });
-  return { raw: exportGraphJson(graph), graph };
+  return { raw: exportGraphJson({ graph }), graph };
 }
 
 /** What graph_export actually writes: the canonical bytes plus the version trailer. */

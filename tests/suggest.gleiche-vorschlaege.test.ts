@@ -70,7 +70,7 @@ describe('CR-GC-1044 graph_suggest: gleiche Vorschläge, gleiche Reihenfolge', (
       const mitEdit = res.suggestions.filter((s) => s.edit);
       expect(mitEdit.length).toBeGreaterThan(0);
       for (const s of mitEdit) {
-        const r = mitBericht(await h.mutateWithStates(batchFor(s.edit!), { dryRun: true }), h.getMetricPolicy(), { probe: true });
+        const r = mitBericht(await h.mutateWithStates(batchFor({ edit: s.edit! }), { dryRun: true }), h.getMetricPolicy(), { probe: true });
         await h.loadGraph();
         expect(s.verdict).toEqual({
           tier: r.tier,

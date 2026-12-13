@@ -20,8 +20,10 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { z } from 'zod/v4';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, stripJsonComments } from '../kernel/config.js';
+import { RepoPfadSchema } from './repo-pfad-contract.js';
 
 /** Pflichtfelder der obersten Ebene, die `upgrade` mit dem Startwert nachträgt, mit dem CR, der sie einführte. */
 const OBERSTE_PFLICHTFELDER = { frameTextLanguage: 'CR-GC-1095', importDoc: 'CR-GC-910' } as const;
@@ -44,6 +46,15 @@ function ersteKlammerEnde(text: string): number {
   return -1;
 }
 
+/** Anfrage von `policyNachziehen`: Repo-Wurzel und Optionen (`dry` schreibt nichts). */
+export const PolicyNachziehenAnfrageSchema = z.object({
+  repoRoot: RepoPfadSchema,
+  options: z.object({ dry: z.boolean().optional() }).optional(),
+});
+
+/** Antwort von `policyNachziehen`: die Pfade der fehlenden Felder. */
+export const PolicyNachziehenAntwortSchema = z.array(z.string());
+
 /**
  * Traegt die fehlenden Felder ein und gibt ihre Pfade zurueck (`metricPolicy.<feld>`,
  * `frameTextLanguage`). Leer heisst: Datei fehlt (dann gilt der Startwert ohnehin) oder sie ist
@@ -51,7 +62,7 @@ function ersteKlammerEnde(text: string): number {
  * Wirft `ConfigError`, wenn die Datei kein lesbares JSONC ist oder nach dem Eintragen nicht
  * gegen das Schema laedt — geprueft wird vor dem Schreiben, ein halber Stand entsteht nie.
  */
-export function policyNachziehen(repoRoot: string, options: { dry?: boolean } = {}): string[] {
+export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof PolicyNachziehenAnfrageSchema>): z.infer<typeof PolicyNachziehenAntwortSchema> {
   const path = join(repoRoot, CONFIG_FILENAME);
   if (!existsSync(path)) return [];
   const raw = readFileSync(path, 'utf8');

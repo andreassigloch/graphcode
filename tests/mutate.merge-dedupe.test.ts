@@ -98,7 +98,7 @@ describe('TEST-merge-no-duplicate-edge: merge-nodes erzeugt keine Doppelkante', 
       ],
     };
 
-    const traces = JSON.parse(exportGraphJson(withDuplicate)).traces;
+    const traces = JSON.parse(exportGraphJson({ graph: withDuplicate })).traces;
     expect(traces).toHaveLength(1);
   });
 });

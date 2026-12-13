@@ -140,9 +140,9 @@ describe('takeSteeringSnapshot — attributes reach the rules (CR-GC-303)', () =
 
   it('leaves the export encoding byte-identical — the SSOT convention is untouched', () => {
     const graph = fullyBoundGraph();
-    const before = exportGraphJson(graph);
+    const before = exportGraphJson({ graph });
     takeSteeringSnapshot(graph, DEFAULT_METRIC_POLICY);
-    expect(exportGraphJson(graph)).toBe(before);
+    expect(exportGraphJson({ graph })).toBe(before);
     // The flattening itself is still the committed convention, not collateral damage.
     const parsed = JSON.parse(before) as { elements: Record<string, unknown>[] };
     const test = parsed.elements.find((e) => e['id'] === 'TEST-bestellung')!;

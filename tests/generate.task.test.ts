@@ -41,7 +41,7 @@ const step = (task: GenerationRequest['task'] = 'kern', defer: string[] = []) =>
 /** Die Regeln, die im Kern-Fokus eines Graphen offen sind. */
 const kernRegeln = (g: Flat): string[] => {
   const og = { elements: g.elements, traces: g.traces } as never;
-  return [...new Set(focusViolations(og, evaluateAllRules(og, DEFAULT_METRIC_POLICY)).map((v) => v.rule_id))].sort();
+  return [...new Set(focusViolations({ og, violations: evaluateAllRules(og, DEFAULT_METRIC_POLICY) }).map((v) => v.rule_id))].sort();
 };
 
 describe('CR-GC-601: graph_generate {task}', () => {

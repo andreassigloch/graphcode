@@ -453,7 +453,7 @@ export function bindReadTools(ctx: ToolContext) {
       const input = GraphGetNodeInputSchema.parse(raw);
       const graph = harness.getGraph();
       const node = graph.nodes.find((n) => n.uid === input.uid) ?? null;
-      const modeMachine = node?.type === 'SCHEMA' ? modeMachineOf(graph, toOntologyGraph(graph), harness.getRepoRoot(), node.uid) : undefined;
+      const modeMachine = node?.type === 'SCHEMA' ? modeMachineOf({ graph, onto: toOntologyGraph(graph), repoRoot: harness.getRepoRoot(), uid: node.uid }) : undefined;
       return GraphGetNodeAnswerSchema.parse({ node, graphVersion: graphVersion(), ...(modeMachine ? { modeMachine } : {}) });
     },
   };

@@ -49,7 +49,7 @@ export function witnessSample(graph: Graph, weights: WitnessWeights = {}): Witne
   const vector = toArray(metrics(toOntologyGraph(graph), { layer: 'arch' }));
   const w = weightVector(weights);
   const scalar = vector.reduce((acc, x, i) => acc + w[i] * x, 0);
-  const hash = createHash('sha256').update(exportGraphJson(graph)).digest('hex');
+  const hash = createHash('sha256').update(exportGraphJson({ graph })).digest('hex');
   return { vector, scalar, hash };
 }
 

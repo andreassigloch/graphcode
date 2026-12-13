@@ -52,14 +52,14 @@
 import { existsSync } from 'node:fs';
 import { z } from 'zod/v4';
 import { RuleViolationSchema, type RuleViolation } from '@sigloch/contracts/harness';
-import type { Graph } from '@sigloch/graph-api-core';
+import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 import {
   ALL_RULE_DEFS,
   getRuleDefsForProfile,
   ND_RULES,
   evaluateNDRules,
 } from '@sigloch/contracts/se';
-import { conformanceEvaluation, toOntologyGraph, type ConformanceHarness } from './conformance.js';
+import { conformanceEvaluation, toOntologyGraph } from './conformance.js';
 import { ModeMachineCoverageSchema } from './mode-machines.js';
 import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from './measure/readiness.js';
 
@@ -85,10 +85,14 @@ export const SKIPPED_RULE_PREFIX = 'rule:';
  * den GELADENEN Regelkatalog. Letzterer ist kein Komfort — ohne ihn ließe sich
  * die nicht ausgewertete Differenz nur als Konstante pflegen.
  */
-export interface EvaluationHarness extends ConformanceHarness {
+export const EvaluateAllAnfrageSchema = z.object({
+  evaluateRules: z.function({ input: [], output: z.array(RuleViolationSchema) }),
+  getGraph: z.function({ input: [], output: GraphSchema }),
+  getRepoRoot: z.function({ input: [], output: z.string() }),
   /** Die Regel-IDs, die diese Harness registriert hat (`GraphCodeHarness.getLoadedRuleIds`). */
-  getLoadedRuleIds(): string[];
-}
+  getLoadedRuleIds: z.function({ input: [], output: z.array(z.string()) }),
+});
+export type EvaluationHarness = z.infer<typeof EvaluateAllAnfrageSchema>;
 
 /** Die Reichweite des Import-Graphen (CR-GC-429 §2): Endpunkte, davon zugeordnete, und die Namen der übrigen. */
 export const ImportCoverageSchema = z.object({
@@ -240,7 +244,7 @@ export function ruleCatalogs(harness: Pick<EvaluationHarness, 'getLoadedRuleIds'
  * ein unlesbarer Baum entweder eine Exception mitten im Report oder — schlimmer —
  * stillschweigend null RC-Findings, die wie „alles sauber" aussehen.
  */
-export function evaluateAll(harness: EvaluationHarness): Evaluation {
+export function evaluateAll(harness: z.infer<typeof EvaluateAllAnfrageSchema>): z.infer<typeof EvaluationSchema> {
   const findings: Finding[] = harness
     .evaluateRules()
     .map((v) => ({ ...v, source: 'rules' as const }));
@@ -357,6 +361,12 @@ export const GroupedViolationSchema = z.strictObject({
 });
 export type GroupedViolation = z.infer<typeof GroupedViolationSchema>;
 
+/** Anfrage von `groupViolationsByRule`: die Befunde des Gates. */
+export const GroupViolationsByRuleAnfrageSchema = z.array(RuleViolationSchema);
+
+/** Antwort von `groupViolationsByRule`: die gefalteten Befunde. */
+export const GroupViolationsByRuleAntwortSchema = z.array(GroupedViolationSchema);
+
 /**
  * Befunde nach Regel und Meldungsmuster falten (CR-GC-570).
  *
@@ -377,7 +387,7 @@ export type GroupedViolation = z.infer<typeof GroupedViolationSchema>;
  * Reihenfolge = Fundreihenfolge — dieselbe Eingabe ergibt dieselbe Ausgabe, sonst wären
  * Ranking, Test und Replay nicht mehr vergleichbar.
  */
-export function groupViolationsByRule(violations: readonly RuleViolation[]): GroupedViolation[] {
+export function groupViolationsByRule(violations: z.infer<typeof GroupViolationsByRuleAnfrageSchema>): z.infer<typeof GroupViolationsByRuleAntwortSchema> {
   const groups = new Map<string, GroupedViolation>();
   for (const v of violations) {
     // Nur die uid als GANZES Token ersetzen, nie als Teilstück eines längeren

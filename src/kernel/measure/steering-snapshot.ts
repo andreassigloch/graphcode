@@ -74,7 +74,7 @@ export function takeSteeringSnapshot(graph: Graph, policy: MetricPolicy): Steeri
   // Matrix aus diesem Lauf würde den nächsten Gate-/Report-Lauf verändern.
   // CR-SM-286: die Klammer ist entfallen — kein contracts-Modulzustand mehr.
   const violations = evaluateAllRules(og, policy);
-  const focus = focusViolations(og, violations);
+  const focus = focusViolations({ og, violations });
   const snapshot: SteeringSnapshot = {
     og,
     violations,

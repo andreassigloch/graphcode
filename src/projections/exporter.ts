@@ -24,7 +24,7 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import { toExportedGraph } from '@sigloch/graph-api-core';
+import { toExportedGraph, GraphSchema } from '@sigloch/graph-api-core';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import { readTestRefs, readRealRef, type TestRef, type RealRef } from '@sigloch/contracts/se';
 import { renderSrs } from './srs.js';
@@ -77,6 +77,12 @@ export type { MarkdownView };
 // exportGraphJson — inverse of importGraph, canonical serialization.
 // ---------------------------------------------------------------------------
 
+/** Anfrage von `exportGraphJson`: der Graph. */
+export const ExportGraphJsonAnfrageSchema = z.object({ graph: GraphSchema });
+
+/** Antwort von `exportGraphJson`: der kanonische JSON-Text, mit abschliessendem Zeilenumbruch. */
+export const ExportGraphJsonAntwortSchema = z.string();
+
 /**
  * Reconstruct the committed JSON shape `{ elements, traces }` from a Graph and
  * serialize CANONICALLY (`JSON.stringify(obj, null, 2) + "\n"`).
@@ -88,7 +94,7 @@ export type { MarkdownView };
  * gate's in-memory array, or a reload from the Kuzu SSOT — the precondition for
  * CR-GC-201's provenance check (committed JSON == export(store)).
  */
-export function exportGraphJson(graph: Graph): string {
+export function exportGraphJson({ graph }: z.infer<typeof ExportGraphJsonAnfrageSchema>): z.infer<typeof ExportGraphJsonAntwortSchema> {
   return JSON.stringify(toExportedGraph(graph), null, 2) + '\n';
 }
 
@@ -118,7 +124,7 @@ export function isCanonicalSnapshot(raw: string, graph: Graph): boolean {
     return false; // unparseable is never canonical
   }
   const { graphVersion: _stamp, ...model } = parsed;
-  return JSON.stringify(model, null, 2) + '\n' === exportGraphJson(graph);
+  return JSON.stringify(model, null, 2) + '\n' === exportGraphJson({ graph });
 }
 
 // ---------------------------------------------------------------------------

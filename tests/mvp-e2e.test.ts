@@ -279,7 +279,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
     // Re-export JSON to tmp/docs/graph.
     const graphDir = join(tmp, 'docs', 'graph');
     mkdirSync(graphDir, { recursive: true });
-    const jsonStr = exportGraphJson(graph);
+    const jsonStr = exportGraphJson({ graph });
     const jsonPath = join(graphDir, 'acme.graph.json');
     writeFileSync(jsonPath, jsonStr, 'utf8');
 
@@ -307,7 +307,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
         graph.edges.map((e) => `${e.sourceId}-${e.edgeType}->${e.targetId}`).sort(),
       );
       // Re-exporting the round-tripped graph is byte-identical to the first export.
-      expect(exportGraphJson(rt)).toBe(jsonStr);
+      expect(exportGraphJson({ graph: rt })).toBe(jsonStr);
       await rtHarness.close();
     } finally {
       rmSync(rtTmp, { recursive: true, force: true });

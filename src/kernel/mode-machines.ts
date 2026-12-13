@@ -21,13 +21,11 @@ import {
   ModeTableSchema,
   ModeMachineFactSchema,
   CODE_CONFORMANCE_RULES,
-  type OntologyGraph,
+  OntologyGraph,
   type ModeMachineFact,
   type ModeTable,
 } from '@sigloch/contracts/se';
-import type { Graph } from '@sigloch/graph-api-core';
-
-type CGraph = Pick<Graph, 'nodes' | 'edges'>;
+import { GraphSchema } from '@sigloch/graph-api-core';
 
 /** Die Reichweite des Lieferanten — das Geschwister von `importCoverage`/`callCoverage`. */
 export const ModeMachineCoverageSchema = z.object({
@@ -218,12 +216,19 @@ const ADAPTERS: Record<string, Adapter> = { ts: tsAdapter };
 // Lieferant
 // ---------------------------------------------------------------------------
 
+/** Anfrage von `extractModeMachines`: Graph, Repo-Wurzel und die repo-relativen Dateien, die die Konformanz ansieht. */
+export const ExtractModeMachinesAnfrageSchema = z.object({
+  graph: GraphSchema,
+  repoRoot: z.string(),
+  files: z.array(z.string()),
+});
+
 /**
  * Je SCHEMA, dessen `realRef` auf eine Aufzählung zeigt, zu der im selben Vertrag eine `ModeTable` steht:
  * ein `ModeMachineFact`. `files` sind die repo-relativen Dateien, die die Konformanz ohnehin ansieht — nur
  * dort wird nach Tabellen ohne SCHEMA gesucht.
  */
-export function extractModeMachines(graph: CGraph, repoRoot: string, files: Iterable<string>): ModeMachineExtraction {
+export function extractModeMachines({ graph, repoRoot, files }: z.infer<typeof ExtractModeMachinesAnfrageSchema>): ModeMachineExtraction {
   const coverage: ModeMachineCoverage = { schemas: [], unreadable: [], withoutSchema: [], unknownLang: {} };
   // SCHEMA-Bindungen je Datei und Symbol.
   const bound = new Map<string, Map<string, string[]>>();
@@ -292,6 +297,17 @@ export const ModeMachineOfSchema = z.object({
 });
 export type ModeMachineOf = z.infer<typeof ModeMachineOfSchema>;
 
+/** Anfrage von `modeMachineOf`: Graph, derselbe Graph in der Form der Regeln, Repo-Wurzel und uid des SCHEMA. */
+export const ModeMachineOfAnfrageSchema = z.object({
+  graph: GraphSchema,
+  onto: OntologyGraph,
+  repoRoot: z.string(),
+  uid: z.string(),
+});
+
+/** Antwort von `modeMachineOf`: der Automat, oder nichts, wenn das SCHEMA keinen lesbaren bindet. */
+export const ModeMachineOfAntwortSchema = z.optional(ModeMachineOfSchema);
+
 const MA_RULES = CODE_CONFORMANCE_RULES.filter((r) => r.id.startsWith('MA-'));
 
 /**
@@ -300,10 +316,10 @@ const MA_RULES = CODE_CONFORMANCE_RULES.filter((r) => r.id.startsWith('MA-'));
  * `onto` ist derselbe Graph in der Form der Regeln: an ihm entscheidet der Katalog, ob die Regeln fällig sind
  * (`whenDue`, CR-SM-395) — genau wie in der vollen Auswertung.
  */
-export function modeMachineOf(graph: CGraph, onto: OntologyGraph, repoRoot: string, uid: string): ModeMachineOf | undefined {
+export function modeMachineOf({ graph, onto, repoRoot, uid }: z.infer<typeof ModeMachineOfAnfrageSchema>): z.infer<typeof ModeMachineOfAntwortSchema> {
   const node = graph.nodes.find((n) => n.uid === uid && n.type === 'SCHEMA');
   if (!node) return undefined;
-  const { machines } = extractModeMachines({ nodes: [node], edges: [] }, repoRoot, []);
+  const { machines } = extractModeMachines({ graph: { nodes: [node], edges: [] }, repoRoot, files: [] });
   const m = machines[0];
   if (!m) return undefined;
   const facts = { files: {}, modeMachines: [m] };

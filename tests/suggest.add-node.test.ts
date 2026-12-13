@@ -118,7 +118,7 @@ describe('CR-GC-684: batchFor uebersetzt add-node als EIN Batch', () => {
       ],
       retires: [{ source: 'FUNC-P', target: 'FUNC-c0', type: 'compose', rationale: 'umgehaengt' }],
     };
-    expect(batchFor(edit)).toEqual([
+    expect(batchFor({ edit })).toEqual([
       { op: 'add-node', node: { uid: 'FUNC-mid', type: 'FUNC', name: 'mid', description: 'Zwischenebene.', attributes: {} } },
       { op: 'delete-edge', edge: { sourceId: 'FUNC-P', targetId: 'FUNC-c0', edgeType: 'compose' } },
       { op: 'add-edge', edge: { sourceId: 'FUNC-P', targetId: 'FUNC-mid', edgeType: 'compose', attributes: {} } },
@@ -140,7 +140,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
         `Gate wies den Zug ab: ${s?.verdict?.violations.map((v) => `${v.ruleId}: ${v.message}`).join(' | ')}`,
       ).toBe(true);
 
-      const applied = await rig.harness.mutate(batchFor(s!.edit!));
+      const applied = await rig.harness.mutate(batchFor({ edit: s!.edit! }));
       expect(applied.success).toBe(true);
       await rig.harness.loadGraph();
       expect(rig.harness.getGraph().nodes.some((n) => n.uid === s!.edit!.node!.uid)).toBe(true);
@@ -165,7 +165,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
       expect(s!.verdict!.steer!.improvement).toBeGreaterThan(0);
       expect(s!.score).toBe(s!.verdict!.steer!.improvement);
 
-      const applied = await rig.harness.mutate(batchFor(s!.edit!));
+      const applied = await rig.harness.mutate(batchFor({ edit: s!.edit! }));
       expect(applied.success).toBe(true);
       await rig.harness.loadGraph();
       expect(has(rig, 'RD-04', 'FUNC-P')).toBe(false);
@@ -190,7 +190,7 @@ describe('CR-GC-696C: der angewandte add-node-Batch zaehlt als gelieferte Vorlag
       expect(s?.edit?.op).toBe('add-node');
       expect(s?.edit?.retires?.length).toBeGreaterThan(0);
 
-      const batch = batchFor(s!.edit!);
+      const batch = batchFor({ edit: s!.edit! });
       const out = (await registry.graph_mutate.handler({ formatE: alsFormatE(batch), consumerId: 'stamps-test' })) as { success: boolean };
       expect(out.success).toBe(true);
       const entries = (await ctx.auditLog.query({})) as Array<AuditEntry & TrajectoryStamps>;

@@ -281,7 +281,7 @@ function collectFacts(graph: CGraph, repoRoot: string): { facts: CodeFacts; mode
       if (files[rel] === undefined) files[rel] = { exists: true, ...parseFileFacts(readFileSync(abs, 'utf8'), abs) };
     }
   }
-  const modes = extractModeMachines(graph, repoRoot, Object.keys(files));
+  const modes = extractModeMachines({ graph, repoRoot, files: Object.keys(files) });
   const facts: CodeFacts = {
     files,
     fileScope: scanned ? 'all' : 'referenced',

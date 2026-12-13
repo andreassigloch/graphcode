@@ -31,15 +31,16 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import {
   acceptedRuleIds,
   ALL_RULE_DEFS,
   taskOf,
   TASK_ENTRY,
-  type OntologyGraph,
-  type RuleViolation,
-  type RuleTask,
+  RULE_TASKS,
+  OntologyGraph,
+  RuleViolation,
 } from '@sigloch/contracts/se';
 
 /** Verlangt die Regel ein Analyse-Artefakt? Die Rolle steht an der Regeldefinition (CR-SM-395). */
@@ -98,6 +99,16 @@ export function abgenommenIn(og: OntologyGraph): (ruleId: string, elementId: str
   };
 }
 
+/** Anfrage von `focusViolations`: Graph, Befunde und Arbeitsschritt (ohne Angabe der Kern). */
+export const FocusViolationsAnfrageSchema = z.object({
+  og: OntologyGraph,
+  violations: z.array(RuleViolation),
+  task: z.enum(RULE_TASKS).optional(),
+});
+
+/** Antwort von `focusViolations`: die Befunde der Fokusmenge. */
+export const FocusViolationsAntwortSchema = z.array(RuleViolation);
+
 /**
  * Die Fokusmenge eines Graphen fuer einen Arbeitsschritt (CR-GC-600/601). Kern: die Regeln des
  * Gate-Katalogs (dazu ND), die kein Arbeitsschritt ihm abnimmt. Arbeitsschritt: seine Regeln (heute nur
@@ -105,7 +116,7 @@ export function abgenommenIn(og: OntologyGraph): (ruleId: string, elementId: str
  * durch, wenn ihre Eintrittsregel schweigt oder abgenommen ist. In beiden Faellen ohne info und ohne
  * abgenommene Funde.
  */
-export function focusViolations(og: OntologyGraph, violations: readonly RuleViolation[], task: RuleTask = 'kern'): RuleViolation[] {
+export function focusViolations({ og, violations, task = 'kern' }: z.infer<typeof FocusViolationsAnfrageSchema>): z.infer<typeof FocusViolationsAntwortSchema> {
   const abgenommen = abgenommenIn(og);
   const eintritt = task === 'kern' ? null : TASK_ENTRY[task];
   const imTask = (id: string): boolean =>

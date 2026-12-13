@@ -52,8 +52,14 @@ export const alsBefund = (v: { rule_id: string; element_id: string }): Ausloeser
   elementId: v.element_id,
 });
 
+/** Anfrage von `hinweisAus`: die Befunde des Gates oder des Regellaufs; ohne Element gibt es keinen Zug. */
+export const HinweisAusAnfrageSchema = z.array(z.object({ ruleId: z.string(), elementId: z.string().optional() }));
+
+/** Antwort von `hinweisAus`: der Hinweis, oder null, wenn kein Befund einer auslösenden Regel offen ist. */
+export const HinweisAusAntwortSchema = z.nullable(UmbauHinweis);
+
 /** Der Hinweis ohne Gedächtnis: gesetzt, sobald ein Befund einer auslösenden Regel offen ist. */
-export function hinweisAus(befunde: readonly Befund[]): UmbauHinweis | null {
+export function hinweisAus(befunde: z.infer<typeof HinweisAusAnfrageSchema>): z.infer<typeof HinweisAusAntwortSchema> {
   const offen = offeneAusloeser(befunde);
   return offen.length === 0 ? null : UmbauHinweis.parse({ werkzeug: 'graph_suggest', befunde: offen });
 }

@@ -147,7 +147,7 @@ export async function executeImportCode(opts: {
       backupPath = join('.graphcode', 'backup', `graph-${ts}.json`);
       const abs = join(opts.repoRoot, backupPath);
       mkdirSync(dirname(abs), { recursive: true });
-      writeFileSync(abs, exportGraphJson(prev));
+      writeFileSync(abs, exportGraphJson({ graph: prev }));
       trace(`backup: ${backupPath} (${prev.nodes.length} nodes, ${prev.edges.length} edges)`);
     }
 

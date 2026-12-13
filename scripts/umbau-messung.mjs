@@ -131,7 +131,7 @@ export async function laufGreedy(m) {
       uebrig = anwendbar.filter((s) => !senktMaximum(s)).length;
       break;
     }
-    const g = await m.harness.mutate(batchFor(best.edit));
+    const g = await m.harness.mutate(batchFor({ edit: best.edit }));
     if (!g.success) throw new Error(`umbau-messung: das Gate wies Zug ${n} ab (${best.ruleId}): ${g.violations.map((v) => `${v.ruleId}: ${v.message}`).join(' | ')}`);
     angewendet.add(`${best.edit.source}->${best.edit.target}`);
     zuege.push({ regel: best.ruleId, zug: zugText(best.edit), versprochen: best.score });

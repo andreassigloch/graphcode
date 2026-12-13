@@ -187,7 +187,7 @@ export function bindExportTools(ctx: ToolPort) {
         const repoRoot = harness.getRepoRoot();
         const name = input.name ?? harness.getScope().systemId;
 
-        const json = exportGraphJson(graph);
+        const json = exportGraphJson({ graph });
         // CR-GC-374: the ONE derivation, shared with every reader (reseed, rewind,
         // schema-drift guard) — write and read can no longer drift apart.
         const jsonRel = graphSnapshotRel(name);

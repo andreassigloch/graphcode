@@ -27,24 +27,24 @@ const og = (attrs: Record<string, unknown> = {}): OntologyGraph =>
 describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () => {
   it('eine offene abnehmbare Regel zaehlt als Fund — abgenommen nicht mehr (AF-05 am SYS)', () => {
     const sysAb = { elements: [{ id: 'SYS-s', type: 'SYS', name: 'S', attributes: { acceptedFindings: [{ ruleId: 'AF-05', reason: 'lean' }] } }], traces: [] } as never;
-    expect(focusViolations(og(), [v('AF-05', 'warning', 'SYS-s')]).length).toBe(1);
-    expect(focusViolations(sysAb, [v('AF-05', 'warning', 'SYS-s')]).length).toBe(0);
-    expect(blockingOf(focusViolations(og(), [v('R-01', 'error')]))).toBe(1); // R-01 ist ein echter Gate-Fehler
+    expect(focusViolations({ og: og(), violations: [v('AF-05', 'warning', 'SYS-s')] }).length).toBe(1);
+    expect(focusViolations({ og: sysAb, violations: [v('AF-05', 'warning', 'SYS-s')] }).length).toBe(0);
+    expect(blockingOf(focusViolations({ og: og(), violations: [v('R-01', 'error')] }))).toBe(1); // R-01 ist ein echter Gate-Fehler
   });
 
   // CR-GC-748: bis contracts 10 nahm der Arbeitsschritt `fmea` dem Kern FM-01..03 ab (CR-GC-599/600).
   // Die gekuerzte Zuordnung (CR-SM-395) laesst sie beim Kern: sie schweigen, solange es keine
   // Risiko-Anforderung gibt, und stehen danach an ihrer Stufe.
   it('die Regeln der Analysen stehen im Kern-Fokus, sobald sie melden — FM-03 bleibt abnehmbar', () => {
-    const kern = focusViolations(og(), [v('FM-01', 'warning'), v('FM-02', 'warning'), v('FM-03', 'warning')]);
+    const kern = focusViolations({ og: og(), violations: [v('FM-01', 'warning'), v('FM-02', 'warning'), v('FM-03', 'warning')] });
     expect(kern.map((x) => x.rule_id)).toEqual(['FM-01', 'FM-02', 'FM-03']);
     const ab = og({ acceptedFindings: [{ ruleId: 'FM-03', reason: 'Nachweis erst mit dem ersten Testlauf' }, { ruleId: 'FM-01', reason: 'x' }] });
     // FM-03 ist abgenommen und weg; FM-01 ist nicht abnehmbar — die Abnahme zaehlt nicht.
-    expect(focusViolations(ab, [v('FM-01', 'warning'), v('FM-03', 'warning')]).map((x) => x.rule_id)).toEqual(['FM-01']);
+    expect(focusViolations({ og: ab, violations: [v('FM-01', 'warning'), v('FM-03', 'warning')] }).map((x) => x.rule_id)).toEqual(['FM-01']);
   });
 
   it('ND-01/02 sind im Fokus, obwohl das Gate sie nie wertet (CR-GC-287)', () => {
-    expect(focusViolations(og(), [v('ND-01', 'warning', 'REQ-r')]).map((x) => x.rule_id)).toEqual(['ND-01']);
+    expect(focusViolations({ og: og(), violations: [v('ND-01', 'warning', 'REQ-r')] }).map((x) => x.rule_id)).toEqual(['ND-01']);
   });
 
   it('CR-GC-599: keine Regel-Klausel fuer FM-01 — der Loop setzt keine Bewertungen', async () => {
@@ -54,7 +54,7 @@ describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () 
 
   it('eine abgenommene Architekturregel bleibt im Fokus', () => {
     const attrs = { acceptedFindings: [{ ruleId: 'R-02', reason: 'versucht' }] };
-    const focus = focusViolations(og(attrs), [v('R-02', 'warning')]);
+    const focus = focusViolations({ og: og(attrs), violations: [v('R-02', 'warning')] });
     expect(focus.map((x) => x.rule_id)).toEqual(['R-02']);
     expect(ABNEHMBAR.has('R-02')).toBe(false);
   });
@@ -62,14 +62,14 @@ describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () 
   it('CR-GC-600/748: ein Arbeitsschritt sieht seine Regeln und seinen Eintrittspunkt — die Schwere wird durchgereicht', () => {
     // Die Analysen fuehren kein eigenes Regelset mehr: im Schritt `fmea` steht nur sein Eintritt.
     const eintritt = TASK_ENTRY.fmea!;
-    const f = focusViolations(og(), [v(eintritt, 'warning', 'SYS-s'), v('FM-03', 'warning'), v('UC-01', 'warning', 'SYS-s')], 'fmea');
+    const f = focusViolations({ og: og(), violations: [v(eintritt, 'warning', 'SYS-s'), v('FM-03', 'warning'), v('UC-01', 'warning', 'SYS-s')], task: 'fmea' });
     expect(f.map((x) => x.rule_id)).toEqual([eintritt]);
     // Die Textqualitaet der Anforderungen ist der eine Arbeitsschritt mit eigenen Regeln — im Kern unsichtbar.
-    const bq = focusViolations(og(), [v('BQ-02', 'warning'), v('UC-01', 'warning', 'SYS-s')], 'anforderungsqualitaet');
+    const bq = focusViolations({ og: og(), violations: [v('BQ-02', 'warning'), v('UC-01', 'warning', 'SYS-s')], task: 'anforderungsqualitaet' });
     expect(bq.map((x) => x.rule_id)).toEqual(['BQ-02']);
-    expect(focusViolations(og(), [v('BQ-02', 'warning')])).toEqual([]);
+    expect(focusViolations({ og: og(), violations: [v('BQ-02', 'warning')] })).toEqual([]);
     // Die Schwere wird durchgereicht, nicht umgeschrieben — kein zweites Urteil im Fokus.
-    expect(focusViolations(og(), [v('BQ-02', 'error')], 'anforderungsqualitaet')[0]!.severity).toBe('error');
+    expect(focusViolations({ og: og(), violations: [v('BQ-02', 'error')], task: 'anforderungsqualitaet' })[0]!.severity).toBe('error');
     expect(blockingOf(bq)).toBe(0);
   });
 
@@ -88,7 +88,7 @@ describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () 
   });
 
   it('Regeln ausserhalb des Gate-Katalogs (BQ-02) und info-Regeln sind nicht im Fokus', () => {
-    expect(focusViolations(og(), [v('BQ-02', 'warning'), v('MT-04', 'info', 'SYS-s')])).toEqual([]);
+    expect(focusViolations({ og: og(), violations: [v('BQ-02', 'warning'), v('MT-04', 'info', 'SYS-s')] })).toEqual([]);
   });
 });
 

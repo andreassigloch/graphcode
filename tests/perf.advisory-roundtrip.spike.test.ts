@@ -157,7 +157,7 @@ async function measureRound(harness: GraphCodeHarness, impactRootId: string) {
   // Ranking ist seither der Chebyshev-Score ueber die messenden Regeln — es braucht keinen
   // Zielvektor mehr, also auch keinen hier. Die gemessene Arbeit bleibt dieselbe Runde.
   const t2 = performance.now();
-  const og = JSON.parse(exportGraphJson(harness.getGraph())) as OntologyGraph;
+  const og = JSON.parse(exportGraphJson({ graph: harness.getGraph() })) as OntologyGraph;
   const suggestions = suggestEdits(og, { k: 5, layer: 'arch' });
   const proposeMs = performance.now() - t2;
 

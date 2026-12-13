@@ -262,7 +262,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
   const bestand = packageRepo === 'self' ? undefined : syncImpl(repoRoot, { dry: true });
   const missingSkills = bestand?.added ?? [];
   const staleSkills = bestand?.removed ?? [];
-  const missingPolicy = policyNachziehen(repoRoot, { dry: true });
+  const missingPolicy = policyNachziehen({ repoRoot, options: { dry: true } });
   const family = familyDrift(repoRoot, run);
 
   const report: UpgradeReport = {
@@ -290,7 +290,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
   if (packageRepo) {
     // CR-GC-1096: scaffold verweigert hier; ohne dieses Nachziehen scheitert der Host am Schema.
     if (missingPolicy.length > 0) {
-      policyNachziehen(repoRoot);
+      policyNachziehen({ repoRoot });
       report.steps.push(`Config: ${missingPolicy.join(', ')} eingetragen`);
     }
     if (packageRepo === 'upstream') {

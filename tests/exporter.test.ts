@@ -75,7 +75,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
   });
 
   it('ROUND-TRIP: exportGraphJson of the in-memory SSOT is byte-identical to the committed file', () => {
-    const exported = exportGraphJson(graph);
+    const exported = exportGraphJson({ graph });
     // Byte-identical: exporter is the exact inverse of importGraph and the
     // committed file is already in canonical `JSON.stringify(_, null, 2) + "\n"` form.
     // Der CR-GC-300 graphVersion-Stamp ist Export-Metadatum, kein Modell-Inhalt —
@@ -90,7 +90,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
   });
 
   it('ROUND-TRIP preserves lossy-in-Kuzu attributes (status/kinds/method/nested attributes)', () => {
-    const exported = JSON.parse(exportGraphJson(graph)) as {
+    const exported = JSON.parse(exportGraphJson({ graph })) as {
       elements: Array<Record<string, unknown>>;
     };
     const byId = new Map(exported.elements.map((e) => [e.id as string, e]));
@@ -105,7 +105,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
   });
 
   it('DETERMINISM: exportGraphJson is byte-identical across two calls', () => {
-    expect(exportGraphJson(graph)).toBe(exportGraphJson(graph));
+    expect(exportGraphJson({ graph })).toBe(exportGraphJson({ graph }));
   });
 
   it('DETERMINISM: exportMarkdown is byte-identical across two calls (every view)', () => {

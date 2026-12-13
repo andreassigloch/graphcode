@@ -98,7 +98,7 @@ export function stepCore(
   // CR-GC-608: am lokalen Optimum verlassen die Steuerregeln den Kern-Fokus.
   const violations = task === 'kern'
     ? steerOptimum ? snap.focus.filter((v) => !(STEER_RULES as readonly string[]).includes(v.rule_id)) : snap.focus
-    : fokusmenge(og, snap.violations, task);
+    : fokusmenge({ og, violations: snap.violations, task });
   const blockingErrors = task === 'kern' ? snap.blockingErrors : blockingOf(violations);
   const taskVorsatz = task === 'kern' ? '' : `Task ${task} (Skill ${TASK_SKILL[task]}): `;
   // CR-GC-593/598: `violations` IST die Fokusmenge (focus-set.ts); fuer Hinweise am Element:
@@ -180,7 +180,7 @@ export function stepCore(
   const anchors = profile?.profile.intentAnchors ?? [];
   const unaddressed =
     anchors.length > 0
-      ? intentCoverage(anchors, og.elements)
+      ? intentCoverage({ anchors, elements: og.elements })
           .filter((c) => !c.addressed)
           .map((c) => c.anchor)
       : [];

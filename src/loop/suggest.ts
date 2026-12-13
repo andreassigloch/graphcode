@@ -31,8 +31,8 @@
  * Überschuss ist. Genau dafür wurde umgestellt.
  */
 import { z } from 'zod/v4';
-import { MutateTier, type MutateCommand } from '@sigloch/contracts/harness';
-import { suggestEdits, SuggestionSchema, type SuggestedEdit } from '@sigloch/se-engine';
+import { MutateTier, MutateCommandSchema, type MutateCommand } from '@sigloch/contracts/harness';
+import { suggestEdits, SuggestionSchema } from '@sigloch/se-engine';
 import { SteerAdvisory } from '../kernel/measure/fit-advisory.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { generationStep, type GenerationStep } from './generate.js';
@@ -145,6 +145,12 @@ const SONDEN_EBENE = 'arch' as const;
 /** Numerischer Schlupf: darunter ist ein Score „flach", keine Verbesserung. */
 const SCORE_EPS = 1e-12;
 
+/** Anfrage von `batchFor`: der Edit eines Vorschlags. */
+export const BatchForAnfrageSchema = z.object({ edit: SuggestionSchema.shape.edit.unwrap() });
+
+/** Antwort von `batchFor`: die Kommandos des Batches. */
+export const BatchForAntwortSchema = z.array(MutateCommandSchema);
+
 /**
  * Der Batch, den ein Template-Edit bedeutet — und der EINS-ZU-EINS so durch den
  * dryRun geht, wie der Consumer ihn anwenden soll (CR-GC-431: die Zahl gehört
@@ -167,7 +173,7 @@ const SCORE_EPS = 1e-12;
  * Kanten-Schlüssel, und `merge-nodes` legt Knoten zusammen, statt einen
  * gelöschten unter demselben Schlüssel neu anzulegen.
  */
-export function batchFor(edit: SuggestedEdit): MutateCommand[] {
+export function batchFor({ edit }: z.infer<typeof BatchForAnfrageSchema>): z.infer<typeof BatchForAntwortSchema> {
   if (edit.op === 'merge-nodes') {
     return [
       { op: 'merge-nodes', sourceUid: edit.source, targetUid: edit.target },
@@ -251,7 +257,7 @@ export function bindSuggestTools(ctx: ToolPort) {
         // („zwei Allokationen", „zwei SCHEMAs an einem FLOW") werden nie
         // gemessen. Welche Kante weicht bzw. welcher Merge mitlaufen muss, hat
         // se-engine hergeleitet — hier wird kein Grammatikwissen nachgebaut.
-        const outcomes = await harness.probeMany(mitEdit.map((s) => batchFor(s.edit!)));
+        const outcomes = await harness.probeMany(mitEdit.map((s) => batchFor({ edit: s.edit! })));
         const policy = harness.getMetricPolicy();
         const stand = outcomes.find((o) => o.states)?.states?.before;
         const davor = stand ? messeDavor(stand, policy) : undefined;

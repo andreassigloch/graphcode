@@ -156,7 +156,7 @@ describe('TEST-merge (CR-GC-234): graph_merge replays a branch log through the g
     await branchTools.graph_mutate.handler({ formatE: alsFormatE(reqSet('b1')), consumerId: 'agent-b', baseVersion: 1 });
 
     const targetLog = join(tmpA, '.graphcode', 'audit.jsonl');
-    const graphBefore = exportGraphJson(target.getGraph());
+    const graphBefore = exportGraphJson({ graph: target.getGraph() });
     const logBefore = readFileSync(targetLog, 'utf8');
 
     const report = (await targetTools.graph_merge.handler({
@@ -168,7 +168,7 @@ describe('TEST-merge (CR-GC-234): graph_merge replays a branch log through the g
 
     expect(report.dryRun).toBe(true);
     expect(report.applied).toHaveLength(1); // the preview verdict
-    expect(exportGraphJson(target.getGraph())).toBe(graphBefore); // in-memory restored
+    expect(exportGraphJson({ graph: target.getGraph() })).toBe(graphBefore); // in-memory restored
     expect(readFileSync(targetLog, 'utf8')).toBe(logBefore); // log untouched
     // Store untouched: the previewed element does not exist after the dry run.
     const gone = (await targetTools.graph_get_node.handler({ uid: 'REQ-b1' })) as { node: unknown };
