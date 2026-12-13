@@ -1073,6 +1073,12 @@
       "description": "docs/cr/open/CR-GC-1132-t-v4-15-eigene-funktionen-der-grenzmenge.md"
     },
     {
+      "id": "CR-GC-1133",
+      "type": "CR",
+      "name": "T-V4: 14 Datentypen der Grenzmenge auf Zod umbauen",
+      "description": "docs/cr/open/CR-GC-1133-t-v4-14-datentypen-der-grenzmenge-auf-zo.md"
+    },
+    {
       "id": "CR-GC-114",
       "type": "CR",
       "name": "Host + SSE/WS-Bridge",
@@ -6528,6 +6534,13 @@
       "type": "FLOW",
       "name": "Aufruf Config nachziehen",
       "description": "upgrade ruft policyNachziehen mit der Repo-Wurzel, erst im Probelauf, dann schreibend. Beleg: src/surface/upgrade.ts. (CR-GC-1131)",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-config-nachziehen-aufruf-scaffold",
+      "type": "FLOW",
+      "name": "Aufruf Config nachziehen aus scaffold",
+      "description": "scaffold ruft policyNachziehen bei update mit der Repo-Wurzel, schreibend. Beleg: src/surface/scaffold.ts. (CR-GC-1131)",
       "sync": "sync"
     },
     {
@@ -23645,6 +23658,11 @@
       "created_at": "2026-06-17T00:00:00.000Z"
     },
     {
+      "source": "CR-GC-1130",
+      "target": "MOD-dev-scripts",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-1131",
       "target": "FUNC-config-nachziehen",
       "type": "relation"
@@ -34902,6 +34920,16 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-config-nachziehen-aufruf-scaffold",
+      "target": "FUNC-config-nachziehen",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-nachziehen-aufruf-scaffold",
+      "target": "SCHEMA-cli-command",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-config-request",
       "target": "FUNC-load-config",
       "type": "io"
@@ -40200,6 +40228,11 @@
     {
       "source": "FUNC-harness-cli",
       "target": "FLOW-channel-guardrails",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-harness-cli",
+      "target": "FLOW-config-nachziehen-aufruf-scaffold",
       "type": "io"
     },
     {
@@ -48004,5 +48037,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 1953
+  "graphVersion": 1955
 }
