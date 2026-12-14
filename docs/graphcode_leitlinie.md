@@ -75,6 +75,8 @@ aber nach Einschätzung des Autors nicht sicher erbringen (T-N3).
   Modells ist gebunden und kongruent: die Marke Bau ist erreicht —, ohne jede codierte Funktion abzubilden: die
   Grenzmenge ist zu 100 % modelliert, alles darunter bleibt Blackbox (T-V4). Die Grenzmenge zählt Funktionen,
   Klassen, Zod-Schemas und Typen nach ihrer Deklaration; feste Werte zählen nicht, Sichten auf einen gebundenen Vertrag sind gedeckt.
+  Eine Funktion oder Klasse, deren Methode schon als FUNC gebunden ist, ist gedeckt. Abfragen ohne eigenen Fluss, Teile einer
+  modellierten FUNC und Fehlerklassen stehen in der Liste `scripts/grenzmenge-nicht-pflichtig.json` und zählen nicht.
 - Jede dokument-belegbare Anforderung aus 29148, 15288 und A-SPICE ist von einer erzeugten Sicht
   und einer prüfenden Regel gedeckt, oder als Lücke benannt (T-N1, T-N2).
 
@@ -335,7 +337,7 @@ Den Stand der S1-Tests nennt `docs/messung/stand.md`, erzeugt von `npm run messu
 | **T-V1** Blackbox-Breite | Hat jede Ebene 7 ± 2 Kinder? | `rules_get_violations` RD-04/RD-05, Band 3–9 | 0 Befunde auf allen Ebenen |
 | **T-V2** Vertragsrand | Ist der Rand jeder Blackbox schmal? | BW-02, R-04, CR-01; `scripts/randbreiten.mjs` | 0 Befunde über Schwelle |
 | **T-V3** Vier Fragen | Ist jede der vier Fragen beantwortet? | `graph_readiness`: Stufen und Marken; im Rig am Nachbau aus dem Audit | die Marken SRR, PDR, CDR und TRR sind erreicht |
-| **T-V4** Kopplung Modell ↔ Code | Ist das Modell zu 100 % gekoppelt, ohne ein Abbild des ganzen Codes zu sein? | RC-01…RC-09, R-19/R-20/R-26/R-32; `scripts/grenzmenge.mjs` | Marke Bau erreicht, Bindungsquote 100 %, Grenzmenge 100 % modelliert (Funktion, Klasse, Zod-Schema, Typ nach Deklaration; feste Werte ausgenommen; Sicht auf gebundenen Vertrag gedeckt) |
+| **T-V4** Kopplung Modell ↔ Code | Ist das Modell zu 100 % gekoppelt, ohne ein Abbild des ganzen Codes zu sein? | RC-01…RC-09, R-19/R-20/R-26/R-32; `scripts/grenzmenge.mjs` | Marke Bau erreicht, Bindungsquote 100 %, Grenzmenge 100 % modelliert (Funktion, Klasse, Zod-Schema, Typ nach Deklaration; feste Werte ausgenommen; Sicht auf gebundenen Vertrag gedeckt; Funktion oder Klasse mit gebundener Methode gedeckt; Symbole der Liste `scripts/grenzmenge-nicht-pflichtig.json` ausgenommen) |
 | **T-V5** Struktur gegen die Referenz | Trägt ein Greenfield-Lauf alle Ebenen, die die Referenz trägt? | graphanalyze `auswertung/verhalten.mjs` (`struktur`) | kein tragendes Muster des Golden fehlt in allen Läufen; Wirkketten mit genau einer FUNC ≤ 20 % |
 
 #### Nachweis (§2)
