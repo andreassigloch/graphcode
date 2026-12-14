@@ -1176,6 +1176,30 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1146",
+      "type": "CR",
+      "name": "Skills: Fluss entfernen, wenn der Aufruf im Code faellt",
+      "description": "docs/cr/open/CR-GC-1146-skills-fluss-entfernen-wenn-der-aufruf-i.md"
+    },
+    {
+      "id": "CR-GC-1147",
+      "type": "CR",
+      "name": "uidsAus liest semanticId: Knoten ohne Kante fehlen in der Kontextmenge der T-E2-Messung",
+      "description": "docs/cr/open/CR-GC-1147-uidsaus-liest-semanticid-knoten-ohne-kan.md"
+    },
+    {
+      "id": "CR-GC-1148",
+      "type": "CR",
+      "name": "Aufrufe verankerter FUNC im Modell: Lücke zählen, Aufrufer ohne FUNC entscheiden",
+      "description": "docs/cr/open/CR-GC-1148-aufrufe-verankerter-func-im-modell-lu-ck.md"
+    },
+    {
+      "id": "CR-GC-1149",
+      "type": "CR",
+      "name": "Trends Kontextgröße, Nutzlast, Nachladen in Nachtlauf und Cockpit",
+      "description": "docs/cr/open/CR-GC-1149-trends-kontextgro-e-nutzlast-nachladen-i.md"
+    },
+    {
       "id": "CR-GC-115",
       "type": "CR",
       "name": "Dashboard-Viewer-App (Hybrid)",
@@ -25967,6 +25991,56 @@
     {
       "source": "CR-GC-1145",
       "target": "REQ-trade-cr-ueber-aise",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1146",
+      "target": "FUNC-se-modulebene",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1146",
+      "target": "FUNC-se-umbau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1147",
+      "target": "MOD-dev-scripts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1147",
+      "target": "REQ-messstand-nachvollziehbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1148",
+      "target": "FUNC-bind-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1148",
+      "target": "FUNC-generation-step",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1148",
+      "target": "FUNC-to-ontology-graph",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1148",
+      "target": "FUNC-vorschlag",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1149",
+      "target": "MOD-dev-scripts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1149",
+      "target": "REQ-messstand-nachvollziehbar",
       "type": "relation"
     },
     {
@@ -51923,5 +51997,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2047
+  "graphVersion": 2055
 }
