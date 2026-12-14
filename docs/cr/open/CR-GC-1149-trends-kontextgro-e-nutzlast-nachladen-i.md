@@ -42,17 +42,18 @@ Je nach Antwort auf Frage 1 (Ort der Messung). Vorläufig, ungeprüft gegen Date
 - graphanalyze: der Spike ruft die eine Funktion statt eigener Rechnung (eigener Schritt, anderes Repo).
 - aise-bok: nur falls das Cockpit dort liegt (`pflege.config.json`, Dashboard). Anderes Repo, eigener CR.
 - Modell: Kanten `relation` vom CR auf `MOD-dev-scripts` und `REQ-messstand-nachvollziehbar`, wie CR-GC-1126 und CR-GC-1147. Weitere Knoten erst, wenn Frage 1 beantwortet ist.
+- Folgeschritt (nach Entscheidung 1 und 4): Ort ist graphcode, Cockpit ist `aise-bok/docs/pflege/dashboard.html`. Die Anzeige liegt im Repo aise-bok und braucht dort einen eigenen CR (Dashboard, ggf. `pflege.config.json`). Dieser CR legt ihn nicht an; er entsteht, sobald der Messstand die drei Größen liefert. In graphcode bleiben es höchstens 6 Dateien.
 - Sind es mehr als 10 Dateien, in zwei CRs schneiden: (a) Messfunktion + Messstand-Zeile in graphcode, (b) Anzeige im Cockpit.
 
-## Fragen an den Autor (offen, der CR entscheidet sie nicht)
+## Fragen an den Autor (alle sieben entschieden am 2026-12-14, Antworten im Abschnitt „Entscheidungen", Zeile je Frage)
 
-1. **Ort der Messung.** graphcode (neben T-E2, `npm run messung`, vom Nachtlauf schon gefahren) oder graphanalyze (Analyse-Repo; CR-GC-1035 ließ Messungen, die Produktpfad lesen, in graphcode)? Der Nachtlauf fährt nur graphcodes `npm run messung`; liegt die Messung in graphanalyze, braucht `pflege.config.json` einen zweiten Befehl.
-2. **Fenster je Nachtlauf.** Wie viele CR-Commits misst ein Lauf? Der Spike lief mit 18 und 60. T-E2 nimmt die jüngsten 10. Dauer eines 60-Commit-Laufs ist nicht gemessen.
-3. **Zeichen oder Token.** Ein Tokenizer fehlt. Bleibt die Einheit Zeichen, oder soll ein Umrechnungsfaktor je Modell her (dann wer misst ihn)?
-4. **Cockpit.** Welche Anzeige ist gemeint: `aise-bok/docs/pflege/dashboard.html`, das Dashboard von graph-view-edit, oder ein anderes? Gibt es eine Anzeige mit dem Namen Cockpit, die ich nicht gefunden habe?
-5. **Ebene.** Ebene 1 (nur FUNC) oder Ebene 2 (alle Typen)? Der Spike rechnet beide; Zeichen der Werkzeuge gibt es nur für Ebene 2.
-6. **Nachladeaufrufe.** Zählung A (wörtlich), B (eng) oder die Untergrenze? Der Spike führt alle drei.
-7. **Kontext ohne Kanten.** CR-GC-1147 behebt, dass Knoten ohne Kante in der Kontextmenge der T-E2-Messung fehlen; gilt für diese Messung dieselbe Funktion, und ist CR-GC-1147 vorher zu bauen?
+1. **Ort der Messung.** _(entschieden, Entscheidungen Zeile 1)_ graphcode (neben T-E2, `npm run messung`, vom Nachtlauf schon gefahren) oder graphanalyze (Analyse-Repo; CR-GC-1035 ließ Messungen, die Produktpfad lesen, in graphcode)? Der Nachtlauf fährt nur graphcodes `npm run messung`; liegt die Messung in graphanalyze, braucht `pflege.config.json` einen zweiten Befehl.
+2. **Fenster je Nachtlauf.** _(entschieden, Entscheidungen Zeile 2)_ Wie viele CR-Commits misst ein Lauf? Der Spike lief mit 18 und 60. T-E2 nimmt die jüngsten 10. Dauer eines 60-Commit-Laufs ist nicht gemessen.
+3. **Zeichen oder Token.** _(entschieden, Entscheidungen Zeile 3)_ Ein Tokenizer fehlt. Bleibt die Einheit Zeichen, oder soll ein Umrechnungsfaktor je Modell her (dann wer misst ihn)?
+4. **Cockpit.** _(entschieden, Entscheidungen Zeile 4)_ Welche Anzeige ist gemeint: `aise-bok/docs/pflege/dashboard.html`, das Dashboard von graph-view-edit, oder ein anderes? Gibt es eine Anzeige mit dem Namen Cockpit, die ich nicht gefunden habe?
+5. **Ebene.** _(entschieden, Entscheidungen Zeile 5)_ Ebene 1 (nur FUNC) oder Ebene 2 (alle Typen)? Der Spike rechnet beide; Zeichen der Werkzeuge gibt es nur für Ebene 2.
+6. **Nachladeaufrufe.** _(entschieden, Entscheidungen Zeile 6)_ Zählung A (wörtlich), B (eng) oder die Untergrenze? Der Spike führt alle drei.
+7. **Kontext ohne Kanten.** _(entschieden, Entscheidungen Zeile 7)_ CR-GC-1147 behebt, dass Knoten ohne Kante in der Kontextmenge der T-E2-Messung fehlen; gilt für diese Messung dieselbe Funktion, und ist CR-GC-1147 vorher zu bauen?
 
 ## Abnahme
 
@@ -78,6 +79,13 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| 1 Ort der Messung | graphcode, neben T-E2 (`scripts/messung.mjs`, `scripts/whitebox-messung.mjs`). Der Spike in graphanalyze ruft später diese eine Funktion. | Ein Messpfad; der Nachtlauf fährt dort schon `npm run messung`. |
+| 2 Fenster je Lauf | Nur die neuen CR-Commits seit dem letzten Lauf, angehängt an den Trend. Keine Neuberechnung je Nacht. | Entscheidung des Autors 2026-12-14. |
+| 3 Einheit | Zeichen. | Autor früher am 2026-12-14: „Zeichen reicht als Vergleich". |
+| 4 Cockpit | Das Dashboard von aise-bok (`docs/pflege/dashboard.html`). | Der Nachtlauf schreibt schon dorthin. |
+| 5 Ebene | Ebene 2: die ganze Änderungsmenge einschließlich REQ, TEST, FLOW, SCHEMA und MOD. | Entscheidung des Autors 2026-12-14. |
+| 6 Nachladeaufrufe | Die Untergrenze. | Hängt nur am Modell, nicht am Verhalten des Agenten; wiederholbar. |
+| 7 CR-GC-1147 zuerst | Ja, für die Kandidaten `graph_context` und `graph_impact`. `graph_expand` ist nicht betroffen. | Entscheidung des Autors 2026-12-14. |
 
 ## Im Bau entschieden
 
