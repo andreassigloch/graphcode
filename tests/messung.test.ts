@@ -246,3 +246,16 @@ describe('stand.json: Titel und Frage je Kriterium (CR-GC-1152)', () => {
     expect(() => alsStand([ohne], 's')).toThrow();
   });
 });
+
+describe('Stempel vor dem Anhaengen (CR-GC-1153)', () => {
+  it('der Messkontext wird geoeffnet, bevor der Lauf an testauswahl.jsonl anhaengt', () => {
+    const q = readFileSync('scripts/messung.mjs', 'utf8');
+    const erhebe = q.slice(q.indexOf('async function erhebe()'), q.indexOf('if (process.argv[1]'));
+    const aufruf = q.slice(q.indexOf('if (process.argv[1]'));
+    // Der Lauf haengt erst an, wenn der Stempel gelesen ist: im Erheber, nach dem Oeffnen des Messkontexts.
+    expect(erhebe.indexOf('dist.openMeasured(')).toBeGreaterThan(0);
+    expect(erhebe.indexOf('sammleEin();')).toBeGreaterThan(erhebe.indexOf('dist.openMeasured('));
+    // Der Aufrufer haengt nicht vorher an.
+    expect(aufruf).not.toContain('sammleEin();');
+  });
+});

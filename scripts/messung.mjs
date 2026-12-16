@@ -223,6 +223,8 @@ async function erhebe() {
   const m = await dist.openMeasured({ graph: join(REPO, 'docs', 'graph', 'graphcode.graph.json'), repoRoot: REPO, systemId: 'graphcode' });
   // Ohne den lokalen Pfad: die Datei ist committet, der Stempel soll auf jeder Maschine gleich lesen.
   const stempel = dist.stampLine(m.provenance).replace(`${REPO}/`, '');
+  // Der Stempel ist gelesen: erst jetzt schreibt der Lauf (sonst sieht `codeStamp` die eigene Aenderung als +dirty, CR-GC-1153).
+  sammleEin();
   const zeilen = [];
   const zeile = (id, kriterium, wert, urteil, extra = {}) => zeilen.push({ id, nr: NR[id] ?? '—', kriterium, wert, urteil, datum, stempel, ...extra });
   try {
@@ -332,7 +334,6 @@ async function erhebe() {
 
 if (process.argv[1] && process.argv[1].endsWith('messung.mjs')) {
   const vorher = existsSync(STAND_JSON) ? parseStand(readFileSync(STAND_JSON, 'utf8')) : null;
-  sammleEin();
   const { zeilen, stempel, verlauf } = await erhebe();
   const definitionen = leseDefinitionen(readFileSync(join(REPO, 'docs', 'graphcode_leitlinie.md'), 'utf8'), readFileSync(join(REPO, 'docs', 'messung', 'kennzahlen.md'), 'utf8'));
   const mitVor = mitVorwert(mitDefinition(zeilen, definitionen, NR), vorher);

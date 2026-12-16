@@ -12638,7 +12638,7 @@
       ]
     },
     "tests/messung.test.ts": {
-      "hash": "d2d46e70d1239d2e",
+      "hash": "cc3e6ac667b783f5",
       "liest": [
         "docs/graphcode_leitlinie.md",
         "docs/messung/kennzahlen.md"
