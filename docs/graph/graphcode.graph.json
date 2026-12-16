@@ -1215,6 +1215,13 @@
       "description": "docs/cr/open/CR-GC-1150-graphcode-md-auf-hausregeln-ku-rzen-und-.md"
     },
     {
+      "id": "CR-GC-1151",
+      "type": "CR",
+      "name": "se-bau: CR beim Einhängen schließen, ein Commit je CR, Abendtest-Fehler als neuer CR",
+      "description": "docs/cr/done/CR-GC-1151-se-bau-cr-beim-einha-ngen-schlie-en-ein-.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -10283,7 +10290,7 @@
       "id": "FUNC-se-bau",
       "type": "FUNC",
       "name": "Skill se-bau",
-      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Koordinator schreibt das Modell allein und schliesst nach dem Testlauf auf der Zielumgebung; der Umsetzer baut aus graph_context, stoppt bei einer Luecke zum Verhalten, baut bei einem Detail mit der engeren Annahme weiter und nennt jede Annahme.",
+      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Koordinator schreibt das Modell allein und schliesst jeden CR beim Einhaengen mit einem Commit; der Umsetzer baut aus graph_context, stoppt bei einer Luecke zum Verhalten, baut bei einem Detail mit der engeren Annahme weiter und nennt jede Annahme.",
       "realRef": {
         "file": ".claude/commands/se-bau.md"
       }
@@ -11146,7 +11153,7 @@
       "id": "REQ-bau-nimmt-nichts-an",
       "type": "REQ",
       "name": "Bau stoppt nach Rang",
-      "description": "se-bau trennt Koordinator und Umsetzer. Der Umsetzer entscheidet eine Luecke (fehlender Wert, Feld, Rolle oder Quelle) nach dem Rang aus se-cdr: bei einer Frage zum Verhalten (behaviour) stoppt er und meldet sie, bei einem Detail (detail) baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. Felder nimmt er nur aus dem Vertragspaket. Nur der Koordinator schreibt das Modell; vor jeder Rueckfrage an den Auftraggeber durchsucht er die Abschnitte Entscheidungen der CRs des Repos, und er schliesst erst nach dem Testlauf auf der Zielumgebung. (CR-GC-924, CR-GC-977)",
+      "description": "se-bau trennt Koordinator und Umsetzer. Der Umsetzer entscheidet eine Luecke (fehlender Wert, Feld, Rolle oder Quelle) nach dem Rang aus se-cdr: bei einer Frage zum Verhalten (behaviour) stoppt er und meldet sie, bei einem Detail (detail) baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. Felder nimmt er nur aus dem Vertragspaket. Nur der Koordinator schreibt das Modell; vor jeder Rueckfrage an den Auftraggeber durchsucht er die Abschnitte Entscheidungen der CRs des Repos, und er schliesst jeden CR beim Einhaengen mit einem Commit; scheitert der Testlauf auf der Zielumgebung, folgt ein neuer CR. (CR-GC-924, CR-GC-977, CR-GC-1151)",
       "kinds": [
         "functional"
       ]
@@ -19440,9 +19447,7 @@
         {
           "file": "tests/skill-bau.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "unit"
         }
       ]
     },
@@ -26097,6 +26102,16 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1151",
+      "target": "FUNC-se-bau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1151",
+      "target": "REQ-bau-nimmt-nichts-an",
+      "type": "relation"
     },
     {
       "source": "CR-GC-116",
@@ -52003,5 +52018,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2056
+  "graphVersion": 2063
 }

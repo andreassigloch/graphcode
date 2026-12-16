@@ -1,10 +1,10 @@
 ---
 name: se-bau
-version: 19
-description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt erst nach dem Testlauf auf der Zielumgebung; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
+version: 20
+description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
-# se-bau — der Umsetzer nimmt nichts an, der Koordinator schließt nichts vorzeitig
+# se-bau — der Umsetzer nimmt nichts an, der Koordinator schließt beim Einhängen
 
 Der Bau ist die Stufe, in der eine Lücke der Spezifikation teuer wird. Gemessen im Bau von immo-infra
 (2026-11-10 bis 11-12): 17 von 20 Rückfragen an den Auftraggeber waren Lücken der Spezifikation; Agenten
@@ -42,9 +42,11 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    `npx graphcode reseed`. Du hängst nur ein, wenn `rules_get_violations` danach keinen Fehler meldet.
    Eine neue Testdatei misst du mit `npm run verify:model:messen`, vor der vollen Suite; es misst nur, was fehlt
    oder sich geändert hat, und braucht Sekunden. Nach dem Einhängen ziehst du den Store im Hauptordner mit `reseed` nach.
-4. **Erst ausrollen, dann schließen:** Du rollst einmal am Abend aus, alle fertigen CRs zusammen. `npx cr close` läuft erst nach
-   dem Testlauf auf der Zielumgebung.
-   `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR mit Code, Test, Modell, CR-Datei und der CR-Nummer in der Nachricht.
+4. **Beim Einhängen schließen, am Abend ausrollen:** Vor dem Einhängen rufst du im Arbeitsordner `npx cr close`.
+   `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR mit Code, Test, Modell, CR-Datei und der CR-Nummer
+   in der Nachricht. Hat der CR mehrere Commits, fasst du sie vorher zu diesem einen zusammen.
+   Du rollst einmal am Abend aus, alle eingehängten CRs zusammen, und fährst den Testlauf auf der Zielumgebung.
+   Scheitert er, legst du einen neuen CR an (`npx cr new`), der den geschlossenen CR nennt. Den geschlossenen öffnest du nicht wieder.
    Veröffentlichen tust du nur nach ausdrücklicher Freigabe des Auftraggebers, je Zug. Ein Zug am Tag braucht einen Grund;
    nenne ihn dem Auftraggeber mit der Bitte um Freigabe.
    Zum Testen über eine Repo-Grenze veröffentlichst du nicht: Dein Arbeitsordner liest das Paket aus dem Nachbarordner des Strangs.

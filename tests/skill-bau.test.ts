@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 19$/m);
+    expect(text).toMatch(/^version: 20$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -99,12 +99,17 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/ein Agent je CR/i);
       expect(koordinator()).toMatch(/eigene[mn] Arbeitsordner/);
     });
-    it('schreibt das Modell allein, rollt aus, schließt erst nach dem Testlauf auf der Zielumgebung', () => {
+    it('CR-GC-1151: schreibt das Modell allein, schließt beim Einhängen mit einem Commit, ein Fehler der Zielumgebung wird ein neuer CR', () => {
       expect(koordinator()).toMatch(/allein/);
       expect(koordinator()).toMatch(/testRefs/);
+      expect(koordinator()).toMatch(/npx cr close/);
+      expect(koordinator()).toMatch(/Beim Einhängen schließen/);
+      expect(koordinator()).toMatch(/ein Commit je CR/);
       expect(koordinator()).toMatch(/roll(?:t|st)[^.\n]*aus/i);
       expect(koordinator()).toMatch(/Testlauf[^.\n]*Zielumgebung/);
-      expect(koordinator()).toMatch(/npx cr close/);
+      expect(koordinator()).toMatch(/Scheitert er, legst du einen neuen CR an/);
+      expect(text).not.toMatch(/erst nach\s+dem Testlauf/);
+      expect(text).not.toMatch(/schließt nichts vorzeitig/);
     });
     it('CR-GC-1097: der Koordinator ist die Sitzung eines Strangs und schreibt das Modell im Arbeitsordner des Strangs', () => {
       expect(text).toMatch(/Wer die Sitzung eines Strangs führt, liest \*\*Koordinator\*\*/);
