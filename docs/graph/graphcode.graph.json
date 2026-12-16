@@ -1209,6 +1209,12 @@
       "commitRef": "461963c"
     },
     {
+      "id": "CR-GC-1150",
+      "type": "CR",
+      "name": "GRAPHCODE.md auf Hausregeln kürzen und Trade-off-Regel für den Auftraggeber aufnehmen",
+      "description": "docs/cr/open/CR-GC-1150-graphcode-md-auf-hausregeln-ku-rzen-und-.md"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -51997,5 +52003,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2055
+  "graphVersion": 2056
 }
