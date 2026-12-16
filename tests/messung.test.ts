@@ -11,9 +11,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { S1, WEITERE, ZEILEN, regelMatrixAktuell, urteilT_H2, urteilT_O1, urteilT_M3, renderStand, medianAusLog } from '../scripts/messung.mjs';
-import { mitVorwert, parseStand, alsStand, kalenderwoche, wochenTabelle, crsMitLoeschung, wertLoeschung, zeileLoeschung, wertDauer, wertTestauswahl } from '../scripts/messung-stand.mjs';
+import { leseDefinitionen, mitDefinition, mitVorwert, parseStand, alsStand, kalenderwoche, wochenTabelle, crsMitLoeschung, wertLoeschung, zeileLoeschung, wertDauer, wertTestauswahl } from '../scripts/messung-stand.mjs';
 
-const zeile = (id: string) => ({ id, nr: '—', kriterium: 'k', wert: '1', urteil: 'bestanden', datum: '2026-09-27', seit: '2026-09-27', vorwert: null as string | null, stempel: 's' });
+const zeile = (id: string) => ({ id, nr: '—', titel: `Titel ${id}`, frage: `Frage ${id}?`, kriterium: 'k', wert: '1', urteil: 'bestanden', datum: '2026-09-27', seit: '2026-09-27', vorwert: null as string | null, stempel: 's' });
 
 describe('messung: Runner-Kern', () => {
   it('fuehrt genau die S1-Test-IDs der Leitlinie §9.4 (CR-GC-948, CR-GC-951)', () => {
@@ -149,7 +149,8 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
   it('die Datei traegt Vorwert und Wochentabelle, und kein „nicht erhoben"', () => {
     const md = renderStand(mitVorwert(lauf('B', '2026-11-08'), parseStand(JSON.stringify(alsStand(mitVorwert(lauf('A', '2026-11-01'), null), 's')))), 'stempel',
       [{ woche: '2026-W45', datum: '2026-11-08', stand: 'abc1234', marken: 'SRR PDR', ohnePlan: 7, plan: 40 }]);
-    expect(md).toContain('| Nr | Zeile | Kriterium | Wert | Vorwert | Seit |');
+    expect(md).toContain('| Nr | Zeile | Titel | Kriterium | Wert | Vorwert | Seit |');
+    expect(md).toContain('| T-H2 | Titel T-H2 |');
     expect(md).toContain('| 2026-W45 | 2026-11-08 | abc1234 | SRR PDR | 7 | 40 |');
     expect(md).not.toMatch(/nicht erhoben|679B/);
   });
@@ -211,5 +212,37 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
     const wert = wertTestauswahl({ hit: 280, coupled: 738 }, { loaded: 2028, selected: 5176 });
     expect(wert).toBe('Graph-Anteil trifft 280 von 738 direkt importierenden Tests (38 %); 2028 von 5176 gewählten Tests laden die geänderte Datei (39 %)');
     expect(wertTestauswahl({ hit: 0, coupled: 0 }, { loaded: 0, selected: 0 })).toContain('0 von 0');
+  });
+});
+
+describe('stand.json: Titel und Frage je Kriterium (CR-GC-1152)', () => {
+  const leitlinie = readFileSync('docs/graphcode_leitlinie.md', 'utf8');
+  const kennzahlen = readFileSync('docs/messung/kennzahlen.md', 'utf8');
+  const NR = { 'T-V4': '8', G13: '13' };
+
+  it('T-V4 und G13 tragen Titel und Frage aus den echten Dateien', () => {
+    const d = leseDefinitionen(leitlinie, kennzahlen);
+    const r = mitDefinition([{ ...zeile('T-V4') }, { ...zeile('G13') }], d, NR);
+    expect(r[0]).toMatchObject({ titel: 'Kopplung Modell ↔ Code', frage: 'Ist das Modell zu 100 % gekoppelt, ohne ein Abbild des ganzen Codes zu sein?' });
+    expect(r[1]).toMatchObject({ titel: 'Reichweite des Graph-Anteils der Testauswahl', frage: 'Trifft der Graph die Tests, die die geänderte Datei laden?' });
+  });
+
+  it('jede Zeile des Messstands hat eine Definition', () => {
+    const d = leseDefinitionen(leitlinie, kennzahlen);
+    const nr: Record<string, string> = { G3: '3', G4: '4', G5: '5', G6: '6', G7: '7', G9: '9', G13: '13' };
+    const r = mitDefinition(ZEILEN.map(zeile), d, nr);
+    for (const z of r) { expect(z.titel.length).toBeGreaterThan(0); expect(z.frage.length).toBeGreaterThan(0); }
+  });
+
+  it('eine ID ohne Definition bricht ab und nennt die ID', () => {
+    const d = leseDefinitionen(leitlinie, kennzahlen);
+    expect(() => mitDefinition([zeile('T-X9')], d, {})).toThrow(/T-X9/);
+    expect(() => mitDefinition([zeile('G99')], d, { G99: '99' })).toThrow(/G99/);
+  });
+
+  it('alsStand schreibt titel und frage und verweigert eine Zeile ohne beide', () => {
+    expect(alsStand([zeile('T-H2')], 's').zeilen[0]).toMatchObject({ titel: 'Titel T-H2', frage: 'Frage T-H2?' });
+    const { titel: _t, ...ohne } = zeile('T-H2');
+    expect(() => alsStand([ohne], 's')).toThrow();
   });
 });

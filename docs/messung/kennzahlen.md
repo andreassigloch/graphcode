@@ -3,7 +3,7 @@
 Die Leitlinie (`docs/graphcode_leitlinie.md`) trägt Claims, DoD und Testdefinitionen. Diese Datei
 trägt die **Definition** jeder Größe: die Frage des Nutzers, die Rechenstelle, den, der handelt, und die Quelle
 des Verlaufs. Sie nennt keinen Messwert. Den gemessenen Wert, den Vorwert und den Stand je Woche
-schreibt `npm run messung` nach [`stand.md`](stand.md), je Release. Erzählend: `docs/articles/07-the-scoring-landscape.md`.
+schreibt `npm run messung` nach [`stand.md`](stand.md), je Release. `stand.json` trägt je Zeile `titel` und `frage`: bei einer Größe aus ihrem Abschnitt in dieser Datei, bei einem Test aus der Testtabelle der Leitlinie; fehlt die Definition, bricht der Lauf ab und nennt die ID. Erzählend: `docs/articles/07-the-scoring-landscape.md`.
 
 **Grundsatz:** Für jede Zahl gilt **eine** Definition, **eine** Rechenstelle, **ein** Konsument, der
 darauf handelt. Wonach niemand handelt, ist keine Kennzahl und steht hier nicht.

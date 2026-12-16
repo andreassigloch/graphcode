@@ -12638,9 +12638,10 @@
       ]
     },
     "tests/messung.test.ts": {
-      "hash": "5e14003211f06d1b",
+      "hash": "d2d46e70d1239d2e",
       "liest": [
-        "docs/graphcode_leitlinie.md"
+        "docs/graphcode_leitlinie.md",
+        "docs/messung/kennzahlen.md"
       ],
       "laedt": [
         "scripts/messung-stand.mjs",
@@ -17912,7 +17913,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "8232ee643a2f24d6",
+      "hash": "2c5a3e0e7c51c23b",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -17920,7 +17921,6 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

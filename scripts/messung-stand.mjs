@@ -16,6 +16,9 @@ export const StandZeileSchema = z.object({
   id: z.string().min(1),
   /** Nummer der Groesse in `kennzahlen.md`; „—" fuer einen Test ohne Groesse. */
   nr: z.string().min(1),
+  /** Name des Kriteriums und die Frage des Nutzers, aus Leitlinie und `kennzahlen.md` (CR-GC-1152); ein Stand vor dem CR hat sie nicht. */
+  titel: z.string().min(1).optional(),
+  frage: z.string().min(1).optional(),
   kriterium: z.string(),
   wert: z.string(),
   urteil: z.enum(['bestanden', 'nicht bestanden', 'ohne Schwelle']),
@@ -25,6 +28,9 @@ export const StandZeileSchema = z.object({
   seit: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   stempel: z.string().min(1),
 });
+
+/** Was `npm run messung` schreibt: Titel und Frage sind Pflicht. */
+const StandZeileNeuSchema = StandZeileSchema.extend({ titel: z.string().min(1), frage: z.string().min(1) });
 
 export const StandSchema = z.object({
   stempel: z.string().min(1),
@@ -99,10 +105,10 @@ export function renderStand(zeilen, stempel, wochen, erwartet) {
     '> GENERIERT von `npm run messung` (`scripts/messung.mjs`) — nicht von Hand bearbeiten. Die Definition je Größe steht in [`kennzahlen.md`](kennzahlen.md).',
     `> Stempel des Laufs: ${stempel}`,
     '',
-    '| Nr | Zeile | Kriterium | Wert | Vorwert | Seit | Urteil | Datum | Stempel |',
-    '|---|---|---|---|---|---|---|---|---|',
+    '| Nr | Zeile | Titel | Kriterium | Wert | Vorwert | Seit | Urteil | Datum | Stempel |',
+    '|---|---|---|---|---|---|---|---|---|---|',
     ...erwartet.map((id) => zeilen.find((z) => z.id === id)).map((z) =>
-      `| ${z.nr} | ${z.id} | ${zelle(z.kriterium)} | ${zelle(z.wert)} | ${z.vorwert === null ? 'erster Lauf' : zelle(z.vorwert)} | ${z.seit} | ${z.urteil} | ${z.datum} | ${zelle(z.stempel)} |`),
+      `| ${z.nr} | ${z.id} | ${zelle(z.titel ?? '')} | ${zelle(z.kriterium)} | ${zelle(z.wert)} | ${z.vorwert === null ? 'erster Lauf' : zelle(z.vorwert)} | ${z.seit} | ${z.urteil} | ${z.datum} | ${zelle(z.stempel)} |`),
     '',
     '## Ein Stand je Woche',
     '',
@@ -119,7 +125,38 @@ export function renderStand(zeilen, stempel, wochen, erwartet) {
 export function alsStand(zeilen, stempel) {
   return StandSchema.parse({
     stempel,
-    zeilen: zeilen.map(({ id, nr, kriterium, wert, urteil, datum, seit, stempel: s }) => ({ id, nr, kriterium, wert, urteil, datum, seit, stempel: s })),
+    zeilen: zeilen.map(({ id, nr, titel, frage, kriterium, wert, urteil, datum, seit, stempel: s }) => StandZeileNeuSchema.parse({ id, nr, titel, frage, kriterium, wert, urteil, datum, seit, stempel: s })),
+  });
+}
+
+/**
+ * Titel und Frage je Kriterium aus ihrer Definition (CR-GC-1152): Tests T-… aus der Tabelle
+ * „Test | Frage | …" der Leitlinie (Spalte 1 `**T-V4** Titel`, Spalte 2 die Frage), Groessen aus
+ * `kennzahlen.md` (`### <nr> · <Name>`, darunter `- **Frage:** …`).
+ */
+export function leseDefinitionen(leitlinie, kennzahlen) {
+  const tests = new Map();
+  for (const zeile of leitlinie.split('\n')) {
+    const m = zeile.match(/^\|\s*\*\*(T-[A-Z]\d+)\*\*\s+([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
+    if (m) tests.set(m[1], { titel: m[2], frage: m[3] });
+  }
+  const groessen = new Map();
+  let nr = null;
+  for (const zeile of kennzahlen.split('\n')) {
+    const k = zeile.match(/^### (\d+) · (.+?)\s*$/);
+    if (k) { nr = k[1]; groessen.set(nr, { titel: k[2].replace(/`/g, '') }); continue; }
+    const f = zeile.match(/^- \*\*Frage:\*\*\s*(.+?)\s*$/);
+    if (f && nr !== null && groessen.get(nr).frage === undefined) groessen.get(nr).frage = f[1];
+  }
+  return { tests, groessen };
+}
+
+/** Die Zeilen mit `titel` und `frage`; wirft und nennt die ID, wenn die Definition fehlt. `nrJeId` ist `NR` aus `messung.mjs`. */
+export function mitDefinition(zeilen, { tests, groessen }, nrJeId) {
+  return zeilen.map((z) => {
+    const d = z.id.startsWith('T-') ? tests.get(z.id) : groessen.get(nrJeId[z.id]);
+    if (!d?.titel || !d?.frage) throw new Error(`messung: keine Definition (Titel, Frage) fuer ${z.id}`);
+    return { ...z, titel: d.titel, frage: d.frage };
   });
 }
 

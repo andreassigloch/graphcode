@@ -27,7 +27,7 @@ import { buildContext, recall, loadedShare } from '../dist/projections/test-sele
 import { leseSchlupfZeilen, schlupfFreieFolge } from '../dist/projections/test-schlupf.js';
 import {
   parseStand, mitVorwert, alsStand, wochenTabelle, renderStand as renderStandDatei,
-  wertSteuer, wertTests, wertKetten, wertSchlupf, wertZusage, wertDauer, wertTestauswahl, zeileLoeschung,
+  wertSteuer, wertTests, wertKetten, wertSchlupf, wertZusage, wertDauer, wertTestauswahl, zeileLoeschung, leseDefinitionen, mitDefinition,
 } from './messung-stand.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -334,7 +334,8 @@ if (process.argv[1] && process.argv[1].endsWith('messung.mjs')) {
   const vorher = existsSync(STAND_JSON) ? parseStand(readFileSync(STAND_JSON, 'utf8')) : null;
   sammleEin();
   const { zeilen, stempel, verlauf } = await erhebe();
-  const mitVor = mitVorwert(zeilen, vorher);
+  const definitionen = leseDefinitionen(readFileSync(join(REPO, 'docs', 'graphcode_leitlinie.md'), 'utf8'), readFileSync(join(REPO, 'docs', 'messung', 'kennzahlen.md'), 'utf8'));
+  const mitVor = mitVorwert(mitDefinition(zeilen, definitionen, NR), vorher);
   mkdirSync(dirname(STAND), { recursive: true });
   writeFileSync(STAND, renderStand(mitVor, stempel, wochenTabelle(verlauf)));
   writeFileSync(STAND_JSON, JSON.stringify(alsStand(mitVor, stempel), null, 2) + '\n');
