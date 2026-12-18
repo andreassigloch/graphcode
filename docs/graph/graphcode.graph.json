@@ -1249,6 +1249,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1156",
+      "type": "CR",
+      "name": "README: heutiger Stand und Erklaerseite in Bildern",
+      "description": "docs/cr/done/CR-GC-1156-readme-heutiger-stand-und-erklaerseite-i.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -26142,6 +26149,11 @@
     },
     {
       "source": "CR-GC-1155",
+      "target": "MOD-surface",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1156",
       "target": "MOD-surface",
       "type": "relation"
     },
@@ -52050,5 +52062,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2064
+  "graphVersion": 2067
 }

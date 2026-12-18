@@ -91,6 +91,7 @@ Any token on screen is explained by `se:help <token>`.
 | You want | Read |
 |---|---|
 | the decisions only you make | `GRAPHCODE-STEERING.md` in your repo, written by `init` |
+| the model explained in pictures, no prior knowledge needed (German) | [Das Systemmodell in Bildern](https://siglochconsulting.de/projekte/graphcode/systemmodell/): the building blocks, the connections, the rules by stage and the method, on one example |
 | why a graph beats documents, with numbers | [01 — structure and LLM needs](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/01-structure-and-llm-needs.md) |
 | why agents build the wrong thing | [02 — specification as a model](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/02-vorgaben-als-modell.md) |
 | design decisions and stack | [03 — under the hood](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/03-graphcode-harness-goal-and-concept.md) |
@@ -98,6 +99,15 @@ Any token on screen is explained by `se:help <token>`.
 | the method, for systems engineers | [09 — the systems engineer view](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/09-the-systems-engineer-view.md) |
 | all articles | [docs/articles/](https://github.com/andreassigloch/graphcode/tree/master/docs/articles) |
 | graphcode's own model, as an example | [docs/graph/graphcode.graph.json](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json) (the documents are generated from it and not versioned: [views and records](https://github.com/andreassigloch/graphcode/blob/master/docs/views-und-records.md)) |
+
+## Where it stands
+
+graphcode is built with graphcode, and its own model is measured on every release. The generated
+[measurement report](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/stand.md) lists each goal of the
+[guideline](https://github.com/andreassigloch/graphcode/blob/master/docs/graphcode_leitlinie.md) with its current value and verdict, and one line per
+week with the review marks reached and the open findings. Goals that are not met are listed there
+as not met; the definition of each figure is in
+[kennzahlen.md](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/kennzahlen.md). Report and guideline are in German.
 
 ## Commands
 
@@ -211,7 +221,7 @@ The command opens the store itself: stop a running MCP host first.
 Because they are generated, "the document is incomplete" and "the gate is still open" are the same
 fact with the same cause — there is no separate documentation debt.
 
-## Dashboard
+## Viewer
 
 `graphcode mcp` starts the GVE viewer and a read-only HTTP/SSE bridge along with the MCP server. The
 viewer shows the model as a network of modules, functions or use cases (the picture at the top of
@@ -230,14 +240,14 @@ The address is stable per repo (derived from the repo path, 43000–43999), so a
 working. Opt out with `GRAPHCODE_NO_GVE=1`.
 
 The host lives exactly as long as your agent session: closing the editor shuts down viewer, bridge
-and store lock in order, and reopening brings the dashboard back at the same address.
+and store lock in order, and reopening brings the viewer back at the same address.
 
 ## What it is / is not
 
 - **Is:** a graph store, an MCP tool surface and one write gate. Agent-agnostic, headless, one
   embedded store per repo.
 - **Is not:** a learning engine, a code extractor, or the viewer itself — the
-  dashboard is a separate package (GVE) that graphcode starts for you.
+  viewer is a separate package (GVE) that graphcode starts for you.
 
 ## Constraints (locked)
 
