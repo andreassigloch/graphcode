@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 21
+version: 22
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -24,7 +24,7 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
    Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst.
-   Jeder Zug eines Agenten liest seinen ganzen Verlauf neu; gemessen am 2026-12-18 trugen Agenten mit 150 und mehr Zügen 38 % der Tokens (CR-GC-1157).
+   Jeder Zug eines Agenten liest seinen ganzen Verlauf neu; gemessen am 2026-12-18 trugen 8 von 296 Unteragenten mit mehr als 120 Zügen 28 % der Tokens (CR-GC-1157).
    Übergibt ein Umsetzer bei 120 Zügen, gibst du den Rest als neuen Auftrag an einen frischen Agenten, mit seiner Übergabe als Stand.
 3. **Das Modell schreibst du allein**, im Arbeitsordner deines Strangs, nie im Hauptordner des Repos: Kanten und
    `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
