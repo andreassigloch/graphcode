@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 20
+version: 21
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -23,6 +23,9 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
 2. **Ein Agent je CR einer Gruppe, jeder in eigenem Arbeitsordner** (git worktree). Die Gruppen stehen in
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
+   Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst.
+   Jeder Zug eines Agenten liest seinen ganzen Verlauf neu; gemessen am 2026-12-18 trugen Agenten mit 150 und mehr Zügen 38 % der Tokens (CR-GC-1157).
+   Übergibt ein Umsetzer bei 120 Zügen, gibst du den Rest als neuen Auftrag an einen frischen Agenten, mit seiner Übergabe als Stand.
 3. **Das Modell schreibst du allein**, im Arbeitsordner deines Strangs, nie im Hauptordner des Repos: Kanten und
    `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
    Dein Arbeitsordner hat seinen eigenen Store und Host.
@@ -89,6 +92,8 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
 ## Umsetzer (Agent)
 
 Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nicht, du erfindest nichts.
+Erreichst du 120 Züge, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind.
+Ein frischer Agent baut den Rest billiger als ein langer Verlauf.
 
 1. **Der Auftrag ist der Ausschnitt `graph_context` des Trägers.** Lies ihn, bevor du Code schreibst. Was
    darin nicht steht, gehört nicht zum Auftrag. Schreibe nichts Ungefragtes: keine Abstraktion, keinen Wrapper,
@@ -126,6 +131,7 @@ Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nich
 7. **Schreibe nicht am Modell und rolle nicht aus.** Kein `graph_mutate`, kein `graph_export`, kein
    Ausrollen auf die Zielumgebung. Du implementierst, testest und committest im eigenen Arbeitsordner.
    Vor jedem Testlauf nennt `graph_tests({changeSet})` die Dateien, die du fährst.
+   Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht. Die volle Suite fährst du einmal vor der Übergabe.
 8. **Der Abschlussbericht nennt jede getroffene Annahme, auch „keine".** Der Bericht schließt mit drei
    Absätzen: „Annahmen:“, „Nicht geprüft:“ und „Risiko:“. Jeder führt seine Punkte einzeln auf oder sagt „keine“.
 
@@ -159,4 +165,4 @@ steht sie am Feld des Vertrags. Die Einschränkung einer Invariante oder eines b
 Beispiel `z.number().max(2)` für `[response_time ≤ 2 s]`. Der Test prüft das gemessene Ergebnis gegen dieses Schema.
 Kein Test trägt die Grenze als eigene Zahl. Die Einheit eines Parameters ist eine SI-Einheit mit Größenart nach ISQ (ISO/IEC 80000), z. B. `V` (elektrische Spannung), `ms` (Zeit), `kW·h` (Energie).
 
-Herkunft: CR-GC-759, CR-GC-974, CR-GC-997, CR-GC-1097, CR-GC-1100, CR-GC-1108, CR-GC-1109. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.
+Herkunft: CR-GC-759, CR-GC-974, CR-GC-997, CR-GC-1097, CR-GC-1100, CR-GC-1108, CR-GC-1109, CR-GC-1157. Dieser Skill ist die Quelle für den Ort im Code, se:author-req für den Satz der Anforderung.

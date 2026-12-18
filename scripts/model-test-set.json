@@ -17913,7 +17913,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "2c5a3e0e7c51c23b",
+      "hash": "1276fcd081ef5dde",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -17921,6 +17921,7 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
+        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

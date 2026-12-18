@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 20$/m);
+    expect(text).toMatch(/^version: 21$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -278,5 +278,20 @@ describe('CR-GC-1080: sechs Anweisungen gegen Ueberbauen', () => {
     expect(a).toMatch(/alle Aufrufer/);
     expect(a).toMatch(/Ursache einmal[^.\n]*gemeinsamen Code/);
     expect(a).toMatch(/Fehlerbehandlung und[^.\n]*Validierung/);
+  });
+});
+
+// CR-GC-1157: Die Kosten eines Unteragenten wachsen mit seiner Länge (Messung aise-bok 2026-12-18: 19 Unteragenten mit 150 und mehr Zügen
+// trugen 38 % der Tokens; vier der sieben teuersten waren Koordinatoren als Unteragent; der teuerste fuhr 112 Testläufe, 3 davon rot).
+describe('CR-GC-1157: Unteragenten kurz halten', () => {
+  it('der Koordinator läuft nie als Unteragent', () => {
+    expect(koordinator()).toMatch(/Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst\./);
+  });
+  it('der Umsetzer fährt Tests nach einem Schritt, wiederholt keinen grünen Lauf, die volle Suite einmal vor der Übergabe', () => {
+    expect(umsetzer()).toMatch(/Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht\. Die volle Suite fährst du einmal vor der Übergabe\./);
+  });
+  it('bei 120 Zügen hält der Umsetzer an und übergibt; der Koordinator gibt den Rest an einen frischen Agenten', () => {
+    expect(umsetzer()).toMatch(/Erreichst du 120 Züge, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind\./);
+    expect(koordinator()).toMatch(/Übergibt ein Umsetzer bei 120 Zügen, gibst du den Rest als neuen Auftrag an einen frischen Agenten/);
   });
 });
