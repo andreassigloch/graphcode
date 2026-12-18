@@ -1222,6 +1222,33 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1152",
+      "type": "CR",
+      "name": "Messstand: Titel und Frage je Kriterium in stand.json",
+      "description": "docs/cr/done/CR-GC-1152-messstand-titel-und-frage-je-kriterium-i.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1153",
+      "type": "CR",
+      "name": "Messstand: Stempel vor dem Anhängen an testauswahl.jsonl lesen",
+      "description": "docs/cr/done/CR-GC-1153-messstand-stempel-vor-dem-anha-ngen-an-t.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1154",
+      "type": "CR",
+      "name": "Review: erster operativer Loop — die Ursache fand der Auftraggeber (Proxy statt Semantik)",
+      "description": "docs/cr/open/CR-GC-1154-review-erster-operativer-loop-die-ursach.md"
+    },
+    {
+      "id": "CR-GC-1155",
+      "type": "CR",
+      "name": "README-Kopf: Abgrenzung von gleichnamigen Projekten und Viewer-Bild vorn",
+      "description": "docs/cr/done/CR-GC-1155-readme-kopf-abgrenzung-von-gleichnamigen.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -26111,6 +26138,11 @@
     {
       "source": "CR-GC-1151",
       "target": "REQ-bau-nimmt-nichts-an",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1155",
+      "target": "MOD-surface",
       "type": "relation"
     },
     {
@@ -52018,5 +52050,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2063
+  "graphVersion": 2064
 }

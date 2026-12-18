@@ -1,30 +1,46 @@
-# GraphCode — a governed project graph for coding agents
+# graphcode — a governed project graph for coding agents
+
+`@sigloch/graphcode` is an MCP server that runs inside your repository. It gives your coding agent
+(Claude Code, OpenCode, any MCP host) a graph of the project: requirements, tests, functions and
+modules of **your** repo, connected, and guarded by a rule gate. Code stays as text in the repo; the
+model of what the code is for lives in the graph.
+
+> **Other projects are called GraphCode too.** This one is the npm package `@sigloch/graphcode`,
+> repository `andreassigloch/graphcode`: an MCP server and a CLI that run locally in your repo. It is
+> not the macOS app of the same name that orchestrates coding agents, and not the unscoped npm
+> package `graphcode`. Install it by its full name.
+
+![graphcode's own model in the viewer: six modules as boxes, the data flows between them as lines, the details of the selected module on the right](https://raw.githubusercontent.com/andreassigloch/graphcode/master/docs/img/viewer-module-network.png)
+
+The viewer starts with your agent session and shows the graph live while you and the agent work.
+Shown here is graphcode's own model: six modules and the data flows between them (a thicker line
+bundles more flows), and on the right the functions, requirements and change requests of the
+selected module. The labels of the viewer are German for now.
+
+## Why a graph
 
 A coding agent that works from documents and grep reads far more than it needs and still guesses
 what belongs together. Measured on one task: **~34,000 tokens** of spec and notes against **~250
 tokens** for the same answer pulled from a project graph
 ([article 01](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/01-structure-and-llm-needs.md)).
 
-GraphCode gives your agent (Claude Code, OpenCode, any MCP host) that graph: requirements, tests,
-functions and modules of **your** repo, connected, and guarded by a rule gate. Code stays as text in
-the repo; the model of what the code is for lives in the graph.
+## What your agent gets
 
-## What it looks like
-
-You ask your agent *"what breaks if I change `graph_help`?"*. Instead of grepping, it calls
+You ask your agent *"what breaks if I change `graph_impact`?"*. Instead of grepping, it calls
 `graph_impact` and gets the exact answer from the graph — here from graphcode's own model:
 
 ```
-graph_impact("FUNC-graph-help")  → 15 nodes
-+ FCHAIN-skill-help -compose-> FUNC-graph-help
-+ FLOW-query-request-agent -io-> FUNC-graph-help
-+ FUNC-block-abfrage -compose-> FUNC-graph-help
-+ CR-GC-847 -relation-> FUNC-graph-help        (and 7 more change requests)
-Blackbox frontier: UC-deterministic-steering · FUNC-agent-loop · FUNC-block-grounding
+graph_impact("FUNC-graph-impact")  → 10 nodes
++ FCHAIN-advisory-roundtrip -compose-> FUNC-graph-impact
++ FCHAIN-agent-query -compose-> FUNC-graph-impact
++ FLOW-read-request -io-> FUNC-graph-impact
++ FLOW-store-query -io-> FUNC-graph-impact
++ FUNC-block-abfrage -compose-> FUNC-graph-impact
+Blackbox frontier: UC-intent-to-code · FUNC-block-grounding · FUNC-graph-store · FUNC-read-tools
 ```
 
-The answer is complete and bounded: every chain, data flow and change request that hangs off the
-function, plus the edge of the slice it did not open.
+The answer is complete and bounded: every function chain and data flow that hangs off the function,
+plus the edge of the slice it did not open.
 
 ## Install
 
@@ -81,7 +97,7 @@ Any token on screen is explained by `se:help <token>`.
 | how one edit lands | [05 — the advisory roundtrip](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/05-the-advisory-roundtrip.md) |
 | the method, for systems engineers | [09 — the systems engineer view](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/09-the-systems-engineer-view.md) |
 | all articles | [docs/articles/](https://github.com/andreassigloch/graphcode/tree/master/docs/articles) |
-| graphcode's own model, as an example | [docs/graph/graphcode.graph.json](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json) (the documents are generated from it and not versioned: [docs/views-und-records.md](docs/views-und-records.md)) |
+| graphcode's own model, as an example | [docs/graph/graphcode.graph.json](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json) (the documents are generated from it and not versioned: [views and records](https://github.com/andreassigloch/graphcode/blob/master/docs/views-und-records.md)) |
 
 ## Commands
 
@@ -133,7 +149,7 @@ live registry so it cannot silently fall behind the code.
 | | `graph_context` | the definition-of-done pack for ONE node — spec closure in one call |
 | **write** | `graph_mutate` | the write path — through the Apply-Gate (human or AI, same gate); also binds model to code: `~ FUNC-x` + `@realRef {…}`, `@testRefs [...]` on a TEST |
 | **measure** | `rules_get_violations` | run the SE rules read-only; `scope: "all"` for the whole model, with `skipped` and `notInGate` |
-| | `graph_readiness` | where the project stands: the marks SRR/PDR/CDR/TRR/Bau, findings per stage, blocking errors |
+| | `graph_readiness` | where the project stands: the marks SRR/PDR/CDR/TRR/Bau (`Bau` is the build mark), findings per stage, blocking errors |
 | | `graph_metrics` | per-module architecture metrics **plus the thresholds they were judged against** |
 | **generate** | `graph_generate` | the cold-start driver: seed → expand → handoff, as a state machine |
 | | `graph_suggest` | rank candidate fixes by how far they move the graph toward your target |
@@ -197,8 +213,11 @@ fact with the same cause — there is no separate documentation debt.
 
 ## Dashboard
 
-`graphcode mcp` starts the GVE viewer and a read-only HTTP/SSE bridge along with the MCP server. Do
-not start a second one — ask where yours is:
+`graphcode mcp` starts the GVE viewer and a read-only HTTP/SSE bridge along with the MCP server. The
+viewer shows the model as a network of modules, functions or use cases (the picture at the top of
+this page), as lists and matrices, and as the generated documents.
+
+Do not start a second viewer — ask where yours is:
 
 ```bash
 npx @sigloch/graphcode status
