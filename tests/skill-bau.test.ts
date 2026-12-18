@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 22$/m);
+    expect(text).toMatch(/^version: 23$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -288,10 +288,14 @@ describe('CR-GC-1157: Unteragenten kurz halten', () => {
     expect(koordinator()).toMatch(/Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst\./);
   });
   it('der Umsetzer fährt Tests nach einem Schritt, wiederholt keinen grünen Lauf, die volle Suite einmal vor der Übergabe', () => {
-    expect(umsetzer()).toMatch(/Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht\. Die volle Suite fährst du einmal vor der Übergabe\./);
+    expect(umsetzer()).toMatch(/Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht\. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst\./);
   });
-  it('bei 120 Zügen hält der Umsetzer an und übergibt; der Koordinator gibt den Rest an einen frischen Agenten', () => {
-    expect(umsetzer()).toMatch(/Erreichst du 120 Züge, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind\./);
-    expect(koordinator()).toMatch(/Übergibt ein Umsetzer bei 120 Zügen, gibst du den Rest als neuen Auftrag an einen frischen Agenten/);
+  it('bei 120 Antworten hält der Umsetzer an und übergibt; der Koordinator gibt den Rest an einen frischen Agenten', () => {
+    expect(umsetzer()).toMatch(/Hast du 120 Antworten gegeben, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind, dazu die drei Absätze aus Punkt 8; die volle Suite fährst du dabei nicht\./);
+    expect(umsetzer()).toMatch(/Eine Antwort zählt einmal, auch wenn sie mehrere Werkzeugaufrufe zugleich startet\./);
+    expect(koordinator()).toMatch(/Übergibt ein Umsetzer bei 120 Antworten, gibst du den Rest als neuen Auftrag an einen frischen Agenten/);
+  });
+  it('Gegenprüfung CR-GC-1157: „Zug“ bleibt der Schreibzug am Modell; die Grenze zählt Antworten', () => {
+    expect(text).not.toMatch(/120 Zügen?\b/);
   });
 });

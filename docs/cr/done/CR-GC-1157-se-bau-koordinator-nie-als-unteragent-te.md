@@ -31,6 +31,8 @@ Gespräch in aise-bok 2026-12-18: Unteragenten günstiger machen
 - Die Tests, die `graph_tests` für die geänderten Dateien nennt, sind grün.
 - Die Wirkung misst aise-bok (Werkzeugbericht: Unteragenten mit über 80 Zügen und ihr Anteil an den Tokens je Woche); Ziel: der Anteil der Unteragenten mit 150 Zügen und mehr sinkt.
 
+- **Nachtrag 2026-12-18 (Gegenprüfung):** Die Grenze zählt seit se-bau Version 23 „Antworten“ statt „Züge“: „Zug“ heißt in se-bau schon der Schreibzug am Modell und der Zug einer Auslieferung. Eine Antwort zählt einmal, auch mit mehreren Werkzeugaufrufen; so zählt auch die Messung (CR-AB-084). Der Halt bei 120 Antworten übergibt die drei Absätze aus Punkt 8, ohne volle Suite. Die Wirkung misst aise-bok mit „über 80“ und „über 120 Antworten“ (CR-AB-084), nicht mit „150 und mehr“.
+
 ## Nicht in diesem CR
 
 - Auslieferung des Skills an die Familie (Release): nur nach Freigabe des Autors am Abend.

@@ -17913,7 +17913,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "3879b141e6e46c85",
+      "hash": "f4cf41ec0a353c86",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",

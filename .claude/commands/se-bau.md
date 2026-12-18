@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 22
+version: 23
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, schreibt das Modell allein im Arbeitsordner des Strangs und schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke und nennt jede Annahme. Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -24,8 +24,8 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
    se-plan. Gruppe n+1 startet, wenn jeder CR der Gruppe n zusammengeführt ist. Beim Commit stagst du
    selektiv (`git commit -- <Pfade>`).
    Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst.
-   Jeder Zug eines Agenten liest seinen ganzen Verlauf neu; gemessen am 2026-12-18 trugen 8 von 296 Unteragenten mit mehr als 120 Zügen 28 % der Tokens (CR-GC-1157).
-   Übergibt ein Umsetzer bei 120 Zügen, gibst du den Rest als neuen Auftrag an einen frischen Agenten, mit seiner Übergabe als Stand.
+   Jeder Zug eines Agenten liest seinen ganzen Verlauf neu; gemessen am 2026-12-18 trugen 8 von 296 Unteragenten mit mehr als 120 Antworten 28 % der Tokens (CR-GC-1157).
+   Übergibt ein Umsetzer bei 120 Antworten, gibst du den Rest als neuen Auftrag an einen frischen Agenten, mit seiner Übergabe als Stand.
 3. **Das Modell schreibst du allein**, im Arbeitsordner deines Strangs, nie im Hauptordner des Repos: Kanten und
    `testRefs` über `graph_mutate`, den Status über `npx cr close`. Agenten schreiben nichts davon.
    Dein Arbeitsordner hat seinen eigenen Store und Host.
@@ -92,8 +92,8 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst. Rufe `graph_mutate` 
 ## Umsetzer (Agent)
 
 Du baust genau einen CR in deinem Arbeitsordner. Du fragst den Auftraggeber nicht, du erfindest nichts.
-Erreichst du 120 Züge, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind.
-Ein frischer Agent baut den Rest billiger als ein langer Verlauf.
+Hast du 120 Antworten gegeben, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind, dazu die drei Absätze aus Punkt 8; die volle Suite fährst du dabei nicht.
+Eine Antwort zählt einmal, auch wenn sie mehrere Werkzeugaufrufe zugleich startet. Ein frischer Agent baut den Rest billiger als ein langer Verlauf.
 
 1. **Der Auftrag ist der Ausschnitt `graph_context` des Trägers.** Lies ihn, bevor du Code schreibst. Was
    darin nicht steht, gehört nicht zum Auftrag. Schreibe nichts Ungefragtes: keine Abstraktion, keinen Wrapper,
@@ -131,7 +131,7 @@ Ein frischer Agent baut den Rest billiger als ein langer Verlauf.
 7. **Schreibe nicht am Modell und rolle nicht aus.** Kein `graph_mutate`, kein `graph_export`, kein
    Ausrollen auf die Zielumgebung. Du implementierst, testest und committest im eigenen Arbeitsordner.
    Vor jedem Testlauf nennt `graph_tests({changeSet})` die Dateien, die du fährst.
-   Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht. Die volle Suite fährst du einmal vor der Übergabe.
+   Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst.
 8. **Der Abschlussbericht nennt jede getroffene Annahme, auch „keine".** Der Bericht schließt mit drei
    Absätzen: „Annahmen:“, „Nicht geprüft:“ und „Risiko:“. Jeder führt seine Punkte einzeln auf oder sagt „keine“.
 
