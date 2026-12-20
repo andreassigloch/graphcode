@@ -92,6 +92,7 @@ Any token on screen is explained by `se:help <token>`.
 |---|---|
 | the decisions only you make | `GRAPHCODE-STEERING.md` in your repo, written by `init` |
 | the model explained in pictures, no prior knowledge needed (German) | [Das Systemmodell in Bildern](https://siglochconsulting.de/projekte/graphcode/systemmodell/): the building blocks, the connections, the rules by stage and the method, on one example |
+| which slice of the model an agent needs as context for a change, measured (German) | [Welchen Ausschnitt aus dem Modell brauche ich als Kontext für eine Änderung?](https://siglochconsulting.de/projekte/graphcode/kontext/): what MBSE is, the measurement on real changes to a system model, the result and what it means for MBSE |
 | why a graph beats documents, with numbers | [01 — structure and LLM needs](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/01-structure-and-llm-needs.md) |
 | why agents build the wrong thing | [02 — specification as a model](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/02-vorgaben-als-modell.md) |
 | design decisions and stack | [03 — under the hood](https://github.com/andreassigloch/graphcode/blob/master/docs/articles/03-graphcode-harness-goal-and-concept.md) |

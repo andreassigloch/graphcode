@@ -1269,6 +1269,13 @@
       "description": "docs/cr/open/CR-GC-1158-projekt-claude-md-aus-init-und-upgrade-g.md"
     },
     {
+      "id": "CR-GC-1159",
+      "type": "CR",
+      "name": "README: Verweis auf die Story zum Kontext einer Modellaenderung",
+      "description": "docs/cr/done/CR-GC-1159-readme-verweis-auf-die-story-zum-kontext.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -26179,6 +26186,11 @@
     },
     {
       "source": "CR-GC-1156",
+      "target": "MOD-surface",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1159",
       "target": "MOD-surface",
       "type": "relation"
     },
@@ -52087,5 +52099,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2072
+  "graphVersion": 2075
 }
