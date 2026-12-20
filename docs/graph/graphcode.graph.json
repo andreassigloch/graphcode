@@ -1263,6 +1263,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1158",
+      "type": "CR",
+      "name": "Projekt-CLAUDE.md aus init und upgrade: @GRAPHCODE.md und Absatz Zusammenarbeit",
+      "description": "docs/cr/open/CR-GC-1158-projekt-claude-md-aus-init-und-upgrade-g.md"
+    },
+    {
       "id": "CR-GC-116",
       "type": "CR",
       "name": "Views/Skills an Live-Graph verdrahten",
@@ -52081,5 +52087,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2071
+  "graphVersion": 2072
 }
