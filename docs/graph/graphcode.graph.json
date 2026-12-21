@@ -1322,6 +1322,12 @@
       "description": "docs/cr/open/CR-GC-1165-host-socket-ist-der-pfad-repo-graphcode-.md"
     },
     {
+      "id": "CR-GC-1166",
+      "type": "CR",
+      "name": "Flakiger Test hooks.inject-graph-slice (c2): EPIPE beim Schreiben an einen Hook, der ohne Lesen endet; blockt pre-commit sporadisch",
+      "description": "docs/cr/open/CR-GC-1166-flakiger-test-hooks-inject-graph-slice-c.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52181,5 +52187,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2084
+  "graphVersion": 2085
 }
