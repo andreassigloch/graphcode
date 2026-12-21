@@ -1340,6 +1340,12 @@
       "description": "docs/cr/open/CR-GC-1168-graph-reseed-schreibt-keinen-audit-eintr.md"
     },
     {
+      "id": "CR-GC-1169",
+      "type": "CR",
+      "name": "Zwei Steuerungsebenen im interaktiven Ablauf: der Agent plant selbst (Schrittfolge aus dem Vorbild-Prompt, 'Soll ich mit Schritt X…'), graphcode belegt das Eingabefeld mit dem vorschlag je Regel — die beiden stimmen nicht ueberein (Probe I Zug 4, 2026-10-03: graphcode ConOps/AF-01, Agent Module; Frontier B: vorschlag 4x gesehen, 0x befolgt). Der vorschlag kennt die offenen Fragen des Agenten nicht; Enter ueberspringt sie. Analysen (IRR, FMEA, ConOps) gehoeren als Batch-Job ans Ebenenende, nicht in den Zug-fuer-Zug-Vorschlag (Autor 2026-10-04). Entscheid offen: eine Steuerquelle — Vorbild ohne eigenen Plan, oder vorschlag folgt dem Plan des Agenten",
+      "description": "docs/cr/open/CR-GC-1169-zwei-steuerungsebenen-im-interaktiven-ab.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52199,5 +52205,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2087
+  "graphVersion": 2088
 }
