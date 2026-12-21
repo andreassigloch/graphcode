@@ -1,6 +1,6 @@
 ---
 name: se-umbau
-version: 6
+version: 7
 description: Bestehendes ändern, ersetzen, entfernen — graph_impact und graph_tests VOR dem Löschzug, Modell-Zug im selben CR. Bei „entfernen", „ersetzen", „refactoren", „keine parallelen Pfade". Neues anlegen: se:author-req.
 ---
 
@@ -19,6 +19,14 @@ zwei Knoten, deren Bindung der Löschzug brach. Gefunden hat sie stattdessen die
 Sekunden später.
 
 Dieser Skill ist die Reihenfolge, die dort teuer nachgeholt wurde.
+
+---
+
+## 0. Marken lesen — vor dem ersten Zug
+
+Vor dem ersten Zug liest du `graph_readiness` und nimmst das Feld `marks`. Schreibe die erreichten Marken in den CR.
+
+Übergangsregel, bis das Änderungsmanagement auf Elementebene entschieden ist (ITEM-2026-2067): nach einer Änderung ist jede vorher erreichte Marke wieder erreicht. Du führst sie von Hand.
 
 ---
 
@@ -84,6 +92,12 @@ unbenannte ist der Fehler.
 
 Einmal, vor dem Schließen. Nicht dreimal als Suchlauf.
 
+## 6. Marken lesen — nach dem letzten Zug
+
+Nach dem letzten Zug liest du `graph_readiness` mit `marks` noch einmal und vergleichst mit dem CR. Fehlt eine Marke, gilt: zurückholen oder begründen, im CR, mit Grund.
+
+Fügt die Änderung eine Wirkkette, ein Fremdsystem oder eine Anforderung mit externer Abhängigkeit hinzu, nennt der CR als offenen Punkt einen FMEA-Nachtrag (`se-fmea`) bzw. eine IRR (`se-irr`). Der Autor entscheidet, ob sie läuft. Du startest sie nicht von selbst.
+
 ## Bugfix
 
 Ein Bugfix ändert Bestehendes und folgt denselben Schritten.
@@ -125,3 +139,5 @@ ersten nie ähnlich; er ist kürzer, anders benannt und kann weniger. Gemeinsam 
 - [ ] die Flüsse jedes Knotens mit geänderten Aufrufen am Code geprüft
 - [ ] ausgeworfene Zeilen im CR beziffert
 - [ ] Bugfix: alle Aufrufer über `graph_impact` gelesen, Ursache einmal im gemeinsamen Code
+- [ ] Marken: `graph_readiness` (`marks`) vor dem ersten und nach dem letzten Zug gelesen, im CR genannt; fehlende Marke zurückholen oder begründen
+- [ ] neue Wirkkette, neues Fremdsystem oder Anforderung mit externer Abhängigkeit: `se-fmea` bzw. `se-irr` als offener Punkt im CR genannt, Autor entscheidet

@@ -17913,7 +17913,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "f4cf41ec0a353c86",
+      "hash": "eab0e71cc7b91684",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -17921,7 +17921,6 @@
         ".claude/commands/se-plan.md",
         ".claude/commands/se-test.md",
         ".claude/commands/se-umbau.md",
-        ".env",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -18765,6 +18764,15 @@
         ".claude/commands/se/author-uc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-umbau-marken.test.ts": {
+      "hash": "659a450c5322486f",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-umbau.md",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

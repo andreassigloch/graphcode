@@ -43,6 +43,13 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+| Punkt | Entscheid | Grund |
+|---|---|---|
+| Ort im Skill | Eigene Abschnitte „0. Marken lesen — vor dem ersten Zug“ und „6. Marken lesen — nach dem letzten Zug“, nicht in die Schritte 1–5 gemischt. | Vorher und nachher rahmen den Umbau; die Schritte 1–5 bleiben unverändert. |
+| Version | `se-umbau` von 6 auf 7; dazu `tests/skill-bau.test.ts:242-243` (Versionsprüfung) auf 7. Dritte Datei über die zwei genannten hinaus. | FAQ `skill-ablage-und-version`: der Skill wird nach Version verteilt, ohne Erhöhung kommt die Änderung nicht an. |
+| Modell | Neu `REQ-umbau-marken-gehalten` (compose unter `REQ-code-quality`, wie `REQ-irr-fremde-quellen`), `FUNC-se-umbau` satisfy, `TEST-skill-umbau-marken` verify mit `testRefs` auf die Testdatei. | Jede Anforderung bekommt ihren eigenen Nachweis (se-bau Koordinator Punkt 3). |
+| Marken bei diesem Bau | Vorher (graphVersion 2089): SRR und PDR erreicht, CDR, TRR, Bau nicht. Nachher gleich. | Die Regel des CR, auf ihn selbst angewendet. |
+
 ---
 
 ## Umfang laut `graph_impact`

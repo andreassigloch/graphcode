@@ -239,8 +239,8 @@ describe('CR-GC-1080: sechs Anweisungen gegen Ueberbauen', () => {
     while (ende < zeilen.length && !/^\d+\. |^#/.test(zeilen[ende])) ende++;
     return zeilen.slice(start, ende).join('\n');
   };
-  it('Versionen: se-umbau 6', () => {
-    expect(umbau).toMatch(/^version: 6$/m);
+  it('Versionen: se-umbau 7', () => {
+    expect(umbau).toMatch(/^version: 7$/m);
   });
   it('1 Leiter vor dem Schreiben, keine neue Abhaengigkeit fuer ein paar Zeilen', () => {
     const p = punkt(4);

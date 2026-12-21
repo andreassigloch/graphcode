@@ -1358,7 +1358,8 @@
       "id": "CR-GC-1170",
       "type": "CR",
       "name": "se-umbau: erreichte Marken vor dem ersten und nach dem letzten Zug lesen und im CR nennen; eine verlorene Marke zurückholen oder begründen. Neue Wirkkette, neues Fremdsystem oder Anforderung mit externer Abhängigkeit: FMEA-Nachtrag bzw. IRR als offenen Punkt im CR nennen, der Autor entscheidet. Übergang, bis das Änderungsmanagement auf Elementebene entschieden ist (Autor 2026-12-21, zu CR-GC-1169)",
-      "description": "docs/cr/open/CR-GC-1170-se-umbau-erreichte-marken-vor-dem-ersten.md"
+      "description": "docs/cr/done/CR-GC-1170-se-umbau-erreichte-marken-vor-dem-ersten.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-118",
@@ -14459,6 +14460,15 @@
       ]
     },
     {
+      "id": "REQ-umbau-marken-gehalten",
+      "type": "REQ",
+      "name": "Marken nach dem Umbau gehalten",
+      "description": "Wenn der Skill se-umbau aufgerufen wird, gibt er eine Anleitung zurück, nach der der Agent vor dem ersten und nach dem letzten Zug die erreichten Marken aus graph_readiness liest und im CR nennt, eine verlorene Marke zurückholt oder begründet und bei neuer Wirkkette, neuem Fremdsystem oder Anforderung mit externer Abhängigkeit einen FMEA-Nachtrag bzw. eine IRR als offenen Punkt nennt, über den der Autor entscheidet. Übergang bis ITEM-2026-2067 (CR-GC-1170).",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-umbau-modellzug-vor-loeschen",
       "type": "REQ",
       "name": "Modellzug vor dem Löschen",
@@ -19928,6 +19938,20 @@
           "level": "conformance",
           "result": "passed",
           "ranAt": "2026-12-13T19:51:22.968Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-umbau-marken",
+      "type": "TEST",
+      "name": "Skill se-umbau liest die Marken",
+      "description": "se-umbau.md nennt graph_readiness mit marks vor dem ersten und nach dem letzten Zug, den Satz zurückholen oder begründen, se-fmea und se-irr als offenen Punkt mit Entscheid des Autors, und beide Punkte stehen in der Abschluss-Prüfliste (CR-GC-1170).",
+      "method": "test",
+      "testRefs": [
+        {
+          "file": "tests/skill-umbau-marken.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -26338,6 +26362,16 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1170",
+      "target": "FUNC-se-umbau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1170",
+      "target": "REQ-umbau-marken-gehalten",
+      "type": "relation"
     },
     {
       "source": "CR-GC-118",
@@ -45093,6 +45127,11 @@
     },
     {
       "source": "FUNC-se-umbau",
+      "target": "REQ-umbau-marken-gehalten",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-umbau",
       "target": "REQ-umbau-modellzug-vor-loeschen",
       "type": "satisfy"
     },
@@ -46430,6 +46469,11 @@
     {
       "source": "REQ-code-quality",
       "target": "REQ-trajectory-emit",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-umbau-marken-gehalten",
       "type": "compose"
     },
     {
@@ -50270,6 +50314,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-umbau-marken",
+      "target": "REQ-umbau-marken-gehalten",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-zugangsliste",
       "target": "REQ-conops-zugangsliste",
       "type": "verify"
@@ -52211,5 +52260,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2089
+  "graphVersion": 2091
 }
