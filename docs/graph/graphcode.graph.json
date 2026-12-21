@@ -1285,6 +1285,13 @@
       "commitRef": "fccbc71"
     },
     {
+      "id": "CR-GC-1160",
+      "type": "CR",
+      "name": "README: Verweise auf die Storys zum Modell unter dem Agenten und zu Generieren oder pruefen",
+      "description": "docs/cr/done/CR-GC-1160-readme-verweise-auf-die-storys-zum-model.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -26205,6 +26212,11 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1160",
+      "target": "MOD-surface",
+      "type": "relation"
     },
     {
       "source": "CR-GC-117",
@@ -52099,5 +52111,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2075
+  "graphVersion": 2078
 }
