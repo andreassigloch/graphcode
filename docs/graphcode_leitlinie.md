@@ -95,11 +95,12 @@ Regelkonformität und Optimierung. Das Gate ist nur der harte Sonderfall des Zie
   UC ohne REQ, CR ohne Commit).
 - **Steuern:** Deterministische Kenngrößen (Readiness, Steuerwert) und Warnungen ziehen wie ein
   Gummiband zurück zur implementierungsreifen Spezifikation — an der Antwort an den Agenten
-  (`steerAdvisory`); den Nutzer erreichen die Steuerregeln als `vorschlag`.
-- **Empfehlen:** Vorschläge für den nächsten Schritt (`graph_suggest`; der `vorschlag` jeder
-  angewandten Mutationsantwort — ein Satz an den **Nutzer**, je Regel formuliert, gewählt wie der
-  Schritt von `graph_generate`), auch statistisch. Der Arbeitsauftrag an den Agenten
-  kommt nur von `graph_generate`. Nur diese Stufe darf lernen.
+  (`steerAdvisory`, `offenePunkte`). Der Agent steuert: Jede angewandte Mutationsantwort nennt ihm die
+  offenen Punkte mit Satz, Zähler und gehaltener Marke. Er darf einen Punkt aufschieben, aber nicht
+  ignorieren; der Punkt bleibt, bis er erledigt oder abgenommen ist, und am Ebenenende hält ihn die
+  Marke. graphcode legt nichts ins Eingabefeld des Nutzers (CR-GC-1169).
+- **Empfehlen:** Vorschläge für den nächsten Schritt (`graph_suggest`), auch statistisch. Einen
+  Arbeitsauftrag an den Agenten gibt nur `graph_generate`. Nur diese Stufe darf lernen.
 
 Was nie blockt, ist die **Reihenfolge**: Ebenen und Reihenfolgen darf der Nutzer überspringen,
 Architektur und Optimierer stehen ab dem ersten Zug offen.
@@ -133,8 +134,8 @@ lokales Modell: vom Groben ins Feine, geführt vom schon
 erzeugten Graphen. Verschieden sind nur zwei Stellgrößen:
 
 - die **Schnittgröße** — wie viel Arbeit ein Paket umfasst. Die untere Grenze gibt die Ontologie
-  (ein Anker, eine Ebene darunter), die obere das Budget des Ausführenden. Interaktiv ist der
-  Schnitt der `vorschlag`: ein Schritt je Regel je Zug.
+  (ein Anker, eine Ebene darunter), die obere das Budget des Ausführenden. Interaktiv schneidet der
+  Agent selbst; die `offenePunkte` nennen je Regel einen Schritt.
 - das **Kontextrezept** — was mitkommt: der Anker offen, die Geschwister als Box, der Rest als
   Index, der passende Ausschnitt des Auftrags. Es zählt *welcher* Inhalt, nicht wie viel.
   Maßgeblich ist die **Prompt-Bilanz**: die Gesamtgröße des ersten Prompts beim Modell, je
@@ -356,7 +357,7 @@ Den Stand der S1-Tests nennt `docs/messung/stand.md`, erzeugt von `npm run messu
 | **T-M2** Steuern im Lauf | Konvergiert ein Greenfield-Lauf zur implementierungsreifen Spezifikation? | Rig in graphanalyze, Stufe `modellieren` | Ablehnungen fallen; Marken SRR und PDR erreicht; Steuerwert ≤ 1 |
 | **T-M3** Steuern über die Historie | Kommt die Arbeit am Modell voran? | Verlauf aus `graph_readiness` | Fehler bleiben 0; eine erreichte Marke fällt nicht zurück; die Befunde je Stufe ohne Plan fallen oder sind abgenommen |
 | **T-M4** Kausalität | Wirkt ein verschobenes Budget der Policy auf das Gate-Urteil? | `tests/steering.steer-causality.test.ts` | 12/12 Prüfungen grün, 3 Rotkontrollen schlagen an |
-| **T-M5** Empfehlen | Erreichen Empfehlungen den Nutzer und sind sie anwendbar? | Audit der Aufrufe `graph_suggest`; graphanalyze `auswertung/schatten-suggest.mjs`; `vorschlag` je Zug im Rig | ≥ 1 angewandte Empfehlung je Lauf; jede Steuerregel hat Vorschlagssatz und Fix-Vorlage |
+| **T-M5** Empfehlen | Erreichen Empfehlungen den Agenten und sind sie anwendbar? | Audit der Aufrufe `graph_suggest`; graphanalyze `auswertung/schatten-suggest.mjs`; `offenePunkte` je Zug im Rig | ≥ 1 angewandte Empfehlung je Lauf; jede Steuerregel hat Vorschlagssatz und Fix-Vorlage |
 | **T-M6** Reihenfolge blockt nie | Darf der Nutzer Ebenen überspringen? | Gate-Test: MOD/FUNC ohne UC anlegen | Verdict ≠ `error`, Warnungen erlaubt |
 
 #### Effizienz (§4)
@@ -442,7 +443,7 @@ dann eine Wirkung der Änderung.
 | Stufe | Wann | Umfang | Deckt |
 |---|---|---|---|
 | **S1 deterministisch** | jede Änderung an Regeln, Policy, Messung; vor jedem Release | `npm run messung` → `docs/messung/stand.md` | T-V2, T-V4, T-M3, T-M4, T-E1, T-E2, T-E8, T-H2 |
-| **S2 lokal** | jede Änderung an Prompt, `vorschlag`, Werkzeugangebot oder Steuerung | `node rig/treiber.mjs serie` in graphanalyze, Aufgabe todo, Arm `lokal` | T-V3, T-V5, T-M1, T-M2, T-M5, T-E3, T-E4, T-E6, T-E10, T-E11, T-E12, T-C2 |
+| **S2 lokal** | jede Änderung an Prompt, `offenePunkte`, Werkzeugangebot oder Steuerung | `node rig/treiber.mjs serie` in graphanalyze, Aufgabe todo, Arm `lokal` | T-V3, T-V5, T-M1, T-M2, T-M5, T-E3, T-E4, T-E6, T-E10, T-E11, T-E12, T-C2 |
 | **S3 Frontier** | Release, Claim-Aussage nach außen, Richtungsentscheidung | dieselbe Serie, Arm `frontier` | T-E3, T-E4, T-M5, T-C2 |
 
 Den Executor gibt es im Kern nicht mehr (entfernt 2026-10-09, CR-GC-777).
