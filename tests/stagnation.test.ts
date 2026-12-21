@@ -17,7 +17,7 @@ import { createHarness, bindToolsToHarness, type GraphCodeHarness } from '../src
 import { focusMemoryOf } from '../src/loop/stagnation.js';
 import { TARGET_PROFILE_REL } from '../src/loop/target-profile.js';
 
-type Antwort = { success: boolean; vorschlag?: string };
+type Antwort = { success: boolean };
 let repoRoot: string;
 let harness: GraphCodeHarness;
 let tools: ReturnType<typeof bindToolsToHarness>;
@@ -154,10 +154,10 @@ describe('CR-GC-596: nur noch Zurueckgestelltes → stalled, nicht done', () => 
     expect(letzte!.prompt).toMatch(/Nicht weiter mutieren/);
   });
 
-  it('stalled gilt auch fuer graph_generate — dasselbe Gedaechtnis wie der Vorschlag an den Nutzer', async () => {
+  it('stalled gilt auch fuer graph_generate — dasselbe Gedaechtnis wie der Zug an der Mutationsantwort', async () => {
     for (let i = 0; i < 60; i++) {
-      const r = await zugOhneWirkung();
-      if (r.vorschlag === 'Zeig mir die offenen Regelhinweise und was du je Hinweis vorschlägst.') break;
+      await zugOhneWirkung();
+      if ((await tools.graph_generate.handler({ peek: true })).phase === 'stalled') break;
     }
     const s = await tools.graph_generate.handler({});
     expect(s.phase).toBe('stalled');

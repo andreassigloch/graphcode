@@ -21,7 +21,7 @@ import { GraphMutateAnswerSchema, type BindingReport, type GraphMutateAnswer } f
 import { steerAdvisoryIsSilent, type SteerAdvisory } from '../kernel/measure/fit-advisory.js';
 import { workOrderIsSilent, type WorkOrder } from '../kernel/measure/work-order.js';
 import { mitBericht } from '../kernel/measure/zug-bericht.js';
-import { vorschlagNachAnwendung } from '../loop/next-step.js';
+import { offenePunkteNachAnwendung, zugImGedaechtnis } from '../loop/next-step.js';
 import { focusMemoryOf } from '../loop/stagnation.js';
 import type { RespondsToViolation } from '../projections/trajectory.js';
 import type { ToolContext } from './tool-context.js';
@@ -371,18 +371,22 @@ export async function mutiereAmGate(
       states: outcome.states,
     });
     const out = dropSilentAdvisories(input.violations === 'full' ? result : summarizeViolations(result));
-    // CR-GC-729: der Vorschlag an den NUTZER faehrt mit — ein Satz, den ein Client-Plugin ins
-    // Eingabefeld legt. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
-    const vorschlag = result.success
-      ? { vorschlag: vorschlagNachAnwendung(harness.getGraph(), harness.getMetricPolicy(), harness.getFocusThreshold(), harness.getRepoRoot(), focusMemoryOf(harness), graphVersion()) }
-      : {};
+    // CR-GC-1169: die offenen Punkte fahren fuer den AGENTEN mit (Gummibandsteuerung) — aufschieben darf er sie,
+    // uebergehen nicht. Nichts davon geht ins Eingabefeld. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
+    let offenePunkte = {};
+    if (result.success) {
+      const memory = focusMemoryOf(harness);
+      // Der Zug meldet sich weiter im Gedaechtnis des Autopiloten (Stagnation, CR-GC-596); der Agent liest es nicht.
+      zugImGedaechtnis(harness.getGraph(), harness.getMetricPolicy(), harness.getFocusThreshold(), harness.getRepoRoot(), memory, graphVersion());
+      offenePunkte = { offenePunkte: offenePunkteNachAnwendung(harness.getGraph(), harness.getMetricPolicy(), memory) };
+    }
     return {
       ...out,
       graphVersion: graphVersion(),
       ...(input.baseVersion === undefined ? { occWarning: OCC_WARNING } : {}),
       ...(nameWarning ? { nameWarning } : {}),
       ...(afterAll ? refsReport(respondsBaseline!, afterAll) : {}),
-      ...vorschlag,
+      ...offenePunkte,
     };
   });
   // CR-GC-985: die Antwort quert die Grenze zum Agenten — der Erzeuger prueft sie (RC-04). Zurueck geht das
@@ -406,7 +410,7 @@ export function bindWriteTools(ctx: ToolContext) {
       'deletes, updates and merges alike (CR-GC-627). `dryRun:true` returns the full verdict ' +
       'without applying (see `graph_help({token:"graph_mutate"})`). Pass the `graphVersion` of your last read as `baseVersion` — a stale base is ' +
       'rejected with the delta since. The full command signatures come back in the SCHEMA-01 error ' +
-      'text, so they need not be carried here. `vorschlag` in the result is for the user, not for you (CR-GC-732).',
+      'text, so they need not be carried here. `offenePunkte` in the result are for you: defer a point, never ignore it (CR-GC-1169).',
     inputSchema: GraphMutateInputSchema,
     // Die Eingabe kommt geparst aus dem Register (CR-GC-866); ein Schema-Fehler endet dort,
     // vor dem Gate — ueber MCP wie beim direkten Aufruf.

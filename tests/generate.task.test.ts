@@ -19,6 +19,7 @@ import { focusViolations } from '../src/kernel/measure/focus-set.js';
 import { generationStep, type GenerationRequest } from '../src/loop/generate.js';
 import { TASK_SKILL } from '../src/loop/generate-klauseln.js';
 import { createHarness, bindToolsToHarness, type GraphCodeHarness } from '../src/index.js';
+import { focusMemoryOf } from '../src/loop/stagnation.js';
 import { alsFormatE } from './helpers/format-e.js';
 
 type Flat = { elements: { id: string; type: string; name?: string; description?: string; attributes?: Record<string, unknown>; [k: string]: unknown }[]; traces: { source: string; target: string; type: string; label?: string }[] };
@@ -157,15 +158,17 @@ describe('CR-GC-601: die Sitzung bleibt im Task', () => {
     rmSync(repoRoot, { recursive: true, force: true });
   });
 
-  it('graph_generate {task:plan}, dann ein Zug: der Vorschlag spricht weiter vom Plan-Task, ohne task zurueck in den Kern', async () => {
+  it('graph_generate {task:plan}, dann ein Zug: die Sitzung bleibt im Plan-Task, ohne task zurueck in den Kern', async () => {
     const plan = await tools.graph_generate.handler({ task: 'plan' });
     expect(plan.skill).toBe('se-plan');
     const r = (await tools.graph_mutate.handler({
       formatE: alsFormatE([{ op: 'update-node', node: { uid: 'SYS-s', description: 'Fassung 2.' } }], harness),
       consumerId: 't',
-    })) as { vorschlag?: string };
-    // CR-GC-729: der Vorschlag an den Nutzer ersetzt `next` — die Sitzung bleibt im Task.
-    expect(r.vorschlag).toBe('Führe den Bauplan weiter.');
+    })) as { vorschlag?: string; offenePunkte?: unknown[] };
+    // CR-GC-729/1169: kein Vorschlag an den Nutzer mehr, die Liste an den Agenten — die Sitzung bleibt im Task.
+    expect(r).not.toHaveProperty('vorschlag');
+    expect(Array.isArray(r.offenePunkte)).toBe(true);
+    expect(focusMemoryOf(harness).task).toBe('plan');
     const kern = await tools.graph_generate.handler({});
     expect(kern.skill).not.toBe('se-plan');
   });

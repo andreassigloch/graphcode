@@ -62,6 +62,20 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+| Punkt | Entscheid | Grund |
+|---|---|---|
+| Host des Schnitts | Die graphcode-Werkzeuge der Schnitt-Sitzung zeigten auf den Store von bok (`.mcp.json` von bok, Port 4795, graphVersion 151). Gebaut im Strang `gummiband` mit eigenem Store (graphVersion 2089); `graph_impact` auf `FUNC-vorschlag`, `FLOW-vorschlag`, `FLOW-channel-next-step`, `FLOW-mutate-answer`, `TEST-opencode-plugin`, `FLOW-generation-step-vorschlag`. Das Plugin hat keinen eigenen FUNC-Knoten. | Befund „falscher Store“ aus dem Schnitt bestätigt. |
+| Form der Liste | Feld `offenePunkte: [{ruleId, satz, genannt, marke}]` ersetzt `vorschlag` (kein zweiter Weg). Bei angewandter Mutation immer da, auch leer; bei Probelauf und Ablehnung fehlt es. | Der Agent unterscheidet „nichts offen“ von „Feld fehlt“. Kein Leser von `vorschlag` in graph-view-edit, aise, bok/scripts gefunden. |
+| Zähler | Je Regel und Sitzung; ein erledigter Punkt verliert ihn. Sortierung: `genannt` absteigend, dann Stufe, Schwere, ID. Keine Obergrenze der Liste. | Zielbild Punkt 3; eine Obergrenze wäre ein Verhaltenswert, den kein Träger nennt. |
+| Marke | `computeMarks` über den Befunden des Steuerungs-Snapshots (Gate-Katalog, ohne RC-Abgleich); die früheste Marke, deren `holding` die Regel enthält. Ein Test vergleicht mit `graph_readiness.marks`. | Dieselbe Quelle wie readiness, keine eigene Rechnung. RC-Befunde stellen kein Fenster. |
+| info-Regeln | Stehen nicht in der Liste (kein Satz in `RULE_HELP`). | Gleich der Startprüfung `OHNE_VORSCHLAG`. |
+| Sitzungsgedächtnis | `zugImGedaechtnis` führt den Zug weiter im Gedächtnis des Autopiloten (Stagnation, CR-GC-596/606); ein zweiter Regellauf je Zug. | Verhalten von `graph_generate` bleibt gleich (`tests/stagnation.test.ts`). |
+| Werkzeugbeschreibung | Kurz: die Liste ist für den Agenten, aufschieben ja, ignorieren nein. Der Satz „bleibt bis erledigt oder abgenommen“ steht im Prompt von `graph_generate` und im Hilfetext. | Budget `tools/list` 24300 Zeichen (`mcp.agent-agnostic`). |
+| Dateien über die 8 hinaus | `package.json` (files), `src/loop/generate-klauseln.ts`, `src/projections/tool-help.ts`, `src/loop/channel-rank.ts` (Kommentar), `tests/mcp.mutate-answer.test.ts`, `tests/generate.task.test.ts`, `tests/stagnation.test.ts`, `tests/vertrag/SCHEMA-mutate-answer.vertrag.test.ts` (neu erzeugt), `tests/typbindung/bindungen.ts` (neu erzeugt). | Konsumenten von `vorschlag`; Vertragstest und Typbindung nach Vertragsänderung (se-bau Punkt 7). |
+| Modell | `FUNC-vorschlag` auf `offenePunkteNachAnwendung`, Beschreibungen von `FLOW-vorschlag`, `FLOW-channel-next-step`, `TEST-opencode-plugin`, `TEST-recommend-next-step` neu. Neu `REQ-offene-punkte-bis-erledigt` unter `REQ-recommend-next-step`; der satisfy von `FUNC-vorschlag` zieht dorthin (RD-02). `FLOW-generation-step-vorschlag` und `FLOW-target-profile -io-> FUNC-vorschlag` entfallen (kein Codebeleg mehr), dafür `FLOW-steering-snapshot -io-> FUNC-vorschlag`. | se-umbau: alter Pfad verschwindet; Fluss nur mit Codebeleg. |
+| Marken bei diesem Bau | Vorher (graphVersion 2091) und nachher (2092): SRR und PDR erreicht, CDR, TRR, Bau nicht. Keine neue Wirkkette, kein Fremdsystem: kein FMEA-Nachtrag, keine IRR. | Regel aus CR-GC-1170. |
+| Nicht in diesem CR | `docs/graphcode_leitlinie.md` (:98, :99, :137, T-M5 :359, S2 :445) nennt noch „`vorschlag` an den Nutzer“; FAQ `vorschlag-an-nutzer` Punkt 2 (aise-bok) ist durch die Entscheidung oben revidiert, die Datei selbst ist ungeändert. | Leitlinie ist SSOT des Autors; FAQ liegt in einem anderen Repo. |
+
 ---
 
 ## Umfang laut `graph_impact`

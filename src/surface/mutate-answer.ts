@@ -10,12 +10,13 @@
  * Urteil des Gates (angewandt, Probelauf, Ablehnung), OCC-Ablehnung (`stale`, `staleDelta`), Ablehnung vor dem
  * Gate (SCHEMA-01, SKILL, STRUCT), `violations` gefaltet (summary) oder je Element (full) — die Ablehnungen
  * vor dem Gate tragen auch im Modus summary die Elementliste —, Berichte (`steerAdvisory`, `workOrder`,
- * `metricsAfter`, `berichtFehlt`), `steeringDelta`, `refs`, `vorschlag`, `nameWarning`, `occWarning`.
+ * `metricsAfter`, `berichtFehlt`), `steeringDelta`, `refs`, `offenePunkte`, `nameWarning`, `occWarning`.
  *
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
 import { GraphVersionSchema, MutateResultSchema, RuleViolationSchema } from '@sigloch/contracts/harness';
+import { OffenerPunktSchema } from '../loop/next-step.js';
 import { GroupedViolationSchema } from '../kernel/evaluation.js';
 import { SteeringDelta } from '../kernel/measure/steering-snapshot.js';
 import { ZugBericht } from '../kernel/measure/zug-bericht.js';
@@ -48,7 +49,8 @@ export const GraphMutateAnswerSchema = z.object({
   occWarning: z.string().optional(),
   nameWarning: z.string().optional(),
   steeringDelta: SteeringDelta.optional(),
-  vorschlag: z.string().optional(),
+  /** Nur nach Anwendung: die offenen Punkte, der am laengsten aufgeschobene zuerst. Leer = nichts offen. */
+  offenePunkte: z.array(OffenerPunktSchema).optional(),
   refs: BindingReportSchema.optional(),
 });
 export type GraphMutateAnswer = z.infer<typeof GraphMutateAnswerSchema>;

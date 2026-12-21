@@ -1,17 +1,24 @@
 /**
- * next-step.ts — der Vorschlag an den Nutzer in der Antwort auf die angewandte Mutation (CR-GC-729).
+ * next-step.ts — die offenen Punkte an der angewandten Mutation: das Gummiband (CR-GC-1169).
  *
- * Vorher (CR-GC-588) fuhr hier als `next` der Imperativ der naechsten Runde mit — derselbe Text wie
- * `graph_generate`, mit Fix-Vorlagen und dem Angebot, Funde als acceptedFindings abzunehmen. Gemessen
- * (Probe todo E/F, 2026-10-03): der Client las ihn als Auftrag; in 7 von 10 Antworten trug er
- * Arbeit an, die der Nutzer nicht verlangt hatte, und F nahm AF-01..05 von selbst ab. Im
- * interaktiven Betrieb entscheidet der Nutzer ueber den naechsten Schritt — also geht der Schritt
- * an ihn: ein Satz in seiner Sprache, als Bitte an den Agenten formuliert, ohne Fix-Anleitung,
- * Werkzeugaufrufe oder Abnahme-Angebot. Ein Client-Plugin legt ihn ins Eingabefeld.
+ * Vorher (CR-GC-729) fuhr hier als `vorschlag` EIN Satz mit, an den Nutzer gerichtet; ein Client-Plugin
+ * legte ihn ins Eingabefeld, der Agent durfte ihn nicht sehen (CR-GC-732), und ein Eintrittspunkt fiel nach
+ * zwei Nennungen heraus (CR-GC-734). Zwei Stellen steuerten und widersprachen sich: gemessen in Probe I
+ * (2026-10-03) schlug graphcode ConOps vor, waehrend der Agent die Module baute; Frontier B sah den
+ * Vorschlag viermal und befolgte ihn nie. Entscheid des Autors 2026-12-21: der Agent steuert, graphcode ist
+ * das Gummiband. Er darf einen Punkt aufschieben, nicht ignorieren; am Ebenenende (der Marke) zieht ihn das
+ * Gummiband zurueck aufs Gleis.
  *
- * Der Arbeitsauftrag an den Agenten bleibt `graph_generate` (Automodus, /se:generate) — EIN Kanal
- * je Empfaenger. Gewaehlt wird derselbe Schritt (`stepWithMemory`, dasselbe Sitzungsgedaechtnis);
- * nur seine Form ist hier eine andere.
+ * Darum jetzt eine LISTE an den Agenten, kein Imperativ und nichts fuers Eingabefeld: je offenem Punkt
+ * (einer Regel) der Satz aus `RULE_HELP[id].vorschlag`, wie oft er schon genannt wurde und welche Marke er
+ * haelt. Ein Punkt verschwindet nur, wenn sein Befund weg ist oder mit acceptedFindings abgenommen
+ * (die Fokusmenge fuehrt ihn dann nicht mehr). Je haeufiger genannt, desto weiter oben. Die
+ * Analyse-Eintrittspunkte (AF-01..) stehen erst darin, wenn kein Kern-Befund die naechste Marke mehr
+ * haelt — als Batch am Ebenenende, nicht Zug fuer Zug.
+ *
+ * Der Arbeitsauftrag an den Agenten bleibt `graph_generate` (Fix-Vorlagen, Werkzeugaufrufe, Abnahme) — die
+ * Liste nennt nur, was offen ist, nicht wie es zu loesen ist. Die Marken rechnet nicht diese Datei: sie
+ * kommen aus `computeMarks` des Clients, derselben Funktion wie `graph_readiness.marks`.
  *
  * Nur nach ANGEWANDTER Mutation ueber die Leitung: bei `dryRun` und bei Ablehnung ist das Urteil
  * der Kanal.
@@ -19,10 +26,31 @@
  * @author andreas@siglochconsulting
  */
 import type { Graph } from '@sigloch/graph-api-core';
-import { ALL_RULE_DEFS, RULE_HELP, TASK_ENTRY, taskOf, type MetricPolicy, type RuleTask } from '@sigloch/contracts/se';
-import { generationStep, type GenerationStep } from './generate.js';
+import { ALL_RULE_DEFS, Mark, RULE_HELP, TASK_ENTRY, taskOf, type MetricPolicy, type RuleTask } from '@sigloch/contracts/se';
+import { z } from 'zod/v4';
+import { STEER_RULES } from '@sigloch/se-engine';
+import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
+import { zaehlt } from '../kernel/measure/focus-set.js';
+import { computeMarks } from '../kernel/measure/readiness.js';
+import { SEED_RULE, stufenRang } from './generate-step-core.js';
+import { generationStep } from './generate.js';
 import { loadTargetProfile } from './target-profile.js';
 import { stepWithMemory, type FocusMemory } from './stagnation.js';
+
+/**
+ * Ein offener Punkt fuer den AGENTEN (SCHEMA-mutate-answer traegt ihn als `offenePunkte`): der Satz aus
+ * `RULE_HELP[ruleId].vorschlag`, wie oft die Antworten ihn schon genannt haben (`genannt`, mit dieser mitgezaehlt)
+ * und die erste Marke, die er haelt (`marke`, aus denselben Befunden wie `graph_readiness.marks`; null, wenn er
+ * keine haelt). Der Agent darf ihn aufschieben, nicht uebergehen: er steht, bis er erledigt oder mit
+ * `acceptedFindings` abgenommen ist. Hier und nicht in der Oberflaeche definiert: die Schichten zeigen nicht nach oben.
+ */
+export const OffenerPunktSchema = z.strictObject({
+  ruleId: z.string(),
+  satz: z.string(),
+  genannt: z.number().int().positive(),
+  marke: Mark.nullable(),
+});
+export type OffenerPunkt = z.infer<typeof OffenerPunktSchema>;
 
 type Task = Exclude<RuleTask, 'kern'>;
 
@@ -57,7 +85,7 @@ if (OHNE_VORSCHLAG.length > 0) {
   throw new Error(`CR-GC-733: RULE_HELP ohne vorschlag fuer ${OHNE_VORSCHLAG.join(', ')} — contracts >= 10.14 noetig`);
 }
 
-/** Der Kaltstart je Stufe (SEED_STAGES). */
+/** Der Kaltstart je Stufe (SEED_STAGES): die Saetze, solange noch keine Struktur begonnen ist. */
 export const VORSCHLAG_SEED: Record<string, string> = {
   'seed:sys': 'Lege das System an: Zweck und Grenze.',
   'seed:uc': 'Lege die Abläufe (Use Cases) des Systems an.',
@@ -74,78 +102,92 @@ function mitNamen(vorlage: string, graph: Graph, uids: readonly string[]): strin
   return vorlage.replace('{n}', namen(graph, uids));
 }
 
-/** Der Schritt als Satz an den Nutzer — eine Bitte, die er so an den Agenten schicken kann. */
-export function vorschlagAusSchritt(step: GenerationStep, graph: Graph, task: RuleTask): string {
-  if (step.phase === 'handoff') {
-    return task === 'kern'
-      ? 'Fasse das Modell zusammen — ich prüfe es und gebe es frei.'
-      : 'Die Analyse ist fertig — zurück zum Modell.';
-  }
-  if (step.phase === 'stalled') return 'Zeig mir die offenen Regelhinweise und was du je Hinweis vorschlägst.';
-  const dim = step.focusStage ?? '';
-  if (step.phase === 'seed') {
-    // Weder SYS noch Intention: die Frage geht an den Nutzer, der Agent stellt sie.
-    if (step.focusStage === null) return 'Frag mich, was das System für wen leisten soll.';
-    const satz = VORSCHLAG_SEED[dim];
-    if (!satz) throw new Error(`CR-GC-729: kein Vorschlag für Kaltstart-Stufe ${dim}`);
-    return satz;
-  }
-  if (task !== 'kern') return `Führe ${ANALYSE[task]} weiter.`;
-  const regel = step.focusKey?.split(':')[1] ?? '';
+/** Der Satz eines Punktes: Eintrittspunkt einer Analyse, Kaltstart-Fassung oder `RULE_HELP` mit den Namen der Funde. */
+function satzDes(regel: string, graph: Graph, uids: readonly string[]): string {
   const eintritt = TASK_OF_ENTRY.get(regel);
   if (eintritt) return `Führe ${ANALYSE[eintritt]} durch.`;
+  // Kaltstart (CR-GC-559): ohne begonnene Struktur gelten die gemessenen Saetze der Stufen.
+  const strukturBegonnen = graph.nodes.some((n) => n.type === 'FUNC' || n.type === 'MOD');
+  if (!strukturBegonnen) {
+    if (regel === SEED_RULE.sys) return VORSCHLAG_SEED['seed:sys'];
+    if (regel === SEED_RULE.uc) return VORSCHLAG_SEED['seed:uc'];
+    if (regel === SEED_RULE.actor && !graph.nodes.some((n) => n.type === 'ACTOR')) return VORSCHLAG_SEED['seed:actor'];
+  }
   const vorlage = RULE_HELP[regel]?.vorschlag;
   if (!vorlage) throw new Error(`CR-GC-733: kein Vorschlag für Regel ${regel}`);
-  return mitNamen(vorlage, graph, step.focusElements ?? []);
+  return mitNamen(vorlage, graph, uids);
 }
 
+/** Wie viele Fund-Elemente der Satz eines Punktes nennt — das Fenster des Schritts. */
+const NAMEN_JE_PUNKT = 3;
+
 /**
- * CR-GC-734: wie oft ein Eintrittspunkt dem Nutzer in dieser Sitzung schon vorgeschlagen wurde. Der Autopilot
- * bleibt am Eintrittspunkt, bis der Task ihn schliesst (CR-GC-604); dem Nutzer nennt ihn der Vorschlag zweimal —
- * als Auftrag, dann als Frage nach dem Stand — und geht danach weiter. Zaehlt Zuege, nicht Agentenverhalten.
- * Sitzungszustand wie das FocusMemory, an dem er haengt.
+ * CR-GC-1169: wie oft ein offener Punkt (je Regel) in dieser Sitzung schon genannt wurde. Zaehlt Antworten,
+ * nicht Agentenverhalten; ein Punkt, der nicht mehr offen ist, verliert seinen Zaehler. Sitzungszustand wie das
+ * FocusMemory, an dem er haengt — Laufzustand, kein Modellinhalt.
  */
 const genannt = new WeakMap<FocusMemory, Map<string, number>>();
 
-/** Satz 2: der Eintrittspunkt ist nach einem Zug noch offen. */
-export function vorschlagOffeneAnalyse(task: Task): string {
-  // ANALYSE steht im Akkusativ („Führe … durch"); als Subjekt braucht der Satz den Nominativ — nur der
-  // maskuline Artikel unterscheidet sich (CR-GC-736, „Den Variantenvergleich ist …" im Rig interaktiv).
-  const name = ANALYSE[task].replace(/^den /, 'der ');
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ist noch nicht abgeschlossen — was fehlt dafür?`;
-}
-
-const eintrittDes = (step: GenerationStep): Task | undefined => TASK_OF_ENTRY.get(step.focusKey?.split(':')[1] ?? '');
+const REGEL = new Map(ALL_RULE_DEFS.map((r) => [r.id, r]));
 
 /**
- * Der Vorschlag nach einer angewandten Mutation — gewaehlt wie der Schritt, den `graph_generate`
- * liefern wuerde: Intention aus dem SYS, Schwelle des Hosts,
- * Profil frisch geladen, dasselbe Sitzungsgedaechtnis (CR-GC-596).
+ * Die offenen Punkte nach einer angewandten Mutation — aus derselben Fokusmenge wie der Schritt von
+ * `graph_generate` (abgenommene Funde fehlen dort), die Marken aus `computeMarks` ueber denselben Befunden
+ * (abgenommene halten ihre Marke weiter, wie in graph_readiness). Das Sitzungsgedaechtnis wird nur gelesen
+ * (Steuer-Optimum) und fuer den Zaehler ergaenzt; zurueckgestellt wird nichts.
  */
-export function vorschlagNachAnwendung(
+export function offenePunkteNachAnwendung(graph: Graph, policy: MetricPolicy, memory: FocusMemory): OffenerPunkt[] {
+  const snap = takeSteeringSnapshot(graph, policy);
+  const marks = computeMarks(
+    snap.violations
+      .filter((v) => zaehlt(v.rule_id))
+      .map((v) => ({ ruleId: v.rule_id, severity: v.severity, elementId: v.element_id, message: v.message })) as Parameters<typeof computeMarks>[0],
+  );
+  const steuer: readonly string[] = STEER_RULES;
+  const offen = snap.focus
+    // Abgleich-Regeln (RC) stellen kein Fenster; am lokalen Optimum verlassen die Steuerregeln die Liste (CR-GC-608).
+    // Die Regeln, fuer die der Katalog einen Satz verlangt (OHNE_VORSCHLAG): eine info-Regel hat keinen, auch wenn ihr Befund dynamisch als Warnung steht (MT-04).
+    .filter((v) => REGEL.get(v.rule_id) !== undefined && REGEL.get(v.rule_id)!.profile !== 'conformance' && REGEL.get(v.rule_id)!.severity !== 'info')
+    .filter((v) => !(memory.steerOptimum && steuer.includes(v.rule_id)));
+  const regeln = [...new Set(offen.map((v) => v.rule_id))];
+  const markeDer = (regel: string): OffenerPunkt['marke'] => marks.find((m) => m.holding.some((h) => h.ruleId === regel))?.id ?? null;
+
+  // Analysen als Batch am Ebenenende: solange ein Kern-Befund die naechste Marke haelt, stehen sie nicht da.
+  const naechste = marks.find((m) => !m.reached);
+  const kernHaeltNaechste = !!naechste && regeln.some((r) => !TASK_OF_ENTRY.has(r) && naechste.holding.some((h) => h.ruleId === r));
+  const gelistet = regeln.filter((r) => !(TASK_OF_ENTRY.has(r) && kernHaeltNaechste));
+
+  const vorher = genannt.get(memory) ?? new Map<string, number>();
+  // Ein offener, aber (noch) nicht genannter Punkt behaelt seinen Zaehler; ein erledigter verliert ihn.
+  const nachher = new Map(regeln.filter((r) => vorher.has(r)).map((r) => [r, vorher.get(r)!]));
+  for (const r of gelistet) nachher.set(r, (vorher.get(r) ?? 0) + 1);
+  genannt.set(memory, nachher);
+
+  const schwere = (regel: string): number => Math.min(...offen.filter((v) => v.rule_id === regel).map((v) => (v.severity === 'error' ? 0 : v.severity === 'warning' ? 1 : 2)));
+  return gelistet
+    .sort((a, b) => nachher.get(b)! - nachher.get(a)! || stufenRang(a) - stufenRang(b) || schwere(a) - schwere(b) || a.localeCompare(b))
+    .map((regel) => {
+      const uids = [...new Set(offen.filter((v) => v.rule_id === regel).map((v) => v.element_id))].sort().slice(0, NAMEN_JE_PUNKT);
+      return { ruleId: regel, satz: satzDes(regel, graph, uids), genannt: nachher.get(regel)!, marke: markeDer(regel) };
+    });
+}
+
+/**
+ * Der Zug meldet sich im Sitzungsgedaechtnis des Autopiloten (CR-GC-596/606, bis CR-GC-1169 Teil von
+ * `vorschlagNachAnwendung`): derselbe Schritt wie bei `graph_generate`, dieselbe Zaehlung der Wiederholungen. Das
+ * Ergebnis geht nirgends hin — der Agent bekommt seinen Schritt weiter nur von `graph_generate`; die Liste
+ * `offenePunkte` stellt nichts zurueck. Verhalten unveraendert gegenueber vorher (tests/stagnation.test.ts).
+ */
+export function zugImGedaechtnis(
   graph: Graph,
   policy: MetricPolicy,
   threshold: number,
   repoRoot: string,
   memory: FocusMemory,
   version: number,
-): string {
+): void {
   const profile = loadTargetProfile(repoRoot);
-  const rechne = (defer: string[], optimum = memory.steerOptimum) =>
-    generationStep({ graph, policy, threshold, defer, profile, task: memory.task, steerOptimum: optimum });
-  const step = stepWithMemory(memory, version, rechne);
-  const task = memory.task === 'kern' ? eintrittDes(step) : undefined;
-  if (!task || !step.focusKey) return vorschlagAusSchritt(step, graph, memory.task);
-
-  let zaehler = genannt.get(memory);
-  if (!zaehler) genannt.set(memory, (zaehler = new Map()));
-  const mal = zaehler.get(step.focusKey) ?? 0;
-  if (mal < 2) zaehler.set(step.focusKey, mal + 1);
-  if (mal === 0) return vorschlagAusSchritt(step, graph, memory.task);
-  if (mal === 1) return vorschlagOffeneAnalyse(task);
-  // Genannt: der naechste Schritt ohne die genannten Eintrittspunkte — rein gerechnet, das Gedaechtnis bleibt das
-  // des Autopiloten. Sind nur sie offen, ignoriert generationStep das defer und liefert einen davon.
-  const ohne = rechne([...memory.deferred, ...zaehler.keys()]);
-  const nochEintritt = eintrittDes(ohne);
-  return nochEintritt && zaehler.has(ohne.focusKey ?? '') ? vorschlagOffeneAnalyse(nochEintritt) : vorschlagAusSchritt(ohne, graph, memory.task);
+  stepWithMemory(memory, version, (defer, optimum) =>
+    generationStep({ graph, policy, threshold, defer, profile, task: memory.task, steerOptimum: optimum }),
+  );
 }

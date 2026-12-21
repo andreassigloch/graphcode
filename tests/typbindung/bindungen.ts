@@ -22,7 +22,7 @@ import { schemaFingerprint as fn_FUNC_schema_guard } from '../../src/kernel/sche
 import { WriteSnapshotStampAnfrageSchema as WriteSnapshotStampAnfrageSchema_SCHEMA_write_snapshot_stamp_anfrage, writeSnapshotStamp as fn_FUNC_write_snapshot_stamp } from '../../src/kernel/snapshot-stamp.js';
 import { MCPToolRegistrySchema as MCPToolRegistrySchema_SCHEMA_mcp_tool_registry } from '../../src/kernel/tool-contract.js';
 import { GenerationRequestSchema as GenerationRequestSchema_SCHEMA_generation_request, GenerationStep as GenerationStep_SCHEMA_generation_step, generationStep as fn_FUNC_generation_step } from '../../src/loop/generate.js';
-import { vorschlagNachAnwendung as fn_FUNC_vorschlag } from '../../src/loop/next-step.js';
+import { offenePunkteNachAnwendung as fn_FUNC_vorschlag } from '../../src/loop/next-step.js';
 import { CrGroupsAnfrageSchema as CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage, CrGroupsSchema as CrGroupsSchema_SCHEMA_cr_groups, crGroups as fn_FUNC_cr_groups } from '../../src/loop/se-plan.js';
 import { BatchForAnfrageSchema as BatchForAnfrageSchema_SCHEMA_batch_for_anfrage, BatchForAntwortSchema as BatchForAntwortSchema_SCHEMA_batch_for_antwort, batchFor as fn_FUNC_vorschlag_als_batch } from '../../src/loop/suggest.js';
 import { TargetProfileSchema as TargetProfileSchema_SCHEMA_target_profile } from '../../src/loop/target-profile-contract.js';
@@ -268,7 +268,7 @@ export const _FUNC_umbau_hinweis_ableiten: (p1: z.infer<typeof HinweisAusAnfrage
 // FUNC-vertragstest-verb — src/surface/vertragstest-verb.ts#executeVertragstest
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (void) | Promise<void> = fn_FUNC_vertragstest_verb;
-// FUNC-vorschlag — src/loop/next-step.ts#vorschlagNachAnwendung
+// FUNC-vorschlag — src/loop/next-step.ts#offenePunkteNachAnwendung
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
 // FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor

@@ -86,9 +86,8 @@ export const COMMANDS_DIR = join('.claude', 'commands');
  */
 export const OPENCODE_SKILLS_DIR = join('.opencode', 'skills');
 /**
- * Das OpenCode-Plugin, das den `vorschlag` einer angewandten Mutation aus der Antwort nimmt und dem Nutzer ins
- * Eingabefeld legt (CR-GC-732, gemessen in Probe G/H). Pfad im Paket = Pfad im Ziel, wie Skills und Hooks.
- * OpenCode laedt `.opencode/plugin/*.js` beim Start.
+ * Das OpenCode-Plugin, das graphcode bis CR-GC-1169 auslieferte (es legte den `vorschlag` ins Eingabefeld, CR-GC-732).
+ * Es gibt es nicht mehr; der Pfad bleibt, damit `update` und `remove` die frueher ausgelieferte Datei im Ziel-Repo mitnehmen.
  */
 export const OPENCODE_PLUGIN = join('.opencode', 'plugin', 'graphcode-vorschlag.js');
 /**
@@ -235,11 +234,6 @@ export type SettingsShape = {
 };
 
 /** The `.claude/hooks/` dir shipped INSIDE this package (dev: repo root; bundled: package root). */
-/** Das ausgelieferte OpenCode-Plugin im Paket (CR-GC-732). */
-export function packagedOpencodePlugin(): string {
-  return join(packageRootDir(), OPENCODE_PLUGIN);
-}
-
 export function packagedHooksDir(): string {
   return join(packageRootDir(), HOOKS_DIR);
 }

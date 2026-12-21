@@ -55,10 +55,12 @@ export const SKILL_FOR_STAGE: Record<string, { name: string; file: string } | un
  * vergleichen, ohne sie zu verursachen — die Grundlage von Best-of-N (CR-GC-288). */
 const PROTOCOL_GUIDE =
   'Gate-Protokoll: (1) vor dem Schreiben graph_authoring_guide für jeden Elementtyp aufrufen (legale Kanten). ';
-// CR-GC-729: der naechste Schritt des Agenten kommt nur von graph_generate. Der `vorschlag` an der
-// Mutationsantwort ist fuer den Nutzer (CR-GC-588 hatte dort den Imperativ — der Client las ihn als Auftrag).
+// CR-GC-729/1169: der naechste Schritt des Agenten kommt nur von graph_generate. Die Liste `offenePunkte` an der
+// Mutationsantwort ist fuer den Agenten, kein Imperativ (CR-GC-588 hatte dort einen — der Client las ihn als
+// Auftrag): aufschieben darf er einen Punkt, uebergehen nicht (Gummibandsteuerung).
 const PROTOCOL_NEXT_HOST =
-  'Den nächsten Schritt holst du mit graph_generate; der `vorschlag` an der Mutationsantwort ist für den Nutzer, nicht für dich.';
+  'Den nächsten Schritt holst du mit graph_generate; die Liste `offenePunkte` an der Mutationsantwort ist für dich: ' +
+  'Aufschieben darfst du einen Punkt, übergehen nicht — er steht, bis er erledigt oder mit acceptedFindings abgenommen ist.';
 export const GATE_PROTOCOL =
   PROTOCOL_GUIDE +
   // CR-GC-587: die Probe-Regel kommt aus dem Register, nicht aus Prosa hier.

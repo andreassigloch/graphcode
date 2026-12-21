@@ -61,7 +61,6 @@ import {
   packagedHooksDir,
   shippedHookFiles,
   OPENCODE_PLUGIN,
-  packagedOpencodePlugin,
   isGraphcodeHookEntry,
   mergedSettingsContent,
   mcpConfigContent,
@@ -218,18 +217,9 @@ function removeLegacyTrajectory(repoRoot: string, res: InstallResult): void {
 }
 
 /**
- * Das OpenCode-Plugin fuer den Vorschlag an den Nutzer (CR-GC-732). Idempotent wie Skills und Hooks; ohne
- * Plugin sieht der OpenCode-Agent den `vorschlag` selbst und der Nutzer nichts.
+ * Das frueher ausgelieferte Plugin entfernen (CR-GC-1169: graphcode legt nichts mehr ins Eingabefeld);
+ * `.opencode/plugin` und `.opencode` nur, wenn WIR sie geleert haben. `init` legt es nicht mehr an.
  */
-function installOpencodePlugin(repoRoot: string, res: InstallResult): void {
-  const src = packagedOpencodePlugin();
-  if (!existsSync(src)) return; // nicht gepackt — das Substrat installiert trotzdem.
-  const dest = join(repoRoot, OPENCODE_PLUGIN);
-  mkdirSync(dirname(dest), { recursive: true });
-  writeArtifact(dest, OPENCODE_PLUGIN, readFileSync(src, 'utf8'), res);
-}
-
-/** Das Plugin entfernen; `.opencode/plugin` und `.opencode` nur, wenn WIR sie geleert haben. */
 function removeOpencodePlugin(repoRoot: string, res: InstallResult): void {
   const dest = join(repoRoot, OPENCODE_PLUGIN);
   removeArtifact(dest, OPENCODE_PLUGIN, res);
@@ -382,7 +372,6 @@ export async function scaffold(
       // like the guardrails — it carries no user content to preserve.
       writeArtifact(steeringAbs, STEERING_FILE, steeringContent(), res);
       installSkills(repoRoot, res);
-      installOpencodePlugin(repoRoot, res);
       installHooks(repoRoot, res, knowledge.raw);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
@@ -412,7 +401,7 @@ export async function scaffold(
       // like the guardrails — it carries no user content to preserve.
       writeArtifact(steeringAbs, STEERING_FILE, steeringContent(), res);
       installSkills(repoRoot, res);
-      installOpencodePlugin(repoRoot, res);
+      removeOpencodePlugin(repoRoot, res); // CR-GC-1169: eine frueher ausgelieferte Datei geht mit
       installHooks(repoRoot, res, knowledge.raw);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git

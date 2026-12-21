@@ -151,7 +151,7 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'wandern) und `blind` (Funktionen ohne Bindung). Beide fehlen, wenn sie nichts melden.\n' +
       '• Nur im Probelauf: `steeringDelta` (`blockingErrors` und je Stufe in `stages` die Zahl der ' +
       'Befunde davor und danach). Nur beim Schreiben: `refs` (Bindungen, die der Zug schließt oder ' +
-      'öffnet) und `vorschlag` (ein Satz für den Nutzer).\n' +
+      'öffnet) und `offenePunkte` (die offenen Punkte für dich, je Punkt Satz, Zähler und Marke).\n' +
       '• `berichtFehlt` — die Berichte ließen sich nicht rechnen; der Zug bleibt, was das Gate aus ' +
       'ihm gemacht hat.',
   },

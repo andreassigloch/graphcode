@@ -5,7 +5,7 @@
  * Variante wirklich entstanden ist — sonst prüfte er nichts.
  *
  * Varianten: Probelauf und Anwendung, summary und full, Erfolg und Ablehnung durch die Regeln,
- * OCC-Ablehnung, unbekannter Skill, Parse-Fehler des Formats, mit und ohne vorschlag, nameWarning,
+ * OCC-Ablehnung, unbekannter Skill, Parse-Fehler des Formats, mit und ohne offenePunkte, nameWarning,
  * occWarning, Berichte, refs. Echte DB, keine Mocks.
  *
  * @author andreas@siglochconsulting
@@ -67,7 +67,7 @@ describe('TEST-mutate-answer: jede Antwort von graph_mutate erfüllt ihren Vertr
     expect(res.violations.every((v) => Array.isArray(v['elements']))).toBe(true);
     expect(res['steeringDelta']).toBeDefined();
     expect(res['metricsAfter']).toBeDefined();
-    expect(res['vorschlag']).toBeUndefined();
+    expect(res['offenePunkte']).toBeUndefined();
   });
 
   it('Probelauf, full: ein Befund je Element mit elementId', async () => {
@@ -76,12 +76,13 @@ describe('TEST-mutate-answer: jede Antwort von graph_mutate erfüllt ihren Vertr
     expect(res.violations.every((v) => v['elements'] === undefined)).toBe(true);
   });
 
-  it('Anwendung ohne baseVersion: occWarning, vorschlag, höhere graphVersion', async () => {
+  it('Anwendung ohne baseVersion: occWarning, offenePunkte, höhere graphVersion', async () => {
     const vorher = (await rufe({ formatE: MOD, dryRun: true })).graphVersion;
     const res = await rufe({ formatE: MOD });
     expect(res['success']).toBe(true);
     expect(typeof res['occWarning']).toBe('string');
-    expect(typeof res['vorschlag']).toBe('string');
+    expect(res).not.toHaveProperty('vorschlag');
+    expect(Array.isArray(res['offenePunkte'])).toBe(true);
     expect(res.graphVersion).toBeGreaterThan(vorher);
     expect(res['metricsAfter']).toBeUndefined();
   });

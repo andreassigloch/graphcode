@@ -30,8 +30,7 @@
     "dist",
     ".claude/commands",
     ".claude/hooks",
-    ".claude/settings.json",
-    ".opencode/plugin"
+    ".claude/settings.json"
   ],
   "engines": {
     "node": ">=22"
