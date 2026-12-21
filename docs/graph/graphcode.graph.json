@@ -1310,6 +1310,12 @@
       "description": "docs/cr/open/CR-GC-1163-gate-nimmt-description-als-attribut-an-k.md"
     },
     {
+      "id": "CR-GC-1164",
+      "type": "CR",
+      "name": "graphcode init/update schreibt einen handgesetzten Host-Befehl in opencode.json und .mcp.json auf node_modules/@sigloch/graphcode/dist/cli.js um (Umgebungsschalter bleiben erhalten, der Befehl nicht). Gemessen 2026-10-01: Test-Repo agentdiary-local stand auf dem Dev-Build (absoluter Pfad), nach init lief der Vergleichslauf local-2 unbemerkt auf Registry-0.27.0 — CR-GC-721..723 waren nicht aktiv. Beleg: owner.lock codeRoot. Erwartung: ein vom Scaffold abweichender Befehl ueberlebt wie die Umgebungsschalter, oder init meldet die Ersetzung sichtbar",
+      "description": "docs/cr/open/CR-GC-1164-graphcode-init-update-schreibt-einen-han.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52169,5 +52175,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2082
+  "graphVersion": 2083
 }
