@@ -1334,6 +1334,12 @@
       "description": "docs/cr/open/CR-GC-1167-perf-advisory-roundtrip-wachstumsfaktor-.md"
     },
     {
+      "id": "CR-GC-1168",
+      "type": "CR",
+      "name": "graph_reseed schreibt keinen Audit-Eintrag, und graphcode rewind ruft harness.reseed an der Werkzeug-Schicht vorbei (Befund aus CR-GC-1058 Teil 1)",
+      "description": "docs/cr/open/CR-GC-1168-graph-reseed-schreibt-keinen-audit-eintr.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52193,5 +52199,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2086
+  "graphVersion": 2087
 }
