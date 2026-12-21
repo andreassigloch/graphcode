@@ -1355,6 +1355,12 @@
       "commitRef": "361a1b5"
     },
     {
+      "id": "CR-GC-1170",
+      "type": "CR",
+      "name": "se-umbau: erreichte Marken vor dem ersten und nach dem letzten Zug lesen und im CR nennen; eine verlorene Marke zurückholen oder begründen. Neue Wirkkette, neues Fremdsystem oder Anforderung mit externer Abhängigkeit: FMEA-Nachtrag bzw. IRR als offenen Punkt im CR nennen, der Autor entscheidet. Übergang, bis das Änderungsmanagement auf Elementebene entschieden ist (Autor 2026-12-21, zu CR-GC-1169)",
+      "description": "docs/cr/open/CR-GC-1170-se-umbau-erreichte-marken-vor-dem-ersten.md"
+    },
+    {
       "id": "CR-GC-118",
       "type": "CR",
       "name": "Cleanup stale-at-all Knoten",
@@ -52205,5 +52211,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2088
+  "graphVersion": 2089
 }

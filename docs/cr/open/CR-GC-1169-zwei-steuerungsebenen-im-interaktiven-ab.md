@@ -25,6 +25,10 @@ Der Agent steuert, denn er hält seinen Prozess ein und weiß, was gerade sinnvo
 5. Bei einer Änderung oder einem Umbau ist das Ende der Abschluss des CR. In der Liste stehen dann die offenen Punkte an den Trägern des CR. Dass `aise cr close` sie meldet, ist Sache von bok, nicht dieses CR.
 6. Analysen (Eintrittspunkte AF-01 bis AF-04) stehen erst in der Liste, wenn sonst nichts mehr die nächste Marke hält: als Batch am Ebenenende, nicht Zug für Zug.
 
+## Ziel, nicht in diesem CR: Änderung an einem Modell mit erreichten Marken
+
+Definition (Autor 2026-12-21): Nach einer Änderung muss jede Marke wieder erreicht sein, die vorher erreicht war. In der Spezifikationsphase wird das Modell dadurch nicht schlechter; ein Modell mit Marke Bau muss danach ganz stimmen. Die Prüfung durch ein Werkzeug folgt erst nach einem Spike (ITEM-2026-2067). Bis dahin prüft der Agent im Skill `se-umbau` von Hand (CR-GC-1170).
+
 ## Nicht in diesem CR: wann eine Analyse wieder fällig wird
 
 AF-01 bis AF-04 fragen nur, ob ein Stempel vorhanden ist, und vergleichen ihn nie mit dem Modell (`sigloch-modules/packages/contracts/src/se/analysis-freshness-rules.ts:4-6`; seit contracts 11, CR-SM-395). Nach der ersten FMEA wird keine Änderung sie wieder fällig machen, auch keine neue Wirkkette. Das Gummiband dieses CR zieht deshalb bei Änderungen nicht zu IRR oder FMEA. Die Abhilfe liegt in den contracts, nicht hier.
