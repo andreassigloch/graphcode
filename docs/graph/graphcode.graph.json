@@ -1298,6 +1298,12 @@
       "description": "docs/cr/open/CR-GC-1161-skills-geben-das-item-an-cr-new-mit-item.md"
     },
     {
+      "id": "CR-GC-1162",
+      "type": "CR",
+      "name": "Kennzahlen graphcode: Review der 17 Größen und Weg aus dem Messfeld zu Regel, Skill oder REQ",
+      "description": "docs/cr/open/CR-GC-1162-kennzahlen-graphcode-review-der-17-gro-e.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52157,5 +52163,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2080
+  "graphVersion": 2081
 }
