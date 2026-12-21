@@ -1328,6 +1328,12 @@
       "description": "docs/cr/open/CR-GC-1166-flakiger-test-hooks-inject-graph-slice-c.md"
     },
     {
+      "id": "CR-GC-1167",
+      "type": "CR",
+      "name": "perf.advisory-roundtrip: Wachstumsfaktor 2,66 bis 2,83 bei Schranke 3, Ausreisser 3,99 im Release-Lauf 2026-11-02, Einzelwert aus 3 Runden ist zu schmal",
+      "description": "docs/cr/open/CR-GC-1167-perf-advisory-roundtrip-wachstumsfaktor-.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52187,5 +52193,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2085
+  "graphVersion": 2086
 }
