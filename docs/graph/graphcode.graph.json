@@ -1304,6 +1304,12 @@
       "description": "docs/cr/open/CR-GC-1162-kennzahlen-graphcode-review-der-17-gro-e.md"
     },
     {
+      "id": "CR-GC-1163",
+      "type": "CR",
+      "name": "Gate nimmt 'description' als Attribut an: Knoten bleibt ohne Beschreibung (Smoke Claude Code + qwen, 2026-09-28) — reservieren wie __name",
+      "description": "docs/cr/open/CR-GC-1163-gate-nimmt-description-als-attribut-an-k.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -52163,5 +52169,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2081
+  "graphVersion": 2082
 }
