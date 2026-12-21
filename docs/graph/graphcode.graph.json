@@ -1292,6 +1292,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1161",
+      "type": "CR",
+      "name": "Skills geben das Item an cr new mit (--item)",
+      "description": "docs/cr/open/CR-GC-1161-skills-geben-das-item-an-cr-new-mit-item.md"
+    },
+    {
       "id": "CR-GC-117",
       "type": "CR",
       "name": "Modell-Hygiene: V3_RULES-Violations schließen",
@@ -26216,6 +26222,46 @@
     {
       "source": "CR-GC-1160",
       "target": "MOD-surface",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-bau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-conops",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-fmea",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-irr",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-laufzeit",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-optimize",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-plan",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1161",
+      "target": "FUNC-se-trade",
       "type": "relation"
     },
     {
@@ -52111,5 +52157,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2078
+  "graphVersion": 2080
 }
