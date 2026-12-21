@@ -1,5 +1,6 @@
 # CR-GC-559: Der Kaltstart in drei gegatete Stufen
 
+**Item:** bok/items/ITEM-2026-375.json
 **Status:** ✅ Done (2026-09-20)
 **Typ:** aus Item ITEM-2026-376 (idea)
 **Erstellt:** 2026-09-20

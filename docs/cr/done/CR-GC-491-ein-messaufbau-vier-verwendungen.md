@@ -1,5 +1,6 @@
 # CR-GC-491 — Ein Messaufbau, vier Verwendungen
 
+**Item:** bok/items/ITEM-2026-015.json
 **Status:** erledigt · **Angelegt:** 2026-09-09 · **Geschlossen:** 2026-09-09 · **Ring:** 2 (Werkzeug)
 **Grundlage:** Lesung `rig/*/`, `scripts/spike-lexikographisch.mjs`,
 `src/surface/create-harness.ts`, `src/kernel/harness.ts`, `graphcode.config.jsonc`, 2026-09-09

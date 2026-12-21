@@ -1,5 +1,6 @@
 # CR-GC-641: Format-E bekommt eine Zod-Tuer, SCHEMA-format-e bindet sie
 
+**Item:** bok/items/ITEM-2026-528.json
 **Status:** ✅ Done (2026-09-24)
 **Typ:** aus Item ITEM-2026-530 (idea)
 **Erstellt:** 2026-09-24

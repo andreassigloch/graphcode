@@ -1,5 +1,6 @@
 # CR-GC-656: Executor openai-Zweig: fetch bricht nach 300 s ab (undici headersTimeout) — Thinking-Modelle unbenutzbar
 
+**Item:** bok/items/ITEM-2026-162.json
 **Status:** ✅ Done (2026-09-24)
 **Typ:** aus Item ITEM-2026-557 (bug)
 **Erstellt:** 2026-09-24

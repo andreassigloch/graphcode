@@ -1,5 +1,6 @@
 # CR-GC-501: Modell verdrahtet Gate-Urteil, Live-Events und Messwerk anders als der Code
 
+**Item:** bok/items/ITEM-2026-030.json
 **Status:** ✅ Done (2026-09-11)
 **Typ:** aus Item ITEM-2026-033 (finding)
 **Erstellt:** 2026-09-11

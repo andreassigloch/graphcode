@@ -1,5 +1,7 @@
 # CR-GC-644: Fuenf lokale Typ-Vertraege werden Zod, Erzeuger parsen ihre Ausgabe
 
+**Item:** bok/items/ITEM-2026-494.json
+**Item:** bok/items/ITEM-2026-528.json
 **Status:** ✅ Done (2026-09-24) — mit einer benannten Ausnahme (SteeringSnapshot, s. u.)
 **Typ:** aus Item ITEM-2026-535 (finding)
 **Erstellt:** 2026-09-24

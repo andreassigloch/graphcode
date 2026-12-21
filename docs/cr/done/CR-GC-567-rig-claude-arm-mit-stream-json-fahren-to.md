@@ -1,5 +1,6 @@
 # CR-GC-567: Tokenverbrauch je Turn, und welches Werkzeug ihn verursacht
 
+**Item:** bok/items/ITEM-2026-398.json
 **Status:** ✅ Done (2026-09-21)
 **Typ:** aus Item ITEM-2026-395 (idea)
 **Erstellt:** 2026-09-21

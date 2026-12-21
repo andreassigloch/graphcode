@@ -1,5 +1,6 @@
 # CR-GC-541: Testauswahl aus dem Modell statt voller Suite: graph_tests liefert fuer jedes Changeset genau die betroffenen Dateien (4 von 4 CRs bitgenau nachgemessen) — die Iteration faehrt trotzdem 141 Dateien
 
+**Item:** bok/items/ITEM-2026-165.json
 **Status:** ✅ Done (2026-09-17)
 **Typ:** aus Item ITEM-2026-207 (idea)
 **Erstellt:** 2026-09-16

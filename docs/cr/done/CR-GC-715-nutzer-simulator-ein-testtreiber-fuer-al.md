@@ -1,5 +1,6 @@
 # CR-GC-715: Nutzer-Simulator: EIN Testtreiber für das interaktive Rig — drückt Enter auf jeden `vorschlag`, beantwortet Fragen aus dem Antwortblatt
 
+**Item:** bok/items/ITEM-2026-645.json
 **Status:** ✅ Done (2026-10-05)
 **Typ:** aus Item ITEM-2026-645 (idea)
 **Erstellt:** 2026-09-28 · **umgeschrieben:** 2026-10-03 (Autor: interaktiv ist der Hauptfall, Executor eingefroren, S2 ersetzt)

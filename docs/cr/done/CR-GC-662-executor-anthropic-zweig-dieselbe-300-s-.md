@@ -1,5 +1,6 @@
 # CR-GC-662: Executor anthropic-Zweig: dieselbe 300-s-fetch-Grenze wie CR-GC-656, ungestreamt
 
+**Item:** bok/items/ITEM-2026-162.json
 **Status:** ✅ Done (2026-09-26)
 **Typ:** aus Item ITEM-2026-558 (bug)
 **Erstellt:** 2026-09-24

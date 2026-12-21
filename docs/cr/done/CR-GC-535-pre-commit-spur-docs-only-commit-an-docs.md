@@ -1,5 +1,6 @@
 # CR-GC-535: Pre-Commit-Spur: docs-only-Commit an docs/graph/*.json umgeht codec.roundtrip — Modellaenderung muss den Roundtrip fahren
 
+**Item:** bok/items/ITEM-2026-165.json
 **Status:** ✅ Done (2026-09-15)
 **Typ:** aus Item ITEM-2026-184 (finding)
 **Erstellt:** 2026-09-15

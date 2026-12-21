@@ -1,5 +1,6 @@
 # CR-GC-506: executor.ts entlang der Gate-Kette schneiden, FLOW-mutate-cmd am Code korrigieren
 
+**Item:** bok/items/ITEM-2026-028.json
 **Status:** ✅ Done (2026-09-11)
 **Typ:** aus Item ITEM-2026-027 (finding)
 **Erstellt:** 2026-09-11

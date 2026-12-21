@@ -1,5 +1,6 @@
 # CR-GC-685B: graph_realize von der MCP-Oberflaeche nehmen
 
+**Item:** bok/items/ITEM-2026-571.json
 **Status:** ✅ Done (2026-09-27)
 **Typ:** Folge-CR aus CR-GC-685 (Teilung wegen Dateigrenze), Item ITEM-2026-571
 **Erstellt:** 2026-09-27

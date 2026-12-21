@@ -1,5 +1,6 @@
 # CR-GC-640: Extraktor liefert zodSymbols und fileScope fuer RC-08/RC-09, Messung am eigenen Modell
 
+**Item:** bok/items/ITEM-2026-528.json
 **Status:** ✅ Done (2026-09-24)
 **Typ:** aus Item ITEM-2026-529 (idea)
 **Erstellt:** 2026-09-24

@@ -1,5 +1,6 @@
 # CR-GC-795: FMEA der Steuerungsschleife, zweiter Lauf (se-fmea v9)
 
+**Item:** bok/items/ITEM-2026-854.json
 **Status:** ✅ Done (2026-10-12)
 **Typ:** Analyse (Skill `se-fmea`, Version 9) aus Item ITEM-2026-854
 **Erstellt:** 2026-10-12

@@ -1,5 +1,7 @@
 # CR-GC-554: das openai-Backend verliert `role` — jeder zweite Turn scheitert
 
+**Item:** bok/items/ITEM-2026-200.json
+**Item:** bok/items/ITEM-2026-237.json
 **Status:** 🟢 Done (2026-09-19)
 **Typ:** aus Item ITEM-2026-363 (bug)
 **Erstellt:** 2026-09-19

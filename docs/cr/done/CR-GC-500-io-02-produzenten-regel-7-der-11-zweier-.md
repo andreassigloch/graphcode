@@ -1,5 +1,6 @@
 # CR-GC-500: IO-02 Produzenten-Regel: 7 der 11 Zweier-FLOWs repariert, 4 Alternativquellen offen
 
+**Item:** bok/items/ITEM-2026-019.json
 **Status:** ✅ Done (2026-09-10)
 **Typ:** aus Item ITEM-2026-024 (finding)
 **Erstellt:** 2026-09-10

@@ -1,5 +1,6 @@
 # CR-GC-686: Vorbilder und Werkzeugtexte auf Format-E: Skills, SCHEMA-01-fixHint, graph_merge-Beschreibung
 
+**Item:** bok/items/ITEM-2026-499.json
 **Status:** ✅ Done (2026-09-27)
 **Typ:** aus Item ITEM-2026-602 (idea)
 **Erstellt:** 2026-09-26

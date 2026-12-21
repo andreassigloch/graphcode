@@ -1,5 +1,6 @@
 # CR-GC-492 — Default-Budgets dort, wo wirklich geurteilt wird
 
+**Item:** bok/items/ITEM-2026-015.json
 **Status:** erledigt · **Angelegt:** 2026-09-09 · **Geschlossen:** 2026-09-09 · **Ring:** 2 (Werkzeug)
 **Hängt an:** `CR-GC-496` (`openMeasured({ repoRoot })` — echte Wurzel, Wegwerf-Store)
 **Grundlage:** Nachmessung über `tests/`, `packages/graph-api-core/src/kuzu/*`, 2026-09-09

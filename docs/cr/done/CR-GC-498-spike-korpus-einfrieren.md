@@ -1,5 +1,6 @@
 # CR-GC-498 — Der Spike-Korpus wird eingefroren
 
+**Item:** bok/items/ITEM-2026-017.json
 **Status:** erledigt · **Angelegt:** 2026-09-09 · **Geschlossen:** 2026-09-09 · **Ring:** 2 (Werkzeug)
 **Hängt an:** `CR-GC-493` (Herkunftsstempel — macht die Drift sichtbar, behebt sie nicht)
 **Entscheidung des Auftraggebers (2026-09-09):** **Heute-Stand**, nicht Messzeitpunkt-Stand.

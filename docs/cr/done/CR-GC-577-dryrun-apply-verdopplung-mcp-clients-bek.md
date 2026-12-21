@@ -1,5 +1,6 @@
 # CR-GC-577: Der Probelauf liefert sein Urteil zweimal — 19 % der Gate-Antwort
 
+**Item:** bok/items/ITEM-2026-413.json
 **Status:** ✅ Done (2026-09-21)
 **Typ:** aus Item ITEM-2026-419 (finding)
 **Erstellt:** 2026-09-21

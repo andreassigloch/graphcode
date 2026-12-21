@@ -1,5 +1,6 @@
 # CR-GC-798: FMEA aller Wirkketten des Modells (se-fmea v9)
 
+**Item:** bok/items/ITEM-2026-861.json
 **Status:** ✅ Done (2026-10-12)
 **Typ:** Analyse (Skill `se-fmea`, Version 9) aus Item ITEM-2026-861
 **Erstellt:** 2026-10-12
