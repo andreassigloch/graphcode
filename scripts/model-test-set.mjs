@@ -15,8 +15,9 @@
  *
  * @author andreas@siglochconsulting
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -48,6 +49,29 @@ export function allTestFiles(repoRoot) {
     .filter((f) => f.endsWith('.test.ts'))
     .map((f) => `tests/${f}`)
     .sort();
+}
+
+/** Datei, oder bei `dir/` ein Verzeichnis (gemessenes Listing, CR-GC-1048); `repoRoot` + repo-relativer Pfad. */
+export function istDatei(repoRoot, rel) {
+  try {
+    const st = statSync(join(repoRoot, rel));
+    return rel.endsWith('/') ? st.isDirectory() : st.isFile();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Welche Testdateien neu zu messen sind (CR-GC-1171): alle bei `alle`, sonst jede mit anderem Fingerabdruck,
+ * ohne `laedt` oder mit einem Pfad in `laedt`, den `existiert` nicht mehr findet (gelöschte Datei, auch bei
+ * unveränderter Testdatei). Rein; die Reihenfolge nach `stufe` bleibt Sache der Messung.
+ */
+export function waehleZuMessen({ files, old, hashes, alle, existiert }) {
+  return files.filter(
+    (f) => alle || old[f]?.hash !== hashes[f] ||
+      !Array.isArray(old[f]?.laedt) ||
+      old[f].laedt.some((p) => !existiert(p)),
+  );
 }
 
 /** Fingerabdruck einer Testdatei — ändert sie sich, ist ihre Messung veraltet. */

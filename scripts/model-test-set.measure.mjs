@@ -4,7 +4,7 @@
  * Skripte, Fixtures, Skill-Texte) eine Testdatei beim Lauf liest oder lädt, und schreibt `model-test-set.json`.
  *
  * Je Testdatei ein eigener vitest-Lauf mit dem Lese-Protokoll (`model-test-set.trace.cjs`) in jedem
- * Node-Prozess. Ohne Argument misst es nur, was fehlt oder sich geändert hat (Fingerabdruck), und
+ * Node-Prozess. Ohne Argument misst es nur, was fehlt, sich geändert hat (Fingerabdruck) oder in `laedt` einen verschwundenen Pfad nennt (CR-GC-1171), und
  * streicht Einträge gelöschter Dateien — nach einem neuen Test sind das Sekunden. `--alle` misst
  * alles neu (~12 min); nötig, wenn sich `isModelLanePath`, `isLoadedPath` oder das Lese-Protokoll ändert. `laedt` führt auch
  * Verzeichnisse, die Repo-Code listet, als `dir/` (CR-GC-1048): eine neue Datei darunter wählt den Lister. Ein roter Test bricht ab: was er
@@ -13,11 +13,11 @@
  * @author andreas@siglochconsulting
  */
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MEASUREMENT, MEASUREMENT_FILE, allTestFiles, hashOf, isLoadedPath, isModelLanePath } from './model-test-set.mjs';
+import { MEASUREMENT, MEASUREMENT_FILE, allTestFiles, hashOf, isLoadedPath, isModelLanePath, istDatei, waehleZuMessen } from './model-test-set.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const TRACER = fileURLToPath(new URL('./model-test-set.trace.cjs', import.meta.url));
@@ -34,19 +34,9 @@ const liestMessung = (f) => /model-test-set\.mjs|test-selection-audit|verify[-:]
 // zuletzt, wer sie zur Auswahl benutzt (`test-selection-audit`, `verify:code`) — dessen Aussagen über Leser stützen sich auf die
 // fertigen Einträge der ersten Gruppe.
 const stufe = (f) => (!liestMessung(f) ? 0 : /test-selection-audit|verify[-:](code|full)/.test(readFileSync(join(REPO, f), 'utf8')) ? 2 : 1);
-const todo = files
-  .filter((f) => alle || old[f]?.hash !== hashes[f] || !Array.isArray(old[f]?.laedt))
+const existiert = (rel) => istDatei(REPO, rel);
+const todo = waehleZuMessen({ files, old, hashes, alle, existiert })
   .sort((a, b) => stufe(a) - stufe(b) || a.localeCompare(b));
-
-/** Datei, oder bei `dir/` ein Verzeichnis (gemessenes Listing, CR-GC-1048). */
-const istDatei = (rel) => {
-  try {
-    const st = statSync(join(REPO, rel));
-    return rel.endsWith('/') ? st.isDirectory() : st.isFile();
-  } catch {
-    return false;
-  }
-};
 
 /** Mehr als 20 gelesene Dateien in einem Verzeichnis werden zu `verzeichnis/*` — Beleg, kein Inventar. */
 function verdichte(paths) {
@@ -106,7 +96,7 @@ try {
     const gelesen = [...new Set(readFileSync(out, 'utf8').split('\n').filter(Boolean))];
     const liest = verdichte(gelesen.filter((p) => isModelLanePath(p)));
     // `laedt` bleibt vollständig (kein Verdichten): die CODE-Spur sucht darin die geänderte Datei.
-    const laedt = gelesen.filter((p) => p !== f && isLoadedPath(p) && istDatei(p)).sort();
+    const laedt = gelesen.filter((p) => p !== f && isLoadedPath(p) && existiert(p)).sort();
     dateien[f] = { hash: hashes[f], liest, laedt };
     done.add(f);
     console.error(`[verify:model:messen] ${i + 1}/${todo.length} ${f}: ${liest.length} Spur-Dateien, ${laedt.length} geladen`);
