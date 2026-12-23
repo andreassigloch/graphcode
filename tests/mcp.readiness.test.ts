@@ -196,7 +196,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
   // the findings the marks are computed from —, no longer the steering snapshot.
   // -------------------------------------------------------------------------
 
-  it('stages (CR-GC-757/758): all 13 stages in order, a plain count of the report\'s findings each, in summary and detail', async () => {
+  it('stages (CR-GC-757/758): every stage of the catalogue in order, a plain count of the report\'s findings each, in summary and detail', async () => {
     const tools = bindToolsToHarness(harness);
     expect((await harness.mutate(CLEAN_MEMBER)).success).toBe(true);
     expect((await harness.mutate(ORPHAN_FUNC)).success).toBe(true);
@@ -208,9 +208,8 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
     expect(befunde.length).toBeGreaterThan(0);
 
     for (const report of [summary, detail]) {
-      // Completeness: a MISSING stage must not read as "nothing reports here" — all 13, in order.
+      // Completeness: a MISSING stage must not read as "nothing reports here" — every catalogue stage plus `immer`, in order.
       expect(report.stages.map((s) => s.name)).toEqual([...STAGE_SETS, 'immer']);
-      expect(report.stages).toHaveLength(13);
       for (const s of report.stages) {
         // A count, nothing else: no score, no denominator, no verdict.
         expect(Object.keys(s).sort(), s.name).toEqual(['findings', 'name']);
@@ -228,7 +227,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
       // The old block is gone, not kept beside the new one.
       expect(report).not.toHaveProperty('dimension_readiness');
     }
-    // The fixture really has findings (R-02 on the orphan FUNC, stage Funktion) — otherwise 13 zeros would pass.
+    // The fixture really has findings (R-02 on the orphan FUNC, stage Funktion) — otherwise all-zero stages would pass.
     expect(summary.stages.find((s) => s.name === 'Funktion')!.findings).toBeGreaterThanOrEqual(1);
     expect(summary.stages).toEqual(detail.stages);
   });

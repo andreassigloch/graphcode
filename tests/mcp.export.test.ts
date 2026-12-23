@@ -18,6 +18,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
+import { MARKDOWN_VIEWS } from '../src/projections/exporter.js';
 import { alsEingabe, alsFormatE } from './helpers/format-e.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
@@ -89,7 +90,8 @@ describe('TEST-mcp-export: graph_export writes commit-able docs from the live gr
     expect(written).not.toContain('cr-list'); // CR-GC-761: changelog replaces it
     expect(written).toContain('srs'); // the requirements view (CR-GC-305: replaced `spec`)
     expect(written).not.toContain('spec');
-    expect(written.length).toBe(13);
+    // Alle Sichten des Katalogs, jede einmal, in der Reihenfolge des Katalogs: faellt eine weg oder kommt eine doppelt, ist es rot.
+    expect(written).toEqual([...MARKDOWN_VIEWS]);
     for (const v of res.views) {
       const md = readFileSync(join(repoRoot, v.path), 'utf8');
       expect(md).toContain('GENERATED');

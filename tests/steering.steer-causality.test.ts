@@ -46,7 +46,7 @@ import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import { generationStep } from '../src/loop/generate.js';
 import { CONFIG_FILENAME, DEFAULT_FOCUS_THRESHOLD, loadGraphcodeConfig } from '../src/kernel/config.js';
-import { DEFAULT_METRIC_POLICY, evaluateAllRules } from '@sigloch/contracts/se';
+import { DEFAULT_METRIC_POLICY, STAGE_SETS, evaluateAllRules } from '@sigloch/contracts/se';
 import { ARCH_FIXTURE, makeSteeringConfig } from './fixtures/steering-graphs.js';
 import { alsFormatE } from './helpers/format-e.js';
 import { batchFor, type GraphSuggestResult } from '../src/loop/suggest.js';
@@ -158,7 +158,7 @@ describe('T-C3 (CR-GC-340): the judging threshold is a knob in the config, not a
       expect(ids(a)).toEqual(ids(b));
       expect(a.blockingErrors).toBe(b.blockingErrors);
       expect(a.stages).toEqual(b.stages);
-      expect(a.stages).toHaveLength(13);
+      expect(a.stages.map((s) => s.name)).toEqual([...STAGE_SETS, 'immer']);
       expect(a.stages.some((s) => s.findings > 0)).toBe(true);
 
       // The config value arrives where the focus is judged — and only there. That the verdict
@@ -338,7 +338,7 @@ describe('T-S4 (CR-GC-484): innerhalb aller Budgets ist der Score BLIND — doku
     const rep = await rig.tools.graph_readiness.handler({ detail: false });
     // CR-GC-757: der Partner zaehlt Befunde je Stufe (vorher: ein Prozentwert unter 1 in einer Dimension).
     const stufen = rep.stages as { name: string; findings: number }[];
-    expect(stufen).toHaveLength(13);
+    expect(stufen.map((s) => s.name)).toEqual([...STAGE_SETS, 'immer']);
     expect(stufen.some((s) => s.findings > 0)).toBe(true);
   });
 });

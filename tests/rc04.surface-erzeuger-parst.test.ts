@@ -8,11 +8,12 @@
  */
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { makeResetEventHook, makeUpdateEventHook, type LiveUpdateEvent } from '../src/surface/emit.js';
 import { CliVerbSchema, checkVerbArgs } from '../src/surface/cli-args.js';
+import { ServiceVerbSchema } from '../src/surface/service-verbs.js';
 
 const ERGEBNIS = { success: true, appliedCommands: 1, mutations: 1, violations: [] };
 
@@ -44,7 +45,14 @@ describe('CR-GC-984: das Verb der CLI ist ein Schema', () => {
     for (const verb of CliVerbSchema.options) {
       expect(checkVerbArgs(verb, ['--help']), verb).toEqual({ kind: 'help' });
     }
-    expect(CliVerbSchema.options).toHaveLength(17); // + typbindung (CR-GC-1026), + merge, reseed, audit-trail, audit-stats (CR-GC-1058), + import-sysml (CR-GC-1084)
+    // Statt einer festen Zahl (17): der Verbkatalog stimmt mit dem Schalter in `cli.ts` ueberein, in beide Richtungen.
+    // Ein Verb ohne `case` liefe in keinen Zweig, ein `case` ohne Verb nimmt `main` nie an.
+    const quelle = readFileSync(join(__dirname, '..', 'src', 'cli.ts'), 'utf8');
+    const schalter = quelle.slice(quelle.indexOf('switch (verb)'));
+    const faelle = [...schalter.matchAll(/^ {4}case '([a-z-]+)':/gm)].map((m) => m[1]);
+    expect([...CliVerbSchema.options].sort()).toEqual([...new Set(faelle)].sort());
+    // Die Service-Verben sind Teil des Katalogs, nicht daneben.
+    for (const verb of ServiceVerbSchema.options) expect(CliVerbSchema.options, verb).toContain(verb);
   });
 
   it('weist `update` und ein unbekanntes Wort ab', () => {

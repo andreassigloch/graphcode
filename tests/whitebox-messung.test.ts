@@ -6,7 +6,9 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { aenderungen, jobAusCommit, jobErgebnis, urteil, jobsAusHistorie, messeJob, KALIBRIERUNG, W_ZU_G_MAX } from '../scripts/whitebox-messung.mjs';
 
@@ -125,15 +127,53 @@ describe('whitebox-messung: Job aus einem CR-Commit', () => {
   });
 });
 
+/**
+ * Eine kleine Historie im Wegwerf-Repo statt der des Repos (CR-GC-1178): jede Zeile ist ein Commit an der SSOT.
+ * `jobsAusHistorie` liest sie wie die echte. Vier Commits: ein Ausgangsstand, zwei CR-Commits (je ein geänderter Knoten,
+ * den der CR als relation nennt), ein Commit, dessen Nachricht einen CR nennt, den das heutige Modell nicht kennt.
+ */
+function legeHistorieAn(): string {
+  const repo = mkdtempSync(join(tmpdir(), 'gc-whitebox-hist-'));
+  const git = (...a: string[]) =>
+    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...a], { cwd: repo, stdio: 'pipe' });
+  const SSOT = 'docs/graph/graphcode.graph.json';
+  const stand = (graph: object, nachricht: string) => {
+    mkdirSync(join(repo, 'docs', 'graph'), { recursive: true });
+    writeFileSync(join(repo, SSOT), JSON.stringify(graph));
+    git('add', SSOT);
+    git('commit', '-m', nachricht);
+  };
+  const a = (beschreibung: string) => el('FUNC-a', 'FUNC', { description: beschreibung });
+  const b = (beschreibung: string) => el('FUNC-b', 'FUNC', { description: beschreibung });
+  const cr1 = el('CR-GC-9001', 'CR'), cr2 = el('CR-GC-9002', 'CR');
+  git('init', '-q');
+  stand({ elements: [a('v0'), b('v0')], traces: [] }, 'init');
+  stand({ elements: [a('v1'), b('v0'), cr1], traces: [tr('CR-GC-9001', 'FUNC-a', 'relation')] }, 'ändert a (CR-GC-9001)');
+  stand({ elements: [a('v1'), b('v1'), cr1, cr2], traces: [tr('CR-GC-9001', 'FUNC-a', 'relation'), tr('CR-GC-9002', 'FUNC-b', 'relation')] }, 'ändert b (CR-GC-9002)');
+  stand({ elements: [a('v2'), b('v1'), cr1, cr2], traces: [tr('CR-GC-9001', 'FUNC-a', 'relation'), tr('CR-GC-9002', 'FUNC-b', 'relation')] }, 'ändert a (CR-GC-9999)');
+  return repo;
+}
+
 describe('whitebox-messung: an echten Eingängen', () => {
   it('die Historie liefert Jobs mit Seeds und Änderungen aus Commits, auf die ein CR zeigt', () => {
-    const jobs = jobsAusHistorie(process.cwd(), { n: 3 });
-    expect(jobs.length).toBeGreaterThan(0);
-    for (const j of jobs) {
-      expect(j.name).toMatch(/^CR-GC-\d+$/);
-      expect(j.seeds.length).toBeGreaterThan(0);
-      expect(j.geaendert.length + j.angehaengt.length).toBeGreaterThan(0);
-      expect(j.fixture.graph.elements.length).toBeGreaterThan(100);
+    const repo = legeHistorieAn();
+    try {
+      const jobs = jobsAusHistorie(repo, { n: 5 });
+      // Neuester zuerst; der Commit zu CR-GC-9999 (kein CR des heutigen Modells) und `init` (kein CR) kommen nicht vor.
+      expect(jobs.map((j) => j.name)).toEqual(['CR-GC-9002', 'CR-GC-9001']);
+      expect(jobs.map((j) => j.seeds)).toEqual([['FUNC-b'], ['FUNC-a']]);
+      expect(jobs.map((j) => j.geaendert)).toEqual([['FUNC-b'], ['FUNC-a']]);
+      for (const j of jobs) {
+        expect(j.name).toMatch(/^CR-GC-\d+$/);
+        expect(j.commit).toMatch(/^[0-9a-f]{40}$/);
+        // Die Fixture ist der Stand VOR dem Commit: der CR-Knoten des Commits steht noch nicht darin.
+        expect(j.fixture.graph.elements.map((e: { id: string }) => e.id)).not.toContain(j.name);
+        expect(j.fixture.graph.elements.length).toBeGreaterThan(0);
+      }
+      // `n` begrenzt die Jobs.
+      expect(jobsAusHistorie(repo, { n: 1 }).map((j) => j.name)).toEqual(['CR-GC-9002']);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
     }
   });
 

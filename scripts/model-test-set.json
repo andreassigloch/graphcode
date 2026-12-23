@@ -5073,7 +5073,7 @@
       ]
     },
     "tests/evaluation.rule-catalog.test.ts": {
-      "hash": "9cfff4e86b5c4625",
+      "hash": "78d7628b2912138a",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -5158,6 +5158,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -5401,7 +5402,7 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "816522aee240c080",
+      "hash": "904782233b2f4ff2",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -9872,7 +9873,7 @@
       ]
     },
     "tests/mcp.export.test.ts": {
-      "hash": "64fbe6b974c3dbed",
+      "hash": "1e835f5f4fbde0bf",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -9931,6 +9932,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -9944,6 +9946,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -9955,6 +9958,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -11705,7 +11709,7 @@
       ]
     },
     "tests/mcp.readiness.test.ts": {
-      "hash": "c6e2c32da188ebc7",
+      "hash": "bbec428deb61e465",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -11764,6 +11768,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -11777,6 +11782,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -11788,6 +11794,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -15269,11 +15276,13 @@
       ]
     },
     "tests/rc04.surface-erzeuger-parst.test.ts": {
-      "hash": "300987baa978274f",
+      "hash": "911c5dbcccd68bb7",
       "liest": [],
       "laedt": [
+        "src/cli.ts",
         "src/surface/cli-args.ts",
         "src/surface/emit.ts",
+        "src/surface/service-verbs.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -20378,7 +20387,7 @@
       ]
     },
     "tests/steering.steer-causality.test.ts": {
-      "hash": "46ed54234cbf2bf7",
+      "hash": "705c49ee29466ba1",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29855,10 +29864,8 @@
       ]
     },
     "tests/whitebox-messung.test.ts": {
-      "hash": "ecd3f9e99b70f954",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "70a9448bc4786696",
+      "liest": [],
       "laedt": [
         ".git",
         "beispielgraphen/dummy-slicer.graph.json",

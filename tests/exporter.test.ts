@@ -199,9 +199,15 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
     'implplan',
   ] as const;
 
-  it('CR-GC-220: schema accepts the 11 views of that CR (13 total after CR-GC-761)', () => {
+  it('CR-GC-220: schema accepts the 11 views of that CR; the catalogue is consistent (no fixed total)', () => {
     for (const v of CR220_VIEWS) expect(() => MarkdownViewSchema.parse(v)).not.toThrow();
-    expect(MARKDOWN_VIEWS.length).toBe(13);
+    // Statt einer festen Gesamtzahl (13 nach CR-GC-761): die Eigenschaften, die ein Katalog haben muss.
+    // Jede Sicht steht einmal im Katalog, hat genau einen Dateinamen, und kein Dateiname gilt fuer zwei Sichten.
+    expect(new Set(MARKDOWN_VIEWS).size).toBe(MARKDOWN_VIEWS.length);
+    expect(Object.keys(VIEW_FILENAMES).sort()).toEqual([...MARKDOWN_VIEWS].sort());
+    expect(new Set(MARKDOWN_VIEWS.map((v) => VIEW_FILENAMES[v])).size).toBe(MARKDOWN_VIEWS.length);
+    // Eine Sicht des Katalogs nimmt das Schema an, und das Schema nimmt keine andere an (dieselbe Menge, zwei Wege).
+    expect(MarkdownViewSchema.options).toEqual([...MARKDOWN_VIEWS]);
     // CR-GC-305: `spec` is gone and must be a HARD reject, not a silent fallback —
     // a consumer still passing it has to fail loudly, not receive some other view.
     expect([...MARKDOWN_VIEWS]).not.toContain('spec');

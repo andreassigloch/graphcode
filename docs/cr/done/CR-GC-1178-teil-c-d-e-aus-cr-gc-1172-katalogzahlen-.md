@@ -39,12 +39,26 @@ Gruppen A und B. Die 9 Grenzfälle aus Gruppe F: CR-GC-1172 nennt sie mit Empfeh
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **perf.advisory-roundtrip.spike: unveraendert.** Die Rechnerlast dieses Tests ist die Streuung der Wanduhr-Messung; CR-GC-1167
+  (offen) regelt sie (Aufwaermrunde, mehr Runden, Schranke 3,0 bleibt) und nennt genau diese Datei. Hier ein zweites Mal daran
+  zu bauen waere doppelt. Seine Ausnahme in `scripts/model-test-set.mjs` bleibt.
+- **Gruppe C, Stufen (rule-catalog, mcp.readiness, steer-causality):** die Zahl 13 weicht dem Namensvergleich
+  `[...STAGE_SETS, 'immer']` (Katalog gegen Ausgabe der Werkzeuge). Damit das nicht zur Tautologie wird, prueft rule-catalog zusaetzlich
+  die Eigenschaft: jede Regel traegt eine Stufe aus dem Katalog, und jede Stufe des Katalogs hat mindestens eine Regel.
+- **Gruppe C, Sichten:** exporter prueft Katalog gegen `VIEW_FILENAMES` und Schema (gleiche Menge, einmal je Sicht, Dateinamen
+  verschieden); die elf Sichten aus CR-GC-220 bleiben als Untergrenze. mcp.export vergleicht die geschriebenen Sichten mit dem
+  Katalog statt mit 13.
+- **Gruppe C, Verben:** rc04 vergleicht `CliVerbSchema.options` mit den `case`-Zweigen von `main` in `src/cli.ts` (beide Richtungen).
+  Das liest Quelltext; die Alternative, die Zahl aus dem Schema selbst zu lesen, waere eine Tautologie.
+- **Gruppe E:** `jobsAusHistorie` liest ein Wegwerf-Repo mit vier Commits. Die Kalibrier-Fixture in `beispielgraphen/` bleibt, sie
+  ist kein Zustand des Repos.
+- Dateigrenze: 8 Testdateien, dazu CR-Datei und `scripts/model-test-set.json`.
 
 ---
 

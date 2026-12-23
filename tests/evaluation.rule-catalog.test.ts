@@ -26,7 +26,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
-import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
+import { ALL_RULE_DEFS, STAGE_SETS } from '@sigloch/contracts/se';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import {
@@ -246,9 +246,16 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
     // aus dem Steuerkatalog kommt nur noch der Steuerraum.
     expect(gate.fields).toEqual(['violations', 'violationsByRule', 'marks', 'stages']);
     expect(steering.fields).toEqual(['steer']);
-    // Jedes genannte Feld steht wirklich am Ergebnis — 13 Stufen, gezaehlt, keine Prozentzahl (CR-GC-757).
+    // Jedes genannte Feld steht wirklich am Ergebnis — eine Stufe je Menge des Katalogs plus `immer`, gezaehlt, keine Prozentzahl (CR-GC-757).
     for (const feld of [...gate.fields, ...steering.fields]) expect(readiness, feld).toHaveProperty(feld);
-    expect(readiness.stages).toHaveLength(13);
+    expect(readiness.stages.map((s: { name: string }) => s.name)).toEqual([...STAGE_SETS, 'immer']);
+    // Die Stufen des Katalogs sind belegt: jede Regel traegt eine Stufe aus dem Katalog, und jede Stufe hat eine Regel.
+    // Faellt eine Stufe aus `STAGE_SETS`, zeigt die Stufe ihrer Regeln ins Leere.
+    const stufen = new Set(ALL_RULE_DEFS.map((r) => r.stage));
+    for (const r of ALL_RULE_DEFS) {
+      expect(r.stage === 'immer' || (Number.isInteger(r.stage) && r.stage >= 1 && r.stage <= STAGE_SETS.length), r.id).toBe(true);
+    }
+    for (let i = 1; i <= STAGE_SETS.length; i += 1) expect(stufen.has(i as never), STAGE_SETS[i - 1]).toBe(true);
     expect(notInGate).toEqual(NOT_IN_GATE);
     // Dieselbe Ableitung wie die Auswertung, kein zweiter Rechenweg.
     expect(notInGate).toEqual(ruleCatalogs(harness).notInGate);
