@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { join } from 'node:path';
 import { openMeasured, type Measured } from '../src/surface/measured.js';
 import { extractCodeFacts } from '../src/kernel/conformance.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const REPO_ROOT = join(__dirname, '..');
 
@@ -16,7 +17,7 @@ describe('wrappedSymbols: umhüllendes Schema in derselben Datei (CR-GC-1006)', 
 
   beforeAll(async () => {
     measured = await openMeasured({
-      graph: join(REPO_ROOT, 'docs', 'graph', 'graphcode.graph.json'),
+      graph: MODELL_KOPIE,
       repoRoot: REPO_ROOT,
       systemId: 'graphcode',
       workspaceId: 'test-ws',

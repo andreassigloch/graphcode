@@ -19,6 +19,7 @@ import { MAX_DELTA_CHANGES } from '../src/surface/emit.js';
 import type { GraphCodeHarness } from '../src/kernel/harness.js';
 import { InMemoryAuditLog } from '@sigloch/graph-api-core';
 import { alsFormatE } from './helpers/format-e.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const paar = (s: string): MutateCommand[] => [
   { op: 'add-node', node: { uid: `REQ-${s}`, type: 'REQ', name: `Anforderung ${s}`, description: `Beschreibung ${s}`, attributes: { kinds: ['functional'] } } },
@@ -128,7 +129,7 @@ describe('Live-Feed', () => {
 
 describe('Rundreise über die Modelle der Familie', () => {
   // Zweites Modell ist eine eingecheckte Fixture: ein Test liest kein Nachbar-Repo (CR-GC-969).
-  for (const file of ['docs/graph/graphcode.graph.json', 'tests/fixtures/todo-local-v9.graph.json']) {
+  for (const file of [MODELL_KOPIE, 'tests/fixtures/todo-local-v9.graph.json']) {
     it(`${file}: Format-E verliert nur, was keinen Leser hat`, () => {
       const graph = fromOntologyGraph(JSON.parse(readFileSync(file, 'utf8')));
       const back = formatEToExportedGraph(graphToFormatE(graph));

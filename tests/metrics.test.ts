@@ -37,6 +37,7 @@ import { GraphMetricsAnswerSchema } from '../src/projections/metrics.js';
 import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { openMeasured } from '../src/surface/measured.js';
 import { CONFIG_FILENAME, DEFAULT_CONFIG } from '../src/kernel/config.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
 function makeHarness(repoRoot: string, metricPolicy?: MetricPolicy): GraphCodeHarness {
@@ -372,7 +373,7 @@ describe('graph_metrics auf dem eigenen Modell (CR-GC-767)', () => {
   it('zeigt jede FCHAIN der SSOT mit Quote — je Kette gleich dem direkten Aufruf, das Merkmal am Fluss kommt an', async () => {
     // Das Repo wird nur GELESEN: `openMeasured` legt Store und Lock in ein Wegwerf-Verzeichnis (CR-GC-496).
     const repo = join(__dirname, '..');
-    const ssot = join(repo, 'docs', 'graph', 'graphcode.graph.json');
+    const ssot = MODELL_KOPIE;
     const datei = JSON.parse(readFileSync(ssot, 'utf8')) as { elements: Array<{ type: string; sync?: unknown }> };
     expect(
       datei.elements.some((e) => e.type === 'FLOW' && e.sync !== undefined),
@@ -566,7 +567,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
 describe('graph_metrics — die Antwort als Vertrag (CR-GC-821)', () => {
   it('besteht das Schema auf dem eigenen Modell und verliert beim Parsen keinen Block', async () => {
     const repo = join(__dirname, '..');
-    const ssot = join(repo, 'docs', 'graph', 'graphcode.graph.json');
+    const ssot = MODELL_KOPIE;
     const measured = await openMeasured({ graph: ssot, repoRoot: repo, systemId: 'graphcode' });
     try {
       const ontology = toOntologyGraph(measured.harness.getGraph());
@@ -582,7 +583,7 @@ describe('graph_metrics — die Antwort als Vertrag (CR-GC-821)', () => {
 
   it('lehnt eine Antwort ohne Pflichtblock ab', async () => {
     const repo = join(__dirname, '..');
-    const ssot = join(repo, 'docs', 'graph', 'graphcode.graph.json');
+    const ssot = MODELL_KOPIE;
     const measured = await openMeasured({ graph: ssot, repoRoot: repo, systemId: 'graphcode' });
     try {
       const res = await bindToolsToHarness(measured.harness).graph_metrics.handler({});

@@ -22,6 +22,7 @@ import { join } from 'node:path';
 import type { GraphCodeHarness } from '../src/kernel/harness.js';
 import { openMeasured, type Measured } from '../src/surface/measured.js';
 import { scoreReadiness, getFamilyRuleIds } from '../src/kernel/measure/readiness.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 
 const REPO_ROOT = join(__dirname, '..');
@@ -44,7 +45,7 @@ describe('TEST-dashboard-ontology-sync: readiness is family-measured, not BQ-mea
     // (CR-GC-218). Der Handaufbau davor fiel still auf DEFAULT_CONFIG statt auf
     // graphcode.config.jsonc — heute zahlengleich, invertierend sobald ein Budget wandert.
     measured = await openMeasured({
-      graph: join(REPO_ROOT, 'docs', 'graph', 'graphcode.graph.json'),
+      graph: MODELL_KOPIE,
       repoRoot: REPO_ROOT,
       systemId: 'graphcode',
       workspaceId: 'test-ws',

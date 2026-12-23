@@ -25,6 +25,7 @@ import { spawn } from 'node:child_process';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 import { HostBridge } from '../src/surface/host.js';
 import { buildJobSlice } from '../src/surface/read.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = join(REPO, '.claude', 'hooks', 'inject-graph-slice.sh');
@@ -157,7 +158,7 @@ describe('CR-GC-367: Job-Scheibe beim Task-Start', () => {
    */
   it('(d) deckt auf dem echten Modell die real geaenderten Knoten — 12/12 und 16/16', () => {
     const raw = JSON.parse(
-      readFileSync(join(REPO, 'docs', 'graph', 'graphcode.graph.json'), 'utf8'),
+      readFileSync(MODELL_KOPIE, 'utf8'),
     ) as { elements: { id: string; type: string }[]; traces: { source: string; target: string; type: string }[] };
     const graph = {
       nodes: raw.elements.map((e) => ({ ...e, uid: e.id, attributes: {} })),

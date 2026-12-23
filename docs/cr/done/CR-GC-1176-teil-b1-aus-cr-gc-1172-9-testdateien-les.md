@@ -39,10 +39,18 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wo liegt die eine Kopie des Selbstmodells für Tests, und wie wird sie geladen? | `tests/fixtures/graphcode-2026-12-23.graph.json`, geladen über `tests/helpers/modell-kopie.ts` (`MODELL_KOPIE` als Pfad für `openMeasured({graph})` und `readFileSync`, `ladeModellKopie()` als geparstes Objekt). Eine Kopie je Repo; wer mehr Stoff braucht, legt eine neue unter neuem Datum an, die alte bleibt. Sie wird nicht nachgezogen. CR-GC-1177 nutzt sie unverändert. | Gruppe B des Konzepts tests-ohne-unnoetige-abhaengigkeiten; Vorbild CR-SM-455. Zwei Kopien liefen auseinander (CR-SM-244). |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Stand der Kopie: der Snapshot `docs/graph/graphcode.graph.json` bei c7fd5876 (2358 Elemente, 5675 Kanten), per `cp` übernommen. Grund: der heutige Stand ist der, gegen den die 9 Tests grün liefen.
+- Nur der Modell-Pfad wurde getauscht. Die Wurzel des Repos (`repoRoot`, Code und `graphcode.config.jsonc`) bleibt der lebende Arbeitsordner: Die Tests prüfen Konformanz gegen echten Quelltext und die Config des Repos; das ist ihr Gegenstand, kein Modellwachstum.
+- `live-feed`: die Rundreise-Schleife nimmt die Kopie statt des lebenden Modells; das zweite Modell (`todo-local-v9`) war schon eine Fixture.
+- `repository-style.spike`: die SHA-256-Prüfung „Datei unverändert" läuft jetzt auf der Kopie und bleibt als Beleg bestehen, dass der Test nicht schreibt.
+- `hooks.inject-graph-slice` Fall (d) („echtes Modell", Ground Truth aus CR-GC-114/115): liest die Kopie. Die Ground Truth ist an einen Stand gebunden, die Kopie friert ihn ein; das ist die Absicht.
+- Ein Handlungsbedarf bleibt: `tests/repository-style.spike.test.ts` ist an keinen TEST-Knoten gebunden (nur ein Spike); nicht Teil dieses CR.
 
 ---
 

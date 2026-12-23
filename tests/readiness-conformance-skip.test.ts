@@ -20,6 +20,7 @@ import { getRuleDefsForProfile } from '@sigloch/contracts/se';
 import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { openMeasured, type Measured } from '../src/surface/measured.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import {
   evaluateAll,
@@ -121,7 +122,7 @@ describe('CR-GC-489: ausgewertet heisst nicht ausgelassen', () => {
     // dort IST die fehlende Wurzel der Gegenstand.
     measured = await openMeasured({
       repoRoot: join(__dirname, '..'),
-      graph: join(__dirname, '..', 'docs/graph/graphcode.graph.json'),
+      graph: MODELL_KOPIE,
       systemId: 'graphcode',
       workspaceId: 'w',
     });

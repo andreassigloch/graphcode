@@ -1399,7 +1399,8 @@
       "id": "CR-GC-1176",
       "type": "CR",
       "name": "Teil B1 aus CR-GC-1172: 9 Testdateien lesen eine eingefrorene Kopie statt des lebenden Modells",
-      "description": "docs/cr/open/CR-GC-1176-teil-b1-aus-cr-gc-1172-9-testdateien-les.md"
+      "description": "docs/cr/done/CR-GC-1176-teil-b1-aus-cr-gc-1172-9-testdateien-les.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1177",
@@ -17086,23 +17087,17 @@
         {
           "file": "tests/conformance.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         },
         {
           "file": "tests/mode-machines.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "integration"
         },
         {
           "file": "tests/conformance.wrapped-symbols.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "unit"
         }
       ]
     },
@@ -17277,9 +17272,7 @@
         {
           "file": "tests/readiness.ontology-sync.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         }
       ]
     },
@@ -17731,9 +17724,7 @@
         {
           "file": "tests/metrics.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "unit"
         }
       ]
     },
@@ -18169,9 +18160,7 @@
         {
           "file": "tests/hooks.inject-graph-slice.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         }
       ]
     },
@@ -18350,9 +18339,7 @@
         {
           "file": "tests/live-feed.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         }
       ]
     },
@@ -19258,9 +19245,7 @@
         {
           "file": "tests/readiness-conformance-skip.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         }
       ]
     },
@@ -19450,23 +19435,17 @@
         {
           "file": "tests/steering.measurement-path.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T21:43:59.111Z"
+          "level": "unit"
         },
         {
           "file": "tests/evaluation.reconciliation.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "integration"
         }
       ]
     },
@@ -26147,6 +26126,21 @@
     {
       "source": "CR-GC-1174",
       "target": "REQ-se-test-red-first",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1176",
+      "target": "REQ-graph-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1176",
+      "target": "REQ-live-feed-gleich-export",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1176",
+      "target": "REQ-single-measurement-path",
       "type": "relation"
     },
     {
@@ -52061,5 +52055,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2114
+  "graphVersion": 2117
 }

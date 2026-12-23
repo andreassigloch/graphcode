@@ -26,6 +26,7 @@ import { evaluateAll } from '../src/kernel/evaluation.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { groupViolations, type ViolationGroup } from '@sigloch/graphcode-client';
 import { nurBefunde, nurGruppen } from './helpers/antwort.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const REPO_ROOT = process.cwd();
 
@@ -51,7 +52,7 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
     // (CR-GC-218). Der Handaufbau davor fiel still auf DEFAULT_CONFIG statt auf
     // graphcode.config.jsonc — heute zahlengleich, invertierend sobald ein Budget wandert.
     measured = await openMeasured({
-      graph: join(REPO_ROOT, 'docs', 'graph', 'graphcode.graph.json'),
+      graph: MODELL_KOPIE,
       repoRoot: REPO_ROOT,
       systemId: 'graphcode',
       workspaceId: 'test-ws',

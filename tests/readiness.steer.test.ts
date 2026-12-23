@@ -28,6 +28,7 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { openMeasured, type Measured } from '../src/surface/measured.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const REPO_ROOT = join(__dirname, '..');
 
@@ -47,7 +48,7 @@ describe('TEST-readiness-steer: graph_readiness liefert den Steuerungsraum (CR-G
 
   beforeAll(async () => {
     measured = await openMeasured({
-      graph: join(REPO_ROOT, 'docs', 'graph', 'graphcode.graph.json'),
+      graph: MODELL_KOPIE,
       repoRoot: REPO_ROOT,
       systemId: 'graphcode',
       workspaceId: 'test-ws',

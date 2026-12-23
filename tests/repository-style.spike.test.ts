@@ -49,8 +49,9 @@ import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { alsFormatE } from './helpers/format-e.js';
 import { makeSteeringConfig, type FixtureGraph } from './fixtures/steering-graphs.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
-const REPO_GRAPH = fileURLToPath(new URL('../docs/graph/graphcode.graph.json', import.meta.url));
+const REPO_GRAPH = MODELL_KOPIE;
 /**
  * CR-GC-861: die Profildatei traegt keine Gewichte mehr. Das Kill-Kriterium dieser Messung (|Δ·w| < 0,05) lief
  * gegen die Gewichte, die von 2026-08-26 bis zum Rueckbau in .graphcode/target-profile.json standen — hier fest
