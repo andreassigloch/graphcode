@@ -1370,6 +1370,30 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1172",
+      "type": "CR",
+      "name": "48 Testdateien hängen an etwas, das sie nicht prüfen (Skill-Version, lebendes Modell, Katalogzahl, Rechnerlast, Git-Historie)",
+      "description": "docs/cr/open/CR-GC-1172-48-testdateien-ha-ngen-an-etwas-das-sie-.md"
+    },
+    {
+      "id": "CR-GC-1173",
+      "type": "CR",
+      "name": "Engstellen-Ratsche ausbauen — parallele Pfade beim Entstehen verhindern (ITEM-2026-525 aus dem ruhenden Optimizer herauslösen)",
+      "description": "docs/cr/open/CR-GC-1173-engstellen-ratsche-ausbauen-parallele-pf.md"
+    },
+    {
+      "id": "CR-GC-1174",
+      "type": "CR",
+      "name": "se-test ergänzen — ein Test bleibt grün, wenn sich etwas ändert, das er nicht prüft (nach dem Änderungsstopp)",
+      "description": "docs/cr/open/CR-GC-1174-se-test-erga-nzen-ein-test-bleibt-gru-n-.md"
+    },
+    {
+      "id": "CR-GC-1175",
+      "type": "CR",
+      "name": "Vertragspflicht an der Modulgrenze festschreiben, mit Ausnahmen, und T-V2 daran anpassen",
+      "description": "docs/cr/open/CR-GC-1175-vertragspflicht-an-der-modulgrenze-fests.md"
+    },
+    {
       "id": "CR-GC-118",
       "type": "CR",
       "name": "Cleanup stale-at-all Knoten",
@@ -52009,5 +52033,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2100
+  "graphVersion": 2104
 }
