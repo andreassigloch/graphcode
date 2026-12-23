@@ -7,9 +7,8 @@
  * a WARNING — the linter reports, it does not block the gate.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { lintUc, groundedTermsFrom, UC_MAX_WORDS } from '../src/projections/se-author-uc.js';
+import { ladeModellKopie } from './helpers/modell-kopie.js';
 
 interface Element {
   id: string;
@@ -18,9 +17,7 @@ interface Element {
   description?: string;
 }
 
-const GRAPH = JSON.parse(
-  readFileSync(join(__dirname, '..', 'docs/graph/graphcode.graph.json'), 'utf8'),
-) as { elements: Element[] };
+const GRAPH = ladeModellKopie<{ elements: Element[] }>();
 
 describe('TEST-uc-authoring-style (CR-GC-211): terse, low-jargon UC linter', () => {
   it('catches a too-long, jargon-dense UC (not vacuous)', () => {

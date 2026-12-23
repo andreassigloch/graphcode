@@ -32,7 +32,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -42,6 +42,7 @@ import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import { makeSteeringConfig, type FixtureGraph } from './fixtures/steering-graphs.js';
 import type { GraphSuggestResult } from '../src/loop/suggest.js';
+import { ladeModellKopie } from './helpers/modell-kopie.js';
 
 /**
  * Zwei FLOWs zwischen denselben Funktionen, jeder mit EIGENEM Vertrag — der
@@ -186,9 +187,7 @@ describe('CR-SM-309: ein echtes Duplikat ist über graph_suggest anwendbar', () 
 
 describe('CR-GC-444 / CR-SM-309: am Repo-Graphen schlägt der Operator nichts vor, was das Gate abweist', () => {
   it('jeder gelieferte Merge-Vorschlag ist applicable und trägt den vollständigen Verbund', async () => {
-    const repoGraph = JSON.parse(
-      readFileSync(join(__dirname, '..', 'docs/graph/graphcode.graph.json'), 'utf8'),
-    ) as FixtureGraph;
+    const repoGraph = ladeModellKopie<FixtureGraph>();
     const rig = await makeRig(repoGraph);
     try {
       const res = (await rig.tools.graph_suggest.handler({ target: { coherence: 1 }, k: 20, layer: 'arch' })) as GraphSuggestResult;

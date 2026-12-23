@@ -18,8 +18,9 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { setExportPending } from '../src/kernel/export-marker.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
-const SSOT = join(__dirname, '..', 'docs', 'graph', 'graphcode.graph.json');
+const SSOT = MODELL_KOPIE;
 const STAMP_REL = '.graphcode/snapshot.sha256';
 const NOTICE = 'snapshot is newer than the store';
 

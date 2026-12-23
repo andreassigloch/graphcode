@@ -17888,10 +17888,8 @@
       ]
     },
     "tests/schema-guard.test.ts": {
-      "hash": "94c71f8a44367a69",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "3ef35b9025cc8f09",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -17921,6 +17919,8 @@
         "src/loop/",
         "src/projections/",
         "src/surface/",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -18024,12 +18024,12 @@
       ]
     },
     "tests/se-author-uc.test.ts": {
-      "hash": "a51c0b045caada78",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "bbfb8372c86b85ab",
+      "liest": [],
       "laedt": [
         "src/projections/se-author-uc.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -18817,7 +18817,7 @@
       ]
     },
     "tests/skill-modulebene-felder.test.ts": {
-      "hash": "0c659eccbce77139",
+      "hash": "5396ef0e908ea2fc",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -18948,6 +18948,8 @@
         "src/surface/tool-context.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -19582,10 +19584,8 @@
       ]
     },
     "tests/smoke.create-harness.test.ts": {
-      "hash": "67dd757f7ee36e7a",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "245a29970d2bfe97",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -19646,6 +19646,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -19661,6 +19662,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -19684,6 +19686,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -19703,16 +19706,16 @@
         "src/surface/tool-context.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
         "tests/helpers/format-e.ts",
+        "tests/helpers/modell-kopie.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
     },
     "tests/snapshot-drift.test.ts": {
-      "hash": "ac1384ceca8c5729",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "3c08210d60fc1055",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -19770,6 +19773,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -19783,6 +19787,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -19794,6 +19799,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -19802,6 +19808,8 @@
         "src/surface/tool-context.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -20162,10 +20170,8 @@
       ]
     },
     "tests/steering.convergence-witness.spike.test.ts": {
-      "hash": "62ae47ba5663de4b",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "15371a73a2bd265c",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -20199,14 +20205,18 @@
         "src/loop/",
         "src/loop/se-plan.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "src/surface/",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
         "tests/setup/git-env.setup.ts",
@@ -20688,10 +20698,8 @@
       ]
     },
     "tests/store-recovery.test.ts": {
-      "hash": "b5991708dd9f4827",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "22fc59c445e072a8",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -20721,6 +20729,8 @@
         "src/loop/",
         "src/projections/",
         "src/surface/",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -20972,10 +20982,8 @@
       ]
     },
     "tests/suggest.merge.test.ts": {
-      "hash": "0196d9d681bdc081",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "35d70bf69c6cd3ff",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -21033,6 +21041,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -21046,6 +21055,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -21057,6 +21067,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -21065,7 +21076,9 @@
         "src/surface/tool-context.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
         "tests/fixtures/steering-graphs.ts",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -21171,10 +21184,8 @@
       ]
     },
     "tests/suggest.rehang.test.ts": {
-      "hash": "8858967687551989",
-      "liest": [
-        "docs/graph/graphcode.graph.json"
-      ],
+      "hash": "aa2f09bdbbf09ded",
+      "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -21232,6 +21243,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -21245,6 +21257,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -21256,6 +21269,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -21265,7 +21279,9 @@
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
         "tests/fixtures/divergence-graph.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
         "tests/fixtures/steering-graphs.ts",
+        "tests/helpers/modell-kopie.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"

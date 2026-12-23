@@ -29,9 +29,10 @@ import { SE_DESCRIPTOR, type Graph } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { witnessSample, classifySequence, type WitnessSample } from './helpers/witness.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const REPO_ROOT = join(__dirname, '..');
-const GRAPH_JSON = join(REPO_ROOT, 'docs/graph/graphcode.graph.json');
+const GRAPH_JSON = MODELL_KOPIE;
 
 function makeConfig(repoRoot: string): HarnessConfig {
   return {

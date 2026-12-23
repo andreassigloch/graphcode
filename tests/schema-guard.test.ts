@@ -24,8 +24,9 @@ import {
 } from '../src/kernel/schema-guard.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema } from '../src/kernel/store-rebuild-notice.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
-const SSOT = join(__dirname, '..', 'docs', 'graph', 'graphcode.graph.json');
+const SSOT = MODELL_KOPIE;
 
 function makeConfig(repoRoot: string, systemId = 'graphcode'): HarnessConfig {
   return {

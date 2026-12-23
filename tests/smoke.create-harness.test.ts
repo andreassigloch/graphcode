@@ -15,8 +15,9 @@ import { createHarness } from '../src/index.js';
 import { scoreReadiness, bindToolsToHarness } from '../src/index.js';
 import { alsFormatE } from './helpers/format-e.js';
 import type { LiveUpdateEvent } from '../src/surface/emit.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
-const REAL_GRAPH = join(__dirname, '..', 'docs/graph/graphcode.graph.json');
+const REAL_GRAPH = MODELL_KOPIE;
 
 describe('smoke: createHarness production path', () => {
   let repoRoot: string;

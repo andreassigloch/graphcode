@@ -18,8 +18,9 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { readStoredFingerprint, schemaFingerprint } from '../src/kernel/schema-guard.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
-const SSOT = join(__dirname, '..', 'docs', 'graph', 'graphcode.graph.json');
+const SSOT = MODELL_KOPIE;
 const SNAPSHOT_REL = 'docs/graph/graphcode.graph.json';
 
 function makeConfig(repoRoot: string): HarnessConfig {

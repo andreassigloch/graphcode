@@ -30,7 +30,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -41,6 +41,7 @@ import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import { makeSteeringConfig, type FixtureGraph } from './fixtures/steering-graphs.js';
 import { DIVERGENCE_FIXTURE } from './fixtures/divergence-graph.js';
 import type { GraphSuggestResult } from '../src/loop/suggest.js';
+import { ladeModellKopie } from './helpers/modell-kopie.js';
 
 interface Rig {
   tmp: string;
@@ -131,9 +132,7 @@ describe('CR-GC-435: Umhängen geht atomar durchs Gate', () => {
 
 describe('CR-GC-435: am Repo-Graphen urteilt der dryRun über den Verbund', () => {
   it("graph_suggest auf layer:'arch': kein Merge scheitert am Gate, jeder anwendbare retire-Edit ist ein Verbund", async () => {
-    const repoGraph = JSON.parse(
-      readFileSync(join(__dirname, '..', 'docs/graph/graphcode.graph.json'), 'utf8'),
-    ) as FixtureGraph;
+    const repoGraph = ladeModellKopie<FixtureGraph>();
     const rig = await makeRig(repoGraph);
     try {
       const res = (await rig.tools.graph_suggest.handler({ target: { coherence: 1 }, k: 20, layer: 'arch' })) as GraphSuggestResult;

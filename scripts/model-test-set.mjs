@@ -96,9 +96,6 @@ export const AUSNAHMEN = {
   'tests/perf.advisory-roundtrip.spike.test.ts':
     'Perf-Spike. Liest die SSOT nur noch für einen Datenpunkt, der seit CR-GC-400 NICHT mehr assertiert; die ' +
     'Assertion hängt an einem modellunabhängigen Eingang fester Größe. Kostet allein 45 s, mehr als die übrige Spur.',
-  'tests/steering.convergence-witness.spike.test.ts':
-    'Konvergenz-Zeugen-Spike (CR-GC-407). Liest die SSOT nur als realistisch grosses Fixture (degradierte Kopie in ' +
-    'einem Temp-Store); assertiert werden Zeugen-/Archiv-Eigenschaften der Sequenzen, keine uid-Pins.',
 };
 
 /** Die Menge, die `verify:model` fährt: gemessene Leser ohne Ausnahmen. */

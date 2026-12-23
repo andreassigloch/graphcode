@@ -16,6 +16,7 @@ import { ALL_RULE_DEFS, ChainMetrics, ModuleMetrics } from '@sigloch/contracts/s
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { openMeasured } from '../src/surface/measured.js';
 import { shippedSkillFiles } from '../src/surface/scaffold-templates.js';
+import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 
 const commands = join(__dirname, '..', '.claude', 'commands');
 const skill = readFileSync(join(commands, 'se-modulebene.md'), 'utf8');
@@ -30,7 +31,7 @@ const unbekannteWerkzeuge = (text: string) => werkzeugeIm(text).filter((w) => !w
 
 beforeAll(async () => {
   const repo = join(__dirname, '..');
-  const measured = await openMeasured({ graph: join(repo, 'docs', 'graph', 'graphcode.graph.json'), repoRoot: repo, systemId: 'graphcode' });
+  const measured = await openMeasured({ graph: MODELL_KOPIE, repoRoot: repo, systemId: 'graphcode' });
   try {
     werkzeuge = Object.keys(bindToolsToHarness(measured.harness));
   } finally {
