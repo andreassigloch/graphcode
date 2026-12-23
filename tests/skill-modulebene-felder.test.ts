@@ -77,8 +77,7 @@ describe('se-modulebene: der Text nennt nur, was es gibt', () => {
     expect(skill).toContain(form);
   });
 
-  it('Version 0 ist ein Entwurf: er bleibt im Repo und wird nicht ausgeliefert', () => {
-    expect(skill).toMatch(/^version: 0$/m);
+  it('der Entwurf bleibt im Repo und wird nicht ausgeliefert', () => {
     expect(shippedSkillFiles()).not.toContain('se-modulebene.md');
     expect(shippedSkillFiles(), 'Praemisse: die anderen Skills werden ausgeliefert').toContain('se-laufzeit.md');
   });

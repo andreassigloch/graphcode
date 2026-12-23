@@ -43,9 +43,16 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 | Frage | Festlegung | Begründung |
 |---|---|---|
 
+keine
+
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Schnitt an der Dateigrenze (10 Dateien): Dieser CR baut Gruppe A (10 Dateien). Gruppe B geht an CR-GC-1176 (9 Dateien und die gemeinsame Kopie) und CR-GC-1177 (9 Dateien), Gruppen C, D, E an CR-GC-1178 (8 Dateien). Grund: Umfang laut CR über der Dateigrenze; die Reihenfolge des CR (A, C, B, D/E) bleibt.
+- Gruppe A, Regel je Fundstelle: Eine Prüfung, die nur die Zahl prüfte, heißt jetzt "der Kopf trägt eine Version" (`^version: \d+$`) und fängt weiter einen fehlenden Kopf. Steht die Zahl neben Inhaltsprüfungen im selben Fall (irr-fremde-quellen, author-uc, author-actor in top-level-ausloeser), entfällt nur die Zahlzeile; die Inhaltszeilen bleiben. skill-cdr: der Test mit `version: 4` entfällt, der Kopftest `version: \d+` desselben Skills besteht schon.
+- Untergrenzen (`toBeGreaterThanOrEqual`) bleiben: eine erhöhte Version macht sie nicht rot.
+- skill-modulebene-felder: `version: 0` (Entwurf) entfällt; der Fall prüft weiter, dass `se-modulebene.md` nicht ausgeliefert wird, die Prämisse mit `se-laufzeit.md` bleibt.
 
 ---
 

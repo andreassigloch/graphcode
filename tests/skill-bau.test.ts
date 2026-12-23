@@ -32,7 +32,7 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
   it('die Datei se-bau.md existiert, Name und Version stehen im Kopf', () => {
     expect(existsSync(DATEI)).toBe(true);
     expect(text).toMatch(/^name: se-bau$/m);
-    expect(text).toMatch(/^version: 23$/m);
+    expect(text).toMatch(/^version: \d+$/m);
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
@@ -239,8 +239,8 @@ describe('CR-GC-1080: sechs Anweisungen gegen Ueberbauen', () => {
     while (ende < zeilen.length && !/^\d+\. |^#/.test(zeilen[ende])) ende++;
     return zeilen.slice(start, ende).join('\n');
   };
-  it('Versionen: se-umbau 7', () => {
-    expect(umbau).toMatch(/^version: 7$/m);
+  it('se-umbau trägt eine Version im Kopf', () => {
+    expect(umbau).toMatch(/^version: \d+$/m);
   });
   it('1 Leiter vor dem Schreiben, keine neue Abhaengigkeit fuer ein paar Zeilen', () => {
     const p = punkt(4);

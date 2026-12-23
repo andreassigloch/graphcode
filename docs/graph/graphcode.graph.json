@@ -1373,7 +1373,8 @@
       "id": "CR-GC-1172",
       "type": "CR",
       "name": "48 Testdateien hängen an etwas, das sie nicht prüfen (Skill-Version, lebendes Modell, Katalogzahl, Rechnerlast, Git-Historie)",
-      "description": "docs/cr/open/CR-GC-1172-48-testdateien-ha-ngen-an-etwas-das-sie-.md"
+      "description": "docs/cr/done/CR-GC-1172-48-testdateien-ha-ngen-an-etwas-das-sie-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1173",
@@ -17142,7 +17143,9 @@
         {
           "file": "tests/commit-pruefung.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -17155,7 +17158,9 @@
         {
           "file": "tests/commit-pruefung-vertrag.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -17490,7 +17495,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -18557,7 +18562,9 @@
         {
           "file": "tests/model-test-set.loeschung.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -18585,9 +18592,7 @@
         {
           "file": "tests/skill-modulebene-felder.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "level": "conformance"
         }
       ]
     },
@@ -18861,7 +18866,9 @@
         {
           "file": "tests/hooks.pre-commit-spurwahl.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -19352,7 +19359,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -19365,7 +19372,9 @@
         {
           "file": "tests/test-selection.audit.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -19532,9 +19541,7 @@
         {
           "file": "tests/skill-automaten.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "unit"
         }
       ]
     },
@@ -19594,9 +19601,7 @@
         {
           "file": "tests/skill-cdr.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -19655,16 +19660,12 @@
         {
           "file": "tests/skill-faq-angleich.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "conformance"
         },
         {
           "file": "tests/skill-wortlaut-angleich.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-18T16:43:13.753Z"
+          "level": "unit"
         }
       ]
     },
@@ -19705,16 +19706,12 @@
         {
           "file": "tests/skill-import-code.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-13T21:43:59.111Z"
+          "level": "conformance"
         },
         {
           "file": "tests/skill-import-code-recovery.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T21:43:59.111Z"
+          "level": "unit"
         }
       ]
     },
@@ -19891,9 +19888,7 @@
         {
           "file": "tests/skill-top-level-ausloeser.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:51:22.968Z"
+          "level": "conformance"
         }
       ]
     },
@@ -20196,7 +20191,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -20225,7 +20220,9 @@
         {
           "file": "tests/test-schlupf.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -20329,7 +20326,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-22T06:32:38.691Z"
+          "ranAt": "2026-12-23T15:15:02.396Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
@@ -20506,7 +20503,9 @@
         {
           "file": "tests/verify-code-plan.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -20519,7 +20518,9 @@
         {
           "file": "tests/verify-model.completeness.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-23T15:15:02.396Z"
         }
       ]
     },
@@ -26136,6 +26137,11 @@
     {
       "source": "CR-GC-1171",
       "target": "REQ-messung-folgt-loeschung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1172",
+      "target": "REQ-se-test-red-first",
       "type": "relation"
     },
     {
@@ -52055,5 +52061,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2110
+  "graphVersion": 2114
 }

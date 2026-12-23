@@ -33,7 +33,7 @@ describe('TEST-skill-import-code-recovery (CR-GC-941)', () => {
     expect(recovery).toMatch(/graph_export/);
   });
 
-  it('die Skill-Version steht auf 7', () => {
-    expect(skill).toMatch(/^version: 7$/m);
+  it('der Kopf des Skills trägt eine Version', () => {
+    expect(skill).toMatch(/^version: \d+$/m);
   });
 });
