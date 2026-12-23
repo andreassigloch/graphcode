@@ -18624,7 +18624,7 @@
       ]
     },
     "tests/skill-red-first.test.ts": {
-      "hash": "128591aba6ab1e88",
+      "hash": "f6462962d800716a",
       "liest": [],
       "laedt": [
         ".claude/commands/se-test-ui.md",

@@ -1385,13 +1385,32 @@
       "id": "CR-GC-1174",
       "type": "CR",
       "name": "se-test ergänzen — ein Test bleibt grün, wenn sich etwas ändert, das er nicht prüft (nach dem Änderungsstopp)",
-      "description": "docs/cr/open/CR-GC-1174-se-test-erga-nzen-ein-test-bleibt-gru-n-.md"
+      "description": "docs/cr/done/CR-GC-1174-se-test-erga-nzen-ein-test-bleibt-gru-n-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1175",
       "type": "CR",
       "name": "Vertragspflicht an der Modulgrenze festschreiben, mit Ausnahmen, und T-V2 daran anpassen",
       "description": "docs/cr/open/CR-GC-1175-vertragspflicht-an-der-modulgrenze-fests.md"
+    },
+    {
+      "id": "CR-GC-1176",
+      "type": "CR",
+      "name": "Teil B1 aus CR-GC-1172: 9 Testdateien lesen eine eingefrorene Kopie statt des lebenden Modells",
+      "description": "docs/cr/open/CR-GC-1176-teil-b1-aus-cr-gc-1172-9-testdateien-les.md"
+    },
+    {
+      "id": "CR-GC-1177",
+      "type": "CR",
+      "name": "Teil B2 aus CR-GC-1172: 9 weitere Testdateien lesen die eingefrorene Kopie statt des lebenden Modells",
+      "description": "docs/cr/open/CR-GC-1177-teil-b2-aus-cr-gc-1172-9-weitere-testdat.md"
+    },
+    {
+      "id": "CR-GC-1178",
+      "type": "CR",
+      "name": "Teil C, D, E aus CR-GC-1172: Katalogzahlen aus der Quelle, Rechnerlast, Git-Historie",
+      "description": "docs/cr/open/CR-GC-1178-teil-c-d-e-aus-cr-gc-1172-katalogzahlen-.md"
     },
     {
       "id": "CR-GC-118",
@@ -19789,9 +19808,7 @@
         {
           "file": "tests/skill-red-first.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-13T19:33:10.532Z"
+          "level": "unit"
         }
       ]
     },
@@ -26119,6 +26136,11 @@
     {
       "source": "CR-GC-1171",
       "target": "REQ-messung-folgt-loeschung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1174",
+      "target": "REQ-se-test-red-first",
       "type": "relation"
     },
     {
@@ -52033,5 +52055,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2104
+  "graphVersion": 2110
 }

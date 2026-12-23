@@ -28,6 +28,12 @@ describe('TEST-skill-red-first: se-test und se-test-ui lehren Red-First', () => 
     expect(t, 'ein Test, der gegen kaputten Code gruen ist, zaehlt nicht').toMatch(/must\s+fail\s+on\s+the\s+(?:current\s+)?\(?broken\)?\s+code/i);
   });
 
+  it('se-test: Bystander-red (CR-GC-1174) — was einen Test nicht rot machen darf', () => {
+    const t = text('se-test.md');
+    expect(t, 'Regelpunkt').toMatch(/Name what must not turn it red/);
+    expect(t, 'Muster').toMatch(/Bystander-red/);
+  });
+
   it('Positivkontrolle — ein Skill ohne die Regel faellt durch', () => {
     const ohne = 'Write a test and make it pass.';
     expect(ohne).not.toMatch(/observe\s+it\s+red\s+for\s+(?:exactly\s+)?that\s+reason/i);

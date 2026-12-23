@@ -36,10 +36,15 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Darf ein Test an etwas hängen, das er nicht prüft? | Nein. Ein Test hängt nur an dem, was er prüft; Testmaterial ist eingefroren. Lebendes Modell, Nachbar-Repo, Version, Uhr und Rechnerlast liest er nur, wenn sie sein Gegenstand sind. Ausnahme: ein Test, der rot bleiben soll, bis jemand eine neue Route, ein neues Werkzeug oder einen geänderten Vertrag einordnet. | 48 Testdateien in graphcode und sigloch-modules, 196 in immo-infra hingen an Fremdem (bok/docs/konzept/tests-ohne-unnoetige-abhaengigkeiten.md); Auftraggeber 23.12.2026 (se-test Version 4). |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Quelle des Skills ist `.claude/commands/se-test.md` selbst (steht in `package.json` unter `files`, kein Build-Schritt, keine erzeugte Kopie). Der Skill ist englisch, daher bleibt "Bystander-red" englisch.
+- "Name what must not turn it red" steht als Punkt 7 in "The rule". Version 3 auf 4.
+- `tests/skill-red-first.test.ts` prüft beide Texte (keine Versionsprüfung). Danach `npm run verify:model:messen`, sonst meldet die Vollständigkeitsprüfung die geänderte Testdatei rot.
 
 ---
 
