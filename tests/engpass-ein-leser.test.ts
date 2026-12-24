@@ -33,7 +33,7 @@ const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: '
  * Aufrufer, die sie haben duerfen. Eine Ratsche — die Liste darf schrumpfen, nicht wachsen.
  * Ein neuer Aufrufer ist keine Kleinigkeit, sondern eine zweite Auslegung.
  */
-const ENGPAESSE = [
+const ENGPAESSE: Array<{ name: string; muster: RegExp; erlaubt: string[]; warum: string; nurSrc?: boolean }> = [
   {
     name: 'Format-E lesen',
     muster: /FORMAT_E_CODEC\.parse\s*\(|\.inner\.parse\s*\(|new FormatECodec\([^)]*\)\.parse\s*\(|FormatEInputSchema\.(safeParse|parse)\s*\(|\bleseFormatE\s*\(/,
@@ -53,6 +53,93 @@ const ENGPAESSE = [
       'Die eine SE-Instanz gehoert der Familie (`SE_FORMAT_E_CODEC`, graph-api-core, CR-SM-359). ' +
       'graphcode baut keinen Codec — eine eigene Instanz waere eine zweite Stelle, an der jemand ' +
       'einen anderen Deskriptor unterschiebt (CR-GC-631).',
+  },
+  // CR-GC-1173: Sichtung der Kandidaten (Werte mit mindestens zwei Importeuren), Urteil je Kandidat im CR.
+  // `nurSrc`: Tests duerfen den Speicher zum Aufbau ihrer Lage selbst anfassen; gezaehlt wird src/.
+  {
+    name: 'Store oeffnen',
+    muster: /new (KuzuAdapter|GraphCodeHarness)\s*\(/,
+    erlaubt: ['src/surface/create-harness.ts'],
+    nurSrc: true,
+    warum:
+      'Den einen Kuzu-Store des Repos oeffnet `createHarness` — mit Schloss, Config und Hooks. Wer daneben ' +
+      'einen Adapter oder Harness baut, oeffnet denselben Speicher ein zweites Mal, an Schloss und Gate vorbei ' +
+      '(REQ-single-kuzu-owner).',
+  },
+  {
+    name: 'Lock-Owner lesen',
+    muster: /LockOwner\.(safeParse|parse)\s*\(/,
+    erlaubt: ['src/kernel/store-lock.ts'],
+    nurSrc: true,
+    warum:
+      '`owner.lock` wird an GENAU EINER Stelle gelesen — `readLockOwner`. status.ts hatte eine eigene ' +
+      '`typeof`-Pruefung; sie ist geloescht (CR-GC-420): ein Vertrag mit zwei Auslegungen ist ein Parallelpfad.',
+  },
+  {
+    name: 'Lock-Datei-Pfad',
+    muster: /join\([^)]*['"]owner\.lock['"]/,
+    erlaubt: ['src/kernel/harness.ts', 'src/surface/status.ts', 'src/surface/upgrade.ts'],
+    nurSrc: true,
+    warum:
+      'Der Pfad der Lock-Datei steht heute an drei Stellen (harness.ts baut ihn, status.ts und upgrade.ts ' +
+      'bauen ihn nach). Das ist ein bestehender zweiter Weg (Item-Vorschlag im CR-GC-1173); die Liste darf nur ' +
+      'schrumpfen.',
+  },
+  {
+    name: 'Config lesen',
+    muster: /stripJsonComments\s*\(/,
+    erlaubt: ['src/kernel/config.ts', 'src/surface/config-nachziehen.ts', 'src/surface/wissensdatei.ts'],
+    nurSrc: true,
+    warum:
+      '`graphcode.config.jsonc` liest `loadGraphcodeConfig` (config.ts). config-nachziehen.ts schreibt die Datei ' +
+      'und prueft das Ergebnis; wissensdatei.ts liest `knowledgeFile` selbst — ein bestehender zweiter Weg ' +
+      '(Item-Vorschlag im CR-GC-1173). Ein weiterer Leser legt die Config ein weiteres Mal aus.',
+  },
+  {
+    name: 'Vitest-Bericht lesen',
+    muster: /\btestResults\b/,
+    erlaubt: ['src/projections/verification-report.ts', 'src/projections/test-schlupf.ts'],
+    nurSrc: true,
+    warum:
+      'Der JSON-Bericht von vitest wird in `parseVitestJson` (verification-report.ts) gelesen, mit der Regel ' +
+      '"unbekannter Status nie nach gruen". test-schlupf.ts liest ihn mit zwei eigenen Schemas ein zweites Mal — ' +
+      'ein bestehender zweiter Weg (Item-Vorschlag im CR-GC-1173). Ein dritter Leser ist eine dritte Auslegung.',
+  },
+  {
+    name: 'Drift-Marke EXPORT_PENDING',
+    muster: /join\([^)]*EXPORT_PENDING_REL/,
+    erlaubt: ['src/kernel/export-marker.ts'],
+    nurSrc: true,
+    warum:
+      'Die Marke `.graphcode/EXPORT_PENDING` setzt, liest und loescht nur export-marker.ts; der pre-commit-Hook ' +
+      'verlaesst sich auf ihre Form. Wer die Datei selbst oeffnet, legt sie ein zweites Mal aus.',
+  },
+  {
+    name: 'Snapshot-Stempel',
+    muster: /join\([^)]*SNAPSHOT_STAMP_REL/,
+    erlaubt: ['src/kernel/snapshot-stamp.ts'],
+    nurSrc: true,
+    warum:
+      'Den Stempel `.graphcode/snapshot.sha256` schreibt und liest nur snapshot-stamp.ts. Ein zweiter Zugriff ' +
+      'stempelt oder prueft nach einer eigenen Regel, wann Store und Datei gleich sind.',
+  },
+  {
+    name: 'Trajektorie-Datei',
+    muster: /join\([^)]*TRAJECTORY_FILE/,
+    erlaubt: ['src/projections/trajectory.ts', 'src/surface/scaffold.ts'],
+    nurSrc: true,
+    warum:
+      '`trajectory.jsonl` schreibt und liest trajectory.ts; scaffold.ts raeumt nur den Altbestand (Legacy-Ordner) ' +
+      'weg. Ein weiterer Zugriff laege neben dem Lernstrom.',
+  },
+  {
+    name: 'Zielprofil-Datei',
+    muster: /TARGET_PROFILE_REL|target-profile\.json/,
+    erlaubt: ['src/loop/target-profile.ts'],
+    nurSrc: true,
+    warum:
+      '`.graphcode/target-profile.json` liest und schreibt nur target-profile.ts (`loadTargetProfile`, ' +
+      '`persistIntentAnchors`). Wer sie selbst parst, legt das Zielprofil ein zweites Mal aus.',
   },
 ];
 
@@ -92,7 +179,8 @@ describe('TEST-engpass: ein benannter Engpass hat einen Aufrufer (CR-GC-634)', (
 
   for (const engpass of ENGPAESSE) {
     it(`${engpass.name}: nur ${engpass.erlaubt.join(', ')}`, () => {
-      const rufer = dateien.filter((f) => engpass.muster.test(ohneKommentare(readFileSync(join(REPO, f), 'utf8'))));
+      const bereich = engpass.nurSrc ? dateien.filter((f) => f.startsWith('src/')) : dateien;
+      const rufer = bereich.filter((f) => engpass.muster.test(ohneKommentare(readFileSync(join(REPO, f), 'utf8'))));
 
       // Die erlaubte Stelle MUSS rufen — sonst prueft der Test ein totes Muster.
       for (const erlaubt of engpass.erlaubt) {
