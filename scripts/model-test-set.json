@@ -6648,7 +6648,7 @@
       ]
     },
     "tests/grenzmenge.test.ts": {
-      "hash": "fbae6b31fd425a27",
+      "hash": "a529d33d74ef6e64",
       "liest": [],
       "laedt": [
         "scripts/grenzmenge-deklaration.mjs",
@@ -10792,7 +10792,7 @@
       ]
     },
     "tests/mcp.merge.test.ts": {
-      "hash": "56465834dadc39c7",
+      "hash": "377a8634861807d1",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -27890,6 +27890,32 @@
         "src/kernel/export-pending-contract.ts",
         "src/kernel/workspace.ts",
         "src/projections/trajectory.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-offener-punkt.vertrag.test.ts": {
+      "hash": "ba733b74eb9839ba",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/readiness.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

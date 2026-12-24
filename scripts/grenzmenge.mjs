@@ -182,7 +182,8 @@ const loese = (datei, name, tiefe = 0) => {
  * z.infer/z.input/z.output abgeleiteter Typ anderen Namens faltet auf sein Schema derselben Datei.
  */
 const kanonisch = (datei, name, decl) =>
-  decl?.art === 'abgeleitet' && info(datei)?.decls.has(decl.von) ? falteSchema(decl.von) : falteSchema(name);
+  decl?.art === 'funktion' || decl?.art === 'klasse' ? name // CR-GC-1175: Verhalten hat kein Zod-Gesicht — `strengesSchema()` bleibt `strengesSchema`
+    : decl?.art === 'abgeleitet' && info(datei)?.decls.has(decl.von) ? falteSchema(decl.von) : falteSchema(name);
 
 // ---------------------------------------------------------------------------
 // Importe: wer holt welches Symbol aus welcher Datei?

@@ -7,7 +7,7 @@
  * the target via graph_merge — replay through the existing Apply-Gate.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -16,7 +16,7 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import { exportGraphJson } from '../src/projections/exporter.js';
-import { MergeReportSchema, type MergeReport } from '../src/kernel/merge.js';
+import { MergeReportSchema, readBranchLog, type MergeReport } from '../src/kernel/merge.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { alsFormatE } from './helpers/format-e.js';
 
@@ -196,5 +196,35 @@ describe('TEST-merge (CR-GC-234): graph_merge replays a branch log through the g
     expect(again.conflicted).toHaveLength(0);
     expect(again.skipped).toHaveLength(1);
     expect(again.skipped[0].reason).toBe('already-contained');
+  });
+});
+
+describe('TEST-merge-log-vertrag (CR-GC-1175): readBranchLog parst die Zeilen des fremden Logs gegen AuditEntrySchema', () => {
+  const eintrag = (extra: Record<string, unknown> = {}) => ({
+    id: 'a1', timestamp: '2026-12-23T10:00:00.000Z', consumerId: 'agent-b', consumerType: 'agent',
+    operation: 'mutate', result: 'applied', graphVersion: 3,
+    commands: [{ op: 'add-node', node: { uid: 'REQ-x', type: 'REQ', name: 'x', description: '', attributes: {} } }],
+    ...extra,
+  });
+  const logMit = (zeilen: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), 'graphcode-branchlog-'));
+    const pfad = join(dir, 'audit.jsonl');
+    writeFileSync(pfad, zeilen.join('\n') + '\n');
+    return { dir, pfad };
+  };
+
+  it('nimmt einen gueltigen Eintrag an, ueberspringt Checkpoint und abgerissenen Schwanz', () => {
+    const { dir, pfad } = logMit([JSON.stringify({ checkpoint: true }), JSON.stringify(eintrag()), '{"id":"abgerissen']);
+    try {
+      const r = readBranchLog(pfad, 0);
+      expect(r.map((e) => e.id)).toEqual(['a1']);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('lehnt einen Eintrag ab, der den Vertrag verletzt (graphVersion kein Zahlenwert), mit Zeile und Grund', () => {
+    const { dir, pfad } = logMit([JSON.stringify(eintrag()), JSON.stringify(eintrag({ id: 'a2', graphVersion: 'vier' }))]);
+    try {
+      expect(() => readBranchLog(pfad, 0)).toThrow(/Zeile 2.*graphVersion/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });

@@ -95,6 +95,21 @@ describe('Punkt 3: z.infer/z.input/z.output ist dasselbe Grenzsymbol wie sein Sc
   });
 });
 
+describe('CR-GC-1175: eine Funktion oder Klasse namens ...Schema wird nicht auf ihren Stamm gefaltet', () => {
+  const dateien = {
+    'src/a/f.ts': 'export function strengesSchema(x: number): number { return x; }\nexport class RegisterSchema {}\n',
+    'src/b/n.ts': "import { strengesSchema, RegisterSchema } from '../a/f.js';\nexport const t = [strengesSchema, RegisterSchema];\n",
+  };
+  it('die Meldung nennt das Symbol mit seinem Namen', () => {
+    const gm = messeGrenzmenge(repo(dateien));
+    expect(zeile(gm, 'FUNC').fehlt.sort()).toEqual(['src/a/f.ts#RegisterSchema', 'src/a/f.ts#strengesSchema']);
+  });
+  it('eine FUNC mit realRef auf den vollen Namen deckt es', () => {
+    const gm = messeGrenzmenge(repo(dateien, [{ id: 'FUNC-s', type: 'FUNC', file: 'src/a/f.ts', symbol: 'strengesSchema' }]));
+    expect(zeile(gm, 'FUNC').fehlt).toEqual(['src/a/f.ts#RegisterSchema']);
+  });
+});
+
 describe('Punkt 4: eine Sicht auf einen gebundenen Vertrag ist gedeckt', () => {
   const dateien = {
     'src/a/port.ts': 'export interface Port { a: string }\n',

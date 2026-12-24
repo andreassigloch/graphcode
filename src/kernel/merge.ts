@@ -26,7 +26,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import type { Graph } from '@sigloch/graph-api-core';
+import { AuditEntrySchema, type Graph } from '@sigloch/graph-api-core';
 import {
   MutateCommandSchema,
   RuleViolationSchema,
@@ -77,20 +77,29 @@ export type MergeReport = z.infer<typeof MergeReportSchema>;
 export function readBranchLog(logPath: string, sinceVersion: number): AuditEntry[] {
   const raw = readFileSync(logPath, 'utf8');
   const entries: AuditEntry[] = [];
+  let zeile = 0;
   for (const line of raw.split('\n')) {
+    zeile++;
     if (!line.trim()) continue;
-    let parsed: AuditEntry & { checkpoint?: boolean };
+    let parsed: Record<string, unknown>;
     try {
-      parsed = JSON.parse(line) as AuditEntry & { checkpoint?: boolean };
+      parsed = JSON.parse(line) as Record<string, unknown>;
     } catch {
       continue; // torn tail — tolerated, never fatal
     }
     if (parsed.checkpoint === true) continue;
     if (parsed.operation !== 'mutate') continue; // validate = dryRun-Preview (CR-GC-276), nie replayen
     if (parsed.result !== 'applied') continue; // rejected batches never happened
-    if (!parsed.commands || parsed.commands.length === 0) continue;
-    if ((parsed.graphVersion ?? 0) <= sinceVersion) continue; // pre-fork = shared history
-    entries.push(parsed);
+    // CR-GC-1175: das fremde Log ist eine Prozessgrenze; was replayt wird, hat den Vertrag des Logs (AuditEntrySchema) erfuellt.
+    const eintrag = AuditEntrySchema.safeParse(parsed);
+    if (!eintrag.success) {
+      const i = eintrag.error.issues[0]!;
+      throw new Error(`readBranchLog: Zeile ${zeile} von ${logPath} verletzt AuditEntrySchema (${i.path.join('.') || '(Wurzel)'}: ${i.message})`);
+    }
+    const e = eintrag.data;
+    if (!e.commands || e.commands.length === 0) continue;
+    if ((e.graphVersion ?? 0) <= sinceVersion) continue; // pre-fork = shared history
+    entries.push(e);
   }
   return entries;
 }
