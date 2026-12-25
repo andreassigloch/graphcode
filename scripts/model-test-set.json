@@ -3310,7 +3310,7 @@
       ]
     },
     "tests/contracts.kernel.test.ts": {
-      "hash": "7287b6e43ce6dd32",
+      "hash": "1269dc53579952d5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7007,6 +7007,44 @@
         "src/projections/help.ts",
         "src/projections/panels.ts",
         "src/projections/tool-help.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/hooks.applied-delta.test.ts": {
+      "hash": "674962dd8f57589c",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/config.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/emit.ts",
+        "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -26369,6 +26407,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-applied-delta.vertrag.test.ts": {
+      "hash": "30bc64f08ec244e2",
+      "liest": [],
+      "laedt": [
+        "src/kernel/hooks.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts": {
       "hash": "3be1ca810e8e3871",
       "liest": [],
@@ -26437,6 +26484,15 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/tool-help.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-auto-export-handle.vertrag.test.ts": {
+      "hash": "7e65c2232b351421",
+      "liest": [],
+      "laedt": [
+        "src/projections/auto-export.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -26984,18 +27040,9 @@
       ]
     },
     "tests/vertrag/SCHEMA-graph-delta.vertrag.test.ts": {
-      "hash": "4cf66a9586dec0cc",
+      "hash": "12a6e8545ce1952f",
       "liest": [],
       "laedt": [
-        "src/kernel/element-node.ts",
-        "src/kernel/export-marker.ts",
-        "src/kernel/export-pending-contract.ts",
-        "src/kernel/graph-store.ts",
-        "src/kernel/harness-import.ts",
-        "src/kernel/schema-fingerprint-contract.ts",
-        "src/kernel/schema-guard.ts",
-        "src/kernel/snapshot-stamp.ts",
-        "src/kernel/store-rebuild-notice.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -27130,6 +27177,15 @@
       "liest": [],
       "laedt": [
         "src/loop/umbau-ausloeser.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-hook-data.vertrag.test.ts": {
+      "hash": "6498c630cacf176d",
+      "liest": [],
+      "laedt": [
+        "src/kernel/hooks.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -29150,6 +29206,26 @@
         "src/projections/test-selection-audit.ts",
         "src/projections/typbindung.ts",
         "src/surface/typbindung-verb.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts": {
+      "hash": "34c4cc6291bd452d",
+      "liest": [],
+      "laedt": [
+        "src/kernel/hooks.ts",
+        "src/surface/emit.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts": {
+      "hash": "b856c9eb5f1a18cd",
+      "liest": [],
+      "laedt": [
+        "src/kernel/hooks.ts",
+        "src/surface/emit.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

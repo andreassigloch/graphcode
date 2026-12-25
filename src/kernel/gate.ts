@@ -246,8 +246,13 @@ export class Gate {
 
     // Step 5 — post-apply hooks (skipped on a dry run: no phantom events).
     if (!dryRun) {
-      const types = new Map(snapshot.nodes.map((n) => [n.uid, n.type]));
-      await this.deps.hooks.runPostApplyHooks(result, { delta, typeOf: (uid) => types.get(uid) });
+      const before = new Map(snapshot.nodes.map((n) => [n.uid, n.type]));
+      const deletedTypes: Record<string, string> = {};
+      for (const uid of delta.deleteNodes) {
+        const type = before.get(uid);
+        if (type !== undefined) deletedTypes[uid] = type;
+      }
+      await this.deps.hooks.runPostApplyHooks(result, { delta, deletedTypes });
     }
 
     // Step 6 — return. Die Berichte zum Zug (Architekturmass, Steuerwert, Dateiliste) rechnet der

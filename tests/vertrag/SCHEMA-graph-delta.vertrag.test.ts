@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
-import { GraphDeltaSchema as S } from '../../src/kernel/graph-store.js';
+import { GraphDeltaSchema as S } from '@sigloch/graph-api-core';
 
 const INHALT_HASH = 'b91a66a6ba4d775334182428b547648a01c0a7155595000984a82711b16c70fb';
 

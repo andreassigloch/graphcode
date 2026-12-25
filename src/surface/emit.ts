@@ -20,7 +20,8 @@
 
 import { LiveUpdateEventSchema, type MutateResult, type UpdateDomain, type LiveUpdateEvent } from '@sigloch/contracts/harness';
 import type { HookSystem } from '../kernel/hooks.js';
-import type { AppliedDelta, HookData, HookResult } from '../kernel/hooks.js';
+import { z } from 'zod/v4';
+import { AppliedDeltaSchema, type AppliedDelta, type HookData, type HookResult } from '../kernel/hooks.js';
 import { deltaToFormatE } from '@sigloch/graph-api-core';
 
 // ---------------------------------------------------------------------------
@@ -61,12 +62,28 @@ export function computeDomains(result: MutateResult): UpdateDomain[] {
  */
 export const MAX_DELTA_CHANGES = 5000;
 
+/** Die Anfrage an `typeOfDeleted`: die Typen der gelöschten Knoten aus dem angewandten Delta und die gefragte uid (CR-GC-1184). */
+export const TypeOfDeletedAnfrageSchema = z.object({
+  deletedTypes: AppliedDeltaSchema.shape.deletedTypes,
+  uid: z.string(),
+});
+export type TypeOfDeletedAnfrage = z.infer<typeof TypeOfDeletedAnfrageSchema>;
+
+/** Die Antwort von `typeOfDeleted`: der Typ des gelöschten Knotens, ohne Eintrag keiner (CR-GC-1184). */
+export const TypeOfDeletedAntwortSchema = z.string().optional();
+export type TypeOfDeletedAntwort = z.infer<typeof TypeOfDeletedAntwortSchema>;
+
+/** Der Typ eines gelöschten Knotens aus dem Stand vor dem Batch; ohne Eintrag keiner (kein Treffer in der Prototypkette). */
+export function typeOfDeleted({ deletedTypes, uid }: TypeOfDeletedAnfrage): TypeOfDeletedAntwort {
+  return Object.prototype.hasOwnProperty.call(deletedTypes, uid) ? deletedTypes[uid] : undefined;
+}
+
 /** Die Wirkung als Format-E; ohne Änderung oder über der Grenze keine: dann liest der Empfänger neu. */
-function deltaText({ delta, typeOf }: AppliedDelta): string | undefined {
+function deltaText({ delta, deletedTypes }: AppliedDelta): string | undefined {
   const changes = delta.upsertNodes.length + delta.deleteNodes.length + delta.upsertEdges.length + delta.deleteEdges.length;
   if (changes === 0 || changes > MAX_DELTA_CHANGES) return undefined;
   try {
-    return deltaToFormatE(delta, typeOf);
+    return deltaToFormatE(delta, (uid) => typeOfDeleted({ deletedTypes, uid }));
   } catch (err) {
     // Der Text ist Zugabe, das Event die Nachricht: es geht trotzdem hinaus, der Empfänger liest den ganzen Graphen.
     process.stderr.write(`[graphcode] live event without delta: ${err instanceof Error ? err.message : String(err)}\n`);

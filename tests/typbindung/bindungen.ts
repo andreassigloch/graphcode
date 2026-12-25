@@ -40,6 +40,7 @@ import { VertragstestBerichtSchema as VertragstestBerichtSchema_SCHEMA_vertragst
 import { AuditTrailInputSchema as AuditTrailInputSchema_SCHEMA_audit_trail_input, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
 import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/surface/cli-args.js';
 import { PolicyNachziehenAnfrageSchema as PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage, PolicyNachziehenAntwortSchema as PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort, policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
+import { TypeOfDeletedAnfrageSchema as TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage, TypeOfDeletedAntwortSchema as TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort, typeOfDeleted as fn_FUNC_type_of_deleted } from '../../src/surface/emit.js';
 import { SessionEntrySchema as SessionEntrySchema_SCHEMA_session_registry } from '../../src/surface/gve-session-contract.js';
 import { liveSessions as fn_FUNC_gve_sessions } from '../../src/surface/gve-sessions.js';
 import { HealthPayloadSchema as HealthPayloadSchema_SCHEMA_health_report } from '../../src/surface/health.js';
@@ -78,6 +79,8 @@ export const _FUNC_arbeitsmenge_schneiden: (p1: z.infer<typeof ArbeitsmengeSchem
 export const _FUNC_audit_trail: (p1: z.infer<typeof AuditTrailInputSchema_SCHEMA_audit_trail_input>) => (z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) | Promise<z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>> = fn_FUNC_audit_trail;
 // FUNC-authoring-guide: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-auto-export: nicht prüfbar — mehrere Operationen: SCHEMA-harness-handle, SCHEMA-mutate-result
+// FUNC-auto-export-cancel: nicht prüfbar — nicht exportiert
+// FUNC-auto-export-flush: nicht prüfbar — nicht exportiert
 // FUNC-bind-tools — src/surface/mcp-tools.ts#bindToolsToHarness
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_bind_tools: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_bind_tools;
@@ -262,6 +265,8 @@ export const _FUNC_to_ontology_graph: (p1: z.infer<typeof GraphSchema_SCHEMA_sto
 // FUNC-tool-context: nicht prüfbar — mehrere Operationen: SCHEMA-audit-record, SCHEMA-export-answer, SCHEMA-harness-handle, SCHEMA-mutate-command
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
+// FUNC-type-of-deleted — src/surface/emit.ts#typeOfDeleted
+export const _FUNC_type_of_deleted: (p1: z.infer<typeof TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage>) => (z.infer<typeof TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort>) | Promise<z.infer<typeof TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort>> = fn_FUNC_type_of_deleted;
 // FUNC-umbau-hinweis-ableiten — src/loop/umbau-ausloeser.ts#hinweisAus
 export const _FUNC_umbau_hinweis_ableiten: (p1: z.infer<typeof HinweisAusAnfrageSchema_SCHEMA_hinweis_aus_anfrage>) => (z.infer<typeof HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort>) | Promise<z.infer<typeof HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort>> = fn_FUNC_umbau_hinweis_ableiten;
 // FUNC-upgrade: nicht prüfbar — Richtung offen: FLOW-skill-sync-result-upgrade

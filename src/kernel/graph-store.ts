@@ -20,8 +20,7 @@
  */
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { z } from 'zod/v4';
-import { GraphNodeSchema, GraphEdgeSchema, type GraphDelta } from '@sigloch/graph-api-core';
+import { GraphDeltaSchema, type GraphDelta } from '@sigloch/graph-api-core';
 import type { StorageAdapter, Graph, OntologyDescriptor } from '@sigloch/graph-api-core';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import type { StoreLock } from './store-lock.js';
@@ -30,17 +29,6 @@ import { schemaFingerprint, readStoredFingerprint, writeStoredFingerprint, reset
 import { detectSnapshotDrift, formatSnapshotDriftNotice } from './snapshot-stamp.js';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema, type StoreRebuildNotice } from './store-rebuild-notice.js';
 
-/**
- * Was ein angenommener Batch im Store aendert — ein Zod-Schema, kein Typ (CR-GC-644). Knoten und
- * Kanten tragen die Vertraege der Familie (graph-api-core); `commit` prueft das Delta, bevor es
- * auf die Platte geht.
- */
-export const GraphDeltaSchema = z.object({
-  upsertNodes: z.array(GraphNodeSchema),
-  deleteNodes: z.array(z.string()),
-  upsertEdges: z.array(GraphEdgeSchema),
-  deleteEdges: z.array(z.object({ sourceId: z.string(), targetId: z.string(), edgeType: z.string() })),
-}) satisfies z.ZodType<GraphDelta>;
 export type { GraphDelta };
 
 export interface GraphStoreOptions {

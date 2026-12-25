@@ -3,7 +3,7 @@
  *
  * Je Vertrag ein Gutfall über den ECHTEN Erzeuger bzw. Leser und ein Abweisungsfall an der
  * Stelle, an der graphcode das Schema parst (R-32: jede Variante inkl. Abweisung):
- *   SCHEMA-graph-delta     → `GraphDeltaSchema.parse` in `GraphStore.commit` (Persistenzgrenze)
+ *   SCHEMA-graph-delta     → `GraphDeltaSchema` (graph-api-core).parse in `GraphStore.commit` (Persistenzgrenze)
  *   SCHEMA-ontology-json   → `OntologyJsonSchema.parse` in `importOntologyGraph` / `heldBackTraces`
  *
  * CR-GC-748: der dritte Vertrag dieser Datei (SCHEMA-phase-readiness, `PhaseGateReadiness`) ist mit der
@@ -20,7 +20,8 @@ import { join } from 'node:path';
 import { SE_DESCRIPTOR, type Graph } from '@sigloch/graph-api-core';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { KuzuAdapter } from './helpers/store.js';
-import { GraphStore, GraphDeltaSchema } from '../src/kernel/graph-store.js';
+import { GraphStore } from '../src/kernel/graph-store.js';
+import { GraphDeltaSchema } from '@sigloch/graph-api-core';
 import { StoreLock } from '../src/kernel/store-lock.js';
 import { OntologyJsonSchema, heldBackTraces } from '../src/kernel/harness-import.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';

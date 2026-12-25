@@ -11,8 +11,8 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { MutateCommand, MutateResult } from '@sigloch/contracts/harness';
-import type { GraphDelta } from '@sigloch/graph-api-core';
+import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult } from '@sigloch/contracts/harness';
+import { GraphDeltaSchema } from '@sigloch/graph-api-core';
 
 /** Hook lifecycle phases. `post-reset` = the whole graph was replaced beside the gate (CR-GC-885). */
 export type HookType = 'pre-commit' | 'post-apply' | 'post-reset' | 'nightly';
@@ -27,22 +27,33 @@ export const HookResultSchema = z.object({
 });
 export type HookResult = z.infer<typeof HookResultSchema>;
 
-/** What an applied batch did to the store (CR-GC-809). Absent where the batch never reached it. */
-export interface AppliedDelta {
-  delta: GraphDelta;
-  /** Node types of the state BEFORE the batch — a deleted node has none afterwards. */
-  typeOf: (uid: string) => string | undefined;
-}
+/**
+ * What an applied batch did to the store (CR-GC-809). Absent where the batch never reached it. Reine Daten
+ * (CR-GC-1184): `deletedTypes` trägt die Typen der gelöschten Knoten aus dem Stand VOR dem Batch — ein
+ * gelöschter Knoten hat danach keinen; die Abfrage als Funktion ist `typeOfDeleted` in emit.ts.
+ */
+export const AppliedDeltaSchema = z.object({
+  delta: GraphDeltaSchema,
+  deletedTypes: z.record(z.string(), z.string()),
+});
+export type AppliedDelta = z.infer<typeof AppliedDeltaSchema>;
 
 /**
  * Pre-commit hooks see the proposed commands; post-apply hooks see the result. `version` is the graph
  * version this result leads to: the counter moves in `recordAudit`, after these hooks, and writes are
  * serialized, so the value is known here (CR-GC-809). Unset for a harness without a tool layer.
  */
-export type HookData =
-  | { phase: 'pre-commit'; commands: MutateCommand[] }
-  | { phase: 'post-apply'; result: MutateResult; applied?: AppliedDelta; version?: number }
-  | { phase: 'post-reset'; version?: number };
+export const HookDataSchema = z.discriminatedUnion('phase', [
+  z.object({ phase: z.literal('pre-commit'), commands: z.array(MutateCommandSchema) }),
+  z.object({
+    phase: z.literal('post-apply'),
+    result: MutateResultSchema,
+    applied: AppliedDeltaSchema.optional(),
+    version: z.number().int().nonnegative().optional(),
+  }),
+  z.object({ phase: z.literal('post-reset'), version: z.number().int().nonnegative().optional() }),
+]);
+export type HookData = z.infer<typeof HookDataSchema>;
 
 export type HookHandler = (data: HookData) => HookResult | void | Promise<HookResult | void>;
 

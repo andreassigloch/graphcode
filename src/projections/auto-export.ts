@@ -23,20 +23,27 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import type { MCPTool } from '../kernel/tool-contract.js';
 
 /** Ruhezeit nach der letzten Mutation, bevor exportiert wird. */
 export const AUTO_EXPORT_DEBOUNCE_MS = 250;
 
-export interface AutoExportHandle {
+/**
+ * Der Handle zerfällt (CR-GC-1184): die Daten sind dieses Schema, die zwei Methoden `flush` und `cancel`
+ * sind FUNC in `registerAutoExport`.
+ */
+export const AutoExportHandleSchema = z.object({
   /** Hook-Id im HookSystem — für Tests/Diagnose. */
-  hookId: string;
+  hookId: z.string(),
+});
+export type AutoExportHandle = z.infer<typeof AutoExportHandleSchema> & {
   /** Sofort exportieren statt auf den Timer zu warten; resolved nach dem Schreiben. */
   flush(): Promise<void>;
   /** Anstehenden Timer verwerfen (Shutdown, Tests). */
   cancel(): void;
-}
+};
 
 /**
  * Registriert den Auto-Export am Harness. Aufrufer ist der ELECTED HOST (`bootHost`) —
