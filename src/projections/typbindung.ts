@@ -16,6 +16,8 @@
  *    3a: Tragen die IN-FLOW der Signatur mehr als ein SCHEMA, hat die FUNC mehrere Operationen.
  * 4. Rückgabe: Vereinigung der SCHEMA der OUT-FLOW der Signatur, sonst `void`; verglichen mit `R | Promise<R>`.
  * 5. Typ eines SCHEMA: `z.infer<typeof <symbol>>` aus seinem `realRef`.
+ * 7. Ein Symbol, das die Quelldatei als `export class` deklariert, wird über seinen Konstruktor gebunden:
+ *    `new (p1: Anfrage) => Antwort` (ohne `Promise`, ein Konstruktor ist nicht asynchron) (CR-GC-1179).
  * 6. Ein Symbol, das seine Datei nicht exportiert, wird nicht gebunden; `<symbol>: MCPTool<` heißt MCP-Werkzeug.
  *
  * Rein: Graph, Aufrufe, Abstände, Quelltexte und Altlast rein (`TypbindungEingabeSchema`), Text der
@@ -128,6 +130,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
   for (const { id: f, real } of kandidaten) {
     // Regel 6
     const text = quellen[real.file];
+    const istKlasse = text !== undefined && new RegExp(`export\\s+(abstract\\s+)?class\\s+${escape(real.symbol)}\\b`).test(text);
     if (text !== undefined) {
       const sym = escape(real.symbol);
       const exportiert = new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${sym}\\b|export\\s*\\{[^}]*\\b${sym}\\b`).test(text);
@@ -180,7 +183,12 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     befunde.push({ func: f, klasse: istAltlast ? 'altlast' : 'gebunden' });
     zeilen.push(`// ${f} — ${real.file}#${real.symbol}`);
     if (istAltlast) zeilen.push('// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)');
-    zeilen.push(`export const _${kennung(f)}: (${params.map((p, i) => `p${i + 1}: ${p}`).join(', ')}) => (${R}) | Promise<${R}> = ${fn};`);
+    const paramListe = params.map((p, i) => `p${i + 1}: ${p}`).join(', ');
+    zeilen.push(
+      istKlasse
+        ? `export const _${kennung(f)}: new (${paramListe}) => (${R}) = ${fn};`
+        : `export const _${kennung(f)}: (${paramListe}) => (${R}) | Promise<${R}> = ${fn};`,
+    );
   }
 
   const kopf = [

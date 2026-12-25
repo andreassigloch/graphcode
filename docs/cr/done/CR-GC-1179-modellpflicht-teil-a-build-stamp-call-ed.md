@@ -50,10 +50,21 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie bindet `typbindung` eine FUNC, deren Symbol als `export class` deklariert ist? | Klassen-FUNC werden in typbindung über ihren Konstruktor gebunden: `new (p1: Anfrage) => Antwort`. | Der Generator behandelte jedes Symbol als Funktion; eine Klasse ist nicht aufrufbar (TS2322). Entscheidung des Koordinators 25.12.2026. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Eltern-REQ: REQ-neueste-aenderung und REQ-installierte-contracts hängen unter REQ-npx-distribution, REQ-katalog-herkunft unter REQ-modell-befragen, REQ-befund-ohne-kontext unter REQ-token-efficiency. Die zuerst genannten Eltern (REQ-status-sammeln, REQ-volle-auswertung, REQ-befunde-gefaltet) tragen ein direktes FUNC-satisfy; Kind-REQ darunter hätten RD-02 ausgelöst (dryRun gezeigt).
+- REQ-jsonc-bereinigen und REQ-config-fehler-pfad hängen unter REQ-repo-update, nicht unter REQ-thresholds-from-config (RD-02) und nicht unter REQ-steering-from-metrics (inhaltlich schwach). Grund: Beide Symbole laufen im Code auch im Pfad von update (config-nachziehen.ts:72, :74, :110); REQ-repo-update trägt kein FUNC-satisfy. Die Wahl ist mäßig passend; ein besserer Elternteil ohne RD-02 fand sich nicht.
+- FUNC je Symbol alle auf MOD-kernel (Dateien unter src/kernel), Ketten wie im Auftrag. Ein FLOW je Verbindung (IO-02), alle sync, mit Beleg Datei:Zeile.
+- ConfigError: SCHEMA-config-error (ConfigErrorSchema, was die Klasse trägt) und SCHEMA-config-error-anfrage (ConfigErrorAnfrageSchema, was der Konstruktor bekommt: Pfad und Grund; Konstruktor darüber typisiert, Aufrufe unverändert). FLOW-config-fehler-load-config und -config-nachziehen als Eingang (R-31), FLOW-config-fehler zum Verbraucher FUNC-cli-dispatch (cli.ts:415).
+- knowledgePathOf (wissensdatei.ts) bleibt Altbestand ohne FUNC.
+- Typbindung (Entscheidung des Koordinators): src/projections/typbindung.ts liest die Deklarationsart aus der Quelldatei (wie Regel 6) und schreibt für `export class` die Konstruktor-Signatur `new (p1: …) => Antwort` (ohne Promise). Test in tests/typbindung.test.ts, zuerst rot auf dem alten Stand (Funktionstyp statt `new`), prüft: Klasse mit passendem Konstruktor ist für den Typprüfer grün, mit falschem Konstruktor-Typ meldet er TS2322. Keine bestehende Klassen-FUNC wurde rot, altlast.json unverändert, bindungen.ts neu erzeugt.
+- ConfigError: Der Konstruktor nimmt jetzt ein Objekt `ConfigErrorAnfrage` ({ path, message }) statt zweier Parameter, `name` ist das Literal `'ConfigError'` (override readonly), damit die Instanz zu ConfigErrorSchema passt. Die 10 Aufrufe und der Test wurden mitgezogen.
+- Commit-Hook (CR-GC-848): RC-12 an den vier FLOW von neuesteAenderung und installierteContracts. Der Aufruf läuft in status.ts über `(deps.plattenStand ?? plattenStandVon)(…)` (:338) und aus eigenerCodeVeraltet (:291); beide gehen über plattenStandVon (:286), das keine FUNC hat. Ein modelliertes FUNC-Paar, das sich ruft, gibt es nicht (collectStatus ist die einzige FUNC der Datei, eigenerCodeVeraltet wird nur als Rückruf an mcp-server.ts:263 gereicht). Die vier FLOW tragen deshalb die Übergabestelle als realRef (src/surface/status.ts, plattenStandVon), FAQ fluss-nur-mit-codebeleg Punkt 2.
+- RC-13 FUNC-harness-cli: scaffold (scaffold.ts:346) ruft knowledgePathOf (wissensdatei.ts), das stripJsonComments und ConfigError nutzt. Je Aufruf ein eigener FLOW, sync: FLOW-jsonc-anfrage-harness-cli (harness-cli → strip-json-comments, SCHEMA-strip-json-comments-anfrage), FLOW-json-antwort-harness-cli (zurück, -antwort), FLOW-config-fehler-harness-cli (harness-cli → config-error, SCHEMA-config-error-anfrage). knowledgePathOf bleibt ohne FUNC.
 
 ---
 

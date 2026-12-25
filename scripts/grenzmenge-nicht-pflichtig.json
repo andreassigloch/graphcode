@@ -1,23 +1,8 @@
 [
   {
-    "symbol": "src/kernel/build-stamp.ts#installierteContracts",
-    "klasse": "abfrage",
-    "grund": "Liest die installierte contracts-Version; kein eigener Fluss."
-  },
-  {
-    "symbol": "src/kernel/build-stamp.ts#neuesteAenderung",
-    "klasse": "abfrage",
-    "grund": "Liest den Zeitpunkt der jüngsten Änderung; kein eigener Fluss."
-  },
-  {
     "symbol": "src/kernel/call-edges.ts#readCallScope",
     "klasse": "abfrage",
     "grund": "Liest den Aufrufumfang aus der Konfiguration; kein eigener Fluss."
-  },
-  {
-    "symbol": "src/kernel/evaluation.ts#ruleCatalogs",
-    "klasse": "abfrage",
-    "grund": "Liefert die geladenen Regelkataloge; kein eigener Fluss."
   },
   {
     "symbol": "src/kernel/export-marker.ts#isExportPending",
@@ -85,12 +70,6 @@
     "grund": "Bildet den Snapshot-Pfad; kein eigener Fluss."
   },
   {
-    "symbol": "src/kernel/config.ts#stripJsonComments",
-    "klasse": "teil",
-    "func": "FUNC-load-config",
-    "grund": "Hilfsschritt beim Laden der Konfiguration."
-  },
-  {
     "symbol": "src/kernel/conformance.ts#extractCodeFacts",
     "klasse": "teil",
     "func": "FUNC-check-code-conformance",
@@ -131,11 +110,6 @@
     "klasse": "teil",
     "func": "FUNC-zug-bericht",
     "grund": "Umhüllt einen Zug mit dem Zugbericht."
-  },
-  {
-    "symbol": "src/kernel/config.ts#ConfigError",
-    "klasse": "fehlerklasse",
-    "grund": "Fehlerklasse; trägt keine Leistung."
   },
   {
     "symbol": "src/kernel/store-lock.ts#StoreOwnershipError",

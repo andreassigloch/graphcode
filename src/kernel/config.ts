@@ -96,6 +96,14 @@ export const DEFAULT_CONFIG: GraphcodeConfig = {
   importDoc: { maxTextChars: 1_000_000, maxPdfBytes: 5_242_880 },
 };
 
+/** Die Anfrage an `stripJsonComments`: der JSONC-Text (CR-GC-1179). */
+export const StripJsonCommentsAnfrageSchema = z.string();
+export type StripJsonCommentsAnfrage = z.infer<typeof StripJsonCommentsAnfrageSchema>;
+
+/** Die Antwort von `stripJsonComments`: der Text ohne Kommentare und abschließende Kommas (CR-GC-1179). */
+export const StripJsonCommentsAntwortSchema = z.string();
+export type StripJsonCommentsAntwort = z.infer<typeof StripJsonCommentsAntwortSchema>;
+
 /**
  * JSONC → JSON: Zeilen-/Blockkommentare und abschließende Kommas raus, Strings intakt.
  *
@@ -103,7 +111,7 @@ export const DEFAULT_CONFIG: GraphcodeConfig = {
  * und ein String-Literal mit `//` darin (ein Pfad, eine URL) ist der einzige Fall, den
  * ein naives Regex zerstören würde — deshalb der Zeichen-Scanner statt eines Regex.
  */
-export function stripJsonComments(text: string): string {
+export function stripJsonComments(text: StripJsonCommentsAnfrage): StripJsonCommentsAntwort {
   let out = '';
   let inString = false;
   let inLine = false;
@@ -138,11 +146,31 @@ export function stripJsonComments(text: string): string {
   return out.replace(/,(\s*[}\]])/g, '$1');
 }
 
+/**
+ * Was ein `ConfigError` trägt (CR-GC-1179): den Namen der Klasse, den Pfad der Datei und die Meldung, die mit
+ * dem Pfad beginnt — der Start bricht mit Pfad und Grund ab, ohne zu raten.
+ */
+export const ConfigErrorSchema = z.object({
+  name: z.literal('ConfigError'),
+  path: z.string(),
+  message: z.string(),
+});
+export type ConfigErrorDaten = z.infer<typeof ConfigErrorSchema>;
+
+/** Was dem Konstruktor von `ConfigError` übergeben wird: der Pfad der Datei und der Grund (ohne Pfad vorn) (CR-GC-1179). */
+export const ConfigErrorAnfrageSchema = z.object({
+  path: z.string(),
+  message: z.string(),
+});
+export type ConfigErrorAnfrage = z.infer<typeof ConfigErrorAnfrageSchema>;
+
 /** Fehler beim Laden der Config — trägt Pfad und Feld, damit der Start nicht rät. */
 export class ConfigError extends Error {
-  constructor(readonly path: string, message: string) {
+  override readonly name = 'ConfigError' as const;
+  readonly path: ConfigErrorAnfrage['path'];
+  constructor({ path, message }: ConfigErrorAnfrage) {
     super(`${path}: ${message}`);
-    this.name = 'ConfigError';
+    this.path = path;
   }
 }
 
@@ -162,14 +190,14 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
       return { config: DEFAULT_CONFIG, source: 'default', path };
     }
-    throw new ConfigError(path, `not readable — ${(err as Error).message}`);
+    throw new ConfigError({ path, message: `not readable — ${(err as Error).message}` });
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(stripJsonComments(raw));
   } catch (err) {
-    throw new ConfigError(path, `invalid JSONC — ${(err as Error).message}`);
+    throw new ConfigError({ path, message: `invalid JSONC — ${(err as Error).message}` });
   }
 
   const result = GraphcodeConfigSchema.safeParse(parsed);
@@ -177,7 +205,7 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
     const fields = result.error.issues
       .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)
       .join('; ');
-    throw new ConfigError(path, `does not match GraphcodeConfigSchema — ${fields}`);
+    throw new ConfigError({ path, message: `does not match GraphcodeConfigSchema — ${fields}` });
   }
 
   // CR-GC-937: ein fehlendes Feld nimmt den Wert aus DEFAULT_CONFIG; die Herkunft folgt der Policy.

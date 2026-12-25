@@ -217,8 +217,12 @@ export const RuleCatalogsSchema = z.object({
 });
 export type RuleCatalogs = z.infer<typeof RuleCatalogsSchema>;
 
+/** Die Anfrage an `ruleCatalogs`: von der Harness nur die Regel-IDs des geladenen Katalogs (CR-GC-1179). */
+export const RuleCatalogsAnfrageSchema = EvaluateAllAnfrageSchema.pick({ getLoadedRuleIds: true });
+export type RuleCatalogsAnfrage = z.infer<typeof RuleCatalogsAnfrageSchema>;
+
 /** Herkunft der Zahlenblöcke, aus dem LIVE geladenen Katalog gezählt. */
-export function ruleCatalogs(harness: Pick<EvaluationHarness, 'getLoadedRuleIds'>): RuleCatalogs {
+export function ruleCatalogs(harness: RuleCatalogsAnfrage): RuleCatalogs {
   const loaded = harness.getLoadedRuleIds();
   return {
     gate: {
@@ -329,6 +333,14 @@ export function readinessOf(evaluation: Evaluation): ReadinessReport {
   ReadinessReportSchema.parse(bericht);
   return bericht;
 }
+
+/** Die Anfrage an `stripViolationContext`: die Befunde, wie die Auswertung sie liefert (CR-GC-1179). */
+export const StripViolationContextAnfrageSchema = z.array(RuleViolationSchema);
+export type StripViolationContextAnfrage = z.infer<typeof StripViolationContextAnfrageSchema>;
+
+/** Die Antwort von `stripViolationContext`: dieselben Befunde in derselben Reihenfolge, jeder ohne `context` (CR-GC-1179). */
+export const StripViolationContextAntwortSchema = z.array(RuleViolationSchema.omit({ context: true }));
+export type StripViolationContextAntwort = z.infer<typeof StripViolationContextAntwortSchema>;
 
 /**
  * Violations ohne `context` (CR-GC-309, hierher gezogen von CR-GC-398).

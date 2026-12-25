@@ -34,12 +34,12 @@ export function knowledgePathOf(repoRoot: string): string | null {
   try {
     parsed = JSON.parse(stripJsonComments(readFileSync(path, 'utf8')));
   } catch (err) {
-    throw new ConfigError(path, `invalid JSONC — ${(err as Error).message}`);
+    throw new ConfigError({ path, message: `invalid JSONC — ${(err as Error).message}` });
   }
   const value = parsed.knowledgeFile;
   if (value === undefined) return null;
   if (typeof value !== 'string' || value.trim() === '') {
-    throw new ConfigError(path, '`knowledgeFile` muss ein nichtleerer Pfad sein');
+    throw new ConfigError({ path, message: '`knowledgeFile` muss ein nichtleerer Pfad sein' });
   }
   return value;
 }

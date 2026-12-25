@@ -19,6 +19,7 @@
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { z } from 'zod/v4';
 import { packageRootDir } from './package-version.js';
 
 /** Was ein Prozess über seinen eigenen Build weiss. */
@@ -48,6 +49,14 @@ export function codeRootDir(): string {
   return dir;
 }
 
+/** Die Anfrage an `neuesteAenderung`: das Verzeichnis, unter dem gesucht wird (CR-GC-1179). */
+export const NeuesteAenderungAnfrageSchema = z.string();
+export type NeuesteAenderungAnfrage = z.infer<typeof NeuesteAenderungAnfrageSchema>;
+
+/** Die Antwort von `neuesteAenderung`: die neueste `mtimeMs` darunter; `0` ist kein Messwert, sondern „nicht lesbar" (CR-GC-1179). */
+export const NeuesteAenderungAntwortSchema = z.number().nonnegative();
+export type NeuesteAenderungAntwort = z.infer<typeof NeuesteAenderungAntwortSchema>;
+
 /**
  * Die neueste Änderung unter `root`, rekursiv. Rein: Pfad rein, Zahl raus.
  *
@@ -56,7 +65,7 @@ export function codeRootDir(): string {
  * ein Vergleich gegen 0 meldete sonst jedem Host Drift, dessen Verzeichnis gerade nicht
  * lesbar ist.
  */
-export function neuesteAenderung(root: string): number {
+export function neuesteAenderung(root: NeuesteAenderungAnfrage): NeuesteAenderungAntwort {
   let neueste = 0;
   const gehe = (dir: string): void => {
     let eintraege;
@@ -82,6 +91,14 @@ export function neuesteAenderung(root: string): number {
   return neueste;
 }
 
+/** Die Anfrage an `installierteContracts`: die Paketwurzel, neben deren `node_modules` gelesen wird; ohne Angabe die des laufenden Prozesses (CR-GC-1179). */
+export const InstallierteContractsAnfrageSchema = z.string().optional();
+export type InstallierteContractsAnfrage = z.infer<typeof InstallierteContractsAnfrageSchema>;
+
+/** Die Antwort von `installierteContracts`: die Versionsnummer, ohne Angabe keine (nicht installiert, nicht lesbar, keine Nummer) (CR-GC-1179). */
+export const InstallierteContractsAntwortSchema = z.string().min(1).optional();
+export type InstallierteContractsAntwort = z.infer<typeof InstallierteContractsAntwortSchema>;
+
 /**
  * Die installierte `@sigloch/contracts`-Version — die, die ein Boot JETZT laden würde.
  *
@@ -89,7 +106,7 @@ export function neuesteAenderung(root: string): number {
  * die Version des SCHON GELADENEN Moduls zurück, und genau deren Vergleich mit der Platte ist
  * die Frage.
  */
-export function installierteContracts(paketWurzel = packageRootDir()): string | undefined {
+export function installierteContracts(paketWurzel: InstallierteContractsAnfrage = packageRootDir()): InstallierteContractsAntwort {
   const pfad = join(paketWurzel, 'node_modules', '@sigloch', 'contracts', 'package.json');
   if (!existsSync(pfad)) return undefined;
   try {

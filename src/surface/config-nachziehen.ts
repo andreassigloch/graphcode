@@ -71,12 +71,12 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
   try {
     parsed = JSON.parse(stripJsonComments(raw));
   } catch (err) {
-    throw new ConfigError(path, `invalid JSONC — ${(err as Error).message}`);
+    throw new ConfigError({ path, message: `invalid JSONC — ${(err as Error).message}` });
   }
   const vorhanden = parsed.metricPolicy;
   // CR-GC-937: fehlt `metricPolicy`, gilt der Startwert; es gibt nichts nachzutragen.
   if (vorhanden !== undefined && (vorhanden === null || typeof vorhanden !== 'object')) {
-    throw new ConfigError(path, '`metricPolicy` ist kein Objekt — die Datei ist von Hand zu pruefen');
+    throw new ConfigError({ path, message: '`metricPolicy` ist kein Objekt — die Datei ist von Hand zu pruefen' });
   }
 
   const fehlendePolicy = vorhanden === undefined ? [] : Object.keys(DEFAULT_METRIC_POLICY).filter((k) => !(k in vorhanden));
@@ -91,7 +91,7 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
   // Zuerst die spaetere Stelle (metricPolicy), damit der Offset der fruehen gueltig bleibt.
   if (fehlendePolicy.length > 0) {
     const treffer = OEFFNUNG.exec(raw);
-    if (!treffer) throw new ConfigError(path, '`"metricPolicy": {` nicht gefunden — nichts eingetragen');
+    if (!treffer) throw new ConfigError({ path, message: '`"metricPolicy": {` nicht gefunden — nichts eingetragen' });
     const zeilen = fehlendePolicy.map((k) => {
       const wert = JSON.stringify((DEFAULT_METRIC_POLICY as Record<string, unknown>)[k]);
       return `\n${einzug}// ${k}: Startwert aus @sigloch/contracts, von graphcode upgrade eingetragen (CR-GC-915).\n${einzug}"${k}": ${wert},\n`;
@@ -101,7 +101,7 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
   }
   if (fehlendeFelder.length > 0) {
     const ende = ersteKlammerEnde(raw);
-    if (ende < 0) throw new ConfigError(path, 'oeffnende `{` der Datei nicht gefunden — nichts eingetragen');
+    if (ende < 0) throw new ConfigError({ path, message: 'oeffnende `{` der Datei nicht gefunden — nichts eingetragen' });
     const zeilen = fehlendeFelder.map(
       (k) => `\n  // ${k}: Startwert, von graphcode upgrade eingetragen (${OBERSTE_PFLICHTFELDER[k]}).\n  "${k}": ${JSON.stringify(DEFAULT_CONFIG[k])},\n`,
     );
@@ -110,7 +110,7 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
   const pruefung = GraphcodeConfigSchema.safeParse(JSON.parse(stripJsonComments(neu)));
   if (!pruefung.success) {
     const felder = pruefung.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
-    throw new ConfigError(path, `auch nach dem Eintragen schemawidrig, nichts geschrieben — ${felder}`);
+    throw new ConfigError({ path, message: `auch nach dem Eintragen schemawidrig, nichts geschrieben — ${felder}` });
   }
   writeFileSync(path, neu);
   return fehlend;

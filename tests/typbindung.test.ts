@@ -12,7 +12,9 @@ import { snapshotToGraph } from '../src/projections/test-selection-audit.js';
 import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { chainRoles } from '@sigloch/contracts/se';
 import { aufruferAus, typbindungen } from '../src/projections/typbindung.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import ts from 'typescript';
 import { erzeugeTypbindung, TYPBINDUNG_ZIEL } from '../src/surface/typbindung-verb.js';
 
 const el = (id: string, type: string, extra: Record<string, unknown> = {}) => ({ id, type, name: id, description: 'Vorlage CR-GC-1026', ...extra });
@@ -133,6 +135,50 @@ describe('typbindungen (CR-GC-1026)', () => {
     const aus = graph.elements.find((e) => e.id === 'SCHEMA-aus')!;
     (aus as { attributes?: Record<string, unknown> }).attributes = {};
     expect(typbindungen({ ...basis, graph }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('SCHEMA ohne realRef: FLOW-aus');
+  });
+});
+
+describe('Klassen-FUNC wird über den Konstruktor gebunden (CR-GC-1179)', () => {
+  const klassenQuelle = (konstruktor: string) =>
+    `import { z } from 'zod/v4';\nexport const Ein = z.object({ a: z.string() });\nexport const Aus = z.object({ b: z.number() });\n` +
+    `export function aufrufer() {}\nexport class f { b = 1; constructor(${konstruktor}) {} }\nexport function helfer(_p: z.infer<typeof Ein>): z.infer<typeof Aus> { return { b: 1 }; }\n`;
+  const erzeuge = (konstruktor: string) =>
+    typbindungen({ ...basis, ziel: 'bindungen.ts', quellen: { 'src/code.ts': klassenQuelle(konstruktor) }, graph: vorlage() });
+  /** Die Fehler des Typprüfers für Bindungsdatei + Quelle, in einem Wegwerf-Verzeichnis im Repo (für die Auflösung von zod). */
+  function typfehler(quelle: string, bindungen: string): string[] {
+    const dir = mkdtempSync(join(process.cwd(), '.tmp-typbindung-'));
+    try {
+      writeFileSync(join(dir, 'code.ts'), quelle);
+      writeFileSync(join(dir, 'bindungen.ts'), bindungen.replace(/'src\/code\.js'/g, "'./code.js'"));
+      const programm = ts.createProgram([join(dir, 'bindungen.ts')], {
+        strict: true, noEmit: true, skipLibCheck: true, target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext,
+      });
+      return ts.getPreEmitDiagnostics(programm).filter((d) => d.file?.fileName.startsWith(dir)).map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it('schreibt für `export class` die Konstruktor-Signatur statt einer Funktion', () => {
+    const { text, befunde } = erzeuge('p: z.infer<typeof Ein>');
+    expect(zeileVon(text, 'FUNC-f')).toBe(
+      'export const _FUNC_f: new (p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>) = fn_FUNC_f;',
+    );
+    expect(befunde.find((b) => b.func === 'FUNC-f')).toEqual({ func: 'FUNC-f', klasse: 'gebunden' });
+  });
+
+  it('eine Klasse mit passendem Konstruktor ist für den Typprüfer grün', () => {
+    const q = klassenQuelle('p: z.infer<typeof Ein>');
+    expect(typfehler(q, erzeuge('p: z.infer<typeof Ein>').text)).toEqual([]);
+  });
+
+  it('eine Klasse mit falschem Konstruktor-Typ meldet der Typprüfer als Befund', () => {
+    const q = klassenQuelle('p: number');
+    const fehler = typfehler(q, erzeuge('p: number').text);
+    expect(fehler.length).toBeGreaterThan(0);
+    expect(fehler.join('\n')).toMatch(/not assignable[\s\S]*new \(p1/);
+    expect(fehler.join('\n')).not.toMatch(/Cannot find module/);
   });
 });
 
