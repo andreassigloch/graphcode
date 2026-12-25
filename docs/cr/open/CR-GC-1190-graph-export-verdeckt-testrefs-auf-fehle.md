@@ -30,6 +30,10 @@ kein-stiller-default), kein stiller Platzhalter. Zu entscheiden im CR (Umfang au
 - dass ein `passed` auf einer Datei, die nicht existiert oder nur `it.todo` enthält, als Fehler gemeldet wird.
 Das Gegenstück für SCHEMA (`renderSchemaStubs`, BOK-CR-026 §6b) mit prüfen; gleiche Frage, eigener Befund.
 
+## Entwurf und Schnitt
+
+Belege und Schnitt im Entwurf (gelesen, nichts geschrieben); Kette CR-SM-539 → CR-GC-1190 → CR-GC-1194. Gegenprobe: graphcode und sigloch-modules haben 0 Altbestand an Bindungen auf fehlende/todo-only Dateien.
+
 ## Abnahme
 
 1. Test: Modell mit einem TEST, dessen testRef auf eine fehlende Datei zeigt. `graph_export` legt keine Datei an
@@ -46,6 +50,12 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Platzhalter beim Export | `renderTestStubs`/`renderSchemaStubs` entfallen ganz (exporter.ts:288/:339, export.ts:286-294). Die 4 Tests, die das Stub-Verhalten festhalten, werden angepasst (export.testref-materialize, export.realref-materialize, security.path-containment:96, vertrag/SCHEMA-export-answer). | Autor 25.12.: ein Stub verdeckt die fehlende Datei; die 4 Tests prüfen genau das aufgehobene Verhalten. |
+| Gebundene fehlende Datei in der Testauswahl | graph_tests (report.ts:429-439) und verify:code nennen sie in `unresolved` mit Grund und nehmen sie nicht in den Befehl. | vitest lässt eine fehlende Datei still weg. |
+| Binden vor der Datei | Skills se-test.md:52 und se/constraints.md:103/:138 umschreiben: testRefs erst binden, wenn die Datei existiert. | Autor 25.12.: Datei existiert vor Bindung. |
+| Neuer testRef auf fehlende Datei | Gate lehnt ab (Delta, existsSync, kein Parsen); alte Bindungen bleiben; ohne repoRoot „nicht geprüft" sichtbar. → CR-GC-1194 | Altbestand lassen, Zuwachs verhindern. |
+| Ergebnisfelder von Hand | graph_mutate lehnt result/ranAt/evidence ab; nur graph_test_ingest schreibt sie; ingest `results` prüft Datei und lebende Fälle. → CR-GC-1194 | testergebnis-nur-aus-lauf. |
+| Ort der Regel und Reihenfolge | Regel im Katalog in contracts (CR-SM-539, warning „passed auf fehlender/todo-only-Datei", FileFacts-Feld für lebende Fälle) → CR-GC-1190 → CR-GC-1194. | kein-eigener-regelsatz; FAQ export-weg, testref-binden, testergebnis-nur-aus-lauf im aise-bok-Chat nachziehen. |
 
 ## Im Bau entschieden
 
