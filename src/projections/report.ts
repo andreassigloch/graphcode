@@ -13,6 +13,8 @@
  */
 
 import { gedaempft, hinweisAus, type UmbauHinweis } from '../loop/umbau-ausloeser.js';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'zod/v4';
 import type { GraphNode } from '@sigloch/graph-api-core';
 import {
@@ -395,7 +397,7 @@ export function bindReportTools(ctx: ToolPort) {
       'incoming-impact, which never reaches a code node’s tests), a REQ degenerates to its verify- ' +
       'dependents. Resolves each impacted TEST via its `testRefs` bindings [{file, case?, tool, level?}, …] ' +
       'and emits the minimal `vitest run <only-affected-files>` command + coverage. TESTs without a ' +
-      'resolvable testRefs (unbound) are reported under `unresolved` (never silently dropped).',
+      'resolvable testRefs (unbound) or a missing file are reported under `unresolved` (never silently dropped).',
     inputSchema: GraphTestsInputSchema,
     async handler(raw) {
       const input = GraphTestsInputSchema.parse(raw);
@@ -426,11 +428,19 @@ export function bindReportTools(ctx: ToolPort) {
         }
         // CR-GC-338: ALLE Dateien der Abnahme in den selektiven Lauf — genau dafuer ist
         // 1:n da (CR-SM-231). Nur die erste zu nehmen liesse den Visual-Lauf ungelaufen.
-        tests.push({ id: node.uid, name: node.name, testRefs: read.value });
+        const fehlend: string[] = [];
         for (const ref of read.value) {
           // CR-GC-964: eine Testbeschreibung von Hand ist kein Testcode — nie in den Befehl.
           if (ref.tool === MANUELL) manuell.push({ id: node.uid, name: node.name, file: ref.file });
+          // CR-GC-1190: vitest laesst eine fehlende Datei still weg — der Lauf waere gruen, weil er
+          // weniger gesehen hat. Die Spur nennt sie selbst und nimmt sie nicht in den Befehl.
+          else if (!existsSync(join(harness.getRepoRoot(), ref.file))) fehlend.push(ref.file);
           else files.add(ref.file);
+        }
+        // Ein TEST, dessen Dateien alle fehlen, ist nicht aufgeloest und zaehlt nicht unter `tests`.
+        if (fehlend.length < read.value.length) tests.push({ id: node.uid, name: node.name, testRefs: read.value });
+        if (fehlend.length > 0) {
+          unresolved.push({ id: node.uid, name: node.name, reason: `bound testRefs file missing: ${fehlend.join(', ')}` });
         }
       }
 

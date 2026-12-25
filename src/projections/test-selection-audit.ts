@@ -133,11 +133,16 @@ export function changeSetFor(changedFiles: string[], ctx: AuditContext): string[
  * `manuell` ist eine Testbeschreibung von Hand: sie geht nicht in die Dateien, ihr TEST steht
  * unter `manuell` (CR-GC-964).
  */
-export function testFilesOf(graph: Graph, testIds: string[]): { files: string[]; unresolved: string[]; manuell: string[] } {
+export function testFilesOf(
+  graph: Graph,
+  testIds: string[],
+  dateiVorhanden?: (file: string) => boolean,
+): { files: string[]; unresolved: string[]; manuell: string[]; fehlend?: Array<{ test: string; file: string }> } {
   const byUid = new Map(graph.nodes.map((n) => [n.uid, n]));
   const files = new Set<string>();
   const unresolved: string[] = [];
   const manuell = new Set<string>();
+  const fehlend: Array<{ test: string; file: string }> = [];
   for (const uid of testIds) {
     const refs = byUid.get(uid)?.attributes?.testRefs as Array<{ file?: string; tool?: string }> | undefined;
     if (!Array.isArray(refs) || refs.length === 0) {
@@ -146,10 +151,17 @@ export function testFilesOf(graph: Graph, testIds: string[]): { files: string[];
     }
     for (const ref of refs) {
       if (ref?.tool === MANUELL) manuell.add(uid);
+      // CR-GC-1190: eine gebundene, aber fehlende Datei faehrt keine Spur — vitest liesse sie still weg.
+      else if (ref?.file && dateiVorhanden && !dateiVorhanden(ref.file)) fehlend.push({ test: uid, file: ref.file });
       else if (ref?.file) files.add(ref.file);
     }
   }
-  return { files: [...files].sort(), unresolved, manuell: [...manuell].sort() };
+  return {
+    files: [...files].sort(),
+    unresolved: [...new Set([...unresolved, ...fehlend.map((f) => f.test)])],
+    manuell: [...manuell].sort(),
+    ...(dateiVorhanden ? { fehlend } : {}),
+  };
 }
 
 /** Testdatei → die Quelldateien, die sie DIREKT importiert (das Vergleichsorakel). */
@@ -198,6 +210,8 @@ export interface AuditContext {
   listingChange: (file: string) => boolean;
   allSources: string[];
   allTests: string[];
+  /** Gibt es die Datei im Arbeitsbaum? Eine gebundene, aber fehlende Testdatei faehrt keine Spur (CR-GC-1190). */
+  dateiVorhanden: (file: string) => boolean;
 }
 
 export interface Selection {
@@ -216,6 +230,8 @@ export interface Selection {
    * geprüfter aussehen.
    */
   unresolvedTests: string[];
+  /** Gebundene, aber fehlende Testdateien: der TEST und der Pfad, nie im Befehl (CR-GC-1190). */
+  fehlend: Array<{ test: string; file: string }>;
   /** TEST-Knoten in der Auswahl, die ein Mensch durchfuehrt (Werkzeug `manuell`, CR-GC-964). */
   manuell: string[];
   /**
@@ -239,11 +255,12 @@ export interface Selection {
  * ChangeSet überhaupt im Modell hängt). Beides ist die Reichweite der Aussage, nicht Beiwerk.
  */
 export function selectForChange(changedFiles: string[], ctx: AuditContext, opts: { assumeModelComplete?: boolean } = {}): Selection {
-  const { graph, byFile, mods, loadedByTest: loaded, allTests, listingChange } = ctx;
+  const { graph, byFile, mods, loadedByTest: loaded, allTests, listingChange, dateiVorhanden } = ctx;
   const selected = new Set(changedFiles.filter((f) => allTests.includes(f)));
   const graphOnly = new Set<string>();
   const unresolvedFiles: string[] = [];
   const unresolvedTests = new Set<string>();
+  const fehlend = new Map<string, { test: string; file: string }>();
   const manuell = new Set<string>();
   const sources = changedFiles.filter((f) => isSourceFile(f) && !allTests.includes(f));
   const measured = (f: string): string[] => [...loaded].filter(([, files]) => files.has(f)).map(([t]) => t);
@@ -265,8 +282,9 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
       if (readers.length === 0) unresolvedFiles.push(file);
       continue;
     }
-    const resolved = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds);
+    const resolved = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds, dateiVorhanden);
     for (const uid of resolved.unresolved) unresolvedTests.add(uid);
+    for (const f of resolved.fehlend ?? []) fehlend.set(`${f.test}\0${f.file}`, f);
     for (const uid of resolved.manuell) manuell.add(uid);
     for (const testFile of resolved.files) {
       graphOnly.add(testFile);
@@ -308,6 +326,7 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
     reason,
     unresolvedFiles: trigger ? [...new Set([trigger, ...unresolvedFiles])] : unresolvedFiles,
     unresolvedTests: [...unresolvedTests].sort(),
+    fehlend: [...fehlend.values()].sort((a, b) => (a.test + a.file).localeCompare(b.test + b.file)),
     manuell: [...manuell].sort(),
     binding: { sources: sources.length, bound },
   };
@@ -365,7 +384,13 @@ export function planCodeLane(changedFiles: string[], ctx: AuditContext, opts: { 
     lines.push('[verify:code] Spur: KEINE — keine Quelldatei im ChangeSet.');
     lines.push('[verify:code]   Für Modell-/Doku-Änderungen ist `npm run verify:model` die Spur.');
   }
-  for (const uid of selection.unresolvedTests) {
+  for (const f of selection.fehlend) {
+    lines.push(
+      `[verify:code]   unaufgeloest: ${f.test} "${byUid.get(f.test)?.name ?? f.test}" — gebundene Datei fehlt: ${f.file}; ` +
+        `sie steht nicht im Befehl, diese Abnahme faehrt die Spur NICHT.`,
+    );
+  }
+  for (const uid of selection.unresolvedTests.filter((u) => !selection.fehlend.some((f) => f.test === u))) {
     lines.push(
       `[verify:code]   unaufgeloest: ${uid} "${byUid.get(uid)?.name ?? uid}" — kein testRefs, keine Laufadresse; ` +
         `diese Abnahme faehrt die Spur NICHT.`,
@@ -538,6 +563,7 @@ export function buildContext(repoRoot: string, snapshotPath = snapshotPathOf(rep
     importsByTest: directImports(repoRoot, allTests),
     loadedByTest: loadedByTest(repoRoot),
     listingChange: (f) => !head.has(f) || !existsSync(join(repoRoot, f)),
+    dateiVorhanden: (f) => existsSync(join(repoRoot, f)),
     allSources,
     allTests,
   };

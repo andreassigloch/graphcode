@@ -65,6 +65,7 @@ describe('TEST-lane-reports-change: geaenderte Dateien → changeSet (CR-GC-800)
     listingChange: () => false,
     allSources: ['src/m/a.ts', 'src/m/neu.ts'],
     allTests: ['tests/a.test.ts', 'tests/b.test.ts'],
+    dateiVorhanden: () => true,
   };
 
   it('eine Quelldatei mit Knoten meldet ihren Knoten', () => {

@@ -1,6 +1,6 @@
 ---
 name: se-umbau
-version: 7
+version: 8
 description: Bestehendes ändern, ersetzen, entfernen — graph_impact und graph_tests VOR dem Löschzug, Modell-Zug im selben CR. Bei „entfernen", „ersetzen", „refactoren", „keine parallelen Pfade". Neues anlegen: se:author-req.
 ---
 
@@ -72,7 +72,7 @@ Befund.
 
 **Reihenfolge:** Erst steht der Ersatz, dann ziehen alle Verbraucher um (Erzeuger, Skills, Tests, Leser in anderen Repos), dann fällt das Alte. Die Nachweise der alten Sache wandern an den Ersatz, bevor du ihre Tests löschst. Nutzen mehrere Repos die Schnittstelle, stelle erst die Konsumenten um und entferne sie danach im besitzenden Repo.
 
-Der Modell-Zug läuft **vor** dem Löschen der Dateien: wer erst löscht, lässt das Modell falsch zurück, nicht veraltet (RC-01 auf jede `realRef`, Stubs für jede TEST-Bindung). Der Zug geht durchs Gate
+Der Modell-Zug läuft **vor** dem Löschen der Dateien: wer erst löscht, lässt das Modell falsch zurück, nicht veraltet (RC-01 auf jede `realRef`, eine Bindung auf eine gelöschte Testdatei, die `graph_tests` unter `unresolved` nennt). Der Zug geht durchs Gate
 (`graph_mutate`, nie an der JSON-Datei). Hat der Arbeitsbaum keinen Store (Lane code) und scheitert der Zug daran, melde es dem Autor:
 
 - Knoten, dessen Code weg ist → löschen, **nachdem** seine `satisfy`-Kanten einen neuen Erfüller

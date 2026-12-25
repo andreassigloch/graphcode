@@ -1,18 +1,14 @@
 /**
- * TEST-realref-materialize (BOK-CR-026 §6b) — the SCHEMA arm of the no-phantom-file
- * guarantee: graph_export scaffolds a `z.unknown()` Zod stub for every bound SCHEMA
- * whose realRef file is ABSENT, exactly as it does for a bound TEST's testRef. Without
- * it, `realRef` becoming the single SCHEMA binding still allowed "bound in the graph,
- * no artifact in the code".
+ * TEST-realref-materialize (CR-GC-1190, loest BOK-CR-026 §6b ab) — graph_export legt auch fuer eine
+ * SCHEMA-Bindung keine Datei an.
  *
- * Asserts: (a) a missing realRef file is materialized as a valid Zod stub, exporting the
- * realRef's symbol, and listed under `stubs`; (b) an EXISTING schema file is never
- * overwritten; (c) an `external` SCHEMA is skipped (its contract lives in another package);
- * the retired `concept` attribute decides nothing (contracts CR-SM-393) — a bound Alt-SCHEMA
- * carrying it is materialized like any other; (d) an unbound SCHEMA scaffolds nothing.
+ * Bis CR-GC-1190 schrieb der Export fuer jede gebundene SCHEMA ohne Datei einen `z.unknown()`-Stub.
+ * Der verdeckte die fehlende Datei wie der TEST-Platzhalter: RC-03/RC-04 sahen einen Export, wo
+ * keiner geschrieben war. Jetzt gilt: (a) die Datei hinter einer realRef-Bindung bleibt fehlen, die
+ * Antwort traegt kein `stubs`; (b) eine vorhandene Schemadatei bleibt unberuehrt, ein `external`
+ * SCHEMA und das Altattribut `concept` aendern nichts; (c) R-26 meldet nur die ungebundenen.
  *
- * Real disk Kuzu (tmp dir, never :memory:). repoRoot is the tmp dir, so all scaffolded
- * files land under it and are cleaned up. No mocks.
+ * Real disk Kuzu (tmp dir, never :memory:). repoRoot is the tmp dir. No mocks.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -28,7 +24,7 @@ function makeConfig(repoRoot: string): HarnessConfig {
   return { repoRoot, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
 }
 
-describe('TEST-realref-materialize: graph_export scaffolds missing realRef stubs (BOK-CR-026 §6b)', () => {
+describe('TEST-realref-materialize: graph_export legt fuer eine SCHEMA-Bindung auf eine fehlende Datei nichts an (CR-GC-1190)', () => {
   let tmp: string;
   let harness: GraphCodeHarness;
   let registry: ReturnType<typeof bindToolsToHarness>;
@@ -78,30 +74,22 @@ describe('TEST-realref-materialize: graph_export scaffolds missing realRef stubs
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('(a) materializes the missing realRef file as a valid Zod stub and lists it under stubs', async () => {
+  it('(a) legt fuer die fehlende realRef-Datei nichts an, und die Antwort traegt kein `stubs`', async () => {
     const res = await registry['graph_export'].handler({ force: false });
 
-    expect(res.stubs).toContain(BOUND_MISSING);
-    const abs = join(tmp, BOUND_MISSING);
-    expect(existsSync(abs)).toBe(true);
-    const content = readFileSync(abs, 'utf8');
-    expect(content).toContain("import { z } from 'zod/v4'");
-    expect(content).toContain('export const OrderRequestSchema = z.unknown();');
-    expect(content).toContain('SCHEMA-bound');
-    expect(content).toContain('TODO');
+    expect(res).not.toHaveProperty('stubs');
+    expect(existsSync(join(tmp, BOUND_MISSING))).toBe(false);
+    expect(existsSync(join(tmp, BOUND_ALT))).toBe(false);
+    // Die Bindung bleibt stehen: der Export aendert das Modell nicht.
+    const node = harness.getGraph().nodes.find((n) => n.uid === 'SCHEMA-bound')!;
+    expect(node.attributes.realRef).toEqual({ file: BOUND_MISSING, symbol: 'OrderRequestSchema' });
   });
 
-  it('(b) never overwrites an existing schema file, (c) skips external — `concept` decides nothing, (d) skips unbound', async () => {
-    const res = await registry['graph_export'].handler({ force: false });
+  it('(b) laesst eine vorhandene Schemadatei unberuehrt, (c) R-26 meldet nur die ungebundenen', async () => {
+    await registry['graph_export'].handler({ force: false });
 
-    // (b) the real file is untouched and absent from the created list.
     expect(readFileSync(join(tmp, BOUND_EXISTING), 'utf8')).toBe(SENTINEL);
-    expect(res.stubs).not.toContain(BOUND_EXISTING);
-    // (c)+(d) external and unbound SCHEMAs produce no file; the bound Alt-SCHEMA does,
-    // although it carries `concept: true`.
-    expect([...res.stubs].sort()).toEqual([BOUND_ALT, BOUND_MISSING].sort());
     expect(existsSync(join(tmp, 'src/schemas/_external.ts'))).toBe(false);
-    expect(readFileSync(join(tmp, BOUND_ALT), 'utf8')).toContain('export const AltBoundSchema = z.unknown();');
     // R-26 reports exactly the unbound ones — with or without the retired attribute.
     const r26 = harness.evaluateRules().filter((v) => v.ruleId === 'R-26').map((v) => v.elementId).sort();
     expect(r26).toEqual(['SCHEMA-alt-unbound', 'SCHEMA-unbound']);

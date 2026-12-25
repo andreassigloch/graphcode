@@ -1,18 +1,18 @@
 /**
- * TEST-testref-materialize (CR-GC-205 Item 4) — graph_export scaffolds a runnable
- * `it.todo` stub for every bound TEST whose testRefs entry file is ABSENT, so graph_tests
- * never resolves a phantom path (the spec-time materialization that replaces the
- * lenient "non-null testRefs ⇒ file may not exist yet" gap with a hard guarantee).
+ * TEST-testref-materialize (CR-GC-1190, loest CR-GC-205 Item 4 ab) — graph_export legt KEINE Datei an.
  *
- * Asserts: (a) a missing testRefs entry file is materialized as a valid it.todo stub and
- * listed under `stubs`; (b) an EXISTING test file is never overwritten; (c) an
- * unbound TEST gets nothing, and the retired `concept` attribute changes neither
- * outcome (contracts CR-SM-393); (d) after export, graph_tests resolves the
- * materialized file — a real selective run, no false-green; (e) an export of a
- * DRAFT materializes nothing and does not begin the realization (CR-SM-392).
+ * Bis CR-GC-1190 scaffoldete der Export fuer jeden gebundenen testRef mit fehlender Datei einen
+ * `it.todo`-Platzhalter. Der verdeckte die fehlende Datei: Bindung auf nie geschriebene Datei,
+ * Suite gruen, ein von Hand gesetztes `passed` blieb stehen (immo-infra, CR-INF-384). Jetzt gilt:
  *
- * Real disk Kuzu (tmp dir, never :memory:). repoRoot is the tmp dir, so all
- * scaffolded files land under it and are cleaned up. No mocks.
+ * (a) eine Bindung auf eine fehlende Datei laesst die Datei fehlen und die Antwort traegt kein
+ * `stubs`; (b) eine vorhandene Testdatei bleibt unberuehrt, das Altattribut `concept` aendert
+ * nichts; (c) graph_tests nennt die fehlende Datei unter `unresolved` und nimmt sie nicht in den
+ * Befehl, die vorhandene laeuft; (d) ein Export im Entwurf schreibt nichts und beginnt die
+ * Realisierung nicht (CR-SM-392); mit der ersten Bindung melden die uebrigen, die Datei bleibt
+ * trotzdem fehlen.
+ *
+ * Real disk Kuzu (tmp dir, never :memory:). repoRoot is the tmp dir. No mocks.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -30,7 +30,7 @@ function makeConfig(repoRoot: string): HarnessConfig {
   return { repoRoot, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
 }
 
-describe('TEST-testref-materialize: graph_export scaffolds missing testRefs stubs (CR-GC-205 Item 4)', () => {
+describe('TEST-testref-materialize: graph_export legt fuer eine Bindung auf eine fehlende Datei nichts an (CR-GC-1190)', () => {
   let tmp: string;
   let harness: GraphCodeHarness;
   let registry: ReturnType<typeof bindToolsToHarness>;
@@ -87,41 +87,40 @@ describe('TEST-testref-materialize: graph_export scaffolds missing testRefs stub
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('(a) materializes the missing testRef file as a valid it.todo stub and lists it under stubs', async () => {
+  it('(a) legt fuer die fehlende testRef-Datei nichts an, und die Antwort traegt kein `stubs`', async () => {
     const res = await registry['graph_export'].handler({ force: false });
 
-    expect(res.stubs).toContain(BOUND_MISSING);
-    const abs = join(tmp, BOUND_MISSING);
-    expect(existsSync(abs)).toBe(true);
-    const content = readFileSync(abs, 'utf8');
-    expect(content).toContain("import { describe, it } from 'vitest'");
-    expect(content).toContain('it.todo(');
-    expect(content).toContain('TEST-bound');
-    expect(content).toContain('verifies REQ-bound');
+    expect(res).not.toHaveProperty('stubs');
+    expect(existsSync(join(tmp, BOUND_MISSING))).toBe(false);
+    expect(existsSync(join(tmp, BOUND_ALT))).toBe(false);
+    // Die Bindung bleibt stehen: der Export aendert das Modell nicht.
+    const node = harness.getGraph().nodes.find((n) => n.uid === 'TEST-bound')!;
+    expect(node.attributes.testRefs).toEqual([{ file: BOUND_MISSING, case: 'does the bound thing', tool: 'vitest', level: 'unit' }]);
   });
 
-  it('(b) never overwrites an existing real test file, and (c) the retired `concept` attribute decides nothing', async () => {
-    const res = await registry['graph_export'].handler({ force: false });
+  it('(b) laesst eine vorhandene Testdatei unberuehrt; das Altattribut `concept` entscheidet nichts', async () => {
+    await registry['graph_export'].handler({ force: false });
 
-    // (b) the real file is untouched and absent from the created list.
     expect(readFileSync(join(tmp, BOUND_EXISTING), 'utf8')).toBe(SENTINEL);
-    expect(res.stubs).not.toContain(BOUND_EXISTING);
-    // (c) what decides is the binding alone: the bound Alt-TEST is materialized although it
-    // carries `concept: true`, the unbound one gets no file although it carries it too.
-    expect([...res.stubs].sort()).toEqual([BOUND_ALT, BOUND_MISSING].sort());
-    expect(readFileSync(join(tmp, BOUND_ALT), 'utf8')).toContain('TEST-alt');
-    // … and R-19 reports the unbound one (realization has begun: bindings exist).
+    // Gebunden mit und ungebunden mit `concept: true`: beide ohne Datei; R-19 meldet den ungebundenen
+    // (die Realisierung hat begonnen: es gibt Bindungen).
+    expect(existsSync(join(tmp, 'tests', '_generated-alt.test.ts'))).toBe(false);
     const r19 = harness.evaluateRules().filter((v) => v.ruleId === 'R-19').map((v) => v.elementId);
     expect(r19).toEqual(['TEST-unbound']);
   });
 
-  it('(d) after export, graph_tests resolves the materialized file — a real selective run, no phantom', async () => {
+  it('(c) graph_tests nennt die fehlende Datei unter unresolved und faehrt nur die vorhandene', async () => {
     await registry['graph_export'].handler({ force: false });
-    const res = await registry['graph_tests'].handler({ changeSet: ['REQ-bound'], depth: 1 });
+    const fehlt = await registry['graph_tests'].handler({ changeSet: ['REQ-bound'], depth: 1 });
 
-    expect(res.coverage.files).toContain(BOUND_MISSING);
-    expect(existsSync(join(tmp, res.coverage.files[0]))).toBe(true); // the file graph_tests names really exists
-    expect(res.command).toContain(BOUND_MISSING);
+    expect(fehlt.coverage.files).toEqual([]);
+    expect(fehlt.command).not.toContain(BOUND_MISSING);
+    expect(fehlt.unresolved.map((u: { id: string; reason: string }) => [u.id, u.reason.includes(BOUND_MISSING)])).toEqual([['TEST-bound', true]]);
+
+    // Gegenfall: die vorhandene Datei laeuft, ohne Befund.
+    const da = await registry['graph_tests'].handler({ changeSet: ['REQ-existing'], depth: 1 });
+    expect(da.command).toBe(`vitest run ${BOUND_EXISTING}`);
+    expect(da.unresolved).toEqual([]);
   });
 });
 
@@ -131,7 +130,7 @@ describe('TEST-testref-materialize: graph_export scaffolds missing testRefs stub
  * Entwurf Stubs schriebe UND dafuer Bindungen setzte, beendete den warnungsfreien Zustand von selbst.
  * Er tut beides nicht: materialisiert wird die DATEI einer vorhandenen Bindung, nie die Bindung.
  */
-describe('TEST-testref-materialize (e): ein Export im Entwurf beginnt die Realisierung nicht', () => {
+describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realisierung nicht', () => {
   let tmp: string;
   let harness: GraphCodeHarness;
 
@@ -171,14 +170,14 @@ describe('TEST-testref-materialize (e): ein Export im Entwurf beginnt die Realis
   // CR-SM-395) — ein offener Auftrag oder eine Bindung. Vorher: `realizationBegun` (CR-SM-392).
   const bauEroeffnet = (): boolean => isDue({ stage: 11, domain: [] }, toOntologyGraph(harness.getGraph()));
 
-  it('schreibt keinen Stub, setzt keine Bindung, und die Bindungsregeln bleiben still', async () => {
+  it('schreibt keine Datei, setzt keine Bindung, und die Bindungsregeln bleiben still', async () => {
     expect(bauEroeffnet()).toBe(false);
     expect(bindungsBefunde()).toEqual([]);
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
 
     const res = await bindToolsToHarness(harness)['graph_export'].handler({ force: false });
 
-    expect(res.stubs).toEqual([]);
+    expect(res).not.toHaveProperty('stubs');
     expect(existsSync(join(tmp, 'tests'))).toBe(false);
     expect(existsSync(join(tmp, 'src'))).toBe(false);
     expect(gebunden()).toEqual([]);
@@ -187,7 +186,7 @@ describe('TEST-testref-materialize (e): ein Export im Entwurf beginnt die Realis
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
   });
 
-  it('Positivkontrolle: mit der ersten Bindung melden die uebrigen, und nur deren Datei wird materialisiert', async () => {
+  it('Positivkontrolle: mit der ersten Bindung melden die uebrigen, die Datei bleibt trotzdem fehlen', async () => {
     await harness.mutate([
       { op: 'update-node', node: { uid: 'TEST-e', type: 'TEST', attributes: { testRefs: [{ file: 'tests/e.test.ts', tool: 'vitest' }] } } },
     ]);
@@ -195,7 +194,8 @@ describe('TEST-testref-materialize (e): ein Export im Entwurf beginnt die Realis
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
 
     const res = await bindToolsToHarness(harness)['graph_export'].handler({ force: false });
-    expect(res.stubs).toEqual(['tests/e.test.ts']);
+    expect(res).not.toHaveProperty('stubs');
+    expect(existsSync(join(tmp, 'tests', 'e.test.ts'))).toBe(false);
     expect(gebunden()).toEqual(['TEST-e']);
   });
 });

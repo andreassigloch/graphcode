@@ -1,6 +1,6 @@
 ---
 name: se-test-ui
-version: 2
+version: 3
 description: Design UI tests that verify RENDERED INTENT (the mockup), not DOM presence. Use before writing or reviewing any test for a view/component/renderer, or when a UI CR is about to close. Encodes the anti-false-green rules from the 2026-07-08 blind-render retrospective.
 ---
 
@@ -81,6 +81,6 @@ the feature is **not covered** no matter how many unit tests pass.
 
 ## Binding the test node in the graph
 
-Bind it immediately — a `TEST` must carry a real `testRefs` file, even a failing stub. A
+Bind it immediately — a `TEST` must carry a `testRefs` file that exists: write the failing test first, then bind it. A
 TEST without `testRefs` is an IOU: R-01 is satisfied by the bare `verify` edge, so the REQ reads
 "verified" over an empty promise. Never let a UI CR close against an unbound test.

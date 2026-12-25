@@ -12,7 +12,7 @@
  * Echter Disk-Kuzu im Wegwerf-Verzeichnis, keine Mocks.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -54,6 +54,9 @@ beforeEach(async () => {
   harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
   await harness.initialize();
   await harness.importGraph(SEED);
+  // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.
+  mkdirSync(join(tmp, 'tests'), { recursive: true });
+  writeFileSync(join(tmp, 'tests/attributvertraege.test.ts'), '// vorhanden\n');
   tools = bindToolsToHarness(harness);
 });
 

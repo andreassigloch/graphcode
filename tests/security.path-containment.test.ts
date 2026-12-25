@@ -74,7 +74,7 @@ describe('TEST-path-containment: no graph-driven write escapes repoRoot (CR-GC-2
     rmSync(outer, { recursive: true, force: true });
   });
 
-  it('sink 1: a traversing testRef never materializes a stub outside repoRoot', async () => {
+  it('sink 1: a traversing testRef makes the export write no file outside repoRoot', async () => {
     // The gate accepts the attribute (testRefs presence is R-19 warning-level, not a
     // block) — containment must therefore hold at the WRITE, not at the write's input.
     // CR-GC-743: the attribute is `testRefs` (list). The fixture carried the pre-CR-SM-231
@@ -92,9 +92,9 @@ describe('TEST-path-containment: no graph-driven write escapes repoRoot (CR-GC-2
 
     const result = await tools.graph_export.handler({ name: 'auth-service', views: undefined, force: false });
 
-    // TestRefSchema no longer parses a `..` path (contracts CR-GC-255), so
-    // renderTestStubs skips it: no stub, and nothing written above repoRoot.
-    expect(result.stubs).toEqual([]);
+    // TestRefSchema no longer parses a `..` path (contracts CR-GC-255); seit CR-GC-1190 legt der
+    // Export ohnehin keine Datei an: nothing written, above repoRoot or below.
+    expect(result).not.toHaveProperty('stubs');
     expect(existsSync(join(outer, 'ESCAPED-BY-EXPORT.test.ts'))).toBe(false);
     expect(existsSync(join(outer, 'nested', 'ESCAPED-BY-EXPORT.test.ts'))).toBe(false);
 

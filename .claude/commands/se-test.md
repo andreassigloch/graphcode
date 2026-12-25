@@ -1,6 +1,6 @@
 ---
 name: se-test
-version: 4
+version: 5
 description: The general red-first rule — design any test so you have seen it fail for the right reason before you trust it green. Use before writing or reviewing a test, or when a CR is about to close on "tests green". The UI-specific method is se-test-ui.
 ---
 
@@ -49,7 +49,8 @@ play-through is still missing — say which.
   effect. Move the assertion up to the effect itself.
 - **Bystander-red** — a test that fails because the model grew, a version was bumped or a neighbour repo changed. If the usual fix is to update a number, the assertion is wrong. Exception: a test meant to stay red until someone classifies a new route, a new tool or a changed contract.
 - **Vacuous-green** — a `TEST` node that points at no file, yet counted as
-  verification. Materialize a real `testRefs` entry, even a failing `it.todo` stub, before the CR closes.
+  verification. Write the test file first, then bind it: a `testRefs` entry names a file that exists, before the CR closes.
+  No export writes a placeholder; `graph_tests` names a binding to a missing file under `unresolved`.
 
 For views, renderers, and any pixel-bearing surface, use **se-test-ui** — it adds the assertion
 ladder, the four silent styling seams, and the mockup-as-acceptance-criterion gate.

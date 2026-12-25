@@ -1,6 +1,6 @@
 ---
 name: se:constraints
-version: 8
+version: 9
 description: Constraints (CREATE) — je Dimension nach Element und Eigenschaft fragen und die Antwort als nicht-funktionale REQ an Kette, Modul oder System schreiben, mit einem TEST, der den Snapshot liest. Nur architektur-bestimmende Constraints, nie ein Gewicht. Vor dem ersten Schnitt (se:top-level) oder wenn der Autor eine Entscheidung festhalten will.
 ---
 
@@ -100,13 +100,24 @@ Vorab berechnen lässt sich das nicht. Die Analyse dazu ist `se:optimize` auf An
 @kinds ["non-functional"]
 ### TEST
 + TEST-constraint-<constraint>|<was die Datei am Snapshot prüft> [__name:<Name>]
-@testRefs [{"file":"tests/constraint-<constraint>.test.ts","tool":"vitest","level":"conformance"}]
 
 ## Edges
 + FCHAIN-<kette> -satisfy-> REQ-<constraint>
 + TEST-constraint-<constraint> -verify-> REQ-<constraint>
 ```
 Nenne bei jedem `graph_mutate` dieses Skills `skill: "se:constraints"`; so zählt das Audit den Zug unter diesem Skill.
+
+**Binde den TEST erst, wenn seine Datei existiert** (CR-GC-1190). Der Batch trägt noch kein `testRefs`; der Export
+legt keine Platzhalterdatei an, und eine Bindung auf eine fehlende Datei nennt `graph_tests` unter `unresolved`.
+Schreib zuerst `tests/constraint-<constraint>.test.ts` (rot, siehe Abschnitt 5), dann hänge die Bindung in einem
+zweiten Zug an den TEST:
+
+```
+## Nodes
+### TEST
++ TEST-constraint-<constraint>|<unverändert>
+@testRefs [{"file":"tests/constraint-<constraint>.test.ts","tool":"vitest","level":"conformance"}]
+```
 
 Der Adressat ist `FCHAIN`, `MOD` oder `SYS`, wie die Tabelle ihn nennt. Die Testdatei:
 
@@ -129,15 +140,15 @@ Läuft der Skill vor `se:top-level`, gibt es noch keine Ketten und Module. Dann:
 - Benenne die Elemente, die der Schnitt anlegen muss, damit der Constraint gilt (immo-infra: ein Modul
   für die Anwendungen, ein Modul für den Datenzugang, fünf SCHEMA).
 - Schreib REQ und TEST trotzdem jetzt. Der Test ist rot und nennt in seiner Meldung die fehlenden Elemente.
-  Er wird grün, sobald der Schnitt steht.
+  Er wird grün, sobald der Schnitt steht. Schreib die Testdatei zuerst und binde sie danach (Abschnitt 4).
 - Hänge die REQ an `SYS`, solange es das Modul oder die Kette noch nicht gibt; `se-vorbereitung` legt sie
   später tiefer.
 - `se:top-level` liest die gesetzten Constraints aus `graph_metrics({ constraintCarriers: true })` als
   Vorgabe und schneidet so, dass ihre Tests grün werden.
 
-**Die ersten `testRefs` im Repo lösen `R-19` aus.** Ab dann meldet jeder laufbare TEST ohne Datei die
+**Die ersten `testRefs` im Repo lösen `R-19` aus.** Ab dann meldet jeder laufbare TEST ohne `testRefs` die
 fehlende Bindung, auch ein Abnahmetest, der nie eine Datei bekommt. Sag das dem Autor, bevor du die erste
-Testdatei bindest.
+existierende Testdatei bindest.
 
 ## 6. Herunterdeklinieren
 

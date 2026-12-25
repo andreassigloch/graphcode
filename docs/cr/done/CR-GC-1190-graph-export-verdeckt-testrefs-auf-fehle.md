@@ -61,6 +61,23 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- **Modell der Stubs:** Es gibt weder eine FUNC noch ein SCHEMA noch einen FLOW fuer `renderTestStubs`/`renderSchemaStubs` (Suche nach Name, Beschreibung und realRef). Zu entfernen waren deshalb nur Beschreibungen: `SCHEMA-export-answer` und `FLOW-export-answer` (kein `stubs` mehr), `REQ-testref-materialized` (neu: der Export legt keine Datei an; uid bleibt, Name und Satz geaendert), `TEST-testref-materialize` und `TEST-realref-materialize`. Die uid bleibt, weil Verlauf und CR-Relationen (CR-GC-205, CR-GC-1115) an ihr haengen.
+- **Zwei Anforderungen statt einer fuer die Testauswahl:** `REQ-graph-tests-fehlende-datei` (FUNC-deduce-tests) und `REQ-verify-code-fehlende-datei` (FUNC-plan-code-lane). Ein Erfueller je Anforderung und eine Testdatei je Anforderung (R-29), darum zwei Testdateien, `tests/test-auswahl.graph-tests-fehlende-datei.test.ts` und `tests/test-auswahl.verify-code-fehlende-datei.test.ts`.
+- **Teilweise fehlende Bindung:** Traegt ein TEST mehrere Dateien und fehlt nur eine, laufen die vorhandenen weiter; der TEST steht zusaetzlich unter `unresolved` mit den fehlenden Pfaden. Fehlen alle, steht er nur unter `unresolved` und zaehlt nicht unter `tests`/`resolved`.
+- **Bindung mit Werkzeug `manuell`:** wird nicht auf Existenz geprueft (Testbeschreibung von Hand, kein vitest-Lauf; unveraendert CR-GC-964). Offen bleibt, ob eine fehlende Beschreibungsdatei eigens zu melden ist.
+- **Grund in verify:code:** `SCHEMA-code-lane-plan` bleibt unveraendert (`unresolvedTests` ist eine uid-Liste). Der Grund mit Pfad steht in `lines` des Berichts und im neuen Feld `fehlend` der `Selection` (nur Typ, kein Vertrag). `AuditContext` traegt dazu `dateiVorhanden`, aus `buildContext` per `existsSync` gefuellt.
+- **Weitere Skill-Stellen:** neben den genannten (se-test, se/constraints) sagten `se-test-ui.md` („even a failing stub"), `se-umbau.md` („Stubs fuer jede TEST-Bindung") und `CLAUDE.md` des Repos (Export materialisiert Stubs) dasselbe und widersprachen sonst dem neuen Verhalten; mit angepasst, Versionen erhoeht (se-test 5, se-test-ui 3, se-umbau 8, se/constraints 9). Quelle der ausgelieferten Skills ist `.claude/commands/` dieses Repos (`shippedSkillFiles`), `.opencode` gibt es hier nicht.
+- **Altbestand-Tests mit erfundenen Dateinamen:** Fuenf Tests banden in einem tmp-Repo eine Datei, die es dort nie gab, und erwarteten sie im Befehl (`mcp.tests-deduction`, `test-von-hand`, `attributvertraege`, Paritaet in `test-selection.audit`); sie legen die Datei jetzt an. Drei Tests bauen einen `AuditContext` von Hand (`test-selection.audit` lokal, `test-selection.geladen`, `aenderungsmeldung`) und setzen das neue Pflichtfeld `dateiVorhanden: () => true`. Das Feld ist Pflicht, nicht optional: ein fehlendes Feld wuerde die Pruefung still auslassen. Sonst nichts am Altbestand.
+- **Werkzeugbeschreibungen:** die Beschreibungen von `graph_export` und `graph_tests` sind so gekuerzt, dass die Nutzlast von tools/list (Ratsche, 24300 Bytes) nicht waechst.
+- **Nicht in diesem CR:** Gate-Sperre, Sperre der Ergebnisfelder, ingest-Pruefung (CR-GC-1194), contracts (CR-SM-539).
+
+## Offen beim Schließen
+
+- Abnahme 3 (Gegenprobe am immo-infra-Snapshot, 56 Knoten von CR-INF-384): nicht gefahren. immo-infra sieht RC-15 erst mit dem contracts-Release aus CR-SM-539. → CR-GC-1194 (Punkt 4).
+- Abnahme 4 (CR-GC-205 Punkt 4 in der Leitlinie als überholt benennen; FAQ export-weg, testref-binden, testergebnis-nur-aus-lauf im aise-bok-Chat nachziehen): nicht getan. → CR-GC-1194 (Punkt 5).
+- 3 rote Fälle in tests/evaluation.rule-catalog.test.ts: die Katalogzahlen sind mit RC-15 aus CR-SM-539 veraltet (über den Link sichtbar), nicht durch diesen CR. → CR-GC-1196 (Autor 25.12.).
+- Rücklauf der Spur: 6 Testdateien ohne TEST-Knoten. Nicht untersucht, nicht aus diesem CR.
+
 ---
 
 ## Umfang laut `graph_impact`

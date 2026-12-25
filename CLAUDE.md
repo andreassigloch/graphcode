@@ -80,7 +80,7 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   (`@sigloch/contracts/se`); the gate does not call a separate `codec.validate()`.
 - **Binding completeness** — a runnable TEST carries `testRef` (**R-19**), a realized FUNC carries
   `codeRef` (**R-20**); both surface as warnings in `rules_get_violations` / `readiness`. Export
-  materializes missing testRef stubs (`it.todo`, no phantom path).
+  writes no file for a binding; `graph_tests` names a bound but missing test file under `unresolved`.
 - **Dependency direction** — `tests/import-boundaries.test.ts`: an import pointing up the layer
   order fails the suite unless it is listed as known debt, and listed debt that no longer exists
   fails it too.

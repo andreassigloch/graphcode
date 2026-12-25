@@ -149,6 +149,7 @@ describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listin
       ]),
       allSources: [],
       allTests: ['tests/liest.test.ts', 'tests/listet.test.ts', 'tests/a.test.ts'],
+      dateiVorhanden: () => true,
     };
     expect(selectForChange(['tests/a.test.ts'], c).files).toEqual(['tests/a.test.ts', 'tests/liest.test.ts']);
     expect(selectForChange(['fixtures/neu.json'], c).files).toContain('tests/listet.test.ts');
@@ -169,6 +170,7 @@ describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet ni
     loadedByTest: new Map(Object.entries(loaded).map(([t, f]) => [t, new Set(f)])),
     allSources: [],
     allTests,
+    dateiVorhanden: () => true,
   });
 
   it('eine Quelldatei ohne Knoten, aber mit gemessenem Leser: Auswahl aus der Messung', () => {

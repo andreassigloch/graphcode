@@ -11,6 +11,8 @@ Zielbild:
 1. Gate lehnt einen NEUEN testRef auf eine fehlende Datei ab: Delta (nur im Batch neu gebundene Dateien), `existsSync(repoRoot/file)`, kein Parsen; alte Bindungen bleiben. Ort wie Step 3b `unknownTypeErrors` (gate.ts:191-204). Ohne repoRoot: „nicht geprüft" sichtbar in der Antwort.
 2. graph_mutate lehnt alle Ergebnisfelder der testRefs ab (result, ranAt, evidence); nur graph_test_ingest schreibt sie. Vorher prüfen: Replay über `graphcode merge` und graph-view-edit.
 3. graph_test_ingest mit `results` prüft Datei und lebende Fälle (planIngest, verification-report.ts:168-205; Feld aus CR-SM-539).
+4. Aus CR-GC-1190 (Abnahme 3): nach dem contracts-Release die Gegenprobe am immo-infra-Snapshot fahren; RC-15 nennt die 56 Knoten von CR-INF-384.
+5. Aus CR-GC-1190 (Abnahme 4): CR-GC-205 Punkt 4 in der Leitlinie als überholt benennen; FAQ export-weg, testref-binden, testergebnis-nur-aus-lauf im aise-bok-Chat nachziehen.
 
 Testplan (rot zuerst): neuer testRef auf fehlende Datei → block mit TEST und Pfad; Alteintrag auf fehlende Datei + nur Namensänderung → angewandt; Alteintrag + neue vorhandene Datei → angewandt; result passed von Hand → block; ingest results passed auf todo-only-Datei → abgelehnt/unresolved.
 

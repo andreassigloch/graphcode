@@ -13,7 +13,7 @@
 import { join, dirname, resolve, relative, isAbsolute, basename } from 'node:path';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, unlinkSync } from 'node:fs';
 import { z } from 'zod/v4';
-import { exportGraphJson, exportMarkdown, renderTestStubs, renderSchemaStubs, MarkdownViewSchema, MARKDOWN_VIEWS, VIEW_FILENAMES } from './exporter.js';
+import { exportGraphJson, exportMarkdown, MarkdownViewSchema, MARKDOWN_VIEWS, VIEW_FILENAMES } from './exporter.js';
 import { clearExportPending } from '../kernel/export-marker.js';
 import { writeSnapshotStamp } from '../kernel/snapshot-stamp.js';
 import { countUnfedMutations } from './trajectory.js';
@@ -35,7 +35,6 @@ export const GraphExportAnswerSchema = z.object({
     edges: z.number().int().nonnegative(),
   }),
   views: z.array(z.object({ view: MarkdownViewSchema, path: z.string().min(1), bytes: z.number().int().nonnegative() })),
-  stubs: z.array(z.string().min(1)),
   unfedMutations: z.number().int().positive().optional(),
 });
 export type GraphExportAnswer = z.infer<typeof GraphExportAnswerSchema>;
@@ -170,8 +169,7 @@ export function bindExportTools(ctx: ToolPort) {
     name: 'graph_export',
     description:
       'Re-export the live graph to commit-able docs — the ONE sync path. Writes the canonical ' +
-      'docs/graph/<name>.graph.json plus the deterministic docs/views/*.md, and materializes a stub ' +
-      'behind any binding that would otherwise point at a phantom path. Take it after authoring, so ' +
+      'docs/graph/<name>.graph.json plus the deterministic docs/views/*.md and no test or schema file. Take it after authoring, so ' +
       'the next session has a readable SSOT. REFUSES to clobber a foreign or stale drop (its own ' +
       'audited deletes pass without `force`). `unfedMutations` names gate writes that bypassed the ' +
       'tool layer.',
@@ -277,22 +275,6 @@ export function bindExportTools(ctx: ToolPort) {
           return { view: v, path: rel, bytes: Buffer.byteLength(md) };
         });
 
-        // Stub materialization: scaffold the artifact behind a binding whose file is
-        // ABSENT, so a binding never resolves to a phantom path. Both arms are
-        // existence-checked and NEVER overwrite a real file.
-        //   TEST   → `it.todo` for a bound testRef (CR-GC-205 Item 4)
-        //   SCHEMA → `z.unknown()` export for a bound realRef (BOK-CR-026 §6b)
-        const stubs: string[] = [];
-        for (const stub of [...renderTestStubs(graph), ...renderSchemaStubs(graph)]) {
-          // The renderers already drop a stub whose ref fails TestRefSchema/RealRefSchema
-          // (CR-GC-255: `..`/absolute no longer parse) — this is the backstop, not the check.
-          const abs = assertInRepo(repoRoot, stub.file);
-          if (existsSync(abs)) continue;
-          mkdirSync(dirname(abs), { recursive: true });
-          writeFileSync(abs, stub.content);
-          stubs.push(stub.file);
-        }
-
         // CR-GC-449: die Marke ist der einzige repoRoot-seitige Zähler ANGEWENDETER
         // Gate-Mutationen — vor dem Löschen also die Frage stellen, die sie als
         // einzige beantworten kann: wie viele davon hat der Repo-Feed nie gesehen?
@@ -318,7 +300,6 @@ export function bindExportTools(ctx: ToolPort) {
         return GraphExportAnswerSchema.parse({
           graphJson: { path: jsonRel, bytes: Buffer.byteLength(jsonWithVersion), nodes: graph.nodes.length, edges: graph.edges.length },
           views: written,
-          stubs,
           ...(unfedMutations > 0 ? { unfedMutations } : {}),
         });
       });

@@ -18,7 +18,7 @@
  * Real disk Kuzu (temp dir, never :memory:). No mocks.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -76,6 +76,9 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
     harness = new GraphCodeHarness(makeConfig(tmp), storage);
     await harness.initialize();
     await harness.importGraph(fixture);
+    // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.
+    mkdirSync(join(tmp, 'tests'), { recursive: true });
+    for (const f of ['tests/feature-a.test.ts', 'tests/feature-b.test.ts']) writeFileSync(join(tmp, f), '// vorhanden\n');
   });
 
   afterEach(async () => {

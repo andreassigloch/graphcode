@@ -19,7 +19,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -207,6 +207,9 @@ describe('Parität: Store-Pfad und Snapshot-Pfad sehen dasselbe', () => {
     );
     await harness.initialize();
     await harness.importGraph(fixture);
+    // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl — die gebundenen Dateien muessen existieren.
+    mkdirSync(join(tmp, 'tests'), { recursive: true });
+    for (const f of ['tests/alpha.test.ts', 'tests/beta.test.ts']) writeFileSync(join(tmp, f), '// vorhanden\n');
   });
 
   afterAll(async () => {
@@ -456,6 +459,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       importsByTest: new Map(),
       loadedByTest: new Map([['tests/alpha.test.ts', new Set<string>()], ['tests/beta.test.ts', new Set<string>()]]),
       allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'],
+      dateiVorhanden: () => true, // CR-GC-1190: beide Dateien der Fixture gelten als vorhanden
     };
     const result = selectForChange(['src/x/thing.ts'], local);
 
