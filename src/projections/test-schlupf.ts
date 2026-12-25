@@ -16,6 +16,7 @@
  */
 import { z } from 'zod/v4';
 import type { Graph } from '@sigloch/graph-api-core';
+import { leseVitestBericht } from './verification-report.js';
 
 /** CR-GC-1047: die CR-Kennungen einer Commit-Nachricht, in der Reihenfolge des ersten Auftretens, ohne Doppelte. */
 export function crIdsAusNachricht(nachricht: string): string[] {
@@ -86,16 +87,14 @@ export function dauerVon(
   auswahl: readonly string[],
   relativ: (abs: string) => string,
 ): { auswahlMs: number; vollMs: number } {
-  const json = z
-    .object({ testResults: z.array(z.object({ name: z.string(), startTime: z.number(), endTime: z.number() })) })
-    .parse(JSON.parse(bericht));
   const a = new Set(auswahl);
   let auswahlMs = 0;
   let vollMs = 0;
-  for (const t of json.testResults) {
-    const ms = Math.max(0, t.endTime - t.startTime);
-    vollMs += ms;
-    if (a.has(relativ(t.name))) auswahlMs += ms;
+  for (const t of leseVitestBericht(bericht)) {
+    // Ohne Start und Ende gibt es keine Laufzeit — laut abbrechen, nie als 0 mitzaehlen.
+    if (t.dauerMs === undefined) throw new Error(`dauerVon: ${t.name} traegt keine Laufzeit (startTime/endTime fehlen)`);
+    vollMs += t.dauerMs;
+    if (a.has(relativ(t.name))) auswahlMs += t.dauerMs;
   }
   return { auswahlMs: Math.round(auswahlMs), vollMs: Math.round(vollMs) };
 }
@@ -181,10 +180,6 @@ export const LaufUrteilSchema = z.discriminatedUnion('beleg', [
 ]);
 export type LaufUrteil = z.infer<typeof LaufUrteilSchema>;
 
-const VitestBerichtSchema = z.object({
-  testResults: z.array(z.object({ name: z.string(), status: z.string() })),
-});
-
 /**
  * Das Urteil über einen vitest-Lauf (CR-GC-854). Die roten Dateien kommen aus dem Bericht; ein
  * Lauf ist nur dann ein Beleg, wenn vitest einen Bericht schrieb UND Bericht und Exit dasselbe
@@ -205,10 +200,10 @@ function urteilAusLauf(eingang: VitestLauf, relativ: (abs: string) => string): L
   if (lauf.bericht === undefined) {
     return { beleg: false, grund: `vitest endete ohne Bericht (${exit}) — der Lauf ist unvollstaendig.` };
   }
-  const json = VitestBerichtSchema.parse(JSON.parse(lauf.bericht));
-  const rot = json.testResults.filter((t) => t.status === 'failed').map((t) => relativ(t.name)).sort();
+  const dateien = leseVitestBericht(lauf.bericht);
+  const rot = dateien.filter((t) => t.status === 'failed').map((t) => relativ(t.name)).sort();
   if (lauf.status !== 0 && rot.length === 0) {
     return { beleg: false, grund: `vitest meldet rot (${exit}), der Bericht nennt keine rote Datei — ein Fehler ausserhalb eines Tests.` };
   }
-  return { beleg: true, rot, gesamt: json.testResults.length };
+  return { beleg: true, rot, gesamt: dateien.length };
 }

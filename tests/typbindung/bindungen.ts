@@ -34,6 +34,7 @@ import { LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfZeileSc
 import { planCodeLane as fn_FUNC_plan_code_lane } from '../../src/projections/test-selection-audit.js';
 import { materializeTrajectory as fn_FUNC_emit_trajectory } from '../../src/projections/trajectory.js';
 import { TypbindungEingabeSchema as TypbindungEingabeSchema_SCHEMA_typbindung_eingabe, TypbindungErgebnisSchema as TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis, typbindungen as fn_FUNC_erzeuge_typbindung } from '../../src/projections/typbindung.js';
+import { VitestBerichtTextSchema as VitestBerichtTextSchema_SCHEMA_vitest_bericht_text, VitestDateienSchema as VitestDateienSchema_SCHEMA_vitest_dateien, leseVitestBericht as fn_FUNC_lese_vitest_bericht } from '../../src/projections/verification-report.js';
 import { VerlaufAmRepoEingabeSchema as VerlaufAmRepoEingabeSchema_SCHEMA_verlauf_request } from '../../src/projections/verlauf-repo.js';
 import { VerlaufSchema as VerlaufSchema_SCHEMA_verlauf, rechneVerlauf as fn_FUNC_stand_verlauf } from '../../src/projections/verlauf.js';
 import { VertragstestBerichtSchema as VertragstestBerichtSchema_SCHEMA_vertragstest_bericht, VertragstestSatzSchema as VertragstestSatzSchema_SCHEMA_vertragstest_satz, erzeugeVertragstests as fn_FUNC_erzeuge_vertragstests } from '../../src/projections/vertragstest.js';
@@ -78,7 +79,7 @@ export const _FUNC_arbeitsmenge_schneiden: (p1: z.infer<typeof ArbeitsmengeSchem
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_audit_trail: (p1: z.infer<typeof AuditTrailInputSchema_SCHEMA_audit_trail_input>) => (z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) | Promise<z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>> = fn_FUNC_audit_trail;
 // FUNC-authoring-guide: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-auto-export: nicht prüfbar — mehrere Operationen: SCHEMA-harness-handle, SCHEMA-mutate-result
+// FUNC-auto-export: nicht prüfbar — mehrere Operationen: SCHEMA-aufruf-ohne-daten, SCHEMA-harness-handle, SCHEMA-mutate-result
 // FUNC-auto-export-cancel: nicht prüfbar — nicht exportiert
 // FUNC-auto-export-flush: nicht prüfbar — nicht exportiert
 // FUNC-bind-tools — src/surface/mcp-tools.ts#bindToolsToHarness
@@ -192,6 +193,8 @@ export const _FUNC_intent_abdeckung: (p1: z.infer<typeof IntentCoverageAnfrageSc
 // FUNC-lauf-urteil — src/projections/test-schlupf.ts#laufUrteil
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_lauf_urteil: (p1: z.infer<typeof VitestLaufSchema_SCHEMA_vitest_lauf>) => (z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>) | Promise<z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>> = fn_FUNC_lauf_urteil;
+// FUNC-lese-vitest-bericht — src/projections/verification-report.ts#leseVitestBericht
+export const _FUNC_lese_vitest_bericht: (p1: z.infer<typeof VitestBerichtTextSchema_SCHEMA_vitest_bericht_text>) => (z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>) | Promise<z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>> = fn_FUNC_lese_vitest_bericht;
 // FUNC-list-elements: nicht prüfbar — Richtung offen: FLOW-store-query
 // FUNC-load-config — src/kernel/config.ts#loadGraphcodeConfig
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)

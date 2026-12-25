@@ -3709,7 +3709,7 @@
       ]
     },
     "tests/engpass-ein-leser.test.ts": {
-      "hash": "12344876475be515",
+      "hash": "ae946a39246dead9",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -3943,6 +3943,7 @@
         "tests/helpers/nachspielen-rein.ts",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
+        "tests/hooks.applied-delta.test.ts",
         "tests/hooks.deny-hand-test-selection.test.ts",
         "tests/hooks.deny-headless-question.test.ts",
         "tests/hooks.deny-snapshot-read.test.ts",
@@ -4154,6 +4155,7 @@
         "tests/vertrag/",
         "tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-anchor-coverage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-applied-delta.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
@@ -4161,6 +4163,7 @@
         "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-auto-export-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
@@ -4212,6 +4215,7 @@
         "tests/vertrag/SCHEMA-help-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-hinweis-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-hinweis-aus-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-hook-data.vertrag.test.ts",
         "tests/vertrag/SCHEMA-hook-result.vertrag.test.ts",
         "tests/vertrag/SCHEMA-impact-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts",
@@ -4300,6 +4304,8 @@
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-umbau-hinweis.vertrag.test.ts",
         "tests/vertrag/SCHEMA-umfang.vertrag.test.ts",
         "tests/vertrag/SCHEMA-update-event.vertrag.test.ts",
@@ -4319,6 +4325,7 @@
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
+        "tests/vitest-bericht-leser.test.ts",
         "tests/vorspann.test.ts",
         "tests/werkzeug-eingang-geparst.test.ts",
         "tests/werkzeug-register-typ.test.ts",
@@ -29447,6 +29454,33 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts": {
+      "hash": "47aa34888bf6b81c",
+      "liest": [],
+      "laedt": [
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts": {
+      "hash": "66cb6c641e181f4a",
+      "liest": [],
+      "laedt": [
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts": {
+      "hash": "32701c06799007ae",
+      "liest": [],
+      "laedt": [
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts": {
       "hash": "d333010379721ade",
       "liest": [],
@@ -29729,6 +29763,16 @@
         "src/surface/vertragstest-verb.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vitest-bericht-leser.test.ts": {
+      "hash": "679b9b3917fe6d12",
+      "liest": [],
+      "laedt": [
+        "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

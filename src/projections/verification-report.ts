@@ -224,11 +224,60 @@ export function planWithdrawal(graph: Graph, impactedTestUids: string[], frisch:
 }
 
 /**
- * Der vitest-JSON-Report, auf die zwei Felder reduziert, die hier zählen.
- * `--reporter=json` liefert `testResults[] = {name, status, assertionResults[]}`.
+ * Der vitest-JSON-Bericht (`--reporter=json`), wie ihn jeder Leser sieht (CR-GC-1186).
+ *
+ * `name` und `status` trägt jede Datei; Zeiten und Fälle fehlen in knappen Berichten und bleiben dann
+ * `undefined` — nie 0, nie `passed`. Der Schlüssel `testResults` steht NUR hier: wer den Bericht liest,
+ * ruft `leseVitestBericht` (Engstelle „Vitest-Bericht lesen", `tests/engpass-ein-leser.test.ts`).
  */
-interface VitestJsonReport {
-  testResults?: Array<{ name?: string; status?: string; assertionResults?: Array<{ status?: string }> }>;
+export const VitestBerichtSchema = z.object({
+  testResults: z.array(
+    z.object({
+      name: z.string(),
+      status: z.string(),
+      startTime: z.number().optional(),
+      endTime: z.number().optional(),
+      assertionResults: z.array(z.object({ status: z.string().optional() })).optional(),
+    }),
+  ),
+});
+
+/** Der Text des vitest-Berichts (JSON), wie `vitest --reporter=json` ihn schreibt; Eingang des Lesers (CR-GC-1186). */
+export const VitestBerichtTextSchema = z.string();
+
+/** Eine Testdatei des Berichts: Datei-Status, Status je Fall und Laufzeit (nur wenn Start und Ende da sind). */
+export const VitestDateiSchema = z.object({
+  name: z.string(),
+  status: z.string(),
+  faelle: z.array(z.string().optional()),
+  dauerMs: z.number().optional(),
+});
+export type VitestDatei = z.infer<typeof VitestDateiSchema>;
+
+/** Die Dateien des Berichts: Ausgang des Lesers. */
+export const VitestDateienSchema = z.array(VitestDateiSchema);
+
+/**
+ * Der eine Leser des vitest-Berichts. Kein JSON, ohne Feld `testResults` oder mit einer Datei ohne
+ * `name`/`status` scheitert er laut — ein Bericht, den niemand lesen kann, ist kein leerer Bericht.
+ */
+export function leseVitestBericht(raw: z.infer<typeof VitestBerichtTextSchema>): z.infer<typeof VitestDateienSchema> {
+  let json: unknown;
+  try {
+    json = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`leseVitestBericht: not valid JSON — ${err instanceof Error ? err.message : String(err)}`);
+  }
+  const bericht = VitestBerichtSchema.safeParse(json);
+  if (!bericht.success) {
+    throw new Error(`leseVitestBericht: not a vitest \`--reporter=json\` report (\`testResults\` with name and status per file) — ${bericht.error.message}`);
+  }
+  return bericht.data.testResults.map((t) => ({
+    name: t.name,
+    status: t.status,
+    faelle: (t.assertionResults ?? []).map((c) => c.status),
+    ...(t.startTime !== undefined && t.endTime !== undefined ? { dauerMs: Math.max(0, t.endTime - t.startTime) } : {}),
+  }));
 }
 
 /**
@@ -239,28 +288,14 @@ interface VitestJsonReport {
  * Ein unbekannter Status darf nie nach grün aufgerundet werden.
  */
 export function parseVitestJson(raw: string): RunnerFileResult[] {
-  let report: VitestJsonReport;
-  try {
-    report = JSON.parse(raw) as VitestJsonReport;
-  } catch (err) {
-    throw new Error(`parseVitestJson: not valid JSON — ${err instanceof Error ? err.message : String(err)}`);
-  }
-  if (!Array.isArray(report.testResults)) {
-    throw new Error("parseVitestJson: no `testResults` array — is this a vitest `--reporter=json` report?");
-  }
-
-  const out: RunnerFileResult[] = [];
-  for (const file of report.testResults) {
-    if (typeof file.name !== 'string' || file.name.length === 0) continue;
-    const cases = file.assertionResults ?? [];
+  return leseVitestBericht(raw).map((file) => {
     let result: TestResultValue;
     if (file.status === 'passed') result = 'passed';
     else if (file.status === 'failed') result = 'failed';
-    else if (cases.length > 0 && cases.every((c) => c.status === 'skipped' || c.status === 'pending')) result = 'skipped';
+    else if (file.faelle.length > 0 && file.faelle.every((c) => c === 'skipped' || c === 'pending')) result = 'skipped';
     else result = 'pending';
-    out.push({ file: file.name, result });
-  }
-  return out;
+    return { file: file.name, result };
+  });
 }
 
 /**

@@ -25,10 +25,19 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wer liest den vitest-JSON-Bericht? | Nur `leseVitestBericht` (verification-report.ts); jeder weitere Verbraucher liest darüber. Die Engstelle „Vitest-Bericht lesen" in engpass-ein-leser.test.ts hat genau diesen Eintrag. | Ein Leser legt `todo`/`skipped` einmal aus (testergebnis-nur-aus-lauf, eine-quelle-je-information). |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Der eine Leser ist `leseVitestBericht` in `verification-report.ts` mit dem Zod-Schema `VitestBerichtSchema` (`name`, `status` je Datei Pflicht; Zeiten und Faelle optional). Er liefert Datei-Status und Fall-Status unveraendert; die Abbildung nach `passed/failed/skipped/pending` bleibt in `parseVitestJson`, das Urteil `failed` in `laufUrteil`. Grund: `todo`/`skipped` werden nie im Leser zu gruen gerundet.
+- `parseVitestJson` verlangt jetzt `name` und `status` je Datei und scheitert laut; vorher ueberging es eine Datei ohne `name` still. Das ist strenger, nicht lockerer (ein echter vitest-Bericht traegt beide immer).
+- `dauerVon` bricht weiter laut ab, wenn Start oder Ende einer Datei fehlen (vorher Zod-Fehler, jetzt `Error` mit Dateiname).
+- Jeder FLOW des Lesers hat sein eigenes Zod-Schema (`VitestBerichtTextSchema` Eingang, `VitestDateienSchema` Ausgang) statt beide an `VitestBerichtSchema` zu hängen. Grund: sonst neuer Eintrag in tests/typbindung/altlast.json (Zuwachs, Entscheidung des Autors 25.12.).
+- `graph_test_ingest` (FUNC-test-ingest) ruft den Leser über `parseVitestJson` ebenfalls: eigene FLOW-ingest-vitest-bericht/-dateien auf dieselben SCHEMA (IO-02: ein Erzeuger je FLOW; gemeldet vom Commit-Hook RC-13).
+- `dauerVon` (test-schlupf.ts:93) bleibt ohne eigene FUNC (Altbestand).
+- Der Schluessel `testResults` steht nur noch in `verification-report.ts`; die Engstelle hat einen Eintrag.
 
 ---
 

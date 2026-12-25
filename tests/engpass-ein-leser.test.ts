@@ -98,12 +98,12 @@ const ENGPAESSE: Array<{ name: string; muster: RegExp; erlaubt: string[]; warum:
   {
     name: 'Vitest-Bericht lesen',
     muster: /\btestResults\b/,
-    erlaubt: ['src/projections/verification-report.ts', 'src/projections/test-schlupf.ts'],
+    erlaubt: ['src/projections/verification-report.ts'],
     nurSrc: true,
     warum:
-      'Der JSON-Bericht von vitest wird in `parseVitestJson` (verification-report.ts) gelesen, mit der Regel ' +
-      '"unbekannter Status nie nach gruen". test-schlupf.ts liest ihn mit zwei eigenen Schemas ein zweites Mal — ' +
-      'ein bestehender zweiter Weg (Item-Vorschlag im CR-GC-1173). Ein dritter Leser ist eine dritte Auslegung.',
+      'Der JSON-Bericht von vitest wird an GENAU EINER Stelle gelesen — `leseVitestBericht` (verification-report.ts), ' +
+      'mit einem Zod-Schema (CR-GC-1186). `parseVitestJson`, `laufUrteil` und `dauerVon` rufen ihn. ' +
+      'Wer daneben `testResults` selbst liest, legt den Bericht ein weiteres Mal aus.',
   },
   {
     name: 'Drift-Marke EXPORT_PENDING',
