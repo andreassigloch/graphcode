@@ -10,6 +10,7 @@
  * @author andreas@siglochconsulting
  */
 import { join } from 'node:path';
+import { DEFAULT_CONFIG, type ContextLimitTokens } from '../kernel/config.js';
 import { readFileSync } from 'node:fs';
 import { MODELING_ELEMENT_TYPES, toElementUid } from '@sigloch/contracts/se';
 import { MARKDOWN_VIEWS, VIEW_FILENAMES, type MarkdownView } from '@sigloch/graphcode-client';
@@ -56,7 +57,7 @@ export function skillTableRows(): string[] {
  * Was NICHT hier steht: wann man welches Werkzeug nimmt (das sagt seine Beschreibung, ein Satz),
  * was eine Regel bedeutet (`graph_help`, auf Abruf), welcher Schritt wann kommt (der Skill).
  */
-export function guardrailsContent(): string {
+export function guardrailsContent(contextLimit: ContextLimitTokens = DEFAULT_CONFIG.contextLimitTokens): string {
   return [
     '# graphcode — Harness Guardrails',
     '',
@@ -71,7 +72,7 @@ export function guardrailsContent(): string {
     '- One session = one CR or one group of independent CRs. Spec work and side topics get their own.',
     '- Enter through the CR file and the context slice of its carriers, never by listing the whole model.',
     '- If your host defers tool schemas, load all graph readers in one call.',
-    '- New session after each milestone or at about 150 k tokens of context: every turn re-reads all of it.',
+    `- Every turn re-reads all of it: at about ${Math.round(contextLimit / 1000)} k tokens close the CR, update the run sheet, keep working; the tool compacts.`,
     '- Put independent reads in one turn; run a repeated check as one script with short output.',
     '- Dry-run a deploy script locally before you run it on the target environment.',
     '',

@@ -1,7 +1,8 @@
 /**
  * TEST-warn-context-size — CR-GC-1139: liegt der Kontext der Sitzung ueber der Grenze, erfahren
  * Nutzer und Agent es bei jedem Prompt. Gemessen ueber 367 Sitzungsprotokolle: 33 von 69
- * Hauptsitzungen liefen ueber 200 k Kontext, die Regel in GRAPHCODE.md nennt rund 150 k.
+ * Hauptsitzungen liefen ueber 200 k Kontext. Seit CR-GC-1192 gilt eine Grenze (contextLimitTokens, 200 k),
+ * und die Meldung sagt: CR schliessen, Laufzettel nachtragen, weiterarbeiten.
  *
  * Laeuft das echte UserPromptSubmit-Shell-Hook mit einem Protokoll aus Zeilen im Format von
  * Claude Code. Der Hook blockiert nie: jeder Fall endet mit Exit 0.
@@ -43,7 +44,11 @@ describe('TEST-warn-context-size: CR-GC-1139 Meldung ueber der Kontextgrenze', (
     expect(r.json.systemMessage).toContain('212 k');
     expect(r.json.systemMessage).toContain('150 k');
     expect(r.json.systemMessage).toContain('CR-GC-1139');
-    expect(r.json.systemMessage).toMatch(/new session/);
+    expect(r.json.systemMessage).toMatch(/Close the current CR/);
+    expect(r.json.systemMessage).toMatch(/run sheet/);
+    expect(r.json.systemMessage).toMatch(/keep working/);
+    expect(r.json.systemMessage).toMatch(/compact/);
+    expect(r.json.systemMessage).not.toMatch(/new session/i);
     expect(r.json.hookSpecificOutput.hookEventName).toBe('UserPromptSubmit');
     expect(r.json.hookSpecificOutput.additionalContext).toBe(r.json.systemMessage);
   });

@@ -30,7 +30,7 @@ import { z } from 'zod';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hostname } from 'node:os';
-import { PACKAGE_NAME } from './scaffold-templates.js';
+import { OPENCODE_CONTEXT_NOTE, PACKAGE_NAME } from './scaffold-templates.js';
 // CR-GC-538: die Bestandsquelle. Dieselbe Funktion, die `graphcode skills sync` fährt —
 // im Trockenlauf, damit `--check` nichts schreibt.
 import { packageRepoKind } from './scaffold.js';
@@ -349,6 +349,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
     );
   }
   report.steps.push(`Artefakte: von ${target} geschrieben`);
+  report.steps.push(OPENCODE_CONTEXT_NOTE);
 
   if (opts.global) {
     const g = run('npm', ['install', '-g', `${PACKAGE_NAME}@${target}`], repoRoot);

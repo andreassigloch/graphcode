@@ -13,7 +13,7 @@ import { existsSync } from 'node:fs';
 import { join, delimiter } from 'node:path';
 import { z } from 'zod';
 import { scaffold, InstallResultSchema } from './scaffold.js';
-import { GUARDRAILS_FILE, STEERING_FILE } from './scaffold-templates.js';
+import { GUARDRAILS_FILE, OPENCODE_CONTEXT_NOTE, STEERING_FILE } from './scaffold-templates.js';
 
 export type Run = (cmd: string, args: string[], cwd: string) => { status: number; stdout: string; stderr: string };
 /** Liegt ein Programm dieses Namens im PATH? */
@@ -107,6 +107,8 @@ export function formatInit(report: InitReport): string {
   lines.push(
     `       Read ${GUARDRAILS_FILE}, then call graph_readiness — where does the project stand, and what is the next step?`,
     `  4. Read ${STEERING_FILE}: the decisions only you make.`,
+    '',
+    OPENCODE_CONTEXT_NOTE,
   );
   return lines.join('\n') + '\n';
 }

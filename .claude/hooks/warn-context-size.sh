@@ -3,11 +3,13 @@
 #
 # Every turn re-reads the whole context. Measured over 367 session logs (2026-10-16 .. 2026-12-13):
 # 61 % of the cost is cache reading, half of the cost lies in turns above 200 k context, and 33 of
-# 69 main sessions passed that mark. GRAPHCODE.md asks for a new session at around 150 k; nobody
-# sees the mark fall while working — this hook says it.
+# 69 main sessions passed that mark. Nobody sees the mark fall while working — this hook says it.
+# CR-GC-1192: the limit is `contextLimitTokens` of graphcode.config.jsonc (start value 200 k); init/upgrade
+# write it as the argument below and as `autoCompactWindow`, so the tool compacts at the same mark.
+# At the mark the session does not stop: close the CR, bring the run sheet up to date, keep working.
 #
 # Not a deny hook: it never blocks and always exits 0 (FAQ hook-blockiert-nicht).
-# The limit stands in ONE place: the first argument of the registered command in settings.json.
+# The limit comes from ONE place, the config; here it is the first argument of the registered command in settings.json.
 # This script carries no value of its own; without a valid limit it says so in one sentence.
 # Context of a turn = input + cache read + cache write of the last model answer of the main
 # session in the transcript (`transcript_path`). A subagent's answer does not count.
@@ -37,6 +39,6 @@ esac
 [ "$context" -gt "$limit" ] || exit 0
 
 jq -n --argjson c "$context" --argjson l "$limit" '
-  ("graphcode: this session carries \(($c / 1000) | round) k tokens of context, above the limit of \(($l / 1000) | round) k (CR-GC-1139). Every turn re-reads all of it. Close the current CR, then start a new session and enter it through the CR file and graph_context of its carriers.") as $m
+  ("graphcode: this session carries \(($c / 1000) | round) k tokens of context, above the limit of \(($l / 1000) | round) k (CR-GC-1139). Every turn re-reads all of it. Close the current CR, bring its run sheet up to date, and keep working: the tool compacts the context.") as $m
   | {systemMessage: $m, hookSpecificOutput: {hookEventName: "UserPromptSubmit", additionalContext: $m}}'
 exit 0

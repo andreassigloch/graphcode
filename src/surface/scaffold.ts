@@ -63,6 +63,7 @@ import {
   OPENCODE_PLUGIN,
   isGraphcodeHookEntry,
   mergedSettingsContent,
+  contextLimitOfSettings,
   mcpConfigContent,
   opencodeConfigContent,
   hostConfigWithoutGraphcode,
@@ -75,7 +76,7 @@ import { guardrailsContent, steeringContent } from './scaffold-docs.js';
 import { gitignoreSichern } from './gitignore.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { KNOWLEDGE_HOOK, knowledgePathOf, knowledgePathOfSettings, resolveKnowledgePath } from './wissensdatei.js';
-import { CONFIG_FILENAME } from '../kernel/config.js';
+import { CONFIG_FILENAME, loadGraphcodeConfig } from '../kernel/config.js';
 
 
 /** `CliCommand` — the actions of this installer; the `action` field of `InstallResult` (SCHEMA-install-result). The verbs of the CLI are `CliVerbSchema` (SCHEMA-cli-command). */
@@ -233,7 +234,7 @@ function removeOpencodePlugin(repoRoot: string, res: InstallResult): void {
  * and register them in `.claude/settings.json` (CR-GC-214). Idempotent (byte-identical
  * re-write = `preserved`). Without this, consumer-repo agents have no read/write enforcement.
  */
-function installHooks(repoRoot: string, res: InstallResult, knowledgePath: string | null): void {
+function installHooks(repoRoot: string, res: InstallResult, knowledgePath: string | null, contextLimit: number): void {
   const srcDir = packagedHooksDir();
   const files = shippedHookFiles();
   if (files.length === 0) return; // hooks not packaged — substrate still installs.
@@ -249,7 +250,7 @@ function installHooks(repoRoot: string, res: InstallResult, knowledgePath: strin
   // Register, merging so a member's own hooks + other settings keys survive.
   const abs = join(repoRoot, SETTINGS_FILE);
   const existingRaw = existsSync(abs) ? readFileSync(abs, 'utf8') : null;
-  writeArtifact(abs, SETTINGS_FILE, mergedSettingsContent(existingRaw, knowledgePath), res);
+  writeArtifact(abs, SETTINGS_FILE, mergedSettingsContent(existingRaw, knowledgePath, contextLimit), res);
 }
 
 /**
@@ -275,6 +276,9 @@ function removeHooks(repoRoot: string, res: InstallResult): void {
       else delete nextHooks[event];
     }
     const next: SettingsShape = { ...existing };
+    // CR-GC-1192: `autoCompactWindow` geht mit, wenn es der Wert ist, den wir aus dem Hook-Argument erzeugt haben;
+    // ein eigener Wert des Repos bleibt.
+    if (next.autoCompactWindow !== undefined && next.autoCompactWindow === contextLimitOfSettings(existing)) delete next.autoCompactWindow;
     if (Object.keys(nextHooks).length === 0) delete next.hooks;
     else next.hooks = nextHooks as SettingsShape['hooks'];
     if (Object.keys(next).length === 0) {
@@ -352,6 +356,7 @@ export async function scaffold(
 
   switch (action) {
     case 'init': {
+      const contextLimit = loadGraphcodeConfig(repoRoot).config.contextLimitTokens; // CR-GC-1192
       // The per-repo workspace dir. The Kuzu store opens lazily under it on first
       // `graphcode mcp`; init only ensures the parent exists (no fake store).
       if (existsSync(graphcodeAbs)) {
@@ -367,12 +372,12 @@ export async function scaffold(
         opencodeConfigContent(repoRoot, readIfExists(opencodeAbs), knowledge),
         res,
       );
-      writeArtifact(guardrailsAbs, GUARDRAILS_FILE, guardrailsContent(), res);
+      writeArtifact(guardrailsAbs, GUARDRAILS_FILE, guardrailsContent(contextLimit), res);
       // CR-GC-322: the human's companion doc. Shipped copy, so `update` REFRESHES it
       // like the guardrails — it carries no user content to preserve.
       writeArtifact(steeringAbs, STEERING_FILE, steeringContent(), res);
       installSkills(repoRoot, res);
-      installHooks(repoRoot, res, knowledge.raw);
+      installHooks(repoRoot, res, knowledge.raw, contextLimit);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
@@ -380,6 +385,10 @@ export async function scaffold(
     }
 
     case 'update': {
+      // CR-GC-915/1095: ein neues Pflichtfeld (Policy, frameTextLanguage) wuerde den Host am Start brechen.
+      // CR-GC-1192: zuerst nachtragen, denn die Kontextgrenze unten laedt die Config.
+      for (const feld of policyNachziehen({ repoRoot })) res.updated.push(`${CONFIG_FILENAME}#${feld}`);
+      const contextLimit = loadGraphcodeConfig(repoRoot).config.contextLimitTokens;
       // Refresh installed artifacts; NEVER wipe the store (REQ-repo-update). The
       // `.graphcode/` dir + its `kuzu` store are explicitly preserved.
       const kuzuAbs = join(repoRoot, KUZU_DIR);
@@ -396,17 +405,15 @@ export async function scaffold(
         opencodeConfigContent(repoRoot, readIfExists(opencodeAbs), knowledge),
         res,
       );
-      writeArtifact(guardrailsAbs, GUARDRAILS_FILE, guardrailsContent(), res);
+      writeArtifact(guardrailsAbs, GUARDRAILS_FILE, guardrailsContent(contextLimit), res);
       // CR-GC-322: the human's companion doc. Shipped copy, so `update` REFRESHES it
       // like the guardrails — it carries no user content to preserve.
       writeArtifact(steeringAbs, STEERING_FILE, steeringContent(), res);
       installSkills(repoRoot, res);
       removeOpencodePlugin(repoRoot, res); // CR-GC-1169: eine frueher ausgelieferte Datei geht mit
-      installHooks(repoRoot, res, knowledge.raw);
+      installHooks(repoRoot, res, knowledge.raw, contextLimit);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
-      // CR-GC-915/1095: ein neues Pflichtfeld (Policy, frameTextLanguage) wuerde den Host am Start brechen.
-      for (const feld of policyNachziehen({ repoRoot })) res.updated.push(`${CONFIG_FILENAME}#${feld}`);
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
       return res;
     }

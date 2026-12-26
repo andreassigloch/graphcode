@@ -68,7 +68,7 @@ describe('TEST-sitzung-kpi: Einstieg (CR-GC-897)', () => {
     expect(abschnitt).toMatch(/Enter through the CR file and the context slice of its carriers/);
     expect(abschnitt).toMatch(/never by listing the whole model/);
     expect(abschnitt).toMatch(/load all graph readers in one call/);
-    expect(abschnitt).toMatch(/after each milestone or at about 150 k tokens of context/);
+    expect(abschnitt).toMatch(/at about 200 k tokens close the CR/);
   });
 });
 

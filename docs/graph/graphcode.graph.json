@@ -1496,6 +1496,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1192",
+      "type": "CR",
+      "name": "Kontextgrenze 200 k aus einem Wert, verdichten statt neu starten",
+      "description": "docs/cr/done/CR-GC-1192-kontextgrenze-200-k-statt-150-k-hook-war.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-1194",
       "type": "CR",
       "name": "Gate lässt NEUEN testRef auf fehlende Datei zu, graph_mutate nimmt Ergebnisfelder von Hand an, graph_test_ingest prüft keine lebenden Fälle (drei Sätze, Zuschnitt 26.12.)",
@@ -7140,6 +7147,13 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-config-request-scaffold",
+      "type": "FLOW",
+      "name": "Konfiguration laden (scaffold)",
+      "description": "Die Repo-Wurzel, mit der scaffold bei init und update die Konfiguration laedt. Beleg: src/surface/scaffold.ts. (CR-GC-1192)",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-conformance-findings",
       "type": "FLOW",
       "name": "Konformanzbefunde",
@@ -7574,7 +7588,7 @@
       "id": "FLOW-guardrails-anfrage",
       "type": "FLOW",
       "name": "Anfrage Text der GRAPHCODE.md",
-      "description": "scaffold ruft guardrailsContent ohne Argument, bei init und bei update. Beleg: src/surface/scaffold.ts. (CR-GC-1129)",
+      "description": "scaffold uebergibt guardrailsContent die geltende Kontextgrenze in Token, bei init und bei update. Beleg: src/surface/scaffold.ts. (CR-GC-1129, CR-GC-1192)",
       "sync": "sync"
     },
     {
@@ -7989,6 +8003,13 @@
       "type": "FLOW",
       "name": "JSONC-Text (load-config)",
       "description": "Der rohe Text der Config-Datei. Beleg: src/kernel/config.ts:189.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-kontextgrenze",
+      "type": "FLOW",
+      "name": "Geltende Kontextgrenze",
+      "description": "Die geltende contextLimitTokens aus loadGraphcodeConfig, die scaffold in settings.json und GRAPHCODE.md schreibt. Beleg: src/surface/scaffold.ts. (CR-GC-1192)",
       "sync": "sync"
     },
     {
@@ -12591,7 +12612,7 @@
       "id": "REQ-graphcode-md-einstieg",
       "type": "REQ",
       "name": "GRAPHCODE.md nennt Einstieg",
-      "description": "Die gescaffoldete GRAPHCODE.md nennt den Sitzungsbeginn: eine Sitzung je CR oder Gruppe, Einstieg ueber die CR-Datei und graph_context der Traeger, alle Leser in einem Aufruf, neue Sitzung je Meilenstein oder ab rund 150 k Kontext.",
+      "description": "Die gescaffoldete GRAPHCODE.md nennt den Sitzungsbeginn: eine Sitzung je CR oder Gruppe, Einstieg ueber die CR-Datei und graph_context der Traeger, alle Leser in einem Aufruf. Sie nennt die geltende [contextLimitTokens] und sagt: CR schliessen, Laufzettel nachtragen, weiterarbeiten. (CR-GC-1192)",
       "kinds": [
         "functional"
       ]
@@ -13026,6 +13047,24 @@
       "type": "REQ",
       "name": "kinds wird als Liste gespeichert",
       "description": "Das System speichert das Attribut kinds eines Elements immer als Liste, auch wenn der Schreibende eine Zeichenkette oder kommagetrennte Werte sendet; das gilt fuer add-node und update-node. (CR-GC-551, CR-GC-1067)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-kontextgrenze-ein-wert",
+      "type": "REQ",
+      "name": "Kontextgrenze steht einmal",
+      "description": "Die Kontextgrenze einer Sitzung [contextLimitTokens ≥ 100000 Token] ist Start-Konfiguration in graphcode.config.jsonc. Fehlt sie dort, gilt der eine Startwert 200000 Token im Kern. (CR-GC-1192)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-kontextgrenze-werkzeug",
+      "type": "REQ",
+      "name": "Einstellung des Werkzeugs aus dem Wert",
+      "description": "init und update erzeugen aus [contextLimitTokens] das Argument des Hooks warn-context-size und autoCompactWindow in .claude/settings.json; remove nimmt beide weg. Fuer opencode, das keine Grenze in Token kennt, melden init und upgrade das in einem Satz. (CR-GC-1192)",
       "kinds": [
         "functional"
       ]
@@ -14487,7 +14526,7 @@
       "id": "REQ-sitzung-einstieg",
       "type": "REQ",
       "name": "Sitzungsbeginn ueber CR und graph_context",
-      "description": "GRAPHCODE.md nennt den Sitzungsbeginn: eine Sitzung je CR oder Gruppe, Einstieg ueber die CR-Datei und den Kontext der Traeger statt ueber das ganze Modell, neue Sitzung je Meilenstein oder ab rund 150 k Kontext; se-retro misst den Einstieg.",
+      "description": "GRAPHCODE.md nennt den Sitzungsbeginn: eine Sitzung je CR oder Gruppe, Einstieg ueber die CR-Datei und den Kontext der Traeger statt ueber das ganze Modell. An der Kontextgrenze schliesst der Agent den laufenden CR, traegt den Laufzettel nach und arbeitet weiter; das Werkzeug verdichtet. se-retro misst den Einstieg. (CR-GC-1192)",
       "kinds": [
         "functional"
       ]
@@ -15931,7 +15970,7 @@
       "id": "SCHEMA-graphcode-config",
       "type": "SCHEMA",
       "name": "Graphcode-Config",
-      "description": "Die Config-Datei des Repos: metricPolicy und focusThreshold optional, knowledgeFile optional, frameTextLanguage und importDoc Pflicht. Geladen im Kern, gelesen von Projektionen und Oberflaeche. (CR-GC-1131)",
+      "description": "Die Config-Datei des Repos: metricPolicy, focusThreshold, contextLimitTokens und knowledgeFile optional, frameTextLanguage und importDoc Pflicht. Geladen im Kern, gelesen von Projektionen und Oberflaeche. (CR-GC-1131, CR-GC-1192)",
       "realRef": {
         "file": "src/kernel/config.ts",
         "symbol": "GraphcodeConfigSchema",
@@ -16256,6 +16295,17 @@
       "realRef": {
         "file": "src/loop/target-profile.ts",
         "symbol": "IntentCoverageAntwortSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-kontextgrenze",
+      "type": "SCHEMA",
+      "name": "Kontextgrenze in Token",
+      "description": "Ganze Zahl Token, ab der eine Sitzung verdichtet wird; Untergrenze am Zod-Feld. (CR-GC-1192)",
+      "realRef": {
+        "file": "src/kernel/config.ts",
+        "symbol": "ContextLimitTokensSchema",
         "lang": "ts"
       }
     },
@@ -17862,23 +17912,17 @@
         {
           "file": "tests/cli.scaffold.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         },
         {
           "file": "tests/knowledge-binding.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         },
         {
           "file": "tests/gitignore.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -17991,9 +18035,7 @@
         {
           "file": "tests/config.config-error.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -18330,9 +18372,7 @@
         {
           "file": "tests/flow-vertraege.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -18663,6 +18703,19 @@
           "level": "integration",
           "result": "passed",
           "ranAt": "2026-12-26T10:55:05.244Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-graphcode-md-kontextgrenze",
+      "type": "TEST",
+      "name": "Kontextgrenze in GRAPHCODE.md",
+      "description": "Vorlage und gescaffoldete GRAPHCODE.md nennen die geltende Grenze und weiterarbeiten statt neuer Sitzung. (CR-GC-1192)",
+      "testRefs": [
+        {
+          "file": "tests/graphcode-md-kontextgrenze.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -19062,9 +19115,7 @@
         {
           "file": "tests/init-verb.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -19196,6 +19247,32 @@
           "level": "unit",
           "result": "passed",
           "ranAt": "2026-12-26T10:55:05.244Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-kontextgrenze-config",
+      "type": "TEST",
+      "name": "Kontextgrenze in der Config",
+      "description": "Laedt die Config mit und ohne contextLimitTokens: Startwert ohne Schluessel, eigener Wert mit Schluessel, Ablehnung unter der Untergrenze; der Startwert steht in src genau einmal. (CR-GC-1192)",
+      "testRefs": [
+        {
+          "file": "tests/kontextgrenze.config.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-kontextgrenze-scaffold",
+      "type": "TEST",
+      "name": "Kontextgrenze im Scaffold",
+      "description": "Scaffold in ein leeres Repo: init, update und remove setzen und entfernen Hook-Argument und autoCompactWindow aus der Config; der Satz zu opencode erscheint; die eigene settings.json traegt den Startwert. (CR-GC-1192)",
+      "testRefs": [
+        {
+          "file": "tests/kontextgrenze.scaffold.test.ts",
+          "tool": "vitest",
+          "level": "integration"
         }
       ]
     },
@@ -20504,9 +20581,7 @@
         {
           "file": "tests/sitzung-kpi.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -21081,9 +21156,7 @@
         {
           "file": "tests/store-lock.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         }
       ]
     },
@@ -21130,9 +21203,7 @@
         {
           "file": "tests/config.strip-json-comments.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -21507,9 +21578,7 @@
         {
           "file": "tests/uid-schreibweise.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -21537,16 +21606,12 @@
         {
           "file": "tests/upgrade.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         },
         {
           "file": "tests/config-nachziehen.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -21853,9 +21918,7 @@
         {
           "file": "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -21913,9 +21976,7 @@
         {
           "file": "tests/vertrag/SCHEMA-config-error.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -21928,9 +21989,7 @@
         {
           "file": "tests/vertrag/SCHEMA-config-error-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22223,9 +22282,7 @@
         {
           "file": "tests/vertrag/SCHEMA-frame-text-language.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22382,9 +22439,7 @@
         {
           "file": "tests/vertrag/SCHEMA-graphcode-config.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22642,9 +22697,7 @@
         {
           "file": "tests/vertrag/SCHEMA-import-doc-limits.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22734,9 +22787,7 @@
         {
           "file": "tests/vertrag/SCHEMA-init-report.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22749,9 +22800,7 @@
         {
           "file": "tests/vertrag/SCHEMA-install-result.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22816,6 +22865,19 @@
       ]
     },
     {
+      "id": "TEST-vertrag-kontextgrenze",
+      "type": "TEST",
+      "name": "Vertragstest Kontextgrenze",
+      "description": "Vertragstest SCHEMA-kontextgrenze, aus dem Schema erzeugt (graphcode vertragstest). (CR-GC-1192)",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-kontextgrenze.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-vertrag-lauf-urteil",
       "type": "TEST",
       "name": "Vertragstest LaufUrteil",
@@ -22839,9 +22901,7 @@
         {
           "file": "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23215,9 +23275,7 @@
         {
           "file": "tests/vertrag/SCHEMA-policy-nachziehen-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23230,9 +23288,7 @@
         {
           "file": "tests/vertrag/SCHEMA-policy-nachziehen-antwort.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23245,9 +23301,7 @@
         {
           "file": "tests/vertrag/SCHEMA-policy-source.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23367,9 +23421,7 @@
         {
           "file": "tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23573,9 +23625,7 @@
         {
           "file": "tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23588,9 +23638,7 @@
         {
           "file": "tests/vertrag/SCHEMA-skill-text.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23687,9 +23735,7 @@
         {
           "file": "tests/vertrag/SCHEMA-strip-json-comments-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23702,9 +23748,7 @@
         {
           "file": "tests/vertrag/SCHEMA-strip-json-comments-antwort.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -24065,9 +24109,7 @@
         {
           "file": "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -24381,9 +24423,7 @@
         {
           "file": "tests/vorspann.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         }
       ]
     },
@@ -24391,14 +24431,12 @@
       "id": "TEST-warn-context-size",
       "type": "TEST",
       "name": "Meldung ueber der Kontextgrenze",
-      "description": "Der UserPromptSubmit-Hook warn-context-size liest den Kontext der letzten Modellantwort der Hauptsitzung aus dem Sitzungsprotokoll und meldet ihn Nutzer und Agent, sobald er ueber der Grenze aus dem Argument des Hook-Befehls liegt; darunter, ohne Protokoll und fuer die Antwort eines Subagenten bleibt er still, ohne gueltige Grenze meldet er das in einem Satz. Er endet immer mit Exit 0, ist registriert und geht mit dem Scaffold zum Consumer. (CR-GC-1139)",
+      "description": "Der UserPromptSubmit-Hook warn-context-size liest den Kontext der letzten Modellantwort der Hauptsitzung aus dem Sitzungsprotokoll und sagt Nutzer und Agent, sobald er ueber der Grenze aus dem Argument des Hook-Befehls liegt: CR schliessen, Laufzettel nachtragen, weiterarbeiten, kein Wort von neuer Sitzung. Darunter, ohne Protokoll und fuer die Antwort eines Subagenten bleibt er still, ohne gueltige Grenze meldet er das in einem Satz. Er endet immer mit Exit 0, ist registriert und geht mit dem Scaffold zum Consumer. (CR-GC-1139, CR-GC-1192)",
       "testRefs": [
         {
           "file": "tests/hooks.warn-context-size.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -28008,6 +28046,46 @@
     {
       "source": "CR-GC-1190",
       "target": "SCHEMA-export-answer",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "FUNC-guardrails-content",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "FUNC-harness-cli",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "FUNC-load-config",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "REQ-kontextgrenze-ein-wert",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "REQ-kontextgrenze-werkzeug",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "REQ-sitzung-einstieg",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "SCHEMA-graphcode-config",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1192",
+      "target": "SCHEMA-kontextgrenze",
       "type": "relation"
     },
     {
@@ -39612,6 +39690,16 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-config-request-scaffold",
+      "target": "FUNC-load-config",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-config-request-scaffold",
+      "target": "SCHEMA-repo-pfad",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-conformance-findings",
       "target": "FUNC-commit-check",
       "type": "io"
@@ -40325,7 +40413,7 @@
     },
     {
       "source": "FLOW-guardrails-anfrage",
-      "target": "SCHEMA-aufruf-ohne-daten",
+      "target": "SCHEMA-kontextgrenze",
       "type": "relation"
     },
     {
@@ -40921,6 +41009,16 @@
     {
       "source": "FLOW-jsonc-anfrage-load-config",
       "target": "SCHEMA-strip-json-comments-anfrage",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-kontextgrenze",
+      "target": "FUNC-harness-cli",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-kontextgrenze",
+      "target": "SCHEMA-kontextgrenze",
       "type": "relation"
     },
     {
@@ -45924,6 +46022,11 @@
     },
     {
       "source": "FUNC-harness-cli",
+      "target": "FLOW-config-request-scaffold",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-harness-cli",
       "target": "FLOW-guardrails-anfrage",
       "type": "io"
     },
@@ -45936,6 +46039,11 @@
       "source": "FUNC-harness-cli",
       "target": "FLOW-jsonc-anfrage-harness-cli",
       "type": "io"
+    },
+    {
+      "source": "FUNC-harness-cli",
+      "target": "REQ-kontextgrenze-werkzeug",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-harness-cli",
@@ -46368,8 +46476,18 @@
     },
     {
       "source": "FUNC-load-config",
+      "target": "FLOW-kontextgrenze",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-load-config",
       "target": "FLOW-metric-policy",
       "type": "io"
+    },
+    {
+      "source": "FUNC-load-config",
+      "target": "REQ-kontextgrenze-ein-wert",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-load-config",
@@ -49635,6 +49753,16 @@
     },
     {
       "source": "REQ-sitzung-einstieg",
+      "target": "REQ-kontextgrenze-ein-wert",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sitzung-einstieg",
+      "target": "REQ-kontextgrenze-werkzeug",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sitzung-einstieg",
       "target": "REQ-retro-misst-einstieg",
       "type": "compose"
     },
@@ -51245,6 +51373,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-graphcode-md-kontextgrenze",
+      "target": "REQ-graphcode-md-einstieg",
+      "type": "verify"
+    },
+    {
       "source": "TEST-gve-autostart",
       "target": "REQ-single-kuzu-owner",
       "type": "verify"
@@ -51626,6 +51759,16 @@
     {
       "source": "TEST-kongruenz",
       "target": "SCHEMA-code-urteil",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-kontextgrenze-config",
+      "target": "REQ-kontextgrenze-ein-wert",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-kontextgrenze-scaffold",
+      "target": "REQ-kontextgrenze-werkzeug",
       "type": "verify"
     },
     {
@@ -53639,6 +53782,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-kontextgrenze",
+      "target": "SCHEMA-kontextgrenze",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-lauf-urteil",
       "target": "SCHEMA-lauf-urteil",
       "type": "verify"
@@ -54794,5 +54942,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2199
+  "graphVersion": 2203
 }

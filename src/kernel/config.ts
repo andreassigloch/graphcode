@@ -57,11 +57,21 @@ export const ImportDocLimitsSchema = z.strictObject({
 });
 export type ImportDocLimits = z.infer<typeof ImportDocLimitsSchema>;
 
+/** Kontextgrenze einer Sitzung in Token (CR-GC-1192); unter 100000 nimmt Claude Code `autoCompactWindow` nicht an. */
+export const ContextLimitTokensSchema = z.number().int().min(100_000);
+export type ContextLimitTokens = z.infer<typeof ContextLimitTokensSchema>;
+
 export const GraphcodeConfigSchema = z.object({
   /** Urteilsschwellen der Architektur-Metriken (contracts). `null` = messen, nicht urteilen. Fehlt das Feld: Startwert (CR-GC-937). */
   metricPolicy: MetricPolicySchema.optional(),
   /** Schwelle, unter der eine Readiness-Dimension als zu schwach gilt. Fehlt das Feld: Startwert (CR-GC-937). */
   focusThreshold: z.number().min(0).max(1).optional(),
+  /**
+   * Kontextgrenze in Token (CR-GC-1192): `init`/`upgrade` erzeugen daraus das Argument des Hooks warn-context-size
+   * und `autoCompactWindow` in `.claude/settings.json`. Ganze Zahl ab 100000 — darunter nimmt Claude Code den Wert nicht an.
+   * Fehlt das Feld: Startwert.
+   */
+  contextLimitTokens: ContextLimitTokensSchema.optional(),
   /** Pfad einer Wissensdatei, die `init`/`upgrade` in den Kontext des Agenten einbinden (CR-GC-935). `~` erlaubt. */
   knowledgeFile: z.string().min(1).optional(),
   /** Sprache der Rahmentexte. Pflicht, sobald die Datei da ist; ohne Datei gilt `de` (CR-GC-1081). */
@@ -70,10 +80,11 @@ export const GraphcodeConfigSchema = z.object({
   importDoc: ImportDocLimitsSchema,
 });
 
-/** Die geltende Config: `metricPolicy`, `focusThreshold`, `frameTextLanguage` und `importDoc` sind aufgelöst, nie leer. */
+/** Die geltende Config: `metricPolicy`, `focusThreshold`, `contextLimitTokens`, `frameTextLanguage` und `importDoc` sind aufgelöst, nie leer. */
 export type GraphcodeConfig = z.infer<typeof GraphcodeConfigSchema> & {
   metricPolicy: MetricPolicy;
   focusThreshold: number;
+  contextLimitTokens: ContextLimitTokens;
   frameTextLanguage: FrameTextLanguage;
 };
 
@@ -92,6 +103,7 @@ export interface LoadedConfig {
 export const DEFAULT_CONFIG: GraphcodeConfig = {
   metricPolicy: DEFAULT_METRIC_POLICY,
   focusThreshold: DEFAULT_FOCUS_THRESHOLD,
+  contextLimitTokens: 200_000,
   frameTextLanguage: 'de',
   importDoc: { maxTextChars: 1_000_000, maxPdfBytes: 5_242_880 },
 };
@@ -176,7 +188,7 @@ export class ConfigError extends Error {
 
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
- * Fehlt in der Datei `metricPolicy` oder `focusThreshold`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage` (CR-GC-1081) oder `importDoc` (CR-GC-910), scheitert das Laden mit Pfad und Feld;
+ * Fehlt in der Datei `metricPolicy`, `focusThreshold` oder `contextLimitTokens`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage` (CR-GC-1081) oder `importDoc` (CR-GC-910), scheitert das Laden mit Pfad und Feld;
  * `source` ist dann `'default'`, wenn `metricPolicy` fehlt (CR-GC-937).
  * Ist sie da und kaputt → `ConfigError` (kein Fallback).
  */
@@ -209,12 +221,13 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
   }
 
   // CR-GC-937: ein fehlendes Feld nimmt den Wert aus DEFAULT_CONFIG; die Herkunft folgt der Policy.
-  const { metricPolicy, focusThreshold, ...rest } = result.data;
+  const { metricPolicy, focusThreshold, contextLimitTokens, ...rest } = result.data;
   return {
     config: {
       ...rest,
       metricPolicy: metricPolicy ?? DEFAULT_CONFIG.metricPolicy,
       focusThreshold: focusThreshold ?? DEFAULT_CONFIG.focusThreshold,
+      contextLimitTokens: contextLimitTokens ?? DEFAULT_CONFIG.contextLimitTokens,
     },
     source: metricPolicy === undefined ? 'default' : 'config',
     path,

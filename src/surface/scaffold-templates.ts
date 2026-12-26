@@ -18,6 +18,7 @@ import { z } from 'zod';
 import { join, sep } from 'node:path';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { readPackageVersion, packageRootDir } from '../kernel/package-version.js';
+import { DEFAULT_CONFIG } from '../kernel/config.js';
 import { KNOWLEDGE_HOOK, withKnowledgeHooks, withKnowledgeInstruction } from './wissensdatei.js';
 
 /** The distribution package a member repo depends on. */
@@ -229,6 +230,7 @@ export function opencodeSkill(file: string, content: string): { name: string; re
 export type HookCommand = { type: string; command: string };
 export type HookEntry = { matcher?: string; hooks?: HookCommand[] };
 export type SettingsShape = {
+  autoCompactWindow?: number;
   hooks?: { PreToolUse?: HookEntry[]; [k: string]: unknown };
   [k: string]: unknown;
 };
@@ -285,12 +287,58 @@ export function isGraphcodeHookEntry(entry: HookEntry): boolean {
   );
 }
 
+/** The hook whose first argument is the context limit (CR-GC-1139, CR-GC-1192). */
+export const CONTEXT_HOOK = 'warn-context-size.sh';
+
+/** One sentence for `init` and `upgrade`: OpenCode has no limit in tokens, so graphcode writes nothing there (CR-GC-1192). */
+export const OPENCODE_CONTEXT_NOTE =
+  'Context limit: OpenCode has no limit in tokens (only a share of the model window), so graphcode writes nothing for it there; Claude Code gets it from contextLimitTokens.';
+
+const isContextHookCommand = (c: unknown): c is string => typeof c === 'string' && c.includes(CONTEXT_HOOK);
+
+/** The limit a settings object carries in the argument of its context hook; `null` without one. */
+export function contextLimitOfSettings(settings: SettingsShape): number | null {
+  for (const entries of Object.values(settings.hooks ?? {})) {
+    if (!Array.isArray(entries)) continue;
+    for (const e of entries as HookEntry[]) {
+      for (const h of e.hooks ?? []) {
+        const m = isContextHookCommand(h.command) ? /\s(\d+)\s*$/.exec(h.command) : null;
+        if (m) return Number(m[1]);
+      }
+    }
+  }
+  return null;
+}
+
+/** `hooks` with the limit set as the argument of the context hook command. */
+function withContextLimit(hooks: Record<string, unknown>, limit: number): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [event, entries] of Object.entries(hooks)) {
+    out[event] = !Array.isArray(entries)
+      ? entries
+      : (entries as HookEntry[]).map((e) => ({
+          ...e,
+          hooks: (e.hooks ?? []).map((h) =>
+            isContextHookCommand(h.command) ? { ...h, command: h.command.replace(/\s\d+\s*$/, ` ${limit}`) } : h,
+          ),
+        }));
+  }
+  return out;
+}
+
 /**
- * Merge the shipped PreToolUse hooks into `existingRaw` (or {} if absent). A member's own
+ * Merge the shipped hooks into `existingRaw` (or {} if absent). A member's own
  * hooks — and every other settings key — are preserved; graphcode's entries are stripped then
  * re-appended at the end, so the result is deterministic and a re-run is byte-identical (idempotent).
+ *
+ * The context limit (`contextLimitTokens` of the repo config, CR-GC-1192) lands in two places: the argument
+ * of the context hook and the top-level key `autoCompactWindow`, which Claude Code reads from the project file.
  */
-export function mergedSettingsContent(existingRaw: string | null, knowledgePath: string | null = null): string {
+export function mergedSettingsContent(
+  existingRaw: string | null,
+  knowledgePath: string | null = null,
+  contextLimit: number = DEFAULT_CONFIG.contextLimitTokens,
+): string {
   const existing: SettingsShape = existingRaw ? (JSON.parse(existingRaw) as SettingsShape) : {};
   const hooks = existing.hooks && typeof existing.hooks === 'object' ? existing.hooks : {};
   const nextHooks: Record<string, unknown> = { ...hooks };
@@ -301,7 +349,8 @@ export function mergedSettingsContent(existingRaw: string | null, knowledgePath:
   }
   const merged: SettingsShape = {
     ...existing,
-    hooks: withKnowledgeHooks(nextHooks, knowledgePath) as SettingsShape['hooks'],
+    autoCompactWindow: contextLimit,
+    hooks: withContextLimit(withKnowledgeHooks(nextHooks, knowledgePath), contextLimit) as SettingsShape['hooks'],
   };
   return JSON.stringify(merged, null, 2) + '\n';
 }

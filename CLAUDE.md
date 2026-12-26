@@ -91,8 +91,10 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
   a full run and a `vitest run` on files the change does not touch; it points to `npm run verify:code`.
   A test file being edited runs directly (CR-GC-1136).
 - **Session size is announced** — UserPromptSubmit hook `.claude/hooks/warn-context-size.sh` tells user
-  and agent when the context passes the limit, which stands once in `.claude/settings.json` as the
-  hook's argument. Then: close the current CR and start a new session (CR-GC-1139).
+  and agent when the context passes the limit. The limit is `contextLimitTokens` in `graphcode.config.jsonc`
+  (start value 200 k); `init`/`upgrade` write it as the hook's argument and as `autoCompactWindow` in
+  `.claude/settings.json`. Then: close the current CR, bring the run sheet up to date, keep working; the tool
+  compacts (CR-GC-1139, CR-GC-1192).
 
 ## Working on the model
 
