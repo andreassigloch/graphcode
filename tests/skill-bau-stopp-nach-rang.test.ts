@@ -33,6 +33,6 @@ describe('TEST-skill-bau-stopp-nach-rang (CR-GC-977)', () => {
 
   it('Koordinator Punkt 6: nur eine Annahme zu einem behaviour-Wert geht an se-cdr zurück', () => {
     expect(koordinator).toMatch(/Eine Annahme zu einem\s+`behaviour`-Wert ist eine Lücke und geht wie in Punkt 5 zurück/);
-    expect(koordinator).toMatch(/eine `detail`-Annahme trägst du in „Im Bau entschieden“ ein/);
+    expect(koordinator).toMatch(/eine `detail`-Annahme trägt der Umsetzer in „Im Bau entschieden“ ein/);
   });
 });

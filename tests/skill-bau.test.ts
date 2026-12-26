@@ -36,23 +36,23 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
     expect(text).toMatch(/^description: .{40,}$/m);
   });
 
-  it('CR-GC-1071, CR-GC-1108: der Koordinator liest die graphVersion nach jedem Befehl neu, der ins Modell schreibt', () => {
-    expect(koordinator()).toMatch(/Jeder Befehl, der ins Modell schreibt, zählt die `graphVersion` weiter: `npx cr new`, `npx cr close`, `npx cr nachschreiben`, ein Testlauf, der über `graph_test_ingest` meldet, und jeder weitere\. Lies sie danach neu, bevor du `graph_mutate` rufst/);
+  it('CR-GC-1071, CR-GC-1108, CR-GC-1193: der Umsetzer liest die graphVersion nach jedem Befehl neu, der ins Modell schreibt', () => {
+    expect(umsetzer()).toMatch(/Jeder Befehl, der ins Modell schreibt, zählt die `graphVersion` weiter: `npx cr new`, `npx cr close`, `npx cr nachschreiben`, ein Testlauf, der über `graph_test_ingest` meldet, und jeder weitere\. Lies sie danach neu, bevor du `graph_mutate` rufst/);
   });
 
   it('CR-GC-1108: die relation-Kante eines CR zeigt nur auf die sechs Typen aus TRACE_PATTERNS', () => {
     const ziele = TRACE_PATTERNS.filter((p) => p.source === 'CR' && p.type === 'relation').map((p) => p.target).sort();
     expect(ziele).toEqual(['FUNC', 'MOD', 'MS', 'REQ', 'SCHEMA', 'UC']);
-    expect(koordinator()).toMatch(/Die `relation`-Kante eines CR zeigt nur auf FUNC, REQ, MS, MOD, SCHEMA oder UC; für einen TEST hängst du sie an dessen REQ/);
+    expect(umsetzer()).toMatch(/Die `relation`-Kante eines CR zeigt nur auf FUNC, REQ, MS, MOD, SCHEMA oder UC; für einen TEST hängst du sie an dessen REQ/);
   });
 
-  it('CR-GC-1108: der Koordinator ruft graph_impact und graph_tests vor dem Löschzug, auch ohne Schnitt', () => {
-    expect(koordinator()).toMatch(/Löscht oder ersetzt der CR ein Element, rufst du vor dem Löschzug `graph_impact` und `graph_tests` \(se-umbau\), auch wenn der CR ohne `--wurzel` angelegt ist/);
+  it('CR-GC-1108, CR-GC-1193: der Umsetzer ruft graph_impact und graph_tests vor dem Löschzug, auch ohne Schnitt', () => {
+    expect(umsetzer()).toMatch(/Löscht oder ersetzt der CR ein Element, rufst du vor dem Löschzug `graph_impact` und `graph_tests` \(se-umbau\), auch wenn der CR ohne `--wurzel` angelegt ist/);
   });
 
   it('CR-GC-1109: jede Anforderung bekommt einen Nachweis, der ihr allein gehört; Testdateien je Anforderung', () => {
-    expect(koordinator()).toMatch(/Jede Anforderung bekommt einen Nachweis, der ihr allein gehört: Schneide die Testdateien je Anforderung, damit ein roter Lauf genau eine Anforderung nennt\./);
-    expect(koordinator()).toMatch(/Prüft ein Testfall mehrere Anforderungen untrennbar zusammen, verifiziert ein TEST sie gemeinsam\./);
+    expect(umsetzer()).toMatch(/Jede Anforderung bekommt einen Nachweis, der ihr allein gehört: Schneide die Testdateien je Anforderung, damit ein roter Lauf genau eine Anforderung nennt\./);
+    expect(umsetzer()).toMatch(/Prüft ein Testfall mehrere Anforderungen untrennbar zusammen, verifiziert ein TEST sie gemeinsam\./);
   });
 
   it('beide Rollen haben einen eigenen Abschnitt', () => {
@@ -99,9 +99,9 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/ein Agent je CR/i);
       expect(koordinator()).toMatch(/eigene[mn] Arbeitsordner/);
     });
-    it('CR-GC-1151: schreibt das Modell allein, schließt beim Einhängen mit einem Commit, ein Fehler der Zielumgebung wird ein neuer CR', () => {
-      expect(koordinator()).toMatch(/allein/);
-      expect(koordinator()).toMatch(/testRefs/);
+    it('CR-GC-1151, CR-GC-1193: schreibt keinen Modellinhalt, schließt beim Einhängen mit einem Commit, ein Fehler der Zielumgebung wird ein neuer CR', () => {
+      expect(koordinator()).toMatch(/schreibt keinen Modellinhalt/);
+      expect(umsetzer()).toMatch(/testRefs/);
       expect(koordinator()).toMatch(/npx cr close/);
       expect(koordinator()).toMatch(/Beim Einhängen schließen/);
       expect(koordinator()).toMatch(/ein Commit je CR/);
@@ -111,28 +111,28 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(text).not.toMatch(/erst nach\s+dem Testlauf/);
       expect(text).not.toMatch(/schließt nichts vorzeitig/);
     });
-    it('CR-GC-1097: der Koordinator ist die Sitzung eines Strangs und schreibt das Modell im Arbeitsordner des Strangs', () => {
+    it('CR-GC-1097, CR-GC-1193: der Koordinator ist die Sitzung eines Strangs, der Umsetzer schreibt das Modell im Arbeitsordner seines CR', () => {
       expect(text).toMatch(/Wer die Sitzung eines Strangs führt, liest \*\*Koordinator\*\*/);
       expect(text).not.toMatch(/Hauptsitzung/);
-      expect(koordinator()).toMatch(/im Arbeitsordner deines Strangs, nie im Hauptordner des Repos/);
-      expect(koordinator()).toMatch(/eigenen Store und Host/);
+      expect(umsetzer()).toMatch(/im eigenen Arbeitsordner, nie im Hauptordner/);
+      expect(umsetzer()).toMatch(/eigenen Store und Host/);
       expect(koordinator()).toMatch(/`npx graphcode reseed`/);
-      expect(koordinator()).toMatch(/`rules_get_violations`[^.\n]*keinen Fehler/);
+      expect(koordinator()).toMatch(/Fehlerzahl von `rules_get_violations`[^.\n]*nicht über der des Hauptzweigs/);
     });
     it('CR-GC-1104: ein Konflikt in docs/graph wird mit graphcode merge gelöst, gestoppt wird nur bei einem abgelehnten Zug', () => {
       const k = koordinator();
       expect(k).toMatch(/Konflikt in `docs\/graph\/`/);
       expect(k).toMatch(/`cp \.graphcode\/audit\.jsonl [^`]+`/);
       expect(k).toMatch(/`git checkout --ours -- docs\/graph\/<name>\.graph\.json`/);
-      expect(k).toMatch(/`reseed`[^.\n]*`graphcode merge '\{"log":"<[^"]+>","sinceVersion":0\}'`/);
+      expect(k).toMatch(/`reseed`[^.\n]*`graphcode merge '\{"log":"<[^"]+>","sinceVersion":<graphVersion vor dem ersten Zug dieses CR>\}'`/);
+      expect(k).not.toMatch(/"sinceVersion":0/); // CR-GC-1193: 0 spielte 131 Züge früherer CRs nach
       expect(k).toMatch(/`graph_export`[^.\n]*Snapshot[^.\n]*committ/);
       expect(k).toMatch(/Stoppe und melde nur, wenn `graphcode merge` einen Zug als `conflicted` ablehnt/);
       expect(k).not.toMatch(/Konflikt in `docs\/graph\/`[^.\n]*stoppe und melde:/);
     });
-    it('CR-GC-1104: eine neue Testdatei wird vor der vollen Suite gemessen, nach dem Einhängen zieht der Hauptordner den Store nach', () => {
-      const k = koordinator();
-      expect(k).toMatch(/neue Testdatei[^.\n]*`npm run verify:model:messen`[^.\n]*vor der vollen Suite/);
-      expect(k).toMatch(/Nach dem Einhängen[^.\n]*Hauptordner[^.\n]*`reseed`/);
+    it('CR-GC-1104, CR-GC-1193: der Umsetzer misst eine neue Testdatei vor der vollen Suite, nach dem Einhängen zieht der Koordinator den Hauptordner nach', () => {
+      expect(umsetzer()).toMatch(/neue Testdatei[^.\n]*`npm run verify:model:messen`[^.\n]*vor der vollen Suite/);
+      expect(koordinator()).toMatch(/Nach dem Einhängen[^.\n]*Hauptordner[^.\n]*`reseed`/);
     });
     it('CR-GC-1097: ausgerollt wird einmal am Abend, ein Zug am Tag braucht einen Grund, zum Testen wird nicht veröffentlicht', () => {
       expect(koordinator()).toMatch(/einmal am Abend/);
@@ -156,17 +156,17 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/Rückfrage[^.\n]*se-cdr/);
       expect(koordinator()).toMatch(/nicht[^.\n]*Auftraggeber/);
     });
-    it('erzeugt je neuem oder geaendertem SCHEMA den Vertragstest mit dem Verb und bindet ihn (CR-GC-963)', () => {
-      const k = koordinator();
+    it('der Umsetzer erzeugt je neuem oder geaendertem SCHEMA den Vertragstest mit dem Verb und bindet ihn (CR-GC-963, CR-GC-1193)', () => {
+      const k = umsetzer();
       expect(k).toMatch(/graphcode vertragstest/);
       expect(k).toMatch(/neu[^.\n]*geänder|geänder[^.\n]*neu/);
       expect(k).toMatch(/tests\/vertrag\//);
       expect(k).toMatch(/verify/);
-      expect(k).toMatch(/nicht von Hand/);
+      expect(k).toMatch(/Vertragstest von Hand/);
       expect(k).toMatch(/Exit 1/);
     });
     it('ein Vertrag hat kein z.custom, superRefine, transform; refine nur in drei Formen; jede andere Bedingung wird zu Varianten; bricht das Verb ab, ändert der Umsetzer den Vertrag (CR-GC-993, CR-GC-1000)', () => {
-      const k = koordinator();
+      const k = umsetzer();
       expect(k).toMatch(/kein `z\.custom`, kein `superRefine`, kein `transform`/);
       expect(k).toMatch(/`refine` nur als\s+eine von drei Formen/);
       expect(k).toMatch(/Vergleich zweier Zahlfelder/);
@@ -176,12 +176,12 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(k).toMatch(/z\.discriminatedUnion/);
       expect(k).toMatch(/z\.function\(\)/);
       expect(k).toMatch(/Rückgabe einer\s+Funktion prüft ein gewöhnlicher Test/);
-      expect(k).toMatch(/ändert der Umsetzer den Vertrag/);
+      expect(k).toMatch(/Dann änderst du den Vertrag, bis das Verb durchläuft/);
       expect(k).toMatch(/Vertragstest von Hand für ein SCHEMA\s+mit Zod-Symbol gibt es nicht/);
       expect(k).not.toMatch(/beauftragst du einen Umsetzer mit dem Vertragstest von Hand/);
     });
-    it('schreibt für ein SCHEMA mit Vertragsdatei den Test von Hand und bindet ihn mit tool manuell (CR-GC-965)', () => {
-      const k = koordinator();
+    it('der Umsetzer schreibt für ein SCHEMA mit Vertragsdatei den Test von Hand und bindet ihn mit tool manuell (CR-GC-965)', () => {
+      const k = umsetzer();
       expect(k).toMatch(/Vertragsdatei/);
       expect(k).toMatch(/\.vertrag\.md/);
       expect(k).toMatch(/tool: "manuell"/);

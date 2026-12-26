@@ -1503,6 +1503,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1193",
+      "type": "CR",
+      "name": "se-bau: Umsetzer schreibt das Modell selbst, Bericht in Datei",
+      "description": "docs/cr/done/CR-GC-1193-se-bau-umsetzer-agent-schreibt-das-model.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-1194",
       "type": "CR",
       "name": "Gate lässt NEUEN testRef auf fehlende Datei zu, graph_mutate nimmt Ergebnisfelder von Hand an, graph_test_ingest prüft keine lebenden Fälle (drei Sätze, Zuschnitt 26.12.)",
@@ -10865,7 +10872,7 @@
       "id": "FUNC-se-bau",
       "type": "FUNC",
       "name": "Skill se-bau",
-      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Koordinator schreibt das Modell allein und schliesst jeden CR beim Einhaengen mit einem Commit; der Umsetzer baut aus graph_context, stoppt bei einer Luecke zum Verhalten, baut bei einem Detail mit der engeren Annahme weiter und nennt jede Annahme.",
+      "description": "Prompt-realisierter Skill se-bau: Bau eines CR in zwei Rollen. Der Umsetzer baut aus graph_context, schreibt das Modell seines CR selbst, stoppt bei einer Luecke zum Verhalten, baut bei einem Detail mit der engeren Annahme weiter und nennt jede Annahme im Bericht; der Koordinator prueft die Fehlerzahl und schliesst jeden CR beim Einhaengen mit einem Commit.",
       "realRef": {
         "file": ".claude/commands/se-bau.md"
       }
@@ -11776,10 +11783,28 @@
       ]
     },
     {
+      "id": "REQ-bau-bericht-in-datei",
+      "type": "REQ",
+      "name": "Bericht des Umsetzers in einer Datei",
+      "description": "Der Umsetzer von se-bau schreibt den vollen Bericht in die Datei, deren Pfad der Auftrag nennt, und meldet dem Koordinator [meldung ≤ 10 Zeilen]: Ergebnis, Datei des Berichts, offene Punkte. (CR-GC-1193)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-bau-nimmt-nichts-an",
       "type": "REQ",
       "name": "Bau stoppt nach Rang",
-      "description": "se-bau trennt Koordinator und Umsetzer. Der Umsetzer entscheidet eine Luecke (fehlender Wert, Feld, Rolle oder Quelle) nach dem Rang aus se-cdr: bei einer Frage zum Verhalten (behaviour) stoppt er und meldet sie, bei einem Detail (detail) baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. Felder nimmt er nur aus dem Vertragspaket. Nur der Koordinator schreibt das Modell; vor jeder Rueckfrage an den Auftraggeber durchsucht er die Abschnitte Entscheidungen der CRs des Repos, und er schliesst jeden CR beim Einhaengen mit einem Commit; scheitert der Testlauf auf der Zielumgebung, folgt ein neuer CR. (CR-GC-924, CR-GC-977, CR-GC-1151)",
+      "description": "se-bau trennt Koordinator und Umsetzer. Der Umsetzer entscheidet eine Luecke (fehlender Wert, Feld, Rolle oder Quelle) nach dem Rang aus se-cdr: bei einer Frage zum Verhalten (behaviour) stoppt er und meldet sie, bei einem Detail (detail) baut er mit der engeren Annahme weiter und nennt sie im Abschlussbericht. Felder nimmt er nur aus dem Vertragspaket. Vor jeder Rueckfrage an den Auftraggeber durchsucht der Koordinator die Abschnitte Entscheidungen der CRs des Repos, und er schliesst jeden CR beim Einhaengen mit einem Commit; scheitert der Testlauf auf der Zielumgebung, folgt ein neuer CR. (CR-GC-924, CR-GC-977, CR-GC-1151, CR-GC-1193)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-bau-umsetzer-schreibt-modell",
+      "type": "REQ",
+      "name": "Umsetzer schreibt das Modell seines CR",
+      "description": "Der Umsetzer von se-bau schreibt das Modell seines CR selbst im eigenen Arbeitsordner ueber graph_mutate, erst mit dryRun, dann echt. Der Koordinator schreibt keinen Modellinhalt und haengt nur ein, wenn die Fehlerzahl von rules_get_violations nicht ueber der des Hauptzweigs liegt. (CR-GC-1193)",
       "kinds": [
         "functional"
       ]
@@ -11788,7 +11813,7 @@
       "id": "REQ-bau-vertragstest-erzeugen",
       "type": "REQ",
       "name": "Bau erzeugt den Vertragstest",
-      "description": "Hat ein CR ein SCHEMA mit Zod-realRef oder mit Vertragsdatei neu angelegt oder geaendert, dann laesst der Koordinator von se-bau den Vertragstest mit graphcode vertragstest erzeugen und bindet ihn als TEST mit verify auf das SCHEMA; fuer eine Vertragsdatei ist es der Test von Hand mit testRefs tool manuell. Von Hand geschrieben wird er nur fuer ein SCHEMA, das das Verb mit Grund ablehnt. (CR-GC-963, CR-GC-965)",
+      "description": "Hat ein CR ein SCHEMA mit Zod-realRef oder mit Vertragsdatei neu angelegt oder geaendert, dann laesst der Umsetzer von se-bau den Vertragstest mit graphcode vertragstest erzeugen und bindet ihn als TEST mit verify auf das SCHEMA; fuer eine Vertragsdatei ist es der Test von Hand mit testRefs tool manuell. Von Hand geschrieben wird er nur fuer ein SCHEMA, das das Verb mit Grund ablehnt. (CR-GC-963, CR-GC-965, CR-GC-1193)",
       "kinds": [
         "functional"
       ]
@@ -20635,15 +20660,26 @@
       "id": "TEST-skill-bau",
       "type": "TEST",
       "name": "se-bau Skilltext",
-      "description": "Liest se-bau.md und prueft beide Rollen, die acht Punkte des Umsetzers, die Pflichten des Koordinators, die Werteklassen und den Weg ohne Mensch.",
+      "description": "Liest se-bau.md und prueft beide Rollen, die acht Punkte des Umsetzers, die Pflichten des Koordinators, die Werteklassen, den Vertragstest beim Umsetzer und den Weg ohne Mensch.",
       "method": "test",
       "testRefs": [
         {
           "file": "tests/skill-bau.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-bau-bericht-in-datei",
+      "type": "TEST",
+      "name": "se-bau: Bericht in Datei",
+      "description": "Liest se-bau.md: Der volle Bericht steht in der Datei aus dem Auftrag, die Meldung hat hoechstens 10 Zeilen, der Koordinator liest die Datei auszugsweise. (CR-GC-1193)",
+      "testRefs": [
+        {
+          "file": "tests/skill-bau-bericht-in-datei.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -20673,9 +20709,20 @@
         {
           "file": "tests/skill-bau-stopp-nach-rang.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-bau-umsetzer-schreibt-modell",
+      "type": "TEST",
+      "name": "se-bau: Umsetzer schreibt das Modell",
+      "description": "Liest se-bau.md: Der Umsetzer schreibt REQ, TEST, Kanten, testRefs und Vertragstest selbst, erst dryRun, dann echt; der Koordinator schreibt keinen Modellinhalt und prueft die Fehlerzahl; die Schreibregeln stehen nur beim Umsetzer. (CR-GC-1193)",
+      "testRefs": [
+        {
+          "file": "tests/skill-bau-umsetzer-schreibt-modell.test.ts",
+          "tool": "vitest",
+          "level": "unit"
         }
       ]
     },
@@ -28086,6 +28133,21 @@
     {
       "source": "CR-GC-1192",
       "target": "SCHEMA-kontextgrenze",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1193",
+      "target": "FUNC-se-bau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1193",
+      "target": "REQ-bau-bericht-in-datei",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1193",
+      "target": "REQ-bau-umsetzer-schreibt-modell",
       "type": "relation"
     },
     {
@@ -47119,7 +47181,17 @@
     },
     {
       "source": "FUNC-se-bau",
+      "target": "REQ-bau-bericht-in-datei",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-bau",
       "target": "REQ-bau-nimmt-nichts-an",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-bau",
+      "target": "REQ-bau-umsetzer-schreibt-modell",
       "type": "satisfy"
     },
     {
@@ -48650,7 +48722,17 @@
     },
     {
       "source": "REQ-code-quality",
+      "target": "REQ-bau-bericht-in-datei",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
       "target": "REQ-bau-nimmt-nichts-an",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-bau-umsetzer-schreibt-modell",
       "type": "compose"
     },
     {
@@ -52731,6 +52813,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-bau-bericht-in-datei",
+      "target": "REQ-bau-bericht-in-datei",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-bau-entscheidungen",
       "target": "REQ-bau-nimmt-nichts-an",
       "type": "verify"
@@ -52738,6 +52825,11 @@
     {
       "source": "TEST-skill-bau-stopp-nach-rang",
       "target": "REQ-bau-nimmt-nichts-an",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-bau-umsetzer-schreibt-modell",
+      "target": "REQ-bau-umsetzer-schreibt-modell",
       "type": "verify"
     },
     {
@@ -54942,5 +55034,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2203
+  "graphVersion": 2375
 }

@@ -19121,6 +19121,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/skill-bau-bericht-in-datei.test.ts": {
+      "hash": "b8df48af81df932d",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-bau.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/skill-bau-entscheidungen.test.ts": {
       "hash": "56b1b76cedbe3b3f",
       "liest": [],
@@ -19131,7 +19140,16 @@
       ]
     },
     "tests/skill-bau-stopp-nach-rang.test.ts": {
-      "hash": "d67ee14a7710454f",
+      "hash": "33df0944e3d14474",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-bau.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-bau-umsetzer-schreibt-modell.test.ts": {
+      "hash": "01a3e65890e072fb",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -19140,7 +19158,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "eeb9fd12d15b9ba5",
+      "hash": "cd482201748c6876",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
