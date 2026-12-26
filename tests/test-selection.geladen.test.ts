@@ -131,7 +131,7 @@ describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listin
 
   it('nachgespielt CR-GC-952: der Skill-Text allein wählt den Schlupf-Test', () => {
     const auswahl = selectForChange(['.claude/commands/se-plan.md'], ctx);
-    expect(auswahl.files).toContain('tests/skill-se-plan-dateigrenze.test.ts');
+    expect(auswahl.files).toContain('tests/skill-se-plan-ein-thema.test.ts');
     expect(auswahl.files).toContain('tests/se-plan-r21-offen.test.ts');
   });
 

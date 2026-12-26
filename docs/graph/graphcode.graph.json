@@ -1496,6 +1496,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1191",
+      "type": "CR",
+      "name": "se-plan: Dateigrenze je CR entfaellt, ein CR ein Thema",
+      "description": "docs/cr/done/CR-GC-1191-se-plan-10-dateien-grenze-je-cr-entfa-ll.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-1192",
       "type": "CR",
       "name": "Kontextgrenze 200 k aus einem Wert, verdichten statt neu starten",
@@ -14385,12 +14392,21 @@
     {
       "id": "REQ-se-plan-dateigrenze-und-r21",
       "type": "REQ",
-      "name": "se-plan haelt Dateigrenze und R-21",
-      "description": "Der Skill se-plan nennt hoechstens 10 Dateien je CR an jeder Stelle und keine andere Grenze, und er nimmt keinen Befund einer nicht abnehmbaren Regel (R-21) ab, sondern nennt Modellzug oder Code als Weg. (CR-GC-1067)",
+      "name": "se-plan nimmt keinen R-21-Befund ab",
+      "description": "Der Skill se-plan nimmt keinen Befund einer nicht abnehmbaren Regel (R-21) ab, sondern nennt Modellzug oder Code als Weg. (CR-GC-1067, CR-GC-1191)",
       "kinds": [
         "functional"
       ],
       "role": "mitigation"
+    },
+    {
+      "id": "REQ-se-plan-ein-cr-ein-thema",
+      "type": "REQ",
+      "name": "se-plan schneidet ein CR, ein Thema",
+      "description": "Der Skill se-plan nennt keine Dateigrenze je CR; sein Schnitt heisst: ein CR, ein Thema, und folgt dem Traeger oder der REQ. (CR-GC-1191)",
+      "kinds": [
+        "functional"
+      ]
     },
     {
       "id": "REQ-se-plan-nennt-gruppen",
@@ -14408,6 +14424,15 @@
       "description": "Jeder Analyse-Skill mit Stempel (se-conops, se-trade, se-irr, se-fmea) liest die vorhandenen Stempel, uebernimmt sie und schreibt die Menge ganz zurueck.",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-se-plan-testpflicht",
+      "type": "REQ",
+      "name": "se-plan nennt die Testpflicht je CR",
+      "description": "Der Skill se-plan nennt je CR die Testpflicht: jede neue Testdatei wurde rot gesehen, prueft Verhalten und existiert vor ihrer Bindung; er verweist auf se-test und se-bau statt die Methode zu wiederholen. (CR-GC-1191)",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -20472,9 +20497,7 @@
         {
           "file": "tests/test-selection.geladen.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -21009,24 +21032,41 @@
       ]
     },
     {
+      "id": "TEST-skill-se-plan-ein-thema",
+      "type": "TEST",
+      "name": "se-plan: ein CR, ein Thema",
+      "description": "Liest se-plan.md: keine Dateigrenze an irgendeiner Stelle, der Schnitt heisst ein CR, ein Thema ohne Dateilimit, die Version ist mindestens 20. (CR-GC-1191)",
+      "testRefs": [
+        {
+          "file": "tests/skill-se-plan-ein-thema.test.ts",
+          "tool": "vitest",
+          "level": "unit"
+        }
+      ]
+    },
+    {
       "id": "TEST-skill-se-plan-regeln",
       "type": "TEST",
-      "name": "se-plan haelt Dateigrenze und R-21",
-      "description": "Bestanden, wenn se-plan an jeder Stelle hoechstens 10 Dateien je CR nennt und keinen R-21-Befund abnimmt. (CR-GC-1067)",
+      "name": "se-plan nimmt keinen R-21-Befund ab",
+      "description": "Bestanden, wenn se-plan keinen R-21-Befund abnimmt. (CR-GC-1067, CR-GC-1191)",
       "testRefs": [
         {
           "file": "tests/se-plan-r21-offen.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
-        },
+          "level": "unit"
+        }
+      ]
+    },
+    {
+      "id": "TEST-skill-se-plan-testpflicht",
+      "type": "TEST",
+      "name": "se-plan: Testpflicht",
+      "description": "Liest se-plan.md: ein Satz Testpflicht mit rot gesehen, Verhalten, Datei vor der Bindung, Verweis auf se-test und se-bau. (CR-GC-1191)",
+      "testRefs": [
         {
-          "file": "tests/skill-se-plan-dateigrenze.test.ts",
+          "file": "tests/skill-se-plan-testpflicht.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -28093,6 +28133,26 @@
     {
       "source": "CR-GC-1190",
       "target": "SCHEMA-export-answer",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1191",
+      "target": "FUNC-se-plan",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1191",
+      "target": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1191",
+      "target": "REQ-se-plan-ein-cr-ein-thema",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1191",
+      "target": "REQ-se-plan-testpflicht",
       "type": "relation"
     },
     {
@@ -47391,7 +47451,17 @@
     },
     {
       "source": "FUNC-se-plan",
+      "target": "REQ-se-plan-ein-cr-ein-thema",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-plan",
       "target": "REQ-se-plan-nennt-gruppen",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-se-plan",
+      "target": "REQ-se-plan-testpflicht",
       "type": "satisfy"
     },
     {
@@ -48923,6 +48993,16 @@
     {
       "source": "REQ-code-quality",
       "target": "REQ-rule-enforcement",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-se-plan-ein-cr-ein-thema",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-code-quality",
+      "target": "REQ-se-plan-testpflicht",
       "type": "compose"
     },
     {
@@ -52948,8 +53028,18 @@
       "type": "verify"
     },
     {
+      "source": "TEST-skill-se-plan-ein-thema",
+      "target": "REQ-se-plan-ein-cr-ein-thema",
+      "type": "verify"
+    },
+    {
       "source": "TEST-skill-se-plan-regeln",
       "target": "REQ-se-plan-dateigrenze-und-r21",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-skill-se-plan-testpflicht",
+      "target": "REQ-se-plan-testpflicht",
       "type": "verify"
     },
     {
@@ -55034,5 +55124,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2375
+  "graphVersion": 2209
 }
