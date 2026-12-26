@@ -3,6 +3,8 @@
 **Erstellt:** 2026-12-24
 **Item:** bok/items/ITEM-2026-2082.json
 
+**Verworfen 2026-12-26:** Altbestand, Entscheidung des Autors 25.12./26.12. Der zweite Leser der Config ist Bestand. Kein Teil dieses CR ist gebaut (geprüft auf master 5dc9dc92). Bei Bedarf wird neu geschnitten.
+
 ---
 
 ## Befund
@@ -24,8 +26,7 @@ Auslegung ist. Die Erlaubt-Liste der Engstelle schrumpft.
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 

@@ -3,6 +3,8 @@
 **Erstellt:** 2026-12-24
 CR-GC-1175 (Folge-CR, Entscheidung des Autors 24.12.2026)
 
+**Verworfen 2026-12-26:** Altbestand, Entscheidung des Autors 25.12./26.12. Die Ausnahmeliste gehört zum Bestand, ihr Abbau setzte CR-GC-1180 bis 1183 voraus, die mit verworfen sind. Kein Teil dieses CR ist gebaut (geprüft auf master 5dc9dc92). Bei Bedarf wird neu geschnitten.
+
 ---
 
 ## Befund
@@ -40,8 +42,7 @@ Konsumenten-Sweep).
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 

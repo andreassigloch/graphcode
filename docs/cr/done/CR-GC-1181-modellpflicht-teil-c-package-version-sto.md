@@ -3,6 +3,8 @@
 **Erstellt:** 2026-12-24
 CR-GC-1175 (Folge-CR, Entscheidung des Autors 24.12.2026)
 
+**Verworfen 2026-12-26:** Altbestand, Entscheidung des Autors 25.12./26.12. Die Symbole ohne FUNC sind Bestand; über Altlasten entscheidet eine separate Diskussion. Kein Teil dieses CR ist gebaut (geprüft auf master 5dc9dc92). Bei Bedarf wird neu geschnitten.
+
 ---
 
 ## Befund
@@ -48,8 +50,7 @@ ohne erzeugte Vertragstests und Snapshot; sonst teilen.
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 

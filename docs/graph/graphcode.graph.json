@@ -1438,25 +1438,29 @@
       "id": "CR-GC-1180",
       "type": "CR",
       "name": "Modellpflicht Teil B: export-marker, gate-modus, gate, harness-import, merge",
-      "description": "docs/cr/open/CR-GC-1180-modellpflicht-teil-b-export-marker-gate-.md"
+      "description": "docs/cr/done/CR-GC-1180-modellpflicht-teil-b-export-marker-gate-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1181",
       "type": "CR",
       "name": "Modellpflicht Teil C: package-version, store-lock, tool-contract, fit-advisory, work-order",
-      "description": "docs/cr/open/CR-GC-1181-modellpflicht-teil-c-package-version-sto.md"
+      "description": "docs/cr/done/CR-GC-1181-modellpflicht-teil-c-package-version-sto.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1182",
       "type": "CR",
       "name": "Modellpflicht Teil D: focus-set, steering-snapshot, zug-bericht, generate-step-core, next-step",
-      "description": "docs/cr/open/CR-GC-1182-modellpflicht-teil-d-focus-set-steering-.md"
+      "description": "docs/cr/done/CR-GC-1182-modellpflicht-teil-d-focus-set-steering-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1183",
       "type": "CR",
       "name": "Modellpflicht Teil E: stagnation, umbau-ausloeser, test-selection-audit, trajectory",
-      "description": "docs/cr/open/CR-GC-1183-modellpflicht-teil-e-stagnation-umbau-au.md"
+      "description": "docs/cr/done/CR-GC-1183-modellpflicht-teil-e-stagnation-umbau-au.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1184",
@@ -1469,13 +1473,35 @@
       "id": "CR-GC-1185",
       "type": "CR",
       "name": "Ausnahmeliste der Grenzmenge abbauen, Sprachelement als Ausnahme in T-V4",
-      "description": "docs/cr/open/CR-GC-1185-ausnahmeliste-der-grenzmenge-abbauen-spr.md"
+      "description": "docs/cr/done/CR-GC-1185-ausnahmeliste-der-grenzmenge-abbauen-spr.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1186",
       "type": "CR",
       "name": "Vitest-JSON hat zwei Leser: projections/verification-report.ts:244 und test-schlupf.ts:90/184/208 mit eigenen Schemas (CR-GC-1173)",
       "description": "docs/cr/done/CR-GC-1186-vitest-json-hat-zwei-leser-projections-v.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1187",
+      "type": "CR",
+      "name": "Config wird zweimal gelesen: surface/wissensdatei.ts:35 neben kernel/config.ts:170, Grenzfall config-nachziehen.ts:72/110 (CR-GC-1173)",
+      "description": "docs/cr/done/CR-GC-1187-config-wird-zweimal-gelesen-surface-wiss.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1188",
+      "type": "CR",
+      "name": "Pfad .graphcode/owner.lock dreifach gebaut: kernel/harness.ts:133, surface/status.ts:144, surface/upgrade.ts:208 (CR-GC-1173)",
+      "description": "docs/cr/done/CR-GC-1188-pfad-graphcode-owner-lock-dreifach-gebau.md",
+      "status": "done"
+    },
+    {
+      "id": "CR-GC-1189",
+      "type": "CR",
+      "name": "Snapshot-Pfad geraten statt graphSnapshotRel: test-selection-audit.ts:513-518, typbindung-verb.ts:48/54, vertragstest-verb.ts:56/61 (CR-GC-1173)",
+      "description": "docs/cr/done/CR-GC-1189-snapshot-pfad-geraten-statt-graphsnapsho.md",
       "status": "done"
     },
     {
@@ -55124,5 +55150,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2209
+  "graphVersion": 2217
 }
