@@ -34,18 +34,26 @@ Gesehen beim Bau von CR-GC-1190 (dort als offen benannt, Autor 25.12.: Katalogza
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- `NOT_IN_GATE` um `RC-15` ergänzt, Kopfkommentar um die Zeile CR-SM-539 / CR-GC-1196. Rot vorher: 3 Fälle, `(23)` gegen `(22)`; grün nachher: 8 von 8.
+- `SKIPPED_RULES` (CR-GC-442) bleibt unverändert: RC-15 steht im Konformanz-Katalog (`conformance-rules.ts`, Profil `conformance`), und der Filter nimmt jede Regel dieses Profils heraus. RC-15 verhält sich damit wie RC-01..RC-14; der Test ist ohne weitere Änderung grün.
+- `package.json` und `package-lock.json`: `@sigloch/contracts` von `^12.23.0` auf `^12.24.0` (Wurzelangabe und Eintrag `node_modules/@sigloch/contracts`: version, resolved, integrity aus `npm view @sigloch/contracts@12.24.0 dist`), von Hand, ohne `npm install`, damit der Link des Strangs bleibt. `npm ls` meldet wegen des Links `12.23.0 invalid "^12.24.0"`: die `package.json` des verlinkten Ordners trägt noch 12.23.0, der Quelltext enthält RC-15.
+- `docs/project/systemmodell-in-bildern.html`: die Katalogmarken der Seite nachgezogen (rules-version 54.7.0 auf 54.8.0, Regeln 88 auf 89 an beiden Stellen, Regeln je Stufe max 16 auf 17), weil `tests/systemmodell-in-bildern.katalog.test.ts` (2 Fälle) durch RC-15 rot wurde; Werte aus dem Katalog gelesen, nicht geraten. Test danach 8 von 8 grün.
+- Koordinator: `verify:model:messen` für tests/evaluation.rule-catalog.test.ts nachgeholt; verify:code mit dem ChangeSet des CR fuhr die volle Suite (package-lock): 486/487 grün, rot nur distribution (Vorbestand).
+- Keine weitere Katalogzahl rot: `graph_tests` liefert für den ChangeSet keine Spur (0 Knoten); ersatzweise Suche nach `RC-14`/`ALL_RULE_DEFS` in tests/ und die volle Suite.
 
 ---
 
 ## Umfang laut `graph_impact`
 
 **KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+
+Testspur: `graph_tests({changeSet: [tests/evaluation.rule-catalog.test.ts, package.json]})` liefert `impactedNodes 0`, `impactedTests 0`, keine Dateien. Gefahren wurden deshalb die Datei selbst, die Fundstelle tests/systemmodell-in-bildern.katalog.test.ts, `verify:code` und die volle Suite.
 
 _(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
 

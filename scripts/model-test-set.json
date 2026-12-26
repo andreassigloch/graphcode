@@ -5148,7 +5148,7 @@
       ]
     },
     "tests/evaluation.rule-catalog.test.ts": {
-      "hash": "78d7628b2912138a",
+      "hash": "026f988e85195e91",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
