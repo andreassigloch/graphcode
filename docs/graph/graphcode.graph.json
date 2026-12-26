@@ -1550,6 +1550,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1195",
+      "type": "CR",
+      "name": "Ratschen fangen den Zuwachs nicht: grenzmenge.mjs wird bei neuem Grenz-Symbol ohne FUNC nicht rot (nur fehlt 8→9, Exit 0; nur veraltete Listeneinträge sind rot), und weder grenzmenge-nicht-pflichtig.json noch die erlaubt-Listen in engpass-ein-leser.test.ts sind gegen Wachstum gesperrt",
+      "description": "docs/cr/open/CR-GC-1195-ratschen-fangen-den-zuwachs-nicht-grenzm.md"
+    },
+    {
       "id": "CR-GC-1196",
       "type": "CR",
       "name": "graphcode übernimmt contracts mit RC-15 (CR-SM-539): Katalogzahlen in tests/evaluation.rule-catalog.test.ts (3 Fälle) nachziehen, Lieferant liveTestCases ggf. mit CR-GC-1194",
@@ -55150,5 +55156,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2217
+  "graphVersion": 2218
 }
