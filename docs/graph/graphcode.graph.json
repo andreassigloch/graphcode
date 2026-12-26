@@ -1563,6 +1563,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1197",
+      "type": "CR",
+      "name": "graphcode master gruen: Hook prueft Typen und Lock-Spiegel",
+      "description": "docs/cr/done/CR-GC-1197-graphcode-master-gru-n-type-check-rot-an.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-120",
       "type": "CR",
       "name": "Batch-Seed/Import (UNWIND) — Scale",
@@ -10770,7 +10777,7 @@
       "id": "FUNC-precommit-spurwahl",
       "type": "FUNC",
       "name": "Spur im pre-commit waehlen",
-      "description": "Die Spurwahl im pre-commit-Hook: liest die gestagten Pfade, nennt die Spur MODELL bei reinem Modell-Diff und sonst den ersten Pfad ausserhalb mit der Testmenge der Code-Spur oder der vollen Suite. Welche Pfade zur Modell-Spur gehoeren, entscheidet isModelLanePath in scripts/model-test-set.mjs. Beleg: scripts/githooks/pre-commit, Abschnitt 3. (CR-GC-399, CR-GC-1129)",
+      "description": "Der pre-commit-Hook nach dem Snapshot-Gate: liest die gestagten Pfade, lehnt einen Typfehler im type-check und eine Lock-Datei ab, die nicht zu package.json passt (Abschnitt 2c; Spiegel und aufgeloeste Version gegen das Register in scripts/lock-pruefung.mjs), nennt die Spur MODELL bei reinem Modell-Diff und sonst den ersten Pfad ausserhalb mit der Testmenge der Code-Spur oder der vollen Suite. Welche Pfade zur Modell-Spur gehoeren, entscheidet isModelLanePath in scripts/model-test-set.mjs. Beleg: scripts/githooks/pre-commit. (CR-GC-399, CR-GC-1129, CR-GC-1197)",
       "realRef": {
         "file": "scripts/githooks/pre-commit"
       }
@@ -12781,6 +12788,24 @@
       "description": "CR-GC-102: registerHook(type, handler) + runPreCommitHooks/runPostApplyHooks/scheduleNightlyBatch; Storage .graphcode/hooks/.",
       "status": "open",
       "created_at": "2026-06-16T00:00:00.000Z",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-hook-lehnt-typfehler-ab",
+      "type": "REQ",
+      "name": "pre-commit lehnt Typfehler ab",
+      "description": "Wenn ein Commit eine .ts-, .mts- oder .mjs-Datei, eine tsconfig, package.json oder package-lock.json stagt und npm run type-check einen Typfehler meldet, lehnt der pre-commit-Hook den Commit mit BLOCKED (CR-GC-1197) ab; ohne solche Datei im Diff und in einem Repo ohne type-check in der package.json faehrt er ihn nicht. (CR-GC-1197)",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-hook-lehnt-veraltete-lock-ab",
+      "type": "REQ",
+      "name": "pre-commit lehnt veraltete Lock-Datei ab",
+      "description": "Wenn ein Commit package.json oder package-lock.json stagt, lehnt der pre-commit-Hook den Commit mit BLOCKED (CR-GC-1197) ab, sobald der gestagte Spiegel der Abhaengigkeiten im Lock nicht zeichengleich mit package.json ist, oder sobald die aufgeloeste Version im Lock die Range nicht erfuellt und das Register eine passende veroeffentlichte Version nennt (Behebung npm install). Gibt es keine passende veroeffentlichte Version, laesst er durch und sagt, das Lock koenne noch nicht folgen; ist das Register nicht erreichbar, laesst er durch und sagt, dass nicht geprueft wurde. Die Regel steht nur in scripts/lock-pruefung.mjs. (CR-GC-1197)",
       "kinds": [
         "functional"
       ]
@@ -18072,9 +18097,7 @@
         {
           "file": "tests/commit-pruefung.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         }
       ]
     },
@@ -18087,9 +18110,7 @@
         {
           "file": "tests/commit-pruefung-vertrag.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         }
       ]
     },
@@ -18130,9 +18151,7 @@
         {
           "file": "tests/constraint-ein-schreibweg.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -18145,9 +18164,7 @@
         {
           "file": "tests/constraint-grenze-adapter.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -19367,9 +19384,7 @@
         {
           "file": "tests/aenderungsmeldung.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -19506,9 +19521,7 @@
         {
           "file": "tests/lockfile-sync.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -19689,9 +19702,7 @@
         {
           "file": "tests/model-test-set.loeschung.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -20010,6 +20021,19 @@
       ]
     },
     {
+      "id": "TEST-precommit-lockpruefung",
+      "type": "TEST",
+      "name": "Lock-Pruefung im pre-commit",
+      "description": "Der echte Hook in einem Wegwerf-Repo, das Register als npm-Attrappe im PATH: passendes Lock geht durch; angehobene Range ohne Lock, nur im Arbeitsbaum ausgebessertes Lock und ein im Spiegel verbliebenes Paket brechen ab; der Vorfall (Spiegel stimmt, aufgeloest zu alt, passende Version veroeffentlicht) bricht mit BLOCKED (CR-GC-1197) und npm install ab; ohne veroeffentlichte Version geht er mit dem Satz noch nicht veroeffentlicht durch, bei nicht erreichbarem Register mit dem Satz nicht geprueft; ohne package.json im Diff wird nicht geprueft. (CR-GC-1197)",
+      "testRefs": [
+        {
+          "file": "tests/hooks.pre-commit-lockpruefung.test.ts",
+          "tool": "vitest",
+          "level": "integration"
+        }
+      ]
+    },
+    {
       "id": "TEST-precommit-spurwahl",
       "type": "TEST",
       "name": "Spurwahl im pre-commit",
@@ -20018,9 +20042,20 @@
         {
           "file": "tests/hooks.pre-commit-spurwahl.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
+        }
+      ]
+    },
+    {
+      "id": "TEST-precommit-typpruefung",
+      "type": "TEST",
+      "name": "Typpruefung im pre-commit",
+      "description": "Der echte Hook in einem Wegwerf-Repo mit eigenem type-check: fehlerfreie .ts geht durch und der Hook faehrt den type-check; ein eingeschmuggelter Typfehler (TS2322) bricht mit BLOCKED (CR-GC-1197) ab; nur Markdown gestaged faehrt ihn nicht; ein Repo ohne type-check in der package.json auch nicht. (CR-GC-1197)",
+      "testRefs": [
+        {
+          "file": "tests/hooks.pre-commit-typpruefung.test.ts",
+          "tool": "vitest",
+          "level": "integration"
         }
       ]
     },
@@ -21472,9 +21507,7 @@
         {
           "file": "tests/test-schlupf.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -21758,9 +21791,7 @@
         {
           "file": "tests/verify-code-plan.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "integration"
         }
       ]
     },
@@ -21773,9 +21804,7 @@
         {
           "file": "tests/verify-model.completeness.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:55:05.244Z"
+          "level": "unit"
         }
       ]
     },
@@ -21788,9 +21817,7 @@
         {
           "file": "tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22050,9 +22077,7 @@
         {
           "file": "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22182,9 +22207,7 @@
         {
           "file": "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -22571,9 +22594,7 @@
         {
           "file": "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23005,9 +23026,7 @@
         {
           "file": "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -23684,9 +23703,7 @@
         {
           "file": "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -24340,9 +24357,7 @@
         {
           "file": "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "unit"
         }
       ]
     },
@@ -24512,9 +24527,7 @@
         {
           "file": "tests/suite-melden.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T10:16:16.200Z"
+          "level": "integration"
         }
       ]
     },
@@ -28260,6 +28273,21 @@
     {
       "source": "CR-GC-1194",
       "target": "REQ-mutate-nimmt-keine-ergebnisfelder",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1197",
+      "target": "FUNC-precommit-spurwahl",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1197",
+      "target": "REQ-hook-lehnt-typfehler-ab",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1197",
+      "target": "REQ-hook-lehnt-veraltete-lock-ab",
       "type": "relation"
     },
     {
@@ -46963,6 +46991,16 @@
     },
     {
       "source": "FUNC-precommit-spurwahl",
+      "target": "REQ-hook-lehnt-typfehler-ab",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
+      "target": "REQ-hook-lehnt-veraltete-lock-ab",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-precommit-spurwahl",
       "target": "REQ-hook-nennt-spur",
       "type": "satisfy"
     },
@@ -49226,6 +49264,16 @@
     {
       "source": "REQ-graph-snapshot-per-commit",
       "target": "REQ-commit-check-flow-call",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-graph-snapshot-per-commit",
+      "target": "REQ-hook-lehnt-typfehler-ab",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-graph-snapshot-per-commit",
+      "target": "REQ-hook-lehnt-veraltete-lock-ab",
       "type": "compose"
     },
     {
@@ -52436,8 +52484,18 @@
       "type": "verify"
     },
     {
+      "source": "TEST-precommit-lockpruefung",
+      "target": "REQ-hook-lehnt-veraltete-lock-ab",
+      "type": "verify"
+    },
+    {
       "source": "TEST-precommit-spurwahl",
       "target": "REQ-hook-nennt-spur",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-precommit-typpruefung",
+      "target": "REQ-hook-lehnt-typfehler-ab",
       "type": "verify"
     },
     {
@@ -55156,5 +55214,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2218
+  "graphVersion": 2213
 }

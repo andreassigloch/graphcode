@@ -17,10 +17,12 @@
 #     → auto-stage it so the commit is self-consistent. Only the model docs/graph is
 #     versioned; the generated docs/views stay on disk and are ignored (CR-GC-1099).
 #
-# Der Hook FÜHRT KEINE TESTS AUS. Er sagt an, welche Spur zu diesem Diff gehört.
+# Der Hook FÜHRT KEINE TESTS AUS. Er sagt an, welche Spur zu diesem Diff gehört. (Lock-Spiegel und Typen prüft
+# er seit CR-GC-1197, siehe (2c); das sind keine Tests.)
 # Begründung (CR-GC-399, gemessen an der CI-Historie): fünf von sechs roten CI-Läufen
 # waren CLEAN-MACHINE-Fehler (Lock-Drift, unpublizierte Dependency, Maschinen-Tempo) —
-# die lokale Suite kann sie prinzipiell nicht sehen. Sie im pre-commit zu fahren würde
+# die lokale Suite kann sie prinzipiell nicht sehen. Den Lock-Spiegel fängt seit CR-GC-1197 der Hook;
+# die Versionen der Lock-Einträge und das Maschinen-Tempo bleiben der CI. Sie im pre-commit zu fahren würde
 # jeden Code-Commit 6,5 Minuten kosten und keinen dieser Fehler fangen. CI bleibt die
 # Durchsetzung; der Hook macht die Wahl SICHTBAR, weil ein schweigend entscheidender
 # Hook mehr Zeit kostet als er spart (er hat dreimal einen beabsichtigten
@@ -88,6 +90,28 @@ if git diff --cached --name-only --no-renames | grep -q '\.ts$'; then
   node "$gc_root/scripts/commit-pruefung.mjs"
 fi
 
+# (2c) CR-GC-1197 — Lock-Datei und Typen. Beides sah bisher erst die CI (master war seit dem 22.12. rot, bei
+#      `npm ci` und `npm run type-check`), also zaehlte das Rot nicht als Wirkung des CR, der es brachte.
+#      Nur, wenn der Diff die Pruefung betreffen kann. Lock-Pruefung bei package.json/package-lock.json (offline,
+#      gegen den gestagten Stand, scripts/lock-pruefung.mjs). Type-check bei .ts/.mts/.mjs, tsconfig*, package.json,
+#      package-lock.json (rund 6 s, gegen den Arbeitsbaum) und nur in einem Repo, dessen package.json ein
+#      `type-check` hat — ein Wegwerf-Repo der Tests, das diesen Hook nutzt, hat keins. Versionsstand der Lock-Eintraege prueft der Hook nicht:
+#      ein Floor vor dem Publish des Produzenten und der Release-Commit haben ihn rechtmaessig veraltet.
+staged_names=$(git diff --cached --name-only --no-renames)
+gc_root=$(cd "$(dirname "$0")/../.." && pwd)
+if printf '%s\n' "$staged_names" | grep -Eq '(^|/)package(-lock)?\.json$'; then
+  node "$gc_root/scripts/lock-pruefung.mjs" || exit 1
+fi
+if grep -q '"type-check"' package.json 2>/dev/null \
+   && printf '%s\n' "$staged_names" | grep -Eq '\.(ts|mts|mjs)$|(^|/)tsconfig[^/]*$|(^|/)package(-lock)?\.json$'; then
+  echo "[pre-commit] type-check laeuft jetzt (CR-GC-1197, ~6 s)." >&2
+  if ! npm run --silent type-check >&2; then
+    echo "BLOCKED (CR-GC-1197): npm run type-check meldet Typfehler (oben) — der Commit ist rot, bevor die CI es zeigt." >&2
+    echo "Behebung: Fehler beheben, erneut committen." >&2
+    exit 1
+  fi
+fi
+
 # (3) Spurwahl (CR-GC-399) — nach dem FINALEN Inhalt des Commits, inkl. (2).
 #     Volle Spur, sobald irgendetwas Ausführbares oder die Abhängigkeiten im Spiel
 #     sind; Modell-Spur nur bei reinen Modell-/Doku-Änderungen. Alles Unbekannte
@@ -115,7 +139,7 @@ if [ -n "$reason" ]; then
     echo "[pre-commit]   -> npm test" >&2
   fi
   echo "[pre-commit]   Die volle Suite bleibt der Riegel: CI faehrt sie ohnehin, und nur" >&2
-  echo "[pre-commit]   sie faengt die Clean-Machine-Fehler (Lock-Drift, unpubliziertes Peer)." >&2
+  echo "[pre-commit]   sie faengt die Clean-Machine-Fehler (unpubliziertes Peer, Maschinen-Tempo)." >&2
 else
   echo "[pre-commit] Spur: MODELL — nur Modell, Sichten, CRs und Markdown im Diff." >&2
   # CR-GC-535: ein SNAPSHOT im Diff wird nicht nur angesagt, sondern gefahren. Die

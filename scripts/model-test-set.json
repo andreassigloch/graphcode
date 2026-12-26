@@ -7810,11 +7810,38 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/hooks.pre-commit-lockpruefung.test.ts": {
+      "hash": "ec2c8c7fe0d0b05d",
+      "liest": [],
+      "laedt": [
+        "scripts/commit-ruecknahme.mjs",
+        "scripts/lock-pruefung.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/hooks.pre-commit-spurwahl.test.ts": {
       "hash": "1573e87c629dc18a",
       "liest": [],
       "laedt": [
         "scripts/commit-ruecknahme.mjs",
+        "scripts/model-test-set.json",
+        "scripts/model-test-set.mjs",
+        "scripts/model-test-set.trace.cjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/hooks.pre-commit-typpruefung.test.ts": {
+      "hash": "5cc868413bab08bf",
+      "liest": [],
+      "laedt": [
+        "scripts/commit-pruefung.mjs",
+        "scripts/commit-ruecknahme.mjs",
+        "scripts/lock-pruefung.mjs",
         "scripts/model-test-set.json",
         "scripts/model-test-set.mjs",
         "scripts/model-test-set.trace.cjs",
@@ -9937,9 +9964,10 @@
       ]
     },
     "tests/lockfile-sync.test.ts": {
-      "hash": "8a329c051771dc29",
+      "hash": "c0cbf3c8eb193556",
       "liest": [],
       "laedt": [
+        "scripts/lock-pruefung.mjs",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -14009,7 +14037,7 @@
       ]
     },
     "tests/model-test-set.loeschung.test.ts": {
-      "hash": "b19c04ee957b569c",
+      "hash": "836838ee479a9c0c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.json",

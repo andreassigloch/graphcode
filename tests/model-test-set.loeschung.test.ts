@@ -3,7 +3,6 @@
  * Eine Messung mit gleichem Fingerabdruck wird neu gemessen, sobald ein Pfad in `laedt` nicht mehr existiert.
  */
 import { describe, it, expect } from 'vitest';
-// @ts-expect-error — .mjs-Skript ohne Typen
 import { waehleZuMessen } from '../scripts/model-test-set.mjs';
 
 describe('TEST-messung-folgt-loeschung: Messung folgt Loeschung, Auswahl', () => {
