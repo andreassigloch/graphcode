@@ -13,6 +13,8 @@
  *
  * @author andreas@siglochconsulting
  */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 
 /** Elements accept arbitrary extra keys — the importer folds them into `attributes`. */
@@ -498,3 +500,16 @@ const AF_ARTIFACT: Record<string, string> = {
   'AF-03': 'assumption-review',
   'AF-04': 'fmea',
 };
+
+/**
+ * CR-GC-1194: das Gate nimmt einen neu gebundenen testRef nur auf eine vorhandene Datei an. Der Stellglied-Batch
+ * bindet erzeugte Pfade; die Datei mit einem lebenden Fall legt der Test an, bevor er den Batch durchs Gate schickt.
+ */
+export function legeTestdateien(root: string, batch: ReadonlyArray<unknown>): void {
+  for (const c of batch as Array<{ node?: { attributes?: { testRefs?: Array<{ file: string }> } } }>) {
+    for (const r of c.node?.attributes?.testRefs ?? []) {
+      mkdirSync(dirname(join(root, r.file)), { recursive: true });
+      writeFileSync(join(root, r.file), "it('a', () => {});\n");
+    }
+  }
+}

@@ -52,7 +52,7 @@ import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import { generationStep } from '../src/loop/generate.js';
 import { STAGE_FOCUS_TYPES, RULE_CLAUSE } from '../src/loop/generate-klauseln.js';
 import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
-import { GATE_FIXTURE, GATE_FINDINGS, makeSteeringConfig, parseFocusKey, scriptedActor } from './fixtures/steering-graphs.js';
+import { GATE_FIXTURE, GATE_FINDINGS, makeSteeringConfig, parseFocusKey, scriptedActor, legeTestdateien } from './fixtures/steering-graphs.js';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
@@ -124,6 +124,7 @@ describe('T-B4 (CR-GC-353): a rule finding and a document gap are the same fact'
   async function repair(ruleId: string, elementId: string, seq: number): Promise<void> {
     const batch = scriptedActor({ dimension: 'artifact', ruleId, elementIds: [elementId] }, seq);
     expect(batch, `no scripted repair for ${ruleId} — the test would measure nothing`).not.toBeNull();
+    legeTestdateien(tmp, batch as MutateCommand[]);
     const res = await harness.mutate(batch as MutateCommand[]);
     expect(res.success, `gate rejected the repair for ${ruleId}: ${JSON.stringify(res.violations)}`).toBe(true);
   }

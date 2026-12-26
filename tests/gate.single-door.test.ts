@@ -22,7 +22,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -44,6 +44,9 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
     harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei.
+    mkdirSync(join(tmp, 'tests'), { recursive: true });
+    writeFileSync(join(tmp, 'tests/gate.single-door.test.ts'), "it('retention', () => {});\n");
   });
 
   afterEach(async () => {

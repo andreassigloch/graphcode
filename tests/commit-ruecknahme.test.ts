@@ -70,6 +70,9 @@ describe('TEST-commit-withdraws-results: der Hook nimmt Ergebnisse zurück (CR-G
     writeFileSync(join(repo, 'docs/graph/ruecknahme.graph.json'), JSON.stringify(SNAPSHOT));
     writeFileSync(join(repo, 'src/m/a.ts'), 'export const a = 1;\n');
     writeFileSync(join(repo, 'src/m/b.ts'), 'export const b = 1;\n');
+    // CR-GC-1194: ein passed braucht eine Datei mit lebendem Fall.
+    mkdirSync(join(repo, 'tests'), { recursive: true });
+    for (const n of ['a', 'b']) writeFileSync(join(repo, `tests/${n}.test.ts`), "it('x', () => {});\n");
     git(repo, 'init', '-q');
     git(repo, 'config', 'user.email', 't@example.invalid');
     git(repo, 'config', 'user.name', 't');

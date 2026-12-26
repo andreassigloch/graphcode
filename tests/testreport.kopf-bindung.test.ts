@@ -79,6 +79,9 @@ describe('TEST-testref-kopf-bindung: graph_test_ingest bindet ueber den Kopf (CR
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-kopf-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei, ein passed einen lebenden Fall.
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/alt.test.ts'), "it('a', () => {});\n");
     expect((await harness.mutate(SEED)).success).toBe(true);
     tools = bindToolsToHarness(harness);
   });
@@ -89,7 +92,7 @@ describe('TEST-testref-kopf-bindung: graph_test_ingest bindet ueber den Kopf (CR
   });
 
   it('bindet eine ungebundene Datei, deren Kopf die TEST-uid nennt — mit Ergebnis, ohne Handzug', async () => {
-    datei('tests/neu.test.ts', '/**\n * TEST-neu — Abnahme\n */\nimport { it } from "vitest";\n');
+    datei('tests/neu.test.ts', '/**\n * TEST-neu — Abnahme\n */\nimport { it } from "vitest";\nit(\'a\', () => {});\n');
     const report = JSON.stringify({
       testResults: [{ name: join(repoRoot, 'tests/neu.test.ts'), status: 'passed', assertionResults: [{ status: 'passed' }] }],
     });
@@ -104,7 +107,7 @@ describe('TEST-testref-kopf-bindung: graph_test_ingest bindet ueber den Kopf (CR
     expect(r[0].ranAt).toBeTruthy();
 
     // Prosa im Kopf ("eine TEST-uid") ist kein Knoten des Modells und macht die Bindung nicht mehrdeutig.
-    datei('tests/prosa.test.ts', '/**\n * TEST-alt — nennt GENAU EINE TEST-uid des Modells\n */\n');
+    datei('tests/prosa.test.ts', '/**\n * TEST-alt — nennt GENAU EINE TEST-uid des Modells\n */\nit(\'a\', () => {});\n');
     const prosa = await tools.graph_test_ingest.handler({
       ingest: { art: 'results', results: [{ file: 'tests/prosa.test.ts', result: 'passed', tool: 'vitest' }] },
       consumerId: 'runner',

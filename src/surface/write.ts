@@ -13,6 +13,8 @@ import { z } from 'zod/v4';
 import { isAbsolute, join } from 'node:path';
 import type { MutateCommand, MutateResult, RuleViolation } from '@sigloch/contracts/harness';
 import { GraphVersionSchema } from '@sigloch/contracts/harness';
+import { readTestRefs } from '@sigloch/contracts/se';
+import type { Graph } from '@sigloch/graph-api-core';
 import { readBranchLog, replayBranchLog, type MergeReport } from '../kernel/merge.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { computeSteeringDelta, takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
@@ -229,6 +231,34 @@ function blocked(ruleId: string, message: string): MutateResult {
   return { success: false, appliedCommands: 0, mutations: 0, violations: [{ ruleId, severity: 'error', message }], confidence: 0, tier: 'block' };
 }
 
+/**
+ * CR-GC-1194: die Ergebnisfelder eines testRefs-Eintrags schreibt nur graph_test_ingest. Gesperrt ist, was ein
+ * Kommando NEU setzt oder aendert (Schluessel Datei+Fall gegen den alten Knotenstand); unveraendert
+ * Mitgeschicktes und Entferntes bleiben frei. Die Sperre liegt hier, nicht im Gate: Ingest, Replay und Seeds
+ * schreiben Ergebnisse durchs Gate.
+ */
+const ERGEBNISFELDER = ['result', 'ranAt', 'evidence'] as const;
+function gesetzteErgebnisse(graph: Graph, commands: readonly MutateCommand[]): string[] {
+  const schluessel = (r: { file: string; case?: string }): string => `${r.file.replace(/\\/g, '/').replace(/^\.\//, '')}#${r.case ?? ''}`;
+  const refsVon = (attributes: unknown): Array<{ file: string; case?: string } & Record<string, unknown>> => {
+    const read = readTestRefs(attributes as Record<string, unknown> | undefined);
+    return read.state === 'bound' ? read.value : [];
+  };
+  const funde: string[] = [];
+  for (const c of commands) {
+    if (c.op !== 'add-node' && c.op !== 'update-node') continue;
+    if (c.node.attributes?.testRefs === undefined) continue;
+    const alt = new Map(refsVon(graph.nodes.find((n) => n.uid === c.node.uid)?.attributes).map((r) => [schluessel(r), r]));
+    for (const r of refsVon(c.node.attributes)) {
+      const vorher = alt.get(schluessel(r));
+      for (const feld of ERGEBNISFELDER) {
+        if (r[feld] !== undefined && r[feld] !== vorher?.[feld]) funde.push(`${c.node.uid} ${r.file}: ${feld}`);
+      }
+    }
+  }
+  return funde;
+}
+
 /** Die Eingabe von graph_mutate nach dem Parsen (Vorgaben gesetzt). */
 export type GraphMutateInput = z.output<typeof GraphMutateInputSchema>;
 
@@ -313,6 +343,13 @@ export async function mutiereAmGate(
       // ohne Audit reißt die F2-Kette (early return war der unauditierte Pfad).
       // ITEM-2026-604: im Probelauf ist er eine PROBE (validate), wie jedes andere dryRun-Verdict —
       // sonst zaehlt eine geblockte Best-of-N-Probe als Schreibversuch.
+      if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
+      else await recordAudit(input.consumerId, result, [], { skill });
+      return { ...result, graphVersion: graphVersion() };
+    }
+    const ergebnisse = gesetzteErgebnisse(harness.getGraph(), commands);
+    if (ergebnisse.length > 0) {
+      const result = blocked('ERGEBNIS', `graph_mutate setzt kein Ergebnisfeld (result, ranAt, evidence) neu oder anders; das schreibt graph_test_ingest: ${ergebnisse.join('; ')}. Unveraendert mitschicken oder weglassen.`);
       if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
       else await recordAudit(input.consumerId, result, [], { skill });
       return { ...result, graphVersion: graphVersion() };
@@ -409,8 +446,8 @@ export function bindWriteTools(ctx: ToolContext) {
       'The ONE write path: apply a `formatE` block through the Apply-Gate. It carries adds, ' +
       'deletes, updates and merges alike (CR-GC-627). `dryRun:true` returns the full verdict ' +
       'without applying (see `graph_help({token:"graph_mutate"})`). Pass the `graphVersion` of your last read as `baseVersion` — a stale base is ' +
-      'rejected with the delta since. The full command signatures come back in the SCHEMA-01 error ' +
-      'text, so they need not be carried here. `offenePunkte` in the result are for you: defer a point, never ignore it (CR-GC-1169).',
+      'rejected with the delta since. Command signatures come back in the SCHEMA-01 error. ' +
+      'Only graph_test_ingest writes testRefs results. `offenePunkte` in the result are for you: defer a point, never ignore it (CR-GC-1169).',
     inputSchema: GraphMutateInputSchema,
     // Die Eingabe kommt geparst aus dem Register (CR-GC-866); ein Schema-Fehler endet dort,
     // vor dem Gate — ueber MCP wie beim direkten Aufruf.

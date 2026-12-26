@@ -19,7 +19,7 @@ import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { planIngest, type KopfZugang } from '../src/projections/verification-report.js';
 
-const KOPF: KopfZugang = { relativ: (f) => f, lies: () => '// kein Kopf\ncode();', tool: () => 'vitest' };
+const KOPF: KopfZugang = { relativ: (f) => f, lies: () => '// kein Kopf\ncode();', tool: () => 'vitest', lebendeFaelle: () => 1 };
 
 const graphMit = (attributes: Record<string, unknown>): Graph =>
   ({

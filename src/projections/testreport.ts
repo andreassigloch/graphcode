@@ -23,6 +23,7 @@ import { z } from 'zod/v4';
 import { TestResult } from '@sigloch/contracts/se';
 import { MutateTier, RuleViolationSchema, type MutateCommand } from '@sigloch/contracts/harness';
 import { readTestRefs } from '@sigloch/contracts/se';
+import { liveTestCases } from '../kernel/conformance.js';
 import {
   planIngest,
   planWithdrawal,
@@ -133,17 +134,22 @@ export function bindTestReportTools(ctx: ToolPort) {
    */
   function kopfZugang(ausVitestReport: boolean): KopfZugang {
     const root = harness.getRepoRoot();
+    const lies = (relFile: string): string | undefined => {
+      const abs = join(root, relFile);
+      return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
+    };
     return {
       relativ(file) {
         if (!isAbsolute(file)) return file.replace(/\\/g, '/').replace(/^\.\//, '');
         const rel = relative(root, file);
         return rel.startsWith('..') || isAbsolute(rel) ? undefined : rel.replace(/\\/g, '/');
       },
-      lies(relFile) {
-        const abs = join(root, relFile);
-        return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
-      },
+      lies,
       tool: (entry) => entry.tool ?? (ausVitestReport ? 'vitest' : undefined),
+      lebendeFaelle(relFile) {
+        const quelle = lies(relFile);
+        return quelle === undefined ? undefined : liveTestCases(quelle, relFile).length;
+      },
     };
   }
 
@@ -153,14 +159,16 @@ export function bindTestReportTools(ctx: ToolPort) {
       'Feed a test run into the model: each file is ' +
       'matched to TEST nodes via testRef.file and written through the gate. An unbound file whose head ' +
       'names one TEST uid is bound (`bindings`), else `unresolved` with the reason. `changeSet` withdraws ' +
-      'the result of every TEST the change impacts (`withdrawn`), unless this call brings a fresh one. `tool` and `evidence` of a result mark a manual run.',
+      'the result of every TEST the change impacts (`withdrawn`), unless this call brings a fresh one. `tool` and `evidence` of a result mark a manual run. A `passed` without a live test case is `unresolved`.',
     inputSchema: GraphTestIngestInputSchema,
     async handler(raw) {
       const input = GraphTestIngestInputSchema.parse(raw);
       const { ingest } = input;
       const files: RunnerFileResult[] = ingest.art === 'report' ? parseVitestJson(ingest.report) : ingest.art === 'results' ? ingest.results : [];
       const plan = planIngest(harness.getGraph(), files, kopfZugang(ingest.art === 'report'));
-      const withdrawn = await planeRuecknahme(ingest.changeSet, files);
+      // CR-GC-1194: `frisch` sind nur die angenommenen Dateien — eine abgelehnte nimmt ein altes passed nicht von der Ruecknahme aus.
+      const angenommen = files.filter((f) => [...plan.assignments, ...plan.bindings].some((a) => samePath(a.file, f.file)));
+      const withdrawn = await planeRuecknahme(ingest.changeSet, angenommen);
 
       if (input.dryRun || (plan.assignments.length === 0 && plan.bindings.length === 0 && withdrawn.length === 0)) {
         return GraphTestIngestAnswerSchema.parse({

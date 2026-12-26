@@ -12,7 +12,7 @@
  * contracts rule-IDs (R-/RD-), never foreign BQ-*, drive the score.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -67,6 +67,9 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
 
   beforeEach(async () => {
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-readiness-mcp-'));
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei.
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/reset.test.ts'), "it('a', () => {});\n");
     harness = makeHarness(repoRoot);
     await harness.initialize();
   });

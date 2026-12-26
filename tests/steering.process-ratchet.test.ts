@@ -39,7 +39,7 @@ import { generationStep } from '../src/loop/generate.js';
 import { STAGE_FOCUS_TYPES, RULE_CLAUSE } from '../src/loop/generate-klauseln.js';
 import { computeMarks } from '../src/kernel/measure/readiness.js';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
-import { ARCH_FIXTURE, makeSteeringConfig, parseFocusKey, scriptedActor } from './fixtures/steering-graphs.js';
+import { ARCH_FIXTURE, makeSteeringConfig, parseFocusKey, scriptedActor, legeTestdateien } from './fixtures/steering-graphs.js';
 import type { MutateCommand, RuleViolation } from '@sigloch/contracts/harness';
 
 /** Round cap. Generous but finite: a controller that circles must fail, not hang. */
@@ -143,6 +143,7 @@ describe('T-B3 / T-B5 (CR-GC-341): the ratchet, and the control that makes it re
 
       const before = harness.getGraph();
       const sizeBefore = before.nodes.length + before.edges.length;
+      legeTestdateien(tmp, batch);
       const res = await harness.mutate(batch as MutateCommand[]);
       const after = harness.getGraph();
       const noop = res.success && after.nodes.length + after.edges.length === sizeBefore;

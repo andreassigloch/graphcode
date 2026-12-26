@@ -5,7 +5,7 @@
  * im Temp-Ordner (nie das .graphcode des Repos), echtes Audit-Log, keine Mocks.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -65,6 +65,9 @@ describe('TEST-ingest-beruehrte-elemente (CR-GC-1112): graph_test_ingest schreib
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-ingt-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei, ein passed einen lebenden Fall.
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/ingest-ziel.test.ts'), "it('a', () => {});\n");
     tools = bindToolsToHarness(harness);
     const first = (await tools.graph_mutate.handler({ formatE: alsFormatE(setup, harness), consumerId: 'agent-i', baseVersion: 0 })) as WriteResult;
     expect(first.success).toBe(true);

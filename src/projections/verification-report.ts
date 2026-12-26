@@ -72,6 +72,8 @@ export interface KopfZugang {
   relativ(file: string): string | undefined;
   lies(relFile: string): string | undefined;
   tool(entry: RunnerFileResult): string | undefined;
+  /** CR-GC-1194: die Zahl der lebenden Faelle der Datei (it/test ohne skip/todo); undefined, wenn sie fehlt. */
+  lebendeFaelle(relFile: string): number | undefined;
 }
 
 export interface IngestPlan {
@@ -165,6 +167,19 @@ function bindeUeberKopf(
   return { binding: { testUid: test.uid, file: rel, result: entry.result, tool, ...(entry.evidence ? { evidence: entry.evidence } : {}) } };
 }
 
+/**
+ * CR-GC-1194: ein `passed` braucht eine Datei mit lebendem Fall. Der Grund der Ablehnung, sonst undefined;
+ * `tool: manuell` ist ein Protokoll, keine Datei mit Faellen. Ausserhalb des Repos ist nichts zu pruefen.
+ */
+function keinLebenderFall(entry: RunnerFileResult, tool: string | undefined, kopf: KopfZugang): string | undefined {
+  if (entry.result !== 'passed' || tool === 'manuell') return undefined;
+  const rel = kopf.relativ(entry.file);
+  if (rel === undefined) return undefined;
+  const n = kopf.lebendeFaelle(rel);
+  if (n === undefined) return `passed refused: file ${rel} is missing`;
+  return n === 0 ? `passed refused: ${rel} has no live test case (only it.todo/it.skip)` : undefined;
+}
+
 export function planIngest(graph: Graph, files: RunnerFileResult[], kopf: KopfZugang): IngestPlan {
   const tests = graph.nodes.filter((n) => n.type === 'TEST');
   const assignments: TestResultAssignment[] = [];
@@ -184,8 +199,19 @@ export function planIngest(graph: Graph, files: RunnerFileResult[], kopf: KopfZu
     const matches = tests.filter((t) => testRefFiles(t).some((f) => samePath(f, entry.file)));
     if (matches.length === 0) {
       const b = bindeUeberKopf(tests, entry, kopf);
-      if ('binding' in b) bindings.push(b.binding);
+      const grund = 'binding' in b ? keinLebenderFall(entry, b.binding.tool, kopf) : undefined;
+      if (grund !== undefined) unresolved.push({ file: entry.file, reason: grund });
+      else if ('binding' in b) bindings.push(b.binding);
       else unresolved.push({ file: entry.file, reason: ungueltig.length > 0 ? ungueltig.join('; ') : b.reason });
+      continue;
+    }
+    const manuell = matches.some((t) => {
+      const read = readTestRefs(t.attributes);
+      return read.state === 'bound' && read.value.some((r) => samePath(r.file, entry.file) && r.tool === 'manuell');
+    });
+    const grund = keinLebenderFall(entry, manuell ? 'manuell' : entry.tool, kopf);
+    if (grund !== undefined) {
+      unresolved.push({ file: entry.file, reason: grund });
       continue;
     }
     for (const t of matches) {

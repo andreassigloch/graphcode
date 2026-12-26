@@ -72,6 +72,8 @@ describe('TEST-test-von-hand: Testbeschreibung von Hand (CR-GC-964)', () => {
     };
     harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }));
     await harness.initialize();
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/code.test.ts'), "it('a', () => {});\n");
     expect((await harness.mutate(SEED)).success).toBe(true);
     tools = bindToolsToHarness(harness);
     // Kopf der Testbeschreibung: die TEST-uid in der Ueberschrift.
@@ -79,7 +81,6 @@ describe('TEST-test-von-hand: Testbeschreibung von Hand (CR-GC-964)', () => {
       join(repoRoot, HAND),
       '# Hebeltest (TEST-hebel)\n\nKunde betaetigt den Hebel; bestanden, wenn die Weiche in 2 s die Endlage meldet.\n',
     );
-    writeFileSync(join(repoRoot, 'tests/code.test.ts'), '// vorhanden (CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl)\n');
     writeFileSync(join(repoRoot, PROTOKOLL), '# Protokoll Hebeltest\n\nPruefer: Rolle Inbetriebnahme. Messwert: 1,4 s.\n');
   });
 

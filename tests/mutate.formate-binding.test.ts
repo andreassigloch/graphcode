@@ -16,7 +16,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -80,6 +80,9 @@ describe('TEST-formate-binding: @realRef/@testRefs ueberleben den Format-E-Schre
 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-formate-binding-'));
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei.
+    mkdirSync(join(tmp, 'tests'), { recursive: true });
+    writeFileSync(join(tmp, 'tests/steering.test.ts'), "it('a', () => {});\n");
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     harness = new GraphCodeHarness(makeConfig(tmp), storage);
     await harness.initialize();

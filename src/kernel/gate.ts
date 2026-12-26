@@ -12,7 +12,10 @@
  *
  * @author andreas@siglochconsulting
  */
-import { GraphSchema, type Graph, type OntologyDescriptor, type RuleViolation as CoreRuleViolation, type DefaultRuleEngine } from '@sigloch/graph-api-core';
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { readTestRefs } from '@sigloch/contracts/se';
+import { GraphSchema, type Graph, type GraphNode, type OntologyDescriptor, type RuleViolation as CoreRuleViolation, type DefaultRuleEngine } from '@sigloch/graph-api-core';
 import { z } from 'zod';
 import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
 import type { HookSystem } from './hooks.js';
@@ -30,6 +33,15 @@ export interface GateDeps {
   /** Repo root for the export-pending drift marker (CR-GC-217). */
   readonly repoRoot: string;
 }
+
+const normalisiere = (file: string): string => file.replace(/\\/g, '/').replace(/^\.\//, '');
+const istDatei = (pfad: string): boolean => {
+  try {
+    return statSync(pfad).isFile();
+  } catch {
+    return false;
+  }
+};
 
 /** Das Urteil und, bei einem angenommenen Zug, der Stand davor und danach (CR-GC-778). */
 export const GateOutcomeSchema = z.object({
@@ -193,11 +205,22 @@ export class Gate {
     const baselineTypeErrors = new Set(this.unknownTypeErrors(snapshot));
     const newTypeErrors = this.unknownTypeErrors(candidate).filter((e) => !baselineTypeErrors.has(e));
 
-    if (hasNewError || newTypeErrors.length > 0) {
+    // Step 3c — CR-GC-1194: ein im Zug NEU gebundener testRef muss auf eine Datei zeigen; alte
+    // Bindungen bleiben (Delta wie oben). Fehlt das Repo-Verzeichnis, ist das nicht zu pruefen: Warnung.
+    const testRefs = this.neueTestRefDateien(snapshot, delta.upsertNodes);
+    const repoDa = existsSync(this.deps.repoRoot);
+    const fehlend = repoDa ? testRefs.filter((t) => !istDatei(join(this.deps.repoRoot, t.file))) : [];
+    const ungeprueft: RuleViolation[] =
+      !repoDa && testRefs.length > 0
+        ? [{ ruleId: 'STRUCT', severity: 'warning', message: `nicht geprüft: Repo-Verzeichnis fehlt, ${testRefs.length} neue testRefs-Datei(en) ungeprüft (${testRefs.map((t) => `${t.uid}: ${t.file}`).join(', ')})` }]
+        : [];
+    const fehlendeDateien = fehlend.map((t) => `testRefs von ${t.uid} bindet neu die Datei ${t.file}, die es unter dem Repo nicht gibt`);
+
+    if (hasNewError || newTypeErrors.length > 0 || fehlendeDateien.length > 0) {
       // Step 4 (BLOCK) — the candidate is dropped; working copy and store never saw it.
       const violations: RuleViolation[] = [
         ...newViolations,
-        ...newTypeErrors.map((message) => ({ ruleId: 'STRUCT', severity: 'error' as const, message })),
+        ...[...newTypeErrors, ...fehlendeDateien].map((message) => ({ ruleId: 'STRUCT', severity: 'error' as const, message })),
       ];
       const result: MutateResult = {
         success: false,
@@ -226,6 +249,7 @@ export class Gate {
       setExportPending(this.deps.repoRoot);
     }
 
+    newViolations.push(...ungeprueft);
     const tier = newViolations.some((v) => v.severity === 'warning') ? 'suggest' : 'auto-apply';
     const result: MutateResult = {
       success: true,
@@ -279,6 +303,27 @@ export class Gate {
       }
     }
     return errors;
+  }
+
+  /**
+   * CR-GC-1194: je geaendertem TEST die Dateien, die der Zug NEU bindet (Schluessel `file`; `./` und
+   * `\\` normalisiert). `tool: manuell` ist ein Protokoll, keine Datei mit Faellen, und bleibt aussen vor.
+   */
+  private neueTestRefDateien(vorher: Graph, upserts: readonly GraphNode[]): Array<{ uid: string; file: string }> {
+    const alt = new Map(vorher.nodes.map((n) => [n.uid, n]));
+    const dateien = (n: GraphNode | undefined): Array<{ file: string; tool: string }> => {
+      const read = n === undefined ? undefined : readTestRefs(n.attributes);
+      return read?.state === 'bound' ? read.value.map((r) => ({ file: normalisiere(r.file), tool: r.tool })) : [];
+    };
+    const neu: Array<{ uid: string; file: string }> = [];
+    for (const n of upserts) {
+      if (n.type !== 'TEST') continue;
+      const bekannt = new Set(dateien(alt.get(n.uid)).map((r) => r.file));
+      for (const r of dateien(n)) {
+        if (r.tool !== 'manuell' && !bekannt.has(r.file) && !neu.some((x) => x.uid === n.uid && x.file === r.file)) neu.push({ uid: n.uid, file: r.file });
+      }
+    }
+    return neu;
   }
 
   /** Run the gate catalog against `graph`. */

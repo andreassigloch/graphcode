@@ -7,7 +7,7 @@
  * offen bleiben — steht jetzt als `refs` im graph_mutate-Ergebnis. Real disk Kuzu.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -55,6 +55,9 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
 
   beforeEach(async () => {
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-realize-'));
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei.
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/x.test.ts'), "it('a', () => {});\n");
     harness = makeHarness(repoRoot);
     await harness.initialize();
     await harness.mutate(SPEC);

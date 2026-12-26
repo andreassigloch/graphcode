@@ -11,7 +11,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -99,6 +99,10 @@ describe('TEST-test-result-withdrawn-on-change: Ruecknahme bei Aenderung (CR-GC-
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-ruecknahme-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
+    // CR-GC-1194: ein neu gebundener testRef braucht die Datei, ein passed einen lebenden Fall.
+    mkdirSync(join(repoRoot, 'tests'), { recursive: true });
+    writeFileSync(join(repoRoot, 'tests/a.test.ts'), "it('a', () => {});\n");
+    writeFileSync(join(repoRoot, 'tests/b.test.ts'), "it('a', () => {});\n");
     expect((await harness.mutate(SEED)).success).toBe(true);
     tools = bindToolsToHarness(harness);
     await tools.graph_test_ingest.handler({ ingest: { art: 'results', results: BEIDE_GRUEN }, consumerId: 'runner' });

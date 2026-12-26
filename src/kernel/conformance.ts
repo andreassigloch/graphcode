@@ -56,6 +56,40 @@ import type { Graph } from '@sigloch/graph-api-core';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 
+/**
+ * CR-GC-1194: die lebenden Testfaelle einer Datei — `it`/`test` (auch `.only`/`.concurrent`), nicht `.skip`/`.todo`/
+ * `xit`/`xtest`, nicht unter `describe.skip`/`xdescribe`/`describe.todo`. Die Quelle fuer RC-15 (FileFacts.liveTestCases)
+ * UND fuer graph_test_ingest: eine Auslegung.
+ * shortcut: it.each nicht erkannt, ITEM-2026-2093
+ */
+export function liveTestCases(source: string, fileName: string): string[] {
+  const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
+  const lebend = new Set<string>();
+  const kopf = (callee: ts.Expression): { name: string; modus?: string } | undefined =>
+    ts.isIdentifier(callee)
+      ? { name: callee.text }
+      : ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression)
+        ? { name: callee.expression.text, modus: callee.name.text }
+        : undefined;
+  const visit = (node: ts.Node, ausgeschaltet: boolean): void => {
+    let aus = ausgeschaltet;
+    if (ts.isCallExpression(node)) {
+      const k = kopf(node.expression);
+      if (k !== undefined) {
+        if (k.name === 'xdescribe' || (k.name === 'describe' && (k.modus === 'skip' || k.modus === 'todo'))) aus = true;
+        const frei = k.modus === undefined || k.modus === 'only' || k.modus === 'concurrent';
+        if (!aus && k.name !== 'xit' && k.name !== 'xtest' && (k.name === 'it' || k.name === 'test') && frei && node.arguments.length > 0) {
+          const arg = node.arguments[0];
+          lebend.add(ts.isStringLiteral(arg) || ts.isNoSubstitutionTemplateLiteral(arg) ? arg.text : arg.getText(sf));
+        }
+      }
+    }
+    ts.forEachChild(node, (c) => visit(c, aus));
+  };
+  visit(sf, false);
+  return [...lebend];
+}
+
 /** Every declared symbol name in a source file — the compiler's own parser. */
 function parseFileFacts(source: string, fileName: string): Omit<FileFacts, 'exists'> {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
@@ -142,6 +176,7 @@ function parseFileFacts(source: string, fileName: string): Omit<FileFacts, 'exis
   return {
     declaredSymbols: [...declaredSymbols],
     testCases: [...testCases],
+    liveTestCases: liveTestCases(source, fileName),
     importedSymbols: [...importedSymbols],
     parsedSymbols: [...parsedSymbols],
     zodSymbols: [...zodSymbols],

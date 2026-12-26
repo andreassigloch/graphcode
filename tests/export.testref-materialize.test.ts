@@ -186,7 +186,10 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
   });
 
-  it('Positivkontrolle: mit der ersten Bindung melden die uebrigen, die Datei bleibt trotzdem fehlen', async () => {
+  it('Positivkontrolle: mit der ersten Bindung melden die uebrigen, der Export schreibt die Datei nicht', async () => {
+    // CR-GC-1194: das Gate nimmt nur eine vorhandene Datei neu an; der Export darf sie nicht anfassen.
+    mkdirSync(join(tmp, 'tests'), { recursive: true });
+    writeFileSync(join(tmp, 'tests', 'e.test.ts'), '// von Hand\n');
     await harness.mutate([
       { op: 'update-node', node: { uid: 'TEST-e', type: 'TEST', attributes: { testRefs: [{ file: 'tests/e.test.ts', tool: 'vitest' }] } } },
     ]);
@@ -195,7 +198,7 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
 
     const res = await bindToolsToHarness(harness)['graph_export'].handler({ force: false });
     expect(res).not.toHaveProperty('stubs');
-    expect(existsSync(join(tmp, 'tests', 'e.test.ts'))).toBe(false);
+    expect(readFileSync(join(tmp, 'tests', 'e.test.ts'), 'utf8')).toBe('// von Hand\n');
     expect(gebunden()).toEqual(['TEST-e']);
   });
 });
