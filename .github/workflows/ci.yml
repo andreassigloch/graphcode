@@ -29,12 +29,12 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # whitebox-messung.test liest Jobs aus der Git-Historie; der flache Checkout hat keine (CR-GC-969).
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -56,7 +56,7 @@ jobs:
       # CR-GC-1047: der Bericht je Hälfte ist die Messquelle des Schlupfs (Job `schlupf-zeilen`, CR-GC-1127). Auch bei roter Suite.
       - name: Upload test report (half ${{ matrix.shard }} of 2)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vitest-${{ matrix.shard }}
           path: ${{ runner.temp }}/vitest-report.json
@@ -79,11 +79,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -93,7 +93,7 @@ jobs:
       - run: npm run build
 
       - name: Berichte beider Hälften laden
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: vitest-*
           path: ${{ runner.temp }}/berichte
@@ -102,7 +102,7 @@ jobs:
         run: node scripts/schlupf-aus-ci.mjs --lauf ${{ github.run_id }} --ergebnis ${{ needs.build-test.result }} --berichte ${{ runner.temp }}/berichte --aus ${{ runner.temp }}/schlupf-zeilen.jsonl
 
       - name: Zeilen hochladen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: schlupf-zeilen
           path: ${{ runner.temp }}/schlupf-zeilen.jsonl

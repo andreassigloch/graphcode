@@ -1570,6 +1570,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1198",
+      "type": "CR",
+      "name": "CI-Actions auf Fassungen mit Node 24 heben",
+      "description": "docs/cr/done/CR-GC-1198-ci-actions-auf-fassungen-mit-node-24-heb.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-120",
       "type": "CR",
       "name": "Batch-Seed/Import (UNWIND) — Scale",
@@ -55544,5 +55551,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2214
+  "graphVersion": 2216
 }
