@@ -19174,6 +19174,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/skill-author-req-befunde.test.ts": {
+      "hash": "e56bead1121e8c2d",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se/author-req.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/skill-authoring-gate.test.ts": {
       "hash": "40aaa5e47cb5fe06",
       "liest": [

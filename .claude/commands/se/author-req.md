@@ -1,6 +1,6 @@
 ---
 name: se:author-req
-version: 15
+version: 16
 description: Author a REQ together with its verifying TEST concept in one gated batch — the REQ-with-test invariant
 ---
 
@@ -28,6 +28,12 @@ The Zod schema is the source of the restriction; the bracket repeats it for the 
 Who decides: What the requirement names is binding. Where it names no origin or no place of the check, that is design freedom, not an assumption: whoever builds chooses, and the choice is written back into the requirement. Only the author of the requirement sets or lifts *invariant*; whatever shapes the system's behaviour is adjustable unless the requirement says invariant. Write all of this into the text, not into a free attribute: the views show the text, a free attribute stays invisible to the reader. Two values of different origin in one requirement are a sign that it is two requirements — split it, so the invariant gets its own test that it cannot be changed; keep them together only if you can say why.
 
 **A mode automaton gets one REQ and one TEST** (CR-GC-1086). The REQ is one promise: "The <object> changes its mode only along the transition table <TABLE>." The subject is the FUNC or MOD that holds the mode; `<TABLE>` is the symbol of the table in the contract (the table stands in the code next to the enumeration of the modes, not in the REQ and not in the graph; FAQ `modus-automat-tabelle`). The TEST names one case per row of the table (the transition happens) and one **negative** case per `ignored` pair (nothing changes). A pair that is neither a row nor `ignored` is an open question for the author, not a case to invent. Reason: the rules MA-01 to MA-04 check the table in itself; that the code follows it, only a negative case shows. In the first measurement the worst error, a transition out of an end mode that nobody had forbidden, was found by no rule.
+
+**Read three places before you write the batch, so the new elements arrive in the shape their rules ask for** (CR-GC-1200). Read the use case, the intended satisfier and the satisfier's parent with `graph_context` or `graph_get_node`; the wording of a rule comes from `graph_help <rule id>`.
+
+1. *The level of the satisfier (RD-07).* `UC -compose-> REQ` says what the use case receives from the system, so the satisfier of that REQ sits on the same level: a FUNC without a parent FUNC, or a MOD without a parent MOD. When the behaviour belongs to a FUNC below such a block, the block's own promise comes first: the REQ the use case gets from the block, with its own TEST and no `satisfy`. This REQ is its child (`+ REQ-<parent> -compose-> REQ-<child>`, no compose from the UC to the child) and carries the `satisfy` from the inner FUNC. Where the block's REQ already exists in the model, hang the child under it. The two texts differ: the parent says what the use case gets, the child what the inner part promises at its boundary.
+2. *The width of the parent (RD-04).* A new FUNC is one more child of its parent FUNC and one more element of its MOD (`allocate`). Look at both before you add it. Where an existing FUNC already does the behaviour, write the REQ for that FUNC and add none. Where the new FUNC would be one more child of a level that is already full or over, hang it under an existing intermediate FUNC (for a MOD: a sub-MOD) whose purpose it shares, so the full level gets no wider. If no such group exists, stop and name the open question; do not hang the function beside the others. Regrouping existing siblings, so that the level gets narrower, not wider, is a rebuild with its own CR (`se-umbau`), not part of this batch.
+3. *The result of the TEST (VR-01).* A TEST without a recorded result is assumed pending, never assumed green. Once its file exists and the code under test runs, run it and report the run through `graph_test_ingest`; a result comes only from a run, and `graph_mutate` rejects `result`, `ranAt` and `evidence`. Where there is nothing to run yet, the TEST stays pending: say in your answer which TEST waits for which CR, so that this CR runs and reports it.
 
 For each new requirement, emit ONE `graph_mutate` batch as Format-E:
 
