@@ -1,6 +1,6 @@
 ---
 name: se-umbau
-version: 9
+version: 10
 description: Bestehendes ändern, ersetzen, entfernen — graph_impact und graph_tests VOR dem Löschzug, Modell-Zug im selben CR. Bei „entfernen", „ersetzen", „refactoren", „keine parallelen Pfade". Neues anlegen: se:author-req.
 ---
 
@@ -85,6 +85,14 @@ Der Modell-Zug läuft **vor** dem Löschen der Dateien: wer erst löscht, lässt
   Nenne bei jedem `graph_mutate` dieses Skills `skill: "se-umbau"`; so zählt das Audit den Zug unter diesem Skill.
 - `dryRun: true` zuerst. Das Verdict nennt die Regelverstöße, bevor irgendetwas persistiert.
 
+**Lies vor dem Zug die Breite der Ebenen, die er berührt, damit eine Ebene die Breite behält, für die RD-04 steht** (CR-GC-1201). Das Gate nennt RD-04 erst im Verdict, und dort steht der Befund auch dann, wenn die Ebene schon vor dem Zug zu voll war. Lies deshalb vor dem `dryRun` mit `graph_context` oder `graph_get_node` für jede FUNC, die der Zug anlegt, ersetzt oder umhängt, zwei Ebenen: ihre Eltern-FUNC (Zahl der Kinder per `compose`; eine FUNC ohne Eltern liegt in der Wurzelebene unter dem SYS, die RD-04 ebenso zählt) und ihr MOD (Zahl der Untermodule und Funktionen per `allocate`). Den Wortlaut der Regel gibt `graph_help RD-04`.
+
+- *Neu anlegen:* Eine neue FUNC ist ein Kind mehr ihres Elternteils und ein Element mehr ihres MOD. Trägt eine vorhandene FUNC das Verhalten schon, ändere sie und lege keine an. Liegt eine der beiden Ebenen an der Grenze oder darüber, hänge die FUNC unter eine vorhandene Zwischen-FUNC (beim MOD: ein Sub-MOD) mit derselben Aufgabe. Gibt es keine, halte an und nenne die offene Frage; hänge die FUNC nicht neben die anderen.
+- *Ersetzen und Auflösen:* Die neuen Elemente rücken an die Stelle der alten, unter denselben Elternteil. Zähle vorher: Hat der Elternteil nach dem Zug mehr Kinder als vor ihm, baue den Zug anders: die neuen unter eine Zwischen-FUNC, die selbst an die Stelle der alten tritt; einen Zwischenknoten löse nicht auf, wenn seine Kinder die Ebene breiter machen.
+- *Löschen:* Der Zug macht die Ebene nicht breiter; ihre Zahl sinkt. Mehr verlangt er nicht.
+- *Umhängen:* Der neue Elternteil bekommt ein Kind mehr; dort gilt dasselbe wie beim Neuanlegen. Der alte Elternteil wird schmaler.
+- *Das Verdict lesen:* Nennt das `dryRun`-Verdict RD-04 an einem Element des Zugs, vergleiche die Zahl mit der vor dem Zug. Liegt sie höher, ändere den Zug vor dem echten Lauf. Liegt sie nicht höher, war die Ebene schon zu breit: Der Zug räumt sie nicht nebenbei auf und hängt keine Geschwister um, die der Umbau nicht berührt; die Ebene aufzuteilen ist ein eigener CR.
+
 **„Fertig" heißt kongruent oder benannt.** Eine Abweichung, die im CR steht, ist erlaubt; eine
 unbenannte ist der Fehler.
 
@@ -138,6 +146,7 @@ ersten nie ähnlich; er ist kürzer, anders benannt und kann weniger. Gemeinsam 
 - [ ] Modell-Zug im selben CR, durchs Gate, RC-* sauber oder Abweichung benannt
 - [ ] die Flüsse jedes Knotens mit geänderten Aufrufen am Code geprüft
 - [ ] ausgeworfene Zeilen im CR beziffert
+- [ ] Breite der Eltern-FUNC und des MOD vor dem Zug gelesen; der Zug lässt keine Ebene breiter zurück als sie war (RD-04)
 - [ ] Bugfix: alle Aufrufer über `graph_impact` gelesen, Ursache einmal im gemeinsamen Code
 - [ ] Marken: `graph_readiness` (`marks`) vor dem ersten und nach dem letzten Zug gelesen, im CR genannt; fehlende Marke zurückholen oder begründen
 - [ ] neue Wirkkette, neues Fremdsystem oder Anforderung mit externer Abhängigkeit: `se-fmea` bzw. `se-irr` als offener Punkt im CR genannt, Autor entscheidet

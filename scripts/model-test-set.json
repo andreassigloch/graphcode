@@ -20213,6 +20213,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/skill-umbau-breite.test.ts": {
+      "hash": "08bfce263eb3eedc",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-umbau.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/skill-umbau-marken.test.ts": {
       "hash": "1bf584b47c6afc71",
       "liest": [],
