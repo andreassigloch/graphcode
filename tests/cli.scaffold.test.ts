@@ -268,7 +268,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // CR-GC-612: ohne den Werkzeugnamen — das Werkzeug nennt sich selbst. Die HAUSREGEL bleibt.
     expect(md).toMatch(/selected set/i);
-    // The full suite is named as the gate before closing, not as the inner loop.
+    // The full suite is named only for repos without verify:code (CR-GC-1202), not as the inner loop.
     expect(md).toMatch(/full suite/i);
     // Die nicht aufgeloesten Eintraege muessen GELESEN werden — ein TEST ohne testRefs ist eine Luecke.
     expect(md).toMatch(/could NOT resolve/i);

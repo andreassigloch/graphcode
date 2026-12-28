@@ -140,13 +140,9 @@ describe('TEST-skill-bau (CR-GC-924)', () => {
       expect(koordinator()).toMatch(/Zum Testen über eine Repo-Grenze veröffentlichst du nicht/);
       expect(koordinator()).toMatch(/Nachbarordner des Strangs/);
     });
-    it('CR-GC-1097, CR-GC-1100: der Koordinator fragt den Auftraggeber im Bau nur in vier Fällen und schreibt jede eigene Entscheidung in den Abschnitt „Im Bau entschieden“', () => {
+    it('CR-GC-1097, CR-GC-1100, CR-GC-1202: der Koordinator fragt den Auftraggeber im Bau nur laut Tabelle (Verweis, keine eigene Liste) und schreibt jede eigene Entscheidung in den Abschnitt „Im Bau entschieden“', () => {
       const k = koordinator();
-      expect(k).toMatch(/nur in vier Fällen/);
-      expect(k).toMatch(/kostet Geld[^.\n]*Live-Aufruf/);
-      expect(k).toMatch(/nicht umkehrbar/);
-      expect(k).toMatch(/nach außen/);
-      expect(k).toMatch(/Regeltext oder einen Vertrag/);
+      expect(k).toMatch(/Tabelle „Wer stellt ab, wer gibt frei“ in `bok\/docs\/governance\/ITEM-UND-CR\.md`/);
       expect(k).toMatch(/entscheidest du selbst[^.\n]*„Im Bau entschieden“ des CR/);
       expect(k).toMatch(/„Entscheidungen“ bleibt für Festlegungen, die über den CR hinaus gelten/);
       expect(k).toMatch(/hält nur ihren CR an/);
@@ -287,8 +283,8 @@ describe('CR-GC-1157: Unteragenten kurz halten', () => {
   it('der Koordinator läuft nie als Unteragent', () => {
     expect(koordinator()).toMatch(/Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst\./);
   });
-  it('der Umsetzer fährt Tests nach einem Schritt, wiederholt keinen grünen Lauf, die volle Suite einmal vor der Übergabe', () => {
-    expect(umsetzer()).toMatch(/Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht\. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst\./);
+  it('der Umsetzer fährt Tests nach einem Schritt, wiederholt keinen grünen Lauf, die volle Suite einmal vor der Übergabe, nur ohne verify:code (CR-GC-1202)', () => {
+    expect(umsetzer()).toMatch(/Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht\. Vor der Übergabe fährst du den Lauf, den das Repo hat: `npm run verify:code`, wo das Repo das Script hat; dort sperrt ein Hook die volle Suite und jede handgewählte Auswahl, nur eine Testdatei, die du gerade änderst oder neu anlegst, fährst du mit `vitest run <Datei>`\. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst, nur in einem Repo ohne `verify:code`\./);
   });
   it('bei 120 Antworten hält der Umsetzer an und übergibt; der Koordinator gibt den Rest an einen frischen Agenten', () => {
     expect(umsetzer()).toMatch(/Hast du 120 Antworten gegeben, hältst du an und übergibst den Stand: was gebaut und getestet ist, was fehlt, welche Dateien offen sind, dazu die drei Absätze aus Punkt 8; die volle Suite fährst du dabei nicht\./);

@@ -21,9 +21,9 @@ describe('TEST-skill-bau-entscheidungen (CR-GC-977)', () => {
     expect(koordinator).toMatch(/steht die Antwort dort, gilt sie/);
   });
 
-  it('die Suche steht vor den vier Fällen, in denen der Koordinator fragt', () => {
+  it('die Suche steht vor dem Verweis auf die Tabelle, nach der der Koordinator fragt (CR-GC-1202)', () => {
     const suche = koordinator.indexOf('durchsuchst du die Abschnitte „Entscheidungen“');
-    const faelle = koordinator.indexOf('nur in vier Fällen');
+    const faelle = koordinator.indexOf('Tabelle „Wer stellt ab, wer gibt frei“');
     expect(suche).toBeGreaterThan(-1);
     expect(faelle).toBeGreaterThan(suche);
   });

@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 24
+version: 25
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, prüft die Fehlerzahl, schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, schreibt das Modell seines CR selbst (erst dryRun, dann echt), setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke, nennt jede Annahme und schreibt den vollen Bericht in eine Datei (höchstens 10 Zeilen Meldung). Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -49,9 +49,8 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst; sie schreibt keinen 
    se:author-req schreibt sie als Annahme (REQ mit offenem Zielwert und TEST), und dein Abschlussbericht
    nennt jede Annahme.
    Vor jeder Rückfrage an den Auftraggeber durchsuchst du die Abschnitte „Entscheidungen“ der CRs des Repos (`docs/cr/open/`, `docs/cr/done/`); steht die Antwort dort, gilt sie.
-   Den Auftraggeber fragst du im Bau nur in vier Fällen: Der Schritt ist nicht umkehrbar, er geht nach außen
-   (Veröffentlichung, öffentliches Repo), er ändert einen Regeltext oder einen Vertrag, den der CR nicht nennt,
-   oder er kostet Geld (kostenpflichtiger Live-Aufruf eines Modells oder Dienstes).
+   Den Auftraggeber fragst du im Bau nur dort, wo die Tabelle „Wer stellt ab, wer gibt frei“ in `bok/docs/governance/ITEM-UND-CR.md` den Autor nennt; die Liste steht nur dort.
+   Einen Vertrag im Modell (SCHEMA, FLOW) entscheidest du selbst und meldest ihn in „Im Bau entschieden“.
    Alles andere entscheidest du selbst und schreibst es in den Abschnitt „Im Bau entschieden“ des CR; der Auftraggeber liest es am Abend
    mit der Freigabe. Der Abschnitt „Entscheidungen“ bleibt für Festlegungen, die über den CR hinaus gelten. Eine Lücke der Spezifikation hält nur ihren CR an: Du baust den nächsten CR und legst die
    Lücken gesammelt vor, höchstens einmal am Tag.
@@ -97,7 +96,7 @@ Eine Antwort zählt einmal, auch wenn sie mehrere Werkzeugaufrufe zugleich start
    dem Löschzug, der alte Pfad verschwindet.
    Schreibe einen Unit-Test für neue Verzweigung, Schleife, Parser, Geld- oder Sicherheitslogik. Triviales bleibt ohne Test.
    Vor jedem Testlauf nennt `graph_tests({changeSet})` die Dateien, die du fährst.
-   Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst.
+   Fahre die Testauswahl, wenn ein Schritt fertig ist, nicht nach jeder Änderung; einen grünen Lauf ohne Änderung dazwischen wiederholst du nicht. Vor der Übergabe fährst du den Lauf, den das Repo hat: `npm run verify:code`, wo das Repo das Script hat; dort sperrt ein Hook die volle Suite und jede handgewählte Auswahl, nur eine Testdatei, die du gerade änderst oder neu anlegst, fährst du mit `vitest run <Datei>`. Die volle Suite des Repos fährst du einmal, bevor du den fertigen CR übergibst, nur in einem Repo ohne `verify:code`.
 7. **Schreibe das Modell deines CR selbst, im eigenen Arbeitsordner, nie im Hauptordner, und rolle nicht aus.**
    Rufe `graph_mutate` mit `skill: "se-bau"`, erst mit `dryRun`, dann echt. Du schreibst die REQ- und TEST-Texte des Auftrags,
    die Kanten, `testRefs`, die `relation`-Kanten des CR und den Vertragstest je neuem oder geändertem SCHEMA (unten).

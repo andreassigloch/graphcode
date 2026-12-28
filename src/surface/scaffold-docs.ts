@@ -95,7 +95,7 @@ export function guardrailsContent(contextLimit: ContextLimitTokens = DEFAULT_CON
     '',
     '- **Before every test run, ask the graph for the selected set** of the change and run that set,',
     '  not the whole suite. Running everything after every edit is the habit the selection replaces.',
-    '- **The full suite is the gate before a change closes.**',
+    '- **Before closing: `verify:code`, else the full suite.**',
     '- **Read what the selection could NOT resolve.** An unbound TEST has no run artifact, so the',
     '  selected run does not cover it — a coverage gap to close, not noise to skip past.',
     '',

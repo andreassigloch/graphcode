@@ -1663,7 +1663,7 @@
       ]
     },
     "tests/cli.scaffold.test.ts": {
-      "hash": "ecc4dd055d6a49e2",
+      "hash": "68711de349a45182",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -19324,10 +19324,64 @@
       ]
     },
     "tests/skill-bau-entscheidungen.test.ts": {
-      "hash": "56b1b76cedbe3b3f",
+      "hash": "833d016e9814733e",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-bau-frage-tabelle.test.ts": {
+      "hash": "2e13a7de135fddd7",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-bau.md",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-bau-lauf-vor-uebergabe.test.ts": {
+      "hash": "6ebdb0860fc2d542",
+      "liest": [
+        "CLAUDE.md"
+      ],
+      "laedt": [
+        ".claude/commands/",
+        ".claude/commands/se-bau.md",
+        ".claude/commands/se-cdr.md",
+        ".claude/commands/se-conops.md",
+        ".claude/commands/se-fmea.md",
+        ".claude/commands/se-irr.md",
+        ".claude/commands/se-laufzeit.md",
+        ".claude/commands/se-modulebene.md",
+        ".claude/commands/se-plan.md",
+        ".claude/commands/se-retro.md",
+        ".claude/commands/se-review.md",
+        ".claude/commands/se-status.md",
+        ".claude/commands/se-test-ui.md",
+        ".claude/commands/se-test.md",
+        ".claude/commands/se-trade.md",
+        ".claude/commands/se-umbau.md",
+        ".claude/commands/se-vorbereitung.md",
+        ".claude/commands/se/",
+        ".claude/commands/se/author-actor.md",
+        ".claude/commands/se/author-req.md",
+        ".claude/commands/se/author-uc.md",
+        ".claude/commands/se/close-violations.md",
+        ".claude/commands/se/constraints.md",
+        ".claude/commands/se/generate.md",
+        ".claude/commands/se/help.md",
+        ".claude/commands/se/import-code.md",
+        ".claude/commands/se/import-doc.md",
+        ".claude/commands/se/optimize.md",
+        ".claude/commands/se/top-level.md",
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/config.ts",
+        "src/kernel/package-version.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/wissensdatei.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -19351,7 +19405,7 @@
       ]
     },
     "tests/skill-bau.test.ts": {
-      "hash": "cd482201748c6876",
+      "hash": "5aa6aec13d6f73fb",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
