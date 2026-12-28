@@ -18,8 +18,14 @@ const umsetzer = bau.split(/^## /m).find((t) => /^Umsetzer/.test(t)) ?? '';
 const claude = readFileSync(join(wurzel, 'CLAUDE.md'), 'utf8');
 
 describe('se-bau und die Vorlagen: ein Lauf vor der Übergabe (CR-GC-1202)', () => {
-  it('se-bau Version 25', () => {
-    expect(bau).toMatch(/^version: 25$/m);
+  it('se-bau Version 26', () => {
+    expect(bau).toMatch(/^version: 26$/m);
+  });
+  it('CR-GC-1204 — Koordinator: der Auftrag nennt die passenden Einträge der Wissensdatei', () => {
+    const koordinator = bau.split(/^## /m).find((t) => /^Koordinator/.test(t)) ?? '';
+    expect(koordinator).toMatch(/Die Wissensdatei des Repos lädt nur in deiner Sitzung, nicht im Agenten \(CR-GC-1203\)/);
+    expect(koordinator).toMatch(/Nenne im Auftrag die Einträge, die zum CR passen, je mit vollem Pfad/);
+    expect(koordinator).toMatch(/die ersten 20 Zeilen/);
   });
   it('Umsetzer Punkt 6: verify:code, wo das Repo es hat; die volle Suite nur ohne', () => {
     expect(umsetzer).toMatch(/Vor der Übergabe fährst du den Lauf, den das Repo hat: `npm run verify:code`, wo das Repo das Script hat/);

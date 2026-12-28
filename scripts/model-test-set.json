@@ -19669,7 +19669,7 @@
       ]
     },
     "tests/skill-bau-lauf-vor-uebergabe.test.ts": {
-      "hash": "6ebdb0860fc2d542",
+      "hash": "3d1b6f9613305826",
       "liest": [
         "CLAUDE.md"
       ],

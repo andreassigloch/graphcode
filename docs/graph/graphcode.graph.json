@@ -1624,6 +1624,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1204",
+      "type": "CR",
+      "name": "se-bau: Koordinator nennt dem Umsetzer die passenden Einträge der Wissensdatei im Auftrag",
+      "description": "docs/cr/done/CR-GC-1204-se-bau-koordinator-nennt-dem-umsetzer-di.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-121",
       "type": "CR",
       "name": "Distribution: npx-Paket, self-contained, agent-agnostic",
@@ -21135,9 +21142,7 @@
         {
           "file": "tests/skill-bau-lauf-vor-uebergabe.test.ts",
           "tool": "vitest",
-          "level": "conformance",
-          "result": "passed",
-          "ranAt": "2026-12-28T19:46:07.839Z"
+          "level": "conformance"
         }
       ]
     },
@@ -55955,5 +55960,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2249
+  "graphVersion": 2252
 }

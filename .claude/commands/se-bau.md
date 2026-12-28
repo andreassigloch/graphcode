@@ -1,6 +1,6 @@
 ---
 name: se-bau
-version: 25
+version: 26
 description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, prüft die Fehlerzahl, schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, schreibt das Modell seines CR selbst (erst dryRun, dann echt), setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke, nennt jede Annahme und schreibt den vollen Bericht in eine Datei (höchstens 10 Zeilen Meldung). Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
@@ -23,6 +23,7 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst; sie schreibt keinen 
    selektiv (`git commit -- <Pfade>`).
    Der Koordinator läuft nie als Unteragent: Er bleibt die Sitzung des Strangs und startet je CR einen frischen Agenten, damit kein Kontext über viele CRs wächst.
    Übergibt ein Umsetzer bei 120 Antworten, gibst du den Rest als neuen Auftrag an einen frischen Agenten, mit seiner Übergabe als Stand.
+   Die Wissensdatei des Repos lädt nur in deiner Sitzung, nicht im Agenten (CR-GC-1203). Nenne im Auftrag die Einträge, die zum CR passen, je mit vollem Pfad; der Umsetzer liest von jedem die ersten 20 Zeilen. Passt keiner, sagt der Auftrag das.
 3. **Vor dem Einhängen in den Hauptzweig setzt du auf ihm auf.** Meldet git dabei einen Konflikt in `docs/graph/`, führt graphcode
    das Modell zusammen, nicht git:
    - Sichere vor dem Aufsetzen dein Protokoll: `cp .graphcode/audit.jsonl <strang-ordner>/audit-<repo>-<CR>.jsonl`.
