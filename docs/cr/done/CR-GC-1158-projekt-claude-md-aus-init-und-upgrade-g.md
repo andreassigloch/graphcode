@@ -76,6 +76,8 @@ _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Gru
 - **GRAPHCODE-STEERING.md:** wird von `init` und `update` ausgeliefert (nicht in die Sitzung geladen, nur im Bericht von `init` genannt). Deshalb angeglichen, nicht nur gemeldet: Lever 3 verlangt zwei Optionen bei einer „architecture decision with a real trade-off“, nennt kleinere Entscheidungen als die des Agenten und verweist auf den Absatz in der CLAUDE.md. Der Rest der Datei ist unverändert.
 - **Nicht angefasst:** die Doppelungen in `graphcode/CLAUDE.md`, GRAPHCODE.md kürzen, FAQ-Index (je „Nicht in diesem CR“).
 
+- **Koordinator 28.12.:** `graphcode upgrade` lehnt das eigene Paket-Repo ab (CR-GC-887). Der Absatz kam deshalb über dieselbe Funktion in `CLAUDE.md` von graphcode, nicht über das Verb. Angenommen: gleicher Code, gleiches Ergebnis; das Verb im eigenen Repo zu öffnen wäre ein anderer CR.
+
 ---
 
 ## Umfang laut `graph_impact`

@@ -34,12 +34,15 @@ Der Auftraggeber definiert Use Cases und entscheidet Trade-offs. Alles darunter 
 
 ---
 
+## Überholt (28.12.2026)
+
+Geschlossen ohne Bau, Entscheidung des Autors vom 28.12.2026. Gegenprüfung: Kein Repo importiert `GRAPHCODE.md`, die Datei lädt nicht dauerhaft; ihre Kürzung senkt den Dauerkontext nicht. Den Widerspruch zur vollen Suite hat CR-GC-1202 behoben, die Schnittstelle zum Auftraggeber trägt CR-GC-1158. Beleg: bok `docs/konzept/claude-md-schlank-vorbereitung-2026-12-28.md`.
+
 ## Entscheidungen
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 

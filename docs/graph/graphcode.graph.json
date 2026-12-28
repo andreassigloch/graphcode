@@ -1212,7 +1212,8 @@
       "id": "CR-GC-1150",
       "type": "CR",
       "name": "GRAPHCODE.md auf Hausregeln kürzen und Trade-off-Regel für den Auftraggeber aufnehmen",
-      "description": "docs/cr/open/CR-GC-1150-graphcode-md-auf-hausregeln-ku-rzen-und-.md"
+      "description": "docs/cr/done/CR-GC-1150-graphcode-md-auf-hausregeln-ku-rzen-und-.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1151",
@@ -1266,7 +1267,8 @@
       "id": "CR-GC-1158",
       "type": "CR",
       "name": "Projekt-CLAUDE.md aus init und upgrade: @GRAPHCODE.md und Absatz Zusammenarbeit",
-      "description": "docs/cr/open/CR-GC-1158-projekt-claude-md-aus-init-und-upgrade-g.md"
+      "description": "docs/cr/done/CR-GC-1158-projekt-claude-md-aus-init-und-upgrade-g.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1159",
@@ -1611,7 +1613,8 @@
       "id": "CR-GC-1202",
       "type": "CR",
       "name": "se-bau widerspricht der Frage-Tabelle und sich selbst bei der vollen Suite: Koordinator Punkt 5 nennt vier Frage-Fälle statt der Tabelle in ITEM-UND-CR.md, Zeile 100 verlangt die volle Suite vor Übergabe, GRAPHCODE.md und graphcode/CLAUDE.md sagen es je anders",
-      "description": "docs/cr/open/CR-GC-1202-se-bau-widerspricht-der-frage-tabelle-un.md"
+      "description": "docs/cr/done/CR-GC-1202-se-bau-widerspricht-der-frage-tabelle-un.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-121",
@@ -55945,5 +55948,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2242
+  "graphVersion": 2245
 }
