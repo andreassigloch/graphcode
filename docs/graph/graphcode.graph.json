@@ -1325,7 +1325,8 @@
       "id": "CR-GC-1166",
       "type": "CR",
       "name": "Flakiger Test hooks.inject-graph-slice (c2): EPIPE beim Schreiben an einen Hook, der ohne Lesen endet; blockt pre-commit sporadisch",
-      "description": "docs/cr/open/CR-GC-1166-flakiger-test-hooks-inject-graph-slice-c.md"
+      "description": "docs/cr/done/CR-GC-1166-flakiger-test-hooks-inject-graph-slice-c.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1167",
@@ -19331,9 +19332,7 @@
         {
           "file": "tests/hooks.inject-graph-slice.test.ts",
           "tool": "vitest",
-          "level": "integration",
-          "result": "passed",
-          "ranAt": "2026-12-26T20:51:00.009Z"
+          "level": "integration"
         }
       ]
     },
@@ -55658,5 +55657,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2233
+  "graphVersion": 2235
 }

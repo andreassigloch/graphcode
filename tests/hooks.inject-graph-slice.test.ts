@@ -52,6 +52,10 @@ function runHook(
     child.stdout.on('data', (c) => (stdout += String(c)));
     child.stderr.on('data', (c) => (stderr += String(c)));
     child.on('close', (status) => resolve({ status, stdout, stderr }));
+    // CR-GC-1166: ein frueh endender Hook ist ein Befund im Ergebnis, kein Absturz.
+    child.stdin.on('error', (e) => {
+      stderr += `stdin: ${(e as NodeJS.ErrnoException).code ?? e.message}\n`;
+    });
     child.stdin.end(JSON.stringify({ prompt, session_id: 'test', cwd: REPO }));
   });
 }
@@ -222,5 +226,17 @@ describe('CR-GC-367: Job-Scheibe beim Task-Start', () => {
     });
     expect(r.status).toBe(0);
     expect(r.stdout.trim()).toBe('');
+  });
+
+  it('CR-GC-1166 — ein großer Prompt bei ausgeschaltetem Schalter', async () => {
+    // 1 MB, groesser als der Pipe-Puffer: der Hook muss stdin lesen, bevor er frueh endet.
+    const r = await runHook('x'.repeat(1024 * 1024), {
+      GRAPHCODE_HOOK_INJECT: '0',
+      GRAPHCODE_HOST_PORT: String(port),
+    });
+    expect(r.status).toBe(0);
+    expect(r.stdout.trim()).toBe('');
+    // Der Handler allein darf den Fall nicht gruen machen: ein Hook, der nicht liest, schreibt `stdin:`.
+    expect(r.stderr).not.toContain('stdin:');
   });
 });

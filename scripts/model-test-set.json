@@ -829,7 +829,6 @@
       "hash": "c608f1634e08a417",
       "liest": [],
       "laedt": [
-        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -886,6 +885,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -899,6 +899,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -910,6 +911,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -928,7 +930,6 @@
       "hash": "2c0f5aa9be4e5ddd",
       "liest": [],
       "laedt": [
-        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -985,6 +986,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -998,6 +1000,7 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -1009,6 +1012,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -7555,7 +7559,7 @@
       ]
     },
     "tests/hooks.inject-graph-slice.test.ts": {
-      "hash": "1297b0514c28739e",
+      "hash": "3453621bc169ac12",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",

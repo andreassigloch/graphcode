@@ -19,11 +19,14 @@
 # the context, a blocked prompt breaks the session.
 set -uo pipefail
 
+# Read stdin before any early exit (CR-GC-1166): a hook that ends without reading makes the
+# writer hit EPIPE on a prompt larger than the pipe buffer.
+input=$(cat)
+
 [ "${GRAPHCODE_HOOK_INJECT:-0}" = "1" ] || exit 0
 command -v jq >/dev/null 2>&1 || exit 0
 command -v curl >/dev/null 2>&1 || exit 0
 
-input=$(cat)
 prompt=$(printf '%s' "$input" | jq -r '.prompt // empty' 2>/dev/null) || exit 0
 [ -n "$prompt" ] || exit 0
 

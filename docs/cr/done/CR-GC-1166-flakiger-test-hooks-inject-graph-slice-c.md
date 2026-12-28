@@ -40,12 +40,16 @@ Der Hook liegt nur im Repo (`.claude/settings.json`), das Paket liefert ihn nich
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Kein Modellzug: Hook und Test liegen nur im Repo, kein Knoten am Umfang (`graph_tests` fuer die Testdatei: leere Auswahl). Grund: der CR nennt keine Wurzel-uid; ein erfundener Knoten waere ungefragt.
+- Der neue Fall prueft zusaetzlich `stderr` ohne `stdin:`. Grund: Der `error`-Handler allein haette den Fall auch bei einem Hook ohne Lesen gruen gemacht; so belegt er, dass der Hook liest.
+- Der Hook wurde von Hand (mit Freigabe des Autors) geaendert und im Bau nicht weiter angefasst. Der Rot-Beleg ohne Hook-Fix war nicht moeglich (siehe Bericht, „Nicht geprueft“).
+- `verify:model:messen` mass 3 Testdateien (audit.stats, audit.trail-projection, hooks.inject-graph-slice); `scripts/model-test-set.json` hat sich dadurch geaendert.
 
 ---
 
