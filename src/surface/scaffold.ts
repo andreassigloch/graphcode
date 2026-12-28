@@ -74,6 +74,7 @@ import { writeArtifact, removeArtifact } from './artifact-io.js';
 import { installSkills, removeSkills } from './skill-sync.js';
 import { guardrailsContent, steeringContent } from './scaffold-docs.js';
 import { gitignoreSichern } from './gitignore.js';
+import { claudeMdEntfernen, claudeMdSichern } from './claude-md.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { KNOWLEDGE_HOOK, knowledgePathOf, knowledgePathOfSettings, resolveKnowledgePath } from './wissensdatei.js';
 import { CONFIG_FILENAME, loadGraphcodeConfig } from '../kernel/config.js';
@@ -380,6 +381,7 @@ export async function scaffold(
       installHooks(repoRoot, res, knowledge.raw, contextLimit);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
+      claudeMdSichern(repoRoot, res); // CR-GC-1158: Absatz Zusammenarbeit in der Projekt-CLAUDE.md
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
       return res;
     }
@@ -414,6 +416,7 @@ export async function scaffold(
       installHooks(repoRoot, res, knowledge.raw, contextLimit);
       registerDependency(repoRoot, res);
       gitignoreSichern(repoRoot, res); // CR-GC-1098: docs/views/ steht nicht in git
+      claudeMdSichern(repoRoot, res); // CR-GC-1158: Absatz Zusammenarbeit in der Projekt-CLAUDE.md
       InstallResultSchema.parse(res); // Erzeuger parst an der Grenze (CR-GC-959)
       return res;
     }
@@ -427,6 +430,7 @@ export async function scaffold(
       removeHostConfig(opencodeAbs, OPENCODE_CONFIG, 'mcp', res, knowledge.previous);
       removeArtifact(guardrailsAbs, GUARDRAILS_FILE, res);
       removeArtifact(steeringAbs, STEERING_FILE, res);
+      claudeMdEntfernen(repoRoot, res); // CR-GC-1158
       removeOpencodePlugin(repoRoot, res);
       removeSkills(repoRoot, res);
       removeHooks(repoRoot, res);

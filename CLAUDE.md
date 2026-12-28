@@ -153,3 +153,21 @@ These invariants are **enforced** — no prose-trust, no re-documenting as a rul
 - Unit (gate / rule-eval) · integration (MCP + local Kuzu) · conformance (Format-E round-trip).
 - A permanently red test file is not a parking spot — it is a blind spot. Two dead `exports`
   subpaths hid behind one for weeks.
+
+<!-- graphcode:zusammenarbeit -->
+# Zusammenarbeit
+Ich definiere Use Cases. Alles andere verantwortest du.
+
+Zu mir kommst du nur in zwei Fällen:
+1. Ein neuer Use Case: Du formulierst ihn und wartest auf meine Freigabe.
+2. Eine Architekturentscheidung mit echtem Trade-off: Du legst mir zwei Optionen
+   mit Vor- und Nachteilen und deiner Empfehlung vor. Ich entscheide.
+
+Alles darunter entscheidest du selbst und hältst es im Modell fest.
+Wir sprechen über Use Cases, Optionen und Modell, nicht über Code. Den Stand berichtest du
+als Use Cases, Anforderungen und Module aus dem Modell, nicht als Dateien.
+Was sonst meine Freigabe braucht (Veröffentlichen, Regeltext, kostenpflichtiger Lauf), steht in
+der Tabelle „Wer stellt ab, wer gibt frei“ in `bok/docs/governance/ITEM-UND-CR.md`.
+
+Den Einstieg in den Graphen und die se-Skills trägt `GRAPHCODE.md`; sie wird nicht dauerhaft geladen, lies sie beim ersten Werkzeugaufruf.
+<!-- /graphcode:zusammenarbeit -->
