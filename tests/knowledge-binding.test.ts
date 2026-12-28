@@ -1,7 +1,7 @@
 /**
  * TEST-knowledge-binding (CR-GC-935) — init/update binden die Wissensdatei aus
  * `graphcode.config.jsonc` (Schluessel `knowledgeFile`) in den Kontext des Agenten:
- * Claude Code ueber den Hook `inject-knowledge.sh` (SessionStart + SubagentStart),
+ * Claude Code ueber den Hook `inject-knowledge.sh` (nur SessionStart, CR-GC-1203),
  * OpenCode ueber `instructions` in `opencode.json`. Ohne Schluessel nichts; Entfernen raeumt auf.
  *
  * Echte Dateien in einem Temp-Repo, der Hook laeuft als echter Prozess.
@@ -48,15 +48,15 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
     );
   const mitSchluessel = (pfad: string): void => config({ knowledgeFile: pfad });
 
-  it('init mit Schluessel schreibt Hook, beide Eintraege und instructions', async () => {
+  it('init mit Schluessel schreibt Hook, den Eintrag der Hauptsitzung und instructions', async () => {
     mitSchluessel(wissen);
     await scaffold('init', { repoRoot: repo });
     expect(existsSync(join(repo, HOOK_REL))).toBe(true);
-    for (const event of ['SessionStart', 'SubagentStart']) {
-      const e = knowledgeEntries(repo, event);
-      expect(e).toHaveLength(1);
-      expect(e[0].hooks![0].command).toContain(wissen);
-    }
+    const e = knowledgeEntries(repo, 'SessionStart');
+    expect(e).toHaveLength(1);
+    expect(e[0].hooks![0].command).toContain(wissen);
+    // CR-GC-1203: kein Eintrag je Subagent.
+    expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(0);
     expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([wissen]);
   });
 
@@ -119,7 +119,24 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
     await scaffold('init', { repoRoot: repo });
     await scaffold('update', { repoRoot: repo });
     expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([wissen]);
+    expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(1);
+  });
+
+  it('CR-GC-1203 — update nimmt den frueheren Eintrag je Subagent heraus; Fremdes dort bleibt', async () => {
+    mitSchluessel(wissen);
+    await scaffold('init', { repoRoot: repo });
+    const settings = readJson(join(repo, SETTINGS));
+    const alt = settings.hooks.SessionStart.find((x: { hooks?: { command: string }[] }) =>
+      x.hooks?.some((h) => h.command.includes('inject-knowledge.sh')),
+    );
+    settings.hooks.SubagentStart = [{ hooks: [{ type: 'command', command: 'echo fremd' }] }, alt];
+    writeFileSync(join(repo, SETTINGS), JSON.stringify(settings));
     expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(1);
+
+    await scaffold('update', { repoRoot: repo });
+    expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(0);
+    expect(JSON.stringify(readJson(join(repo, SETTINGS)).hooks.SubagentStart)).toContain('echo fremd');
+    expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(1);
   });
 
   it('remove entfernt Hook, Eintraege und instructions-Zeile', async () => {
@@ -190,7 +207,8 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
     const run = (datei: string, event: string) => {
       mitSchluessel(datei);
       return scaffold('init', { repoRoot: repo }).then(() => {
-        const cmd = knowledgeEntries(repo, event)[0].hooks![0].command;
+        // Der Befehl steht nur unter SessionStart (CR-GC-1203); das Ereignis kommt ueber stdin.
+        const cmd = knowledgeEntries(repo, 'SessionStart')[0].hooks![0].command;
         return spawnSync('bash', ['-c', cmd], {
           input: JSON.stringify({ hook_event_name: event }),
           env: { ...process.env, CLAUDE_PROJECT_DIR: repo },

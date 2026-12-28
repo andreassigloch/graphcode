@@ -9694,7 +9694,7 @@
       ]
     },
     "tests/knowledge-binding.test.ts": {
-      "hash": "df5bec18977abb6d",
+      "hash": "08931ddfaee5c153",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -9743,6 +9743,7 @@
         "src/kernel/package-version.ts",
         "src/kernel/workspace.ts",
         "src/surface/artifact-io.ts",
+        "src/surface/claude-md.ts",
         "src/surface/config-nachziehen.ts",
         "src/surface/gitignore.ts",
         "src/surface/repo-pfad-contract.ts",

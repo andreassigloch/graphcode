@@ -5,7 +5,8 @@
  * Datei, mit der Datei im Kontext 8 von 8. Die Datei gehoert nicht zu graphcode — graphcode kennt
  * nur ihren Pfad, den das Repo in `graphcode.config.jsonc` unter `knowledgeFile` nennt.
  *
- * WAS: Claude Code bekommt den Hook `inject-knowledge.sh` (SessionStart + SubagentStart), OpenCode
+ * WAS: Claude Code bekommt den Hook `inject-knowledge.sh` nur fuer die Hauptsitzung (SessionStart;
+ * CR-GC-1203: nicht mehr je Subagent, ein frueherer Eintrag unter SubagentStart faellt weg), OpenCode
  * einen Eintrag in `instructions`. `.claude/settings.json` ist versioniert und traegt den Pfad so, wie die
  * Config ihn nennt (CR-GC-936: kein Pfad des Rechners im Repo); der Hook loest `~` und Relatives zur
  * Laufzeit auf. `opencode.json` traegt den ABSOLUTEN Pfad: OpenCode loest `~` nicht auf
@@ -22,7 +23,10 @@ import { join, resolve } from 'node:path';
 import { CONFIG_FILENAME, ConfigError, stripJsonComments } from '../kernel/config.js';
 
 export const KNOWLEDGE_HOOK = 'inject-knowledge.sh';
-export const KNOWLEDGE_EVENTS = ['SessionStart', 'SubagentStart'] as const;
+/** Ereignisse, unter denen der Hook steht: nur die Hauptsitzung (CR-GC-1203). */
+export const KNOWLEDGE_EVENTS = ['SessionStart'] as const;
+/** Ereignisse, die aufgeraeumt werden: auch der fruehere Eintrag je Subagent. */
+export const KNOWLEDGE_EVENTS_CLEANED = ['SessionStart', 'SubagentStart'] as const;
 
 type Entry = { matcher?: string; hooks?: { type: string; command: string }[] };
 
@@ -66,7 +70,7 @@ const isKnowledge = (e: Entry): boolean =>
 export function knowledgePathOfSettings(settingsRaw: string | null): string | null {
   if (!settingsRaw) return null;
   const hooks = (JSON.parse(settingsRaw) as { hooks?: Record<string, unknown> }).hooks ?? {};
-  for (const event of KNOWLEDGE_EVENTS) {
+  for (const event of KNOWLEDGE_EVENTS_CLEANED) {
     const entries = Array.isArray(hooks[event]) ? (hooks[event] as Entry[]) : [];
     for (const e of entries.filter(isKnowledge)) {
       for (const h of e.hooks ?? []) {
@@ -81,10 +85,11 @@ export function knowledgePathOfSettings(settingsRaw: string | null): string | nu
 /** `hooks` ohne unsere Wissens-Eintraege, mit ihnen neu gesetzt, wenn `path` da ist. Fremde bleiben. */
 export function withKnowledgeHooks(hooks: Record<string, unknown>, path: string | null): Record<string, unknown> {
   const next = { ...hooks };
-  for (const event of KNOWLEDGE_EVENTS) {
+  for (const event of KNOWLEDGE_EVENTS_CLEANED) {
     const current = Array.isArray(next[event]) ? (next[event] as Entry[]) : [];
     const kept = current.filter((e) => !isKnowledge(e));
-    const all = path ? [...kept, { hooks: [{ type: 'command', command: knowledgeCommand(path) }] }] : kept;
+    const writes = (KNOWLEDGE_EVENTS as readonly string[]).includes(event);
+    const all = path && writes ? [...kept, { hooks: [{ type: 'command', command: knowledgeCommand(path) }] }] : kept;
     if (all.length > 0) next[event] = all;
     else delete next[event];
   }
