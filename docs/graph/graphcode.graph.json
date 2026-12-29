@@ -6272,6 +6272,12 @@
       "description": "Eine zweite Sitzung im selben Repo verliert die Store-Wahl und bedient ihre Ablaufsteuerung ueber einen Stellvertreter: jeder Werkzeugaufruf geht ueber host.sock an den Host, dort durch dasselbe Werkzeug und dasselbe Gate, die Antwort zurueck."
     },
     {
+      "id": "FCHAIN-frage-im-bild",
+      "type": "FCHAIN",
+      "name": "Frage im Bild beantworten",
+      "description": "Der Auftraggeber fragt; die Ablaufsteuerung reicht eine Sicht-Definition ein, die Sicht-Ablage löst Namen und Stände auf, Ausschnitt und Unterschied werden gerechnet, der Zeichner liefert das Bild zurück in den Chat."
+    },
+    {
       "id": "FCHAIN-generation-states",
       "type": "FCHAIN",
       "name": "Generierung: von der Saat zur Freigabe",
@@ -9013,6 +9019,41 @@
       "sync": "sync"
     },
     {
+      "id": "FLOW-sicht-anfrage",
+      "type": "FLOW",
+      "name": "Sicht-Anfrage",
+      "description": "Die Ablaufsteuerung reicht eine Sicht-Definition oder den Namen einer abgelegten Sicht ein. Verbindung FUNC-agent-loop zu FUNC-sicht-ablage.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-sicht-ausschnitt",
+      "type": "FLOW",
+      "name": "Ausschnitt je Stand",
+      "description": "Der freigegebene Ausschnitt je Stand. Verbindung FUNC-sicht-ausschnitt zu FUNC-sicht-unterschied.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-sicht-befund",
+      "type": "FLOW",
+      "name": "Markierter Ausschnitt",
+      "description": "Der Ausschnitt mit einer Marke je Element und Kante. Verbindung FUNC-sicht-unterschied zu FUNC-sicht-zeichnen.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-sicht-bild",
+      "type": "FLOW",
+      "name": "Bild der Sicht",
+      "description": "Das Bild als SVG-Text mit Standangabe. Verbindung FUNC-sicht-zeichnen zu FUNC-agent-loop, die es dem Auftraggeber im Chat zeigt.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-sicht-definition",
+      "type": "FLOW",
+      "name": "Aufgelöste Sicht-Definition",
+      "description": "Die aufgelöste Sicht-Definition mit ihren Ständen. Verbindung FUNC-sicht-ablage zu FUNC-sicht-ausschnitt.",
+      "sync": "sync"
+    },
+    {
       "id": "FLOW-skill-request",
       "type": "FLOW",
       "name": "Skill-Aufruf",
@@ -9856,6 +9897,12 @@
       "type": "FUNC",
       "name": "Werkzeug & Konfiguration",
       "description": "Was den Lauf einrichtet, bevor er losgeht: Repo-Konfiguration, Zielprofil, Schema-Stand, Werkzeug-Registry und -Kontext."
+    },
+    {
+      "id": "FUNC-block-sicht",
+      "type": "FUNC",
+      "name": "Sicht",
+      "description": "Ebene-1-Block im Grounding: die Antwort als Bild. Sicht nach SysML v2 aus Blickwinkel, Freigabe und Darstellung; Ablage, Ausschnitt, Unterschied und Zeichner. Realisiert durch seine Kinder."
     },
     {
       "id": "FUNC-block-speicherwerk",
@@ -11210,6 +11257,34 @@
       }
     },
     {
+      "id": "FUNC-sicht-ablage",
+      "type": "FUNC",
+      "name": "Sicht-Ablage",
+      "description": "Hält Sicht-Definitionen als Dateien im Repo, gibt sie unter ihrem Namen wieder aus und löst die Stände einer Definition auf: heutiger Stand, eingecheckter Stand aus der Historie, gespeicherter Ausschnitt oder nicht angewendeter Änderungssatz. Das Bild wird nie abgelegt, es entsteht neu.",
+      "concept": "true"
+    },
+    {
+      "id": "FUNC-sicht-ausschnitt",
+      "type": "FUNC",
+      "name": "Ausschnittsrechnung",
+      "description": "Rechnet aus einem Stand und einer Sicht-Definition den freigegebenen Ausschnitt: Elemente, Kanten, zusammengefasste Kanten zwischen zusammengeklappten Elementen. Die Rechnung liegt im gemeinsamen Graph-Kern (graph-api-core), graphcode ruft sie auf.",
+      "concept": "true"
+    },
+    {
+      "id": "FUNC-sicht-unterschied",
+      "type": "FUNC",
+      "name": "Unterschiedsrechnung",
+      "description": "Vergleicht den Ausschnitt zweier Stände und markiert jedes Element und jede Kante als hinzugekommen, weggefallen, geändert oder unverändert. Ein Vorschlag ist ein zweiter Stand aus Modell plus nicht angewendetem Änderungssatz. Die Rechnung liegt im gemeinsamen Graph-Kern (graph-api-core).",
+      "concept": "true"
+    },
+    {
+      "id": "FUNC-sicht-zeichnen",
+      "type": "FUNC",
+      "name": "Zeichner",
+      "description": "Zeichnet aus dem markierten Ausschnitt ein Bild als SVG-Text: deterministisch, schlank, ohne Viewer. Stil aus ITEM-2026-1997: Module als Karten, Akteure als Pillen, System gestrichelt, Koralle für Lücke und Vorschlag.",
+      "concept": "true"
+    },
+    {
       "id": "FUNC-stand-verlauf",
       "type": "FUNC",
       "name": "Verlauf je Stand rechnen",
@@ -11640,6 +11715,16 @@
       "created_at": "2026-08-05T00:00:00.000Z",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-aenderung-im-bild",
+      "type": "REQ",
+      "name": "Bild zeigt die ganze Änderung",
+      "description": "Wenn der Auftraggeber nach einer Änderung zwischen zwei Ständen fragt, liefert graphcode ein Bild, das jedes hinzugekommene, weggefallene und geänderte Element und jede solche Kante zeigt und nichts Unverändertes auszeichnet.",
+      "status": "draft",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -13358,6 +13443,16 @@
       ]
     },
     {
+      "id": "REQ-luecke-im-bild",
+      "type": "REQ",
+      "name": "Bild zeigt die Lücke als Vorschlag",
+      "description": "Wenn ein Vorschlag vorliegt, liefert graphcode ein Bild, das ihn getrennt vom Bestand zeigt, das Modell unverändert lässt und nach der Annahme genau das Gezeigte im Modell stehen hat.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-mcp-gate-symmetry",
       "type": "REQ",
       "name": "MCP-Gate-Symmetrie (L2)",
@@ -13571,6 +13666,16 @@
       "created_at": "2026-06-16T00:00:00.000Z",
       "kinds": [
         "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-nachfrage-aus-modell",
+      "type": "REQ",
+      "name": "Nachfrage findet das Element im Modell",
+      "description": "Wenn der Auftraggeber zu einem Element oder Pfeil eines Bildes nachfragt, führt die Kennung im Bild zu genau einem Element oder einer Kante des Modells, und ein fehlendes Element wird genannt.",
+      "status": "draft",
+      "kinds": [
+        "functional"
       ]
     },
     {
@@ -14683,6 +14788,146 @@
       ]
     },
     {
+      "id": "REQ-sicht-ablage-name",
+      "type": "REQ",
+      "name": "Sicht ist über ihren Namen wiederfindbar",
+      "description": "Wenn eine Sicht-Definition unter einem Namen abgelegt wird, hält die Sicht-Ablage sie als Datei im Repo und gibt genau diese Definition unter dem Namen wieder aus; ein Bild legt sie nicht ab.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ablage-staende",
+      "type": "REQ",
+      "name": "Feste Sicht bleibt und folgende Sicht folgt",
+      "description": "Wenn eine abgelegte Sicht aufgerufen wird, löst die Sicht-Ablage jeden festen Stand zu genau dem Inhalt auf, den er bei der Ablage hatte, und einen nicht genannten Stand zum heutigen Modell.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "REQ",
+      "name": "Ausschnitt folgt der Definition",
+      "description": "Wenn eine aufgelöste Sicht-Definition eintrifft, liefert die Ausschnittsrechnung genau die Elemente und Kanten des Stands, die die Definition freigibt, und fasst die Kanten zwischen zwei zusammengeklappten Elementen zu einer Kante mit ihrer Anzahl zusammen.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "REQ",
+      "name": "Ausschnitt nennt Fehlendes",
+      "description": "Falls eine Sicht-Definition ein Element nennt, das der Stand nicht enthält, dann nennt die Ausschnittsrechnung dieses Element mit seiner Kennung als fehlend und liefert den übrigen Ausschnitt.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-handylesbar",
+      "type": "REQ",
+      "name": "Bild ist auf dem Handy lesbar",
+      "description": "Der Zeichner zeichnet jedes Bild höchstens [bildbreite ≤ 390 px] breit und jede Schrift mindestens [schriftgroesse ≥ 12 px] hoch (beides Invariante, geprüft im Test).",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-kennung",
+      "type": "REQ",
+      "name": "Bild trägt die Kennungen des Modells",
+      "description": "Der Zeichner schreibt an jedes gezeichnete Element und jede gezeichnete Kante die Kennung aus dem Modell, an eine zusammengefasste Kante die Kennungen aller enthaltenen Kanten.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-marken",
+      "type": "REQ",
+      "name": "Bild zeichnet die Marken aus",
+      "description": "Wenn ein Ausschnitt Marken trägt, zeichnet der Zeichner Hinzugekommenes, Weggefallenes und Geändertes in je eigener Auszeichnung mit Legende und Unverändertes ohne Auszeichnung.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-nennt-stand",
+      "type": "REQ",
+      "name": "Bild nennt seinen Stand",
+      "description": "Der Zeichner schreibt in jedes Bild die gezeigten Stände und ob die Sicht dem Modell folgt oder fest ist.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "REQ",
+      "name": "Bild zeigt genau den Ausschnitt",
+      "description": "Wenn ein markierter Ausschnitt eintrifft, zeichnet der Zeichner jedes Element und jede Kante des Ausschnitts genau einmal und nichts sonst; derselbe Ausschnitt ergibt zweimal dieselben Bytes.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "REQ",
+      "name": "Vorschlag steht getrennt vom Bestand",
+      "description": "Wenn der zweite Stand ein Vorschlag ist, zeichnet der Zeichner jedes Element und jede Kante des Vorschlags als Vorschlag aus und schreibt ins Bild, dass der Vorschlag nicht im Modell steht.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-unterschied-zwei-staende",
+      "type": "REQ",
+      "name": "Unterschied zweier Stände",
+      "description": "Wenn eine Sicht-Definition zwei Stände nennt, markiert die Unterschiedsrechnung jedes Element und jede Kante nur im zweiten Stand als hinzugekommen, nur im ersten als weggefallen, mit anderem Inhalt als geändert und alles Übrige als unverändert.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-vorschlag-als-stand",
+      "type": "REQ",
+      "name": "Vorschlag ist ein zweiter Stand",
+      "description": "Wenn der zweite Stand einer Sicht-Definition ein nicht angewendeter Änderungssatz ist, bildet die Unterschiedsrechnung diesen Stand aus dem Modell und dem Änderungssatz und lässt das Modell unverändert.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-vorschlag-uebernommen",
+      "type": "REQ",
+      "name": "Angenommener Vorschlag steht im Modell",
+      "description": "Wenn der Änderungssatz einer Sicht durch das Gate angewendet ist, liefert die Unterschiedsrechnung für diese Sicht nur noch Unverändertes und meldet den Vorschlag als übernommen.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-wieder-aufrufbar",
+      "type": "REQ",
+      "name": "Sicht kommt unter ihrem Namen wieder",
+      "description": "Wenn der Auftraggeber eine Sicht über ihren Namen aufruft, liefert graphcode für eine feste Sicht dasselbe Bild wie bei der Ablage und für eine folgende Sicht das Bild des heutigen Stands, und das Bild nennt, welches von beiden es ist.",
+      "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-single-kuzu-owner",
       "type": "REQ",
       "name": "Single Kuzu-Owner",
@@ -15602,6 +15847,16 @@
       "type": "REQ",
       "name": "Zugangsliste vor dem Bau",
       "description": "se-conops leitet aus dem Modell die Zugangsliste ab (Zugang, wer ihn anlegt, Ablageort, Pruefaufruf); se-plan macht jede Zeile mit Mensch zur Pflicht-Stufe 0 mit Pruefskript, und Stufe 1 beginnt erst, wenn das Skript ganz gruen ist.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-zusammenhang-im-bild",
+      "type": "REQ",
+      "name": "Bild beantwortet die Frage aus dem Modell",
+      "description": "Wenn der Auftraggeber eine Frage zum Aufbau stellt, liefert graphcode ein Bild, in dem jedes Element und jede Kante im Modell steht und jede Zahl der Zahl des Modells gleicht.",
+      "status": "draft",
       "kinds": [
         "functional"
       ]
@@ -17125,6 +17380,27 @@
       }
     },
     {
+      "id": "SCHEMA-sicht-ausschnitt",
+      "type": "SCHEMA",
+      "name": "Sicht-Ausschnitt",
+      "description": "Ausschnitt einer Sicht: Elemente und Kanten mit Kennung, zusammengefasste Kanten mit Anzahl und enthaltenen Kennungen, je Element und Kante eine Marke (hinzugekommen, weggefallen, geändert, unverändert), genannte fehlende Elemente, die gezeigten Stände.",
+      "concept": "true"
+    },
+    {
+      "id": "SCHEMA-sicht-bild",
+      "type": "SCHEMA",
+      "name": "Sicht-Bild",
+      "description": "Bild einer Sicht: SVG-Text, die gezeigten Stände, das Merkmal folgt dem Modell oder fest, bei einem Vorschlag das Merkmal übernommen oder offen.",
+      "concept": "true"
+    },
+    {
+      "id": "SCHEMA-sicht-definition",
+      "type": "SCHEMA",
+      "name": "Sicht-Definition",
+      "description": "Sicht-Definition nach SysML v2: Name, Blickwinkel (die Frage), Freigabe (welche Elemente und Kanten, was zusammengeklappt ist), Darstellung, ein oder zwei benannte Stände. Ein Stand ist heute, ein Commit, ein gespeicherter Ausschnitt oder ein nicht angewendeter Änderungssatz in Format-E.",
+      "concept": "true"
+    },
+    {
       "id": "SCHEMA-sitzungsende",
       "type": "SCHEMA",
       "name": "Sitzungsende",
@@ -17734,6 +18010,12 @@
           "ranAt": "2026-12-28T18:05:47.161Z"
         }
       ]
+    },
+    {
+      "id": "TEST-aenderung-im-bild",
+      "type": "TEST",
+      "name": "Abnahme Bild zeigt die ganze Änderung",
+      "description": "vitest gegen zwei eingecheckte Stände eines Wegwerf-Repos: das Bild zeichnet genau die Elemente und Kanten aus, die sich zwischen den Ständen unterscheiden, auch eine einzelne Kante."
     },
     {
       "id": "TEST-agent-agnostic",
@@ -19795,6 +20077,12 @@
       "description": "Nach zwei Runden mit einem Neustart des Hosts dazwischen stehen beide Runden im Protokoll, mit Fokus, Vorschlag, Zug und Abbruchgrund."
     },
     {
+      "id": "TEST-luecke-im-bild",
+      "type": "TEST",
+      "name": "Abnahme Bild zeigt die Lücke als Vorschlag",
+      "description": "vitest gegen einen Wegwerf-Store: Bild mit Vorschlag erzeugen, Store unverändert; Vorschlag durch das Gate anwenden; das neue Bild derselben Sicht zeigt keinen Unterschied mehr."
+    },
+    {
       "id": "TEST-mcp-export",
       "type": "TEST",
       "name": "MCP-Export-Test",
@@ -20158,6 +20446,12 @@
           "ranAt": "2026-12-28T19:46:07.839Z"
         }
       ]
+    },
+    {
+      "id": "TEST-nachfrage-aus-modell",
+      "type": "TEST",
+      "name": "Abnahme Nachfrage findet das Element im Modell",
+      "description": "vitest: für jede Kennung eines Probe-Bildes liefert die Abfrage des Modells genau ein Element oder eine Kante; eine Sicht mit einem unbekannten Element nennt es als fehlend."
     },
     {
       "id": "TEST-nd-similarity",
@@ -20932,6 +21226,90 @@
           "ranAt": "2026-12-28T19:46:07.839Z"
         }
       ]
+    },
+    {
+      "id": "TEST-sicht-ablage-name",
+      "type": "TEST",
+      "name": "Abnahme Sicht über Namen wiederfindbar",
+      "description": "vitest in einem Wegwerf-Repo: eine Definition ablegen und über den Namen lesen ergibt dieselbe Definition; im Ablageordner liegt keine Bilddatei."
+    },
+    {
+      "id": "TEST-sicht-ablage-staende",
+      "type": "TEST",
+      "name": "Abnahme feste und folgende Sicht",
+      "description": "vitest in einem Wegwerf-Repo mit git: eine feste und eine folgende Sicht ablegen, das Modell ändern und einchecken; die feste Sicht löst zum alten Inhalt auf, die folgende zum neuen."
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-aus-definition",
+      "type": "TEST",
+      "name": "Abnahme Ausschnitt folgt der Definition",
+      "description": "vitest gegen einen Wegwerf-Stand: eine Definition gibt Module und Akteure frei und klappt Funktionen zusammen; der Ausschnitt enthält genau diese Elemente, und die Zahl je zusammengefasster Kante gleicht der Zahl der Modellkanten zwischen den Kindern."
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-nennt-fehlendes",
+      "type": "TEST",
+      "name": "Abnahme Ausschnitt nennt Fehlendes",
+      "description": "vitest: eine Definition nennt ein Element, das der Stand nicht hat; der Ausschnitt nennt es als fehlend und enthält die übrigen."
+    },
+    {
+      "id": "TEST-sicht-bild-handylesbar",
+      "type": "TEST",
+      "name": "Abnahme Bild ist handylesbar",
+      "description": "vitest: für den kleinsten und den größten Probe-Ausschnitt parst der Test Breite und kleinste Schriftgröße des SVG gegen die Schemata der beiden Invarianten im Vertragspaket."
+    },
+    {
+      "id": "TEST-sicht-bild-kennung",
+      "type": "TEST",
+      "name": "Abnahme Bild trägt die Kennungen",
+      "description": "vitest: jedes Zeichen-Element des SVG trägt die Kennung seines Modellelements; eine zusammengefasste Kante trägt alle Kennungen ihrer Kanten."
+    },
+    {
+      "id": "TEST-sicht-bild-marken",
+      "type": "TEST",
+      "name": "Abnahme Bild zeichnet die Marken aus",
+      "description": "vitest: ein Ausschnitt mit allen vier Marken; das SVG trägt je Marke die eigene Auszeichnung und eine Legende, das unveränderte Element keine."
+    },
+    {
+      "id": "TEST-sicht-bild-nennt-stand",
+      "type": "TEST",
+      "name": "Abnahme Bild nennt seinen Stand",
+      "description": "vitest: das SVG einer festen und einer folgenden Sicht nennt je die Stände und das Merkmal fest oder folgt dem Modell."
+    },
+    {
+      "id": "TEST-sicht-bild-nur-ausschnitt",
+      "type": "TEST",
+      "name": "Abnahme Bild zeigt genau den Ausschnitt",
+      "description": "vitest: der Zeichner bekommt einen festen Ausschnitt; im SVG steht je Element und Kante genau ein Zeichen-Element, kein weiteres, und zwei Läufe ergeben byteweise dasselbe."
+    },
+    {
+      "id": "TEST-sicht-bild-vorschlag-getrennt",
+      "type": "TEST",
+      "name": "Abnahme Vorschlag steht getrennt",
+      "description": "vitest: ein Ausschnitt mit Vorschlag; das SVG trägt die Vorschlags-Auszeichnung nur an dessen Elementen und den Satz, dass der Vorschlag nicht im Modell steht."
+    },
+    {
+      "id": "TEST-sicht-unterschied-zwei-staende",
+      "type": "TEST",
+      "name": "Abnahme Unterschied zweier Stände",
+      "description": "vitest: zwei Stände mit je einem hinzugekommenen, weggefallenen und geänderten Element und einer einzelnen hinzugekommenen Kante; jede Marke sitzt am richtigen Element, kein unverändertes trägt eine andere Marke."
+    },
+    {
+      "id": "TEST-sicht-vorschlag-als-stand",
+      "type": "TEST",
+      "name": "Abnahme Vorschlag ist ein zweiter Stand",
+      "description": "vitest gegen einen Wegwerf-Store: ein Änderungssatz mit einem neuen Element als zweiter Stand; das Element kommt als hinzugekommen, und Version und Inhalt des Stores sind danach unverändert."
+    },
+    {
+      "id": "TEST-sicht-vorschlag-uebernommen",
+      "type": "TEST",
+      "name": "Abnahme angenommener Vorschlag",
+      "description": "vitest gegen einen Wegwerf-Store: derselbe Änderungssatz wird durch das Gate angewendet; die Sicht liefert danach nur Unverändertes und das Merkmal übernommen."
+    },
+    {
+      "id": "TEST-sicht-wieder-aufrufbar",
+      "type": "TEST",
+      "name": "Abnahme Sicht kommt unter ihrem Namen wieder",
+      "description": "vitest in einem Wegwerf-Repo: feste und folgende Sicht ablegen, Modell ändern; die feste Sicht ergibt byteweise das alte Bild, die folgende das neue, beide nennen ihr Merkmal."
     },
     {
       "id": "TEST-sichten-nicht-in-git",
@@ -25251,6 +25629,26 @@
       ]
     },
     {
+      "id": "TEST-zusammenhang-im-bild",
+      "type": "TEST",
+      "name": "Abnahme Bild beantwortet die Frage aus dem Modell",
+      "description": "vitest gegen eine eingefrorene Kopie eines echten Modells: für die Probe-Fragen aus den Chat-Protokollen entsteht je ein Bild; jede Kennung im Bild steht im Modell, jede Zahl an einer zusammengefassten Kante gleicht der Zählung im Modell."
+    },
+    {
+      "id": "UC-aenderung-sehen",
+      "type": "UC",
+      "name": "Änderung sehen",
+      "description": "Auftraggeber fragt, was sich geändert hat, und bekommt ein Bild, das Hinzugekommenes, Weggefallenes und Geändertes zwischen zwei Ständen zeigt.",
+      "status": "draft"
+    },
+    {
+      "id": "UC-bild-nachfragen",
+      "type": "UC",
+      "name": "Zum Bild nachfragen",
+      "description": "Auftraggeber fragt zu einem Element oder Pfeil im Bild nach und bekommt die Antwort aus dem Modell; was fehlt, wird gesagt.",
+      "status": "draft"
+    },
+    {
       "id": "UC-consolidate-requirements",
       "type": "UC",
       "name": "Bestand erschliessen und Anforderungen zusammenfuehren",
@@ -25304,6 +25702,13 @@
       "created_at": "2026-08-16T00:00:00.000Z"
     },
     {
+      "id": "UC-luecke-sehen",
+      "type": "UC",
+      "name": "Lücken sehen",
+      "description": "Auftraggeber sieht in einem Bild, was dem Modell fehlt, als Vorschlag getrennt vom Bestand, und nimmt den Vorschlag an oder verwirft ihn.",
+      "status": "draft"
+    },
+    {
       "id": "UC-model-exchange",
       "type": "UC",
       "name": "Modell ein- und ausgeben",
@@ -25315,6 +25720,20 @@
       "name": "Repo einrichten und betreiben",
       "description": "Der Entwickler richtet ein Repo ein, faehrt Laeufe darin und beendet die Sitzung; danach ist das Repo arbeitsfaehig und kein Prozess bleibt zurueck.",
       "status": "reviewed"
+    },
+    {
+      "id": "UC-sicht-aufrufen",
+      "type": "UC",
+      "name": "Sicht wieder aufrufen",
+      "description": "Auftraggeber ruft eine frühere Sicht über ihren Namen wieder auf und liest am Bild, ob sie dem Modell folgt oder fest ist.",
+      "status": "draft"
+    },
+    {
+      "id": "UC-zusammenhang-sehen",
+      "type": "UC",
+      "name": "Zusammenhang sehen",
+      "description": "Auftraggeber stellt eine Frage zum Aufbau und bekommt im Chat ein Bild des passenden Modellausschnitts, das die Frage ohne Rückfrage zur Darstellung beantwortet.",
+      "status": "draft"
     }
   ],
   "traces": [
@@ -37645,6 +38064,31 @@
       "type": "compose"
     },
     {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "FUNC-agent-loop",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "FUNC-sicht-ablage",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "FUNC-sicht-ausschnitt",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "FUNC-sicht-unterschied",
+      "type": "compose"
+    },
+    {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "FUNC-sicht-zeichnen",
+      "type": "compose"
+    },
+    {
       "source": "FCHAIN-generation-states",
       "target": "FUNC-agent-loop",
       "type": "compose"
@@ -43134,6 +43578,56 @@
       "type": "relation"
     },
     {
+      "source": "FLOW-sicht-anfrage",
+      "target": "FUNC-sicht-ablage",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-anfrage",
+      "target": "SCHEMA-sicht-definition",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-sicht-ausschnitt",
+      "target": "FUNC-sicht-unterschied",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-ausschnitt",
+      "target": "SCHEMA-sicht-ausschnitt",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-sicht-befund",
+      "target": "FUNC-sicht-zeichnen",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-befund",
+      "target": "SCHEMA-sicht-ausschnitt",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-sicht-bild",
+      "target": "FUNC-agent-loop",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-bild",
+      "target": "SCHEMA-sicht-bild",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-sicht-definition",
+      "target": "FUNC-sicht-ausschnitt",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-definition",
+      "target": "SCHEMA-sicht-definition",
+      "type": "relation"
+    },
+    {
       "source": "FLOW-skill-request",
       "target": "FUNC-author-actor",
       "type": "io"
@@ -44259,6 +44753,11 @@
     },
     {
       "source": "FUNC-agent-loop",
+      "target": "FLOW-sicht-anfrage",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-agent-loop",
       "target": "FLOW-skill-request",
       "type": "io"
     },
@@ -44974,6 +45473,11 @@
     },
     {
       "source": "FUNC-block-grounding",
+      "target": "FUNC-block-sicht",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-grounding",
       "target": "FUNC-block-speicherwerk",
       "type": "compose"
     },
@@ -45185,6 +45689,26 @@
     {
       "source": "FUNC-block-ruestzeug",
       "target": "FUNC-tool-context",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-sicht",
+      "target": "FUNC-sicht-ablage",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-sicht",
+      "target": "FUNC-sicht-ausschnitt",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-sicht",
+      "target": "FUNC-sicht-unterschied",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-sicht",
+      "target": "FUNC-sicht-zeichnen",
       "type": "compose"
     },
     {
@@ -48531,6 +49055,111 @@
       "type": "satisfy"
     },
     {
+      "source": "FUNC-sicht-ablage",
+      "target": "MOD-projections",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "FLOW-sicht-definition",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-ablage-name",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-ablage-staende",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "MOD-projections",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "FLOW-sicht-ausschnitt",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "MOD-projections",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "FLOW-sicht-befund",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "REQ-sicht-unterschied-zwei-staende",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "REQ-sicht-vorschlag-als-stand",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "REQ-sicht-vorschlag-uebernommen",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "MOD-projections",
+      "type": "allocate"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "FLOW-sicht-bild",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-handylesbar",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-kennung",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-marken",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-nennt-stand",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "satisfy"
+    },
+    {
       "source": "FUNC-stand-verlauf",
       "target": "MOD-projections",
       "type": "allocate"
@@ -49412,6 +50041,16 @@
       "weight": 1
     },
     {
+      "source": "REQ-aenderung-im-bild",
+      "target": "REQ-sicht-bild-marken",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-aenderung-im-bild",
+      "target": "REQ-sicht-unterschied-zwei-staende",
+      "type": "compose"
+    },
+    {
       "source": "REQ-agent-agnostic",
       "target": "REQ-mcp-liste-ohne-service-operationen",
       "type": "compose"
@@ -50078,6 +50717,21 @@
       "type": "compose"
     },
     {
+      "source": "REQ-luecke-im-bild",
+      "target": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-luecke-im-bild",
+      "target": "REQ-sicht-vorschlag-als-stand",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-luecke-im-bild",
+      "target": "REQ-sicht-vorschlag-uebernommen",
+      "type": "compose"
+    },
+    {
       "source": "REQ-messstand-nachvollziehbar",
       "target": "REQ-abgenommene-befunde-getrennt",
       "type": "compose"
@@ -50240,6 +50894,16 @@
     {
       "source": "REQ-modellaustausch",
       "target": "REQ-testuebersicht-folgt-rtm",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-nachfrage-aus-modell",
+      "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-nachfrage-aus-modell",
+      "target": "REQ-sicht-bild-kennung",
       "type": "compose"
     },
     {
@@ -50642,6 +51306,21 @@
     {
       "source": "REQ-schlupf-aus-ci",
       "target": "REQ-schlupf-gegen-auswahl",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sicht-wieder-aufrufbar",
+      "target": "REQ-sicht-ablage-name",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sicht-wieder-aufrufbar",
+      "target": "REQ-sicht-ablage-staende",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sicht-wieder-aufrufbar",
+      "target": "REQ-sicht-bild-nennt-stand",
       "type": "compose"
     },
     {
@@ -51070,6 +51749,21 @@
       "type": "compose"
     },
     {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-bild-handylesbar",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "compose"
+    },
+    {
       "source": "SYS-graphcode",
       "target": "MOD-agent-surface",
       "type": "compose"
@@ -51309,6 +52003,16 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "UC-aenderung-sehen",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "UC-bild-nachfragen",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "UC-consolidate-requirements",
       "type": "compose"
     },
@@ -51348,12 +52052,27 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "UC-luecke-sehen",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "UC-model-exchange",
       "type": "compose"
     },
     {
       "source": "SYS-graphcode",
       "target": "UC-repo-lifecycle",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "UC-sicht-aufrufen",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "UC-zusammenhang-sehen",
       "type": "compose"
     },
     {
@@ -51404,6 +52123,11 @@
     {
       "source": "TEST-advisory-roundtrip-latency",
       "target": "REQ-advisory-roundtrip-latency",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-aenderung-im-bild",
+      "target": "REQ-aenderung-im-bild",
       "type": "verify"
     },
     {
@@ -52846,6 +53570,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-luecke-im-bild",
+      "target": "REQ-luecke-im-bild",
+      "type": "verify"
+    },
+    {
       "source": "TEST-mcp-export",
       "target": "REQ-doc-export",
       "type": "verify",
@@ -53137,6 +53866,11 @@
     {
       "source": "TEST-mvp-e2e",
       "target": "REQ-small-model-viable",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-nachfrage-aus-modell",
+      "target": "REQ-nachfrage-aus-modell",
       "type": "verify"
     },
     {
@@ -53591,6 +54325,76 @@
     {
       "source": "TEST-shared-views-no-fork",
       "target": "REQ-import-se-ontology",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ablage-name",
+      "target": "REQ-sicht-ablage-name",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ablage-staende",
+      "target": "REQ-sicht-ablage-staende",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-aus-definition",
+      "target": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-nennt-fehlendes",
+      "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-handylesbar",
+      "target": "REQ-sicht-bild-handylesbar",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-kennung",
+      "target": "REQ-sicht-bild-kennung",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-marken",
+      "target": "REQ-sicht-bild-marken",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-nennt-stand",
+      "target": "REQ-sicht-bild-nennt-stand",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-nur-ausschnitt",
+      "target": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-vorschlag-getrennt",
+      "target": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-unterschied-zwei-staende",
+      "target": "REQ-sicht-unterschied-zwei-staende",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-vorschlag-als-stand",
+      "target": "REQ-sicht-vorschlag-als-stand",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-vorschlag-uebernommen",
+      "target": "REQ-sicht-vorschlag-uebernommen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-wieder-aufrufbar",
+      "target": "REQ-sicht-wieder-aufrufbar",
       "type": "verify"
     },
     {
@@ -55430,6 +56234,31 @@
       "type": "verify"
     },
     {
+      "source": "TEST-zusammenhang-im-bild",
+      "target": "REQ-zusammenhang-im-bild",
+      "type": "verify"
+    },
+    {
+      "source": "UC-aenderung-sehen",
+      "target": "FCHAIN-frage-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-aenderung-sehen",
+      "target": "REQ-aenderung-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-bild-nachfragen",
+      "target": "FCHAIN-frage-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-bild-nachfragen",
+      "target": "REQ-nachfrage-aus-modell",
+      "type": "compose"
+    },
+    {
       "source": "UC-consolidate-requirements",
       "target": "FCHAIN-import-doc",
       "type": "compose"
@@ -55846,6 +56675,16 @@
       "type": "compose"
     },
     {
+      "source": "UC-luecke-sehen",
+      "target": "FCHAIN-frage-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-luecke-sehen",
+      "target": "REQ-luecke-im-bild",
+      "type": "compose"
+    },
+    {
       "source": "UC-model-exchange",
       "target": "FCHAIN-doc-export",
       "type": "compose"
@@ -55958,7 +56797,27 @@
       "source": "UC-repo-lifecycle",
       "target": "REQ-viewer-owned-by-repo",
       "type": "compose"
+    },
+    {
+      "source": "UC-sicht-aufrufen",
+      "target": "FCHAIN-frage-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-sicht-aufrufen",
+      "target": "REQ-sicht-wieder-aufrufbar",
+      "type": "compose"
+    },
+    {
+      "source": "UC-zusammenhang-sehen",
+      "target": "FCHAIN-frage-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-zusammenhang-sehen",
+      "target": "REQ-zusammenhang-im-bild",
+      "type": "compose"
     }
   ],
-  "graphVersion": 2252
+  "graphVersion": 2253
 }
