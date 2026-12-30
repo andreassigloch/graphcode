@@ -130,6 +130,7 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
       'graph_metrics',
       'graph_mutate',
       'graph_readiness',
+      'graph_sicht',
       'graph_suggest',
       'graph_test_ingest',
       'graph_test_report',
@@ -235,9 +236,10 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
   // Anfrage. Die Schranke ist eine Sperrklinke — sie darf nur sinken. Vor der Kuerzung mass
   // dieselbe Zaehlung 32.029 Zeichen, die Schranke haette also gefeuert. CR-GC-1058: ohne die vier Verben 23.544.
   // CR-GC-910: das Werkzeug graph_import_doc_structure kommt dazu (+716 Zeichen), gemessen 24.260.
+  // CR-GC-1212: graph_sicht kommt dazu; der Vertrag SichtAnfrageSchema (graph-api-core) mit seinen Beschreibungen traegt ca. 5.200 Zeichen, gemessen 29.499.
   it('(d) the tools/list payload stays under its budget (ratchet, may only shrink)', async () => {
     const tools = (await openCode.listTools()).tools;
     const zeichen = tools.reduce((summe, t) => summe + JSON.stringify(t).length, 0);
-    expect(zeichen).toBeLessThanOrEqual(24_300);
+    expect(zeichen).toBeLessThanOrEqual(29_500);
   });
 });

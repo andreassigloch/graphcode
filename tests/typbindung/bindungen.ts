@@ -267,6 +267,7 @@ export const _FUNC_sicht_ablage: (p1: z.infer<typeof SichtAblageAnfrageSchema_SC
 export const _FUNC_sicht_ausschnitt: (p1: z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest>) => (z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>) | Promise<z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>> = fn_FUNC_sicht_ausschnitt;
 // FUNC-sicht-unterschied — packages/graph-api-core/src/sicht-unterschied.ts#sichtUnterschied
 export const _FUNC_sicht_unterschied: (p1: z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>) => (z.infer<typeof SichtBefundSchema_SCHEMA_sicht_befund>) | Promise<z.infer<typeof SichtBefundSchema_SCHEMA_sicht_befund>> = fn_FUNC_sicht_unterschied;
+// FUNC-sicht-werkzeug: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-sicht-zeichnen — src/projections/sicht-zeichnen.ts#sichtZeichnen
 export const _FUNC_sicht_zeichnen: (p1: z.infer<typeof SichtBefundSchema_SCHEMA_sicht_befund>) => (z.infer<typeof SichtBildSchema_SCHEMA_sicht_bild>) | Promise<z.infer<typeof SichtBildSchema_SCHEMA_sicht_bild>> = fn_FUNC_sicht_zeichnen;
 // FUNC-stand-verlauf — src/projections/verlauf.ts#rechneVerlauf

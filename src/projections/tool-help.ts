@@ -195,6 +195,27 @@ export const TOOL_HELP: Record<string, ToolHelpEntry> = {
       'fährt `vitest run` mit JSON-Bericht und meldet ihn als `report` über denselben MCP-Weg wie ' +
       '`verify:code`. Der Befehl nennt angewandt, ungebunden und den Ausgang der Suite (CR-GC-1121).',
   },
+  graph_sicht: {
+    plain:
+      'Zeigt einen Teil des Modells als Bild, das auf dem Handy lesbar ist, oder den Unterschied zweier Stände. ' +
+      'Du nennst, welche Elemente du sehen willst und welchen Stand; heraus kommt das Bild oder ein Satz, warum es keins gibt.',
+    se:
+      'Die Eingabe `anfrage` trägt genau eine von drei Arten, gewählt über `art` (SichtAnfrageSchema aus graph-api-core):\n' +
+      '• `zeigen` — `definition`: ein Bild, nichts wird abgelegt.\n' +
+      '• `aufrufen` — `name`: ein Bild aus der unter dem Namen abgelegten Definition (`docs/sichten/<name>.json`).\n' +
+      '• `ablegen` — `name`, `definition`, `festhalten`: legt die Definition ab (nie das Bild); `festhalten: true` hält ' +
+      'jeden Stand `heute` als gespeicherten Stand fest. Antwort ist allein die Rückmeldung `abgelegt`.\n' +
+      'Eine Definition trägt `freigabe` (`elemente`, `zusammengeklappt`, `verschachtelung`, `kantenarten`), `basis` und ' +
+      'optional `vergleich`; ein Stand ist `heute`, `commit` (`ref`), `gespeichert` (`formatE`), der Vergleich auch ' +
+      '`vorschlag` (`aenderungssatz`, nicht angewendet). Mit zwei Ständen trägt das Bild die Marken hinzugekommen, ' +
+      'weggefallen, geändert.\n' +
+      'Die Antwort ist genau eine von zwei Formen: ein Bild `{svg, staende, fehlend}` (`fehlend`: freigegebene Kennungen, ' +
+      'die kein Stand enthält; nenne sie dem Auftraggeber) oder eine Rückmeldung `{art:"fehler", grund, meldung, abgelegte}` ' +
+      '(name-unbekannt, commit-unbekannt, commit-ohne-modell, format-e-ungueltig, aenderungssatz-ungueltig, ' +
+      'definition-ungueltig, ablage-nicht-schreibbar). Intern: Sicht-Ablage, Ausschnitt, Unterschied, Zeichner, ' +
+      'je Übergabe gegen ihren Vertrag geparst. Ein Verstoß gegen den Vertrag der Anfrage ist ein Fehler des Aufrufs, ' +
+      'keine Rückmeldung. Liest das Modell, schreibt es nie.',
+  },
   graph_suggest: {
     plain:
       'Welcher Umbau zahlt sich aus: Kandidaten-Edits, gerankt danach, wie weit jeder den Abstand zu ' +

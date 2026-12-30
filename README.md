@@ -149,7 +149,7 @@ author-logged, blocked on new violations.
 
 ### MCP tools
 
-All 23 MCP tools, grouped by role — this table is complete, and a test asserts the count against the
+All 24 MCP tools, grouped by role — this table is complete, and a test asserts the count against the
 live registry so it cannot silently fall behind the code.
 
 | Role | Tool | What it does |
@@ -171,6 +171,7 @@ live registry so it cannot silently fall behind the code.
 | | `graph_test_report` | the report over those results |
 | | `graph_tests` | which tests exist, and what they are bound to |
 | **import** | `graph_import_doc_structure` | stage 1 of `se:import-doc`: the outline of a document (Markdown, text, PDF as Base64) with a type suggestion per node, deterministic, no LLM, writes nothing; input size is capped by `importDoc` in `graphcode.config.jsonc` (a call over the cap is refused whole) |
+| **view** | `graph_sicht` | one part of the model as one picture (or one message why not): the chain Sicht-Ablage, Ausschnitt, Unterschied, Zeichner; only `ablegen` writes a file, never the model |
 | **export** | `graph_export` | re-export the live graph to `docs/graph` + `docs/views` |
 | **help** | `graph_help` | explain any rule ID, gate, or dashboard token (read-only) |
 

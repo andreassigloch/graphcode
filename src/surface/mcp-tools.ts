@@ -40,6 +40,7 @@ import { bindSuggestTools, batchFor, type GraphSuggestResult } from '../loop/sug
 import { bindMetricsTools } from '../projections/metrics.js';
 import { bindTestReportTools } from '../projections/testreport.js';
 import { bindImportDocTools } from './import-doc-tool.js';
+import { bindSichtTools } from '../projections/sicht-werkzeug.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -135,7 +136,8 @@ export type ToolRegistry = CallableRegistry<
     ReturnType<typeof bindSuggestTools> &
     ReturnType<typeof bindMetricsTools> &
     ReturnType<typeof bindTestReportTools> &
-    ReturnType<typeof bindImportDocTools>
+    ReturnType<typeof bindImportDocTools> &
+    ReturnType<typeof bindSichtTools>
 >;
 
 // ---------------------------------------------------------------------------
@@ -191,6 +193,7 @@ export function bindToolsWithContext(
       ...bindMetricsTools(ctx),
       ...bindTestReportTools(ctx),
       ...bindImportDocTools(ctx),
+      ...bindSichtTools(ctx),
     }),
     ctx,
   );
