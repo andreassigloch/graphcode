@@ -107,7 +107,7 @@ Any token on screen is explained by `se:help <token>`.
 
 graphcode is built with graphcode, and its own model is measured on every release. The generated
 [measurement report](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/stand.md) lists each goal of the
-[guideline](https://github.com/andreassigloch/graphcode/blob/master/docs/graphcode_leitlinie.md) with its current value and verdict, and one line per
+[guideline](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/testdefinitionen.md) with its current value and verdict, and one line per
 week with the review marks reached and the open findings. Goals that are not met are listed there
 as not met; the definition of each figure is in
 [kennzahlen.md](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/kennzahlen.md). Report and guideline are in German.
@@ -275,7 +275,7 @@ sibling checkout. Migrating an old graph across the contracts 10.x major:
 
 graphcode's own model is [`docs/graph/graphcode.graph.json`](https://github.com/andreassigloch/graphcode/blob/master/docs/graph/graphcode.graph.json);
 its claims and definition of done are in the
-[guideline](https://github.com/andreassigloch/graphcode/blob/master/docs/graphcode_leitlinie.md) (German). graphcode is
+[guideline](https://github.com/andreassigloch/graphcode/blob/master/docs/messung/testdefinitionen.md) (German). graphcode is
 part of a larger toolchain; some design-history documents reference governance documents that are
 not public.
 

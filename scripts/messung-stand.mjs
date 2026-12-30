@@ -16,7 +16,7 @@ export const StandZeileSchema = z.object({
   id: z.string().min(1),
   /** Nummer der Groesse in `kennzahlen.md`; „—" fuer einen Test ohne Groesse. */
   nr: z.string().min(1),
-  /** Name des Kriteriums und die Frage des Nutzers, aus Leitlinie und `kennzahlen.md` (CR-GC-1152); ein Stand vor dem CR hat sie nicht. */
+  /** Name des Kriteriums und die Frage des Nutzers, aus `testdefinitionen.md` und `kennzahlen.md` (CR-GC-1152); ein Stand vor dem CR hat sie nicht. */
   titel: z.string().min(1).optional(),
   frage: z.string().min(1).optional(),
   kriterium: z.string(),
@@ -131,7 +131,7 @@ export function alsStand(zeilen, stempel) {
 
 /**
  * Titel und Frage je Kriterium aus ihrer Definition (CR-GC-1152): Tests T-… aus der Tabelle
- * „Test | Frage | …" der Leitlinie (Spalte 1 `**T-V4** Titel`, Spalte 2 die Frage), Groessen aus
+ * „Test | Frage | …" aus `testdefinitionen.md` (Spalte 1 `**T-V4** Titel`, Spalte 2 die Frage), Groessen aus
  * `kennzahlen.md` (`### <nr> · <Name>`, darunter `- **Frage:** …`).
  */
 export function leseDefinitionen(leitlinie, kennzahlen) {

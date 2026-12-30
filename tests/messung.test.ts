@@ -16,8 +16,8 @@ import { leseDefinitionen, mitDefinition, mitVorwert, parseStand, alsStand, kale
 const zeile = (id: string) => ({ id, nr: '—', titel: `Titel ${id}`, frage: `Frage ${id}?`, kriterium: 'k', wert: '1', urteil: 'bestanden', datum: '2026-09-27', seit: '2026-09-27', vorwert: null as string | null, stempel: 's' });
 
 describe('messung: Runner-Kern', () => {
-  it('fuehrt genau die S1-Test-IDs der Leitlinie §9.4 (CR-GC-948, CR-GC-951)', () => {
-    const leitlinie = readFileSync('docs/graphcode_leitlinie.md', 'utf8');
+  it('fuehrt genau die S1-Test-IDs der Testdefinitionen §4 (CR-GC-948, CR-GC-951)', () => {
+    const leitlinie = readFileSync('docs/messung/testdefinitionen.md', 'utf8');
     const s1 = leitlinie.split('\n').find((z) => z.startsWith('| **S1 deterministisch**'));
     const ids = s1?.split('|').at(-2)?.match(/T-[A-Z]\d+/g) ?? [];
     expect(ids.length).toBeGreaterThan(5);
@@ -216,7 +216,7 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
 });
 
 describe('stand.json: Titel und Frage je Kriterium (CR-GC-1152)', () => {
-  const leitlinie = readFileSync('docs/graphcode_leitlinie.md', 'utf8');
+  const leitlinie = readFileSync('docs/messung/testdefinitionen.md', 'utf8');
   const kennzahlen = readFileSync('docs/messung/kennzahlen.md', 'utf8');
   const NR = { 'T-V4': '8', G13: '13' };
 

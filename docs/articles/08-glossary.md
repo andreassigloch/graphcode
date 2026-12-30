@@ -118,6 +118,6 @@ after the fact, from the audit trail. None of them — ever — blocks anything.
 
 ---
 
-*Companions: [the story](04-the-graphcode-story.md) for the narrative, [the claims](../graphcode_leitlinie.md)
+*Companions: [the story](04-the-graphcode-story.md) for the narrative, [the test definitions](../messung/testdefinitionen.md)
 for the pitch, [the advisory roundtrip](05-the-advisory-roundtrip.md) for one turn end to end,
 [the scoring landscape](07-the-scoring-landscape.md) for how the measurement systems relate.*

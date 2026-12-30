@@ -34,11 +34,11 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const STAND = join(REPO, 'docs', 'messung', 'stand.md');
 export const STAND_JSON = join(REPO, 'docs', 'messung', 'stand.json');
 
-/** Die S1-Test-IDs aus Leitlinie §9.4 — `tests/messung.test.ts` haelt die Liste gleich. */
+/** Die S1-Test-IDs aus `docs/messung/testdefinitionen.md` §4 — `tests/messung.test.ts` haelt die Liste gleich. */
 export const S1 = ['T-V2', 'T-V4', 'T-M3', 'T-M4', 'T-E1', 'T-E2', 'T-E8', 'T-H2'];
 
 /**
- * Zeilen im Messstand, die die Leitlinie §9.4 (noch) nicht in der S1-Zeile fuehrt: T-O1 (CR-GC-767), T-O5 (CR-GC-1129) und
+ * Zeilen im Messstand, die `docs/messung/testdefinitionen.md` §4 (noch) nicht in der S1-Zeile fuehrt: T-O1 (CR-GC-767), T-O5 (CR-GC-1129) und
  * die Groessen aus `kennzahlen.md`, die kein S1-Test sind (CR-GC-948).
  */
 export const WEITERE = ['T-O1', 'T-O5', 'G3', 'G4', 'G5', 'G6', 'G7', 'G9', 'G13'];
@@ -335,7 +335,7 @@ async function erhebe() {
 if (process.argv[1] && process.argv[1].endsWith('messung.mjs')) {
   const vorher = existsSync(STAND_JSON) ? parseStand(readFileSync(STAND_JSON, 'utf8')) : null;
   const { zeilen, stempel, verlauf } = await erhebe();
-  const definitionen = leseDefinitionen(readFileSync(join(REPO, 'docs', 'graphcode_leitlinie.md'), 'utf8'), readFileSync(join(REPO, 'docs', 'messung', 'kennzahlen.md'), 'utf8'));
+  const definitionen = leseDefinitionen(readFileSync(join(REPO, 'docs', 'messung', 'testdefinitionen.md'), 'utf8'), readFileSync(join(REPO, 'docs', 'messung', 'kennzahlen.md'), 'utf8'));
   const mitVor = mitVorwert(mitDefinition(zeilen, definitionen, NR), vorher);
   mkdirSync(dirname(STAND), { recursive: true });
   writeFileSync(STAND, renderStand(mitVor, stempel, wochenTabelle(verlauf)));
