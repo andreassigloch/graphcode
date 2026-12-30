@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SichtBildSchema, type SichtBild } from '@sigloch/graph-api-core';
 import { isAlive } from '../src/surface/gve-sessions.js';
-import { alle, gruppe, lies, mitKlasse, type Knoten } from './helpers/sicht-befund.js';
+import { elementeImBild, gruppe, kantenImBild, lies, mitKlasse, type Knoten } from './helpers/sicht-befund.js';
 import { starteSichtHost, type SichtHost } from './helpers/sicht-host.js';
 import { element, kante, type Modell } from './helpers/sicht-repo.js';
 
@@ -48,15 +48,6 @@ interface Elemente {
 interface Kanten {
   edges: { sourceId: string; targetId: string; edgeType: string }[];
 }
-
-/** Die Kennungen aller Elemente, die das Bild zeigt. */
-const elementeImBild = (bild: Knoten): string[] =>
-  alle(bild)
-    .map((k) => k.attrs['data-kennung'])
-    .filter((k): k is string => k !== undefined)
-    .sort();
-/** Die Kennungen aller Kanten, die das Bild zeigt. */
-const kantenImBild = (bild: Knoten): string[] => mitKlasse(bild, 'sicht-kante').flatMap((k) => JSON.parse(k.attrs['data-kennungen']) as string[]).sort();
 
 describe('TEST-systemtest-zusammenhang-sehen', () => {
   let host: SichtHost;

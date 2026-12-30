@@ -117,3 +117,12 @@ export function markenImBild(bild: Knoten): { elemente: Record<string, string>; 
   }
   return { elemente, kanten };
 }
+
+/** Die Kennungen aller Elemente, die das Bild zeigt. */
+export const elementeImBild = (bild: Knoten): string[] =>
+  alle(bild)
+    .map((k) => k.attrs['data-kennung'])
+    .filter((k): k is string => k !== undefined)
+    .sort();
+/** Die Kennungen aller Kanten, die das Bild zeigt. */
+export const kantenImBild = (bild: Knoten): string[] => mitKlasse(bild, 'sicht-kante').flatMap((k) => JSON.parse(k.attrs['data-kennungen']) as string[]).sort();
