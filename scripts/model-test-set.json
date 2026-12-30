@@ -19708,7 +19708,7 @@
       ]
     },
     "tests/sicht-ausschnitt-aus-definition.test.ts": {
-      "hash": "b1f8057110dbe471",
+      "hash": "fa311394d96b6b95",
       "liest": [],
       "laedt": [
         "tests/fixtures/graphcode-2026-12-23.graph.json",
@@ -19752,7 +19752,7 @@
       ]
     },
     "tests/sicht-ausschnitt-fluss.test.ts": {
-      "hash": "34f8886d35afb461",
+      "hash": "f2d5529bcd4be4d1",
       "liest": [],
       "laedt": [
         "tests/fixtures/graphcode-2026-12-23.graph.json",
@@ -19763,7 +19763,7 @@
       ]
     },
     "tests/sicht-ausschnitt-gleich-gliederung.test.ts": {
-      "hash": "717bf8731444cff1",
+      "hash": "1f9d119dbd5c352a",
       "liest": [],
       "laedt": [
         "tests/fixtures/graphcode-2026-12-23.graph.json",
@@ -19797,7 +19797,7 @@
       ]
     },
     "tests/sicht-ausschnitt-umgebung.test.ts": {
-      "hash": "f513c461f437fb1c",
+      "hash": "4a3a14df65800861",
       "liest": [],
       "laedt": [
         "tests/fixtures/graphcode-2026-12-23.graph.json",

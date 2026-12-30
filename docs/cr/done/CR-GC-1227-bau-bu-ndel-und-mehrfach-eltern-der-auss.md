@@ -54,6 +54,13 @@ Mit der Änderung L3 + L2A ist uc/ersteEbenen gleich der alten Rechnung bis auf 
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- **Paket aus dem Nachbarordner.** `node_modules/@sigloch/graph-api-core` ist ein Symlink auf `strang/sicht/sigloch-modules/packages/graph-api-core` (Commit 224bcfa, `dist` jünger als `src`); die Tests laufen gegen dieses gebaute Paket, nicht gegen das veröffentlichte 6.3.0. Die Untergrenze der Abhängigkeit bleibt unverändert (erst nach Veröffentlichung).
+- **Rot-zuerst gegen das veröffentlichte 6.3.0.** Das veröffentlichte Paket wurde in den Scratchpad entpackt und per vitest-Alias vorgeschaltet (nur lokal, kein Eingriff in Repo oder Nachbarordner): 8 der 11 neuen Fälle rot aus dem richtigen Grund, die 3 Fälle mit unveränderter Regel (kein offenes Elternteil, ohne Kinder) grün. Gegen den Nachbarordner alle grün.
+- **Neue Fälle je Abnahme, in den bestehenden Dateien** (eine Datei gehört einem TEST): umgebung 5 (vier feste Graphen, ein Fall am echten Modell: eine Wirkkette mit Kindern in mehreren UC steht im UC mit der kleinsten Kennung, alle UC bleiben Eltern), aus-definition 3 (A/B/C-Bündel, beide Richtungen der Gegenseite), fluss 2.
+- **Gleichheit mit dem Viewer, Zahlen selbst gemessen** (nicht übernommen): uc „über Stufe“ 62 (vorher 69), req 3 (vorher 7); mod/func unverändert (0 und 146). Gegen das veröffentlichte 6.3.0 rechnet derselbe Test 69 und 7. Die 7 entfallenen uc-Paare sind SYS > FCHAIN-… (FCHAIN mit Kindern in mehreren UC, jetzt im UC mit der kleinsten Kennung). Die 4 entfallenen req-Paare sind SYS > REQ-audit-trail, -bootstrap-through-gate, -model-exchange-post, -modellaustausch: alle haben Kinder und mehrere Eltern, stehen jetzt im ersten offenen Elternteil. Die 3 verbleibenden (SYS > REQ-dashboard-ontology-sync, -export-no-clobber, UC-deterministic-steering > REQ-single-measurement-path) haben keine Kinder, ihre Eltern haben ein gemeinsames Element: für ein Gelenk ohne Kinder gilt die Regel wie bisher.
+- **Zeichner unverändert.** Kein Test verlangt eine Änderung; `eltern` nennt weiter alle nächsten Elternteile ("liegt in: ..."), nur `in` wechselt.
+- **Modell:** `relation`-Kanten des CR auf `FUNC-sicht-ausschnitt` und die drei REQ; Texte der REQ/TEST standen schon (c7b24610), `testRefs` unverändert (dieselben drei Dateien plus gleich-gliederung).
+
 ---
 
 ## Umfang laut `graph_impact`

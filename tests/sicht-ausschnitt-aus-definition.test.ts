@@ -1,5 +1,5 @@
 /**
- * TEST-sicht-ausschnitt-aus-definition (CR-GC-1209) — Ausschnitt folgt der Definition: Stände, Kanten und ihre Kennungen.
+ * TEST-sicht-ausschnitt-aus-definition (CR-GC-1209, CR-GC-1227) — Ausschnitt folgt der Definition: Stände, Kanten und ihre Kennungen.
  *
  * Läuft gegen das gebaute Paket @sigloch/graph-api-core: Kernfälle auf einem festen Graphen und ein Fall am
  * eingefrorenen echten Modell (Snapshot 2026-12-23): die Kanten unter einem zusammengeklappten Element werden zu
@@ -34,5 +34,23 @@ describe('Ausschnittsrechnung: folgt der Definition', () => {
       'FUNC-block-gate -satisfy-> REQ-graph-code-conformance = FUNC-check-code-conformance -satisfy-> REQ-graph-code-conformance',
       'FUNC-block-gate -satisfy-> REQ-testdateien-liefern = FUNC-check-code-conformance -satisfy-> REQ-testdateien-liefern',
     ]);
+  });
+
+  describe('ein Bild, das beide Enden haben, ist nie ein Ende der Kante (CR-GC-1227)', () => {
+    const baum = ['z1>x', 'z2>x', 'z2>y', 'z3>y'].map((s) => kante(s.split('>')[0]!, s.split('>')[1]!, 'compose'));
+    const sicht = (zu: string[], nodes: string[], edges: ReturnType<typeof kante>[]) =>
+      kanten(rechne({ nodes: [...nodes, 'w'].map((u) => knoten(u)), edges }, { elemente: ['w'], zusammengeklappt: zu, verschachtelung: [COMPOSE] }));
+
+    it('ergibt von einem Element unter A und B zu einem Element unter B und C genau eine Kante A nach C', () => {
+      expect(sicht(['z1', 'z2', 'z3'], ['z1', 'z2', 'z3', 'x', 'y'], [...baum, kante('x', 'y', 'calls')])).toEqual(['z1 -calls-> z3 = x -calls-> y']);
+    });
+
+    it('ergibt von einem Element unter A und B zu einem Element nur unter B keine Kante', () => {
+      expect(sicht(['z1', 'z2'], ['z1', 'z2', 'x', 'y'], [kante('z1', 'x', 'compose'), kante('z2', 'x', 'compose'), kante('z2', 'y', 'compose'), kante('x', 'y', 'calls')])).toEqual([]);
+    });
+
+    it('ergibt von einem Element nur unter B zu einem Element unter A und B keine Kante', () => {
+      expect(sicht(['z1', 'z2'], ['z1', 'z2', 'x', 'y'], [kante('z1', 'x', 'compose'), kante('z2', 'x', 'compose'), kante('z2', 'y', 'compose'), kante('y', 'x', 'calls')])).toEqual([]);
+    });
   });
 });

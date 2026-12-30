@@ -1,10 +1,10 @@
 /**
- * TEST-sicht-ausschnitt-gleich-gliederung (CR-GC-1209) — Die Verschachtelung der Ausschnittsrechnung stimmt mit den
+ * TEST-sicht-ausschnitt-gleich-gliederung (CR-GC-1209, CR-GC-1227) — Die Verschachtelung der Ausschnittsrechnung stimmt mit den
  * vier Gliederungen des Viewers (mod, func, uc, req) überein, bis auf die Ausnahmen, die der Viewer selbst setzt.
  *
  * Der Viewer bietet keinen Paketexport; verglichen wird mit seiner eingefrorenen Ausgabe
  * (tests/fixtures/sicht-gliederung-viewer.json, Methode im Feld `erzeugt`) am eingefrorenen echten Modell
- * (Snapshot 2026-12-23). Gleich sind die Paare von mod (153) und uc (417, plus 69 der Rechnung über eine nicht freigegebene
+ * (Snapshot 2026-12-23). Gleich sind die Paare von mod (153) und uc (417, plus 62 der Rechnung über eine nicht freigegebene
  * Stufe); die Ausnahmen stehen exakt in AUSNAHMEN: func 4 Paare unter dem Rahmen SYS-graphcode, die der Viewer ohne Kante
  * dorthin hängt; req 7 Paare nur im Viewer, 2 MS-… > UC-… nur in der Rechnung und 50 Paare mit Sammelknoten des Viewers.
  *
@@ -24,11 +24,11 @@ const DEKLARATION = { mod: [COMPOSE, ALLOCATE], func: [COMPOSE], uc: [COMPOSE], 
 const AUSNAHMEN = {
   mod: { nurViewer: [], nurRechnung: [], sammel: 0, ueberStufe: 0 },
   func: { nurViewer: ['SYS-graphcode > FUNC-block-betrieb', 'SYS-graphcode > FUNC-block-grounding', 'SYS-graphcode > FUNC-block-optimierung', 'SYS-graphcode > FUNC-goal-steerer'], nurRechnung: [], sammel: 0, ueberStufe: 146 },
-  uc: { nurViewer: [], nurRechnung: [], sammel: 0, ueberStufe: 69 },
+  uc: { nurViewer: [], nurRechnung: [], sammel: 0, ueberStufe: 62 },
   req: {
     nurViewer: ['MS-4-mvp2 > REQ-readiness-model', 'SYS-graphcode > REQ-install-idempotent', 'SYS-graphcode > REQ-no-extraction', 'SYS-graphcode > REQ-npx-distribution',
       'SYS-graphcode > REQ-readonly-bridge', 'SYS-graphcode > REQ-repo-update', 'UC-efficient-testing > REQ-schlupf-aus-ci'],
-    nurRechnung: ['MS-1-specification > UC-efficient-testing', 'MS-4-mvp2 > UC-live-graph-view'], sammel: 50, ueberStufe: 7,
+    nurRechnung: ['MS-1-specification > UC-efficient-testing', 'MS-4-mvp2 > UC-live-graph-view'], sammel: 50, ueberStufe: 3,
   },
 } as const;
 
