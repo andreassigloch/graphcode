@@ -262,6 +262,16 @@ describe('CR-GC-627: die Grenzen bleiben, wo sie waren', () => {
     expect(JSON.stringify(res.violations)).toContain('FUNC-gibtesnicht');
   });
 
+  it('auch ein Knoten-Löschzug auf Fehlendes bleibt am Gate ein Fehler — die Duldung gehört nur der Vorschau (CR-GC-1229)', async () => {
+    const res = (await tools.graph_mutate.handler({
+      formatE: '## Nodes\n### REQ\n- REQ-gibtesnicht\n',
+      consumerId: 't',
+    })) as MutateOut;
+
+    expect(res.success).toBe(false);
+    expect(JSON.stringify(res.violations)).toContain('a deletion must name a node the store holds');
+  });
+
   it('eine Merge-Zeile mit drei Knoten wird abgelehnt — `merge-nodes` absorbiert genau eins', async () => {
     const res = (await tools.graph_mutate.handler({
       formatE: '## Merges\nM FUNC-opfer + FUNC-seed + TEST-seed\n',

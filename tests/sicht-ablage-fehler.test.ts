@@ -10,8 +10,8 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SichtRueckmeldungSchema } from '@sigloch/graph-api-core';
-import { FREIGABE, aufraeumen, committeModell, committeOhneModell, grundModell, neuesRepo, ablage, umgebung } from './helpers/sicht-repo.js';
+import { SichtAufgeloestSchema, SichtRueckmeldungSchema } from '@sigloch/graph-api-core';
+import { FREIGABE, aufraeumen, committeModell, committeOhneModell, element, grundModell, kante, neuesRepo, ablage, umgebung } from './helpers/sicht-repo.js';
 
 afterAll(aufraeumen);
 
@@ -96,8 +96,6 @@ describe('Sicht-Ablage: jeder Fehlergrund kommt zurück', () => {
       ['nicht lesbar', '## Nodes\n### GIBTESNICHT\n+ X-1|y'],
       ['keine Operation', '## Nodes'],
       ['Knoten ändern, den der Basisstand nicht hat', '## Nodes\n### REQ\n~ REQ-gibt-es-nicht|neu'],
-      ['Knoten löschen, den der Basisstand nicht hat', '## Nodes\n### REQ\n- REQ-gibt-es-nicht'],
-      ['Kante löschen, die er nicht hat', '## Edges\n- FUNC-a -satisfy-> TEST-a'],
       ['Kante an ein Ende, das es danach nicht gibt', '## Edges\n+ TEST-a -verify-> REQ-gibt-es-nicht'],
       ['Kante an einen gelöschten Knoten', '## Nodes\n### REQ\n- REQ-a\n\n## Edges\n+ TEST-a -verify-> REQ-a'],
     ];
@@ -107,6 +105,33 @@ describe('Sicht-Ablage: jeder Fehlergrund kommt zurück', () => {
       expect(r.meldung.length, fall).toBeGreaterThan(10);
     }
     expect(() => readdirSync(join(repo, 'docs/sichten'))).toThrow();
+  });
+
+  it('aenderungssatz-ungueltig beim Löschen nur, wenn das Gelöschte der Basis fehlt und heute steht', () => {
+    const repo = neuesRepo();
+    const basisModell = grundModell();
+    basisModell.elements.push(element('FUNC-b', 'FUNC', 'Funktion B'));
+    const basis = { art: 'commit', name: 'Alt', ref: committeModell(repo, basisModell) };
+    const heuteModell = {
+      elements: [...basisModell.elements, element('REQ-heute', 'REQ', 'Nur heute')],
+      traces: [...basisModell.traces, kante('FUNC-b', 'satisfy', 'REQ-a'), kante('FUNC-a', 'satisfy', 'REQ-heute')],
+    };
+    const u = umgebung(repo, heuteModell);
+    const zeige = (aenderungssatz: string) => ablage({ art: 'zeigen', definition: mit({ art: 'vorschlag', name: 'V', aenderungssatz }, basis) }, u);
+
+    for (const [fall, satz] of [
+      ['Knoten', '## Nodes\n### REQ\n- REQ-heute'],
+      ['Kante zwischen Elementen der Basis', '## Edges\n- FUNC-b -satisfy-> REQ-a'],
+      ['Kante an einen Knoten nur von heute', '## Edges\n- FUNC-a -satisfy-> REQ-heute'],
+    ]) {
+      const r = fehler(zeige(satz));
+      expect(r.grund, fall).toBe('aenderungssatz-ungueltig');
+      expect(r.meldung, fall).toContain('der Stand nicht hat');
+    }
+    // fehlt es auch heute, ist der Löschzug vollzogen, gleich aus welchem Grund
+    for (const satz of ['## Nodes\n### REQ\n- REQ-gibt-es-nicht', '## Edges\n- FUNC-a -satisfy-> TEST-a']) {
+      expect(SichtAufgeloestSchema.parse(zeige(satz)).staende[1], satz).toMatchObject({ vorschlag: 'uebernommen' });
+    }
   });
 
   it('ablage-nicht-schreibbar: die vorhandene Datei bleibt, es bleibt kein Rest liegen', () => {

@@ -13,7 +13,7 @@
  * @author andreas@siglochconsulting
  */
 
-import { FormatEInputSchema, leseFormatE } from '@sigloch/graph-api-core';
+import { FormatEInputSchema, SE_FORMAT_E_CODEC, leseFormatE } from '@sigloch/graph-api-core';
 import type { Graph } from '@sigloch/graph-api-core';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 
@@ -26,6 +26,11 @@ import type { MutateCommand } from '@sigloch/contracts/harness';
 function typeResolver(bestand: Graph): (uid: string) => string | undefined {
   const typeIndex = new Map(bestand.nodes.map((n) => [n.uid, n.type]));
   return (uid) => typeIndex.get(uid);
+}
+
+/** Ein Codec-Ergebnis in der Form von `leseFormatE`. */
+function gelesen(diff: ReturnType<typeof SE_FORMAT_E_CODEC.parse>): ReturnType<typeof leseFormatE> {
+  return diff.errors.length > 0 ? { ok: false, messages: diff.errors } : { ok: true, diff };
 }
 
 /**
@@ -56,6 +61,12 @@ function typeResolver(bestand: Graph): (uid: string) => string | undefined {
 export function formatEToCommands(
   bestand: Graph,
   text: string,
+  /**
+   * Nur die Vorschau der Sicht setzt es (CR-GC-1229), das Gate nie: ein Loeschzug auf Fehlendes ist dort
+   * kein Fehler — Knoten wie Kante, auch wenn ein Ende der Kante fehlt. Ob er heute vollzogen ist, urteilt
+   * die Sicht-Ablage.
+   */
+  vorschau = false,
 ): { commands: MutateCommand[]; unnamed: string[] } {
   // CR-GC-1005: Der Parse des Vertrags liegt an dieser Grenze (Struktur: Text und Bestand mit Knoten und Kanten),
   // die Codec-Meldungen kommen aus `leseFormatE`. Beide enden im selben Fehlertext.
@@ -63,12 +74,17 @@ export function formatEToCommands(
   if (!eingabe.success) {
     throw new Error(`Format-E parse errors:\n  - ${eingabe.error.issues.map((i) => i.message).join('\n  - ')}`);
   }
-  const lesung = leseFormatE(eingabe.data);
+  const resolveType = typeResolver(bestand);
+  // In der Vorschau darf eine Kantenzeile ein Ende nennen, das es nicht mehr gibt: der Codec braucht dafuer
+  // nur irgendeinen Typ (Paar-Legalitaet urteilt er nicht). Die Existenzpruefungen unten lesen weiter den
+  // echten Bestand, `+` und `~` an ein fehlendes Ende bleiben also abgelehnt.
+  const lesung = vorschau
+    ? gelesen(SE_FORMAT_E_CODEC.parse(eingabe.data.text, { resolveType: (uid) => resolveType(uid) ?? 'unbekannt' }))
+    : leseFormatE(eingabe.data);
   if (!lesung.ok) {
     throw new Error(`Format-E parse errors:\n  - ${lesung.messages.join('\n  - ')}`);
   }
   const diff = lesung.diff;
-  const resolveType = typeResolver(bestand);
 
   const unnamed: string[] = [];
   /** Knoten, die DIESER Block anlegt — Endpunkt-Auflösung und Batch-Widerspruch lesen sie. */
@@ -168,7 +184,7 @@ export function formatEToCommands(
         // ein stiller Löschzug auf einen Tippfehler ist genau die Klasse, die hier nicht
         // durchgeht. Die `### <TYPE>`-Sektion bleibt trotzdem Pflicht — der Parser verlangt sie
         // für JEDE Knotenzeile.
-        if (resolveType(uid) === undefined) {
+        if (!vorschau && resolveType(uid) === undefined) {
           throw new Error(
             `Format-E: delete rejected — node "${uid}" does not exist; a deletion must name a node the store holds.`,
           );
@@ -187,7 +203,7 @@ export function formatEToCommands(
         // CR-GC-310: ein Endpunkt zählt als vorhanden, wenn dieser Block ihn anlegt ODER der
         // Speicher ihn kennt. Alles andere bleibt die Implicit-Add-Ablehnung.
         for (const [rolle, uid] of [['source', sourceId], ['target', targetId]] as const) {
-          if (!angelegt.has(uid) && resolveType(uid) === undefined) {
+          if (!angelegt.has(uid) && resolveType(uid) === undefined && !(vorschau && op.type === 'remove_edge')) {
             throw new Error(
               `Format-E: implicit-add rejected — ${rolle} "${uid}" not present; ` +
                 'all nodes must be declared before referencing them in edges.',

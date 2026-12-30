@@ -123,10 +123,10 @@ interface Rechnung {
 }
 
 /** Format-E-Text gegen einen Bestand: die eine Stelle `formatEToCommands`, dann der Apply-Pfad auf einer Kopie. */
-function rechne(bestand: Graph, text: string, grund: Fehlergrund, wo: string): Rechnung {
+function rechne(bestand: Graph, text: string, grund: Fehlergrund, wo: string, vorschau = false): Rechnung {
   let ergebnis: ReturnType<typeof formatEToCommands>;
   try {
-    ergebnis = formatEToCommands(bestand, text);
+    ergebnis = formatEToCommands(bestand, text, vorschau);
   } catch (e) {
     throw new Fehler(grund, `${wo}: ${(e as Error).message}`);
   }
@@ -143,16 +143,23 @@ function graphAusFormatE(formatE: string): Graph {
 
 // --- Stand: Vorschlag (Basisgraph + Aenderungssatz, rein strukturell) ---------------------------------
 
-/** Der Graph des Basisstands mit dem Aenderungssatz; ohne Gate, ohne Regelpruefung, das Modell bleibt unberuehrt. */
-function wendeAn(basis: Graph, aenderungssatz: string): Rechnung {
+/**
+ * Der Graph des Basisstands mit dem Aenderungssatz; ohne Gate, ohne Regelpruefung, das Modell bleibt unberuehrt.
+ * Ein Loeschzug auf etwas, das heute fehlt, ist vollzogen (CR-GC-1229); Fehler ist er nur, wenn das Geloeschte
+ * in der Basis fehlt und heute steht.
+ */
+function wendeAn(basis: Graph, aenderungssatz: string, heute: Graph): Rechnung {
   const wo = 'Der Änderungssatz ist nicht anwendbar';
   const ungueltig = (meldung: string): Fehler => new Fehler('aenderungssatz-ungueltig', `${wo}: ${meldung}`);
-  const rechnung = rechne(basis, aenderungssatz, 'aenderungssatz-ungueltig', wo);
+  const rechnung = rechne(basis, aenderungssatz, 'aenderungssatz-ungueltig', wo, true);
   if (rechnung.kommandos.length === 0) throw ungueltig('er enthält keine Operation');
   const vorher = new Set(basis.edges.map(kantenSchluessel));
   const nachher = new Set(rechnung.graph.edges.map(kantenSchluessel));
+  const steht = new Set(heute.edges.map(kantenSchluessel));
+  const da = (g: Graph, uid: string): boolean => g.nodes.some((n) => n.uid === uid);
   for (const k of rechnung.kommandos) {
-    if (k.op === 'delete-edge' && !vorher.has(kantenSchluessel(k.edge))) {
+    if (k.op === 'delete-node' && !da(basis, k.uid) && da(heute, k.uid)) throw ungueltig(`der Knoten ${k.uid} wird gelöscht, den der Stand nicht hat`);
+    if (k.op === 'delete-edge' && !vorher.has(kantenSchluessel(k.edge)) && steht.has(kantenSchluessel(k.edge))) {
       throw ungueltig(`die Kante ${k.edge.sourceId} -${k.edge.edgeType}-> ${k.edge.targetId} wird gelöscht, die der Stand nicht hat`);
     }
     if (k.op === 'add-edge' && !nachher.has(kantenSchluessel(k.edge))) {
@@ -207,7 +214,7 @@ function loese(definition: SichtDefinition, u: SichtUmgebung): SichtAufgeloest {
   const staende: SichtAufgeloest['staende'][number][] = [{ name: definition.basis.name, art: definition.basis.art, graph: basis }];
   const vergleich: Stand | undefined = definition.vergleich;
   if (vergleich?.art === 'vorschlag') {
-    const rechnung = wendeAn(basis, vergleich.aenderungssatz);
+    const rechnung = wendeAn(basis, vergleich.aenderungssatz, u.heute());
     staende.push({ name: vergleich.name, art: 'vorschlag', vorschlag: istUebernommen(rechnung, u.heute()) ? 'uebernommen' : 'offen', graph: rechnung.graph });
   } else if (vergleich) {
     staende.push({ name: vergleich.name, art: vergleich.art, graph: loeseFest(vergleich, u) });

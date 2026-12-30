@@ -42,10 +42,15 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wann ist ein löschender Vorschlag übernommen? (Koordinator) | „Übernommen" heißt, der Stand heute entspricht schon dem Ziel des Vorschlags. Ein Löschzug auf etwas, das heute fehlt, ist damit vollzogen, gleich aus welchem Grund. | Die Vorschau der Sicht liest keine Historie. Die Annahme ist unverändert: `graph_mutate` lehnt die Löschung eines fehlenden Knotens und einer Kante mit fehlendem Ende weiter ab. Die Löschung einer fehlenden Kante zwischen zwei vorhandenen Knoten nimmt es wie bisher ohne Wirkung an (Vorbestand, nicht Teil dieses CR). |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Die Duldung ist ein Schalter `vorschau` am einen Übersetzungsweg `formatEToCommands`, kein zweiter Weg. Nur die Sicht-Ablage setzt ihn; das Gate ruft ohne ihn.
+- Ein Löschzug ist in der Vorschau nur dann ein Fehler, wenn das Gelöschte im Basisstand fehlt und im Stand heute steht. Grund: REQ-sicht-ablage-fehler (Text im Bau angepasst, Auftrag des Koordinators). Folge: Ein Löschzug auf etwas, das es nie gab, gilt als übernommen.
+- Nennt der Vorschlag nur eine Kantenlöschung und fehlt ein Ende inzwischen, kann der Parser den Typ nicht auflösen. In der Vorschau bekommt er einen Platzhaltertyp über die vorhandene Option `resolveType`; die Existenzprüfungen rechnen weiter gegen den echten Bestand, `+` und `~` an fehlenden Enden bleiben Fehler. Keine Änderung im Graph-Kern.
 
 ---
 

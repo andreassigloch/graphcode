@@ -54,6 +54,23 @@ const VORSCHLAG = [
   '',
 ].join('\n');
 
+/** Der löschende Vorschlag: die Retoure geht samt Anforderung und Test wieder. */
+const RUECKBAU = [
+  '## Nodes',
+  '### FUNC',
+  '- FUNC-retoure',
+  '### REQ',
+  '- REQ-retoure',
+  '### TEST',
+  '- TEST-retoure',
+  '',
+  '## Edges',
+  '- FUNC-retoure -satisfy-> REQ-retoure',
+  '- TEST-retoure -verify-> REQ-retoure',
+  '',
+].join('\n');
+const WEG = ['FUNC-retoure', 'REQ-retoure', 'TEST-retoure'];
+
 const NEU = ['FUNC-retoure', 'REQ-retoure', 'TEST-porto', 'TEST-retoure'];
 const NEUE_KANTEN = ['FUNC-retoure -satisfy-> REQ-retoure', 'TEST-porto -verify-> REQ-porto', 'TEST-retoure -verify-> REQ-retoure'];
 const BESTAND = ['FUNC-lager', 'FUNC-versand', 'REQ-bestand', 'REQ-porto', 'TEST-bestand'];
@@ -94,14 +111,14 @@ describe('TEST-systemtest-luecke-sehen', () => {
     };
   };
 
-  const zeige = async (mitVorschlag: boolean): Promise<{ bild: SichtBild; baum: Knoten }> => {
+  const zeige = async (mitVorschlag: boolean, aenderungssatz = VORSCHLAG): Promise<{ bild: SichtBild; baum: Knoten }> => {
     const antwort = await host.ruf('graph_sicht', {
       anfrage: {
         art: 'zeigen',
         definition: {
           freigabe: { elemente: FREIGABE },
           basis: { art: 'heute', name: 'Heute' },
-          ...(mitVorschlag ? { vergleich: { art: 'vorschlag', name: 'Ergänzung', aenderungssatz: VORSCHLAG } } : {}),
+          ...(mitVorschlag ? { vergleich: { art: 'vorschlag', name: 'Ergänzung', aenderungssatz } } : {}),
         },
       },
     });
@@ -132,9 +149,9 @@ describe('TEST-systemtest-luecke-sehen', () => {
       kanten: Object.fromEntries(NEUE_KANTEN.map((k) => [k, 'vorschlag'])),
     });
     // Und als Wort lesbar, nicht nur als Farbe.
-    const wort = (uid: string): string[] => eigeneTexte(gruppe(offen.baum, uid)).filter((t) => klassen(t).includes('sicht-marke')).map((t) => t.text);
-    for (const uid of NEU) expect(wort(uid), uid).toEqual(['neu']);
-    expect(wort('FUNC-lager')).toEqual(['geändert']);
+    const wort = (baum: Knoten, uid: string): string[] => eigeneTexte(gruppe(baum, uid)).filter((t) => klassen(t).includes('sicht-marke')).map((t) => t.text);
+    for (const uid of NEU) expect(wort(offen.baum, uid), uid).toEqual(['neu']);
+    expect(wort(offen.baum, 'FUNC-lager')).toEqual(['geändert']);
     expect(mitKlasse(offen.baum, 'sicht-hinweis').map((t) => t.text)).toEqual(['Vorschlag, nicht im Modell']);
     expect(mitKlasse(offen.baum, 'sicht-kopf').map((t) => t.text)).toEqual(['Heute · heute · folgt dem Modell', 'Ergänzung · Vorschlag']);
 
@@ -166,5 +183,21 @@ describe('TEST-systemtest-luecke-sehen', () => {
       expect(mitKlasse(gruppe(offen.baum, uid), 'sicht-name')[0]!.text, uid).toBe(nachher.elemente.get(uid)!.name);
     }
     expect(nachher.elemente.get('FUNC-lager')!.description).toBe('Führt den Bestand und bucht Rückläufer.');
+
+    // Schritt 6: ein löschender Vorschlag — er steht als „entfällt" im Bild, das Modell bleibt.
+    const rueckbau = await zeige(true, RUECKBAU);
+    expect(rueckbau.bild.staende[1]).toMatchObject({ vorschlag: 'offen' });
+    expect(Object.keys(markenImBild(rueckbau.baum).elemente).sort()).toEqual(WEG);
+    for (const uid of WEG) expect(wort(rueckbau.baum, uid), uid).toEqual(['entfällt']);
+    expect(await modell()).toEqual(nachher);
+
+    // Schritt 7: angenommen — dieselbe Anfrage zeigt ihn übernommen, ohne Marken.
+    const weg = await host.ruf<{ success: boolean; violations: unknown[] }>('graph_mutate', { formatE: RUECKBAU, consumerId: 'systemtest-sicht' });
+    expect(weg.success, JSON.stringify(weg.violations)).toBe(true);
+    const abgebaut = await zeige(true, RUECKBAU);
+    expect(abgebaut.bild.staende[1]).toMatchObject({ vorschlag: 'uebernommen' });
+    expect(markenImBild(abgebaut.baum)).toEqual({ elemente: {}, kanten: {} });
+    const zuletzt = await modell();
+    expect(WEG.filter((uid) => zuletzt.elemente.has(uid))).toEqual([]);
   }, 60_000);
 });
