@@ -38,10 +38,15 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Worauf antwortet die Nachfrage zum Bild? | Die Abfrage des Modells antwortet für den Stand heute; eine Kennung, die heute fehlt, liefert keinen Treffer. Dass sie fehlt, sagt das Bild nur, wenn es allein den Stand heute, den Stand heute als Vergleich oder einen Vorschlag auf dem Stand heute zeigt; sonst sagt es die Abfrage. | Stufe 1 liest über die Abfrage keine anderen Stände; eine Auszeichnung heute fehlender Kennungen in Bildern fester Stände wäre neues Verhalten in Befund und Zeichner und wird dem Auftraggeber als Erweiterung vorgelegt. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Zwei Testdateien, je Anforderung eine: `tests/sicht-systemtest-nachfragen.test.ts` (Ablauf als Nutzer, auch der feste Stand) und `tests/sicht-nachfrage-aus-modell.test.ts` (je Kennung ein Treffer oder ausgewiesen, für die drei Bildarten mit Stand heute). Gemeinsam ist der Helfer `tests/helpers/sicht-nachfrage.ts`.
+- Die Nachfrage im Test: eine Kennung der Form `A -art-> B` über `graph_get_edges` an A, jede andere über `graph_get_node`. Kein Produktcode.
+- REQ- und TEST-Texte nach der Entscheidung oben (Wortlaut der REQ vom Koordinator).
 
 ---
 
