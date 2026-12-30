@@ -1631,6 +1631,36 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1205",
+      "type": "CR",
+      "name": "\"Spike Blackboxx S2: Welche Abweichungen zwischen Modell und Code sind nach Typbindung und RC-Regeln heute noch möglich, und welche davon verhindert eine Importsperre?\"",
+      "description": "docs/cr/open/CR-GC-1205-spike-blackboxx-s2-welche-abweichungen-z.md"
+    },
+    {
+      "id": "CR-GC-1206",
+      "type": "CR",
+      "name": "\"Spike Blackboxx S1: Kann die heutige Grammatik die zugeteilten Effekte einer Box ausdrücken (Datei, Prozess, Netz, Uhr, Umgebung, Bus), ohne neues Element und ohne Annahmen, die nur für Code gelten?\"",
+      "description": "docs/cr/open/CR-GC-1206-spike-blackboxx-s1-kann-die-heutige-gram.md"
+    },
+    {
+      "id": "CR-GC-1207",
+      "type": "CR",
+      "name": "\"Leitlinie §2 Geltungsbereich ergänzen: Implementiert wird heute nur Code, weitere Domain Renderer müssen integrierbar sein\"",
+      "description": "docs/cr/open/CR-GC-1207-leitlinie-2-geltungsbereich-erga-nzen-im.md"
+    },
+    {
+      "id": "CR-GC-1208",
+      "type": "CR",
+      "name": "Bau: Sicht-Ablage löst Namen und Stände auf",
+      "description": "docs/cr/open/CR-GC-1208-bau-sicht-ablage-lo-st-namen-und-sta-nde.md"
+    },
+    {
+      "id": "CR-GC-1209",
+      "type": "CR",
+      "name": "Bau: Ausschnittsrechnung der Sicht",
+      "description": "docs/cr/open/CR-GC-1209-bau-ausschnittsrechnung-der-sicht.md"
+    },
+    {
       "id": "CR-GC-121",
       "type": "CR",
       "name": "Distribution: npx-Paket, self-contained, agent-agnostic",
@@ -1638,6 +1668,54 @@
       "status": "done",
       "created_at": "2026-06-17T00:00:00.000Z",
       "commitRef": "618fccf"
+    },
+    {
+      "id": "CR-GC-1210",
+      "type": "CR",
+      "name": "Bau: Unterschied zweier Stände der Sicht",
+      "description": "docs/cr/open/CR-GC-1210-bau-unterschied-zweier-sta-nde-der-sicht.md"
+    },
+    {
+      "id": "CR-GC-1211",
+      "type": "CR",
+      "name": "Bau: Zeichner der Sicht liefert das Bild",
+      "description": "docs/cr/open/CR-GC-1211-bau-zeichner-der-sicht-liefert-das-bild.md"
+    },
+    {
+      "id": "CR-GC-1212",
+      "type": "CR",
+      "name": "Bau: Kette Frage im Bild als ein Werkzeug des Hosts",
+      "description": "docs/cr/open/CR-GC-1212-bau-kette-frage-im-bild-als-ein-werkzeug.md"
+    },
+    {
+      "id": "CR-GC-1213",
+      "type": "CR",
+      "name": "Bau: Systemtest Zusammenhang sehen",
+      "description": "docs/cr/open/CR-GC-1213-bau-systemtest-zusammenhang-sehen.md"
+    },
+    {
+      "id": "CR-GC-1214",
+      "type": "CR",
+      "name": "Bau: Systemtest Änderung sehen",
+      "description": "docs/cr/open/CR-GC-1214-bau-systemtest-a-nderung-sehen.md"
+    },
+    {
+      "id": "CR-GC-1215",
+      "type": "CR",
+      "name": "Bau: Systemtest Lücken sehen",
+      "description": "docs/cr/open/CR-GC-1215-bau-systemtest-lu-cken-sehen.md"
+    },
+    {
+      "id": "CR-GC-1216",
+      "type": "CR",
+      "name": "Bau: Systemtest Zum Bild nachfragen",
+      "description": "docs/cr/open/CR-GC-1216-bau-systemtest-zum-bild-nachfragen.md"
+    },
+    {
+      "id": "CR-GC-1217",
+      "type": "CR",
+      "name": "Bau: Systemtest Sicht wieder aufrufen",
+      "description": "docs/cr/open/CR-GC-1217-bau-systemtest-sicht-wieder-aufrufen.md"
     },
     {
       "id": "CR-GC-122",
@@ -9022,7 +9100,7 @@
       "id": "FLOW-sicht-anfrage",
       "type": "FLOW",
       "name": "Sicht-Anfrage",
-      "description": "Die Ablaufsteuerung reicht eine Sicht-Definition oder den Namen einer abgelegten Sicht ein. Verbindung FUNC-agent-loop zu FUNC-sicht-ablage.",
+      "description": "Die Ablaufsteuerung reicht eine Anfrage ein: eine Sicht zeigen, ablegen oder unter ihrem Namen aufrufen. Verbindung FUNC-agent-loop zu FUNC-sicht-ablage.",
       "sync": "sync"
     },
     {
@@ -9043,7 +9121,7 @@
       "id": "FLOW-sicht-bild",
       "type": "FLOW",
       "name": "Bild der Sicht",
-      "description": "Das Bild als SVG-Text mit Standangabe. Verbindung FUNC-sicht-zeichnen zu FUNC-agent-loop, die es dem Auftraggeber im Chat zeigt.",
+      "description": "Das Bild als SVG-Text mit den gezeigten Ständen und den fehlenden Kennungen. Verbindung FUNC-sicht-zeichnen zu FUNC-agent-loop, die das Bild im Chat zeigt und nennt, was fehlt.",
       "sync": "sync"
     },
     {
@@ -9051,6 +9129,13 @@
       "type": "FLOW",
       "name": "Aufgelöste Sicht-Definition",
       "description": "Die aufgelöste Sicht-Definition mit ihren Ständen. Verbindung FUNC-sicht-ablage zu FUNC-sicht-ausschnitt.",
+      "sync": "sync"
+    },
+    {
+      "id": "FLOW-sicht-rueckmeldung",
+      "type": "FLOW",
+      "name": "Rückmeldung der Sicht-Ablage",
+      "description": "Die Sicht-Ablage meldet ohne Bild zurück: abgelegt, oder der Grund, aus dem kein Bild entsteht. Verbindung FUNC-sicht-ablage zu FUNC-agent-loop.",
       "sync": "sync"
     },
     {
@@ -11260,29 +11345,29 @@
       "id": "FUNC-sicht-ablage",
       "type": "FUNC",
       "name": "Sicht-Ablage",
-      "description": "Hält Sicht-Definitionen als Dateien im Repo, gibt sie unter ihrem Namen wieder aus und löst die Stände einer Definition auf: heutiger Stand, eingecheckter Stand aus der Historie, gespeicherter Ausschnitt oder nicht angewendeter Änderungssatz. Das Bild wird nie abgelegt, es entsteht neu.",
-      "concept": "true"
+      "description": "Hält Sicht-Definitionen als Dateien unter docs/sichten im Repo, gibt sie unter ihrem Namen wieder aus und löst die Stände einer Definition zu Graphen auf: heute aus der Abfrage des Kerns, ein Commit aus der Modelldatei in der Historie, ein gespeicherter Stand aus seinem Format-E, ein Vorschlag aus Basisstand und Änderungssatz. Das Bild wird nie abgelegt, es entsteht neu. Auflisten und Löschen sind Dateioperationen im Repo, keine Funktion.",
+      "concept": null
     },
     {
       "id": "FUNC-sicht-ausschnitt",
       "type": "FUNC",
       "name": "Ausschnittsrechnung",
-      "description": "Rechnet aus einem Stand und einer Sicht-Definition den freigegebenen Ausschnitt: Elemente, Kanten, zusammengefasste Kanten zwischen zusammengeklappten Elementen. Die Rechnung liegt im gemeinsamen Graph-Kern (graph-api-core), graphcode ruft sie auf.",
-      "concept": "true"
+      "description": "Rechnet je Stand aus Graph und Freigabe den Ausschnitt: gelieferte Elemente mit umgebendem Element und Prüfwert, Kanten zwischen ihnen, zusammengefasst über zusammengeklappte Elemente, und die fehlenden Kennungen. Die Rechnung ist eine Funktion des Graph-Kerns (graph-api-core); graphcode ruft sie aus dem Modul projections auf, der Viewer kann dieselbe rufen.",
+      "concept": null
     },
     {
       "id": "FUNC-sicht-unterschied",
       "type": "FUNC",
       "name": "Unterschiedsrechnung",
-      "description": "Vergleicht den Ausschnitt zweier Stände und markiert jedes Element und jede Kante als hinzugekommen, weggefallen, geändert oder unverändert. Ein Vorschlag ist ein zweiter Stand aus Modell plus nicht angewendetem Änderungssatz. Die Rechnung liegt im gemeinsamen Graph-Kern (graph-api-core).",
-      "concept": "true"
+      "description": "Vergleicht die Ausschnitte von Basis und Vergleich und markiert jedes Element und jede Kante als hinzugekommen, weggefallen, geändert oder unverändert. Die Rechnung ist eine Funktion des Graph-Kerns (graph-api-core); graphcode ruft sie aus dem Modul projections auf.",
+      "concept": null
     },
     {
       "id": "FUNC-sicht-zeichnen",
       "type": "FUNC",
       "name": "Zeichner",
-      "description": "Zeichnet aus dem markierten Ausschnitt ein Bild als SVG-Text: deterministisch, schlank, ohne Viewer. Stil aus ITEM-2026-1997: Module als Karten, Akteure als Pillen, System gestrichelt, Koralle für Lücke und Vorschlag.",
-      "concept": "true"
+      "description": "Zeichnet aus dem Befund ein Bild als SVG-Text: deterministisch, schlank, ohne Viewer und ohne Browser, eine Spalte, die nach unten wächst. Module als Karten, Akteure als Pillen, System gestrichelt, Koralle für Vorschlag und fehlende Kennungen.",
+      "concept": null
     },
     {
       "id": "FUNC-stand-verlauf",
@@ -11687,6 +11772,36 @@
       "name": "M9: Executor & Generierung",
       "description": "Embedded Executor und Kaltstart-Generierung: Runden-Prompt-Injektion, Best-of-N-Ranking, Near-Duplicate-Erkennung, Zielprofil und Fit-Gate. Umfasst CR-GC-273 bis CR-GC-298.",
       "status": "draft"
+    },
+    {
+      "id": "MS-sicht-1-zusammenhang-sehen",
+      "type": "MS",
+      "name": "Sicht 1: Zusammenhang sehen",
+      "description": "Adaptive Views Stufe 1: der Use Case Zusammenhang sehen läuft von der Frage bis zum Bild durch und besteht seinen Systemtest. Trägt die vier Funktionen der Kette Frage im Bild und ihren Durchlauf, weil dieser Use Case sie als erster braucht."
+    },
+    {
+      "id": "MS-sicht-2-aenderung-sehen",
+      "type": "MS",
+      "name": "Sicht 2: Änderung sehen",
+      "description": "Adaptive Views Stufe 1: der Use Case Änderung sehen läuft von der Frage bis zum Bild durch und besteht seinen Systemtest."
+    },
+    {
+      "id": "MS-sicht-3-luecke-sehen",
+      "type": "MS",
+      "name": "Sicht 3: Lücken sehen",
+      "description": "Adaptive Views Stufe 1: der Use Case Lücken sehen läuft von der Frage bis zum Bild durch und besteht seinen Systemtest."
+    },
+    {
+      "id": "MS-sicht-4-bild-nachfragen",
+      "type": "MS",
+      "name": "Sicht 4: Zum Bild nachfragen",
+      "description": "Adaptive Views Stufe 1: der Use Case Zum Bild nachfragen läuft von der Frage bis zum Bild durch und besteht seinen Systemtest."
+    },
+    {
+      "id": "MS-sicht-5-sicht-aufrufen",
+      "type": "MS",
+      "name": "Sicht 5: Sicht wieder aufrufen",
+      "description": "Adaptive Views Stufe 1: der Use Case Sicht wieder aufrufen läuft von der Frage bis zum Bild durch und besteht seinen Systemtest."
     },
     {
       "id": "REQ-abgenommene-befunde-getrennt",
@@ -13323,6 +13438,15 @@
       ]
     },
     {
+      "id": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "REQ",
+      "name": "Durchlauf der Kette Frage im Bild",
+      "description": "Wenn die Ablaufsteuerung eine Sicht-Anfrage der Art zeigen einreicht, liefert die Kette Frage im Bild genau ein Bild zurück an die Ablaufsteuerung, und jede Übergabe zwischen Ablage, Ausschnittsrechnung, Unterschied und Zeichner besteht die Prüfung gegen ihren Vertrag; bei einem Fehlergrund kommt statt des Bilds genau eine Rückmeldung zurück.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
       "id": "REQ-kinds-als-liste",
       "type": "REQ",
       "name": "kinds wird als Liste gespeichert",
@@ -14788,10 +14912,19 @@
       ]
     },
     {
+      "id": "REQ-sicht-ablage-fehler",
+      "type": "REQ",
+      "name": "Grund melden statt Bild",
+      "description": "Falls der Name keiner abgelegten Sicht gehört, die abgelegte Datei dem Vertrag der Definition nicht genügt, ein Commit unbekannt ist, ein Commit keine oder eine unlesbare Modelldatei trägt (Grund Commit ohne Modell), ein gespeicherter Stand kein lesbares Format-E ist, der Änderungssatz nicht lesbar ist, keine Operation enthält, einen Knoten ändert oder löscht, den der Basisstand nicht hat, eine Kante löscht, die er nicht hat, oder eine Kante an ein Ende hängt, das es danach nicht gibt, oder die Datei nicht geschrieben werden kann, dann meldet die Sicht-Ablage den Grund und eine Meldung in Worten zurück, bei unbekanntem Namen mit den vorhandenen Namen; es entsteht kein Bild und beim Ablegen keine Datei.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
       "id": "REQ-sicht-ablage-name",
       "type": "REQ",
       "name": "Sicht ist über ihren Namen wiederfindbar",
-      "description": "Wenn eine Sicht-Definition unter einem Namen abgelegt wird, hält die Sicht-Ablage sie als Datei im Repo und gibt genau diese Definition unter dem Namen wieder aus; ein Bild legt sie nicht ab.",
+      "description": "Wenn eine Anfrage der Art ablegen eintrifft, löst die Sicht-Ablage erst jeden Stand der Definition auf und schreibt dann die Definition allein als Datei docs/sichten/NAME.json ins Repo, legt das Verzeichnis an, wenn es fehlt, ersetzt eine Datei gleichen Namens erst nach vollständigem Schreiben, committet nicht und gibt allein die Rückmeldung mit Name, Datei relativ zum Repo und dem Merkmal ersetzt zurück, kein Bild; scheitert ein Schritt, bleibt eine vorhandene Datei gleichen Namens unverändert. Eine Anfrage der Art aufrufen liest genau diese Definition.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14801,8 +14934,17 @@
       "id": "REQ-sicht-ablage-staende",
       "type": "REQ",
       "name": "Feste Sicht bleibt und folgende Sicht folgt",
-      "description": "Wenn eine abgelegte Sicht aufgerufen wird, löst die Sicht-Ablage jeden festen Stand zu genau dem Inhalt auf, den er bei der Ablage hatte, und einen nicht genannten Stand zum heutigen Modell.",
+      "description": "Wenn eine Definition abgelegt wird, ersetzt die Sicht-Ablage den Verweis jedes Commit-Stands durch die volle Commit-Kennung mit 40 Stellen und, bei gesetztem Schalter festhalten, jeden Stand heute durch einen gespeicherten Stand mit dem ganzen heutigen Modell in Format-E; ohne den Schalter bleibt ein Stand heute stehen und folgt dem Modell. Der Schalter selbst steht nicht in der Datei.",
       "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-aufloesung-staende",
+      "type": "REQ",
+      "name": "Stände zu Graphen auflösen",
+      "description": "Wenn eine Anfrage der Art zeigen oder aufrufen eintrifft, löst die Sicht-Ablage jeden Stand zu seinem Graphen auf: heute aus dem Graphen, den der Host im Speicher hält, einen Commit aus der Modelldatei dieses Commits unter dem Pfad, unter dem das Repo sein Modell exportiert, in der Form des Exports, einen gespeicherten Stand aus seinem Format-E, gelesen gegen einen leeren Bestand. Was im Host schon gilt und noch nicht committet ist, erscheint gegen einen Commit als Unterschied.",
       "kinds": [
         "functional"
       ]
@@ -14811,8 +14953,26 @@
       "id": "REQ-sicht-ausschnitt-aus-definition",
       "type": "REQ",
       "name": "Ausschnitt folgt der Definition",
-      "description": "Wenn eine aufgelöste Sicht-Definition eintrifft, liefert die Ausschnittsrechnung genau die Elemente und Kanten des Stands, die die Definition freigibt, und fasst die Kanten zwischen zwei zusammengeklappten Elementen zu einer Kante mit ihrer Anzahl zusammen.",
+      "description": "Wenn eine aufgelöste Sicht eintrifft, liefert die Ausschnittsrechnung je Stand zwischen zwei verschiedenen gelieferten Elementen genau eine Kante je Art für alle Modellkanten gezeigter Kantenarten, deren Enden diese Elemente sind oder unter einem zusammengeklappten von ihnen liegen, und nennt deren Kennungen mit den Enden aus dem Modell; Verschachtelungsarten sind keine Kanten, eine Kante innerhalb eines gelieferten Elements entfällt, und eine Modellkante, deren Ende der Stand nicht als Knoten enthält, entfällt.",
       "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ausschnitt-elemente",
+      "type": "REQ",
+      "name": "Elemente des Ausschnitts",
+      "description": "Die Ausschnittsrechnung liefert je Stand jedes freigegebene oder zusammengeklappte Element, das der Stand enthält und das nicht unter einem anderen zusammengeklappten Element liegt, nach Kennung geordnet und mit dem nächsten gelieferten Element über ihm als umgebendem Element; unter heißt entlang der Verschachtelungsarten erreichbar, auch über mehrere Stufen, und ein Element liegt nie unter sich selbst. Das umgebende Element sucht sie Schritt für Schritt nach oben; bei mehreren Eltern gilt an jedem Schritt die erste Verschachtelungsart der Freigabe, dann die kleinste Kennung, und ein zum zweiten Mal erreichtes Element beendet die Suche ohne umgebendes Element.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ausschnitt-fluss",
+      "type": "REQ",
+      "name": "Fluss als Kante",
+      "description": "Wenn die Kantenart io gezeigt wird und ein Knoten des Typs FLOW nicht geliefert wird, weil er nicht freigegeben ist oder unter einem zusammengeklappten Element liegt, und über seine io-Kanten einen Erzeuger (Kante zum Fluss) und einen Verbraucher (Kante vom Fluss) hat, die gelieferte Elemente sind oder unter zusammengeklappten liegen, liefert die Ausschnittsrechnung je Paar aus verschiedenem Erzeuger und Verbraucher eine Kante der Art io vom Erzeuger zum Verbraucher mit der Kennung des Flusses; liegen beide im selben gelieferten Element, entfällt sie. Die io-Kanten eines nicht gelieferten Flusses zählen nie eigens, auch ohne ein solches Paar, und besteht zwischen denselben Elementen schon eine Kante der Art io, trägt diese eine Kante alle Kennungen.",
       "kinds": [
         "functional"
       ]
@@ -14821,8 +14981,35 @@
       "id": "REQ-sicht-ausschnitt-nennt-fehlendes",
       "type": "REQ",
       "name": "Ausschnitt nennt Fehlendes",
-      "description": "Falls eine Sicht-Definition ein Element nennt, das der Stand nicht enthält, dann nennt die Ausschnittsrechnung dieses Element mit seiner Kennung als fehlend und liefert den übrigen Ausschnitt.",
+      "description": "Falls die Freigabe unter den gezeigten oder zusammengeklappten Elementen eine Kennung nennt, die der Stand nicht als Knoten enthält, dann nennt die Ausschnittsrechnung diese Kennung als fehlend, aufsteigend geordnet und jede einmal, liefert kein Element für sie und liefert den übrigen Ausschnitt; eine Kantenart oder Verschachtelungsart ohne Treffer bleibt ohne Wirkung.",
       "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-ausschnitt-pruefwert",
+      "type": "REQ",
+      "name": "Prüfwert des Inhalts",
+      "description": "Die Ausschnittsrechnung bildet den Prüfwert eines Elements als SHA-256 über Typ, Name, Beschreibung und Attribute ohne createdAt und updatedAt in kanonischer Form mit sortierten Schlüsseln; der Prüfwert eines zusammengeklappten Elements ist der SHA-256 über die Liste aus seinem eigenen Prüfwert und den Prüfwerten aller anderen Elemente unter ihm, diese nach Kennung geordnet.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-fehlend",
+      "type": "REQ",
+      "name": "Fehlendes im Bild nennen",
+      "description": "Falls der Befund fehlende Kennungen nennt, dann schreibt der Zeichner unter das Bild den Wortlaut Nicht im Stand und darunter je Kennung eine Zeile in der Reihenfolge des Befunds und gibt dieselben Kennungen im Feld fehlend mit dem Bild zurück.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-bild-form",
+      "type": "REQ",
+      "name": "Form je Typ",
+      "description": "Der Zeichner zeichnet ein Element des Typs MOD als Karte, ACTOR als Pille, SYS als gestrichelten Rahmen und jeden anderen Typ als Rechteck mit seinem Typ als Kürzel; ein zusammengeklapptes Element trägt ein Pluszeichen, ein Element ohne Namen seine Kennung. Eine Kante zeichnet er als eigene Zeile unter ihrem Ausgangselement mit einem Pfeil, dem Namen des Ziels, ihrer Art und ab zwei Kennungen deren Anzahl.",
       "kinds": [
         "functional"
       ]
@@ -14831,7 +15018,7 @@
       "id": "REQ-sicht-bild-handylesbar",
       "type": "REQ",
       "name": "Bild ist auf dem Handy lesbar",
-      "description": "Der Zeichner zeichnet jedes Bild höchstens [bildbreite ≤ 390 px] breit und jede Schrift mindestens [schriftgroesse ≥ 12 px] hoch (beides Invariante, geprüft im Test).",
+      "description": "Der Zeichner zeichnet jedes Bild 390 px breit und ohne Skalierung, innerhalb [bildbreite ≤ 390 px], jede Schrift mindestens [schriftgroesse ≥ 12 px] hoch (beides Invariante, geprüft im Test); was nicht in die Breite passt, bricht er um, Namen nach einer geschätzten Zeichenbreite von 0,6 der Schriftgröße und ein zu langes Wort mitten im Wort, der Einzug der Verschachtelung bleibt in der Breite, und die Höhe wächst.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14841,7 +15028,7 @@
       "id": "REQ-sicht-bild-kennung",
       "type": "REQ",
       "name": "Bild trägt die Kennungen des Modells",
-      "description": "Der Zeichner schreibt an jedes gezeichnete Element und jede gezeichnete Kante die Kennung aus dem Modell, an eine zusammengefasste Kante die Kennungen aller enthaltenen Kanten.",
+      "description": "Der Zeichner schreibt an jedes gezeichnete Element das Attribut data-kennung mit seiner Kennung und an jede gezeichnete Kante das Attribut data-kennungen mit der JSON-Liste aller Kennungen, für die sie steht.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14851,7 +15038,7 @@
       "id": "REQ-sicht-bild-marken",
       "type": "REQ",
       "name": "Bild zeichnet die Marken aus",
-      "description": "Wenn ein Ausschnitt Marken trägt, zeichnet der Zeichner Hinzugekommenes, Weggefallenes und Geändertes in je eigener Auszeichnung mit Legende und Unverändertes ohne Auszeichnung.",
+      "description": "Wenn der Befund zwei Stände nennt und der zweite kein offener Vorschlag ist, zeichnet der Zeichner hinzugekommene, weggefallene und geänderte Elemente und Kanten in je eigener Auszeichnung, schreibt die Marke als Attribut data-marke an das Gezeichnete und zeigt eine Legende mit den drei Marken; Unverändertes trägt keine Auszeichnung und kein data-marke; bei einem Stand zeichnet er ohne Auszeichnung und ohne Legende.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14861,7 +15048,7 @@
       "id": "REQ-sicht-bild-nennt-stand",
       "type": "REQ",
       "name": "Bild nennt seinen Stand",
-      "description": "Der Zeichner schreibt in jedes Bild die gezeigten Stände und ob die Sicht dem Modell folgt oder fest ist.",
+      "description": "Der Zeichner schreibt in die Kopfzeile jedes Bilds je Stand eine Zeile mit Name, Art und einem Wortlaut, die Basis zuerst: folgt dem Modell bei einem Stand heute, fester Stand bei einem Commit oder gespeicherten Stand; ein Vorschlag trägt keinen der beiden. Dieselben Stände gibt er in derselben Reihenfolge im Feld der Stände mit dem Bild zurück.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14871,7 +15058,7 @@
       "id": "REQ-sicht-bild-nur-ausschnitt",
       "type": "REQ",
       "name": "Bild zeigt genau den Ausschnitt",
-      "description": "Wenn ein markierter Ausschnitt eintrifft, zeichnet der Zeichner jedes Element und jede Kante des Ausschnitts genau einmal und nichts sonst; derselbe Ausschnitt ergibt zweimal dieselben Bytes.",
+      "description": "Wenn ein Befund eintrifft, zeichnet der Zeichner jedes Element und jede Kante des Befunds genau einmal, ein Element mit umgebendem Element in dessen Rahmen, in der Reihenfolge des Befunds, und kein weiteres Element; ein Element, dessen umgebendes Element der Befund nicht enthält oder das sich über seine umgebenden Elemente selbst erreicht, zeichnet er auf oberster Ebene. Derselbe Befund ergibt zweimal dieselben Bytes.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14881,8 +15068,26 @@
       "id": "REQ-sicht-bild-vorschlag-getrennt",
       "type": "REQ",
       "name": "Vorschlag steht getrennt vom Bestand",
-      "description": "Wenn der zweite Stand ein Vorschlag ist, zeichnet der Zeichner jedes Element und jede Kante des Vorschlags als Vorschlag aus und schreibt ins Bild, dass der Vorschlag nicht im Modell steht.",
+      "description": "Wenn der zweite Stand ein offener Vorschlag ist, zeichnet der Zeichner jedes hinzugekommene, geänderte und weggefallene Element und jede solche Kante in der Auszeichnung Vorschlag mit data-marke vorschlag statt in den Auszeichnungen der Marken, zeigt eine Legende mit dem einen Eintrag Vorschlag und schreibt unter die Kopfzeile den Wortlaut Vorschlag, nicht im Modell; ein Vorschlag ohne Angabe gilt als offen. Ist der Vorschlag übernommen, schreibt er dort den Wortlaut Vorschlag ist übernommen und zeichnet wie bei zwei Ständen ohne Vorschlag.",
       "status": "draft",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-unterschied-ein-stand",
+      "type": "REQ",
+      "name": "Ein Stand ohne Unterschied",
+      "description": "Wenn ein einzelner Ausschnitt eintrifft, liefert die Unterschiedsrechnung jedes seiner Elemente und jede seiner Kanten als unverändert.",
+      "kinds": [
+        "functional"
+      ]
+    },
+    {
+      "id": "REQ-sicht-unterschied-fehlend",
+      "type": "REQ",
+      "name": "Fehlend in jedem Stand",
+      "description": "Die Unterschiedsrechnung nennt im Befund als fehlend genau die Kennungen, die jedem der Ausschnitte fehlen, aufsteigend geordnet.",
       "kinds": [
         "functional"
       ]
@@ -14891,7 +15096,7 @@
       "id": "REQ-sicht-unterschied-zwei-staende",
       "type": "REQ",
       "name": "Unterschied zweier Stände",
-      "description": "Wenn eine Sicht-Definition zwei Stände nennt, markiert die Unterschiedsrechnung jedes Element und jede Kante nur im zweiten Stand als hinzugekommen, nur im ersten als weggefallen, mit anderem Inhalt als geändert und alles Übrige als unverändert.",
+      "description": "Wenn zwei Ausschnitte eintreffen, markiert die Unterschiedsrechnung jedes Element, gleich nach Kennung, und jede Kante, gleich nach Quelle, Ziel und Art, nur im zweiten als hinzugekommen, nur im ersten als weggefallen, ein Element mit anderem Prüfwert, anderem umgebendem Element oder anderem Merkmal zusammengeklappt und eine Kante mit anderer Menge von Kennungen als geändert und alles Übrige als unverändert; Weggefallenes trägt die Werte des ersten, alles andere die des zweiten Stands. Der Befund nennt die Stände mit der Basis zuerst, die Elemente nach Kennung und die Kanten nach Quelle, Ziel und Art geordnet.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14901,7 +15106,7 @@
       "id": "REQ-sicht-vorschlag-als-stand",
       "type": "REQ",
       "name": "Vorschlag ist ein zweiter Stand",
-      "description": "Wenn der zweite Stand einer Sicht-Definition ein nicht angewendeter Änderungssatz ist, bildet die Unterschiedsrechnung diesen Stand aus dem Modell und dem Änderungssatz und lässt das Modell unverändert.",
+      "description": "Wenn der Vergleichsstand ein nicht angewendeter Änderungssatz ist, bildet die Sicht-Ablage diesen Stand aus dem Graphen des Basisstands und dem Änderungssatz, rein strukturell, ohne Gate, ohne Regelprüfung und ohne das Modell zu ändern; ein Anlegen auf einen vorhandenen Knoten überschreibt ihn, und das Löschen eines Knotens entfernt seine Kanten mit.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -14911,7 +15116,7 @@
       "id": "REQ-sicht-vorschlag-uebernommen",
       "type": "REQ",
       "name": "Angenommener Vorschlag steht im Modell",
-      "description": "Wenn der Änderungssatz einer Sicht durch das Gate angewendet ist, liefert die Unterschiedsrechnung für diese Sicht nur noch Unverändertes und meldet den Vorschlag als übernommen.",
+      "description": "Wenn jede Operation des Änderungssatzes einer Sicht im heutigen Modell schon erfüllt ist (angelegt oder geändert: der Knoten trägt dort jeden im Satz genannten Wert, weitere Werte des Modells zählen nicht; gelöscht: er fehlt dort; Kante angelegt: sie besteht; Kante gelöscht: sie fehlt), meldet die Sicht-Ablage den Vorschlagsstand als übernommen, sonst als offen; Maßstab ist der Graph des Hosts, auch wenn der Basisstand ein Commit oder ein gespeicherter Stand ist.",
       "status": "draft",
       "kinds": [
         "functional"
@@ -15302,6 +15507,60 @@
       "description": "graph_suggest liefert einen Vorschlag (neuer Knoten mit Kante, Konsolidierung, Umhaengen) nur so, dass er als genau ein Batch durchs Gate geht und das Gate ihn annimmt. (CR-GC-435, CR-GC-444, CR-GC-684, CR-GC-1067)",
       "kinds": [
         "functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-aenderung-sehen",
+      "type": "REQ",
+      "name": "Systemtest Änderung sehen",
+      "description": "Das System liefert auf eine Sicht-Anfrage mit einem Commit als Basis und heute als Vergleich ein Bild, das ein nach dem Commit hinzugefügtes, ein gelöschtes und ein geändertes Element je mit seiner Marke zeigt.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-bild-nachfragen",
+      "type": "REQ",
+      "name": "Systemtest Zum Bild nachfragen",
+      "description": "Das System liefert zu jeder Kennung aus einem gelieferten Bild über die Abfrage des Modells das Element oder die Kante, und eine im Bild als fehlend genannte Kennung liefert dort keinen Treffer.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-je-anwendungsfall",
+      "type": "REQ",
+      "name": "Systemtest je Anwendungsfall",
+      "description": "Das System besteht je Anwendungsfall der Sichten einen Systemtest, der den Anwendungsfall Schritt für Schritt über die Werkzeugschnittstelle eines laufenden Hosts auf einem Wegwerf-Repo ohne Kundendaten durchläuft.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-luecke-sehen",
+      "type": "REQ",
+      "name": "Systemtest Lücken sehen",
+      "description": "Das System zeigt einen Vorschlag als zweiten Stand getrennt vom Bestand, ohne das Modell zu ändern, und zeigt denselben Vorschlag nach seiner Annahme über das Gate als übernommen ohne Marken.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-sicht-aufrufen",
+      "type": "REQ",
+      "name": "Systemtest Sicht wieder aufrufen",
+      "description": "Das System liefert eine unter einem Namen abgelegte Sicht nach einem Neustart des Hosts unter diesem Namen wieder; nach einer Änderung am Modell zeigt die folgende Sicht den neuen und die feste Sicht den alten Stand, und die Kopfzeile nennt beides.",
+      "kinds": [
+        "non-functional"
+      ]
+    },
+    {
+      "id": "REQ-systemtest-zusammenhang-sehen",
+      "type": "REQ",
+      "name": "Systemtest Zusammenhang sehen",
+      "description": "Das System liefert auf eine Sicht-Anfrage über die Werkzeugschnittstelle zu einem Element des Wegwerf-Repos ein Bild, das genau die freigegebenen Elemente und Kanten des Modells mit ihren Kennungen zeigt.",
+      "kinds": [
+        "non-functional"
       ]
     },
     {
@@ -17380,25 +17639,78 @@
       }
     },
     {
+      "id": "SCHEMA-sicht-anfrage",
+      "type": "SCHEMA",
+      "name": "Sicht-Anfrage",
+      "description": "Was die Ablaufsteuerung einreicht, in drei Arten: zeigen mit einer Sicht-Definition, ablegen mit Name, Definition und dem Schalter festhalten, aufrufen mit dem Namen einer abgelegten Sicht. Eine Definition trägt die Freigabe (Kennungen der gezeigten Elemente, zusammengeklappte Elemente, Verschachtelungsarten, gezeigte Kantenarten), einen Basisstand und optional einen Vergleichsstand; ein Stand ist heute, ein Commit oder ein gespeicherter Stand in Format-E, nur der Vergleichsstand kann ein nicht angewendeter Änderungssatz sein. Liegt im Graph-Kern (graph-api-core).",
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtAnfrageSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-sicht-aufgeloest",
+      "type": "SCHEMA",
+      "name": "Aufgelöste Sicht",
+      "description": "Die Freigabe einer Sicht-Definition und ein oder zwei Stände, jeder mit Name, Art und seinem Graphen; der erste ist die Basis, der zweite der Vergleich. Ein Vorschlagsstand trägt das Merkmal offen oder übernommen. Liegt im Graph-Kern (graph-api-core).",
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtAufgeloestSchema",
+        "lang": "ts"
+      }
+    },
+    {
       "id": "SCHEMA-sicht-ausschnitt",
       "type": "SCHEMA",
       "name": "Sicht-Ausschnitt",
-      "description": "Ausschnitt einer Sicht: Elemente und Kanten mit Kennung, zusammengefasste Kanten mit Anzahl und enthaltenen Kennungen, je Element und Kante eine Marke (hinzugekommen, weggefallen, geändert, unverändert), genannte fehlende Elemente, die gezeigten Stände.",
-      "concept": "true"
+      "description": "Je Stand ein Ausschnitt: Elemente mit Kennung, Typ, Name, Merkmal zusammengeklappt, umgebendem Element und Prüfwert des Inhalts; Kanten mit Quelle, Ziel, Art und den Kennungen aller Modellkanten oder Flüsse, für die sie stehen; die Kennungen, die dem Stand fehlen. Die Kennung einer Modellkante ist Quelle, Art und Ziel aus dem Modell, die eines Flusses seine Kennung. Elemente sind nach Kennung geordnet, Kanten nach Quelle, Ziel und Art. Liegt im Graph-Kern (graph-api-core).",
+      "concept": null,
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtAusschnitteSchema",
+        "lang": "ts"
+      }
+    },
+    {
+      "id": "SCHEMA-sicht-befund",
+      "type": "SCHEMA",
+      "name": "Sicht-Befund",
+      "description": "Ein Ausschnitt über beide Stände: je Element und Kante eine Marke (hinzugekommen, weggefallen, geändert, unverändert), die gezeigten Stände, Basis zuerst, ein Vorschlagsstand mit dem Merkmal offen oder übernommen, und die Kennungen, die jedem Stand fehlen. Liegt im Graph-Kern (graph-api-core).",
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtBefundSchema",
+        "lang": "ts"
+      }
     },
     {
       "id": "SCHEMA-sicht-bild",
       "type": "SCHEMA",
       "name": "Sicht-Bild",
-      "description": "Bild einer Sicht: SVG-Text, die gezeigten Stände, das Merkmal folgt dem Modell oder fest, bei einem Vorschlag das Merkmal übernommen oder offen.",
-      "concept": "true"
+      "description": "Bild einer Sicht: SVG-Text, die gezeigten Stände mit Name und Art und die fehlenden Kennungen; beides liest die Ablaufsteuerung, um dem Auftraggeber zu sagen, was er sieht und was fehlt. Daneben die zwei Invarianten der Lesbarkeit als eigene Schemata. Liegt im Graph-Kern (graph-api-core).",
+      "concept": null,
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtBildSchema",
+        "lang": "ts"
+      }
     },
     {
-      "id": "SCHEMA-sicht-definition",
+      "id": "SCHEMA-sicht-rueckmeldung",
       "type": "SCHEMA",
-      "name": "Sicht-Definition",
-      "description": "Sicht-Definition nach SysML v2: Name, Blickwinkel (die Frage), Freigabe (welche Elemente und Kanten, was zusammengeklappt ist), Darstellung, ein oder zwei benannte Stände. Ein Stand ist heute, ein Commit, ein gespeicherter Ausschnitt oder ein nicht angewendeter Änderungssatz in Format-E.",
-      "concept": "true"
+      "name": "Sicht-Rückmeldung",
+      "description": "Was die Sicht-Ablage ohne Bild antwortet: abgelegt mit Name, Datei und dem Merkmal ersetzt, oder Fehler mit Grund (Name unbekannt, Commit unbekannt, Commit ohne Modell, Format-E ungültig, Änderungssatz ungültig, Definition ungültig, Ablage nicht schreibbar), Meldung und bei unbekanntem Namen den vorhandenen Namen. Liegt im Graph-Kern (graph-api-core).",
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht.ts",
+        "symbol": "SichtRueckmeldungSchema",
+        "lang": "ts"
+      }
     },
     {
       "id": "SCHEMA-sitzungsende",
@@ -19863,6 +20175,12 @@
       ]
     },
     {
+      "id": "TEST-kette-frage-im-bild-durchlauf",
+      "type": "TEST",
+      "name": "Abnahme Durchlauf Frage im Bild",
+      "description": "Integrationstest mit vitest über die vier Funktionen der Kette am Modell eines Wegwerf-Repos: eine Anfrage der Art zeigen ergibt ein Bild, jede Zwischenübergabe wird gegen ihr Zod-Schema aus dem Graph-Kern geparst, und eine Anfrage mit unbekanntem Namen ergibt eine Rückmeldung mit Grund und kein Bild."
+    },
+    {
       "id": "TEST-kongruenz",
       "type": "TEST",
       "name": "Code-Urteil",
@@ -21228,82 +21546,136 @@
       ]
     },
     {
+      "id": "TEST-sicht-ablage-fehler",
+      "type": "TEST",
+      "name": "Jeder Grund wird gemeldet",
+      "description": "vitest, je Grund ein Fall: unbekannter Name (Rückmeldung nennt die vorhandenen Namen), von Hand verdorbene Datei einer Sicht, unbekannter Commit, Commit ohne Modelldatei und Commit mit unlesbarer Modelldatei, gespeicherter Stand mit unlesbarem Format-E, Änderungssatz ohne Operation, Änderungssatz mit Kante auf ein Element, das der Basisstand nicht hat, und Änderungssatz, der einen fehlenden Knoten löscht, schreibgeschütztes Verzeichnis docs/sichten; jedes Mal eine Rückmeldung mit diesem Grund und einer nicht leeren Meldung und kein Bild, beim Ablegen mit unbekanntem Commit entsteht keine Datei."
+    },
+    {
       "id": "TEST-sicht-ablage-name",
       "type": "TEST",
       "name": "Abnahme Sicht über Namen wiederfindbar",
-      "description": "vitest in einem Wegwerf-Repo: eine Definition ablegen und über den Namen lesen ergibt dieselbe Definition; im Ablageordner liegt keine Bilddatei."
+      "description": "vitest in einem Wegwerf-Repo ohne das Verzeichnis docs/sichten: ablegen legt es an, schreibt docs/sichten/NAME.json mit der Definition allein und gibt allein die Rückmeldung mit Name, relativem Pfad und ersetzt falsch zurück, kein Bild; aufrufen liest dieselbe Definition (gleich nach dem Parsen durch den Vertrag); ein zweites Ablegen unter demselben Namen ersetzt die Datei und meldet ersetzt wahr; ein drittes Ablegen mit unbekanntem Commit lässt die vorhandene Datei Byte für Byte unverändert; kein Commit entsteht (git log unverändert) und keine SVG-Datei."
     },
     {
       "id": "TEST-sicht-ablage-staende",
       "type": "TEST",
       "name": "Abnahme feste und folgende Sicht",
-      "description": "vitest in einem Wegwerf-Repo mit git: eine feste und eine folgende Sicht ablegen, das Modell ändern und einchecken; die feste Sicht löst zum alten Inhalt auf, die folgende zum neuen."
+      "description": "vitest in einem Wegwerf-Repo mit zwei Commits: nach dem Ablegen mit Verweis HEAD~1 steht in der Datei die Commit-Kennung mit 40 Stellen; mit festhalten steht statt heute ein gespeicherter Stand, dessen Format-E gelesen dem heutigen Modell entspricht; ohne festhalten steht heute in der Datei; der Schalter steht nie in der Datei."
+    },
+    {
+      "id": "TEST-sicht-aufloesung-staende",
+      "type": "TEST",
+      "name": "Stände werden zu Graphen",
+      "description": "vitest in einem Wegwerf-Repo mit zwei Commits des Modells: der Stand heute liefert den Graphen des Hosts, der Commit-Stand den Graphen der exportierten Modelldatei aus diesem Commit, der gespeicherte Stand den Graphen seines Format-E; nach einer Modelländerung ohne Commit liefert heute den neuen, der Commit-Stand HEAD und der gespeicherte den alten Graphen."
     },
     {
       "id": "TEST-sicht-ausschnitt-aus-definition",
       "type": "TEST",
       "name": "Abnahme Ausschnitt folgt der Definition",
-      "description": "vitest gegen einen Wegwerf-Stand: eine Definition gibt Module und Akteure frei und klappt Funktionen zusammen; der Ausschnitt enthält genau diese Elemente, und die Zahl je zusammengefasster Kante gleicht der Zahl der Modellkanten zwischen den Kindern."
+      "description": "vitest auf einem festen Graphen: zwei Modellkanten gleicher Art zwischen den Kindern zweier zusammengeklappter Elemente ergeben eine Kante mit zwei Kennungen, deren Enden die aus dem Modell sind; eine Kante innerhalb eines zusammengeklappten Elements entfällt; eine Kantenart außerhalb der gezeigten entfällt; eine Verschachtelungskante erscheint nicht als Kante; eine Modellkante auf einen Knoten, den der Stand nicht enthält, entfällt."
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-elemente",
+      "type": "TEST",
+      "name": "Elemente und umgebendes Element",
+      "description": "vitest auf einem festen Graphen mit drei Stufen Verschachtelung: geliefert werden genau die freigegebenen und zusammengeklappten Elemente des Stands, nach Kennung geordnet; ein freigegebenes Element unter einem zusammengeklappten fehlt; das umgebende Element überspringt nicht freigegebene Stufen; bei zwei Eltern gewinnt an jedem Schritt die erste Verschachtelungsart, dann die kleinste Kennung; ein zusammengeklapptes Element in einem Zyklus der Verschachtelung wird geliefert, ohne umgebendes Element und mit einem Prüfwert."
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-fluss",
+      "type": "TEST",
+      "name": "Fluss wird Kante",
+      "description": "vitest auf einem festen Graphen: ein nicht freigegebener Fluss zwischen zwei gelieferten Elementen ergibt eine Kante der Art io vom Erzeuger zum Verbraucher mit der Kennung des Flusses und keine weitere Kante aus seinen io-Kanten; ein Fluss mit zwei Verbrauchern ergibt zwei Kanten; ein freigegebener Fluss erscheint als Element mit seinen io-Kanten; ein freigegebener Fluss unter einem zusammengeklappten Element verhält sich wie ein nicht freigegebener; ein Fluss ohne Verbraucher ergibt keine Kante; ein Fluss, dessen Erzeuger und Verbraucher unter demselben zusammengeklappten Element liegen, ergibt keine Kante; zwei Flüsse zwischen denselben Elementen ergeben eine Kante mit beiden Kennungen; wird die Kantenart io nicht gezeigt, ergibt kein Fluss eine Kante."
     },
     {
       "id": "TEST-sicht-ausschnitt-nennt-fehlendes",
       "type": "TEST",
       "name": "Abnahme Ausschnitt nennt Fehlendes",
-      "description": "vitest: eine Definition nennt ein Element, das der Stand nicht hat; der Ausschnitt nennt es als fehlend und enthält die übrigen."
+      "description": "vitest: eine unbekannte Kennung unter den gezeigten und eine unter den zusammengeklappten Elementen stehen beide in fehlend, aufsteigend und auch bei doppelter Nennung nur einmal, kein Element trägt sie, der übrige Ausschnitt ist gleich dem ohne sie; eine unbekannte Kantenart und eine unbekannte Verschachtelungsart ändern den Ausschnitt nicht."
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-pruefwert",
+      "type": "TEST",
+      "name": "Prüfwert folgt dem Inhalt",
+      "description": "vitest: derselbe Knoten mit anderer Reihenfolge der Attribute und anderem updatedAt ergibt denselben Prüfwert; ein anderer Name, eine andere Beschreibung, ein anderer Typ oder ein anderes Attribut ergibt je einen anderen; die Änderung eines Elements unter einem zusammengeklappten Element ändert dessen Prüfwert."
+    },
+    {
+      "id": "TEST-sicht-bild-fehlend",
+      "type": "TEST",
+      "name": "Fehlendes steht im Bild",
+      "description": "vitest: ein Befund mit zwei fehlenden Kennungen ergibt ein SVG mit dem Wortlaut Nicht im Stand und darunter zwei Zeilen mit je einer Kennung in der Reihenfolge des Befunds, und das Bild nennt dieselben zwei im Feld fehlend; ohne fehlende Kennungen steht der Wortlaut nicht im SVG."
+    },
+    {
+      "id": "TEST-sicht-bild-form",
+      "type": "TEST",
+      "name": "Form je Typ im Bild",
+      "description": "vitest, je Typ ein Element: MOD, ACTOR und SYS tragen je ihre Formklasse, ein FUNC die Rechteckklasse mit dem Kürzel FUNC; das zusammengeklappte Element trägt das Pluszeichen, das Element mit leerem Namen seine Kennung als Text; die Kante mit drei Kennungen steht als Zeile in der Gruppe ihres Ausgangselements mit Pfeil, dem Namen des Ziels, ihrer Art und der Zahl 3."
     },
     {
       "id": "TEST-sicht-bild-handylesbar",
       "type": "TEST",
       "name": "Abnahme Bild ist handylesbar",
-      "description": "vitest: für den kleinsten und den größten Probe-Ausschnitt parst der Test Breite und kleinste Schriftgröße des SVG gegen die Schemata der beiden Invarianten im Vertragspaket."
+      "description": "vitest: für einen Befund mit 40 Elementen, sechs Stufen Verschachtelung, einem Namen von 80 Zeichen und einem Wort von 70 Zeichen besteht die Breite des SVG (Attribut width, gleich der Breite der viewBox) das Schema der Bildbreite und jede Schriftgröße im SVG das Schema der Schriftgröße; beide Namen stehen in mehreren Zeilen und vollständig im Bild, und kein Rahmen ragt über die Breite."
     },
     {
       "id": "TEST-sicht-bild-kennung",
       "type": "TEST",
       "name": "Abnahme Bild trägt die Kennungen",
-      "description": "vitest: jedes Zeichen-Element des SVG trägt die Kennung seines Modellelements; eine zusammengefasste Kante trägt alle Kennungen ihrer Kanten."
+      "description": "vitest: jedes gezeichnete Element trägt data-kennung gleich seiner Kennung; die zusammengefasste Kante trägt data-kennungen, das als JSON gelesen genau die Kennungen des Befunds ergibt, auch mit Leerzeichen und Pfeil in der Kennung."
     },
     {
       "id": "TEST-sicht-bild-marken",
       "type": "TEST",
       "name": "Abnahme Bild zeichnet die Marken aus",
-      "description": "vitest: ein Ausschnitt mit allen vier Marken; das SVG trägt je Marke die eigene Auszeichnung und eine Legende, das unveränderte Element keine."
+      "description": "vitest: bei zwei Ständen ohne Vorschlag trägt je ein hinzugekommenes, weggefallenes und geändertes Element und eine hinzugekommene Kante sein data-marke, das unveränderte keines, und die Legende nennt die drei; bei einem Stand gibt es kein data-marke und keine Legende."
     },
     {
       "id": "TEST-sicht-bild-nennt-stand",
       "type": "TEST",
       "name": "Abnahme Bild nennt seinen Stand",
-      "description": "vitest: das SVG einer festen und einer folgenden Sicht nennt je die Stände und das Merkmal fest oder folgt dem Modell."
+      "description": "vitest: die Kopfzeile des SVG nennt bei zwei Ständen beide Namen und Arten, die Basis zuerst, und das Feld der Stände nennt dieselben in derselben Reihenfolge; in der Zeile eines Stands heute steht folgt dem Modell, in der eines Commits und eines gespeicherten Stands fester Stand, in der eines Vorschlags keiner der beiden."
     },
     {
       "id": "TEST-sicht-bild-nur-ausschnitt",
       "type": "TEST",
       "name": "Abnahme Bild zeigt genau den Ausschnitt",
-      "description": "vitest: der Zeichner bekommt einen festen Ausschnitt; im SVG steht je Element und Kante genau ein Zeichen-Element, kein weiteres, und zwei Läufe ergeben byteweise dasselbe."
+      "description": "vitest: im SVG steht je Element und je Kante des Befunds genau ein Träger des Attributs data-kennung oder data-kennungen und kein weiterer; ein Element mit umgebendem Element liegt im SVG innerhalb der Gruppe seines Rahmens; ein Element mit einem umgebenden Element, das der Befund nicht enthält, und zwei Elemente, die einander umgeben, liegen auf oberster Ebene; zwei Läufe mit demselben Befund ergeben denselben Text."
     },
     {
       "id": "TEST-sicht-bild-vorschlag-getrennt",
       "type": "TEST",
       "name": "Abnahme Vorschlag steht getrennt",
-      "description": "vitest: ein Ausschnitt mit Vorschlag; das SVG trägt die Vorschlags-Auszeichnung nur an dessen Elementen und den Satz, dass der Vorschlag nicht im Modell steht."
+      "description": "vitest: bei offenem Vorschlag und bei einem Vorschlag ohne Angabe tragen das hinzugekommene, das geänderte und das weggefallene Element und die hinzugekommene Kante data-marke vorschlag, die Legende hat genau den Eintrag Vorschlag, und im SVG steht Vorschlag, nicht im Modell; bei übernommenem Vorschlag steht Vorschlag ist übernommen, kein Element trägt data-marke vorschlag, und Marken und Legende sind wie bei zwei Ständen."
+    },
+    {
+      "id": "TEST-sicht-unterschied-ein-stand",
+      "type": "TEST",
+      "name": "Ein Stand ergibt nur Unverändertes",
+      "description": "vitest: ein einzelner Ausschnitt ergibt einen Befund mit einem Stand, in dem jedes Element und jede Kante die Marke unverändert trägt."
+    },
+    {
+      "id": "TEST-sicht-unterschied-fehlend",
+      "type": "TEST",
+      "name": "Fehlend nur bei Fehlen in jedem Stand",
+      "description": "vitest: zwei Kennungen, die beiden Ausschnitten fehlen, stehen im Befund aufsteigend als fehlend; eine, die nur dem ersten fehlt, steht nicht in fehlend und erscheint als hinzugekommenes Element."
     },
     {
       "id": "TEST-sicht-unterschied-zwei-staende",
       "type": "TEST",
       "name": "Abnahme Unterschied zweier Stände",
-      "description": "vitest: zwei Stände mit je einem hinzugekommenen, weggefallenen und geänderten Element und einer einzelnen hinzugekommenen Kante; jede Marke sitzt am richtigen Element, kein unverändertes trägt eine andere Marke."
+      "description": "vitest mit zwei festen Ausschnitten, je Marke ein Fall für Element und Kante: nur im zweiten, nur im ersten, anderer Prüfwert, anderes umgebendes Element, anderes Merkmal zusammengeklappt, andere Kennungen einer Kante, sonst unverändert; das Weggefallene trägt den Namen aus dem ersten, das Geänderte den aus dem zweiten Stand; der Befund nennt die Basis zuerst, die Elemente nach Kennung und die Kanten nach Quelle, Ziel und Art geordnet, Weggefallenes und Hinzugekommenes gemischt."
     },
     {
       "id": "TEST-sicht-vorschlag-als-stand",
       "type": "TEST",
       "name": "Abnahme Vorschlag ist ein zweiter Stand",
-      "description": "vitest gegen einen Wegwerf-Store: ein Änderungssatz mit einem neuen Element als zweiter Stand; das Element kommt als hinzugekommen, und Version und Inhalt des Stores sind danach unverändert."
+      "description": "vitest: ein Änderungssatz mit einem neuen Knoten, einer neuen Kante, einem überschriebenen vorhandenen Knoten und einem gelöschten Knoten mit zwei Kanten ergibt einen zweiten Stand, dessen Graph der Basisgraph mit genau diesen Änderungen ist und die zwei Kanten des gelöschten Knotens nicht mehr enthält, auch wenn das Ergebnis eine Regel verletzt; die Graph-Version des Hosts und die Modelldatei sind danach unverändert."
     },
     {
       "id": "TEST-sicht-vorschlag-uebernommen",
       "type": "TEST",
       "name": "Abnahme angenommener Vorschlag",
-      "description": "vitest gegen einen Wegwerf-Store: derselbe Änderungssatz wird durch das Gate angewendet; die Sicht liefert danach nur Unverändertes und das Merkmal übernommen."
+      "description": "vitest: vor dem Anwenden trägt der Vorschlagsstand das Merkmal offen; nachdem derselbe Änderungssatz durch graph_mutate angewendet ist, trägt er übernommen, auch bei einem Commit als Basisstand und auch wenn der Knoten im Modell einen weiteren, im Satz nicht genannten Wert trägt; ein Änderungssatz, der einen im heutigen Modell schon fehlenden Knoten löscht, ist übernommen; ist nur eine von zwei Operationen erfüllt, bleibt er offen."
     },
     {
       "id": "TEST-sicht-wieder-aufrufbar",
@@ -22173,6 +22545,42 @@
           "ranAt": "2026-12-28T19:46:07.839Z"
         }
       ]
+    },
+    {
+      "id": "TEST-systemtest-aenderung-sehen",
+      "type": "TEST",
+      "name": "Abnahme Systemtest Änderung sehen",
+      "description": "Systemtest mit vitest gegen einen Wegwerf-Host: ein Commit, dann drei Züge durch das Gate (hinzufügen und löschen und ändern), dann die Anfrage; das Bild trägt je betroffener Kennung die passende Marke und sonst keine."
+    },
+    {
+      "id": "TEST-systemtest-bild-nachfragen",
+      "type": "TEST",
+      "name": "Abnahme Systemtest Zum Bild nachfragen",
+      "description": "Systemtest mit vitest gegen einen Wegwerf-Host: jede Kennung des Bilds wird über die Abfrage des Modells gefunden, eine als fehlend genannte Kennung nicht."
+    },
+    {
+      "id": "TEST-systemtest-je-anwendungsfall",
+      "type": "TEST",
+      "name": "Abnahme Systemtest je Anwendungsfall vorhanden",
+      "description": "Prüft mit vitest am Modell, dass jeder Anwendungsfall der Kette Frage im Bild genau eine Anforderung Systemtest mit Abnahme trägt; schlägt fehl, sobald einer keine hat."
+    },
+    {
+      "id": "TEST-systemtest-luecke-sehen",
+      "type": "TEST",
+      "name": "Abnahme Systemtest Lücken sehen",
+      "description": "Systemtest mit vitest gegen einen Wegwerf-Host: Anfrage mit Vorschlag, der Modellstand bleibt gleich und das Bild trennt den Vorschlag; nach Annahme desselben Änderungssatzes über das Gate meldet die Anfrage übernommen und das Bild trägt keine Marke."
+    },
+    {
+      "id": "TEST-systemtest-sicht-aufrufen",
+      "type": "TEST",
+      "name": "Abnahme Systemtest Sicht wieder aufrufen",
+      "description": "Systemtest mit vitest gegen einen Wegwerf-Host: Sicht fest und Sicht folgend ablegen, Host neu starten, Modell ändern, beide unter ihrem Namen aufrufen; die folgende zeigt die Änderung und die feste nicht, die Kopfzeilen nennen den Unterschied."
+    },
+    {
+      "id": "TEST-systemtest-zusammenhang-sehen",
+      "type": "TEST",
+      "name": "Abnahme Systemtest Zusammenhang sehen",
+      "description": "Systemtest mit vitest gegen einen Wegwerf-Host über einem Wegwerf-Repo: Aufruf über die Werkzeugschnittstelle, die Kennungen im Bild sind genau die Menge der freigegebenen Elemente und Kanten aus der Abfrage des Modells."
     },
     {
       "id": "TEST-target-profile",
@@ -24632,6 +25040,42 @@
           "ranAt": "2026-12-28T19:46:07.839Z"
         }
       ]
+    },
+    {
+      "id": "TEST-vertrag-sicht-anfrage",
+      "type": "TEST",
+      "name": "Vertragstest Sicht-Anfrage",
+      "description": "Vertragstest SCHEMA-sicht-anfrage gegen das Paket @sigloch/graph-api-core: je Art der Anfrage wird das erzeugte Beispiel angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+    },
+    {
+      "id": "TEST-vertrag-sicht-aufgeloest",
+      "type": "TEST",
+      "name": "Vertragstest Aufgelöste Sicht",
+      "description": "Vertragstest SCHEMA-sicht-aufgeloest gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+    },
+    {
+      "id": "TEST-vertrag-sicht-ausschnitt",
+      "type": "TEST",
+      "name": "Vertragstest Sicht-Ausschnitt",
+      "description": "Vertragstest SCHEMA-sicht-ausschnitt gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+    },
+    {
+      "id": "TEST-vertrag-sicht-befund",
+      "type": "TEST",
+      "name": "Vertragstest Sicht-Befund",
+      "description": "Vertragstest SCHEMA-sicht-befund gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+    },
+    {
+      "id": "TEST-vertrag-sicht-bild",
+      "type": "TEST",
+      "name": "Vertragstest Sicht-Bild",
+      "description": "Vertragstest SCHEMA-sicht-bild gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+    },
+    {
+      "id": "TEST-vertrag-sicht-rueckmeldung",
+      "type": "TEST",
+      "name": "Vertragstest Sicht-Rückmeldung",
+      "description": "Vertragstest SCHEMA-sicht-rueckmeldung gegen das Paket @sigloch/graph-api-core: je Art der Rückmeldung wird das erzeugte Beispiel angenommen, je Pflichtfeld die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
     },
     {
       "id": "TEST-vertrag-sitzungsende",
@@ -29367,6 +29811,81 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1208",
+      "target": "FUNC-sicht-ablage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-ablage-fehler",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-ablage-name",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-ablage-staende",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-aufloesung-staende",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-vorschlag-als-stand",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1208",
+      "target": "REQ-sicht-vorschlag-uebernommen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "FUNC-sicht-ausschnitt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "REQ-sicht-ausschnitt-elemente",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "REQ-sicht-ausschnitt-fluss",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1209",
+      "target": "REQ-sicht-ausschnitt-pruefwert",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-121",
       "target": "MOD-surface",
       "type": "relation"
@@ -29398,6 +29917,221 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1210",
+      "target": "FUNC-sicht-unterschied",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1210",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1210",
+      "target": "REQ-sicht-unterschied-ein-stand",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1210",
+      "target": "REQ-sicht-unterschied-fehlend",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1210",
+      "target": "REQ-sicht-unterschied-zwei-staende",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "FUNC-sicht-zeichnen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-fehlend",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-form",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-handylesbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-kennung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-marken",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-nennt-stand",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1211",
+      "target": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "UC-aenderung-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "UC-bild-nachfragen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "UC-luecke-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "UC-sicht-aufrufen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1212",
+      "target": "UC-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1213",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1213",
+      "target": "REQ-systemtest-je-anwendungsfall",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1213",
+      "target": "REQ-systemtest-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1213",
+      "target": "REQ-zusammenhang-im-bild",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1213",
+      "target": "UC-zusammenhang-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1214",
+      "target": "MS-sicht-2-aenderung-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1214",
+      "target": "REQ-aenderung-im-bild",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1214",
+      "target": "REQ-systemtest-aenderung-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1214",
+      "target": "UC-aenderung-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1215",
+      "target": "MS-sicht-3-luecke-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1215",
+      "target": "REQ-luecke-im-bild",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1215",
+      "target": "REQ-systemtest-luecke-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1215",
+      "target": "UC-luecke-sehen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1216",
+      "target": "MS-sicht-4-bild-nachfragen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1216",
+      "target": "REQ-nachfrage-aus-modell",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1216",
+      "target": "REQ-systemtest-bild-nachfragen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1216",
+      "target": "UC-bild-nachfragen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1217",
+      "target": "MS-sicht-5-sicht-aufrufen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1217",
+      "target": "REQ-sicht-wieder-aufrufbar",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1217",
+      "target": "REQ-systemtest-sicht-aufrufen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1217",
+      "target": "UC-sicht-aufrufen",
+      "type": "relation"
     },
     {
       "source": "CR-GC-122",
@@ -38089,6 +38823,11 @@
       "type": "compose"
     },
     {
+      "source": "FCHAIN-frage-im-bild",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "satisfy"
+    },
+    {
       "source": "FCHAIN-generation-states",
       "target": "FUNC-agent-loop",
       "type": "compose"
@@ -43584,7 +44323,7 @@
     },
     {
       "source": "FLOW-sicht-anfrage",
-      "target": "SCHEMA-sicht-definition",
+      "target": "SCHEMA-sicht-anfrage",
       "type": "relation"
     },
     {
@@ -43604,7 +44343,7 @@
     },
     {
       "source": "FLOW-sicht-befund",
-      "target": "SCHEMA-sicht-ausschnitt",
+      "target": "SCHEMA-sicht-befund",
       "type": "relation"
     },
     {
@@ -43624,7 +44363,17 @@
     },
     {
       "source": "FLOW-sicht-definition",
-      "target": "SCHEMA-sicht-definition",
+      "target": "SCHEMA-sicht-aufgeloest",
+      "type": "relation"
+    },
+    {
+      "source": "FLOW-sicht-rueckmeldung",
+      "target": "FUNC-agent-loop",
+      "type": "io"
+    },
+    {
+      "source": "FLOW-sicht-rueckmeldung",
+      "target": "SCHEMA-sicht-rueckmeldung",
       "type": "relation"
     },
     {
@@ -49066,12 +49815,37 @@
     },
     {
       "source": "FUNC-sicht-ablage",
+      "target": "FLOW-sicht-rueckmeldung",
+      "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-ablage-fehler",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
       "target": "REQ-sicht-ablage-name",
       "type": "satisfy"
     },
     {
       "source": "FUNC-sicht-ablage",
       "target": "REQ-sicht-ablage-staende",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-aufloesung-staende",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-vorschlag-als-stand",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ablage",
+      "target": "REQ-sicht-vorschlag-uebernommen",
       "type": "satisfy"
     },
     {
@@ -49091,7 +49865,22 @@
     },
     {
       "source": "FUNC-sicht-ausschnitt",
+      "target": "REQ-sicht-ausschnitt-elemente",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "REQ-sicht-ausschnitt-fluss",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
       "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-ausschnitt",
+      "target": "REQ-sicht-ausschnitt-pruefwert",
       "type": "satisfy"
     },
     {
@@ -49106,17 +49895,17 @@
     },
     {
       "source": "FUNC-sicht-unterschied",
+      "target": "REQ-sicht-unterschied-ein-stand",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
+      "target": "REQ-sicht-unterschied-fehlend",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-unterschied",
       "target": "REQ-sicht-unterschied-zwei-staende",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-sicht-unterschied",
-      "target": "REQ-sicht-vorschlag-als-stand",
-      "type": "satisfy"
-    },
-    {
-      "source": "FUNC-sicht-unterschied",
-      "target": "REQ-sicht-vorschlag-uebernommen",
       "type": "satisfy"
     },
     {
@@ -49128,6 +49917,16 @@
       "source": "FUNC-sicht-zeichnen",
       "target": "FLOW-sicht-bild",
       "type": "io"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-fehlend",
+      "type": "satisfy"
+    },
+    {
+      "source": "FUNC-sicht-zeichnen",
+      "target": "REQ-sicht-bild-form",
+      "type": "satisfy"
     },
     {
       "source": "FUNC-sicht-zeichnen",
@@ -50041,6 +50840,35 @@
       "weight": 1
     },
     {
+      "source": "MS-sicht-2-aenderung-sehen",
+      "target": "MS-sicht-1-zusammenhang-sehen",
+      "type": "relation",
+      "label": "depends-on"
+    },
+    {
+      "source": "MS-sicht-3-luecke-sehen",
+      "target": "MS-sicht-2-aenderung-sehen",
+      "type": "relation",
+      "label": "depends-on"
+    },
+    {
+      "source": "MS-sicht-4-bild-nachfragen",
+      "target": "MS-sicht-3-luecke-sehen",
+      "type": "relation",
+      "label": "depends-on"
+    },
+    {
+      "source": "MS-sicht-5-sicht-aufrufen",
+      "target": "MS-sicht-4-bild-nachfragen",
+      "type": "relation",
+      "label": "depends-on"
+    },
+    {
+      "source": "REQ-aenderung-im-bild",
+      "target": "REQ-sicht-ausschnitt-pruefwert",
+      "type": "compose"
+    },
+    {
       "source": "REQ-aenderung-im-bild",
       "target": "REQ-sicht-bild-marken",
       "type": "compose"
@@ -50898,12 +51726,27 @@
     },
     {
       "source": "REQ-nachfrage-aus-modell",
+      "target": "REQ-sicht-ablage-fehler",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-nachfrage-aus-modell",
       "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
       "type": "compose"
     },
     {
       "source": "REQ-nachfrage-aus-modell",
+      "target": "REQ-sicht-bild-fehlend",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-nachfrage-aus-modell",
       "target": "REQ-sicht-bild-kennung",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-nachfrage-aus-modell",
+      "target": "REQ-sicht-unterschied-fehlend",
       "type": "compose"
     },
     {
@@ -51320,6 +52163,11 @@
     },
     {
       "source": "REQ-sicht-wieder-aufrufbar",
+      "target": "REQ-sicht-aufloesung-staende",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-sicht-wieder-aufrufbar",
       "target": "REQ-sicht-bild-nennt-stand",
       "type": "compose"
     },
@@ -51511,6 +52359,31 @@
     {
       "source": "REQ-suggest-vorschlag-gate-fest",
       "target": "REQ-vorschlag-vom-gate-angenommen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-aenderung-sehen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-bild-nachfragen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-luecke-sehen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-sicht-aufrufen",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-zusammenhang-sehen",
       "type": "compose"
     },
     {
@@ -51755,12 +52628,32 @@
     },
     {
       "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-ausschnitt-elemente",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-ausschnitt-fluss",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-bild-form",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
       "target": "REQ-sicht-bild-handylesbar",
       "type": "compose"
     },
     {
       "source": "REQ-zusammenhang-im-bild",
       "target": "REQ-sicht-bild-nur-ausschnitt",
+      "type": "compose"
+    },
+    {
+      "source": "REQ-zusammenhang-im-bild",
+      "target": "REQ-sicht-unterschied-ein-stand",
       "type": "compose"
     },
     {
@@ -51978,6 +52871,11 @@
     },
     {
       "source": "SYS-graphcode",
+      "target": "REQ-systemtest-je-anwendungsfall",
+      "type": "compose"
+    },
+    {
+      "source": "SYS-graphcode",
       "target": "REQ-target-state",
       "type": "compose"
     },
@@ -52108,6 +53006,31 @@
     {
       "source": "SYS-graphcode",
       "target": "REQ-structure-driven",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-systemtest-aenderung-sehen",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-systemtest-bild-nachfragen",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-systemtest-luecke-sehen",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-systemtest-sicht-aufrufen",
+      "type": "satisfy"
+    },
+    {
+      "source": "SYS-graphcode",
+      "target": "REQ-systemtest-zusammenhang-sehen",
       "type": "satisfy"
     },
     {
@@ -53444,6 +54367,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-kette-frage-im-bild-durchlauf",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "verify"
+    },
+    {
       "source": "TEST-kongruenz",
       "target": "REQ-code-urteil-mit-reichweite",
       "type": "verify"
@@ -54328,6 +55256,11 @@
       "type": "verify"
     },
     {
+      "source": "TEST-sicht-ablage-fehler",
+      "target": "REQ-sicht-ablage-fehler",
+      "type": "verify"
+    },
+    {
       "source": "TEST-sicht-ablage-name",
       "target": "REQ-sicht-ablage-name",
       "type": "verify"
@@ -54338,13 +55271,43 @@
       "type": "verify"
     },
     {
+      "source": "TEST-sicht-aufloesung-staende",
+      "target": "REQ-sicht-aufloesung-staende",
+      "type": "verify"
+    },
+    {
       "source": "TEST-sicht-ausschnitt-aus-definition",
       "target": "REQ-sicht-ausschnitt-aus-definition",
       "type": "verify"
     },
     {
+      "source": "TEST-sicht-ausschnitt-elemente",
+      "target": "REQ-sicht-ausschnitt-elemente",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-fluss",
+      "target": "REQ-sicht-ausschnitt-fluss",
+      "type": "verify"
+    },
+    {
       "source": "TEST-sicht-ausschnitt-nennt-fehlendes",
       "target": "REQ-sicht-ausschnitt-nennt-fehlendes",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-pruefwert",
+      "target": "REQ-sicht-ausschnitt-pruefwert",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-fehlend",
+      "target": "REQ-sicht-bild-fehlend",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-bild-form",
+      "target": "REQ-sicht-bild-form",
       "type": "verify"
     },
     {
@@ -54375,6 +55338,16 @@
     {
       "source": "TEST-sicht-bild-vorschlag-getrennt",
       "target": "REQ-sicht-bild-vorschlag-getrennt",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-unterschied-ein-stand",
+      "target": "REQ-sicht-unterschied-ein-stand",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-unterschied-fehlend",
+      "target": "REQ-sicht-unterschied-fehlend",
       "type": "verify"
     },
     {
@@ -54870,6 +55843,36 @@
     {
       "source": "TEST-suggest-gleiche-vorschlaege",
       "target": "REQ-suggest-reproduzierbar",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-aenderung-sehen",
+      "target": "REQ-systemtest-aenderung-sehen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-bild-nachfragen",
+      "target": "REQ-systemtest-bild-nachfragen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-je-anwendungsfall",
+      "target": "REQ-systemtest-je-anwendungsfall",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-luecke-sehen",
+      "target": "REQ-systemtest-luecke-sehen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-sicht-aufrufen",
+      "target": "REQ-systemtest-sicht-aufrufen",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-systemtest-zusammenhang-sehen",
+      "target": "REQ-systemtest-zusammenhang-sehen",
       "type": "verify"
     },
     {
@@ -55859,6 +56862,36 @@
       "type": "verify"
     },
     {
+      "source": "TEST-vertrag-sicht-anfrage",
+      "target": "SCHEMA-sicht-anfrage",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-sicht-aufgeloest",
+      "target": "SCHEMA-sicht-aufgeloest",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-sicht-ausschnitt",
+      "target": "SCHEMA-sicht-ausschnitt",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-sicht-befund",
+      "target": "SCHEMA-sicht-befund",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-sicht-bild",
+      "target": "SCHEMA-sicht-bild",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-vertrag-sicht-rueckmeldung",
+      "target": "SCHEMA-sicht-rueckmeldung",
+      "type": "verify"
+    },
+    {
       "source": "TEST-vertrag-sitzungsende",
       "target": "SCHEMA-sitzungsende",
       "type": "verify"
@@ -56249,13 +57282,33 @@
       "type": "compose"
     },
     {
+      "source": "UC-aenderung-sehen",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "compose"
+    },
+    {
+      "source": "UC-aenderung-sehen",
+      "target": "REQ-systemtest-aenderung-sehen",
+      "type": "compose"
+    },
+    {
       "source": "UC-bild-nachfragen",
       "target": "FCHAIN-frage-im-bild",
       "type": "compose"
     },
     {
       "source": "UC-bild-nachfragen",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "compose"
+    },
+    {
+      "source": "UC-bild-nachfragen",
       "target": "REQ-nachfrage-aus-modell",
+      "type": "compose"
+    },
+    {
+      "source": "UC-bild-nachfragen",
+      "target": "REQ-systemtest-bild-nachfragen",
       "type": "compose"
     },
     {
@@ -56681,7 +57734,17 @@
     },
     {
       "source": "UC-luecke-sehen",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "compose"
+    },
+    {
+      "source": "UC-luecke-sehen",
       "target": "REQ-luecke-im-bild",
+      "type": "compose"
+    },
+    {
+      "source": "UC-luecke-sehen",
+      "target": "REQ-systemtest-luecke-sehen",
       "type": "compose"
     },
     {
@@ -56805,7 +57868,17 @@
     },
     {
       "source": "UC-sicht-aufrufen",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "compose"
+    },
+    {
+      "source": "UC-sicht-aufrufen",
       "target": "REQ-sicht-wieder-aufrufbar",
+      "type": "compose"
+    },
+    {
+      "source": "UC-sicht-aufrufen",
+      "target": "REQ-systemtest-sicht-aufrufen",
       "type": "compose"
     },
     {
@@ -56815,9 +57888,19 @@
     },
     {
       "source": "UC-zusammenhang-sehen",
+      "target": "REQ-kette-frage-im-bild-durchlauf",
+      "type": "compose"
+    },
+    {
+      "source": "UC-zusammenhang-sehen",
+      "target": "REQ-systemtest-zusammenhang-sehen",
+      "type": "compose"
+    },
+    {
+      "source": "UC-zusammenhang-sehen",
       "target": "REQ-zusammenhang-im-bild",
       "type": "compose"
     }
   ],
-  "graphVersion": 2253
+  "graphVersion": 2274
 }
