@@ -19709,6 +19709,27 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/sicht-aenderung-im-bild.test.ts": {
+      "hash": "4f1c36e757ab8335",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-repo.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/sicht-aufloesung-staende.test.ts": {
       "hash": "4cbbc79ec4d42f63",
       "liest": [
@@ -19926,6 +19947,29 @@
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
         "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-systemtest-aenderung.test.ts": {
+      "hash": "240439e8f44281ab",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-repo.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

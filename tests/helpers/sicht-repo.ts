@@ -64,13 +64,13 @@ export function aufraeumen(): void {
   for (const r of wegwerf.splice(0)) rmSync(r, { recursive: true, force: true });
 }
 
-/** Schreibt die Modelldatei (Form des Exports) und committet sie; gibt die volle Kennung zurueck. */
+/** Schreibt die Modelldatei (Form des Exports) und committet sie, auch unveraendert; gibt die volle Kennung zurueck. */
 export function committeModell(repo: string, modell: Modell | string, nachricht = 'stand'): string {
   const ziel = join(repo, MODELLDATEI);
   mkdirSync(dirname(ziel), { recursive: true });
   writeFileSync(ziel, typeof modell === 'string' ? modell : `${JSON.stringify(modell, null, 2)}\n`);
   git(repo, 'add', '-A');
-  git(repo, 'commit', '-q', '-m', nachricht);
+  git(repo, 'commit', '-q', '--allow-empty', '-m', nachricht);
   return git(repo, 'rev-parse', 'HEAD').trim();
 }
 

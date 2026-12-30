@@ -104,3 +104,16 @@ export const gruppe = (k: Knoten, kennung: string): Knoten => {
 };
 /** Die Texte einer Gruppe, die ihr selbst gehören (nicht denen in Untergruppen), in Dokumentreihenfolge. */
 export const eigeneTexte = (g: Knoten): Knoten[] => g.kinder.filter((n) => n.name === 'text');
+
+/** Was das Bild auszeichnet: je Kennung eines Elements und einer Kante ihre Marke; Unverändertes fehlt. */
+export function markenImBild(bild: Knoten): { elemente: Record<string, string>; kanten: Record<string, string> } {
+  const elemente: Record<string, string> = {};
+  const kanten: Record<string, string> = {};
+  for (const k of alle(bild)) {
+    const marke = k.attrs['data-marke'];
+    if (marke === undefined) continue;
+    if (k.attrs['data-kennung'] !== undefined) elemente[k.attrs['data-kennung']] = marke;
+    else for (const kennung of JSON.parse(k.attrs['data-kennungen']) as string[]) kanten[kennung] = marke;
+  }
+  return { elemente, kanten };
+}

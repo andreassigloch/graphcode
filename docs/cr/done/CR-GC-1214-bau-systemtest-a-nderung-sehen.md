@@ -38,10 +38,19 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Zählt eine reine Attributänderung an einer Kante als Änderung im Bild? | Nein. Ausgezeichnet werden hinzugekommene und weggefallene Kanten. | Der Graph-Kern vergleicht keine Kantenattribute (CR-SM-545); REQ-aenderung-im-bild sagt es jetzt ausdrücklich. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Die drei Züge des Systemtests gehen durch `graph_mutate` des Wegwerf-Hosts, so wie TEST-systemtest-aenderung-sehen sie nennt; der neue Fluss bringt sein SCHEMA mit, weil das Gate ihn sonst ablehnt (R-18).
+- Die Frage gibt die Funktionen des Commit-Stands und von heute frei: den alten Stand liest der Test aus der Versionsverwaltung, sonst fehlte das Gelöschte im Bild.
+- TEST-aenderung-im-bild vergleicht zwei Commits (nicht Commit und heute) und rechnet den Sollwert aus den beiden Modellen selbst, nicht aus der Rechnung des Graph-Kerns.
+- Die Zählzeile unter einem eingerollten Kasten ist mit abgenommen: sie ist dort die einzige Auskunft über die Änderung darunter.
+- `committeModell` committet auch einen unveränderten Stand, damit zwei gleiche Stände zwei Commits sind.
+- Kein Produktcode geändert; Rot wurde an verstellten Dateien in `dist/` gezeigt.
+- Koordinator: REQ-aenderung-im-bild eingeengt auf hinzugekommene und weggefallene Kanten; eine Kante, an der sich nur ein Attribut ändert, wird nicht ausgezeichnet. Grund: Der Graph-Kern 6.4.0 vergleicht keine Kantenattribute (CR-SM-545), und der Text verspricht nur, was die Abnahme prüft.
 
 ---
 
