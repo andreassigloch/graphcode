@@ -149,18 +149,12 @@ export async function importOntologyGraph(
   input: unknown,
   opts?: { rejectUnverifiedReqs?: boolean },
 ): Promise<ImportResult> {
-  // CR-GC-644: der Vertrag der SSOT-Datei wird hier geprueft — jeder Bulk-Pfad laeuft hier durch.
-  const ontology = OntologyJsonSchema.parse(input);
-  // Single import mapping, shared with scripts/export-graph.mjs (CR-GC-219): flattens the
-  // redundant nested `attributes` artifact so the SSOT never carries it.
   // CR-GC-302: the SYS anchor is ensured HERE, on the one choke point every bulk path
   // funnels through (seedFromJsonFile → importOntologyGraph, applyReseed →
   // seedFromJsonFile), so there is no second place to forget it.
-  const nodes: GraphNode[] = ensureSystemNode(
-    ontology.elements.map((e) => elementToNode(e as Record<string, unknown>)),
-    target.systemId,
-  );
-  const traces: GraphEdge[] = ontology.traces.map(traceToEdge);
+  const abgebildet = ontologyJsonToGraph(input);
+  const nodes: GraphNode[] = ensureSystemNode(abgebildet.nodes, target.systemId);
+  const traces: GraphEdge[] = abgebildet.edges;
 
   // CR-GC-530: a grammar change can remove a pattern the committed graph still uses
   // (CR-SM-266 D1: ACTOR -io-> UC). The store's rel tables are built from the same
@@ -198,6 +192,22 @@ export async function importOntologyGraph(
 
   await target.replace({ nodes, edges });
   return { nodes: nodes.length, edges: edges.length, unverifiedReqs, rejectedTraces };
+}
+
+/**
+ * Der eine Weg von der Inhaltsform der SSOT-Datei zum Graphen (CR-GC-1208): prueft den Vertrag
+ * (`OntologyJsonSchema`, CR-GC-644) und bildet ab wie der Import in den Store. Rein; ohne SYS-Anker
+ * und ohne Pruefung gegen Muster. Wer eine Modelldatei ausserhalb des Stores als Graph braucht
+ * (die Sicht-Ablage liest die Datei eines Commits), ruft diese Funktion.
+ * Single import mapping, shared with scripts/export-graph.mjs (CR-GC-219): flattens the
+ * redundant nested `attributes` artifact so the SSOT never carries it.
+ */
+export function ontologyJsonToGraph(input: unknown): Graph {
+  const ontology = OntologyJsonSchema.parse(input);
+  return {
+    nodes: ontology.elements.map((e) => elementToNode(e as Record<string, unknown>)),
+    edges: ontology.traces.map(traceToEdge),
+  };
 }
 
 /** The one trace → edge mapping of the import path (seed and heldBackTraces read the same file). */
