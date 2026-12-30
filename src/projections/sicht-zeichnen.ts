@@ -234,9 +234,9 @@ export function sichtZeichnen(befund: unknown): SichtBild {
   const zaehlText = (e: Element): string | undefined => {
     if (!zweiStaende || e.darunter === undefined) return undefined;
     const teile: string[] = [];
-    if (e.darunter.hinzugekommen > 0) teile.push(`${e.darunter.hinzugekommen} neu`);
-    if (e.darunter.weggefallen > 0) teile.push(`${e.darunter.weggefallen} entfällt`);
-    if (e.darunter.geaendert > 0) teile.push(`${e.darunter.geaendert} geändert`);
+    if (e.darunter.hinzugekommen.length > 0) teile.push(`${e.darunter.hinzugekommen.length} neu`);
+    if (e.darunter.weggefallen.length > 0) teile.push(`${e.darunter.weggefallen.length} entfällt`);
+    if (e.darunter.geaendert.length > 0) teile.push(`${e.darunter.geaendert.length} geändert`);
     return teile.length > 0 ? teile.join(', ') : undefined;
   };
 

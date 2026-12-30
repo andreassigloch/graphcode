@@ -42,6 +42,11 @@ Abnahmen, Vertragstest und Chat-Zeichner folgen den geänderten Anforderungen.
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- Koordinator, nach der Veröffentlichung von graph-api-core 6.4.0: Untergrenze in `package.json` auf `^6.4.0` gehoben, Paket aus der Registry statt aus dem Nachbarordner. Volle Suite gegen das veröffentlichte Paket: 14725 von 14727 grün; die zwei roten behoben (neue Testdateien nachgemessen; `tests/sicht-werkzeug-schritte.test.ts` liest die ausgelieferten Dateien des Kerns statt dessen Quelltext, den das Paket nicht ausliefert).
+- Rot der Abnahmen der Unterschiedsrechnung gegen den Kern 6.3.0 gesehen (Vitest-Alias auf das installierte Paket des Hauptordners), weil der Nachbarordner den neuen Kern schon trägt.
+- Die festen Befunde der Zeichner-Abnahmen tragen Listen gleicher Länge wie die früheren Anzahlen; der erwartete Wortlaut ist unverändert.
+- Zusätzliche `relation`-Kanten des CR auf FUNC-sicht-zeichnen und SCHEMA-sicht-befund: beide Träger ändern sich mit diesem CR.
+
 ---
 
 ## Umfang laut `graph_impact`

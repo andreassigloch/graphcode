@@ -14,8 +14,8 @@ const elemente = [
   el('g', 'FUNC', 'G', { marke: 'geaendert' }),
   el('w', 'FUNC', 'W', { marke: 'weggefallen' }),
   el('u', 'FUNC', 'U'),
-  el('z', 'FUNC', 'Z', { zusammengeklappt: true, darunter: { hinzugekommen: 1, weggefallen: 0, geaendert: 2 } }),
-  el('z0', 'FUNC', 'Z0', { zusammengeklappt: true, darunter: { hinzugekommen: 0, weggefallen: 0, geaendert: 0 } }),
+  el('z', 'FUNC', 'Z', { zusammengeklappt: true, darunter: { hinzugekommen: ['h1'], weggefallen: [], geaendert: ['g1', 'g2'] } }),
+  el('z0', 'FUNC', 'Z0', { zusammengeklappt: true, darunter: { hinzugekommen: [], weggefallen: [], geaendert: [] } }),
 ];
 const kanten = [kt('u', 'n', 'x', ['k'], 'hinzugekommen')];
 const wort = (g: ReturnType<typeof gruppe>) => eigeneTexte(g).filter((t) => klassen(t).includes('sicht-marke')).map((t) => t.text);

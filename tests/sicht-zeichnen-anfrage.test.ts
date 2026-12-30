@@ -18,7 +18,7 @@ describe('FLOW-sicht-zeichnen-anfrage', () => {
       'zwei Stände mit Marken, Kante und Zählung',
       befund({
         staende: [heute, commit],
-        elemente: [el('A', 'FUNC', 'A', { zusammengeklappt: true, marke: 'geaendert', darunter: { hinzugekommen: 1, weggefallen: 1, geaendert: 0 } }), el('B', 'REQ', 'B', { marke: 'hinzugekommen' })],
+        elemente: [el('A', 'FUNC', 'A', { zusammengeklappt: true, marke: 'geaendert', darunter: { hinzugekommen: ['h1'], weggefallen: ['w1'], geaendert: [] } }), el('B', 'REQ', 'B', { marke: 'hinzugekommen' })],
         kanten: [kt('A', 'B', 'satisfy', ['A -satisfy-> B'], 'hinzugekommen')],
         fehlend: ['X'],
       }),

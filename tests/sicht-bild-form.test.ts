@@ -95,7 +95,7 @@ describe('Name, Plus und liegt in', () => {
             zusammengeklappt: true,
             marke: 'geaendert',
             eltern: ['v'],
-            darunter: { hinzugekommen: 1, weggefallen: 0, geaendert: 0 },
+            darunter: { hinzugekommen: ['h1'], weggefallen: [], geaendert: [] },
           }),
           el('kind', 'REQ', 'Kind', { in: 'e' }),
         ],

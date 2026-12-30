@@ -40,7 +40,7 @@ describe('data-kennung und data-kennungen', () => {
     const b = befund({
       staende: [heute, commit],
       elemente: [
-        el('A', 'FUNC', 'A', { zusammengeklappt: true, darunter: { hinzugekommen: 1, weggefallen: 0, geaendert: 0 } }),
+        el('A', 'FUNC', 'A', { zusammengeklappt: true, darunter: { hinzugekommen: ['h1'], weggefallen: [], geaendert: [] } }),
         el('B', 'REQ', 'B', { eltern: ['A'] }),
         el('C', 'REQ', 'C', { in: 'A', marke: 'hinzugekommen' }),
       ],

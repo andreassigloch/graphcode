@@ -50,15 +50,15 @@ describe('Zählzeile', () => {
     return mitKlasse(w, 'sicht-zaehlung');
   };
   it('2 hinzugekommen und 1 geändert: Wortlaut 2 neu, 1 geändert, ohne data-marke', () => {
-    const z = zaehl({ hinzugekommen: 2, weggefallen: 0, geaendert: 1 });
+    const z = zaehl({ hinzugekommen: ['h1', 'h2'], weggefallen: [], geaendert: ['g1'] });
     expect(z.map((t) => t.text)).toEqual(['2 neu, 1 geändert']);
     expect('data-marke' in z[0].attrs).toBe(false);
   });
   it('alle drei Zähler: Folge neu, entfällt, geändert', () => {
-    expect(zaehl({ hinzugekommen: 3, weggefallen: 2, geaendert: 1 }).map((t) => t.text)).toEqual(['3 neu, 2 entfällt, 1 geändert']);
+    expect(zaehl({ hinzugekommen: ['h1', 'h2', 'h3'], weggefallen: ['w1', 'w2'], geaendert: ['g1'] }).map((t) => t.text)).toEqual(['3 neu, 2 entfällt, 1 geändert']);
   });
   it('dreimal 0 oder ohne Zählung: keine Zählzeile', () => {
-    expect(zaehl({ hinzugekommen: 0, weggefallen: 0, geaendert: 0 })).toHaveLength(0);
+    expect(zaehl({ hinzugekommen: [], weggefallen: [], geaendert: [] })).toHaveLength(0);
     expect(zaehl(undefined)).toHaveLength(0);
   });
 });
@@ -68,7 +68,7 @@ describe('bei einem Stand', () => {
     const w = lies(
       sichtZeichnen(
         befund({
-          elemente: [el('a', 'FUNC', 'A', { marke: 'geaendert', zusammengeklappt: true, darunter: { hinzugekommen: 2, weggefallen: 0, geaendert: 0 } }), el('b', 'FUNC', 'B', { marke: 'hinzugekommen' })],
+          elemente: [el('a', 'FUNC', 'A', { marke: 'geaendert', zusammengeklappt: true, darunter: { hinzugekommen: ['h1', 'h2'], weggefallen: [], geaendert: [] } }), el('b', 'FUNC', 'B', { marke: 'hinzugekommen' })],
           kanten: [kt('a', 'b', 'x', ['k'], 'hinzugekommen')],
         }),
       ).svg,

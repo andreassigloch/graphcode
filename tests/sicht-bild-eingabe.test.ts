@@ -54,7 +54,7 @@ describe('Zeichner nimmt, was der Vertrag zulässt', () => {
     const b2 = befund({
       staende: zwei,
       elemente: [
-        el('A', 'FUNC', 'A', { zusammengeklappt: true, darunter: { hinzugekommen: 0, weggefallen: 1, geaendert: 0 } }),
+        el('A', 'FUNC', 'A', { zusammengeklappt: true, darunter: { hinzugekommen: [], weggefallen: ['w1'], geaendert: [] } }),
         el('W', 'REQ', 'W', { in: 'A', marke: 'weggefallen' }),
       ],
     });

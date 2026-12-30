@@ -98,8 +98,8 @@ describe('graph_sicht: die Schritte des Werkzeugs', () => {
       expect(liste.filter((i) => nachbarn.some((n) => i.includes(n)))).toEqual([]);
     }
     // Ausschnitt und Unterschied (im Graph-Kern): der Unterschied nimmt nur Hilfen der Ordnung, ruft die Rechnung des Ausschnitts nicht.
-    const unterschied = quelle('../node_modules/@sigloch/graph-api-core/src/sicht-unterschied.ts');
-    const ausschnitt = quelle('../node_modules/@sigloch/graph-api-core/src/sicht-ausschnitt.ts');
+    const unterschied = quelle('../node_modules/@sigloch/graph-api-core/dist/sicht-unterschied.js');
+    const ausschnitt = quelle('../node_modules/@sigloch/graph-api-core/dist/sicht-ausschnitt.js');
     expect(unterschied).not.toMatch(/\bsichtAusschnitt\s*\(/);
     expect(ausschnitt).not.toMatch(/\bsichtUnterschied\s*\(|\bsichtZeichnen\s*\(|\bsichtAblage\s*\(/);
     // Das Werkzeug ist die eine Stelle, die die Schritte kennt.

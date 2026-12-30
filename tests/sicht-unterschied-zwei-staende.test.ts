@@ -1,5 +1,5 @@
 /**
- * TEST-sicht-unterschied-zwei-staende (CR-GC-1210) — Abnahme Unterschied zweier Stände.
+ * TEST-sicht-unterschied-zwei-staende (CR-GC-1210, CR-GC-1228) — Abnahme Unterschied zweier Stände.
  *
  * Läuft gegen das gebaute Paket @sigloch/graph-api-core (sichtUnterschied) auf festen Ausschnitten.
  *
@@ -34,6 +34,25 @@ describe('Unterschiedsrechnung: zwei Stände', () => {
     expect(b.kanten.find((k) => k.nach === 'D')!.kennungen).toEqual(['k2']);
   });
 
+  it('nennt ein Element, das einer liefert und der andere nur darunter führt, in beiden Richtungen geändert, mit den Werten des liefernden Stands', () => {
+    const unten = stand([zu('Z', [['a', '1']])]);
+    const selbst = stand([zu('Z', []), el('a', { name: 'geliefert', inhalt: '1' })]);
+    for (const paar of [[unten, selbst], [selbst, unten]] as const) {
+      expect(sichtUnterschied([...paar]).elemente.find((e) => e.uid === 'a')).toMatchObject({ marke: 'geaendert', name: 'geliefert' });
+    }
+  });
+
+  it('trägt an einem in beiden Ständen gelieferten, umgehängten Element geändert und den Ort des zweiten Stands', () => {
+    const b = sichtUnterschied([stand([el('P'), el('Q'), el('a', { in: 'P' })]), stand([el('P'), el('Q'), el('a', { in: 'Q' })])]);
+    expect(b.elemente.find((e) => e.uid === 'a')).toMatchObject({ marke: 'geaendert', in: 'Q' });
+  });
+
+  it('nennt eine Kante, der im zweiten Stand nur ein Attribut fehlt, unverändert', () => {
+    const mitGewicht = { ...ka('A', 'B'), weight: 3 };
+    const b = sichtUnterschied([stand([], [mitGewicht]), stand([], [ka('A', 'B')])]);
+    expect(b.kanten.map((k) => k.marke)).toEqual(['unveraendert']);
+  });
+
   it('behandelt dieselben Eltern und Kennungen in anderer Reihenfolge als unverändert und nennt sie aufsteigend', () => {
     const alt = stand([el('A', { eltern: ['Q', 'P'] })], [ka('A', 'B', 'io', ['k2', 'k1'])]);
     const neu = stand([el('A', { eltern: ['P', 'Q'] })], [ka('A', 'B', 'io', ['k1', 'k2'])]);
@@ -44,7 +63,7 @@ describe('Unterschiedsrechnung: zwei Stände', () => {
 
   it('nennt ein zusammengeklapptes Element mit gleichem Prüfwert und einem geänderten Element unter ihm geändert', () => {
     const b = sichtUnterschied([stand([zu('Z', [['a', '1']])]), stand([zu('Z', [['a', '2']])])]);
-    expect(b.elemente[0]).toMatchObject({ marke: 'geaendert', darunter: { hinzugekommen: 0, weggefallen: 0, geaendert: 1 } });
+    expect(b.elemente[0]).toMatchObject({ marke: 'geaendert', darunter: { hinzugekommen: [], weggefallen: [], geaendert: ['a'] } });
   });
 
   it('trägt am Weggefallenen den Namen des ersten, am Geänderten den des zweiten Stands, an der Kante die Kennungen des zweiten, und keinen Prüfwert', () => {

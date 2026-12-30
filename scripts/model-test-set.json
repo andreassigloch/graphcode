@@ -2479,7 +2479,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -2569,6 +2569,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -2754,6 +2755,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
         "tests/kontextgrenze.config.test.ts",
@@ -2877,6 +2879,7 @@
         "tests/sicht-unterschied-zwei-staende.test.ts",
         "tests/sicht-vorschlag-als-stand.test.ts",
         "tests/sicht-vorschlag-uebernommen.test.ts",
+        "tests/sicht-werkzeug-schritte.test.ts",
         "tests/sicht-zeichnen-anfrage.test.ts",
         "tests/sicht-zeichnen-bild.test.ts",
         "tests/sichten-nicht-in-git.test.ts",
@@ -3220,7 +3223,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -3310,6 +3313,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -5082,7 +5086,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -5173,6 +5177,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -14199,7 +14204,6 @@
         "docs/messung/testdefinitionen.md"
       ],
       "laedt": [
-        ".env",
         "scripts/messung-stand.mjs",
         "scripts/messung.mjs",
         "tests/setup/git-env.setup.ts",
@@ -14212,7 +14216,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -14286,6 +14290,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -16317,7 +16325,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         "beispielgraphen/sigllm-v98.graph.json",
         "graphcode.config.jsonc",
         "scripts/",
@@ -16431,6 +16439,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -16703,7 +16712,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -16794,6 +16803,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -17449,7 +17459,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -17523,6 +17533,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -17556,7 +17570,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -17630,6 +17644,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -17696,9 +17714,9 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         ".graphcode/prompts/",
-        ".graphcode/prompts/0c7230a7-d15f-4dd2-aa9a-c4d678d8b79a.json",
+        ".graphcode/prompts/0bf2bc75-b8fa-4c00-b459-20f0a85b84d4.json",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -17789,6 +17807,7 @@
         "src/projections/se-author-uc.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
         "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
@@ -18863,7 +18882,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".env",
+        ".git",
         ".graphcode/kuzu",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
@@ -18938,6 +18957,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -19808,7 +19831,7 @@
       ]
     },
     "tests/sicht-bild-eingabe.test.ts": {
-      "hash": "54c3ab3aa9333ba6",
+      "hash": "ad220fe021c16058",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -19828,7 +19851,7 @@
       ]
     },
     "tests/sicht-bild-form.test.ts": {
-      "hash": "3f036ba8fc039b8d",
+      "hash": "f98c50792daaf0c0",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -19858,7 +19881,7 @@
       ]
     },
     "tests/sicht-bild-kennung.test.ts": {
-      "hash": "59fc758d4221fcaf",
+      "hash": "e9a8c402aafa3dee",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -19868,7 +19891,7 @@
       ]
     },
     "tests/sicht-bild-marken.test.ts": {
-      "hash": "3f378c57604bd7cd",
+      "hash": "b0bce8d604503f8e",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -19898,7 +19921,7 @@
       ]
     },
     "tests/sicht-bild-vorschlag-getrennt.test.ts": {
-      "hash": "7d217d47cf6a539d",
+      "hash": "f809ec2960dd3ad9",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -19908,7 +19931,7 @@
       ]
     },
     "tests/sicht-unterschied-darunter.test.ts": {
-      "hash": "a430cdb7c672f025",
+      "hash": "554eb2bbb3258594",
       "liest": [],
       "laedt": [
         "tests/helpers/sicht-ausschnitte.ts",
@@ -19955,7 +19978,7 @@
       ]
     },
     "tests/sicht-unterschied-zwei-staende.test.ts": {
-      "hash": "3bd28906452b8583",
+      "hash": "9c0f009aa88077cf",
       "liest": [],
       "laedt": [
         "tests/helpers/sicht-ausschnitte.ts",
@@ -20002,7 +20025,7 @@
       ]
     },
     "tests/sicht-werkzeug-schritte.test.ts": {
-      "hash": "20cd71f6254c5f59",
+      "hash": "5f30b9b1ac826df2",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -20108,7 +20131,7 @@
       ]
     },
     "tests/sicht-zeichnen-anfrage.test.ts": {
-      "hash": "38e654f5f1810b65",
+      "hash": "93d951257e8b97ec",
       "liest": [],
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
@@ -20751,7 +20774,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".env",
+        ".git",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -20825,6 +20848,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -20902,7 +20929,7 @@
         ".claude/commands/se-fmea.md",
         ".claude/commands/se-laufzeit.md",
         ".claude/commands/se/optimize.md",
-        ".env",
+        ".git",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -20975,6 +21002,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -27562,7 +27593,7 @@
       "hash": "2e15df96042d488f",
       "liest": [],
       "laedt": [
-        ".env",
+        ".git",
         ".graphcode/",
         "scripts/model-test-set.trace.cjs",
         "scripts/umbau-messung.mjs",
@@ -31622,7 +31653,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts": {
-      "hash": "6e43b1964cc9cbf9",
+      "hash": "0964bb170ea3b914",
       "liest": [],
       "laedt": [
         "tests/setup/git-env.setup.ts",
@@ -32851,7 +32882,7 @@
       "hash": "70a9448bc4786696",
       "liest": [],
       "laedt": [
-        ".env",
+        ".git",
         "beispielgraphen/dummy-slicer.graph.json",
         "scripts/model-test-set.trace.cjs",
         "scripts/whitebox-messung.mjs",
@@ -32863,7 +32894,7 @@
       "hash": "76a58f66424269ea",
       "liest": [],
       "laedt": [
-        ".env",
+        ".git",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -32936,6 +32967,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -33075,7 +33110,7 @@
       "hash": "ab3e05abd3d9853a",
       "liest": [],
       "laedt": [
-        ".env",
+        ".git",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -33148,6 +33183,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
