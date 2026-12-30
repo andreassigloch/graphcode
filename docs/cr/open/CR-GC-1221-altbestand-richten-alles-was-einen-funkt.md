@@ -1,0 +1,63 @@
+# CR-GC-1221: Altbestand richten – alles, was einen Funktionsblock oder ein Modul verlässt, steht mit Vertrag im Modell; ähnliche Funktionen werden zusammengelegt
+
+**Erstellt:** 2026-12-30
+**Item:** bok/items/ITEM-2026-2126.json
+
+---
+
+Konzept: `bok/docs/konzept/blackboxx.md` (§4 Punkt 10 und 11, §6, §10). Entscheidung des Auftraggebers im Concept Talk vom 30.12.2026. Gehört zu ITEM-2026-2118.
+Ersetzt die am 26.12.2026 als Altbestand verworfenen CR-GC-1180 bis 1183 und 1185. Zu groß für einen Bau: zuerst schneiden (se-plan), je Schnitt ein CR.
+
+## Befund
+- `node scripts/grenzmenge.mjs` (30.12.2026): 8 Funktionen kreuzen eine Modulgrenze ohne FUNC, 22 weitere stehen auf der Liste `scripts/grenzmenge-nicht-pflichtig.json`, die laut
+  Leitlinie seit 24.12.2026 nicht mehr gilt. Zusammen 30.
+- Bis zu 30 weitere Funktionen verlassen einen Funktionsblock innerhalb ihres Moduls (eigene Auswertung, Näherung). `grenzmenge.mjs` misst diese Grenze nicht.
+- 17 modellierte Funktionen gehören zu keinem Funktionsblock.
+
+## Zielbild
+1. Was die Grenze eines Funktionsblocks oder eines Moduls verlässt, ist eine FUNC mit Vertrag, oder seine Elternfunktion deckt es ab.
+2. Tun mehrere Funktionen Ähnliches und werden sie von denselben Nutzern gebraucht, wird daraus eine Funktion mit einem Vertrag. Ein paar ungenutzte Felder sind in
+   Ordnung. Ausnahmen: zeitkritischer Aufruf oder Dinge, die fachlich nicht zusammengehören.
+3. Jede Funktion gehört zu genau einem Funktionsblock.
+
+## Umfang, Vorschlag zum Schnitt
+- Eigene FUNC: Paketversion lesen, Snapshot-Pfad, Besitzer der Sperre, Testfälle einer Datei, Sitzungsgedächtnis (`focusMemoryOf`).
+- Zusammenlegen zu „Befund einordnen“: `zaehlt`, `blockingOf`, `abgenommenIn`, `stufenRang`.
+- Von vorhandener FUNC gedeckt, es fehlt der Fluss: `readExportPending`, `isExportPending`, `gateViolations`, `messeDavor`, `mitBericht`, `gedaempft`.
+- `blocktAmGate`: Das Gate nennt in seiner Antwort, welche Fehler es im Import durchgelassen hat; dann entfällt der zweite Rechenweg.
+- Die übrigen Symbole beim Schneiden einzeln einordnen: eigene FUNC, zusammenlegen, Elternfunktion oder Schnitt ändern.
+
+## Akzeptanz
+- Grenzmenge 100 % ohne Ausnahmeliste; die Liste ist gelöscht.
+- Die Messung zählt auch die Grenze der Funktionsblöcke, im vorhandenen Skript, kein zweites Werkzeug.
+- Keine FUNC ohne Funktionsblock.
+- Je zusammengelegter Funktion ist genannt, welche Verträge dadurch entfallen.
+- Ein schlechterer Steuerwert ist kein Grund zur Ablehnung.
+
+## Nicht im Umfang
+Umlagern bestehender Funktionen zwischen den Blöcken (eigener Schritt danach). Feste Werte (Leitlinie §2). Die Rollenteilung in `se-bau` (CR-GC-1219, gestoppt).
+
+---
+
+## Entscheidungen
+
+_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
+
+| Frage | Festlegung | Begründung |
+|---|---|---|
+
+## Im Bau entschieden
+
+_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+---
+
+## Umfang laut `graph_impact`
+
+**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
+
+_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
+
+- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
+- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
+- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
