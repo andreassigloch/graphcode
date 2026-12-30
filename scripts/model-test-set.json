@@ -19930,6 +19930,39 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/sicht-systemtest-je-anwendungsfall.test.ts": {
+      "hash": "27adb113d727e02d",
+      "liest": [
+        "docs/graph/graphcode.graph.json"
+      ],
+      "laedt": [
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-systemtest-zusammenhang.test.ts": {
+      "hash": "f5338ae3637bc7e8",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-repo.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/sicht-unterschied-darunter.test.ts": {
       "hash": "554eb2bbb3258594",
       "liest": [],
@@ -20146,6 +20179,29 @@
       "laedt": [
         "src/projections/sicht-zeichnen.ts",
         "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-zusammenhang-im-bild.test.ts": {
+      "hash": "5adfc5ba08e0d764",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-repo.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

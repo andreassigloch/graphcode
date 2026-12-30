@@ -36,12 +36,18 @@ Anzeige im Viewer.
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- Drei Testdateien, je Abnahme eine (R-29): `sicht-systemtest-zusammenhang`, `sicht-zusammenhang-im-bild`, `sicht-systemtest-je-anwendungsfall`. Kein Produktcode geändert.
+- Wegwerf-Host als gemeinsamer Helfer `tests/helpers/sicht-host.ts` (gebautes `dist/cli.js mcp`, Viewer abgeschaltet), damit CR-GC-1214 bis 1217 ihn nutzen.
+- Die Schritte des Nutzers laufen nur über Werkzeuge des Hosts: Elemente suchen, Kanten abfragen, ein Ruf `graph_sicht`. Testmodell ist ein erfundener Laden (Kasse, Lager, Versand).
+- Probe-Fragen: drei Fragen zum Aufbau, aus den Chat-Protokollen nachformuliert, nicht zitiert (das Repo ist öffentlich): Aufrufer von `graph_suggest`, Schreiber und Leser des Snapshot-Stempels, Zusammenhang der Module.
+- Zahlen und Linien zählt der Test selbst aus der eingefrorenen Kopie, nicht mit der Rechnung des Graph-Kerns, sonst prüfte die Rechnung sich selbst.
+- `sicht-systemtest-je-anwendungsfall` liest den lebenden Snapshot, weil das Modell sein Gegenstand ist (FAQ `test-kein-live-zustand`, Abgleichtest).
 
 ---
 
