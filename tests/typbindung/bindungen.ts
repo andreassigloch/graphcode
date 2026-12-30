@@ -64,7 +64,7 @@ import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationSchema as RuleViolationSchema_SCHEMA_rule_violation } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, FunctionCriticality as FunctionCriticality_SCHEMA_function_criticality, ModuleMetrics as ModuleMetrics_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
-import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e, GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung } from '@sigloch/graph-api-core';
+import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e, GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
 import { ReadinessMarkSchema as ReadinessMarkSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
 
 // FUNC-apply-reseed — src/kernel/harness-import.ts#applyReseed
@@ -262,6 +262,10 @@ export const _FUNC_serve_stdio: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_com
 export const _FUNC_session_shutdown: new (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (void) = fn_FUNC_session_shutdown;
 // FUNC-sicht-ablage — src/projections/sicht-ablage.ts#sichtAblage
 export const _FUNC_sicht_ablage: (p1: z.infer<typeof SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage>) => (z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>) | Promise<z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>> = fn_FUNC_sicht_ablage;
+// FUNC-sicht-ausschnitt — packages/graph-api-core/src/sicht-ausschnitt.ts#sichtAusschnitt
+export const _FUNC_sicht_ausschnitt: (p1: z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest>) => (z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>) | Promise<z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>> = fn_FUNC_sicht_ausschnitt;
+// FUNC-sicht-unterschied — packages/graph-api-core/src/sicht-unterschied.ts#sichtUnterschied
+export const _FUNC_sicht_unterschied: (p1: z.infer<typeof SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt>) => (z.infer<typeof SichtBefundSchema_SCHEMA_sicht_befund>) | Promise<z.infer<typeof SichtBefundSchema_SCHEMA_sicht_befund>> = fn_FUNC_sicht_unterschied;
 // FUNC-stand-verlauf — src/projections/verlauf.ts#rechneVerlauf
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_stand_verlauf: (p1: z.infer<typeof VerlaufAmRepoEingabeSchema_SCHEMA_verlauf_request>) => (z.infer<typeof VerlaufSchema_SCHEMA_verlauf>) | Promise<z.infer<typeof VerlaufSchema_SCHEMA_verlauf>> = fn_FUNC_stand_verlauf;

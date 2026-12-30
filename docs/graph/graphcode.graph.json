@@ -1659,7 +1659,8 @@
       "id": "CR-GC-1209",
       "type": "CR",
       "name": "Bau: Ausschnittsrechnung der Sicht",
-      "description": "docs/cr/open/CR-GC-1209-bau-ausschnittsrechnung-der-sicht.md"
+      "description": "docs/cr/done/CR-GC-1209-bau-ausschnittsrechnung-der-sicht.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-121",
@@ -1674,7 +1675,8 @@
       "id": "CR-GC-1210",
       "type": "CR",
       "name": "Bau: Unterschied zweier Stände der Sicht",
-      "description": "docs/cr/open/CR-GC-1210-bau-unterschied-zweier-sta-nde-der-sicht.md"
+      "description": "docs/cr/done/CR-GC-1210-bau-unterschied-zweier-sta-nde-der-sicht.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1211",
@@ -11408,14 +11410,26 @@
       "type": "FUNC",
       "name": "Ausschnittsrechnung",
       "description": "Rechnet je Stand aus Graph und Freigabe den Ausschnitt: gelieferte Elemente mit umgebendem Element, bei einem Gelenk mit seinen Eltern, und Prüfwert, Kanten zwischen ihnen, zusammengefasst über zusammengeklappte Elemente, und die fehlenden Kennungen. Die Rechnung ist eine Funktion des Graph-Kerns (graph-api-core) und die einzige ihrer Art: graphcode ruft sie aus dem Modul projections auf, der Viewer ruft dieselbe für seine Gliederungen; verschieden sind je Zeichner nur Anordnung, Zeichnen und die Menge der Symbole.",
-      "concept": null
+      "concept": null,
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht-ausschnitt.ts",
+        "symbol": "sichtAusschnitt",
+        "lang": "ts"
+      }
     },
     {
       "id": "FUNC-sicht-unterschied",
       "type": "FUNC",
       "name": "Unterschiedsrechnung",
       "description": "Vergleicht die Ausschnitte von Basis und Vergleich, markiert jedes Element und jede Kante als hinzugekommen, weggefallen, geändert oder unverändert und zählt an einem zusammengeklappten Element, was sich unter ihm unterscheidet. Die Rechnung ist eine Funktion des Graph-Kerns (graph-api-core) und die einzige ihrer Art: graphcode ruft sie aus dem Modul projections auf, der Viewer ruft dieselbe.",
-      "concept": null
+      "concept": null,
+      "external": true,
+      "realRef": {
+        "file": "packages/graph-api-core/src/sicht-unterschied.ts",
+        "symbol": "sichtUnterschied",
+        "lang": "ts"
+      }
     },
     {
       "id": "FUNC-sicht-werkzeug",
@@ -18598,7 +18612,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -18833,7 +18847,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -18864,7 +18878,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -18880,7 +18894,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -18993,7 +19007,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -19007,7 +19021,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19052,7 +19066,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19067,7 +19081,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19112,7 +19126,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19172,7 +19186,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19209,7 +19223,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19341,7 +19355,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19382,7 +19396,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19397,7 +19411,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19427,7 +19441,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19668,7 +19682,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19686,7 +19700,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19701,7 +19715,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19747,7 +19761,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -19969,7 +19983,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -20021,7 +20035,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -20051,7 +20065,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -20143,7 +20157,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -20299,7 +20313,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -20721,7 +20735,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -20753,7 +20767,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21076,7 +21090,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21091,7 +21105,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21106,7 +21120,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21147,7 +21161,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -21220,7 +21234,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21356,7 +21370,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21413,7 +21427,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21433,7 +21447,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -21455,7 +21469,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21518,7 +21532,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21629,7 +21643,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21644,7 +21658,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21767,7 +21781,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21775,43 +21789,136 @@
       "id": "TEST-sicht-ausschnitt-aus-definition",
       "type": "TEST",
       "name": "Abnahme Ausschnitt folgt der Definition",
-      "description": "vitest auf einem festen Graphen: der Ausschnitt trägt Name, Art und das Merkmal des Vorschlags aus dem aufgelösten Stand, bei zwei Ständen in deren Reihenfolge; zwei Modellkanten gleicher Art zwischen den Kindern zweier zusammengeklappter Elemente ergeben eine Kante mit zwei Kennungen, aufsteigend und je in der Form des Vertrags mit den Enden aus dem Modell; eine Modellkante, deren Ziel unter zwei zusammengeklappten Elementen liegt, ergibt je Element eine Kante mit derselben Kennung; zwei Modellkanten mit gleicher Quelle, gleicher Art und gleichem Ziel ergeben eine Kante mit einer Kennung; eine Kante innerhalb eines zusammengeklappten Elements entfällt; eine Kante, deren Ende weder geliefert wird noch unter einem zusammengeklappten Element liegt, entfällt; eine Kantenart außerhalb der gezeigten entfällt, und ohne genannte Kantenart erscheinen alle Arten, auch io; eine Kante einer Art, die die Freigabe nicht als Verschachtelung nennt, bleibt eine gewöhnliche Kante; eine Verschachtelungskante erscheint nicht als Kante, auch nicht die im Kreis verworfene; eine Modellkante auf einen Knoten, den der Stand nicht enthält, entfällt; die Kanten stehen nach Quelle, Ziel und Art geordnet."
+      "description": "vitest auf einem festen Graphen: der Ausschnitt trägt Name, Art und das Merkmal des Vorschlags aus dem aufgelösten Stand, bei zwei Ständen in deren Reihenfolge; zwei Modellkanten gleicher Art zwischen den Kindern zweier zusammengeklappter Elemente ergeben eine Kante mit zwei Kennungen, aufsteigend und je in der Form des Vertrags mit den Enden aus dem Modell; eine Modellkante, deren Ziel unter zwei zusammengeklappten Elementen liegt, ergibt je Element eine Kante mit derselben Kennung; zwei Modellkanten mit gleicher Quelle, gleicher Art und gleichem Ziel ergeben eine Kante mit einer Kennung; eine Kante innerhalb eines zusammengeklappten Elements entfällt; eine Kante, deren Ende weder geliefert wird noch unter einem zusammengeklappten Element liegt, entfällt; eine Kantenart außerhalb der gezeigten entfällt, und ohne genannte Kantenart erscheinen alle Arten, auch io; eine Kante einer Art, die die Freigabe nicht als Verschachtelung nennt, bleibt eine gewöhnliche Kante; eine Verschachtelungskante erscheint nicht als Kante, auch nicht die im Kreis verworfene; eine Modellkante auf einen Knoten, den der Stand nicht enthält, entfällt; die Kanten stehen nach Quelle, Ziel und Art geordnet.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-aus-definition.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-eingabe",
       "type": "TEST",
       "name": "Ausschnittsrechnung prüft ihre Eingabe",
-      "description": "vitest: eine aufgelöste Sicht ohne Stand, eine mit einem Vorschlagsstand ohne das Merkmal offen oder übernommen, eine mit einem Vorschlag als erstem Stand, eine mit einem Graphen, der eine Kennung zweimal als Knoten führt, eine mit einem Knoten mit leerer Kennung, eine mit io als Verschachtelungsart, eine mit derselben Verschachtelungsart zweimal eine mit einem gelieferten Knoten mit leerem Typ und eine mit einer Modellkante leerer Art zwischen zwei gelieferten Elementen lassen die Rechnung werfen; ein Knoten mit leerem Typ, der weder freigegeben noch zusammengeklappt ist, lässt sie nicht werfen; eine Freigabe ohne Angabe zu zusammengeklappt, Verschachtelung und Kantenarten ergibt denselben Ausschnitt wie mit drei leeren Listen; nach einem Lauf ist die aufgelöste Sicht gleich ihrer Kopie von vorher."
+      "description": "vitest: eine aufgelöste Sicht ohne Stand, eine mit einem Vorschlagsstand ohne das Merkmal offen oder übernommen, eine mit einem Vorschlag als erstem Stand, eine mit einem Graphen, der eine Kennung zweimal als Knoten führt, eine mit einem Knoten mit leerer Kennung, eine mit io als Verschachtelungsart, eine mit derselben Verschachtelungsart zweimal eine mit einem gelieferten Knoten mit leerem Typ und eine mit einer Modellkante leerer Art zwischen zwei gelieferten Elementen lassen die Rechnung werfen; ein Knoten mit leerem Typ, der weder freigegeben noch zusammengeklappt ist, lässt sie nicht werfen; eine Freigabe ohne Angabe zu zusammengeklappt, Verschachtelung und Kantenarten ergibt denselben Ausschnitt wie mit drei leeren Listen; nach einem Lauf ist die aufgelöste Sicht gleich ihrer Kopie von vorher.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-eingabe.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-elemente",
       "type": "TEST",
       "name": "Elemente und umgebendes Element",
-      "description": "vitest auf festen Graphen: geliefert werden genau die freigegebenen und zusammengeklappten Elemente des Stands, die nicht verdeckt sind, nach Kennung geordnet, mit Kennung, Typ und Name aus dem Stand; ein freigegebenes Element unter einem zusammengeklappten fehlt, auch über eine nicht freigegebene Stufe hinweg und auch bei zwei zusammengeklappten Eltern; ein freigegebenes Element mit einem zusammengeklappten und einem offenen Elternteil und eines ohne Elternteil wird geliefert; ein zusammengeklapptes Element nennt die nicht gelieferten Elemente unter ihm über zwei Stufen mit Prüfwert nach Kennung, auch nicht freigegebene, und nicht das gelieferte Element unter ihm; bei zwei Elementen, die einander enthalten, zählt das Paar mit der kleineren Kennung des Kinds, und beide werden geliefert; bei einem Kreis über drei Elemente wird genau das zuletzt gelesene Paar verworfen; ein Paar, das nur über ein verworfenes Paar einen Kreis schlösse, zählt; dieselbe Verschachtelung mit Eltern als Quelle und mit Eltern als Ziel der Kante ergibt denselben Ausschnitt; ein Paar, das über zwei Arten vorkommt, zählt einmal; eine Verschachtelungskante eines Elements auf sich selbst und eine auf einen Knoten, den der Stand nicht enthält, bleiben ohne Wirkung."
+      "description": "vitest auf festen Graphen: geliefert werden genau die freigegebenen und zusammengeklappten Elemente des Stands, die nicht verdeckt sind, nach Kennung geordnet, mit Kennung, Typ und Name aus dem Stand; ein freigegebenes Element unter einem zusammengeklappten fehlt, auch über eine nicht freigegebene Stufe hinweg und auch bei zwei zusammengeklappten Eltern; ein freigegebenes Element mit einem zusammengeklappten und einem offenen Elternteil und eines ohne Elternteil wird geliefert; ein zusammengeklapptes Element nennt die nicht gelieferten Elemente unter ihm über zwei Stufen mit Prüfwert nach Kennung, auch nicht freigegebene, und nicht das gelieferte Element unter ihm; bei zwei Elementen, die einander enthalten, zählt das Paar mit der kleineren Kennung des Kinds, und beide werden geliefert; bei einem Kreis über drei Elemente wird genau das zuletzt gelesene Paar verworfen; ein Paar, das nur über ein verworfenes Paar einen Kreis schlösse, zählt; dieselbe Verschachtelung mit Eltern als Quelle und mit Eltern als Ziel der Kante ergibt denselben Ausschnitt; ein Paar, das über zwei Arten vorkommt, zählt einmal; eine Verschachtelungskante eines Elements auf sich selbst und eine auf einen Knoten, den der Stand nicht enthält, bleiben ohne Wirkung.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-elemente.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-fluesse",
+      "type": "TEST",
+      "name": "Integrationstest Flüsse der Ausschnittsrechnung",
+      "description": "Integrationstest der zwei Flüsse der Ausschnittsrechnung gegen ihr Zod-Schema aus @sigloch/graph-api-core, durch die echte Funktion am eingefrorenen echten Modell: FLOW-sicht-definition herein (die aufgelöste Sicht besteht SichtAufgeloestSchema und wird angenommen, eine Sicht ohne Freigabe wirft), FLOW-sicht-ausschnitt heraus (ein und zwei Stände bestehen SichtAusschnitteSchema, eine leere Liste nicht)",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-fluesse.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-fluss",
       "type": "TEST",
       "name": "Fluss wird Kante",
-      "description": "vitest auf einem festen Graphen: ein nicht freigegebener Fluss zwischen zwei gelieferten Elementen ergibt eine Kante der Art io vom Erzeuger zum Verbraucher mit der Kennung des Flusses und keine weitere Kante aus seinen io-Kanten; ein Fluss mit zwei Verbrauchern ergibt zwei Kanten, einer mit zwei Erzeugern und einem Verbraucher ebenso; ein Fluss, dessen Verbraucher unter zwei zusammengeklappten Elementen liegt, ergibt je Element eine Kante; ein freigegebener Fluss erscheint als Element mit seinen io-Kanten; ein freigegebener Fluss unter einem zusammengeklappten Element verhält sich wie ein nicht freigegebener, und keine Kante des Ausschnitts trägt die Kennung einer seiner io-Kanten; ein Fluss ohne Verbraucher und einer, dessen Verbraucher weder geliefert wird noch unter einem zusammengeklappten Element liegt, ergibt keine Kante; ein Fluss, dessen Erzeuger und Verbraucher unter demselben zusammengeklappten Element liegen, ergibt keine Kante; zwei Flüsse zwischen denselben Elementen ergeben eine Kante mit beiden Kennungen; ein Fluss mit zwei Erzeugern unter demselben zusammengeklappten Element nennt seine Kennung an der Kante einmal; eine io-Kante von einem nicht gelieferten Fluss zu einem gelieferten Fluss mit einem gelieferten Erzeuger des ersten ergibt eine Kante vom Erzeuger zum zweiten Fluss mit der Kennung des ersten und keine Kante mit der Kennung der io-Kante; eine io-Kante zwischen zwei nicht gelieferten Flüssen mit einem gelieferten Erzeuger des ersten und einem gelieferten Verbraucher des zweiten ergibt je Fluss dessen eigene Kanten nach derselben Regel und keine Kante mit der Kennung der io-Kante; eine io-Kante zwischen zwei Elementen ohne Fluss erscheint als gewöhnliche Kante mit ihrer eigenen Kennung; wird die Kantenart io nicht gezeigt, ergibt kein Fluss eine Kante."
+      "description": "vitest auf einem festen Graphen: ein nicht freigegebener Fluss zwischen zwei gelieferten Elementen ergibt eine Kante der Art io vom Erzeuger zum Verbraucher mit der Kennung des Flusses und keine weitere Kante aus seinen io-Kanten; ein Fluss mit zwei Verbrauchern ergibt zwei Kanten, einer mit zwei Erzeugern und einem Verbraucher ebenso; ein Fluss, dessen Verbraucher unter zwei zusammengeklappten Elementen liegt, ergibt je Element eine Kante; ein freigegebener Fluss erscheint als Element mit seinen io-Kanten; ein freigegebener Fluss unter einem zusammengeklappten Element verhält sich wie ein nicht freigegebener, und keine Kante des Ausschnitts trägt die Kennung einer seiner io-Kanten; ein Fluss ohne Verbraucher und einer, dessen Verbraucher weder geliefert wird noch unter einem zusammengeklappten Element liegt, ergibt keine Kante; ein Fluss, dessen Erzeuger und Verbraucher unter demselben zusammengeklappten Element liegen, ergibt keine Kante; zwei Flüsse zwischen denselben Elementen ergeben eine Kante mit beiden Kennungen; ein Fluss mit zwei Erzeugern unter demselben zusammengeklappten Element nennt seine Kennung an der Kante einmal; eine io-Kante von einem nicht gelieferten Fluss zu einem gelieferten Fluss mit einem gelieferten Erzeuger des ersten ergibt eine Kante vom Erzeuger zum zweiten Fluss mit der Kennung des ersten und keine Kante mit der Kennung der io-Kante; eine io-Kante zwischen zwei nicht gelieferten Flüssen mit einem gelieferten Erzeuger des ersten und einem gelieferten Verbraucher des zweiten ergibt je Fluss dessen eigene Kanten nach derselben Regel und keine Kante mit der Kennung der io-Kante; eine io-Kante zwischen zwei Elementen ohne Fluss erscheint als gewöhnliche Kante mit ihrer eigenen Kennung; wird die Kantenart io nicht gezeigt, ergibt kein Fluss eine Kante.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-fluss.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-sicht-ausschnitt-gleich-gliederung",
+      "type": "TEST",
+      "name": "Ausschnitt gleich Gliederung des Viewers",
+      "description": "Die Verschachtelung der Ausschnittsrechnung am eingefrorenen echten Modell gleicht der eingefrorenen Gliederung des Viewers in mod, func, uc und req Paar für Paar; die Ausnahmen sind exakt gezählt: Rahmen der Wurzel, Sammelknoten des Viewers, Paare über eine nicht freigegebene Stufe und die Paare, die nur eine der beiden Seiten zeigt",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-gleich-gliederung.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-nennt-fehlendes",
       "type": "TEST",
       "name": "Abnahme Ausschnitt nennt Fehlendes",
-      "description": "vitest: eine unbekannte Kennung unter den gezeigten und eine unter den zusammengeklappten Elementen stehen beide in fehlend, aufsteigend und auch bei doppelter Nennung nur einmal, kein Element trägt sie, der übrige Ausschnitt ist gleich dem ohne sie; eine unbekannte Kantenart und eine unbekannte Verschachtelungsart ändern den Ausschnitt nicht."
+      "description": "vitest: eine unbekannte Kennung unter den gezeigten und eine unter den zusammengeklappten Elementen stehen beide in fehlend, aufsteigend und auch bei doppelter Nennung nur einmal, kein Element trägt sie, der übrige Ausschnitt ist gleich dem ohne sie; eine unbekannte Kantenart und eine unbekannte Verschachtelungsart ändern den Ausschnitt nicht.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-nennt-fehlendes.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-pruefwert",
       "type": "TEST",
       "name": "Prüfwert folgt dem Inhalt",
-      "description": "vitest: der Prüfwert eines festen Knotens ist genau der erwartete Text mit den Schlüsseln attributes, description, name und type in dieser Folge; derselbe Knoten mit anderer Reihenfolge der Attribute und anderem updatedAt ergibt denselben Prüfwert; derselbe Knoten mit einem Attribut null, undefined, leerem Text, leerer Liste, leerem Objekt, einer Liste nur aus null oder einem Objekt nur mit einem Schlüssel des Werts null statt ohne dieses Attribut, ohne Beschreibung statt mit leerer, ohne Attribute statt mit leerem Objekt, mit der Zahl 1 statt des Texts 1 und dem Wahrheitswert true statt des Texts true, mit einem Eintrag null, leerem Text oder leerem Objekt in einer Liste und mit einem zusätzlichen Schlüssel mit dem Anfang __ oder dem Namen updatedAt auf der Ebene der Attribute und in einem Objekt darunter ergibt denselben; die Schlüssel 10 und 2 stehen in der Folge 10, 2, und ein Schlüssel außerhalb der Grundebene von Unicode steht nach einem Schlüssel mit U+FFFF; ein Knoten ohne Typ, Name, Beschreibung und Attribute ergibt den Text aus den zwei geschweiften Klammern; ein anderer Name, eine andere Beschreibung, ein anderer Typ, ein anderes Attribut oder eine andere Reihenfolge in einer Liste ergibt je einen anderen; die Änderung eines Elements unter einem zusammengeklappten Element lässt dessen Prüfwert gleich; derselbe Graph, einmal mit dem Lader des Graph-Kerns aus der exportierten Modelldatei und einmal mit dessen Format-E-Leser aus der Format-E-Fassung derselben Datei gelesen, ergibt je Element denselben Prüfwert."
+      "description": "vitest: der Prüfwert eines festen Knotens ist genau der erwartete Text mit den Schlüsseln attributes, description, name und type in dieser Folge; derselbe Knoten mit anderer Reihenfolge der Attribute und anderem updatedAt ergibt denselben Prüfwert; derselbe Knoten mit einem Attribut null, undefined, leerem Text, leerer Liste, leerem Objekt, einer Liste nur aus null oder einem Objekt nur mit einem Schlüssel des Werts null statt ohne dieses Attribut, ohne Beschreibung statt mit leerer, ohne Attribute statt mit leerem Objekt, mit der Zahl 1 statt des Texts 1 und dem Wahrheitswert true statt des Texts true, mit einem Eintrag null, leerem Text oder leerem Objekt in einer Liste und mit einem zusätzlichen Schlüssel mit dem Anfang __ oder dem Namen updatedAt auf der Ebene der Attribute und in einem Objekt darunter ergibt denselben; die Schlüssel 10 und 2 stehen in der Folge 10, 2, und ein Schlüssel außerhalb der Grundebene von Unicode steht nach einem Schlüssel mit U+FFFF; ein Knoten ohne Typ, Name, Beschreibung und Attribute ergibt den Text aus den zwei geschweiften Klammern; ein anderer Name, eine andere Beschreibung, ein anderer Typ, ein anderes Attribut oder eine andere Reihenfolge in einer Liste ergibt je einen anderen; die Änderung eines Elements unter einem zusammengeklappten Element lässt dessen Prüfwert gleich; derselbe Graph, einmal mit dem Lader des Graph-Kerns aus der exportierten Modelldatei und einmal mit dessen Format-E-Leser aus der Format-E-Fassung derselben Datei gelesen, ergibt je Element denselben Prüfwert.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-pruefwert.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-ausschnitt-umgebung",
       "type": "TEST",
       "name": "Umgebendes Element und Gelenk",
-      "description": "vitest auf einem festen Graphen mit vier Stufen Verschachtelung: ein Element ohne geliefertes Element über ihm nennt weder umgebendes Element noch Eltern; das umgebende Element überspringt eine nicht freigegebene Stufe; ein Element mit einem offenen Elternteil nennt keine Eltern; ein Element mit zwei offenen Eltern unter einem gemeinsamen offenen Element ist Gelenk mit beiden Eltern aufsteigend und dem gemeinsamen als umgebendem Element, ohne gemeinsames ohne umgebendes Element; ein Element, das in einem offenen Element und zugleich in dessen offenem Elternteil liegt, nennt das untere als umgebendes Element und keine Eltern; ein Element in einem zusammengeklappten Element und einem nicht gelieferten Element ohne Elternteil nennt das zusammengeklappte als einziges Elternteil und kein umgebendes Element; ein Element in einem zusammengeklappten Element und in dessen offenem Elternteil nennt das zusammengeklappte als einziges Elternteil und das offene als umgebendes Element; unter zwei möglichen umgebenden Elementen ohne Lage zueinander gewinnt die kleinste Kennung."
+      "description": "vitest auf einem festen Graphen mit vier Stufen Verschachtelung: ein Element ohne geliefertes Element über ihm nennt weder umgebendes Element noch Eltern; das umgebende Element überspringt eine nicht freigegebene Stufe; ein Element mit einem offenen Elternteil nennt keine Eltern; ein Element mit zwei offenen Eltern unter einem gemeinsamen offenen Element ist Gelenk mit beiden Eltern aufsteigend und dem gemeinsamen als umgebendem Element, ohne gemeinsames ohne umgebendes Element; ein Element, das in einem offenen Element und zugleich in dessen offenem Elternteil liegt, nennt das untere als umgebendes Element und keine Eltern; ein Element in einem zusammengeklappten Element und einem nicht gelieferten Element ohne Elternteil nennt das zusammengeklappte als einziges Elternteil und kein umgebendes Element; ein Element in einem zusammengeklappten Element und in dessen offenem Elternteil nennt das zusammengeklappte als einziges Elternteil und das offene als umgebendes Element; unter zwei möglichen umgebenden Elementen ohne Lage zueinander gewinnt die kleinste Kennung.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-ausschnitt-umgebung.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-bild-eingabe",
@@ -21877,31 +21984,91 @@
       "id": "TEST-sicht-unterschied-darunter",
       "type": "TEST",
       "name": "Zählung unter zusammengeklapptem Element",
-      "description": "vitest mit zwei festen Ausschnitten: ein zusammengeklapptes Element mit zwei neuen, einem geänderten und einem weggefallenen Element unter ihm nennt 2, 1 und 1, eines ohne Unterschied darunter dreimal 0; ein hinzugekommenes zusammengeklapptes Element zählt alle Elemente unter ihm als hinzugekommen, ein weggefallenes alle als weggefallen; ein Element, das von einem zusammengeklappten Element unter ein anderes wechselt, zählt beim ersten als weggefallen und beim zweiten als hinzugekommen; ein Element, das im ersten Stand unter dem zusammengeklappten Element lag und im zweiten selbst geliefert wird, zählt dort als weggefallen; eine andere Kante zwischen zwei Elementen unter ihm ändert keine Zählung; ein Element, das nur im zweiten Stand zusammengeklappt ist, zählt alle Elemente unter ihm als hinzugekommen, eines, das es nur im ersten ist, trägt keine Zählung; ein nicht zusammengeklapptes Element trägt keine Zählung."
+      "description": "vitest mit zwei festen Ausschnitten: ein zusammengeklapptes Element mit zwei neuen, einem geänderten und einem weggefallenen Element unter ihm nennt 2, 1 und 1, eines ohne Unterschied darunter dreimal 0; ein hinzugekommenes zusammengeklapptes Element zählt alle Elemente unter ihm als hinzugekommen, ein weggefallenes alle als weggefallen; ein Element, das von einem zusammengeklappten Element unter ein anderes wechselt, zählt beim ersten als weggefallen und beim zweiten als hinzugekommen; ein Element, das im ersten Stand unter dem zusammengeklappten Element lag und im zweiten selbst geliefert wird, zählt dort als weggefallen; eine andere Kante zwischen zwei Elementen unter ihm ändert keine Zählung; ein Element, das nur im zweiten Stand zusammengeklappt ist, zählt alle Elemente unter ihm als hinzugekommen, eines, das es nur im ersten ist, trägt keine Zählung; ein nicht zusammengeklapptes Element trägt keine Zählung.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-darunter.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-unterschied-ein-stand",
       "type": "TEST",
       "name": "Ein Stand ergibt nur Unverändertes",
-      "description": "vitest: ein einzelner Ausschnitt ergibt einen Befund mit einem Stand, dessen Angabe die des Ausschnitts ist, in dem jedes Element und jede Kante die Marke unverändert trägt und kein Element, auch kein zusammengeklapptes, eine Zählung, einen Prüfwert oder eine Liste der Elemente unter ihm; ein Ausschnitt mit Elementen, Kanten, Eltern und Kennungen in absteigender Folge und einem doppelten Elternteil ergibt sie im Befund aufsteigend und ohne Doppelte."
+      "description": "vitest: ein einzelner Ausschnitt ergibt einen Befund mit einem Stand, dessen Angabe die des Ausschnitts ist, in dem jedes Element und jede Kante die Marke unverändert trägt und kein Element, auch kein zusammengeklapptes, eine Zählung, einen Prüfwert oder eine Liste der Elemente unter ihm; ein Ausschnitt mit Elementen, Kanten, Eltern und Kennungen in absteigender Folge und einem doppelten Elternteil ergibt sie im Befund aufsteigend und ohne Doppelte.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-ein-stand.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-unterschied-eingabe",
       "type": "TEST",
       "name": "Unterschiedsrechnung prüft ihre Eingabe",
-      "description": "vitest: eine leere Liste von Ausschnitten, drei Ausschnitte, ein Ausschnitt mit einem Element ohne Prüfwert, ein Vorschlag als erster Ausschnitt, ein Ausschnitt mit derselben Kennung in zwei Elementen, einer mit derselben Kante zweimal, einer mit einer Kennung als Element und zugleich als fehlend, einer mit einem nicht zusammengeklappten Element mit einem Eintrag in der Liste der Elemente unter ihm, einer mit derselben Kennung zweimal in einer solchen Liste und einer, dessen Liste die Kennung eines Elements des Ausschnitts nennt, lassen die Rechnung werfen; ein Ausschnitt mit einem umgebenden Element, das kein Element des Ausschnitts ist, lässt sie nicht werfen; nach einem Lauf sind die Ausschnitte gleich ihrer Kopie von vorher."
+      "description": "vitest: eine leere Liste von Ausschnitten, drei Ausschnitte, ein Ausschnitt mit einem Element ohne Prüfwert, ein Vorschlag als erster Ausschnitt, ein Ausschnitt mit derselben Kennung in zwei Elementen, einer mit derselben Kante zweimal, einer mit einer Kennung als Element und zugleich als fehlend, einer mit einem nicht zusammengeklappten Element mit einem Eintrag in der Liste der Elemente unter ihm, einer mit derselben Kennung zweimal in einer solchen Liste und einer, dessen Liste die Kennung eines Elements des Ausschnitts nennt, lassen die Rechnung werfen; ein Ausschnitt mit einem umgebenden Element, das kein Element des Ausschnitts ist, lässt sie nicht werfen; nach einem Lauf sind die Ausschnitte gleich ihrer Kopie von vorher.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-eingabe.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-unterschied-fehlend",
       "type": "TEST",
       "name": "Fehlend nur bei Fehlen in jedem Stand",
-      "description": "vitest: zwei Kennungen, die beiden Ausschnitten fehlen, stehen im Befund aufsteigend als fehlend, auch wenn die Ausschnitte sie in anderer Reihenfolge nennen; eine, die nur dem ersten fehlt, steht nicht in fehlend und erscheint als hinzugekommenes Element; ein einzelner Ausschnitt mit zwei fehlenden Kennungen ergibt einen Befund mit denselben zwei."
+      "description": "vitest: zwei Kennungen, die beiden Ausschnitten fehlen, stehen im Befund aufsteigend als fehlend, auch wenn die Ausschnitte sie in anderer Reihenfolge nennen; eine, die nur dem ersten fehlt, steht nicht in fehlend und erscheint als hinzugekommenes Element; ein einzelner Ausschnitt mit zwei fehlenden Kennungen ergibt einen Befund mit denselben zwei.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-fehlend.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
+    },
+    {
+      "id": "TEST-sicht-unterschied-fluesse",
+      "type": "TEST",
+      "name": "Integrationstest Flüsse der Unterschiedsrechnung",
+      "description": "Integrationstest der zwei Flüsse der Unterschiedsrechnung gegen ihr Zod-Schema aus @sigloch/graph-api-core, durch die echten Funktionen am eingefrorenen echten Modell: FLOW-sicht-unterschied-anfrage herein (die Ausschnitte der Ausschnittsrechnung bestehen SichtAusschnitteSchema und werden angenommen, eine leere Liste wirft), FLOW-sicht-befund heraus (ein und zwei Stände bestehen SichtBefundSchema)",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-fluesse.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-unterschied-zwei-staende",
       "type": "TEST",
       "name": "Abnahme Unterschied zweier Stände",
-      "description": "vitest mit zwei festen Ausschnitten, je Marke ein Fall für Element und Kante: nur im zweiten, nur im ersten, anderer Prüfwert, anderes umgebendes Element, andere Eltern, anderes Merkmal zusammengeklappt, andere Kennungen einer Kante, sonst unverändert; dieselben Eltern und dieselben Kennungen in anderer Reihenfolge sind unverändert und stehen im Befund aufsteigend; ein zusammengeklapptes Element mit gleichem eigenem Prüfwert und einem geänderten Element unter ihm ist geändert; das Weggefallene trägt den Namen aus dem ersten, das Geänderte den aus dem zweiten Stand, die geänderte Kante die Kennungen des zweiten; kein Element des Befunds trägt einen Prüfwert; der Befund nennt die Angaben beider Stände unverändert mit der Basis zuerst, auch das Merkmal eines Vorschlags, die Elemente nach Kennung und die Kanten nach Quelle, Ziel und Art geordnet, Weggefallenes und Hinzugekommenes gemischt und Kennungen mit Großbuchstaben vor solchen mit Kleinbuchstaben."
+      "description": "vitest mit zwei festen Ausschnitten, je Marke ein Fall für Element und Kante: nur im zweiten, nur im ersten, anderer Prüfwert, anderes umgebendes Element, andere Eltern, anderes Merkmal zusammengeklappt, andere Kennungen einer Kante, sonst unverändert; dieselben Eltern und dieselben Kennungen in anderer Reihenfolge sind unverändert und stehen im Befund aufsteigend; ein zusammengeklapptes Element mit gleichem eigenem Prüfwert und einem geänderten Element unter ihm ist geändert; das Weggefallene trägt den Namen aus dem ersten, das Geänderte den aus dem zweiten Stand, die geänderte Kante die Kennungen des zweiten; kein Element des Befunds trägt einen Prüfwert; der Befund nennt die Angaben beider Stände unverändert mit der Basis zuerst, auch das Merkmal eines Vorschlags, die Elemente nach Kennung und die Kanten nach Quelle, Ziel und Art geordnet, Weggefallenes und Hinzugekommenes gemischt und Kennungen mit Großbuchstaben vor solchen mit Kleinbuchstaben.",
+      "testRefs": [
+        {
+          "file": "tests/sicht-unterschied-zwei-staende.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-sicht-vorschlag-als-stand",
@@ -21958,7 +22125,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -21980,14 +22147,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22064,7 +22231,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22158,7 +22325,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22251,7 +22418,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22438,7 +22605,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22918,7 +23085,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -22951,7 +23118,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -23036,7 +23203,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -23058,21 +23225,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -23168,7 +23335,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -23265,7 +23432,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -23280,7 +23447,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -25358,13 +25525,31 @@
       "id": "TEST-vertrag-sicht-ausschnitt",
       "type": "TEST",
       "name": "Vertragstest Sicht-Ausschnitt",
-      "description": "Vertragstest SCHEMA-sicht-ausschnitt gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+      "description": "Vertragstest SCHEMA-sicht-ausschnitt gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht.",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-sicht-ausschnitt.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-vertrag-sicht-befund",
       "type": "TEST",
       "name": "Vertragstest Sicht-Befund",
-      "description": "Vertragstest SCHEMA-sicht-befund gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht."
+      "description": "Vertragstest SCHEMA-sicht-befund gegen das Paket @sigloch/graph-api-core: das erzeugte Beispiel wird angenommen, je Pflichtfeld auf jeder Ebene die Ablehnung. Läuft, sobald graphcode die Paketversion mit den Verträgen der Sicht einzieht.",
+      "testRefs": [
+        {
+          "file": "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts",
+          "tool": "vitest",
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2026-12-30T14:08:03.605Z"
+        }
+      ]
     },
     {
       "id": "TEST-vertrag-sicht-bild",
@@ -26186,7 +26371,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-30T13:13:47.687Z"
+          "ranAt": "2026-12-30T14:08:03.605Z"
         }
       ]
     },
@@ -55878,8 +56063,23 @@
       "type": "verify"
     },
     {
+      "source": "TEST-sicht-ausschnitt-fluesse",
+      "target": "REQ-sicht-ausschnitt-aus-definition",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-fluesse",
+      "target": "REQ-sicht-ausschnitt-eingabe",
+      "type": "verify"
+    },
+    {
       "source": "TEST-sicht-ausschnitt-fluss",
       "target": "REQ-sicht-ausschnitt-fluss",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-ausschnitt-gleich-gliederung",
+      "target": "REQ-sicht-ausschnitt-umgebung",
       "type": "verify"
     },
     {
@@ -55965,6 +56165,16 @@
     {
       "source": "TEST-sicht-unterschied-fehlend",
       "target": "REQ-sicht-unterschied-fehlend",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-unterschied-fluesse",
+      "target": "REQ-sicht-unterschied-eingabe",
+      "type": "verify"
+    },
+    {
+      "source": "TEST-sicht-unterschied-fluesse",
+      "target": "REQ-sicht-unterschied-zwei-staende",
       "type": "verify"
     },
     {
@@ -58534,5 +58744,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2293
+  "graphVersion": 2302
 }

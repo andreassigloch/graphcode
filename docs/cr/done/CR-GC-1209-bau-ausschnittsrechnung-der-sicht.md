@@ -39,9 +39,18 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 | Frage | Festlegung | Begründung |
 |---|---|---|
 
+keine
+
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Träger:** FUNC-sicht-ausschnitt ist `external` mit `realRef` auf `sichtAusschnitt` im Paket (Vorbild FUNC-chain-metrics); kein zweiter Knoten, keine Kopie der Rechnung (FAQ berechnung-einmal-im-paket, zwei-func-ein-symbol).
+- **Ein Test je Anforderung gegen das gebaute Paket:** je REQ eine Datei `tests/sicht-ausschnitt-<suffix>.test.ts` mit einem Kernfall auf festem Graphen und Fällen am eingefrorenen echten Modell (`tests/fixtures/graphcode-2026-12-23.graph.json`, Hilfen `tests/helpers/sicht-modell.ts`). Die langen Fallreihen der TEST-Beschreibungen laufen im Paket (CR-SM-540) und werden hier nicht nachgebaut.
+- **Integrationstest:** neuer TEST-sicht-ausschnitt-fluesse (verify auf REQ aus-definition und eingabe) für FLOW-sicht-definition (herein) und FLOW-sicht-ausschnitt (heraus, ein und zwei Stände), Vorbild 1208.
+- **Gleichheit mit den vier Gliederungen des Viewers:** neuer TEST-sicht-ausschnitt-gleich-gliederung (verify auf REQ umgebung; eine dauerhafte Eigenschaft des Repos, FAQ viewer-rechnet-nicht-nach). Der Viewer hat keinen Paketexport; verglichen wird mit seiner eingefrorenen Ausgabe `tests/fixtures/sicht-gliederung-viewer.json` (erzeugt aus `treeOf` des Viewers, Stand 59e85a5). Gleich sind mod (153 Paare) und uc (417); Ausnahmen exakt gezählt im Test.
+- **Vertragstest:** `npx graphcode vertragstest SCHEMA-sicht-ausschnitt`, gebunden an TEST-vertrag-sicht-ausschnitt (266 Fälle plus Beispiel).
+- **Lücke im Paket, nicht umgangen:** `sichtAusschnitt` liefert `SichtAusschnitt[]`, der Vertrag SichtAusschnitteSchema ist ein Tupel aus 1 oder 2; `npm run type-check` meldet in `tests/typbindung/bindungen.ts` TS2322. Behebung gehört ins Paket (Rückgabe `z.infer<typeof SichtAusschnitteSchema>`). `altlast.json` unverändert.
 
 ---
 

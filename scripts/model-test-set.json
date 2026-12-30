@@ -19504,6 +19504,162 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/sicht-ausschnitt-aus-definition.test.ts": {
+      "hash": "b1f8057110dbe471",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-eingabe.test.ts": {
+      "hash": "69708cc305c09c66",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-elemente.test.ts": {
+      "hash": "04f3958112b4c6d7",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-fluesse.test.ts": {
+      "hash": "8ac16bb5820742a1",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-fluss.test.ts": {
+      "hash": "34f8886d35afb461",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-gleich-gliederung.test.ts": {
+      "hash": "717bf8731444cff1",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/fixtures/sicht-gliederung-viewer.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-nennt-fehlendes.test.ts": {
+      "hash": "7d621e60391f0f82",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-pruefwert.test.ts": {
+      "hash": "c0f5922a7fceb22a",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-ausschnitt-umgebung.test.ts": {
+      "hash": "f513c461f437fb1c",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-darunter.test.ts": {
+      "hash": "a430cdb7c672f025",
+      "liest": [],
+      "laedt": [
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-ein-stand.test.ts": {
+      "hash": "d3075a2e70b9edb5",
+      "liest": [],
+      "laedt": [
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-eingabe.test.ts": {
+      "hash": "22883fde2a82774c",
+      "liest": [],
+      "laedt": [
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-fehlend.test.ts": {
+      "hash": "5fe32633897b14b6",
+      "liest": [],
+      "laedt": [
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-fluesse.test.ts": {
+      "hash": "2721f8e074689548",
+      "liest": [],
+      "laedt": [
+        "tests/fixtures/graphcode-2026-12-23.graph.json",
+        "tests/helpers/modell-kopie.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-unterschied-zwei-staende.test.ts": {
+      "hash": "3bd28906452b8583",
+      "liest": [],
+      "laedt": [
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/sicht-vorschlag-als-stand.test.ts": {
       "hash": "7438a4edf0f48543",
       "liest": [],
@@ -31019,6 +31175,22 @@
     },
     "tests/vertrag/SCHEMA-sicht-aufgeloest.vertrag.test.ts": {
       "hash": "3efe644b315080d6",
+      "liest": [],
+      "laedt": [
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-sicht-ausschnitt.vertrag.test.ts": {
+      "hash": "6d1e25221c319b66",
+      "liest": [],
+      "laedt": [
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts": {
+      "hash": "6e43b1964cc9cbf9",
       "liest": [],
       "laedt": [
         "tests/setup/git-env.setup.ts",

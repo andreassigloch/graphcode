@@ -37,9 +37,17 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 | Frage | Festlegung | Begründung |
 |---|---|---|
 
+keine
+
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Träger:** FUNC-sicht-unterschied ist `external` mit `realRef` auf `sichtUnterschied` im Paket (Vorbild FUNC-chain-metrics, wie 1209); kein zweiter Knoten, keine Kopie der Rechnung (FAQ familienfunktion-nicht-kopieren, zwei-func-ein-symbol).
+- **Ein Test je Anforderung gegen das gebaute Paket:** je REQ eine Datei `tests/sicht-unterschied-<suffix>.test.ts` auf festen Ausschnitten (Hilfe `tests/helpers/sicht-ausschnitte.ts`); die langen Fallreihen der TEST-Beschreibungen sind in den Dateien nachgebaut, soweit die Beschreibung sie nennt. Probe rot: falsche Erwartung in darunter und fehlend schlug fehl, danach zurückgesetzt.
+- **Integrationstest:** neuer TEST-sicht-unterschied-fluesse (verify auf REQ eingabe und zwei-staende, weil ein Testfall beide Flüsse zusammen prüft) für FLOW-sicht-unterschied-anfrage (herein, Ausschnitte der echten Ausschnittsrechnung am eingefrorenen Modell) und FLOW-sicht-befund (heraus, ein und zwei Stände). Das Werkzeug (FUNC-sicht-werkzeug) baut CR-GC-1212, nicht dieser CR.
+- **Vertragstest:** `npx graphcode vertragstest SCHEMA-sicht-befund`, gebunden an den schon vorhandenen TEST-vertrag-sicht-befund (128 Fälle; verworfen: Tupel zu kurz bei staende, Variante 2).
+- **Keine Lücke im Paket:** `npm run type-check` ist grün, `altlast.json` unverändert.
 
 ---
 
