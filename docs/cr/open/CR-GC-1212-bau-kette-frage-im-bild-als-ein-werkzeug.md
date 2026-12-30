@@ -17,7 +17,7 @@ Die Ablaufsteuerung erreicht die Kette über genau ein Werkzeug des Hosts: Sicht
 
 Träger und Anforderungen: REQ-kette-frage-im-bild-durchlauf, UC-zusammenhang-sehen; Anforderungen REQ-kette-frage-im-bild-durchlauf. Kontext ist der Ausschnitt `graph_context` der Wurzeln; kein handgeschriebener Umfang. Vor jedem Testlauf `graph_tests({changeSet})`, die volle Suite erst vor dem Schließen. Jede neue Testdatei wurde rot gesehen und nennt genau eine TEST-Kennung im Kopf.
 
-Voraussetzung: `@sigloch/graph-api-core` in einer veröffentlichten, gepinnten Version, die die Sicht-Verträge (`sicht.ts`) trägt. Kein `npm link`. Verträge nur aus diesem Paket.
+Voraussetzung: `@sigloch/graph-api-core` mit den Sicht-Verträgen (`sicht.ts`). Im Strang zeigt der Verweis von Arbeitsordner zu Arbeitsordner (FAQ `link-modus-bedienen`), kein `npm link`; geschlossen wird gegen die veröffentlichte Version, deren Untergrenze derselbe Commit hebt. Verträge nur aus diesem Paket.
 
 Reihenfolge: nach CR-GC-1208, CR-GC-1209, CR-GC-1210 und CR-GC-1211 (die vier Funktionen der Kette; untereinander unabhängig, eine Gruppe).
 

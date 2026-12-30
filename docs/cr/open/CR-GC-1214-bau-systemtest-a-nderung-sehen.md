@@ -17,7 +17,7 @@ Der Use Case Änderung sehen läuft über das Werkzeug eines Wegwerf-Hosts auf e
 
 Träger und Anforderungen: UC-aenderung-sehen, REQ-systemtest-aenderung-sehen, REQ-aenderung-im-bild; Anforderungen REQ-systemtest-aenderung-sehen, REQ-aenderung-im-bild. Kontext ist der Ausschnitt `graph_context` der Wurzeln; kein handgeschriebener Umfang. Vor jedem Testlauf `graph_tests({changeSet})`, die volle Suite erst vor dem Schließen. Jede neue Testdatei wurde rot gesehen und nennt genau eine TEST-Kennung im Kopf.
 
-Voraussetzung: `@sigloch/graph-api-core` in einer veröffentlichten, gepinnten Version, die die Sicht-Verträge (`sicht.ts`) trägt. Kein `npm link`. Verträge nur aus diesem Paket.
+Voraussetzung: `@sigloch/graph-api-core` mit den Sicht-Verträgen (`sicht.ts`). Im Strang zeigt der Verweis von Arbeitsordner zu Arbeitsordner (FAQ `link-modus-bedienen`), kein `npm link`; geschlossen wird gegen die veröffentlichte Version, deren Untergrenze derselbe Commit hebt. Verträge nur aus diesem Paket.
 
 Reihenfolge: nach CR-GC-1212 (Kette und Werkzeug); die Meilensteine der Use Cases folgen einander.
 

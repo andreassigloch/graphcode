@@ -15,9 +15,9 @@ Aus dem Befund entsteht ein SVG-Bild, 390 px breit, mit Kennungen, Marken, Kopfz
 
 ## Umfang
 
-Träger und Anforderungen: FUNC-sicht-zeichnen; Anforderungen REQ-sicht-bild-form, REQ-sicht-bild-handylesbar, REQ-sicht-bild-kennung, REQ-sicht-bild-nur-ausschnitt, REQ-sicht-bild-nennt-stand, REQ-sicht-bild-fehlend, REQ-sicht-bild-marken, REQ-sicht-bild-vorschlag-getrennt. Kontext ist der Ausschnitt `graph_context` der Wurzeln; kein handgeschriebener Umfang. Vor jedem Testlauf `graph_tests({changeSet})`, die volle Suite erst vor dem Schließen. Jede neue Testdatei wurde rot gesehen und nennt genau eine TEST-Kennung im Kopf.
+Träger und Anforderungen: FUNC-sicht-zeichnen; Anforderungen REQ-sicht-bild-form, REQ-sicht-bild-handylesbar, REQ-sicht-bild-kennung, REQ-sicht-bild-nur-ausschnitt, REQ-sicht-bild-nennt-stand, REQ-sicht-bild-fehlend, REQ-sicht-bild-marken, REQ-sicht-bild-vorschlag-getrennt, REQ-sicht-bild-kantenzeile, REQ-sicht-bild-eingabe. Neu: eine reine Funktion `sichtZeichnen(befund: unknown): SichtBild` in `src/projections/sicht-zeichnen.ts`; sie parst den Befund gegen `SichtBefundSchema`, ein Verstoß wirft, und sie liest weder Dateien noch die Uhr. Farben, Größe des Einzugs und Schriftart sind Gestaltung des Baus innerhalb der drei Invarianten (`SichtBildbreiteSchema`, `SichtSchriftgroesseSchema`, `SichtRahmenbreiteSchema`). Kontext ist der Ausschnitt `graph_context` der Wurzeln; kein handgeschriebener Umfang. Vor jedem Testlauf `graph_tests({changeSet})`, die volle Suite erst vor dem Schließen. Jede neue Testdatei wurde rot gesehen und nennt genau eine TEST-Kennung im Kopf.
 
-Voraussetzung: `@sigloch/graph-api-core` in einer veröffentlichten, gepinnten Version, die die Sicht-Verträge (`sicht.ts`) trägt. Kein `npm link`. Verträge nur aus diesem Paket.
+Voraussetzung: `@sigloch/graph-api-core` mit den Sicht-Verträgen (`sicht.ts`). Im Strang zeigt der Verweis von Arbeitsordner zu Arbeitsordner (FAQ `link-modus-bedienen`), kein `npm link`; geschlossen wird gegen die veröffentlichte Version, deren Untergrenze derselbe Commit hebt. Verträge nur aus diesem Paket.
 
 ## Abnahme
 
