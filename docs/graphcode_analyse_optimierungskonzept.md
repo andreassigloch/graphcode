@@ -386,7 +386,7 @@ bleibt), Preis.
 | Gesamt-Impact, Fall 1 (graphcode) | `gesamt-impact-2026-10-10/` | Rangfolge gegen Analyse und Blindurteil; nach Ergänzung in Kenntnis des Ergebnisses gleich |
 | Gesamt-Impact, Fall 2 (energymanager) | `gesamt-impact-fall2-2026-10-10/` | Rangfolge gegen das Blindurteil |
 | Gesamt-Impact, Fall 3 (sigllm) | `gesamt-impact-fall3-2026-10-10/` | fremd verfasste Entwürfe, Gutachter mit allen Anforderungen |
-| Kennzahlen der drei Fälle | `gesamt-impact-gegenueberstellung-2026-10-10.md` | Paare: stimmt, widerspricht, gleich |
+| Kennzahlen der drei Fälle | `gesamt-impact-gegenueberstellung-2026-10-10.md` | nur Zahlen der drei Fälle nebeneinander, kein Schluss; die Paarzählung steht im Flächen-Spike |
 | Umfang und Flächen | `flaechen-2026-10-11/` | Umfang trägt; Fläche trennt Modelle, kaum Entwürfe |
 | Tieferlegen in sigllm | `flaechen-2026-10-11/`, Teil Tieferlegen | 11 von 18 Gegenmaßnahmen; Risiken mit einem Träger 2 auf 11 von 16 |
 | Fluss trennen im energymanager | `flaechen-2026-10-11/`, Teil Fluss trennen | fünf Ketten besser, keine schlechter; die heutigen Kennzahlen sehen es nicht |
