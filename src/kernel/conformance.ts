@@ -90,8 +90,27 @@ export function liveTestCases(source: string, fileName: string): string[] {
   return [...lebend];
 }
 
+type ParsedFacts = Omit<FileFacts, 'exists'>;
+
+/** Je Datei der zuletzt gelesene Text und seine Fakten. */
+const lastParsed = new Map<string, { source: string; facts: ParsedFacts }>();
+
+/**
+ * Die Fakten einer Datei. Gleicher Text, gleiche Fakten: zerlegt wird nur nach einer Änderung, sonst zerlegte jede
+ * volle Auswertung jede gebundene Datei neu. Verglichen wird der Text selbst, nicht der Zeitstempel. Der Aufrufer
+ * bekommt eine Kopie.
+ */
+function parseFileFacts(source: string, fileName: string): ParsedFacts {
+  let entry = lastParsed.get(fileName);
+  if (entry?.source !== source) {
+    entry = { source, facts: parseSource(source, fileName) };
+    lastParsed.set(fileName, entry);
+  }
+  return structuredClone(entry.facts);
+}
+
 /** Every declared symbol name in a source file — the compiler's own parser. */
-function parseFileFacts(source: string, fileName: string): Omit<FileFacts, 'exists'> {
+function parseSource(source: string, fileName: string): ParsedFacts {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
   const declaredSymbols = new Set<string>();
   const testCases = new Set<string>();
