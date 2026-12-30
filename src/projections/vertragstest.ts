@@ -898,8 +898,8 @@ const exportZiel = (v: unknown): string | undefined => {
 /**
  * Der Paket-Spezifikator eines external-SCHEMA. Aus `packages/<name>/src/<pfad>.ts` wird `dist/<pfad>.js`;
  * in Frage kommen die Exports des installierten Pakets, deren Zielverzeichnis dieses Verzeichnis enthaelt,
- * davon die mit dem laengsten. Genau einer von ihnen muss das Symbol tragen; sonst Fehler mit der Liste.
- * Kein Fallback auf einen anderen Export.
+ * davon die mit dem laengsten. Tragen mehrere das Symbol, muss es in allen dasselbe Objekt sein (dann gewinnt der
+ * kuerzeste Spezifikator, bei Gleichstand der nach Codepoint erste); sonst Fehler mit der Liste. Kein anderer Fallback.
  */
 async function loeseAuf(
   e: PaketVertrag,
@@ -928,7 +928,12 @@ async function loeseAuf(
       nichtLadbar.push(`${spezifikator}: ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
     }
   }
-  if (treffer.length > 1) throw new Error(`Symbol ${e.symbol} steht in mehreren Exports von ${e.paket}: ${treffer.map((t) => t.spezifikator).join(', ')}`);
+  if (treffer.length > 1) {
+    // Dasselbe Objekt in allen: der kürzeste Spezifikator gewinnt, bei Gleichstand der nach Codepoint erste (CR-GC-1223).
+    const [erster, ...rest] = treffer;
+    if (!rest.every((t) => t.modul[e.symbol] === (erster as (typeof treffer)[number]).modul[e.symbol])) throw new Error(`Symbol ${e.symbol} steht in mehreren Exports von ${e.paket}: ${treffer.map((t) => t.spezifikator).join(', ')}`);
+    treffer.sort((a, b) => a.spezifikator.length - b.spezifikator.length || (a.spezifikator < b.spezifikator ? -1 : 1));
+  }
   if (treffer.length === 0) {
     throw new Error(`Symbol ${e.symbol} steht in keinem Export von ${e.paket} (geprüft: ${kandidaten.join(', ')}): Symbol ist kein Zod-Schema, vermutlich nur ein TS-Typ${nichtLadbar.length > 0 ? `; nicht ladbar: ${nichtLadbar.join('; ')}` : ''}`);
   }

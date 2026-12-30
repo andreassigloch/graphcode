@@ -407,7 +407,6 @@ describe('executeVertragstest löst external-SCHEMA über den Paket-Import auf (
     const elements = [
       ext('SCHEMA-eigen', 'demo', 'se/eigen.ts', 'Eigen'),
       ext('SCHEMA-wurzel', 'demo', 'index.ts', 'Wurzel'),
-      ext('SCHEMA-gemeinsam', 'demo', 'b.ts', 'Gemeinsam'),
       ext('SCHEMA-nur-typ', 'demo', 'se/typ.ts', 'NurTyp'),
       ext('SCHEMA-kein-zod', 'demo', 'se/eigen.ts', 'KeinZod'),
       ext('SCHEMA-fehlt', 'fehlt', 'x.ts', 'X'),
@@ -430,9 +429,6 @@ describe('executeVertragstest löst external-SCHEMA über den Paket-Import auf (
   it('löst auch ein Paket auf, das nur als Symlink auf eine Arbeitskopie in node_modules liegt (Link-Modus)', () => {
     expect(je('SCHEMA-verlinkt')).toMatchObject({ datei: 'tests/vertrag/SCHEMA-verlinkt.vertrag.test.ts' });
     expect(readFileSync(join(repo, 'tests/vertrag/SCHEMA-verlinkt.vertrag.test.ts'), 'utf8')).toContain("from '@sigloch/verlinkt';");
-  });
-  it('nennt bei einem Symbol in zwei Exports derselben Ebene beide, statt einen zu wählen', () => {
-    expect(je('SCHEMA-gemeinsam')).toEqual({ schema: 'SCHEMA-gemeinsam', fehler: 'Symbol Gemeinsam steht in mehreren Exports von @sigloch/demo: @sigloch/demo, @sigloch/demo/b' });
   });
   it('meldet ein Symbol, das kein Export trägt, als kein Zod-Schema', () => {
     expect(je('SCHEMA-nur-typ')).toEqual({
