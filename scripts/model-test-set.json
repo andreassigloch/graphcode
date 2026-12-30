@@ -19604,6 +19604,106 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/sicht-bild-eingabe.test.ts": {
+      "hash": "54c3ab3aa9333ba6",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-fehlend.test.ts": {
+      "hash": "0edbb9b277c18bec",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-form.test.ts": {
+      "hash": "3f036ba8fc039b8d",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-handylesbar.test.ts": {
+      "hash": "5b25076d960535be",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-kantenzeile.test.ts": {
+      "hash": "cadf0b87d9bc722f",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-kennung.test.ts": {
+      "hash": "59fc758d4221fcaf",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-marken.test.ts": {
+      "hash": "3f378c57604bd7cd",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-nennt-stand.test.ts": {
+      "hash": "5baeca850722ccc4",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-nur-ausschnitt.test.ts": {
+      "hash": "65cf2d5a89f1a50b",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-bild-vorschlag-getrennt.test.ts": {
+      "hash": "7d217d47cf6a539d",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/sicht-unterschied-darunter.test.ts": {
       "hash": "a430cdb7c672f025",
       "liest": [],
@@ -19694,6 +19794,26 @@
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
         "tests/helpers/sicht-repo.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-zeichnen-anfrage.test.ts": {
+      "hash": "38e654f5f1810b65",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-zeichnen-bild.test.ts": {
+      "hash": "e171b7b9eac4dbb4",
+      "liest": [],
+      "laedt": [
+        "src/projections/sicht-zeichnen.ts",
+        "tests/helpers/sicht-befund.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -31191,6 +31311,14 @@
     },
     "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts": {
       "hash": "6e43b1964cc9cbf9",
+      "liest": [],
+      "laedt": [
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-sicht-bild.vertrag.test.ts": {
+      "hash": "53eb7421a7624c57",
       "liest": [],
       "laedt": [
         "tests/setup/git-env.setup.ts",
