@@ -11,7 +11,8 @@
   ],
   "erlaubtePfade": [
     "docs/messung/kennzahlen.md",
-    "docs/messung/testauswahl.jsonl"
+    "docs/messung/testauswahl.jsonl",
+    "docs/messung/testdefinitionen.md"
   ],
   "erlaubteTreffer": [
     "noreply@anthropic.com",

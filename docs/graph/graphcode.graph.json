@@ -23749,7 +23749,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:42:15.519Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
@@ -59883,5 +59883,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2434
+  "graphVersion": 2435
 }
