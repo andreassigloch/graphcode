@@ -1,5 +1,5 @@
 {
-  "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty",
+  "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty",
   "zeilen": [
     {
       "id": "T-V4",
@@ -7,11 +7,11 @@
       "titel": "Kopplung Modell ↔ Code",
       "frage": "Ist das Modell zu 100 % gekoppelt, ohne ein Abbild des ganzen Codes zu sein?",
       "kriterium": "Urteil `kongruent`, Bindungsquote 100 %, Verträge an der Modulgrenze 100 % modelliert",
-      "wert": "gedriftet, Bindung 160/161 (99 %), Grenzmenge SCHEMA 45/46, 11 feste Werte nicht gezählt",
+      "wert": "gedriftet, Bindung 187/188 (99 %), Grenzmenge SCHEMA 47/49, 11 feste Werte nicht gezählt",
       "urteil": "nicht bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-V2",
@@ -19,11 +19,11 @@
       "titel": "Vertragsrand",
       "frage": "Ist der Rand jeder Blackbox schmal?",
       "kriterium": "0 Befunde über Schwelle (BW-02: > 5 SCHEMA)",
-      "wert": "BW-02 14 bei 18 Whiteboxes",
+      "wert": "BW-02 15 bei 18 Whiteboxes",
       "urteil": "nicht bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-H2",
@@ -33,9 +33,9 @@
       "kriterium": "jede Regel steht in der Matrix, jede genannte ID existiert",
       "wert": "Matrix = Katalog",
       "urteil": "bestanden",
-      "datum": "2026-12-30",
+      "datum": "2026-12-31",
       "seit": "2026-12-05",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-M4",
@@ -45,9 +45,9 @@
       "kriterium": "12/12 Prüfungen grün, 3 Rotkontrollen schlagen an",
       "wert": "12/12 grün",
       "urteil": "bestanden",
-      "datum": "2026-12-30",
+      "datum": "2026-12-31",
       "seit": "2026-11-15",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-E8",
@@ -55,11 +55,11 @@
       "titel": "Werkzeuglatenz",
       "frage": "Ist der Graph schnell genug für die Schleife?",
       "kriterium": "Runde lesen → Status → Vorschlag → Anwenden < 200 ms (feste Eingabe)",
-      "wert": "Median 2856 ms bei 2000 Knoten",
+      "wert": "Median 3462.5 ms bei 2000 Knoten",
       "urteil": "nicht bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-E1",
@@ -67,11 +67,11 @@
       "titel": "Graph statt Grep",
       "frage": "Nutzt der Agent den Graphen, wo der Graph die Antwort hat?",
       "kriterium": "`graph_impact` bei CRs mit Löschung aufgerufen (keine Schwelle)",
-      "wert": "7 von 20 CRs mit Löschung riefen graph_impact (jüngste 20; zuletzt CR-GC-1129: nein)",
+      "wert": "6 von 20 CRs mit Löschung riefen graph_impact (jüngste 20; zuletzt CR-GC-1241: nein)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-21",
-      "seit": "2026-12-21",
-      "stempel": "commit ae31b01f"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "commit 6ec0a173"
     },
     {
       "id": "T-E2",
@@ -79,11 +79,11 @@
       "titel": "Whitebox-Kontext",
       "frage": "Enthält die Whitebox (`graph_impact`, Tiefe 1) die geänderten Nachbarn des Umfangs? Wie viele Anhängepunkte (bestehender Knoten, gleicher Inhalt, nur neue Kanten) wählte der CR außerhalb der Whitebox?",
       "kriterium": "100 % der geänderten Knoten außerhalb des Umfangs in der Whitebox aus `graph_impact` (Tiefe 1) bei |W|/|G| ≤ 0,05; Anhängepunkte als Zahl, ohne Schwelle (jüngste 10 CR-Commits)",
-      "wert": "5/10 Jobs: CR-GC-1211: Umfang 12, außerhalb 10/11 in W (graph_impact), 10/11 in C (graph_context), 10/11 in W+C; |W| 42 (0.016 des Modells), |C| 33, |W+C| 46; Anhängepunkte 2, davon 0 außerhalb W; CR-GC-1223: Umfang 1, außerhalb 0/19 in W (graph_impact), 0/19 in C (graph_context), 0/19 in W+C; |W| 6 (0.002 des Modells), |C| 12, |W+C| 14; Anhängepunkte 12, davon 12 außerhalb W; CR-GC-1151: Umfang 2, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 13 (0.006 des Modells), |C| 13, |W+C| 18; Anhängepunkte 0, davon 0 außerhalb W; CR-GC-1142: Umfang 20, außerhalb 2/7 in W (graph_impact), 7/7 in C (graph_context), 7/7 in W+C; |W| 60 (0.026 des Modells), |C| 131, |W+C| 143; Anhängepunkte 9, davon 2 außerhalb W; CR-GC-1134: Umfang 15, außerhalb 0/2 in W (graph_impact), 0/2 in C (graph_context), 0/2 in W+C; |W| 75 (0.032 des Modells), |C| 87, |W+C| 105; Anhängepunkte 15, davon 7 außerhalb W; CR-GC-1134: Umfang 11, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 52 (0.023 des Modells), |C| 65, |W+C| 78; Anhängepunkte 19, davon 12 außerhalb W; CR-GC-1136: Umfang 1, außerhalb 0/1 in W (graph_impact), 0/1 in C (graph_context), 0/1 in W+C; |W| 5 (0.002 des Modells), |C| 4, |W+C| 5; Anhängepunkte 1, davon 0 außerhalb W; CR-GC-1135: Umfang 1, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 7 (0.003 des Modells), |C| 6, |W+C| 7; Anhängepunkte 1, davon 0 außerhalb W; CR-GC-1134: Umfang 1, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 2 (0.001 des Modells), |C| 2, |W+C| 2; Anhängepunkte 31, davon 31 außerhalb W; CR-GC-1131: Umfang 8, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 22 (0.01 des Modells), |C| 23, |W+C| 26; Anhängepunkte 3, davon 2 außerhalb W; Kalibrierung J1: Umfang 1, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 2 (0.154 des Modells), |C| 11, |W+C| 11; Anhängepunkte 0, davon 0 außerhalb W",
+      "wert": "5/10 Jobs: CR-GC-1241: Umfang 14, außerhalb 4/8 in W (graph_impact), 5/8 in C (graph_context), 8/8 in W+C; |W| 78 (0.026 des Modells), |C| 117, |W+C| 146; Anhängepunkte 0, davon 0 außerhalb W; CR-GC-1212: Umfang 9, außerhalb 0/10 in W (graph_impact), 0/10 in C (graph_context), 0/10 in W+C; |W| 30 (0.01 des Modells), |C| 38, |W+C| 48; Anhängepunkte 0, davon 0 außerhalb W; CR-GC-1241: Umfang 10, außerhalb 7/19 in W (graph_impact), 18/19 in C (graph_context), 18/19 in W+C; |W| 63 (0.021 des Modells), |C| 104, |W+C| 126; Anhängepunkte 10, davon 4 außerhalb W; CR-GC-1240: Umfang 3, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 40 (0.014 des Modells), |C| 69, |W+C| 83; Anhängepunkte 14, davon 9 außerhalb W; CR-GC-1230: Umfang 3, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 156 (0.057 des Modells), |C| 210, |W+C| 264; Anhängepunkte 24, davon 20 außerhalb W; CR-GC-1226: Umfang 1, außerhalb 0/2 in W (graph_impact), 0/2 in C (graph_context), 0/2 in W+C; |W| 15 (0.006 des Modells), |C| 19, |W+C| 26; Anhängepunkte 33, davon 29 außerhalb W; CR-GC-1217: Umfang 4, außerhalb 2/2 in W (graph_impact), 2/2 in C (graph_context), 2/2 in W+C; |W| 9 (0.003 des Modells), |C| 7, |W+C| 10; Anhängepunkte 0, davon 0 außerhalb W; CR-GC-1216: Umfang 4, außerhalb 2/2 in W (graph_impact), 2/2 in C (graph_context), 2/2 in W+C; |W| 9 (0.003 des Modells), |C| 7, |W+C| 10; Anhängepunkte 0, davon 0 außerhalb W; CR-GC-1229: Umfang 3, außerhalb 1/1 in W (graph_impact), 1/1 in C (graph_context), 1/1 in W+C; |W| 18 (0.007 des Modells), |C| 8, |W+C| 18; Anhängepunkte 1, davon 0 außerhalb W; CR-GC-1215: Umfang 4, außerhalb 2/2 in W (graph_impact), 2/2 in C (graph_context), 2/2 in W+C; |W| 9 (0.003 des Modells), |C| 7, |W+C| 10; Anhängepunkte 0, davon 0 außerhalb W; Kalibrierung J1: Umfang 1, außerhalb 0/0 in W (graph_impact), 0/0 in C (graph_context), 0/0 in W+C; |W| 2 (0.154 des Modells), |C| 11, |W+C| 11; Anhängepunkte 0, davon 0 außerhalb W",
       "urteil": "nicht bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-O1",
@@ -91,11 +91,11 @@
       "titel": "Kettenkennzahlen",
       "frage": "Lassen sich die acht Kennzahlen deterministisch richtig rechnen?",
       "kriterium": "Referenzkette reproduziert; ≥ 90 % der Ketten auswertbar",
-      "wert": "Referenzkette reproduziert; 82 von 102 Ketten bewertbar (80 %, 10 Graphen); nicht gerechnet: syncDepth, errorPathDepth, answerPath",
+      "wert": "Referenzkette reproduziert; 85 von 105 Ketten bewertbar (81 %, 10 Graphen); nicht gerechnet: syncDepth, errorPathDepth, answerPath",
       "urteil": "nicht bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-O5",
@@ -105,9 +105,9 @@
       "kriterium": "Modularität Q und Innenanteil vor und nach den Umbauzügen (Probelauf im Wegwerf-Store, keine Schwelle)",
       "wert": "Lauf A (greedy): 1 Zug; Q -0.072 → -0.072; Innenanteil 46.2 % → 46.2 %",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
+      "datum": "2026-12-31",
       "seit": "2026-12-13",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "T-M3",
@@ -115,11 +115,11 @@
       "titel": "Steuern über die Historie",
       "frage": "Kommt die Arbeit am Modell voran?",
       "kriterium": "Fehler bleiben 0; eine erreichte Marke fällt nicht zurück; die Befunde je Stufe ohne Plan fallen oder sind abgenommen (hier geurteilt: Fehler und Marken)",
-      "wert": "24 Stände ad3ae64..9c7a3fd; Fehler höchstens 0; Marken SRR → SRR; Befunde ohne Plan 223 → 108 (Anforderung 8→8, Funktion 16→16, Datenfluss 3→3, Modul 38→38, Schema 4→4, Test 8→8, Bindung 146→31); Plan 648 → 664",
+      "wert": "24 Stände 2c8aa11..d62d2f9; Fehler höchstens 0; Marken SRR → SRR; Befunde ohne Plan 109 → 144 (Anforderung 8→8, Funktion 16→17, Datenfluss 3→3, Modul 38→41, Schema 4→7, Test 8→7, Bindung 32→61); Plan 664 → 704",
       "urteil": "bestanden",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G3",
@@ -127,11 +127,11 @@
       "titel": "Steuerwert, Überschreitungen je Steuerregel",
       "frage": "Wo ist der Schnitt am schlechtesten?",
       "kriterium": "Steuerwert und Überschreitungen je Steuerregel (keine Schwelle)",
-      "wert": "Steuerwert 22.75 bei BW-02 FUNC-block-grounding; Überschreitungen: BW-02 14, CR-01 15, MT-02 1, R-04 7, RD-04 11 (Stand 9c7a3fd)",
+      "wert": "Steuerwert 28.25 bei BW-02 FUNC-block-grounding; Überschreitungen: BW-02 15, CR-01 16, MT-02 1, R-04 7, RD-04 15 (Stand d62d2f9)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G4",
@@ -139,11 +139,11 @@
       "titel": "Testergebnis je Anforderung",
       "frage": "Ist belegt, was gefordert ist?",
       "kriterium": "Testergebnis je Anforderung (keine Schwelle)",
-      "wert": "399 von 450 Anforderungen bestanden, 3 rot, 38 nie gelaufen (Stand 9c7a3fd)",
+      "wert": "412 von 477 Anforderungen bestanden, 0 rot, 51 nie gelaufen (Stand d62d2f9)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G5",
@@ -151,11 +151,11 @@
       "titel": "Ketten bewertbar",
       "frage": "Sind die Kettenanalysen möglich?",
       "kriterium": "Ketten bewertbar im eigenen Modell (keine Schwelle)",
-      "wert": "40 von 40 Ketten bewertbar (Stand 9c7a3fd)",
+      "wert": "43 von 43 Ketten bewertbar (Stand d62d2f9)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G6",
@@ -163,11 +163,11 @@
       "titel": "Schlupf, bereinigt",
       "frage": "Spart der Graph Testzeit?",
       "kriterium": "Folge ohne Schlupf, bereinigt (keine Schwelle)",
-      "wert": "Folge ohne Schlupf 52 CRs der Spur CODE; CODE-CRs mit Schlupf 49 von 213",
+      "wert": "Folge ohne Schlupf 78 CRs der Spur CODE; CODE-CRs mit Schlupf 49 von 239",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-28",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G7",
@@ -175,11 +175,11 @@
       "titel": "Bindung der Blackbox- und Schnittstellen-Tests",
       "frage": "Trägt die Zusage hinter der Auswahl?",
       "kriterium": "Bindung der Blackbox- und Schnittstellen-Tests (keine Schwelle)",
-      "wert": "Blackbox 103/119, Schnittstelle 160/160 (CR-GC-1199)",
+      "wert": "Blackbox 92/107, Schnittstelle 216/216 (CR-GC-1241)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-28",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G9",
@@ -187,11 +187,11 @@
       "titel": "Dauer Auswahl gegen Volllauf",
       "frage": "Spart der Graph Testzeit?",
       "kriterium": "Dauer Auswahl gegen Volllauf (keine Schwelle)",
-      "wert": "Auswahl 585 s gegen Volllauf 1123 s, Rechenzeit (CR-GC-1199)",
+      "wert": "Auswahl 1014 s gegen Volllauf 1062 s, Rechenzeit (CR-SM-546)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-28",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     },
     {
       "id": "G13",
@@ -199,11 +199,11 @@
       "titel": "Reichweite des Graph-Anteils der Testauswahl",
       "frage": "Trifft der Graph die Tests, die die geänderte Datei laden?",
       "kriterium": "Reichweite des Graph-Anteils der Testauswahl (keine Schwelle)",
-      "wert": "Graph-Anteil trifft 386 von 864 direkt importierenden Tests (45 %); 1995 von 6209 gewählten Tests laden die geänderte Datei (32 %)",
+      "wert": "Graph-Anteil trifft 439 von 932 direkt importierenden Tests (47 %); 1880 von 6285 gewählten Tests laden die geänderte Datei (30 %)",
       "urteil": "ohne Schwelle",
-      "datum": "2026-12-30",
-      "seit": "2026-12-30",
-      "stempel": "graph ab5f440a82d5 (2678/6296) · policy graphcode.config.jsonc · rules 55.0.0 · code 9c7a3fd8+dirty"
+      "datum": "2026-12-31",
+      "seit": "2026-12-31",
+      "stempel": "graph 44116cd691e1 (2955/7072) · policy graphcode.config.jsonc · rules 55.0.0 · code d62d2f93+dirty"
     }
   ]
 }
