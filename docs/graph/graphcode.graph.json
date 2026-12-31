@@ -1975,6 +1975,12 @@
       "commitRef": "85e17fa"
     },
     {
+      "id": "CR-GC-1250",
+      "type": "CR",
+      "name": "Systemknoten sagt, was graphcode leistet; 17 lose Funktionen in die vier Blöcke einordnen",
+      "description": "docs/cr/open/CR-GC-1250-systemknoten-sagt-was-graphcode-leistet-.md"
+    },
+    {
       "id": "CR-GC-126",
       "type": "CR",
       "name": "Query-Layer: Cypher, korrekte Impact-Richtung (KNOW statt guess)",
@@ -65606,5 +65612,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2526
+  "graphVersion": 2527
 }
