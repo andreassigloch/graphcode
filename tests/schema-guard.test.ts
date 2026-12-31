@@ -154,10 +154,8 @@ describe('harness schema-drift guard (CR-GC-249 integration)', () => {
 
   function newHarness(systemId?: string): GraphCodeHarness {
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    return new GraphCodeHarness(makeConfig(tmp, systemId), storage, undefined, {
-      lockDir: markerDir,
-      storePath: kuzuPath,
-    });
+    return new GraphCodeHarness({ config: makeConfig(tmp, systemId), storage, lockDir: markerDir,
+      storePath: kuzuPath });
   }
 
   it('first run stamps the fingerprint and does not reseed (empty store)', async () => {

@@ -103,8 +103,7 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
       mkdirSync(join(tmp, '.graphcode'), { recursive: true });
       const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, '.graphcode/kuzu') });
       harness = new GraphCodeHarness(
-        { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'agent', preCommitTimeout: 5000 },
-        storage,
+        { config: { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'agent', preCommitTimeout: 5000 }, storage }
       );
       await harness.initialize();
       tools = bindToolsToHarness(harness);

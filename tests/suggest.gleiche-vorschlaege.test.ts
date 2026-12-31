@@ -46,7 +46,7 @@ const zeile = (s: GraphSuggestResult['suggestions'][number]) =>
 
 async function mitRig<T>(fn: (h: GraphCodeHarness, res: GraphSuggestResult) => Promise<T>): Promise<T> {
   const tmp = mkdtempSync(join(tmpdir(), 'graphcode-suggest-gleich-'));
-  const harness = new GraphCodeHarness(makeSteeringConfig(tmp), new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+  const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
   try {
     await harness.initialize();
     await harness.importGraph(DIVERGENCE_FIXTURE);

@@ -41,7 +41,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-single-door-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
     // CR-GC-1194: ein neu gebundener testRef braucht die Datei.

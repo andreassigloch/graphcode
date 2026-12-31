@@ -115,7 +115,7 @@ describe('TEST-formate-name: der stille name=uid-Fallback wird laut (CR-GC-321)'
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-formate-name-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(SEED);
     tools = bindToolsToHarness(harness);
@@ -371,7 +371,7 @@ describe('CR-GC-536: der Zeilenumbruch erzeugt keinen Phantom-Knoten mehr (ITEM-
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-formate-phantom-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(SEED);
     tools = bindToolsToHarness(harness);

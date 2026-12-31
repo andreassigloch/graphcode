@@ -59,12 +59,27 @@ Wer die Harness benutzt, verlangt nur den Zugang, den der Vertrag beschreibt, ni
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Der Zugang ist ein geschlossenes Objekt mit benannten Funktionen.** Ein offenes Objekt verlangt vom Gegenüber beliebige Zusatzfelder; keine Klasse passt darauf. Das gilt auch für den Eingabeprüfer im Werkzeugregister.
+- **Wer hinter dem Zugang die echte Harness oder das echte Hook-System braucht, prüft das beim Eintritt** und bricht sonst mit klarer Meldung ab. Der Typ verlangt nur den Zugang.
+- **Die pre-commit-Stufe ist eine eigene Funktion (FUNC-precommit-hooks).** Das Änderungskommando war als Bauanfrage des Hook-Systems eingetragen, ist aber ein späterer Aufruf. Sie erfüllt jetzt REQ-precommit-timeout.
+- **Das Sitzungsende gibt seinen Griff als Antwort zurück** (SCHEMA-session-lifecycle): Abräumschritt anmelden, Auslöser binden, beenden.
+- **SCHEMA-messung-stempel und sein Fluss entfallen.** Die Funktion gibt genau eines zurück, den Messaufbau, und der enthält den Stempel. Der Vertragstest des Messaufbaus prüft ihn mit.
+- **SCHEMA-hook-result ist die Liste** der Ergebnisse, je Hook eines; so gibt der Code sie zurück.
+- **Rot-Probe:** Feld `installTriggers` im Griff des Sitzungsendes umbenannt, der Typprüfer meldet die Bindung von FUNC-session-shutdown (TS2419); zurückgenommen.
+
+**Inkompatible Änderungen für Nutzer des Pakets** (es gibt keinen Changelog, deshalb hier und in der Commit-Nachricht):
+
+- `new GraphCodeHarness({ config, storage, … })` statt mehrerer Argumente.
+- `new HookSystem({ preCommitTimeout })`; der Typ-Export `HookSystemConfig` entfällt.
+- `HookSystem.runPreCommitHooks(…)` wird zur Funktion `runPreCommitHooks({ hooks, commands })`.
+
+In graphanalyze steht der Konstruktor nur in einem Kommentar von `rig/moneyflow-struktur/driver.mjs`; dort war nichts umzustellen.
 
 ---
 

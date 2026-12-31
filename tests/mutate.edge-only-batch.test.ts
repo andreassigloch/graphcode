@@ -76,7 +76,7 @@ describe('TEST-edge-only-batch: edges between existing nodes need no type sectio
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-edge-only-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(SEED);
     tools = bindToolsToHarness(harness);

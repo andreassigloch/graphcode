@@ -43,7 +43,7 @@ interface Rig {
 async function makeRig(fixture: FixtureGraph): Promise<Rig> {
   const tmp = mkdtempSync(join(tmpdir(), 'graphcode-addnode-'));
   const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-  const harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+  const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
   await harness.initialize();
   await harness.importGraph(fixture);
   return { tmp, harness, tools: bindToolsToHarness(harness) };

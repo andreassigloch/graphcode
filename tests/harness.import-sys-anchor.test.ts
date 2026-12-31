@@ -66,7 +66,7 @@ describe('TEST-import-sys-anchor: every import leaves exactly one SYS (CR-GC-302
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-import-sys-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 

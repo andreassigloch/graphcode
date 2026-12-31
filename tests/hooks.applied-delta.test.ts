@@ -51,7 +51,7 @@ describe('Gate gibt post-apply-Hooks AppliedDelta als Daten', () => {
     const config: HarnessConfig = {
       repoRoot: tmp, scope: { workspaceId: 'ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+    harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
   });
 

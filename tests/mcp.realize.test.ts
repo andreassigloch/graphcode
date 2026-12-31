@@ -31,7 +31,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 // A realized FUNC with no realRef (R-20) and a realized TEST with no testRefs (R-19) — both warnings,

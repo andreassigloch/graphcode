@@ -36,7 +36,7 @@ describe('TEST-gate-testref-fehlende-datei (CR-GC-1194)', () => {
     mkdirSync(join(storeRoot, '.graphcode'), { recursive: true });
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(storeRoot, '.graphcode/kuzu') });
     const config: HarnessConfig = { repoRoot, scope: { workspaceId: 'ws', systemId: 'svc' }, consumerType: 'agent', preCommitTimeout: 5000 };
-    const h = new GraphCodeHarness(config, storage, undefined, { lockDir: join(storeRoot, '.graphcode') });
+    const h = new GraphCodeHarness({ config, storage, lockDir: join(storeRoot, '.graphcode') });
     await h.initialize();
     return h;
   };

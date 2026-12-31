@@ -19,27 +19,44 @@
  * @author andreas@siglochconsulting
  */
 
+import { z } from 'zod/v4';
 import { SITZUNGSENDE_SIGNALE, SitzungsendeSchema, type Sitzungsende } from './session-end-contract.js';
 
 /** Wie lange der geordnete Abbau bekommt, bevor hart beendet wird. */
 const GRACE_MS = 3000;
 
-/** Eine Ressource, die beim Sessionende freigegeben werden muss. */
-export interface Closeable {
+/** Eine Ressource, die beim Sessionende freigegeben werden muss: das Argument von `add` (CR-GC-1245). */
+export const CloseableSchema = z.object({
   /** Für die stderr-Zeile, wenn das Freigeben fehlschlägt. */
-  name: string;
-  close: () => void | Promise<void>;
-}
+  name: z.string(),
+  close: z.function({ input: [], output: z.union([z.void(), z.promise(z.void())]) }),
+});
+export type Closeable = z.infer<typeof CloseableSchema>;
 
-interface TriggerDeps {
+const Handler = z.function({ input: [], output: z.void() });
+
+/** Die Anfrage an den Konstruktor (SCHEMA-session-lifecycle-anfrage, CR-GC-1245): die Auslöser, ohne Angabe die echten. */
+export const SessionLifecycleAnfrageSchema = z.object({
   /** Prozess-Signale; injizierbar, damit Tests keine echten Handler anhängen. */
-  onSignal?: (sig: NodeJS.Signals, handler: () => void) => void;
+  onSignal: z.function({ input: [z.enum(SITZUNGSENDE_SIGNALE), Handler], output: z.void() }).optional(),
   /** Ende des stdio-Clients: das Signal, das ein geschlossenes Editor-Fenster liefert. */
-  onStdinEnd?: (handler: () => void) => void;
-  exit?: (code: number) => void;
-  write?: (msg: string) => void;
-  setTimeoutImpl?: typeof setTimeout;
-}
+  onStdinEnd: z.function({ input: [Handler], output: z.void() }).optional(),
+  exit: z.function({ input: [z.number()], output: z.void() }).optional(),
+  write: z.function({ input: [z.string()], output: z.void() }).optional(),
+  setTimeoutImpl: z.function({ input: [Handler, z.number()], output: z.unknown() }).optional(),
+});
+
+/**
+ * Der Griff, mit dem `serveStdio` weiterarbeitet (SCHEMA-session-lifecycle, CR-GC-1245): Abraeumschritt anmelden,
+ * Ausloeser binden, beenden. `satisfies` haelt die Liste an der Klasse fest.
+ */
+export const SessionLifecycleHandle = z.object({
+  add: z.function({ input: [CloseableSchema], output: z.void() }),
+  isClosing: z.boolean(),
+  shutdown: z.function({ input: [z.string()], output: z.promise(z.void()) }),
+  end: z.function({ input: [SitzungsendeSchema], output: z.void() }),
+  installTriggers: z.function({ input: [], output: z.void() }),
+} satisfies Record<keyof SessionLifecycle, z.ZodType>);
 
 /**
  * Sammelt die Ressourcen einer Host-Session und gibt sie genau einmal frei.
@@ -51,9 +68,15 @@ export class SessionLifecycle {
   private readonly closeables: Closeable[] = [];
   private closing = false;
 
-  constructor(private readonly deps: TriggerDeps = {}) {}
+  private readonly deps: z.infer<typeof SessionLifecycleAnfrageSchema>;
+
+  constructor(anfrage: z.infer<typeof SessionLifecycleAnfrageSchema> = {}) {
+    SessionLifecycleAnfrageSchema.parse(anfrage); // Grenze; weiter gehen die Originale
+    this.deps = anfrage;
+  }
 
   add(c: Closeable): void {
+    CloseableSchema.parse(c);
     this.closeables.push(c);
   }
 

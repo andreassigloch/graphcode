@@ -34,7 +34,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-gate-'));
     kuzuPath = join(tmp, 'kuzu'); // DISK path — never :memory:
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 
@@ -64,7 +64,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     // PERSISTENCE: reload from disk Kuzu into a fresh harness.
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+    const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness2.initialize();
     const g = harness2.getGraph();
     expect(g.nodes.find((n) => n.uid === 'REQ-001')).toBeDefined();
@@ -97,7 +97,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     // NOT persisted: a fresh reload from disk must not contain the node.
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+    const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness2.initialize();
     expect(harness2.getGraph().nodes.find((n) => n.uid === 'REQ-unverified')).toBeUndefined();
     harness = harness2;
@@ -134,7 +134,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     // Atomic: a fresh reload from disk has the clean edge only, never the invalid one.
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+    const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness2.initialize();
     const edges = harness2.getGraph().edges;
     expect(edges.some((e) => e.sourceId === 'TEST-struct' && e.targetId === 'REQ-struct' && e.edgeType === 'verify')).toBe(true);
@@ -165,7 +165,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
       // PERSISTENCE: the flip survives a disk reload.
       await harness.close();
       const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-      const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+      const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
       await harness2.initialize();
       const reloaded = harness2.getGraph().edges;
       expect(reloaded.some((e) => e.sourceId === 'MS-b' && e.targetId === 'MS-a' && e.edgeType === 'relation')).toBe(true);
@@ -188,7 +188,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
 
       await harness.close();
       const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-      const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+      const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
       await harness2.initialize();
       const edge = harness2.getGraph().edges.find(
         (e) => e.sourceId === 'TEST-ue' && e.targetId === 'REQ-ue' && e.edgeType === 'verify',
@@ -248,7 +248,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
       // PERSISTENCE: rewire + delete survive a disk reload.
       await harness.close();
       const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-      const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+      const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
       await harness2.initialize();
       const g = harness2.getGraph();
       expect(g.nodes.some((n) => n.uid === 'REQ-gone')).toBe(false);

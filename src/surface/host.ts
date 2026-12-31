@@ -81,7 +81,7 @@ export const ServeSseAnfrageSchema = z.strictObject({
    * (`stop()` never closes it) and must feed mutations to `broadcast()` — the
    * injected harness's event sink was fixed at its own `createHarness` time.
    */
-  harness: z.object(HarnessHandle.shape).optional(),
+  harness: HarnessHandle.optional(),
 });
 
 export type HostBridgeOptions = z.infer<typeof ServeSseAnfrageSchema>;

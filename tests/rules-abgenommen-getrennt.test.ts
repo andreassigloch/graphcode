@@ -40,7 +40,7 @@ describe('CR-GC-1053: abgenommene Befunde getrennt in der Antwort', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-abgenommen-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     const config: HarnessConfig = { repoRoot: tmp, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
     tools = bindToolsToHarness(harness);

@@ -3,7 +3,7 @@
  * Alternativenvergleich und Test; sie unterscheiden sich in der Frage, nicht im Aufbau.
  *
  * Bis hierher gab es vier: `greenfield` über `createHarness`, `minimal-whitebox` und
- * `moneyflow-struktur` über `new GraphCodeHarness(cfg, storage)`, und einen Korpus-Spike
+ * `moneyflow-struktur` über den Konstruktor `GraphCodeHarness`, und einen Korpus-Spike
  * ganz ohne Harness (gelöscht, CR-GC-676). Die beiden mittleren fielen bei fehlendem
  * `opts.graphcodeConfig` STILL auf `DEFAULT_CONFIG` zurück (`harness.ts`) und übergaben dem
  * Store den unparametrisierten `SE_DESCRIPTOR` statt `createSeDescriptor(policy)` — sie maßen
@@ -30,12 +30,14 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { z } from 'zod';
+import { z } from 'zod/v4';
+import { GraphSchema } from '@sigloch/graph-api-core';
 import { META_MODEL_VERSION, MetricPolicySchema, ONTOLOGY_VERSION, RULES_VERSION, type MetricPolicy } from '@sigloch/contracts/se';
 import { CONFIG_FILENAME, DEFAULT_CONFIG } from '../kernel/config.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { createHarness } from './create-harness.js';
-import type { MCPToolRegistry } from '../kernel/tool-contract.js';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
+import { MCPToolRegistrySchema, type MCPToolRegistry } from '../kernel/tool-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 
 /**
@@ -66,6 +68,21 @@ export const ProvenanceSchema = z.object({
   at: z.string(),
 });
 export type Provenance = Readonly<z.infer<typeof ProvenanceSchema>>;
+
+/**
+ * Der Aufbau, den `openMeasured` zurueckgibt (SCHEMA-messaufbau, CR-GC-1245): Griff, Werkzeuge, Graph, Schwellen,
+ * Stempel, die zwei Wurzeln und das Schliessen. `satisfies` haelt die Liste an `Measured` fest.
+ */
+export const MeasuredSchema = z.object({
+  harness: HarnessHandle,
+  tools: MCPToolRegistrySchema,
+  graph: z.function({ input: [], output: GraphSchema }),
+  policy: MetricPolicySchema,
+  provenance: ProvenanceSchema,
+  repoRoot: z.string(),
+  storeRoot: z.string(),
+  close: z.function({ input: [], output: z.promise(z.void()) }),
+} satisfies Record<keyof Measured, z.ZodType>);
 
 export interface Measured {
   readonly harness: GraphCodeHarness;
@@ -219,7 +236,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
     at: new Date().toISOString(),
   } satisfies Provenance);
 
-  return {
+  const aufbau: Measured = {
     harness,
     tools: bindToolsToHarness(harness),
     graph: () => harness.getGraph(),
@@ -233,6 +250,8 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
       rmSync(storeRoot, { recursive: true, force: true });
     },
   };
+  MeasuredSchema.parse(aufbau); // zurueck geht das Original, parse kopiert den Griff ohne Prototyp
+  return aufbau;
 }
 
 /** Eine Zeile für den Kopf jedes Berichts — ohne Stempel keine Zahl. */

@@ -55,7 +55,7 @@ beforeAll(async () => {
     consumerType: 'system',
     preCommitTimeout: 5000,
   };
-  harness = new GraphCodeHarness(cfg, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), undefined, { lockDir: tmp });
+  harness = new GraphCodeHarness({ config: cfg, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), lockDir: tmp });
   await harness.initialize();
   await harness.seedFromJson();
   tools = bindToolsToHarness(harness);

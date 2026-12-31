@@ -34,7 +34,7 @@ describe('TEST-tool-contract: die drei Werkzeug-Verträge halten an der echten G
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
   });
 
   afterAll(async () => { await harness?.close?.(); rmSync(repoRoot, { recursive: true, force: true }); });

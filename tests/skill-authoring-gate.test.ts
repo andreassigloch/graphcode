@@ -74,7 +74,7 @@ describe('TEST-skill-authors-through-gate: Autoren-Skills liegen auf dem Apply-G
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     registry = Object.keys(bindToolsToHarness(harness));
   });

@@ -70,7 +70,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-context-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
   });
@@ -167,7 +167,7 @@ describe('TEST-graph-context: missingRefs is empty when the FUNC carries a realR
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-context-ref-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
   });

@@ -63,7 +63,7 @@ describe('TEST-nd-im-report: ND-Funde erscheinen im Report-Pfad (CR-GC-442)', ()
   beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-nd-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [
@@ -158,7 +158,7 @@ describe('Ohne Naht: das Gate-Urteil ist von Report- und Steering-LÃ¤ufen unabhÃ
   beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-nd-state-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [

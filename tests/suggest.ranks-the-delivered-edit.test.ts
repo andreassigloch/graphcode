@@ -37,7 +37,7 @@ describe('CR-GC-431: graph_suggest ranks the edit it delivers, not a generic pro
   it('score of an applicable suggestion IS the steer improvement of its own edit, and outranks the inapplicable', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'graphcode-suggest-rank-'));
     // Disk Kuzu, never :memory: — the chain has to survive the real store.
-    const harness = new GraphCodeHarness(makeSteeringConfig(tmp), new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+    const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     try {
       await harness.initialize();
       await harness.importGraph(DIVERGENCE_FIXTURE);

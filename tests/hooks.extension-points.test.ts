@@ -21,7 +21,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { HarnessConfigSchema, type MutateCommand } from '@sigloch/contracts/harness';
 import { KuzuAdapter } from './helpers/store.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { HookSystem } from '../src/kernel/hooks.js';
+import { HookSystem, runPreCommitHooks } from '../src/kernel/hooks.js';
 
 const validSet: MutateCommand[] = [
   { op: 'add-node', node: { uid: 'REQ-h', type: 'REQ', name: 'h', description: '', attributes: {} } },
@@ -37,7 +37,7 @@ describe('TEST-hooks: HookSystem als Erweiterungspunkt', () => {
     expect(hooks.registerHook('post-apply', () => void seen.push('post'), { id: 'mein-post' })).toBe('mein-post');
     expect(hooks.registerHook('nightly', () => void seen.push('nacht'))).toBe('nightly-0');
 
-    expect(await hooks.runPreCommitHooks(validSet)).toEqual([{ hookId: 'pre-commit-0' }]);
+    expect(await runPreCommitHooks({ hooks, commands: validSet })).toEqual([{ hookId: 'pre-commit-0' }]);
     expect(await hooks.runPostApplyHooks({ success: true, appliedCommands: 0, mutations: 0, violations: [] })).toEqual([
       { hookId: 'mein-post' },
     ]);
@@ -57,7 +57,7 @@ describe('TEST-hooks: HookSystem als Erweiterungspunkt', () => {
       }, { id });
     }
     for (let lauf = 0; lauf < 3; lauf++) {
-      const ids = (await hooks.runPreCommitHooks(validSet)).map((r) => r.hookId);
+      const ids = (await runPreCommitHooks({ hooks, commands: validSet })).map((r) => r.hookId);
       expect(ids).toEqual(['c', 'a', 'b']);
     }
     expect(order).toEqual(['c', 'a', 'b', 'c', 'a', 'b', 'c', 'a', 'b']);
@@ -67,7 +67,7 @@ describe('TEST-hooks: HookSystem als Erweiterungspunkt', () => {
     const hooks = new HookSystem({ preCommitTimeout: 50 });
     hooks.registerHook('pre-commit', () => new Promise<void>(() => { /* hängt */ }), { id: 'haenger' });
     const t0 = Date.now();
-    const [r] = await hooks.runPreCommitHooks(validSet);
+    const [r] = await runPreCommitHooks({ hooks, commands: validSet });
     expect(Date.now() - t0).toBeLessThan(2000);
     expect(r).toMatchObject({ hookId: 'haenger', block: true, message: 'hook haenger timed out after 50ms' });
   });
@@ -80,7 +80,7 @@ describe('TEST-hooks: HookSystem als Erweiterungspunkt', () => {
     hooks.registerHook('post-apply', () => {
       throw new Error('auch kaputt');
     }, { id: 'nachher' });
-    expect(await hooks.runPreCommitHooks(validSet)).toEqual([{ hookId: 'werfer', block: true, message: 'kaputt' }]);
+    expect(await runPreCommitHooks({ hooks, commands: validSet })).toEqual([{ hookId: 'werfer', block: true, message: 'kaputt' }]);
     const post = await hooks.runPostApplyHooks({ success: true, appliedCommands: 0, mutations: 0, violations: [] });
     expect(post).toEqual([{ hookId: 'nachher', message: 'auch kaputt' }]);
   });
@@ -103,8 +103,7 @@ describe('TEST-hooks: am echten Gate', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-hooks-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     harness = new GraphCodeHarness(
-      { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 'hooks' }, consumerType: 'system', preCommitTimeout: 100 },
-      storage,
+      { config: { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 'hooks' }, consumerType: 'system', preCommitTimeout: 100 }, storage }
     );
     await harness.initialize();
   });
@@ -135,10 +134,9 @@ describe('TEST-hooks: am echten Gate', () => {
     expect(blocked.violations[0]?.message).toBe(`hook ${id} timed out after 100ms`);
 
     const frisch = new HookSystem({ preCommitTimeout: 100 });
-    expect(await frisch.runPreCommitHooks(validSet)).toEqual([]);
+    expect(await runPreCommitHooks({ hooks: frisch, commands: validSet })).toEqual([]);
     const ok = await new GraphCodeHarness(
-      { repoRoot: join(tmp, 'b'), scope: { workspaceId: 'w', systemId: 'hooks-b' }, consumerType: 'system', preCommitTimeout: 100 },
-      new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu-b') }),
+      { config: { repoRoot: join(tmp, 'b'), scope: { workspaceId: 'w', systemId: 'hooks-b' }, consumerType: 'system', preCommitTimeout: 100 }, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu-b') }) }
     );
     await ok.initialize();
     try {

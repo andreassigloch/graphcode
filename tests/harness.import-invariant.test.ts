@@ -57,7 +57,7 @@ describe('TEST-import-invariant: importGraph enforces REQ-with-test on the bulk-
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-import-invariant-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 

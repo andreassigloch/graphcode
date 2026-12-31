@@ -1,7 +1,7 @@
 /**
  * CR-GC-491 — ein Messaufbau, vier Verwendungen.
  *
- * Der Befund, den dieser Test festnagelt: `new GraphCodeHarness(cfg, storage)` faellt bei
+ * Der Befund, den dieser Test festnagelt: `new GraphCodeHarness({ config, storage })` faellt bei
  * fehlendem `opts.graphcodeConfig` STILL auf `DEFAULT_CONFIG` zurueck (harness.ts:142). Ein
  * Rig, das so baut, misst auf Default-Budgets — egal was im Repo steht. Heute folgenlos, weil
  * `graphcode.config.jsonc` zeichengleich mit `DEFAULT_METRIC_POLICY` ist; invertierend, sobald
@@ -52,10 +52,7 @@ describe('CR-GC-491: der Messaufbau traegt die Repo-Config, nicht den Default', 
     const store = mkdtempSync(join(tmpdir(), 'measured-store-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(store, 'kuzu') });
     const harness = new GraphCodeHarness(
-      { repoRoot: dir, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage,
-      undefined,
-      { lockDir: store },
+      { config: { repoRoot: dir, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 }, storage, lockDir: store }
     );
     await harness.initialize();
     // Die Config im Repo sagt 2. Der handgebaute Harness sagt 5 — und meldet es nicht.

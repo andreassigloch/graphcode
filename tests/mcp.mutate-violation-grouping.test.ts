@@ -148,7 +148,7 @@ describe('TEST-mutate-violation-grouping: am Gate (CR-GC-570)', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-violation-grouping-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],

@@ -83,8 +83,8 @@ Usage:
   graphcode typbindung [--ziel <datei>]
                     Je Blatt-FUNC die Signatur gegen Anfrage- und Antwort-SCHEMA
                     binden (CR-GC-1026), Ziel tests/typbindung/bindungen.ts;
-                    npm run type-check meldet jede Abweichung. Altlast in
-                    altlast.json daneben. Exit 2: Aufruf.
+                    npm run type-check meldet jede Abweichung.
+                    Exit 2: Aufruf.
   graphcode merge|reseed|audit-trail|audit-stats [<json>]
                     Service-Operationen (CR-GC-1058): rufen den Handler des
                     laufenden Hosts. <json> = die Eingabe des Werkzeugs
@@ -272,7 +272,7 @@ async function main(): Promise<void> {
       try {
         const { befunde } = executeTypbindung({ repoRoot: process.cwd(), ...(zi >= 0 ? { ziel: args[zi + 1] } : {}) });
         const je = (k: string) => befunde.filter((b) => b.klasse === k).length;
-        process.stderr.write(`graphcode typbindung: gebunden ${je('gebunden')}, Altlast ${je('altlast')}, nicht prüfbar ${je('nicht prüfbar')}\n`);
+        process.stderr.write(`graphcode typbindung: gebunden ${je('gebunden')}, nicht prüfbar ${je('nicht prüfbar')}\n`);
         process.exit(0);
       } catch (err) {
         if (err instanceof TypbindungAufrufFehler) {

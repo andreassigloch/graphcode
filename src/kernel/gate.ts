@@ -18,7 +18,7 @@ import { readTestRefs } from '@sigloch/contracts/se';
 import { GraphSchema, type Graph, type GraphNode, type OntologyDescriptor, type RuleViolation as CoreRuleViolation, type DefaultRuleEngine } from '@sigloch/graph-api-core';
 import { z } from 'zod';
 import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
-import type { HookSystem } from './hooks.js';
+import { runPreCommitHooks, type HookSystem } from './hooks.js';
 import type { GraphStore } from './graph-store.js';
 import { entwurfAus } from './apply-commands.js';
 import { setExportPending } from './export-marker.js';
@@ -157,7 +157,7 @@ export class Gate {
     commands = parsedCommands; // normalized: schema defaults (attributes: {}) applied
 
     // Step 1 — pre-commit.
-    const preResults = await this.deps.hooks.runPreCommitHooks(commands);
+    const preResults = await runPreCommitHooks({ hooks: this.deps.hooks, commands });
     const blockedBy = preResults.find((r) => r.block);
     if (blockedBy) {
       const result: MutateResult = {
@@ -189,7 +189,7 @@ export class Gate {
     const newViolations = this.evaluate(candidate).filter((v) => !baselineKeys.has(violationKey(v)));
     // CR-SM-353 / CR-GC-605: die Schwere IST die Gate-Wirkung — `error` blockt, ohne zweites
     // Flag. Der Einschalt-Schutz `gating: false` (CR-GC-312) war seit der Delta-Baseline oben
-    // doppelt: nur NEU eingefuehrte Funde blocken, Altlast nie.
+    // doppelt: nur NEU eingefuehrte Funde blocken, vorhandene nie.
     // CR-GC-1088: im Modus `import` blockt von den neuen error nur die Art `grammatik` (gate-modus.ts).
     const hasNewError = newViolations.some((v) => blocktAmGate(v, modus));
 
@@ -327,7 +327,7 @@ export class Gate {
   }
 
   /** Run the gate catalog against `graph`. */
-  evaluate(graph: Graph): RuleViolation[] {
+  private evaluate(graph: Graph): RuleViolation[] {
     return gateViolations(this.deps.engine, graph);
   }
 }

@@ -102,7 +102,7 @@ describe('T-B4 (CR-GC-353): a rule finding and a document gap are the same fact'
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-artifact-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(GATE_FIXTURE);
   });
@@ -226,7 +226,7 @@ describe('T-B4 im Entwurf: das ICD markiert R-26 genau, wo die Regel gestellt is
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-artifact-entwurf-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [

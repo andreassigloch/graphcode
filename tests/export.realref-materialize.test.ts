@@ -63,7 +63,7 @@ describe('TEST-realref-materialize: graph_export legt fuer eine SCHEMA-Bindung a
     mkdirSync(join(tmp, 'src', 'schemas'), { recursive: true });
     writeFileSync(join(tmp, BOUND_EXISTING), SENTINEL);
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
     registry = bindToolsToHarness(harness);

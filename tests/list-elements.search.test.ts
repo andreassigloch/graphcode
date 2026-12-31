@@ -45,7 +45,7 @@ describe('TEST-list-elements-filter: Elemente-Scheibe nach Typ und Suche', () =>
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     const res = await harness.mutate(SPEC);
     expect(res.success, JSON.stringify(res.violations)).toBe(true);

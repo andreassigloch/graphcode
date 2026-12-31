@@ -66,7 +66,7 @@ describe('TEST-reduced-llm: das Gate braucht kein Modell', () => {
       consumerType: 'system',
       preCommitTimeout: 5000,
     };
-    const harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, `kuzu-${name}`) }));
+    const harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, `kuzu-${name}`) }) });
     await harness.initialize();
     try {
       const angewandt = await harness.mutate(validSet);

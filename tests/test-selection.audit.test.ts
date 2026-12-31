@@ -201,10 +201,7 @@ describe('Parität: Store-Pfad und Snapshot-Pfad sehen dasselbe', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-selection-parity-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     harness = new GraphCodeHarness(
-      { repoRoot: tmp, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage,
-      undefined,
-      { lockDir: tmp }, // nie der Repo-Store: diese Datei faehrt in der Modell-Spur parallel (CR-GC-541)
+      { config: { repoRoot: tmp, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 }, storage, lockDir: tmp } // nie der Repo-Store: diese Datei faehrt in der Modell-Spur parallel (CR-GC-541)
     );
     await harness.initialize();
     await harness.importGraph(fixture);

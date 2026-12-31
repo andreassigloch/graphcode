@@ -41,7 +41,7 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
     // Real repo root so seedFromJson() finds docs/graph/graphcode.graph.json;
     // lockDir = the temp store's dir, not repoRoot/.graphcode (a live dev server owns that, CR-GC-218).
-    harness = new GraphCodeHarness(makeConfig(REPO_ROOT), storage, undefined, { lockDir: tmp });
+    harness = new GraphCodeHarness({ config: makeConfig(REPO_ROOT), storage, lockDir: tmp });
     await harness.initialize();
     await harness.seedFromJson();
   });
@@ -190,7 +190,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-impact-dir-'));
     const kuzuPath = join(tmp, 'kuzu');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     // Bootstrap import (not a gated mutate) — seeds the disk Kuzu store directly.
     await harness.importGraph(fixture);

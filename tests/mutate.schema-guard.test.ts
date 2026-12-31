@@ -32,7 +32,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 /** The exact malformed shape from the live finding: underscore op, flat fields. */

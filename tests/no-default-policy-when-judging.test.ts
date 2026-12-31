@@ -1,7 +1,7 @@
 /**
  * CR-GC-492 — wer über ein ECHTES Repo urteilt, urteilt mit dessen Budgets.
  *
- * `new GraphCodeHarness(cfg, storage)` faellt ohne `opts.graphcodeConfig` still auf
+ * `new GraphCodeHarness({ config, storage })` faellt ohne `opts.graphcodeConfig` still auf
  * `DEFAULT_CONFIG` zurueck (`harness.ts`). Fuer ein Wegwerf-Repo ist das die RICHTIGE Antwort —
  * dort liegt keine Config. Es beisst genau dort, wo die Wurzel ein echtes Repo mit
  * `graphcode.config.jsonc` ist UND geurteilt wird: dann misst der Test auf Startwerten statt auf

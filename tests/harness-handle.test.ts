@@ -32,7 +32,7 @@ describe('TEST-harness-handle: Zugriffe des Griffs und Uebergabe des Originals',
       consumerType: 'system',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
   });
 

@@ -51,10 +51,7 @@ describe('CR-GC-489: das Ausfall-Signal der Konformanz ist regelfein', () => {
     // repoRoot zeigt bewusst ins Leere: das ist die Lage „keine CodeFacts" — der Fall, in dem
     // ein Bericht NIE „gruen" sagen darf (Fail-open-Lehre CR-SM-286).
     harness = new GraphCodeHarness(
-      { repoRoot: join(tmp, 'gibt-es-nicht'), scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage,
-      undefined,
-      { lockDir: tmp },
+      { config: { repoRoot: join(tmp, 'gibt-es-nicht'), scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 }, storage, lockDir: tmp }
     );
     await harness.initialize();
   });

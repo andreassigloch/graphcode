@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { TypbindungErgebnisSchema as S } from '../../src/projections/typbindung.js';
 
-const INHALT_HASH = '8a112f1896b02595321b0ab2c988818f299b01986d489844568d1f7a305cad68';
+const INHALT_HASH = 'cfe8b18e50c1e681c83a3f82557a70122e849b441d9b64c34de01ea99d479b0d';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -58,7 +58,7 @@ describe('Vertrag SCHEMA-typbindung-ergebnis', () => {
     expect(S.safeParse({"text":"beispiel","befunde":[{"func":"beispiel","klasse":"__ausserhalb__","grund":"beispiel"}]}).success).toBe(false);
   });
   it("befunde[].klasse: Werteliste unverändert", () => {
-    expect(Object.values(bei([["shape","befunde"],["element"],["shape","klasse"]])._zod.def.entries as Record<string, unknown>)).toEqual(["gebunden","altlast","nicht prüfbar"]);
+    expect(Object.values(bei([["shape","befunde"],["element"],["shape","klasse"]])._zod.def.entries as Record<string, unknown>)).toEqual(["gebunden","nicht prüfbar"]);
   });
   it("befunde[]: nimmt an ohne grund (optional)", () => {
     expect(S.parse({"text":"beispiel","befunde":[{"func":"beispiel","klasse":"gebunden"}]})).toEqual({"text":"beispiel","befunde":[{"func":"beispiel","klasse":"gebunden"}]});

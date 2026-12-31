@@ -29,7 +29,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 /** A self-verified REQ batch (legal through any gate). */

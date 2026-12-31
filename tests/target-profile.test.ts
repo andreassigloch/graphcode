@@ -121,7 +121,7 @@ describe('CR-GC-483/861: die Profildatei rankt nicht und traegt keine Zielmarke'
       consumerType: 'system',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
     tools = bindToolsToHarness(harness);

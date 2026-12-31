@@ -47,7 +47,7 @@ describe('T-0 (CR-GC-340): every steering surface measures the same graph', () =
   beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-measure-path-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
     tools = bindToolsToHarness(harness);

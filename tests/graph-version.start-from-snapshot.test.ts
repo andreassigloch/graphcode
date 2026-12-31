@@ -34,7 +34,7 @@ async function openHarness(): Promise<GraphCodeHarness> {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  const h = new GraphCodeHarness(config, storage);
+  const h = new GraphCodeHarness({ config, storage });
   await h.initialize();
   return h;
 }

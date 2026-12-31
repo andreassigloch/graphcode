@@ -57,7 +57,7 @@ describe('TEST-merge-no-duplicate-edge: merge-nodes erzeugt keine Doppelkante', 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-merge-dedupe-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
   });

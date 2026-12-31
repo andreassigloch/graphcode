@@ -22,10 +22,9 @@
  *    Ebenso eine exportierte Fabrik mit dem Rückgabetyp `MCPTool<…>`: Der Typ des Werkzeugs trägt die Bindung,
  *    die Signatur der Fabrik ist nur sein Einbau (CR-GC-1237).
  *
- * Rein: Graph, Aufrufe, Abstände, Quelltexte und Altlast rein (`TypbindungEingabeSchema`), Text der
+ * Rein: Graph, Aufrufe, Abstände und Quelltexte rein (`TypbindungEingabeSchema`), Text der
  * Bindungsdatei und Befunde raus (`TypbindungErgebnisSchema`).
- * Eine FUNC der Altlast bekommt `@ts-expect-error`: Ist sie behoben, ist die Markierung unbenutzt, und
- * der Typprüfer zwingt sie aus der Liste.
+ * Jede Abweichung ist sofort ein Typfehler; eine Ausnahmeliste gibt es nicht (CR-GC-1245).
  *
  * @author andreas@siglochconsulting
  */
@@ -44,8 +43,6 @@ export const TypbindungEingabeSchema = z.strictObject({
   tiefen: z.array(z.record(z.string(), z.number().int().min(0))),
   /** Text jeder `realRef`-Datei im Repo, die eine Kandidaten-FUNC nennt (Regel 6). */
   quellen: z.record(z.string(), z.string()),
-  /** FUNC, deren Bindung heute rot ist (Ratsche, darf nur schrumpfen). */
-  altlast: z.array(z.string()),
   /** Pfad der Bindungsdatei relativ zum Repo, z. B. `tests/typbindung/bindungen.ts`. */
   ziel: z.string(),
 });
@@ -65,7 +62,7 @@ export function aufruferAus(rufe: TypbindungEingabe['rufe'], tiefen: TypbindungE
 
 export const TypbindungBefundSchema = z.strictObject({
   func: z.string(),
-  klasse: z.enum(['gebunden', 'altlast', 'nicht prüfbar']),
+  klasse: z.enum(['gebunden', 'nicht prüfbar']),
   grund: z.string().optional(),
 });
 export type TypbindungBefund = z.infer<typeof TypbindungBefundSchema>;
@@ -97,7 +94,7 @@ const kennung = (uid: string): string => uid.replace(/\W/g, '_');
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
-  const { graph, rufe, tiefen, quellen, altlast, ziel } = TypbindungEingabeSchema.parse(eingabe);
+  const { graph, rufe, tiefen, quellen, ziel } = TypbindungEingabeSchema.parse(eingabe);
   const aufrufer = aufruferAus(rufe, tiefen);
   const byId = new Map(graph.elements.map((e) => [e.id, e]));
   const typeOf = (id: string): string | undefined => byId.get(id)?.type;
@@ -186,10 +183,8 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     const R = rueck.length ? rueck.join(' | ') : 'void';
     const fn = `fn_${kennung(f)}`;
     importiere(importPfad(real.file, ziel), real.symbol, fn);
-    const istAltlast = altlast.includes(f);
-    befunde.push({ func: f, klasse: istAltlast ? 'altlast' : 'gebunden' });
+    befunde.push({ func: f, klasse: 'gebunden' });
     zeilen.push(`// ${f} — ${real.file}#${real.symbol}`);
-    if (istAltlast) zeilen.push('// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)');
     const paramListe = params.map((p, i) => `p${i + 1}: ${p}`).join(', ');
     zeilen.push(
       istKlasse

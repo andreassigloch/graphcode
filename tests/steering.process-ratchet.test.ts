@@ -104,7 +104,7 @@ describe('T-B3 / T-B5 (CR-GC-341): the ratchet, and the control that makes it re
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-ratchet-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
   });

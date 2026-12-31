@@ -79,9 +79,7 @@ async function makeRig(config?: Record<string, unknown>): Promise<Rig> {
   // The config is an explicit constructor opt (production wiring does this in
   // `createHarness`). Writing the file without passing it loads the DEFAULT policy —
   // which would make the T-C3 arms two identical runs wearing different labels.
-  const harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage, undefined, {
-    graphcodeConfig: loadGraphcodeConfig(tmp),
-  });
+  const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage, graphcodeConfig: loadGraphcodeConfig(tmp) });
   await harness.initialize();
   await harness.importGraph(ARCH_FIXTURE);
   return { tmp, harness, tools: bindToolsToHarness(harness) };

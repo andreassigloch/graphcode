@@ -61,7 +61,7 @@ describe('TEST-audit-rules-passed (CR-GC-314): the positive half is recorded', (
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-rules-passed-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],

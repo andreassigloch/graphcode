@@ -28,7 +28,7 @@ export async function startHost(): Promise<WerkzeugHost> {
   const commit = committeModell(repo, grundModell());
   const store = mkdtempSync(join(tmpdir(), 'sicht-werkzeug-store-'));
   const config: HarnessConfig = { repoRoot: repo, scope: { workspaceId: 'test-ws', systemId: SYSTEM }, consumerType: 'system', preCommitTimeout: 5000 };
-  const harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(store, 'kuzu') }), undefined, { lockDir: store });
+  const harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(store, 'kuzu') }), lockDir: store });
   await harness.initialize();
   await harness.seedFromJson();
   return {

@@ -82,7 +82,7 @@ const kante = (s: string, t: string, et: string) =>
 beforeEach(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'graphcode-formate-ops-'));
   const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-  harness = new GraphCodeHarness(makeConfig(tmp), storage);
+  harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
   await harness.initialize();
   await harness.importGraph(SEED);
   tools = bindToolsToHarness(harness);

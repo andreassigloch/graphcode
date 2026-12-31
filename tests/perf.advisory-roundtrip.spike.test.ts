@@ -206,7 +206,7 @@ describe('SPIKE-GC-advisory-roundtrip-latency', () => {
   it(`live SSOT (${REAL_GRAPH.elements.length} nodes / ${REAL_GRAPH.traces.length} edges): 5 rounds, REPORT ONLY`, async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-spike-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(REAL_GRAPH as any);
 
@@ -223,7 +223,7 @@ describe('SPIKE-GC-advisory-roundtrip-latency', () => {
   async function measureAt(nodes: number, label: string): Promise<number> {
     tmp = mkdtempSync(join(tmpdir(), `graphcode-spike-${nodes}-`));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(buildFixedSizeGraph(BASIS_GRAPH, nodes) as any);
     const rounds: Awaited<ReturnType<typeof measureRound>>[] = [];

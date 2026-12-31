@@ -9,9 +9,6 @@
  * und je Wirkkette die Abstände vom Auslöser (`ChainRoles.depth`); die Regel „Code vor Kette“ wendet der
  * Generator an (gemessen in CR-GC-1026, Lauf 5).
  *
- * Die Altlast steht in `<ziel-verzeichnis>/altlast.json` und wird nur von Hand geändert: Eine behobene FUNC
- * muss die Liste verlassen, weil ihr `@ts-expect-error` sonst unbenutzt ist.
- *
  * @author andreas@siglochconsulting
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -32,10 +29,7 @@ export const TypbindungOptionenSchema = z.strictObject({
 });
 export type TypbindungOptionen = z.input<typeof TypbindungOptionenSchema>;
 
-/** Die Altlast: uids der FUNC, deren Bindung heute rot ist. */
-export const TypbindungAltlastSchema = z.array(z.string());
-
-/** Falscher Aufruf: kein Snapshot, unlesbare Altlast. Die CLI endet mit Exit-Code 2. */
+/** Falscher Aufruf: kein Snapshot. Die CLI endet mit Exit-Code 2. */
 export class TypbindungAufrufFehler extends Error {
   constructor(message: string) {
     super(message);
@@ -43,7 +37,7 @@ export class TypbindungAufrufFehler extends Error {
   }
 }
 
-/** Erzeugt den Text der Bindungsdatei aus Snapshot, Code und Altlast, ohne zu schreiben. */
+/** Erzeugt den Text der Bindungsdatei aus Snapshot und Code, ohne zu schreiben. */
 export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): TypbindungErgebnis {
   let pfad: string;
   try {
@@ -54,14 +48,6 @@ export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): Typ
   const graph = leseSnapshot(JSON.parse(readFileSync(pfad, 'utf8'))).graph;
   const onto = toOntologyGraph(graph);
   const facts = extractCodeFacts({ graph, repoRoot });
-
-  const altlastPfad = join(repoRoot, dirname(ziel), 'altlast.json');
-  let altlast: string[] = [];
-  if (existsSync(altlastPfad)) {
-    const gelesen = TypbindungAltlastSchema.safeParse(JSON.parse(readFileSync(altlastPfad, 'utf8')));
-    if (!gelesen.success) throw new TypbindungAufrufFehler(`${altlastPfad}: keine Liste von uids`);
-    altlast = gelesen.data;
-  }
 
   const quellen: Record<string, string> = {};
   for (const e of onto.elements) {
@@ -77,7 +63,6 @@ export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): Typ
     rufe: funcCalls(onto, facts).map(({ from, to }) => ({ from, to })),
     tiefen: chainRoles(onto).map((k) => k.depth),
     quellen,
-    altlast,
     ziel,
   });
 }

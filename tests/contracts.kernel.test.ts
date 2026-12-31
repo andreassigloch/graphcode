@@ -96,7 +96,7 @@ describe('SCHEMA-ontology-json wird geprüft, wo die SSOT-Datei das Programm bet
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-contract-ontology-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 

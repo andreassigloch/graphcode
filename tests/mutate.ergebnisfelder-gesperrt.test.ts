@@ -43,7 +43,7 @@ describe('TEST-mutate-ergebnisfelder (CR-GC-1194)', () => {
     writeFileSync(join(root, DATEI), "it('a', () => {});\n");
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(root, '.graphcode/kuzu') });
     const config: HarnessConfig = { repoRoot: root, scope: { workspaceId: 'ws', systemId: 'svc' }, consumerType: 'agent', preCommitTimeout: 5000 };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     tools = bindToolsToHarness(harness);
     // Der Bestand: ein TEST mit Ergebnis — das Gate selbst nimmt es an (Ingest, Replay, Reseed laufen so).

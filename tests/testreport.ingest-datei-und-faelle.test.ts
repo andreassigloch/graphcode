@@ -57,7 +57,7 @@ describe('TEST-ingest-datei-und-faelle (CR-GC-1194)', () => {
     writeFileSync(join(root, PROTOKOLL), '# Protokoll\n');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(root, '.graphcode/kuzu') });
     const config: HarnessConfig = { repoRoot: root, scope: { workspaceId: 'ws', systemId: 'svc' }, consumerType: 'agent', preCommitTimeout: 5000 };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     tools = bindToolsToHarness(harness);
     const ref = (file: string, extra: Record<string, unknown> = {}) => ({ file, tool: 'vitest', ...extra });

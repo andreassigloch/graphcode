@@ -92,7 +92,7 @@ describe('TEST-audit-trail-projection (CR-GC-319)', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-trail-projection-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],

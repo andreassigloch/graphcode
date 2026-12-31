@@ -10,8 +10,8 @@
  */
 
 export { GraphCodeHarness } from './kernel/harness.js';
-export { HookSystem } from './kernel/hooks.js';
-export type { HookType, HookResult, HookData, HookHandler, HookOptions, HookSystemConfig } from './kernel/hooks.js';
+export { HookSystem, runPreCommitHooks } from './kernel/hooks.js';
+export type { HookType, HookResult, HookData, HookHandler, HookOptions } from './kernel/hooks.js';
 
 // MCP-stdio tool surface (CR-GC-101) — graph instead of grep, gate-symmetric writes.
 export { bindToolsToHarness } from './surface/mcp-tools.js';

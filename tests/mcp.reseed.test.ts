@@ -46,7 +46,7 @@ describe('TEST-reseed: graph_reseed re-syncs the store to the committed SSOT (CR
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-reseed-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     // lockDir = temp store dir, not repoRoot/.graphcode (a live dev server owns that, CR-GC-218).
-    harness = new GraphCodeHarness(makeConfig(REPO_ROOT), storage, undefined, { lockDir: tmp });
+    harness = new GraphCodeHarness({ config: makeConfig(REPO_ROOT), storage, lockDir: tmp });
     await harness.initialize();
     await harness.seedFromJson();
   });

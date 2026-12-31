@@ -35,7 +35,7 @@ const STEUERWERT_VOR_UMBAU: string[] = [
 
 async function messe(): Promise<string[]> {
   const tmp = mkdtempSync(join(tmpdir(), 'graphcode-steuerwert-'));
-  const harness = new GraphCodeHarness(makeSteeringConfig(tmp), new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+  const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
   try {
     await harness.initialize();
     await harness.importGraph(JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/perf-basis.graph.json'), 'utf8')));

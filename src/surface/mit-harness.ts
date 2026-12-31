@@ -23,7 +23,7 @@ import { deriveMemberName } from './mcp-server.js';
 export const MitHarnessAnfrageSchema = z.strictObject({
   repoRoot: z.string().min(1),
   /** Die Arbeit bekommt den Griff (Mitglieder aus SCHEMA-harness-handle). Geprüft hat ihn `createHarness` an seiner Grenze. */
-  fn: z.function({ input: [z.object(HarnessHandle.shape)], output: z.promise(z.void()) }),
+  fn: z.function({ input: [HarnessHandle], output: z.promise(z.void()) }),
 });
 
 /** Harness auf repoRoot öffnen, leeren Store aus dem Snapshot füllen, `fn` fahren, Store immer schließen. */

@@ -45,7 +45,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 describe('TEST-import-rejected-traces: Seed mit musterfremder Kante (CR-GC-530)', () => {

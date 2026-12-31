@@ -59,7 +59,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-bootstrap-'));
     kuzuPath = join(tmp, 'kuzu');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 
@@ -110,7 +110,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
 
     // Fresh adapter on the SAME disk store — proves the gate persisted, not memory.
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+    const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness2.initialize();
     const g = harness2.getGraph();
     expect(g.nodes.find((n) => n.uid === 'SYS-template')).toBeDefined();
@@ -141,7 +141,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
     expect(harness.getGraph().nodes).toHaveLength(0);
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    const harness2 = new GraphCodeHarness(makeConfig(tmp), storage2);
+    const harness2 = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness2.initialize();
     expect(harness2.getGraph().nodes).toHaveLength(0);
     harness = harness2;

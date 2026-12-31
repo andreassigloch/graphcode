@@ -34,7 +34,7 @@ describe('TEST-tool-context: Zugriffe des Kontexts und Uebergabe des Originals',
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     log = new InMemoryAuditLog();
     ctx = createToolContext(harness, log, { ownerPid: null });

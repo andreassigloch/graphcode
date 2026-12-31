@@ -28,13 +28,12 @@ describe('TEST-werkzeug-eingang-geparst', () => {
     mkdirSync(join(tmp, '.graphcode'), { recursive: true });
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, '.graphcode', 'kuzu') });
     harness = new GraphCodeHarness(
-      {
+      { config: {
         repoRoot: tmp,
         scope: { workspaceId: 'test-ws', systemId: 'graphcode' },
         consumerType: 'system',
         preCommitTimeout: 5000,
-      },
-      storage,
+      }, storage }
     );
     await harness.initialize();
     const commands: MutateCommand[] = Array.from({ length: 120 }, (_, i) => ({

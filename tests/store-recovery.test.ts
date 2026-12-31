@@ -84,10 +84,8 @@ describe('TEST-store-recovery: beschaedigter Store beim Oeffnen (CR-GC-796)', ()
 
   function newHarness(): GraphCodeHarness {
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    return new GraphCodeHarness(makeConfig(tmp), storage, undefined, {
-      lockDir: markerDir,
-      storePath: kuzuPath,
-    });
+    return new GraphCodeHarness({ config: makeConfig(tmp), storage, lockDir: markerDir,
+      storePath: kuzuPath });
   }
 
   /** Ein Store aus dem Snapshot, ordentlich geschlossen, Fingerabdruck gestempelt. */

@@ -34,7 +34,7 @@ function makeConfig(repoRoot: string): HarnessConfig {
 
 function makeHarness(tmp: string): GraphCodeHarness {
   const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-  return new GraphCodeHarness(makeConfig(tmp), storage);
+  return new GraphCodeHarness({ config: makeConfig(tmp), storage });
 }
 
 /** Parse the JSON payload an MCP tool returned as its single text content block. */

@@ -23,6 +23,7 @@ import type { AuditLog, Graph } from '@sigloch/graph-api-core';
 import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import { createHarness } from './create-harness.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
+import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { registerAutoExport, type AutoExportHandle } from '../projections/auto-export.js';
@@ -115,9 +116,14 @@ export function bindRegistryToMcpServer(registry: MCPToolRegistry): McpServer {
   return server;
 }
 
+/** Was der Einbetter am Server braucht (SCHEMA-mcp-server, CR-GC-1245): an den Transport haengen und schliessen. */
+export const McpServerSchema = z.object({ connect: z.function(), close: z.function() });
+
 /** Bind a harness's tools to a fresh `McpServer`. */
-export function buildMcpServer(harness: GraphCodeHarness, auditLog?: AuditLog): McpServer {
-  return bindRegistryToMcpServer(bindToolsToHarness(harness, auditLog));
+export function buildMcpServer(harness: z.infer<typeof HarnessHandle>, auditLog?: AuditLog): McpServer {
+  const server = bindRegistryToMcpServer(bindToolsToHarness(harness, auditLog));
+  McpServerSchema.parse(server); // zurueck geht das Original
+  return server;
 }
 
 /**

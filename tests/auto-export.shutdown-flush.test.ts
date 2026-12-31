@@ -47,7 +47,7 @@ beforeEach(async () => {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  harness = new GraphCodeHarness(config, storage);
+  harness = new GraphCodeHarness({ config, storage });
   await harness.initialize();
   registry = bindToolsToHarness(harness);
   autoExport = registerAutoExport(harness, registry.graph_export);

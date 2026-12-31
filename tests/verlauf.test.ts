@@ -97,10 +97,7 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
     const dir = tmp('verlauf-harness-');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(dir, 'kuzu') });
     const harness = new GraphCodeHarness(
-      { repoRoot: join(dir, 'gibt-es-nicht'), scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage,
-      undefined,
-      { lockDir: dir },
+      { config: { repoRoot: join(dir, 'gibt-es-nicht'), scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 }, storage, lockDir: dir }
     );
     await harness.initialize();
     try {
@@ -185,10 +182,7 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
     const dir = tmp('verlauf-tool-');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(dir, 'kuzu') });
     const harness = new GraphCodeHarness(
-      { repoRoot: repo, scope: { workspaceId: 'w', systemId: 'x' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage,
-      undefined,
-      { lockDir: dir },
+      { config: { repoRoot: repo, scope: { workspaceId: 'w', systemId: 'x' }, consumerType: 'system', preCommitTimeout: 5000 }, storage, lockDir: dir }
     );
     await harness.initialize();
     try {

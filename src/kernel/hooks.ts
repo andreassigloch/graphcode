@@ -67,10 +67,11 @@ interface RegisteredHook {
   handler: HookHandler;
 }
 
-export interface HookSystemConfig {
+/** Die Anfrage an den Konstruktor des Hook-Systems (SCHEMA-hook-system-anfrage, CR-GC-1245). */
+export const HookSystemAnfrageSchema = z.object({
   /** Max wall-clock per pre-commit hook before it is treated as a block. */
-  preCommitTimeout: number;
-}
+  preCommitTimeout: z.number(),
+});
 
 /** Run a handler with a timeout; a timeout is treated as a block. */
 async function withTimeout(
@@ -104,8 +105,8 @@ export class HookSystem {
   private readonly preCommitTimeout: number;
   private versionSource?: () => number;
 
-  constructor(config: HookSystemConfig) {
-    this.preCommitTimeout = config.preCommitTimeout;
+  constructor(anfrage: z.infer<typeof HookSystemAnfrageSchema>) {
+    this.preCommitTimeout = HookSystemAnfrageSchema.parse(anfrage).preCommitTimeout;
   }
 
   /** Register a handler for a phase. Hooks run in registration order. */
@@ -117,19 +118,9 @@ export class HookSystem {
     return id;
   }
 
-  /**
-   * Step 1 of FCHAIN-apply-gate. Runs pre-commit hooks in registration order.
-   * Returns one HookResult per hook (empty when none registered → no-op).
-   * The caller blocks the apply iff any result has `block: true`.
-   */
-  async runPreCommitHooks(commands: MutateCommand[]): Promise<HookResult[]> {
-    const list = this.hooks.get('pre-commit') ?? [];
-    const data: HookData = { phase: 'pre-commit', commands };
-    const results: HookResult[] = [];
-    for (const { id, handler } of list) {
-      results.push(await withTimeout(id, handler, data, this.preCommitTimeout));
-    }
-    return results;
+  /** Die pre-commit-Hooks in Registrierungsreihenfolge und ihr Zeitlimit; gefahren werden sie von `runPreCommitHooks`. */
+  preCommit(): { handlers: readonly RegisteredHook[]; timeoutMs: number } {
+    return { handlers: this.hooks.get('pre-commit') ?? [], timeoutMs: this.preCommitTimeout };
   }
 
   /**
@@ -201,12 +192,40 @@ export class HookSystem {
  * Liste an der Klasse fest. `parse` liefert eine Kopie ohne Prototyp: wer prüft, gibt das
  * Original weiter (wie `HarnessHandle`).
  */
-export const HookSystemHandle = z.looseObject({
+export const HookSystemHandle = z.object({
   registerHook: z.function(),
-  runPreCommitHooks: z.function(),
+  preCommit: z.function(),
   runPostApplyHooks: z.function(),
   runPostResetHooks: z.function(),
   setVersionSource: z.function(),
   currentVersion: z.function(),
   scheduleNightlyBatch: z.function(),
 } satisfies Record<keyof HookSystem, z.ZodType>);
+
+/** Die Anfrage an die pre-commit-Stufe (SCHEMA-precommit-anfrage, CR-GC-1245): das Hook-System und der Batch. */
+export const PreCommitAnfrageSchema = z.object({
+  hooks: HookSystemHandle,
+  commands: z.array(MutateCommandSchema),
+});
+
+/** Die Antwort der pre-commit-Stufe (SCHEMA-hook-result): je Hook ein Ergebnis, leer ohne Hook. */
+export const HookErgebnisseSchema = z.array(HookResultSchema);
+
+/**
+ * Step 1 of FCHAIN-apply-gate (FUNC-precommit-hooks). Runs pre-commit hooks in registration order.
+ * Returns one HookResult per hook (empty when none registered → no-op).
+ * The caller blocks the apply iff any result has `block: true`.
+ */
+export async function runPreCommitHooks({
+  hooks,
+  commands,
+}: z.infer<typeof PreCommitAnfrageSchema>): Promise<z.infer<typeof HookErgebnisseSchema>> {
+  if (!(hooks instanceof HookSystem)) throw new Error('[runPreCommitHooks] hooks is not a HookSystem');
+  const { handlers, timeoutMs } = hooks.preCommit();
+  const data: HookData = { phase: 'pre-commit', commands };
+  const results: HookResult[] = [];
+  for (const { id, handler } of handlers) {
+    results.push(await withTimeout(id, handler, data, timeoutMs));
+  }
+  return HookErgebnisseSchema.parse(results);
+}

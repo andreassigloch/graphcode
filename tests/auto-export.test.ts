@@ -91,7 +91,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-autoexport-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
     registry = bindToolsToHarness(harness);

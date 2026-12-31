@@ -41,7 +41,7 @@ describe('TEST-readiness-altbestand (CR-GC-786)', () => {
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     tools = bindToolsToHarness(harness);
     await harness.importGraph({

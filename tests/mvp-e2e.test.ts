@@ -258,8 +258,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
     const harness2 = new GraphCodeHarness(
-      { repoRoot: tmp, scope: { workspaceId: 'acme-ws', systemId: 'acme' }, consumerType: 'system', preCommitTimeout: 5000 },
-      storage2,
+      { config: { repoRoot: tmp, scope: { workspaceId: 'acme-ws', systemId: 'acme' }, consumerType: 'system', preCommitTimeout: 5000 }, storage: storage2 }
     );
     await harness2.initialize();
     const reloaded = harness2.getGraph();
@@ -296,8 +295,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
     try {
       const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(rtTmp, 'kuzu') });
       const rtHarness = new GraphCodeHarness(
-        { repoRoot: rtTmp, scope: { workspaceId: 'acme-ws', systemId: 'acme' }, consumerType: 'system', preCommitTimeout: 5000 },
-        storage,
+        { config: { repoRoot: rtTmp, scope: { workspaceId: 'acme-ws', systemId: 'acme' }, consumerType: 'system', preCommitTimeout: 5000 }, storage }
       );
       await rtHarness.initialize();
       await rtHarness.importGraph(JSON.parse(jsonStr));

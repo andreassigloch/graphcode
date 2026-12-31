@@ -47,8 +47,7 @@ describe('TEST-repo-lifecycle: eine beendete Sitzung hinterlässt nichts', () =>
 
   const openHarness = (): GraphCodeHarness =>
     new GraphCodeHarness(
-      config(repo),
-      new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repo, '.graphcode', 'kuzu') }),
+      { config: config(repo), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repo, '.graphcode', 'kuzu') }) }
     );
 
   it('(a) der Aufbau nimmt den Lock und trägt die Sitzung ein — ein zweiter Owner scheitert laut', async () => {

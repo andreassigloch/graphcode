@@ -41,14 +41,14 @@ import type { Arbeitsmenge } from './measure/working-set.js';
 
 /**
  * Der Laufzeit-Vertrag eines Werkzeugs (CR-GC-547). Ein Zod-Schema ist ein Objekt mit Funktionen:
- * `inputSchema` ist ein offenes Objekt, das `safeParse` als Funktion traegt; `handler` ist eine
+ * `inputSchema` ist ein Objekt, das `safeParse` als Funktion traegt; `handler` ist eine
  * Funktion (CR-GC-990, kein `z.custom`). Die genaue Signatur kommt aus `MCPTool` darunter, nicht
  * aus dem Schema: ein Laufzeit-Schema traegt keine Typparameter.
  */
 export const MCPToolSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
-  inputSchema: z.looseObject({ safeParse: z.function() }),
+  inputSchema: z.object({ safeParse: z.function() }),
   handler: z.function(),
 });
 

@@ -79,7 +79,7 @@ describe('SCHEMA-generation-step: die Tool-Antwort erfüllt den Vertrag (RC-04)'
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-schema-parse-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     registry = bindToolsToHarness(harness);
   });

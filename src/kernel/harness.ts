@@ -22,6 +22,7 @@
  * @author andreas@siglochconsulting
  */
 import { join } from 'node:path';
+import type { z } from 'zod/v4';
 import type {
   StorageAdapter,
   Graph,
@@ -43,6 +44,7 @@ import {
   type RuleViolation,
 } from '@sigloch/contracts/harness';
 import { HookSystem } from './hooks.js';
+import { HarnessAnfrageSchema } from './harness-handle-contract.js';
 import { impactedTests, TestImpactResultSchema } from './measure/test-selection.js';
 import { CONFIG_FILENAME, DEFAULT_CONFIG, type LoadedConfig } from './config.js';
 import {
@@ -56,7 +58,7 @@ import {
 import { StoreLock } from './store-lock.js';
 import { listElements, type ElementFilter } from './element-slice.js';
 import { GraphStore } from './graph-store.js';
-import { Gate, type GateOutcome } from './gate.js';
+import { Gate, gateViolations, type GateOutcome } from './gate.js';
 import type { GateModus } from './gate-modus.js';
 
 export class GraphCodeHarness {
@@ -69,6 +71,8 @@ export class GraphCodeHarness {
   private readonly metricPolicy: MetricPolicy;
   /** The SE descriptor built with `metricPolicy` — the ONE this harness uses. */
   private readonly descriptor: OntologyDescriptor;
+  /** Die Regel-Engine mit dem Katalog des Descriptors — Gate und `evaluateRules` urteilen mit derselben. */
+  private readonly engine: DefaultRuleEngine;
   /** The one owner of working copy + disk store (CR-GC-503); the harness only reads it. */
   private readonly store: GraphStore;
   /** The Apply-Gate (FCHAIN-apply-gate, CR-GC-504): judges a batch and hands accepted candidates to the store. */
@@ -78,67 +82,34 @@ export class GraphCodeHarness {
   /** Serializes writes so a reseed never interleaves with a mutate (CR-GC-218 O3). */
   private writeChain: Promise<unknown> = Promise.resolve();
 
-  constructor(
-    config: HarnessConfig,
-    storage: StorageAdapter,
-    hooks?: HookSystem,
-    opts?: {
-      /**
-       * Directory of the Kuzu store THIS harness's adapter opens — the O2 lock
-       * (CR-GC-218) guards the store, not the repo. Defaults to the standard
-       * layout `<repoRoot>/.graphcode`; a harness wired to a NON-default store
-       * (tests: temp Kuzu + real repoRoot for the committed docs) MUST pass its
-       * real store dir, or it false-positives against the repo's live owner.
-       */
-      lockDir?: string;
-      /**
-       * Actual Kuzu store file path the adapter opens. Enables the CR-GC-249
-       * schema-drift guard (auto-reseed on meta-model change). Production wiring
-       * (createHarness) passes it; leave unset in adapter-injection tests.
-       */
-      storePath?: string;
-      /**
-       * The repo's loaded `graphcode.config.jsonc` (CR-GC-329) — it carries the judging
-       * thresholds of the architecture metrics, so the gate judges MT-01/MT-02 against
-       * the SAME number `graph_metrics` reports. Production wiring (createHarness) passes
-       * it; adapter-injection tests may omit it and get `DEFAULT_CONFIG`, i.e. contracts'
-       * `DEFAULT_METRIC_POLICY` — the same named constant a repo without a config file
-       * gets, never a second value.
-       */
-      graphcodeConfig?: LoadedConfig;
-      /**
-       * Der Store-Lock wurde uns entzogen (CR-GC-372): ein anderer Host hat ihn
-       * übernommen, während dieser hier pulslos war. Der Aufrufer beendet daraufhin
-       * seine Session — weiterschreiben hieße zwei Schreiber auf einem Kuzu-Store.
-       */
-      onLockLost?: () => void;
-    },
-  ) {
-    // Geparst an der Grenze createHarness (CR-GC-1018); hier kommt die getypte Konfiguration an.
+  constructor(anfrage: z.infer<typeof HarnessAnfrageSchema>) {
+    HarnessAnfrageSchema.parse(anfrage); // Grenze (CR-GC-1245); weiter gehen die Originale, parse kopiert ohne Prototyp
+    const { config, storage, hooks, lockDir, storePath, graphcodeConfig, onLockLost } = anfrage;
+    if (hooks !== undefined && !(hooks instanceof HookSystem)) throw new Error('[GraphCodeHarness] hooks is not a HookSystem');
     this.config = config;
     this.storage = storage;
     this.hooks = hooks ?? new HookSystem({ preCommitTimeout: this.config.preCommitTimeout });
     // L2: rules come from the contracts-derived SE descriptor — no local parser.
     // CR-GC-329: the descriptor is BUILT with the policy; a constant with the threshold
     // baked in would judge next to the configured value instead of with it.
-    this.graphcodeConfig = opts?.graphcodeConfig
+    this.graphcodeConfig = graphcodeConfig
       ?? { config: DEFAULT_CONFIG, source: 'default', path: join(this.config.repoRoot, CONFIG_FILENAME) };
     this.metricPolicy = this.graphcodeConfig.config.metricPolicy;
     this.descriptor = createSeDescriptor(this.metricPolicy);
-    const engine = new DefaultRuleEngine(this.descriptor.version);
-    engine.register(this.descriptor.rules ?? []);
-    this.storeDir = opts?.lockDir ?? join(this.config.repoRoot, '.graphcode');
+    this.engine = new DefaultRuleEngine(this.descriptor.version);
+    this.engine.register(this.descriptor.rules ?? []);
+    this.storeDir = lockDir ?? join(this.config.repoRoot, '.graphcode');
     this.store = new GraphStore({
       storage,
-      lock: new StoreLock(join(this.storeDir, 'owner.lock'), { onLockLost: opts?.onLockLost }),
+      lock: new StoreLock(join(this.storeDir, 'owner.lock'), { onLockLost }),
       scope: this.config.scope,
       repoRoot: this.config.repoRoot,
-      storePath: opts?.storePath ?? null,
+      storePath: storePath ?? null,
       descriptor: this.descriptor,
     });
     this.gate = new Gate({
       store: this.store,
-      engine,
+      engine: this.engine,
       descriptor: this.descriptor,
       hooks: this.hooks,
       repoRoot: this.config.repoRoot,
@@ -375,7 +346,7 @@ export class GraphCodeHarness {
    * Maps graph-api-core RuleViolation → contracts harness RuleViolation.
    */
   evaluateRules(): RuleViolation[] {
-    return this.gate.evaluate(this.store.current());
+    return gateViolations(this.engine, this.store.current());
   }
 
   /**

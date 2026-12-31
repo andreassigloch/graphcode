@@ -61,7 +61,7 @@ describe('TEST-live-event-contract: LiveUpdateEvent schema is the single SSE con
     beforeEach(async () => {
       tmp = mkdtempSync(join(tmpdir(), 'graphcode-live-event-contract-'));
       const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-      harness = new GraphCodeHarness(makeConfig(tmp), storage);
+      harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
       await harness.initialize();
     });
 

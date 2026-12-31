@@ -35,7 +35,7 @@ function makeConfig(repoRoot: string): HarnessConfig {
 function makeHarness(tmp: string): GraphCodeHarness {
   const kuzuPath = join(tmp, 'kuzu');
   const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-  return new GraphCodeHarness(makeConfig(tmp), storage);
+  return new GraphCodeHarness({ config: makeConfig(tmp), storage });
 }
 
 describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {

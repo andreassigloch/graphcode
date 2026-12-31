@@ -47,7 +47,7 @@ describe('graph_suggest (CR-GC-273): Fund + Richtung, Template-Edit mit dryRun-V
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-suggest-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
     tools = bindToolsToHarness(harness);

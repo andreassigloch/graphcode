@@ -1,4 +1,4 @@
-// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-graph-delta → src/kernel/graph-store.ts#GraphDeltaSchema. Nicht von Hand ändern, neu erzeugen.
+// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-graph-delta → packages/graph-api-core/src/graph-delta.ts#GraphDeltaSchema. Nicht von Hand ändern, neu erzeugen.
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';

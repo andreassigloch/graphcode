@@ -48,7 +48,7 @@ describe('TEST-violation-context: rules tools surface fix_hint + candidate_targe
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-violation-context-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
   });

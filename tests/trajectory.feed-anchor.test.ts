@@ -65,7 +65,7 @@ function makeHarness(repoRoot: string, storeDir: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage, undefined, { lockDir: storeDir });
+  return new GraphCodeHarness({ config, storage, lockDir: storeDir });
 }
 
 function feedLines(dir: string): string[] {

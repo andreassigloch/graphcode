@@ -35,7 +35,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-live-view-'));
     const kuzuPath = join(tmp, 'kuzu');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
   });
 

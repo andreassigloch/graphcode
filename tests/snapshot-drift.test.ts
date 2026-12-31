@@ -69,10 +69,8 @@ describe('TEST-snapshot-drift: Start meldet einen neueren Snapshot (CR-GC-931)',
 
   function newHarness(): GraphCodeHarness {
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    return new GraphCodeHarness(makeConfig(tmp), storage, undefined, {
-      lockDir: dirname(kuzuPath),
-      storePath: kuzuPath,
-    });
+    return new GraphCodeHarness({ config: makeConfig(tmp), storage, lockDir: dirname(kuzuPath),
+      storePath: kuzuPath });
   }
 
   /** Store aus dem Snapshot gebaut (Reseed stempelt), ordentlich geschlossen. */

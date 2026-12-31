@@ -74,7 +74,7 @@ describe('TEST-graph-time-travel: per-commit snapshot freshness + recall (CR-GC-
     mkdirSync(join(tmp, 'docs', 'graph'), { recursive: true });
     writeFileSync(join(tmp, SNAPSHOT_REL), JSON.stringify(S0, null, 2) + '\n');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.seedFromJson(); // store := S0
   });

@@ -32,7 +32,7 @@ describe('CR-SM-309: IO-02 blocks at the Apply-Gate', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-io02-gate-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeSteeringConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
   });

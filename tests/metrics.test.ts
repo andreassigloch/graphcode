@@ -53,12 +53,9 @@ function makeHarness(repoRoot: string, metricPolicy?: MetricPolicy): GraphCodeHa
   // Schwelle hier ausdruecklich mit — dieselbe Stelle, an der `createHarness` sie aus
   // `graphcode.config.jsonc` einsetzt.
   return new GraphCodeHarness(
-    config,
-    storage,
-    undefined, // hooks — der dritte Parameter, nicht die Optionen
-    metricPolicy
+    { config, storage, ...metricPolicy
       ? { graphcodeConfig: { config: { ...DEFAULT_CONFIG, metricPolicy }, source: 'config', path: join(repoRoot, CONFIG_FILENAME) } }
-      : undefined,
+      : undefined }
   );
 }
 

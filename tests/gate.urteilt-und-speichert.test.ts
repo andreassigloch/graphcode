@@ -55,7 +55,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
       consumerType: 'system',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+    harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
   });

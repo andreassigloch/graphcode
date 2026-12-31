@@ -70,7 +70,7 @@ describe('TEST-test-von-hand: Testbeschreibung von Hand (CR-GC-964)', () => {
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }));
+    harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }) });
     await harness.initialize();
     mkdirSync(join(repoRoot, 'tests'), { recursive: true });
     writeFileSync(join(repoRoot, 'tests/code.test.ts'), "it('a', () => {});\n");

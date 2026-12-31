@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { MCPToolSchema as S } from '../../src/kernel/tool-contract.js';
 
-const INHALT_HASH = '3890e803fb6bc437bfefd782d81fbc5df7cbc6fae103dfa530135b6f408ee3eb';
+const INHALT_HASH = '720318040237819960a23e1c310cee9b08f966a50127117a287a649dcfbab4b1';
 
 const fn = (): number => 1;
 
@@ -50,9 +50,6 @@ describe('Vertrag SCHEMA-mcp-tool', () => {
   });
   it("inputSchema: lehnt ab: safeParse mit falschem Typ", () => {
     expect(S.safeParse({"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":"__falsch__"},"handler":fn}).success).toBe(false);
-  });
-  it("inputSchema: nimmt an: unbekanntes Zusatzfeld (offenes Objekt)", () => {
-    expect(S.parse({"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":fn,"__zusatz__":1},"handler":fn})).toEqual({"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":expect.any(Function),"__zusatz__":1},"handler":expect.any(Function)});
   });
   it("lehnt ab ohne handler", () => {
     expect(S.safeParse({"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":fn}}).success).toBe(false);

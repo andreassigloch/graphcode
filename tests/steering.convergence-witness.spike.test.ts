@@ -67,7 +67,7 @@ describe('CR-GC-407 Spike: Konvergenz-Zeuge (w·m(G) + Zustands-Archiv)', () => 
   async function boot(fixture: { elements: unknown[]; traces: unknown[] }): Promise<void> {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-witness-spike-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture as Parameters<GraphCodeHarness['importGraph']>[0]);
   }

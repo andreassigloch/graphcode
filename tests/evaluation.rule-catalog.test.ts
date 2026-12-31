@@ -112,7 +112,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
   beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-catalog-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     // Ein MOD ohne allokierte FUNC verstößt real gegen eine Regel — damit die
     // Auswertung unten Findings hat und die Aussagen nicht am leeren Graphen hängen.

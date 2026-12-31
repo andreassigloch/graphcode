@@ -116,7 +116,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 describe('TEST-store-lock (CR-GC-218): harness enforces one owner + serializes writes', () => {

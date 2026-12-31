@@ -27,9 +27,11 @@
  * @author andreas@siglochconsulting
  */
 
+import type { z } from 'zod/v4';
 import type { AuditLog } from '@sigloch/graph-api-core';
 import { MCPToolRegistrySchema, type CallableRegistry, type MCPToolRegistry } from '../kernel/tool-contract.js';
-import type { GraphCodeHarness } from '../kernel/harness.js';
+import { GraphCodeHarness } from '../kernel/harness.js';
+import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { createToolContext, type ToolContext } from './tool-context.js';
 import { bindReadTools } from './read.js';
 import { bindWriteTools } from './write.js';
@@ -197,7 +199,16 @@ export function bindToolsWithContext(
   return { ctx, registry };
 }
 
-export function bindToolsToHarness(harness: GraphCodeHarness, auditLog?: AuditLog, opts?: { template?: boolean }): ToolRegistry {
+/**
+ * Der Griff ist die Oberflaeche aus `HarnessHandle` (CR-GC-1245); dass dahinter der echte Harness steht,
+ * prueft `instanceof`. Kein `parse`: der Host-Shim bindet eine Vorlage, deren Mitglieder niemand lesen darf.
+ */
+export function bindToolsToHarness(
+  harness: z.infer<typeof HarnessHandle>,
+  auditLog?: AuditLog,
+  opts?: { template?: boolean },
+): ToolRegistry {
+  if (!(harness instanceof GraphCodeHarness)) throw new Error('[bindToolsToHarness] harness is not a GraphCodeHarness');
   return bindToolsWithContext(harness, auditLog, opts).registry;
 }
 

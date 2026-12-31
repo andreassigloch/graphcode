@@ -40,7 +40,7 @@ let tools: ReturnType<typeof bindToolsToHarness>;
 beforeAll(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'graphcode-scope-'));
   const config: HarnessConfig = { repoRoot: tmp, scope: { workspaceId: 'test-ws', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
-  harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+  harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
   await harness.initialize();
   await harness.importGraph(FIXTURE);
   tools = bindToolsToHarness(harness);

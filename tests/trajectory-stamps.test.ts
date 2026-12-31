@@ -44,7 +44,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 /** Vorbestehende Schuld (Import umgeht das Delta-Gate): R-01 auf REQ-uncovered;

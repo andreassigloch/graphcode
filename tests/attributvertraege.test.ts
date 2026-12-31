@@ -51,7 +51,7 @@ const knoten = (uid: string) => harness.getGraph().nodes.find((n) => n.uid === u
 beforeEach(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'graphcode-attributvertraege-'));
   const config: HarnessConfig = { repoRoot: tmp, scope: { workspaceId: 'gc-643', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
-  harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), undefined, { lockDir: join(tmp, '.graphcode') });
+  harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), lockDir: join(tmp, '.graphcode') });
   await harness.initialize();
   await harness.importGraph(SEED);
   // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.

@@ -33,7 +33,7 @@ import {
   type ShimRequest,
   type ShimResponse,
 } from '@sigloch/graphcode-client';
-import type { GraphCodeHarness } from '../kernel/harness.js';
+import { GraphCodeHarness } from '../kernel/harness.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 import type { MCPToolRegistry } from '../kernel/tool-contract.js';
 import type { LiveFeed } from './live-feed.js';
@@ -174,14 +174,15 @@ export function buildProxyRegistry(opts: {
   socketPath: string;
   promote?: () => Promise<MCPToolRegistry>;
 }): MCPToolRegistry {
-  const unboundHarness = new Proxy(
-    {},
+  // Der Prototyp macht die Vorlage zu einem Harness (`instanceof`), jeder Zugriff darauf wirft.
+  const unboundHarness = new Proxy<GraphCodeHarness>(
+    Object.create(GraphCodeHarness.prototype),
     {
       get(_t, prop) {
         throw new Error(`proxy registry: harness.${String(prop)} accessed at bind time — the template must stay unbound`);
       },
     },
-  ) as GraphCodeHarness;
+  );
   const unboundLog: AuditLog = {
     record: async () => {
       throw new Error('proxy registry: audit log accessed at bind time');

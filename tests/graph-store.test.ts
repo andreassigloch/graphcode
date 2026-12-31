@@ -50,7 +50,7 @@ describe('CR-GC-503: GraphStore ist der einzige Schreiber des Graph-Zustands', (
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-graph-store-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
   });

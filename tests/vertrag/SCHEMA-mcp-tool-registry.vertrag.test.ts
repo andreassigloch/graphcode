@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { MCPToolRegistrySchema as S } from '../../src/kernel/tool-contract.js';
 
-const INHALT_HASH = '9bc33a47cc88496f1c22c56d44f2a4c342e399d54ac24753777a87d6b542aad2';
+const INHALT_HASH = '0cef787f4eb13554537aef5de4e4b107539602ac81588f429ad04492219ab778';
 
 const fn = (): number => 1;
 
@@ -56,9 +56,6 @@ describe('Vertrag SCHEMA-mcp-tool-registry', () => {
   });
   it("{}.inputSchema: lehnt ab: safeParse mit falschem Typ", () => {
     expect(S.safeParse({"beispiel":{"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":"__falsch__"},"handler":fn}}).success).toBe(false);
-  });
-  it("{}.inputSchema: nimmt an: unbekanntes Zusatzfeld (offenes Objekt)", () => {
-    expect(S.parse({"beispiel":{"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":fn,"__zusatz__":1},"handler":fn}})).toEqual({"beispiel":{"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":expect.any(Function),"__zusatz__":1},"handler":expect.any(Function)}});
   });
   it("{}: lehnt ab ohne handler", () => {
     expect(S.safeParse({"beispiel":{"name":"beispiel","description":"beispiel","inputSchema":{"safeParse":fn}}}).success).toBe(false);

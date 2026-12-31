@@ -62,7 +62,7 @@ function vorlage(zusatz: { elements?: object[]; traces?: object[] } = {}) {
 /** Die echte Richtung der Vorlage im Code: aufrufer ruft f, f ruft helfer. */
 const richtig = [{ from: 'FUNC-aufrufer', to: 'FUNC-f' }, { from: 'FUNC-f', to: 'FUNC-helfer' }];
 const quellen = { 'src/code.ts': 'export const Ein = 1; export const Aus = 2;\nexport function aufrufer() {}\nexport function f() {}\nexport function helfer() {}\n' };
-const basis = { rufe: richtig, tiefen: [], quellen, altlast: [], ziel: 'tests/typbindung/bindungen.ts' };
+const basis = { rufe: richtig, tiefen: [], quellen, ziel: 'tests/typbindung/bindungen.ts' };
 const zeileVon = (text: string, func: string) => text.split('\n').find((l) => l.startsWith(`export const _${func.replace(/\W/g, '_')}:`));
 
 describe('typbindungen (CR-GC-1026)', () => {
@@ -108,14 +108,6 @@ describe('typbindungen (CR-GC-1026)', () => {
     const grund = (typ: string) => typbindungen({ ...basis, quellen: mit(typ), graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund;
     expect(grund('MCPTool<typeof Ein, unknown>')).toBe('MCP-Werkzeug, MCPTool<…> bindet den Typ');
     expect(grund('Aus')).toBeUndefined();
-  });
-
-  it('markiert eine FUNC der Altlast mit @ts-expect-error direkt über ihrer Zeile', () => {
-    const { text, befunde } = typbindungen({ ...basis, altlast: ['FUNC-f'], graph: vorlage() });
-    const zeilen = text.split('\n');
-    const i = zeilen.findIndex((l) => l.startsWith('export const _FUNC_f:'));
-    expect(zeilen[i - 1]).toMatch(/^\/\/ @ts-expect-error Altlast/);
-    expect(befunde.find((b) => b.func === 'FUNC-f')?.klasse).toBe('altlast');
   });
 
   it('aufruferAus: der Code entscheidet vor der Kette, die Kette nur, wo der Code schweigt', () => {
@@ -188,8 +180,8 @@ describe('Klassen-FUNC wird über den Konstruktor gebunden (CR-GC-1179)', () => 
 });
 
 describe('Bindungsdatei im Repo (CR-GC-1027)', () => {
-  it('die committete tests/typbindung/bindungen.ts entspricht der neu erzeugten aus Snapshot, Code und Altlast', () => {
-    // Ändert sich Modell, Code oder Altlast, ohne dass jemand `graphcode typbindung` fährt, wird dieser Test rot.
+  it('die committete tests/typbindung/bindungen.ts entspricht der neu erzeugten aus Snapshot und Code', () => {
+    // Ändert sich Modell oder Code, ohne dass jemand `graphcode typbindung` fährt, wird dieser Test rot.
     // Den Inhalt der Bindungen prüft `npm run type-check`.
     const { text } = erzeugeTypbindung(process.cwd());
     expect(readFileSync(TYPBINDUNG_ZIEL, 'utf8')).toBe(text);

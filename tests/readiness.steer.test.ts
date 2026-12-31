@@ -119,10 +119,7 @@ describe('TEST-readiness-steer: ohne messbare Blackbox ist measured 0, nicht stu
   beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'steer-leer-'));
     harness = new GraphCodeHarness(
-      { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 },
-      new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }),
-      undefined,
-      { lockDir: tmp },
+      { config: { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'system', preCommitTimeout: 5000 }, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), lockDir: tmp }
     );
     await harness.initialize();
     await harness.importGraph({

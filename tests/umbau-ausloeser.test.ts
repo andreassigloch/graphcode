@@ -91,7 +91,7 @@ describe('CR-GC-934: graph_generate und rules_get_violations nennen graph_sugges
 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-umbau-'));
-    harness = new GraphCodeHarness(makeConfig(tmp), new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
     tools = bindToolsToHarness(harness);

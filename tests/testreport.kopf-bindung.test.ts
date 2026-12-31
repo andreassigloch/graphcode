@@ -40,7 +40,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 const node = (uid: string, type: string, attributes: Record<string, unknown> = {}): MutateCommand => ({

@@ -39,7 +39,7 @@ beforeAll(async () => {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  harness = new GraphCodeHarness(cfg, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }));
+  harness = new GraphCodeHarness({ config: cfg, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }) });
   await harness.initialize();
   registry = bindToolsToHarness(harness) as unknown as Record<string, MCPTool>;
 });

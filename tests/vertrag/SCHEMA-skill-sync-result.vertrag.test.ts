@@ -1,4 +1,4 @@
-// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-skill-sync-result → src/surface/scaffold.ts#SkillSyncResultSchema. Nicht von Hand ändern, neu erzeugen.
+// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-skill-sync-result → src/surface/skill-sync.ts#SkillSyncResultSchema. Nicht von Hand ändern, neu erzeugen.
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';

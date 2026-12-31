@@ -76,7 +76,7 @@ describe('TEST-testref-materialize: graph_export legt fuer eine Bindung auf eine
     mkdirSync(join(tmp, 'tests'), { recursive: true });
     writeFileSync(join(tmp, BOUND_EXISTING), SENTINEL);
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
     registry = bindToolsToHarness(harness);
@@ -156,7 +156,7 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-materialize-entwurf-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(entwurf);
   });

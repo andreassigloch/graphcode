@@ -84,7 +84,10 @@ export async function createHarness(
   // storePath enables the CR-GC-249 schema-drift guard (auto-reseed on meta-model change).
   // SCHEMA-harness-handle (CR-GC-523): der Griff, den jeder Konsument abholt, ist an seiner
   // Uebergabe geprueft. Zurueck geht das Original: parse liefert eine Kopie ohne Prototyp.
-  const harness = new GraphCodeHarness(cfg, storage, hooks, {
+  const harness = new GraphCodeHarness({
+    config: cfg,
+    storage,
+    hooks,
     lockDir: dirname(kuzuPath),
     storePath: kuzuPath,
     graphcodeConfig,

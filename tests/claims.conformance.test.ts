@@ -84,7 +84,7 @@ describe('T-D1 (CR-GC-340): every published count matches the living source', ()
       consumerType: 'system',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     // The tool count IS the live registry — never a hardcoded list (CR-GC-205).
     toolCount = Object.keys(bindToolsToHarness(harness)).length;

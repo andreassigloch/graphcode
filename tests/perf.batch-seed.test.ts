@@ -107,7 +107,7 @@ describe('CR-GC-120 batch-seed via UNWIND', () => {
     expect(graph.traces.length).toBe(EDGE_COUNT);
 
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
 
     // ── batch insert: the operation CR-GC-120 optimizes ──────────────────────
@@ -127,7 +127,7 @@ describe('CR-GC-120 batch-seed via UNWIND', () => {
     // ── round-trip: fresh handle on the SAME disk store must see everything ──
     await harness.close();
     const storage2 = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage2);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage: storage2 });
     await harness.initialize();
 
     const reloaded = harness.getGraph();

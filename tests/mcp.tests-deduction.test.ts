@@ -73,7 +73,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-tests-deduction-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
     // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.

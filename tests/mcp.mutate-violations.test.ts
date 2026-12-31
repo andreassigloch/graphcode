@@ -117,7 +117,7 @@ describe('TEST-mutate-violations: summary is the default (CR-GC-309)', () => {
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-mutate-violations-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
@@ -195,7 +195,7 @@ describe('TEST-mutate-violations: the payload actually shrinks (CR-GC-309)', () 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-mutate-size-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(bulkyFixture());
     tools = bindToolsToHarness(harness);
@@ -255,7 +255,7 @@ describe('TEST-mutate-violations: the second dryRun pass is already redundant (C
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-mutate-onepass-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness(makeConfig(tmp), storage);
+    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph({
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],

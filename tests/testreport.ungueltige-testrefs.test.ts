@@ -55,7 +55,7 @@ describe('Gate-Ablehnung (CR-GC-1052)', () => {
     mkdirSync(join(repoRoot, '.graphcode'), { recursive: true });
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') });
     const config: HarnessConfig = { repoRoot, scope: { workspaceId: 'abl-ws', systemId: 'abl' }, consumerType: 'agent', preCommitTimeout: 5000 };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
   });
   afterEach(async () => {

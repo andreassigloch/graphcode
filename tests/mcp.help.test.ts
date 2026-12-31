@@ -26,7 +26,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 // A lone SYS with no compose fires R-17 (warning) — gate-accepted (delta blocks only errors),

@@ -41,7 +41,7 @@ function makeHarness(repoRoot: string): GraphCodeHarness {
     consumerType: 'agent',
     preCommitTimeout: 5000,
   };
-  return new GraphCodeHarness(config, storage);
+  return new GraphCodeHarness({ config, storage });
 }
 
 // A gate-valid member: REQ + verifying TEST (R-01) + satisfying MOD (RD-01) + SYS compose (R-17).

@@ -85,7 +85,7 @@ describe('TEST-skill-reports-measured-values: lesende Skills lesen und schreiben
       consumerType: 'agent',
       preCommitTimeout: 5000,
     };
-    harness = new GraphCodeHarness(config, storage);
+    harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     registry = Object.keys(bindToolsToHarness(harness));
   });

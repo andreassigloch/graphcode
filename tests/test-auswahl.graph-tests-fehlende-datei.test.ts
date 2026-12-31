@@ -49,7 +49,7 @@ describe('TEST-graph-tests-fehlende-datei: graph_tests', () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-fehlende-datei-'));
     mkdirSync(join(tmp, 'tests'), { recursive: true });
     writeFileSync(join(tmp, DA), '// echt\n');
-    harness = new GraphCodeHarness(config(tmp), new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+    harness = new GraphCodeHarness({ config: config(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
     await harness.importGraph(fixture);
   });
