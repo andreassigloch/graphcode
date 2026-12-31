@@ -35,10 +35,16 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | | |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Ergebnis:** 30 von 54 Effekten darstellbar (56 %), Schwelle 90 % verfehlt. Bericht: `bok/docs/konzept/spike-effekte.md`.
+- **Was fehlt:** ein typisiertes Feld für Art und Ziel eines Effekts und ein Platz für private Speicher, Uhr und Umgebung.
+- **Offen für den Autor:** typisiertes Merkmal an der FUNC (Empfehlung) oder alles als Knoten. Die Wahl steht in `bok/docs/konzept/blackboxx.md` §6, hier wird sie nicht getroffen.
+- **Grenzen:** Zählregel und Schwelle standen vor der Zählung fest, aber nach einer ersten Sichtung des Codes; Zuordnung von Hand ohne Gegenleser.
 
 ---
 
