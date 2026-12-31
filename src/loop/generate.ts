@@ -124,7 +124,7 @@ export function generationStep(eingabe: GenerationRequest): GenerationStep {
   // Der Graph ist geprueft; gerechnet wird auf dem Original — die Kopie des Schemas verloere Felder,
   // die der Vertrag nicht nennt.
   const graph = eingabe.graph;
-  const snap = takeSteeringSnapshot(graph, policy);
+  const snap = takeSteeringSnapshot({ graph, policy });
   const { imperativSkill, ...core } = stepCore(snap, policy, intent, threshold, defer, profile, task, steerOptimum);
   // CR-GC-601: im Task nennt der Schritt den Skill des Tasks, im Kern den der Fokus-Dimension.
   // CR-GC-604: steht im Kern ein Eintrittspunkt im Fokus, ist der Skill der des Tasks — nicht der

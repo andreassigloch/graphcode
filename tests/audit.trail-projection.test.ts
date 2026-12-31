@@ -149,7 +149,7 @@ describe('TEST-audit-trail-projection (CR-GC-319)', () => {
     // would ace a size test too. The opt-in has to hand back exactly what was written.
     // Geschrieben wird, was das Gate anwendet: der decodierte Text (ITEM-2026-604).
     const text = alsFormatE(BULK, harness);
-    const angewandt = formatEToCommands(harness.getGraph(), text).commands;
+    const angewandt = formatEToCommands({ bestand: harness.getGraph(), text }).commands;
     await tools.graph_mutate.handler({ formatE: text, consumerId: 't' });
     const [e] = (await tools.audit_trail.handler({ includeCommands: true })).entries as Entry[];
 
@@ -187,7 +187,7 @@ describe('TEST-audit-trail-projection (CR-GC-319)', () => {
     // The whole design rests on this: disk stays the replay source and the learning
     // corpus. If the projection had leaked into recordAudit, replay would silently break.
     const text = alsFormatE(MIXED, harness);
-    const angewandt = formatEToCommands(harness.getGraph(), text).commands;
+    const angewandt = formatEToCommands({ bestand: harness.getGraph(), text }).commands;
     await tools.graph_mutate.handler({ formatE: text, consumerId: 't' });
     const [raw] = (await tools.audit_trail.handler({
       includeCommands: true,

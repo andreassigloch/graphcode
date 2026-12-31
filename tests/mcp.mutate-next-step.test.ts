@@ -211,7 +211,7 @@ describe('CR-GC-1169: offene Punkte an der angewandten Mutation, fuer den Agente
     await mutiere([SYS]);
     const antwort = await mutiere([knoten('UC-a', 'UC', 'Bestellung annehmen', 'Der Kunde gibt eine Bestellung auf.'), kante('SYS-s', 'compose', 'UC-a')]);
     // Vorbedingung: der Eintrittspunkt IST offen — die Fokusmenge des Schritts fuehrt ihn.
-    const fokus = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()).focus.map((v) => v.rule_id);
+    const fokus = takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() }).focus.map((v) => v.rule_id);
     expect(fokus.some((id) => eintritte.includes(id))).toBe(true);
     expect(fokus.some((id) => !eintritte.includes(id))).toBe(true);
     expect(punkte(antwort).filter((p) => eintritte.includes(p.ruleId))).toEqual([]);

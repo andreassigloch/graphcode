@@ -224,7 +224,9 @@ export function bindRulesGetViolations(ctx: ToolPort): MCPTool<
        */
       // CR-GC-1060: `all` schneidet mit der leeren Arbeitsmenge — derselbe Weg, `umfang` = ganzes Modell.
       const menge = input.scope === 'all' ? { uids: [], zuege: 0 } : await arbeitsmenge();
-      const { genommen, umfang } = schneide(matched, menge, (v) => v.elementId);
+      const schnitt = schneide({ elemente: matched.map((v) => v.elementId ?? null), arbeitsmenge: menge });
+      const genommen = schnitt.genommen.map((i) => matched[i]);
+      const { umfang } = schnitt;
       // `total` ist die Zahl der VERSTÖSSE, nie der Gruppen — auch bei
       // detail:'grouped' (CR-GC-411): die gefilterte Grundgesamtheit ist die
       // Aussage, die Projektion ändert nur ihre Darstellung. Seit CR-GC-613 zaehlt sie die
@@ -316,7 +318,7 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
       // (stages und steer). Vorher nahm `dimensionReadiness` ihn selbst —
       // ein zweiter Aufruf hier hiesse, denselben vollen Regellauf zweimal zu fahren
       // und beide Blöcke aus verschiedenen Erhebungen zu speisen.
-      const snapshot = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
+      const snapshot = takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() });
       const report = readinessOf(ev);
       // Intent-Coverage (CR-GC-295): nur wenn die Config bestätigte Anker trägt;
       // der Loader prüft dabei auch die Zielkonflikt-Paare (Warning, kein Block).
@@ -338,7 +340,7 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
        * Sitzung angefasst hat und wie viele Funde AUSSERHALB davon liegen; geschnitten wird die
        * Verstossliste der beiden Diagnose-Werkzeuge, nie der Score.
        */
-      const umfang = schneide(report.violations, await arbeitsmenge(), (v) => v.elementId).umfang;
+      const umfang = schneide({ elemente: report.violations.map((v) => v.elementId ?? null), arbeitsmenge: await arbeitsmenge() }).umfang;
       const shown = input.detail ? report : summarizeReadiness(report);
       return {
         ...shown,
@@ -359,7 +361,7 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
         callCoverage: ev.callCoverage,
         modeCoverage: ev.modeCoverage,
         catalogs: ruleCatalogs(harness),
-        heldBackTraces: heldBackTraces(harness.getRepoRoot(), harness.getScope().systemId, harness.getGraph()),
+        heldBackTraces: heldBackTraces({ repoRoot: harness.getRepoRoot(), systemId: harness.getScope().systemId, live: harness.getGraph() }),
         ...(input.verlauf
           ? {
               verlauf: verlaufAmRepo(

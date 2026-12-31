@@ -336,7 +336,7 @@ export async function mutiereAmGate(
     // CR-GC-321: der stille `name = uid`-Fallback wird laut (`nameWarning`).
     let nameWarning: string | undefined;
     try {
-      const decoded = formatEToCommands(harness.getGraph(), input.formatE);
+      const decoded = formatEToCommands({ bestand: harness.getGraph(), text: input.formatE });
       commands = decoded.commands;
       nameWarning = nameWarningFor(decoded.unnamed);
     } catch (err) {
@@ -366,7 +366,7 @@ export async function mutiereAmGate(
     // reine Kostenstelle ohne Konsument (Entscheidung dokumentiert im CR).
     // CR-GC-786: ein Messweg. Altbestand ausserhalb des Element-Vertrags ist ein Befund (R-08) auf
     // beiden Seiten des Deltas, kein Grund, die Probe einer Migration ohne Steuerwert zu lassen.
-    const steeringBefore = input.dryRun ? takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()) : null;
+    const steeringBefore = input.dryRun ? takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() }) : null;
     // respondsTo-Baseline (CR-GC-434) — NUR auf dem Apply-Pfad: der Preview
     // trägt keine Stempel. Eine evaluateRules-Messung vor dem Gate; die
     // Nachher-Seite fällt nur bei success an (bei Rejection ist der Zustand
@@ -387,9 +387,9 @@ export async function mutiereAmGate(
       // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
       // Delta 0), dann die Working Copy restaurieren. Pure Messung, kein
       // Einfluss auf tier/success (CR-GC-274).
-      const steeringAfter = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
+      const steeringAfter = takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() });
       await harness.loadGraph();
-      const preview = { ...result, steeringDelta: computeSteeringDelta(steeringBefore!, steeringAfter) };
+      const preview = { ...result, steeringDelta: computeSteeringDelta({ before: steeringBefore!, after: steeringAfter }) };
       // Vorschlag→Verdict auditieren (F2) — der Preview trägt das steeringDelta.
       // Auditiert wird die VOLLE Fassung: der Audit-Trail ist Evidenz, nicht
       // Antwort-Budget. Gekürzt wird erst, was über die Leitung geht.

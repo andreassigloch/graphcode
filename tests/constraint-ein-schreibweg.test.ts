@@ -35,7 +35,7 @@ const ERLAUBT = [
 
 describe('CR-GC-851: Constraint „Ein Schreibweg" an FUNC-graph-store', () => {
   it('am committeten Modell: nur die fünf erlaubten Eingänge, keiner fehlt', () => {
-    expect(eingaengeNurAus(lies(), STORE, ERLAUBT)).toEqual({ fremd: [], fehlend: [] });
+    expect(eingaengeNurAus({ graph: lies(), elementId: STORE, erlaubt: ERLAUBT })).toEqual({ fremd: [], fehlend: [] });
   });
 
   it('Positivkontrolle: ein sechster Fluss von einer anderen FUNC ist rot und nennt den Absender', () => {
@@ -47,20 +47,20 @@ describe('CR-GC-851: Constraint „Ein Schreibweg" an FUNC-graph-store', () => {
     );
     expect(g.elements.some((e) => e.id === 'FUNC-graph-suggest')).toBe(true);
 
-    expect(eingaengeNurAus(g, STORE, ERLAUBT)).toEqual({
+    expect(eingaengeNurAus({ graph: g, elementId: STORE, erlaubt: ERLAUBT })).toEqual({
       fremd: [{ fluss: 'FLOW-zweiter-schreibweg', absender: ['FUNC-graph-suggest'] }],
       fehlend: [],
     });
     // Die Ratsche: nimmt der Autor den Fluss auf, ist es wieder grün.
-    expect(eingaengeNurAus(g, STORE, [...ERLAUBT, 'FLOW-zweiter-schreibweg'])).toEqual({ fremd: [], fehlend: [] });
+    expect(eingaengeNurAus({ graph: g, elementId: STORE, erlaubt: [...ERLAUBT, 'FLOW-zweiter-schreibweg'] })).toEqual({ fremd: [], fehlend: [] });
   });
 
   it('Gegenrichtung: ein Fluss der Liste, der nicht mehr in den Store führt, ist rot', () => {
     const g = lies();
     g.traces = g.traces.filter((t) => !(t.source === 'FLOW-store-close-harness' && t.target === STORE));
-    expect(eingaengeNurAus(g, STORE, ERLAUBT)).toEqual({ fremd: [], fehlend: ['FLOW-store-close-harness'] });
+    expect(eingaengeNurAus({ graph: g, elementId: STORE, erlaubt: ERLAUBT })).toEqual({ fremd: [], fehlend: ['FLOW-store-close-harness'] });
     // Ein Eintrag, den es im Modell nie gab, ebenso.
-    expect(eingaengeNurAus(lies(), STORE, [...ERLAUBT, 'FLOW-gibt-es-nicht']).fehlend).toEqual(['FLOW-gibt-es-nicht']);
+    expect(eingaengeNurAus({ graph: lies(), elementId: STORE, erlaubt: [...ERLAUBT, 'FLOW-gibt-es-nicht'] }).fehlend).toEqual(['FLOW-gibt-es-nicht']);
   });
 
   it('Vertrag EingangsBefund (SCHEMA-eingangs-befund): nimmt jede Form des Befunds an, lehnt fremde ab', () => {

@@ -125,7 +125,7 @@ describe('T-B3 / T-B5 (CR-GC-341): the ratchet, and the control that makes it re
       const s = step(deferred);
       // CR-GC-748: the scalar comes from the same snapshot the step is cut from (the rule coverage
       // per phase it used to be read off is gone).
-      const offen = new Set(takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()).violations.map((v) => v.rule_id)).size;
+      const offen = new Set(takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() }).violations.map((v) => v.rule_id)).size;
       const focus = s.focusKey ? parseFocusKey(s.focusKey) : null;
 
       if (s.phase === 'handoff' || !s.focusKey || !focus) {

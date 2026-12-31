@@ -260,7 +260,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
     // The step counts what the report counts. The code comparison (RC) is the one stream the step
     // cannot run per batch; everything else is the same number per stage.
     const step = await tools.graph_generate.handler({});
-    const snapshot = takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
+    const snapshot = takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() });
     expect(step.readiness.length, 'fixture has findings, so stages carry a count').toBeGreaterThan(0);
     const ohneAbgleich = report.violations.filter((v) => !v.ruleId.startsWith('RC-'));
     expect(step.readiness).toEqual(

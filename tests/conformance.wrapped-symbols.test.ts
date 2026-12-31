@@ -44,8 +44,8 @@ describe('wrappedSymbols: umhüllendes Schema in derselben Datei (CR-GC-1006)', 
   });
 
   it('eine Datei ohne umhüllendes Schema trägt eine leere Liste', () => {
-    const f = files['src/kernel/format-e-commands.ts'];
-    expect(f.parsedSymbols).toContain('FormatEInputSchema');
+    const f = files['src/surface/host.ts'];
+    expect(f.parsedSymbols).toContain('HealthPayloadSchema');
     expect(f.wrappedSymbols).toEqual([]);
   });
 });

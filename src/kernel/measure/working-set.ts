@@ -117,24 +117,36 @@ export const UmfangSchema = z.object({
 export type Umfang = z.infer<typeof UmfangSchema>;
 
 /**
+ * SCHEMA-schnitt-anfrage: je Zeile der Antwort das Element, zu dem sie gehört (null: zu keinem), und die
+ * Arbeitsmenge. Den Elementbezug löst der Aufrufer auf; ein Vertrag beschreibt keine Rückruffunktion (CR-GC-1242).
+ */
+export const SchnittAnfrageSchema = z.object({
+  elemente: z.array(z.string().nullable()),
+  arbeitsmenge: ArbeitsmengeSchema,
+});
+
+/** SCHEMA-schnitt-antwort: die Positionen der genommenen Zeilen, aufsteigend, und der Umfang (CR-GC-1242). */
+export const SchnittAntwortSchema = z.object({
+  genommen: z.array(z.number().int().nonnegative()),
+  umfang: UmfangSchema,
+});
+
+/**
  * Die Scheibe anwenden — oder eben nicht.
  *
  * **Der erste Aufruf einer Sitzung ohne Schreibzüge liefert das ganze Modell**, unverändertes
  * Verhalten: ohne Zug gibt es keine Arbeitsmenge, und eine leere Scheibe wäre eine leere Antwort
  * auf eine sinnvolle Frage.
  */
-export function schneide<T>(
-  alle: readonly T[],
-  arbeitsmenge: Arbeitsmenge,
-  elementVon: (x: T) => string | undefined,
-): { genommen: T[]; umfang: Umfang } {
+export function schneide({ elemente, arbeitsmenge }: z.infer<typeof SchnittAnfrageSchema>): z.infer<typeof SchnittAntwortSchema> {
+  const alle = elemente.map((_, i) => i);
   if (arbeitsmenge.uids.length === 0) {
-    return { genommen: [...alle], umfang: { art: 'ganzes-modell', elemente: 0, ausserhalb: 0 } };
+    return { genommen: alle, umfang: { art: 'ganzes-modell', elemente: 0, ausserhalb: 0 } };
   }
   const menge = new Set(arbeitsmenge.uids);
-  const genommen = alle.filter((x) => {
-    const id = elementVon(x);
-    return id !== undefined && menge.has(id);
+  const genommen = alle.filter((i) => {
+    const id = elemente[i];
+    return id !== null && menge.has(id);
   });
   return {
     genommen,

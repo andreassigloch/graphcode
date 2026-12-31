@@ -23,14 +23,14 @@ const LEER: Graph = { nodes: [], edges: [] };
  * `bestand` typisiert uids, die der Text nicht deklariert (CR-GC-310).
  */
 export function knotenAus(text: string, bestand: Graph = LEER): GraphNode[] {
-  return formatEToCommands(bestand, text)
+  return formatEToCommands({ bestand, text })
     .commands.filter((c) => c.op === 'add-node')
     .map((c) => (c as Extract<typeof c, { op: 'add-node' }>).node as GraphNode);
 }
 
 /** Die Kanten, die der Text ANLEGT — Fan-out bereits aufgefaltet (der Parser tut das). */
 export function kantenAus(text: string, bestand: Graph = LEER): GraphEdge[] {
-  return formatEToCommands(bestand, text)
+  return formatEToCommands({ bestand, text })
     .commands.filter((c) => c.op === 'add-edge')
     .map((c) => (c as Extract<typeof c, { op: 'add-edge' }>).edge as GraphEdge);
 }

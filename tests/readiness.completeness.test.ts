@@ -28,7 +28,7 @@ const edge = (sourceId: string, targetId: string, edgeType: string, label?: stri
 
 /** Der echte Regellauf des Steuerkatalogs, in der Form, die `computeReadiness` liest. */
 function befunde(g: Graph): RuleViolation[] {
-  return takeSteeringSnapshot(g, DEFAULT_METRIC_POLICY).violations.map((v) => ({
+  return takeSteeringSnapshot({ graph: g, policy: DEFAULT_METRIC_POLICY }).violations.map((v) => ({
     ruleId: v.rule_id, severity: v.severity, elementId: v.element_id, message: v.message,
   }));
 }

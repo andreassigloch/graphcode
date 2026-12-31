@@ -396,7 +396,7 @@ export class GraphCodeHarness {
     relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId }),
     opts?: { rejectUnverifiedReqs?: boolean },
   ): Promise<ImportResult> {
-    return seedFromJsonFile(this.store.importTarget(), relPath, opts);
+    return seedFromJsonFile({ target: this.store.importTarget(), relPath, opts });
   }
 
   /**
@@ -407,7 +407,7 @@ export class GraphCodeHarness {
    */
   async reseed(relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId })): Promise<{ nodes: number; edges: number }> {
     return this.serializeWrite(async () => {
-      const seeded = await applyReseed(this.store.importTarget(), relPath);
+      const seeded = await applyReseed({ target: this.store.importTarget(), relPath });
       await this.hooks.runPostResetHooks();
       return seeded;
     });

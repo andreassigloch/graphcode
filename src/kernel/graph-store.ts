@@ -115,7 +115,7 @@ export class GraphStore {
       }
 
       if (rebuild) {
-        await applyReseed(this.importTarget(), snapshotRel);
+        await applyReseed({ target: this.importTarget(), relPath: snapshotRel });
         // CR-GC-831: der Neuaufbau ist für den Nutzer sichtbar — vorher geschah er still.
         process.stderr.write(formatStoreRebuildNotice(rebuild));
       } else if (markerDir && this.graph.nodes.length > 0) {

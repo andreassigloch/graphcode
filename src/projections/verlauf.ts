@@ -160,7 +160,7 @@ export function messeStand(json: unknown, meta: { hash: string; ts: string }, po
   const graph = fromOntologyGraph(json as Parameters<typeof fromOntologyGraph>[0]);
   const ev = evaluateAll(attrappe(graph, katalog));
   const report = readinessOf(ev);
-  const { terms, ...kopf } = takeSteeringSnapshot(graph, policy).steer;
+  const { terms, ...kopf } = takeSteeringSnapshot({ graph, policy }).steer;
   const jeRegel = new Map<string, { terms: number; over: number }>();
   for (const t of terms) {
     const z = jeRegel.get(t.ruleId) ?? { terms: 0, over: 0 };

@@ -206,7 +206,7 @@ describe('graph_mutate: formatE + dryRun + Preview-Audit (CR-GC-276)', () => {
       stages: Record<string, { before: number; after: number; delta: number }>;
     };
     const stufen = (): { name: string; findings: number }[] =>
-      takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy()).stages;
+      takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() }).stages;
     const vorher = stufen();
     const dryRun = async (): Promise<{ success: boolean; steeringDelta?: SteeringDelta; graphVersion: number }> =>
       (await tools.graph_mutate.handler({ formatE: FE_BATCH, dryRun: true, consumerId: 'sd-test' })) as never;

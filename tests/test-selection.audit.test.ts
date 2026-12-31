@@ -418,6 +418,8 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
   // parst `FormatEInputSchema`, also gehoert der Test dieses Vertrags in die Auswahl.
   // CR-GC-1067: plus tests/mcp.mutate-klammer-zeilenende.test.ts — jetzt an TEST-roundtrip gebunden; es
   // prueft, dass eine Beschreibung mit eckiger Klammer durch den Uebersetzer unveraendert zurueckkommt.
+  // CR-GC-1242: der Uebersetzer nennt eigene Vertraege (SCHEMA-decode-anfrage, SCHEMA-decode-antwort); ihre
+  // Vertragstests stehen an der Stelle der Tests von SCHEMA-format-e und SCHEMA-mutate-command.
   it('src/kernel/format-e-commands.ts waehlt aus dem Graphen genau den Handschnitt aus CR-GC-536', () => {
     const result = selectForChange(['src/kernel/format-e-commands.ts'], ctx);
 
@@ -429,8 +431,8 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       'tests/mutate.edge-only-batch.test.ts',
       'tests/mutate.formate-name.test.ts',
       'tests/mutate.schema-guard.test.ts',
-      'tests/vertrag/SCHEMA-format-e.vertrag.test.ts',
-      'tests/vertrag/SCHEMA-mutate-command.vertrag.test.ts',
+      'tests/vertrag/SCHEMA-decode-anfrage.vertrag.test.ts',
+      'tests/vertrag/SCHEMA-decode-antwort.vertrag.test.ts',
     ]);
     expect(result.complete).toBe(true);
     expect(result.files.length).toBeLessThan(ctx.allTests.length);

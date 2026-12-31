@@ -81,7 +81,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
   });
 
   it('fills the empty graph from Format-E THROUGH the gate', async () => {
-    const erwartet = formatEToCommands(harness.getGraph(), KALTSTART).commands;
+    const erwartet = formatEToCommands({ bestand: harness.getGraph(), text: KALTSTART }).commands;
 
     const result = await mutate(KALTSTART);
 

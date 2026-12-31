@@ -15,7 +15,20 @@
 
 import { FormatEInputSchema, SE_FORMAT_E_CODEC, leseFormatE } from '@sigloch/graph-api-core';
 import type { Graph } from '@sigloch/graph-api-core';
-import type { MutateCommand } from '@sigloch/contracts/harness';
+import { MutateCommandSchema, type MutateCommand } from '@sigloch/contracts/harness';
+import { z } from 'zod/v4';
+
+/**
+ * SCHEMA-decode-anfrage: die Tür der Familie (Text und Bestand) und der Schalter der Vorschau (CR-GC-1242).
+ *
+ * `vorschau` setzt nur die Vorschau der Sicht (CR-GC-1229), das Gate nie: ein Loeschzug auf Fehlendes ist dort
+ * kein Fehler — Knoten wie Kante, auch wenn ein Ende der Kante fehlt. Ob er heute vollzogen ist, urteilt
+ * die Sicht-Ablage.
+ */
+export const DecodeAnfrageSchema = z.object({ ...FormatEInputSchema.shape, vorschau: z.boolean().optional() });
+
+/** SCHEMA-decode-antwort: die Kommandos und die uids, deren Zeile keinen Namen trug (CR-GC-1242). */
+export const DecodeAntwortSchema = z.object({ commands: z.array(MutateCommandSchema), unnamed: z.array(z.string()) });
 
 /**
  * CR-GC-310: Typen bestehender Knoten kommen aus dem geladenen Graphen — dieselbe Quelle, aus der
@@ -58,23 +71,15 @@ function gelesen(diff: ReturnType<typeof SE_FORMAT_E_CODEC.parse>): ReturnType<t
  * technische Knoten). Nur `+`: bei `~` ist ein fehlender Name keine Aussage, sondern der
  * Patch-Normalfall.
  */
-export function formatEToCommands(
-  bestand: Graph,
-  text: string,
-  /**
-   * Nur die Vorschau der Sicht setzt es (CR-GC-1229), das Gate nie: ein Loeschzug auf Fehlendes ist dort
-   * kein Fehler — Knoten wie Kante, auch wenn ein Ende der Kante fehlt. Ob er heute vollzogen ist, urteilt
-   * die Sicht-Ablage.
-   */
-  vorschau = false,
-): { commands: MutateCommand[]; unnamed: string[] } {
+export function formatEToCommands(anfrage: z.infer<typeof DecodeAnfrageSchema>): z.infer<typeof DecodeAntwortSchema> {
   // CR-GC-1005: Der Parse des Vertrags liegt an dieser Grenze (Struktur: Text und Bestand mit Knoten und Kanten),
   // die Codec-Meldungen kommen aus `leseFormatE`. Beide enden im selben Fehlertext.
-  const eingabe = FormatEInputSchema.safeParse({ text, bestand });
+  const eingabe = DecodeAnfrageSchema.safeParse(anfrage);
   if (!eingabe.success) {
     throw new Error(`Format-E parse errors:\n  - ${eingabe.error.issues.map((i) => i.message).join('\n  - ')}`);
   }
-  const resolveType = typeResolver(bestand);
+  const { vorschau } = eingabe.data;
+  const resolveType = typeResolver(anfrage.bestand);
   // In der Vorschau darf eine Kantenzeile ein Ende nennen, das es nicht mehr gibt: der Codec braucht dafuer
   // nur irgendeinen Typ (Paar-Legalitaet urteilt er nicht). Die Existenzpruefungen unten lesen weiter den
   // echten Bestand, `+` und `~` an ein fehlendes Ende bleiben also abgelehnt.

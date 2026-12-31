@@ -16,11 +16,11 @@ function snapshot(blockingErrors: number): SteeringSnapshot {
 
 describe('CR-GC-982: der Erzeuger parst', () => {
   it('computeSteeringDelta lehnt ein Delta mit NaN ab', () => {
-    expect(() => computeSteeringDelta(snapshot(Number.NaN), snapshot(0))).toThrow();
+    expect(() => computeSteeringDelta({ before: snapshot(Number.NaN), after: snapshot(0) })).toThrow();
   });
 
   it('computeSteeringDelta liefert fuer gueltige Staende das Delta unveraendert', () => {
-    expect(computeSteeringDelta(snapshot(2), snapshot(1))).toEqual({
+    expect(computeSteeringDelta({ before: snapshot(2), after: snapshot(1) })).toEqual({
       blockingErrors: { before: 2, after: 1 },
       stages: {},
     });

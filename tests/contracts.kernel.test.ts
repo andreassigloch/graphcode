@@ -131,9 +131,9 @@ describe('SCHEMA-ontology-json wird geprüft, wo die SSOT-Datei das Programm bet
   it('der Leser der committeten Datei (heldBackTraces) weist eine formfremde Datei laut ab', () => {
     mkdirSync(join(tmp, 'docs', 'graph'), { recursive: true });
     writeFileSync(join(tmp, 'docs', 'graph', `${SCOPE.systemId}.graph.json`), JSON.stringify({ elements: [] }));
-    expect(() => heldBackTraces(tmp, SCOPE.systemId, { nodes: [], edges: [] })).toThrow(/traces/);
+    expect(() => heldBackTraces({ repoRoot: tmp, systemId: SCOPE.systemId, live: { nodes: [], edges: [] } })).toThrow(/traces/);
 
     writeFileSync(join(tmp, 'docs', 'graph', `${SCOPE.systemId}.graph.json`), JSON.stringify(GOOD));
-    expect(heldBackTraces(tmp, SCOPE.systemId, { nodes: [], edges: [] })).toEqual(expect.any(Array));
+    expect(heldBackTraces({ repoRoot: tmp, systemId: SCOPE.systemId, live: { nodes: [], edges: [] } })).toEqual(expect.any(Array));
   });
 });

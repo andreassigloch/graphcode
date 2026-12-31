@@ -159,7 +159,7 @@ export function offenePunkteNachAnwendung(anfrage: OffenePunkteAnfrage): Offener
   stepWithMemory(memory, graphVersion, (defer, optimum) =>
     generationStep({ graph, policy, threshold, defer, profile, task: memory.task, steerOptimum: optimum }),
   );
-  const snap = takeSteeringSnapshot(graph, policy);
+  const snap = takeSteeringSnapshot({ graph, policy });
   const einordnung = befundEinordnen({ og: snap.og, violations: snap.violations });
   const rangDer = new Map(snap.violations.map((v, i) => [v.rule_id, einordnung[i]!.rang]));
   const marks = computeMarks(

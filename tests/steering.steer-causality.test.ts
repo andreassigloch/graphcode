@@ -125,7 +125,7 @@ describe('T-C3 (CR-GC-340): the judging threshold is a knob in the config, not a
     const strict = await makeRig(configWith({ instability: 0.1 }));
     try {
       const mt01 = (rig: Rig) =>
-        takeSteeringSnapshot(rig.harness.getGraph(), rig.harness.getMetricPolicy())
+        takeSteeringSnapshot({ graph: rig.harness.getGraph(), policy: rig.harness.getMetricPolicy() })
           .violations.filter((v) => v.rule_id === 'MT-01');
 
       expect(mt01(lenient)).toEqual([]);
@@ -148,7 +148,7 @@ describe('T-C3 (CR-GC-340): the judging threshold is a knob in the config, not a
     const low = await makeRig(configWith({}, 0.05));
     const high = await makeRig(configWith({}, 0.99));
     try {
-      const snap = (rig: Rig) => takeSteeringSnapshot(rig.harness.getGraph(), rig.harness.getMetricPolicy());
+      const snap = (rig: Rig) => takeSteeringSnapshot({ graph: rig.harness.getGraph(), policy: rig.harness.getMetricPolicy() });
       const a = snap(low);
       const b = snap(high);
 

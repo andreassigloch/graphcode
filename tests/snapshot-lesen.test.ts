@@ -87,10 +87,10 @@ describe('Kanten ohne Muster und Reseed', () => {
     };
     const pfad = snapshotPfad({ repoRoot: repo, systemId: 'demo' });
     lege('demo', '{"elements": 1}');
-    await expect(applyReseed(ziel, pfad)).rejects.toThrow();
+    await expect(applyReseed({ target: ziel, relPath: pfad })).rejects.toThrow();
     expect(zuege).toEqual([]);
     lege('demo', exportGraphJson({ graph }));
-    await applyReseed(ziel, pfad);
+    await applyReseed({ target: ziel, relPath: pfad });
     expect(zuege).toEqual(['leeren', 'laden']);
   });
 });

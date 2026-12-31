@@ -232,7 +232,7 @@ export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputS
                 const [s, t, g] = k.split('>');
                 return `${s} -${t}-> ${g}`;
               });
-              const heldBack = heldBackTraces(repoRoot, name, graph);
+              const heldBack = heldBackTraces({ repoRoot, systemId: name, live: graph });
               throw new Error(
                 `graph_export refused: would delete ${droppedNodes.length} element(s) + ${droppedEdges.length} trace(s) ` +
                   `present in committed ${jsonRel} but missing from the live graph — likely a stale process or a ` +

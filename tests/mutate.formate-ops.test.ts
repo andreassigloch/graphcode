@@ -290,14 +290,14 @@ describe('CR-GC-627: die Grenzen bleiben, wo sie waren', () => {
     expect(patch.success, JSON.stringify(patch.violations)).toBe(true);
     expect(kante('FUNC-seed', 'REQ-alt', 'satisfy')?.attributes).toMatchObject({ label: 'haupt' });
 
-    const cmds = formatEToCommands(harness.getGraph(), '## Edges\n~ TEST-seed -verify-> REQ-zweit [__edgeType:relation, __flip:true]\n').commands;
+    const cmds = formatEToCommands({ bestand: harness.getGraph(), text: '## Edges\n~ TEST-seed -verify-> REQ-zweit [__edgeType:relation, __flip:true]\n' }).commands;
     expect(cmds).toEqual([
       { op: 'update-edge', edge: { sourceId: 'TEST-seed', targetId: 'REQ-zweit', edgeType: 'verify' }, set: { edgeType: 'relation', flip: true } },
     ]);
   });
 
   it('`~` an einer Kante ohne Aenderung ist ein Fehler, kein stiller No-op', () => {
-    expect(() => formatEToCommands(harness.getGraph(), '## Edges\n~ FUNC-seed -satisfy-> REQ-alt\n')).toThrow(/aendert nichts/);
+    expect(() => formatEToCommands({ bestand: harness.getGraph(), text: '## Edges\n~ FUNC-seed -satisfy-> REQ-alt\n' })).toThrow(/aendert nichts/);
   });
 });
 
@@ -335,18 +335,18 @@ describe('CR-GC-627: Beschreibung, Guide und Code sagen dasselbe', () => {
 // Uebersetzer geht durch sie, und seine Meldung ist dieselbe wie vorher.
 describe('CR-GC-641: der Uebersetzer geht durch die Tuer der Familie', () => {
   it('Parse-Fehler: dieselbe Meldung wie vorher', () => {
-    expect(() => formatEToCommands({ nodes: [], edges: [] }, '## Nodes\n### REQ\numbricht ohne Praefix\n'))
+    expect(() => formatEToCommands({ bestand: { nodes: [], edges: [] }, text: '## Nodes\n### REQ\numbricht ohne Praefix\n' }))
       .toThrow(/^Format-E parse errors:\n  - Node line without an operator prefix/);
   });
 
   // CR-GC-1005: Strukturfehler des Bestands fängt der Parse an der Grenze, in derselben Fehlerform.
   it('Strukturfehler: Bestand ohne Kanten wird abgelehnt, Fehlertext beginnt wie der Codec-Fehler', () => {
-    const ohneKanten = { nodes: [] } as unknown as Parameters<typeof formatEToCommands>[0];
-    expect(() => formatEToCommands(ohneKanten, '## Nodes\n### REQ\n+ REQ-a|a\n')).toThrow(/^Format-E parse errors:\n  - /);
+    const ohneKanten = { nodes: [] } as unknown as Parameters<typeof formatEToCommands>[0]['bestand'];
+    expect(() => formatEToCommands({ bestand: ohneKanten, text: '## Nodes\n### REQ\n+ REQ-a|a\n' })).toThrow(/^Format-E parse errors:\n  - /);
   });
 
   it('Strukturfehler: Knoten null im Bestand wird abgelehnt, kein TypeError', () => {
-    const nullKnoten = { nodes: [null], edges: [] } as unknown as Parameters<typeof formatEToCommands>[0];
-    expect(() => formatEToCommands(nullKnoten, '## Nodes\n### REQ\n+ REQ-a|a\n')).toThrow(/^Format-E parse errors:\n  - /);
+    const nullKnoten = { nodes: [null], edges: [] } as unknown as Parameters<typeof formatEToCommands>[0]['bestand'];
+    expect(() => formatEToCommands({ bestand: nullKnoten, text: '## Nodes\n### REQ\n+ REQ-a|a\n' })).toThrow(/^Format-E parse errors:\n  - /);
   });
 });

@@ -75,7 +75,7 @@ const KORPUS: [string, Graph][] = [
 
 describe('CR-GC-749: der Schritt waehlt die frueheste Stufe', () => {
   it.each(KORPUS)('%s: das erste Fenster liegt an der fruehesten Stufe, an der ueberhaupt ein Fund im Fokus steht', (_name, graph) => {
-    const fokus = takeSteeringSnapshot(graph, DEFAULT_METRIC_POLICY).focus;
+    const fokus = takeSteeringSnapshot({ graph, policy: DEFAULT_METRIC_POLICY }).focus;
     expect(fokus.length).toBeGreaterThan(0);
     const frueheste = Math.min(...fokus.map((v) => rang(v.rule_id)));
     const erster = step(graph);
@@ -131,7 +131,7 @@ describe('CR-GC-749: der Schritt waehlt die frueheste Stufe', () => {
 
 describe('CR-GC-749: der Kaltstart kommt aus den Existenz-Regeln', () => {
   const meldet = (graph: Graph, ruleId: string): boolean =>
-    takeSteeringSnapshot(graph, DEFAULT_METRIC_POLICY).focus.some((v) => v.rule_id === ruleId);
+    takeSteeringSnapshot({ graph, policy: DEFAULT_METRIC_POLICY }).focus.some((v) => v.rule_id === ruleId);
 
   it('die Kaltstart-Stufen haengen an Existenz-Regeln des Katalogs', () => {
     for (const ruleId of Object.values(SEED_RULE)) expect(DEF.get(ruleId)?.role, ruleId).toBe('existence');

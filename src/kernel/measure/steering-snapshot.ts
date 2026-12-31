@@ -14,11 +14,10 @@
  */
 import { befundEinordnen, focusViolations } from './focus-set.js';
 import { z } from 'zod/v4';
-import type { Graph } from '@sigloch/graph-api-core';
-import type { MetricPolicy } from '@sigloch/contracts/se';
+import { GraphSchema } from '@sigloch/graph-api-core';
 // CR-GC-537: die EINE Normierung des Steuerungsraums (se-engine, seit CR-SM-340 erreichbar).
 import { steerScore, steerTerms } from '@sigloch/se-engine';
-import { OntologyGraph, RuleViolation, SteerSpace } from '@sigloch/contracts/se';
+import { MetricPolicySchema, OntologyGraph, RuleViolation, SteerSpace } from '@sigloch/contracts/se';
 import { countByStage } from '@sigloch/graphcode-client';
 import { evaluateAllRules } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../conformance.js';
@@ -43,6 +42,12 @@ export const SteeringSnapshotSchema = z.object({
 });
 export type SteeringSnapshot = z.infer<typeof SteeringSnapshotSchema>;
 
+/** SCHEMA-take-steering-snapshot-anfrage: der Graph und die Schwellen, gegen die er gemessen wird (CR-GC-1242). */
+export const TakeSteeringSnapshotAnfrageSchema = z.object({ graph: GraphSchema, policy: MetricPolicySchema });
+
+/** SCHEMA-compute-steering-delta-anfrage: der Messpunkt vor und der nach einer Änderung (CR-GC-1242). */
+export const ComputeSteeringDeltaAnfrageSchema = z.object({ before: SteeringSnapshotSchema, after: SteeringSnapshotSchema });
+
 /**
  * Snapshot des Steering-Zustands eines Graphen — der EINE Messpfad (s. Kopf).
  *
@@ -61,7 +66,7 @@ export type SteeringSnapshot = z.infer<typeof SteeringSnapshotSchema>;
  * in seiner Stufe und in der Fokusmenge. Vorher gab es dafuer zwei Wege: dieser warf, ein zweiter
  * (`measureSteering`) meldete den Steuerraum als nicht messbar. Beide Antworten sind entfallen.
  */
-export function takeSteeringSnapshot(graph: Graph, policy: MetricPolicy): SteeringSnapshot {
+export function takeSteeringSnapshot({ graph, policy }: z.infer<typeof TakeSteeringSnapshotAnfrageSchema>): SteeringSnapshot {
   // CR-GC-303: DERSELBE Mapper wie der Harness-/Readiness-Pfad. Vorher lief hier
   // `JSON.parse(exportGraphJson(graph))` — das Export-Encoding flacht `attributes`
   // auf Top-Level ab (SSOT-Konvention, CR-216/228), Contracts-Regeln lesen aber
@@ -121,7 +126,7 @@ export const SteeringDelta = z.object({
 export type SteeringDelta = z.infer<typeof SteeringDelta>;
 
 /** Delta zweier Snapshots — deterministisch, reine Daten (kein Zeitstempel). */
-export function computeSteeringDelta(before: SteeringSnapshot, after: SteeringSnapshot): SteeringDelta {
+export function computeSteeringDelta({ before, after }: z.infer<typeof ComputeSteeringDeltaAnfrageSchema>): SteeringDelta {
   const stages: Record<string, SteeringStageDelta> = {};
   const vorher = new Map(before.stages.map((s) => [s.name, s.findings]));
   for (const a of after.stages) {

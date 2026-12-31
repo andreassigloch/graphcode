@@ -126,7 +126,7 @@ interface Rechnung {
 function rechne(bestand: Graph, text: string, grund: Fehlergrund, wo: string, vorschau = false): Rechnung {
   let ergebnis: ReturnType<typeof formatEToCommands>;
   try {
-    ergebnis = formatEToCommands(bestand, text, vorschau);
+    ergebnis = formatEToCommands({ bestand, text, vorschau });
   } catch (e) {
     throw new Fehler(grund, `${wo}: ${(e as Error).message}`);
   }

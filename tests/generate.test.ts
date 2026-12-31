@@ -78,7 +78,7 @@ const stufenName = (ruleId: string): string => {
 /** Die Marken eines Graphen aus dem Regelstrom des Steuerkatalogs — dieselbe Rechnung wie im Bericht. */
 const markenVon = (graph: Graph) =>
   computeMarks(
-    takeSteeringSnapshot(graph, DEFAULT_METRIC_POLICY).violations.map((v) => ({
+    takeSteeringSnapshot({ graph, policy: DEFAULT_METRIC_POLICY }).violations.map((v) => ({
       ruleId: v.rule_id, severity: v.severity, elementId: v.element_id, message: v.message,
     })),
   );

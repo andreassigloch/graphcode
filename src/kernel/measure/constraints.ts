@@ -14,7 +14,14 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import { indexOf, type OntologyGraph } from '@sigloch/contracts/se';
+import { indexOf, OntologyGraph } from '@sigloch/contracts/se';
+
+/** Anfrage von `eingaengeNurAus`: der Graph, das Element und die Flüsse, die hinein dürfen (CR-GC-1242). */
+export const EingaengeNurAusAnfrageSchema = z.object({
+  graph: OntologyGraph,
+  elementId: z.string(),
+  erlaubt: z.array(z.string()),
+});
 
 /** Befund von `eingaengeNurAus`. Beide Listen leer = Constraint erfüllt. */
 export const EingangsBefund = z.strictObject({
@@ -32,11 +39,7 @@ export type EingangsBefund = z.infer<typeof EingangsBefund>;
  * außerhalb der Liste ist `fremd`, ein Fluss der Liste ohne Kante ins Element ist `fehlend`. So
  * kann die Liste weder still wachsen noch still veralten.
  */
-export function eingaengeNurAus(
-  graph: OntologyGraph,
-  elementId: string,
-  erlaubt: readonly string[],
-): EingangsBefund {
+export function eingaengeNurAus({ graph, elementId, erlaubt }: z.infer<typeof EingaengeNurAusAnfrageSchema>): EingangsBefund {
   const idx = indexOf(graph);
   const erlaubtSet = new Set(erlaubt);
   const eingaenge = [...new Set(idx.in(elementId, 'io').map((t) => t.source))].sort();
@@ -48,6 +51,13 @@ export function eingaengeNurAus(
   return EingangsBefund.parse({ fremd, fehlend });
 }
 
+/** Anfrage von `grenzeNurMitSchema`: der Graph, das Eltern-Modul und die erlaubten Schemas (CR-GC-1242). */
+export const GrenzeNurMitSchemaAnfrageSchema = z.object({
+  graph: OntologyGraph,
+  elternMod: z.string(),
+  schemas: z.array(z.string()),
+});
+
 /** Befund von `grenzeNurMitSchema`. Liste leer = Constraint erfüllt. */
 export const GrenzBefund = z.strictObject({
   /** Flüsse über die Grenze eines Kind-Moduls (auch zwischen zwei Kind-Modulen) ohne Schema oder mit einem Schema außerhalb der Liste. */
@@ -56,6 +66,13 @@ export const GrenzBefund = z.strictObject({
   ),
 });
 export type GrenzBefund = z.infer<typeof GrenzBefund>;
+
+/** Anfrage von `einAdapterJeAkteur`: der Graph, das Eltern-Modul und die Akteure mit je einem Adapter (CR-GC-1242). */
+export const EinAdapterJeAkteurAnfrageSchema = z.object({
+  graph: OntologyGraph,
+  elternMod: z.string(),
+  akteure: z.array(z.string()),
+});
 
 /** Befund von `einAdapterJeAkteur`. Alle Listen leer = Constraint erfüllt. */
 export const AdapterBefund = z.strictObject({
@@ -113,11 +130,7 @@ function kindModule(graph: OntologyGraph, elternMod: string) {
  * Kind-Modulen ist ein Grenzfluss wie jeder andere, kein eigener Befund (CR-GC-956, Autor 2026-11-19).
  * Ein Fluss gehört zu einem Kind-Modul über `FUNC allocate MOD`; sein Schema steht an `FLOW relation SCHEMA`.
  */
-export function grenzeNurMitSchema(
-  graph: OntologyGraph,
-  elternMod: string,
-  schemas: readonly string[],
-): GrenzBefund {
+export function grenzeNurMitSchema({ graph, elternMod, schemas }: z.infer<typeof GrenzeNurMitSchemaAnfrageSchema>): GrenzBefund {
   const { idx, kindVon, kinderVon, endpunkte } = kindModule(graph, elternMod);
   const erlaubt = new Set(schemas);
   const ohneSchema: GrenzBefund['ohneSchema'] = [];
@@ -140,11 +153,7 @@ export function grenzeNurMitSchema(
  * von `elternMod`, und jedes Kind-Modul bedient genau einen Akteur dieser Liste. Zuordnung wie bei
  * `grenzeNurMitSchema`: Fluss → FUNC am anderen Ende → `FUNC allocate MOD` → Kind-Modul.
  */
-export function einAdapterJeAkteur(
-  graph: OntologyGraph,
-  elternMod: string,
-  akteure: readonly string[],
-): AdapterBefund {
+export function einAdapterJeAkteur({ graph, elternMod, akteure }: z.infer<typeof EinAdapterJeAkteurAnfrageSchema>): AdapterBefund {
   const { idx, kinder, kinderVon, endpunkte } = kindModule(graph, elternMod);
   const flussOhneEinModul: AdapterBefund['flussOhneEinModul'] = [];
   const akteureJeModul = new Map<string, Set<string>>(kinder.map((k) => [k, new Set<string>()]));

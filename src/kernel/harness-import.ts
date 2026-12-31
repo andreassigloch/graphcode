@@ -86,18 +86,21 @@ export type RejectedTrace = z.infer<typeof RejectedTraceSchema>;
 export const KantenOhneMusterAnfrageSchema = z.strictObject({ graph: GraphSchema });
 export const KantenOhneMusterSchema = z.array(RejectedTraceSchema);
 
-export interface ImportResult {
-  nodes: number;
-  edges: number;
-  unverifiedReqs: string[];
-  rejectedTraces: RejectedTrace[];
-}
+/** SCHEMA-import-result: was der Import geladen hat, und was er dabei nennen muss (CR-GC-1242). */
+export const ImportResultSchema = z.object({
+  nodes: z.number().int().nonnegative(),
+  edges: z.number().int().nonnegative(),
+  unverifiedReqs: z.array(z.string()),
+  rejectedTraces: KantenOhneMusterSchema,
+});
+export type ImportResult = z.infer<typeof ImportResultSchema>;
 
 /** `leeren` ersetzt den Store (Reseed): geleert wird erst, wenn die Quelle gelesen und geprueft ist. */
-export interface ImportOptionen {
-  rejectUnverifiedReqs?: boolean;
-  leeren?: boolean;
-}
+export const ImportOptionenSchema = z.object({
+  rejectUnverifiedReqs: z.boolean().optional(),
+  leeren: z.boolean().optional(),
+});
+export type ImportOptionen = z.infer<typeof ImportOptionenSchema>;
 
 /**
  * The narrow slice of the harness this path touches — the store handle, the in-memory
@@ -124,9 +127,26 @@ export interface ImportTarget {
 export const ImportTargetSchema = z.strictObject({
   repoRoot: z.string().min(1),
   systemId: z.string().min(1),
-  replace: z.function(),
-  clear: z.function(),
+  replace: z.function({ output: z.promise(z.void()) }),
+  clear: z.function({ output: z.promise(z.void()) }),
 } satisfies Record<keyof ImportTarget, z.ZodType>);
+
+/** SCHEMA-seed-from-json-anfrage: das Ziel; ohne Pfad gilt der Snapshot des Systems (CR-GC-1242). */
+export const SeedFromJsonAnfrageSchema = z.object({
+  target: ImportTargetSchema,
+  relPath: SnapshotPfadSchema.optional(),
+  opts: ImportOptionenSchema.optional(),
+});
+
+/** SCHEMA-apply-reseed-anfrage: das Ziel und die Datei, die den Store ersetzt (CR-GC-1242). */
+export const ApplyReseedAnfrageSchema = z.object({ target: ImportTargetSchema, relPath: SnapshotPfadSchema });
+
+/** SCHEMA-held-back-traces-anfrage: das Repo, das System und der lebende Graph (CR-GC-1242). */
+export const HeldBackTracesAnfrageSchema = z.object({
+  repoRoot: z.string().min(1),
+  systemId: z.string().min(1),
+  live: GraphSchema,
+});
 
 /**
  * Ensure the imported node set carries a SYS anchor (CR-GC-302).
@@ -268,7 +288,7 @@ export function kantenOhneMuster(anfrage: z.infer<typeof KantenOhneMusterAnfrage
  * so a remembered list would be gone while the traces are still missing. It empties with
  * the graph_export that finishes the repair. Empty when there is no committed file.
  */
-export function heldBackTraces(repoRoot: string, systemId: string, live: Graph): RejectedTrace[] {
+export function heldBackTraces({ repoRoot, systemId, live }: z.infer<typeof HeldBackTracesAnfrageSchema>): RejectedTrace[] {
   const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId }));
   if (!existsSync(abs)) return [];
   const committed = leseSnapshot(JSON.parse(readFileSync(abs, 'utf8'))).graph;
@@ -278,11 +298,11 @@ export function heldBackTraces(repoRoot: string, systemId: string, live: Graph):
 }
 
 /** Load + import the materialized graph JSON from `<repoRoot>/docs/graph/`. */
-export async function seedFromJsonFile(
-  target: ImportTarget,
+export async function seedFromJsonFile({
+  target,
   relPath = snapshotPfad({ repoRoot: target.repoRoot, systemId: target.systemId }),
-  opts?: ImportOptionen,
-): Promise<ImportResult> {
+  opts,
+}: z.infer<typeof SeedFromJsonAnfrageSchema>): Promise<ImportResult> {
   const abs = join(target.repoRoot, relPath);
   const raw = await readFile(abs, 'utf8');
   const result = await importOntologyGraph(target, JSON.parse(raw), opts);
@@ -300,11 +320,8 @@ export async function seedFromJsonFile(
  * handle. Discards any un-exported gate mutations; pairs with the CR-GC-201 drift
  * warning. The CALLER holds the O3 write mutex — never invoke this bare.
  */
-export async function applyReseed(
-  target: ImportTarget,
-  relPath: string,
-): Promise<{ nodes: number; edges: number }> {
-  const result = await seedFromJsonFile(target, relPath, { leeren: true });
+export async function applyReseed({ target, relPath }: z.infer<typeof ApplyReseedAnfrageSchema>): Promise<ImportResult> {
+  const result = await seedFromJsonFile({ target, relPath, opts: { leeren: true } });
   // CR-GC-217: the store now equals the committed snapshot again — clear the
   // drift marker so a post-checkout recall (`git checkout <sha>` + reseed) leaves
   // a clean working state, not a phantom "export pending".

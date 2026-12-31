@@ -64,24 +64,23 @@ describe('CR-GC-613: arbeitsmengeAusAudit', () => {
 });
 
 describe('CR-GC-613: schneide — der Umfang steht IN der Antwort', () => {
-  const funde = [{ elementId: 'A' }, { elementId: 'B' }, { elementId: 'C' }];
-  const von = (f: { elementId: string }) => f.elementId;
+  const elemente = ['A', 'B', 'C'];
 
   it('ohne Schreibzug: das ganze Modell, unveraendertes Verhalten', () => {
-    const { genommen, umfang } = schneide(funde, { uids: [], zuege: 0 }, von);
-    expect(genommen).toEqual(funde);
+    const { genommen, umfang } = schneide({ elemente, arbeitsmenge: { uids: [], zuege: 0 } });
+    expect(genommen).toEqual([0, 1, 2]);
     expect(umfang).toEqual({ art: 'ganzes-modell', elemente: 0, ausserhalb: 0 });
   });
 
   it('mit Schreibzuegen: nur die Scheibe, und der Rest als ZAHL', () => {
-    const { genommen, umfang } = schneide(funde, { uids: ['A'], zuege: 1 }, von);
-    expect(genommen).toEqual([{ elementId: 'A' }]);
+    const { genommen, umfang } = schneide({ elemente, arbeitsmenge: { uids: ['A'], zuege: 1 } });
+    expect(genommen).toEqual([0]);
     expect(umfang).toEqual({ art: 'arbeitsmenge', elemente: 1, ausserhalb: 2 });
   });
 
   it('ein Treffer ohne Element faellt heraus und wird als ausserhalb gezaehlt, nie stillschweigend mitgenommen', () => {
-    const { genommen, umfang } = schneide([{ elementId: undefined }, { elementId: 'A' }], { uids: ['A'], zuege: 1 }, (f) => f.elementId);
-    expect(genommen).toEqual([{ elementId: 'A' }]);
+    const { genommen, umfang } = schneide({ elemente: [null, 'A'], arbeitsmenge: { uids: ['A'], zuege: 1 } });
+    expect(genommen).toEqual([1]);
     expect(umfang.ausserhalb).toBe(1);
   });
 });

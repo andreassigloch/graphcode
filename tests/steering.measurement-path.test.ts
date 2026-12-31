@@ -59,7 +59,7 @@ describe('T-0 (CR-GC-340): every steering surface measures the same graph', () =
   });
 
   const snapshot = () =>
-    takeSteeringSnapshot(harness.getGraph(), harness.getMetricPolicy());
+    takeSteeringSnapshot({ graph: harness.getGraph(), policy: harness.getMetricPolicy() });
 
   it('the fixture actually exercises the attribute-borne rules (otherwise this file proves nothing)', () => {
     const snap = snapshot();

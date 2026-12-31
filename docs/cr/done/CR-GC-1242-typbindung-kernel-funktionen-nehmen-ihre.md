@@ -59,12 +59,21 @@ Jede dieser Funktionen nimmt ihre Anfrage als ein Objekt, so wie ihr Vertrag sie
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Ziel von Seed und Reseed:** das schmale `ImportTarget` (SCHEMA-import-access), nicht SCHEMA-harness-handle. Beide Funktionen brauchen nur Wurzel, System, Ersetzen und Leeren.
+- **Antwort von Seed und Reseed:** ein gemeinsamer Vertrag SCHEMA-import-result. Beide geben dasselbe zurück.
+- **FUNC-arbeitsmenge-schneiden** gibt die Positionen der genommenen Zeilen, nicht die Zeilen. So braucht der Vertrag weder Rückruf noch Typparameter; der Aufrufer wählt seine Zeilen selbst aus.
+- **FUNC-decode:** Der Schalter der Vorschau gehört zur Anfrage des Decoders, nicht in den Familienvertrag für Format E. SCHEMA-decode-anfrage übernimmt dessen Felder. Der Vertrag steht als eigenes `z.object`, weil RC-08 ein `.extend` nicht als Zod-Schema erkennt.
+- **FUNC-held-back-traces** antwortet mit SCHEMA-kanten-ohne-muster, der Liste, die der Code gibt.
+- **Entfallen:** SCHEMA-rejected-trace und SCHEMA-umfang samt Vertragstest. Beide haben keinen eigenen Fluss mehr, sie stehen als Teil in SCHEMA-kanten-ohne-muster, SCHEMA-import-result und SCHEMA-schnitt-antwort und werden dort geprüft.
+- **Testbindung:** TEST-mutate-input-formate und TEST-mutate-schema-guard prüfen jetzt auch die beiden Decoder-Verträge. Sonst wären sie bei einer Änderung am Decoder aus der abgeleiteten Testauswahl gefallen.
+- **Constraint-Prüfungen:** Aufrufer im Modell ist die Modell-Spur; sie fährt die Tests, die den Snapshot lesen. Der Snapshot geht deshalb an sie, nicht mehr direkt an die drei Prüfungen.
+- **Inkompatibel für Nutzer von `@sigloch/graphcode/constraints`:** `eingaengeNurAus`, `grenzeNurMitSchema` und `einAdapterJeAkteur` nehmen ein Objekt statt einzelner Argumente.
+- **Rot-Probe:** Ein umbenanntes Vertragsfeld wird rot an Rumpf und Aufrufern (3 bis 9 Typfehler), nicht an der Bindung, weil Funktion und Bindung denselben Vertrag lesen. Die Bindung wird rot, sobald die Funktion mehr verlangt als ihr Vertrag (an `schneide` geprüft: TS2322 in `tests/typbindung/bindungen.ts`).
+- **RC-04** steigt von 70 auf 83 Warnungen: 13 neue Verträge, die ihr Erzeuger nicht parst, weil der Typprüfer sie bindet.
 
 ---
 
