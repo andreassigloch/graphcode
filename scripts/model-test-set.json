@@ -20110,6 +20110,30 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/sicht-systemtest-aufrufen.test.ts": {
+      "hash": "bc8d5d79f44f5ad9",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-nachfrage.ts",
+        "tests/helpers/sicht-repo.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/sicht-systemtest-je-anwendungsfall.test.ts": {
       "hash": "27adb113d727e02d",
       "liest": [
@@ -20493,6 +20517,30 @@
         "tests/helpers/sicht-repo.ts",
         "tests/helpers/sicht-werkzeug.ts",
         "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/sicht-wieder-aufrufbar.test.ts": {
+      "hash": "4b353fae189e346d",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-host.ts",
+        "tests/helpers/sicht-nachfrage.ts",
+        "tests/helpers/sicht-repo.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

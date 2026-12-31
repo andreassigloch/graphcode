@@ -38,10 +38,17 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Was bleibt an einer festen Sicht mit Vorschlag fest? (Koordinator) | Basisstand und Änderungssatz bleiben fest; ob der Vorschlag offen oder übernommen ist, sagt die Sicht nach dem Stand heute. Die Änderung bleibt nach der Annahme im Bild sichtbar (Marken neu, entfällt, geändert gegen den festen Basisstand). | REQ-sicht-vorschlag-uebernommen nimmt den Graphen des Hosts als Maßstab; der Auftraggeber will an einer festen Sicht die Änderung auch nach der Annahme sehen und erfahren, dass sie angenommen ist. Ein eingefrorenes Merkmal wäre eine Vertragsänderung im Graph-Kern. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- REQ-sicht-wieder-aufrufbar und TEST-sicht-wieder-aufrufbar im Wortlaut des Koordinators; kein Produktcode.
+- Zwei Testdateien, je Anforderung eine: `tests/sicht-systemtest-aufrufen.test.ts` (Ablauf als Nutzer mit fester, festgehaltener und folgender Sicht) und `tests/sicht-wieder-aufrufbar.test.ts` (fest, Commit, folgend, zwei feste Sichten mit Vorschlag; der zweite Satz der Festlegung je angelegtem, gelöschtem und geändertem Element).
+- `starteSichtHost` bekam `neuStarten()`: Er wartet auf das Prozessende des alten Hosts, sonst hängt sich der neue nur an ihn.
+- „Dasselbe Bild“ misst der Test am ersten Aufrufen nach der Ablage, denn `ablegen` liefert selbst kein Bild.
+- Rot wurde an verfälschten Dateien in `dist/` gezeigt.
 
 ---
 
