@@ -34,10 +34,14 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | | |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Als überholt geschlossen, nicht umgesetzt.** Die Leitlinie liegt seit 30.12.2026 nicht mehr in diesem Repo. Der Autor hat das Schließen am 31.12.2026 mit CR-GC-1247 freigegeben.
+- An der Leitlinie ist nichts geändert. Die Aussage bleibt gültig und steht in `bok/docs/konzept/blackboxx.md`.
 
 ---
 
