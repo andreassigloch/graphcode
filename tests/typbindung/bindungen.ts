@@ -65,6 +65,7 @@ import { RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, execu
 import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
 import { SessionLifecycle as fn_FUNC_session_shutdown } from '../../src/surface/session-lifecycle.js';
 import { HostAlterAnfrageSchema as HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage, HostAlterSchema as HostAlterSchema_SCHEMA_host_alter, RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status, judgeBootDrift as fn_FUNC_host_alter } from '../../src/surface/status.js';
+import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationSchema as RuleViolationSchema_SCHEMA_rule_violation } from '@sigloch/contracts/harness';
@@ -162,12 +163,13 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
 // FUNC-extract-code-facts — src/kernel/conformance.ts#extractCodeFacts
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_extract_code_facts: (p1: z.infer<typeof ExtractCodeFactsAnfrageSchema_SCHEMA_extract_code_facts_anfrage>) => (z.infer<typeof CodeFactsSchema_SCHEMA_code_facts>) | Promise<z.infer<typeof CodeFactsSchema_SCHEMA_code_facts>> = fn_FUNC_extract_code_facts;
 // FUNC-extract-mode-machines — src/kernel/mode-machines.ts#extractModeMachines
 export const _FUNC_extract_mode_machines: (p1: z.infer<typeof ExtractModeMachinesAnfrageSchema_SCHEMA_extract_mode_machines_anfrage>) => (z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>) | Promise<z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>> = fn_FUNC_extract_mode_machines;
 // FUNC-fokusmenge-bilden — src/kernel/measure/focus-set.ts#focusViolations
 export const _FUNC_fokusmenge_bilden: (p1: z.infer<typeof FocusViolationsAnfrageSchema_SCHEMA_focus_violations_anfrage>) => (z.infer<typeof FocusViolationsAntwortSchema_SCHEMA_focus_violations_antwort>) | Promise<z.infer<typeof FocusViolationsAntwortSchema_SCHEMA_focus_violations_antwort>> = fn_FUNC_fokusmenge_bilden;
+// FUNC-fremdaufruf — src/surface/tool-context.ts#fremdaufruf
+export const _FUNC_fremdaufruf: (p1: z.infer<typeof FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt>) => (z.infer<typeof FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe>) | Promise<z.infer<typeof FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe>> = fn_FUNC_fremdaufruf;
 // FUNC-function-criticality — packages/contracts/src/se/function-criticality.ts#functionCriticality
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_function_criticality: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>) | Promise<z.infer<typeof FunctionCriticality_SCHEMA_function_criticality>> = fn_FUNC_function_criticality;
@@ -236,7 +238,6 @@ export const _FUNC_lauf_urteil: (p1: z.infer<typeof VitestLaufSchema_SCHEMA_vite
 export const _FUNC_lese_vitest_bericht: (p1: z.infer<typeof VitestBerichtTextSchema_SCHEMA_vitest_bericht_text>) => (z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>) | Promise<z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>> = fn_FUNC_lese_vitest_bericht;
 // FUNC-list-elements: nicht prüfbar — Richtung offen: FLOW-store-query
 // FUNC-live-test-cases — src/kernel/conformance.ts#liveTestCases
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_live_test_cases: (p1: z.infer<typeof LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage>) => (z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>) | Promise<z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>> = fn_FUNC_live_test_cases;
 // FUNC-load-config: nicht prüfbar — mehrere Operationen: SCHEMA-metric-policy, SCHEMA-repo-pfad
 // FUNC-measure-test-schlupf — src/projections/test-schlupf.ts#schlupfVon

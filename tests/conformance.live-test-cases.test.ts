@@ -14,19 +14,19 @@ import { conformanceEvaluation, extractCodeFacts, liveTestCases } from '../src/k
 
 describe('TEST-lieferant-live-test-cases (CR-GC-1194)', () => {
   it('nur it.todo: keine lebenden Faelle', () => {
-    expect(liveTestCases("it.todo('a');\nit.todo('b');\n", 'x.test.ts')).toEqual([]);
+    expect(liveTestCases({ source: "it.todo('a');\nit.todo('b');\n", fileName: 'x.test.ts' })).toEqual([]);
   });
 
   it('it lebt, it.skip/it.todo/xit/xtest nicht', () => {
     const q = "it('a', () => {});\nit.skip('b', () => {});\nit.todo('c');\nxit('d', () => {});\nxtest('e', () => {});\ntest('f', () => {});\nit.only('g', () => {});\n";
-    expect(liveTestCases(q, 'x.test.ts')).toEqual(['a', 'f', 'g']);
+    expect(liveTestCases({ source: q, fileName: 'x.test.ts' })).toEqual(['a', 'f', 'g']);
   });
 
   it('describe allein ist kein Fall; unter describe.skip/xdescribe zaehlt nichts', () => {
-    expect(liveTestCases("describe('d', () => {});\n", 'x.test.ts')).toEqual([]);
-    expect(liveTestCases("describe.skip('d', () => { it('a', () => {}); });\n", 'x.test.ts')).toEqual([]);
-    expect(liveTestCases("xdescribe('d', () => { it('a', () => {}); });\n", 'x.test.ts')).toEqual([]);
-    expect(liveTestCases("describe('d', () => { it('a', () => {}); });\n", 'x.test.ts')).toEqual(['a']);
+    expect(liveTestCases({ source: "describe('d', () => {});\n", fileName: 'x.test.ts' })).toEqual([]);
+    expect(liveTestCases({ source: "describe.skip('d', () => { it('a', () => {}); });\n", fileName: 'x.test.ts' })).toEqual([]);
+    expect(liveTestCases({ source: "xdescribe('d', () => { it('a', () => {}); });\n", fileName: 'x.test.ts' })).toEqual([]);
+    expect(liveTestCases({ source: "describe('d', () => { it('a', () => {}); });\n", fileName: 'x.test.ts' })).toEqual(['a']);
   });
 
   describe('extractCodeFacts + RC-15', () => {
@@ -51,7 +51,7 @@ describe('TEST-lieferant-live-test-cases (CR-GC-1194)', () => {
     afterEach(() => rmSync(root, { recursive: true, force: true }));
 
     it('liefert liveTestCases je vorhandener Datei, nichts fuer die fehlende', () => {
-      const facts = extractCodeFacts(graph, root);
+      const facts = extractCodeFacts({ graph, repoRoot: root });
       expect(facts.files['tests/todo.test.ts'].liveTestCases).toEqual([]);
       expect(facts.files['tests/lebt.test.ts'].liveTestCases).toEqual(['a']);
       expect(facts.files['tests/fehlt.test.ts'].exists).toBe(false);

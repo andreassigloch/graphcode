@@ -15,6 +15,7 @@
  * @author andreas@siglochconsulting
  */
 
+import { z } from 'zod';
 import { join } from 'node:path';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -119,11 +120,17 @@ export function resolveOwnerPid(startPid: number = process.ppid): string | null 
  * loses its stamp (a gap) rather than a proxied one gaining a false one (a defect).
  */
 let _proxiedDepth = 0;
-export function beginProxiedCall(): void {
-  _proxiedDepth += 1;
-}
-export function endProxiedCall(): void {
-  _proxiedDepth = Math.max(0, _proxiedDepth - 1);
+
+/** Der Schritt eines Aufrufs für eine andere Sitzung; `stand` liest nur (CR-GC-1240). */
+export const FremdaufrufSchrittSchema = z.enum(['beginn', 'ende', 'stand']);
+/** Zahl der laufenden Aufrufe für andere Sitzungen nach dem Schritt (CR-GC-1240). */
+export const FremdaufrufTiefeSchema = z.number().int().nonnegative();
+
+/** Der eine Zugang zu diesem Zustand: Socket meldet Beginn und Ende, der Kontext liest den Stand. */
+export function fremdaufruf(schritt: z.infer<typeof FremdaufrufSchrittSchema>): z.infer<typeof FremdaufrufTiefeSchema> {
+  if (schritt === 'beginn') _proxiedDepth += 1;
+  if (schritt === 'ende') _proxiedDepth = Math.max(0, _proxiedDepth - 1);
+  return _proxiedDepth;
 }
 
 /**
@@ -141,7 +148,7 @@ function readRelayedPrompt(
   repoRoot: string,
   ownerPid: string | null,
 ): { sessionId: string; prompt: string } | null {
-  if (_proxiedDepth > 0) return null; // serving someone else — see beginProxiedCall
+  if (fremdaufruf('stand') > 0) return null; // serving someone else — see fremdaufruf
   if (!ownerPid) return null; // ancestry unknown ⇒ no exact match is possible ⇒ not recorded
   const dir = join(repoRoot, PROMPT_RELAY_DIR);
   let files: string[];

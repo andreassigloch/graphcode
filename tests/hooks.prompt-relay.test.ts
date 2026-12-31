@@ -25,8 +25,7 @@ import { bindToolsWithContext } from '../src/surface/mcp-tools.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 import {
   PROMPT_RELAY_DIR,
-  beginProxiedCall,
-  endProxiedCall,
+  fremdaufruf,
   resolveOwnerPid,
   type ToolContext,
 } from '../src/surface/tool-context.js';
@@ -160,11 +159,11 @@ describe('TEST-prompt-relay (CR-GC-356): the client relays, the trail records', 
     // The elected host runs proxied calls for OTHER sessions (CR-GC-235) and cannot tell them
     // apart at the handler. While one is in flight nobody gets a stamp: a concurrent local call
     // losing its prompt is a gap, a proxied call gaining ours would be a defect.
-    beginProxiedCall();
+    fremdaufruf('beginn');
     try {
       await mutate('p');
     } finally {
-      endProxiedCall();
+      fremdaufruf('ende');
     }
     const during = await lastEntry();
     expect(Object.prototype.hasOwnProperty.call(during, 'intent')).toBe(false);

@@ -277,7 +277,7 @@
       ]
     },
     "tests/attributvertraege.test.ts": {
-      "hash": "a55cdc2d808c2a8a",
+      "hash": "c35400b8f3dd9c73",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -2476,7 +2476,7 @@
       ]
     },
     "tests/conformance.live-test-cases.test.ts": {
-      "hash": "27c2befb47975539",
+      "hash": "a33ab462bdf57e69",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -2489,7 +2489,7 @@
       ]
     },
     "tests/conformance.test.ts": {
-      "hash": "7c755106078fbf10",
+      "hash": "a7c5974dcf99557e",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -3098,6 +3098,8 @@
         "tests/vertrag/SCHEMA-focus-violations-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-format-e.vertrag.test.ts",
         "tests/vertrag/SCHEMA-frame-text-language.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-fremdaufruf-schritt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-fremdaufruf-tiefe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-modus.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-outcome.vertrag.test.ts",
@@ -3295,7 +3297,7 @@
       ]
     },
     "tests/conformance.wrapped-symbols.test.ts": {
-      "hash": "3c7ef64cdd32dcd5",
+      "hash": "33e8dc076c04cf08",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -8550,7 +8552,7 @@
       ]
     },
     "tests/hooks.prompt-relay.test.ts": {
-      "hash": "69a692b3e2319532",
+      "hash": "a439f55febea4fd8",
       "liest": [],
       "laedt": [
         ".claude/hooks/",
@@ -8605,6 +8607,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -8612,6 +8615,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/export.ts",
         "src/projections/exporter.ts",
@@ -8625,6 +8629,11 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -8636,6 +8645,7 @@
         "src/surface/",
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/mcp-tools.ts",
         "src/surface/mutate-answer.ts",
         "src/surface/read.ts",
@@ -31883,6 +31893,44 @@
       "liest": [],
       "laedt": [
         "src/kernel/config.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-fremdaufruf-schritt.vertrag.test.ts": {
+      "hash": "a3e5caeae847616b",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/trajectory.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-fremdaufruf-tiefe.vertrag.test.ts": {
+      "hash": "06469b5fd3d4b484",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/trajectory.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

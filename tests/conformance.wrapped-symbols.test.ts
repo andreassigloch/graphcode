@@ -22,7 +22,7 @@ describe('wrappedSymbols: umhüllendes Schema in derselben Datei (CR-GC-1006)', 
       systemId: 'graphcode',
       workspaceId: 'test-ws',
     });
-    files = extractCodeFacts(measured.harness.getGraph(), REPO_ROOT).files;
+    files = extractCodeFacts({ graph: measured.harness.getGraph(), repoRoot: REPO_ROOT }).files;
   });
 
   afterAll(async () => {

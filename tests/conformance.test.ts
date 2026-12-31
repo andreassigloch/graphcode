@@ -57,7 +57,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
   });
 
   it('extracts facts for every referenced file and the SSOT graph is RC-clean', () => {
-    const facts = extractCodeFacts(harness.getGraph(), REPO_ROOT);
+    const facts = extractCodeFacts({ graph: harness.getGraph(), repoRoot: REPO_ROOT });
     const files = Object.values(facts.files);
     // We actually parsed a real population, symbols included.
     expect(files.length).toBeGreaterThan(20);
@@ -86,7 +86,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
   // fuellt, macht sie zu totem Code, ohne dass irgendetwas rot wuerde. Deshalb hier und nicht
   // nur drueben in contracts.
   it('liest die deklarierten Dependencies aus der package.json — der Eingang fuer RC-06', () => {
-    const facts = extractCodeFacts(harness.getGraph(), REPO_ROOT);
+    const facts = extractCodeFacts({ graph: harness.getGraph(), repoRoot: REPO_ROOT });
     expect(facts.declaredDependencies).toBeDefined();
     // Die Familie selbst muss drinstehen, sonst liest die Regel die falsche Datei.
     expect(facts.declaredDependencies).toContain('@sigloch/contracts');
@@ -97,7 +97,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
   it('kein Repo = nicht nachgesehen: `undefined`, nicht die leere Liste', () => {
     // Die Unterscheidung ist die ganze Sicherung gegen einen Massenbefund: "gar nicht
     // nachgesehen" darf nicht als "deklariert nichts" gelesen werden.
-    expect(extractCodeFacts(harness.getGraph(), join(scratch, 'kein-repo')).declaredDependencies)
+    expect(extractCodeFacts({ graph: harness.getGraph(), repoRoot: join(scratch, 'kein-repo') }).declaredDependencies)
       .toBeUndefined();
   });
 
@@ -136,12 +136,12 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
   });
 
   it('liefert crFiles aus docs/cr — der Eingang fuer RC-07 (CR-SM-329)', () => {
-    const facts = extractCodeFacts(harness.getGraph(), REPO_ROOT);
+    const facts = extractCodeFacts({ graph: harness.getGraph(), repoRoot: REPO_ROOT });
     // Ein geschlossener CR dieses Repos, am Verzeichnis abgelesen — nicht aus dem Knoten.
     expect(facts.crFiles?.['CR-GC-533']).toBe('done');
     expect(Object.keys(facts.crFiles ?? {}).every((id) => /-\d+$/.test(id))).toBe(true);
     // Ohne docs/cr: nicht nachgesehen, nicht "keine CRs".
-    expect(extractCodeFacts(harness.getGraph(), join(scratch, 'kein-repo')).crFiles).toBeUndefined();
+    expect(extractCodeFacts({ graph: harness.getGraph(), repoRoot: join(scratch, 'kein-repo') }).crFiles).toBeUndefined();
   });
 
   it('catches a realRef pointing at a symbol that is not declared → RC-01 (not vacuous)', () => {
@@ -257,7 +257,7 @@ describe('TEST-schema-conformance: realRef resolves + is parsed at its interface
   });
 
   it('extracts importedSymbols + parsedSymbols from the realized FUNC file', () => {
-    const facts = extractCodeFacts(wiredGraph('EventSchema'), dir);
+    const facts = extractCodeFacts({ graph: wiredGraph('EventSchema'), repoRoot: dir });
     const handler = facts.files['src/handler.ts'];
     expect(handler.importedSymbols).toContain('EventSchema');
     expect(handler.parsedSymbols).toContain('EventSchema');
@@ -331,12 +331,12 @@ describe('TEST-contract-door: zodSymbols, fileScope, RC-08 und RC-09 end-to-end 
   });
 
   it('zodSymbols: exportierte Zod-Konstanten, auch abgeleitete — keine Typen, keine internen', () => {
-    const facts = extractCodeFacts(graph('EventSchema'), dir);
+    const facts = extractCodeFacts({ graph: graph('EventSchema'), repoRoot: dir });
     expect(facts.files['src/schema.ts'].zodSymbols?.sort()).toEqual(['EventSchema', 'WideEventSchema']);
   });
 
   it('fileScope all: auch die Datei, auf die keine Bindung zeigt, steht in den Fakten', () => {
-    const facts = extractCodeFacts(graph('EventSchema'), dir);
+    const facts = extractCodeFacts({ graph: graph('EventSchema'), repoRoot: dir });
     expect(facts.fileScope).toBe('all');
     expect(facts.files['src/bootstrap.ts']?.parsedSymbols).toContain('EventSchema');
   });
@@ -394,7 +394,7 @@ describe('TEST-import-drift: extractImportEdges + importCoverage (CR-212)', () =
     expect(edges.some((e) => /\.(test|spec)\./.test(e.from))).toBe(false);
     expect(edges.some((e) => e.to.endsWith('.css'))).toBe(false);
     // RC-02 still sees the test file: the file scan is not narrowed, only the import graph.
-    expect(Object.keys(extractCodeFacts({ nodes: [], edges: [] } as never, dir).files)).toContain('src/a/x.test.ts');
+    expect(Object.keys(extractCodeFacts({ graph: { nodes: [], edges: [] } as never, repoRoot: dir }).files)).toContain('src/a/x.test.ts');
   });
 
   it('importCoverage counts the endpoints, and an import alone is no finding (CR-GC-1226)', () => {
@@ -448,7 +448,7 @@ describe('TEST-import-drift-monorepo: workspace packages are scanned and resolve
   });
 
   it('every workspace src/ is scanned — fileScope all, unreferenced files present', () => {
-    const facts = extractCodeFacts(monoGraph(), dir);
+    const facts = extractCodeFacts({ graph: monoGraph(), repoRoot: dir });
     expect(facts.fileScope).toBe('all');
     expect(Object.keys(facts.files)).toEqual(
       expect.arrayContaining(['packages/app/src/main.ts', 'packages/lib/src/index.ts', 'packages/lib/src/se/index.ts']),
@@ -500,7 +500,7 @@ describe('toOntologyGraph: the canonical order pins the VIOLATION SEQUENCE (CR-S
 describe('TEST-code-conformance: testFiles und Ausnahmeliste speisen RC-14 (CR-GC-1067)', () => {
   let dir: string;
   const exemptionsPath = () => join(dir, 'tests', 'testdateien-ausnahmen.json');
-  const facts = (root = dir) => extractCodeFacts({ nodes: [], edges: [] } as never, root);
+  const facts = (root = dir) => extractCodeFacts({ graph: { nodes: [], edges: [] } as never, repoRoot: root });
 
   beforeAll(() => {
     dir = mkdtempSync(join(tmpdir(), 'graphcode-rc14-'));

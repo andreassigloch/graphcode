@@ -144,7 +144,7 @@ function kopfZugang(root: string, ausVitestReport: boolean): KopfZugang {
     tool: (entry) => entry.tool ?? (ausVitestReport ? 'vitest' : undefined),
     lebendeFaelle(relFile) {
       const quelle = lies(relFile);
-      return quelle === undefined ? undefined : liveTestCases(quelle, relFile).length;
+      return quelle === undefined ? undefined : liveTestCases({ source: quelle, fileName: relFile }).length;
     },
   };
 }

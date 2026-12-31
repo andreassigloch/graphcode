@@ -104,7 +104,7 @@ let facts;
 const hasHead = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { cwd: repoRoot }).status === 0;
 function newSymbols(file) {
   if (!hasHead) return [];
-  facts ??= extractCodeFacts(graph, repoRoot);
+  facts ??= extractCodeFacts({ graph, repoRoot });
   const declared = facts.files[file]?.declaredSymbols ?? [];
   const diff = git(['diff', 'HEAD', '-U0', '--', file], repoRoot).split('\n');
   const ids = (prefix) => new Set(diff.filter((l) => l.startsWith(prefix) && !l.startsWith(prefix.repeat(3))).flatMap((l) => l.match(/[A-Za-z_$][\w$]*/g) ?? []));

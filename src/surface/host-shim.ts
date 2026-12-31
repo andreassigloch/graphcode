@@ -22,7 +22,7 @@
  * @author andreas@siglochconsulting
  */
 import { createServer, type Server, type Socket } from 'node:net';
-import { beginProxiedCall, endProxiedCall } from './tool-context.js';
+import { fremdaufruf } from './tool-context.js';
 import { rmSync } from 'node:fs';
 import type { AuditLog } from '@sigloch/graph-api-core';
 import {
@@ -92,14 +92,14 @@ export function startHostSocket(registry: MCPToolRegistry, socketPath: string, f
       const tool = registry[req.tool];
       if (!tool) throw new Error(`unknown tool '${req.tool}'`);
       // Serving another session (CR-GC-357): while this is in flight, no write in this
-      // process may stamp OUR relayed prompt onto it — see beginProxiedCall.
-      beginProxiedCall();
+      // process may stamp OUR relayed prompt onto it — see fremdaufruf.
+      fremdaufruf('beginn');
       try {
         // Die Eingangspruefung macht das Register selbst (CR-GC-866).
         const result = await tool.handler(req.input ?? {});
         response = { id, ok: true, result };
       } finally {
-        endProxiedCall();
+        fremdaufruf('ende');
       }
     } catch (err) {
       response = { id, ok: false, error: err instanceof Error ? err.message : String(err) };

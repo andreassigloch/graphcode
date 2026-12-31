@@ -51,7 +51,7 @@ const knoten = (uid: string) => harness.getGraph().nodes.find((n) => n.uid === u
 beforeEach(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'graphcode-attributvertraege-'));
   const config: HarnessConfig = { repoRoot: tmp, scope: { workspaceId: 'gc-643', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 };
-  harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }));
+  harness = new GraphCodeHarness(config, new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), undefined, { lockDir: join(tmp, '.graphcode') });
   await harness.initialize();
   await harness.importGraph(SEED);
   // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.
@@ -84,7 +84,7 @@ describe('TEST-attributvertraege: drei Zustaende, jeder mit eigener Aussage (CR-
   });
 
   it('Code-Fakten: eine kaputte Bindung verweist auf keine Datei', () => {
-    const facts = extractCodeFacts({ nodes: [knoten('TEST-kaputt')], edges: [] }, REPO);
+    const facts = extractCodeFacts({ graph: { nodes: [knoten('TEST-kaputt')], edges: [] }, repoRoot: REPO });
     expect(facts.files['tests/attributvertraege.test.ts']).toBeUndefined();
   });
 });

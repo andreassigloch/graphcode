@@ -53,7 +53,7 @@ export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): Typ
   }
   const graph = leseSnapshot(JSON.parse(readFileSync(pfad, 'utf8'))).graph;
   const onto = toOntologyGraph(graph);
-  const facts = extractCodeFacts(graph, repoRoot);
+  const facts = extractCodeFacts({ graph, repoRoot });
 
   const altlastPfad = join(repoRoot, dirname(ziel), 'altlast.json');
   let altlast: string[] = [];

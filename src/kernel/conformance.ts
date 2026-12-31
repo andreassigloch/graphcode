@@ -70,10 +70,7 @@ export const LiveTestCasesSchema = z.array(z.string());
  * UND fuer graph_test_ingest: eine Auslegung.
  * shortcut: it.each nicht erkannt, ITEM-2026-2093
  */
-export function liveTestCases(
-  source: LiveTestCasesAnfrage['source'],
-  fileName: LiveTestCasesAnfrage['fileName'],
-): z.infer<typeof LiveTestCasesSchema> {
+export function liveTestCases({ source, fileName }: LiveTestCasesAnfrage): z.infer<typeof LiveTestCasesSchema> {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
   const lebend = new Set<string>();
   const kopf = (callee: ts.Expression): { name: string; modus?: string } | undefined =>
@@ -114,7 +111,7 @@ const lastParsed = new Map<string, { source: string; facts: ParsedFacts }>();
 function parseFileFacts(source: string, fileName: string): ParsedFacts {
   let entry = lastParsed.get(fileName);
   if (entry?.source !== source) {
-    entry = { source, facts: { ...parseSource(source, fileName), liveTestCases: liveTestCases(source, fileName) } };
+    entry = { source, facts: { ...parseSource(source, fileName), liveTestCases: liveTestCases({ source, fileName }) } };
     lastParsed.set(fileName, entry);
   }
   return structuredClone(entry.facts);
@@ -273,6 +270,7 @@ function chainRoot(expr: ts.Expression): string | undefined {
 
 /** Anfrage an `extractCodeFacts`: der Graph und die Repo-Wurzel, gegen die seine Bindungen aufgeloest werden (CR-GC-1226). */
 export const ExtractCodeFactsAnfrageSchema = z.object({ graph: GraphSchema, repoRoot: z.string() });
+type ExtractCodeFactsAnfrage = z.infer<typeof ExtractCodeFactsAnfrageSchema>;
 
 /**
  * Extract CodeFacts for every file referenced by a realRef/testRefs in `graph`,
@@ -285,7 +283,7 @@ export const ExtractCodeFactsAnfrageSchema = z.object({ graph: GraphSchema, repo
  * files and says so (`referenced`) — RC-09 then stays silent instead of reporting what it
  * never looked at.
  */
-export function extractCodeFacts(graph: CGraph, repoRoot: string): CodeFacts {
+export function extractCodeFacts({ graph, repoRoot }: ExtractCodeFactsAnfrage): CodeFacts {
   return collectFacts(graph, repoRoot).facts;
 }
 
