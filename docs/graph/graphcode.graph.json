@@ -1948,6 +1948,12 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1247",
+      "type": "CR",
+      "name": "CLAUDE.md verweist auf gelöschte globale Anweisungen und eine fehlende GRAPHCODE.md; CR-GC-1207 ist überholt",
+      "description": "docs/cr/open/CR-GC-1247-claude-md-verweist-auf-gelo-schte-global.md"
+    },
+    {
       "id": "CR-GC-125",
       "type": "CR",
       "name": "Readiness-Modell definieren & realisieren (Phase/Impl/INCOSE)",
@@ -65588,5 +65594,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2523
+  "graphVersion": 2524
 }
