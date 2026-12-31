@@ -1371,7 +1371,7 @@
       ]
     },
     "tests/call-edges.test.ts": {
-      "hash": "6297a1852cd7ed4b",
+      "hash": "56416af1a66a245c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -2196,7 +2196,7 @@
       ]
     },
     "tests/commit-pruefung.test.ts": {
-      "hash": "f777b3e3a21ccac2",
+      "hash": "9a331f0df5a88c16",
       "liest": [],
       "laedt": [
         "scripts/commit-pruefung.mjs",
@@ -2443,7 +2443,7 @@
       ]
     },
     "tests/conformance.test.ts": {
-      "hash": "c4a7b5e05e4e3cf8",
+      "hash": "7c755106078fbf10",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -5050,7 +5050,7 @@
       ]
     },
     "tests/evaluation.reconciliation.test.ts": {
-      "hash": "2acf59cb61456e48",
+      "hash": "5937487f86d9b652",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -5702,7 +5702,7 @@
       ]
     },
     "tests/evaluation.rule-catalog.test.ts": {
-      "hash": "026f988e85195e91",
+      "hash": "0ed70f50d3ed36c9",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -5776,6 +5776,10 @@
         "src/projections/report-help.ts",
         "src/projections/report.ts",
         "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -7409,7 +7413,7 @@
       ]
     },
     "tests/grenzmenge.test.ts": {
-      "hash": "a529d33d74ef6e64",
+      "hash": "9fc7f40eed47e643",
       "liest": [],
       "laedt": [
         "scripts/grenzmenge-deklaration.mjs",
@@ -16344,7 +16348,6 @@
         "scripts/gcw.mjs",
         "scripts/githooks/",
         "scripts/grenzmenge-deklaration.mjs",
-        "scripts/grenzmenge-nicht-pflichtig.json",
         "scripts/grenzmenge.mjs",
         "scripts/kettenkennzahlen.mjs",
         "scripts/lock-pruefung.mjs",
@@ -16683,7 +16686,7 @@
       ]
     },
     "tests/readiness-conformance-skip.test.ts": {
-      "hash": "372929018dd73506",
+      "hash": "b04a51245fa6ba77",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -17722,8 +17725,6 @@
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
         ".git",
-        ".graphcode/prompts/",
-        ".graphcode/prompts/0bf2bc75-b8fa-4c00-b459-20f0a85b84d4.json",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -21000,7 +21001,7 @@
       ]
     },
     "tests/skill-faq-angleich.test.ts": {
-      "hash": "2782e55bca83bed6",
+      "hash": "4142d54fdecea2f7",
       "liest": [],
       "laedt": [
         ".claude/commands/se-umbau.md",
@@ -21595,7 +21596,7 @@
       ]
     },
     "tests/skill-rule-ids.test.ts": {
-      "hash": "fe8f4adbbc94796f",
+      "hash": "c15739ddcd1095b2",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -21686,6 +21687,7 @@
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/",
+        "src/projections/aspice.ts",
         "src/projections/authoring-example.ts",
         "src/projections/auto-export.ts",
         "src/projections/export.ts",
@@ -21701,6 +21703,11 @@
         "src/projections/panels.ts",
         "src/projections/report-help.ts",
         "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/testreport.ts",
         "src/projections/tool-help.ts",
@@ -21714,6 +21721,7 @@
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
         "src/surface/config-nachziehen.ts",
         "src/surface/create-harness.ts",
         "src/surface/emit.ts",
@@ -21724,6 +21732,7 @@
         "src/surface/health.ts",
         "src/surface/host-shim.ts",
         "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
         "src/surface/live-feed.ts",
         "src/surface/mcp-server.ts",
         "src/surface/mcp-tools.ts",
@@ -21824,7 +21833,7 @@
       ]
     },
     "tests/skill-wortlaut-angleich.test.ts": {
-      "hash": "48463022ef99c58f",
+      "hash": "94da089b348645ae",
       "liest": [],
       "laedt": [
         ".claude/commands/se-bau.md",
@@ -24045,7 +24054,7 @@
       ]
     },
     "tests/test-schlupf.test.ts": {
-      "hash": "ec8979df838a93b9",
+      "hash": "aeba27ed381f8e4b",
       "liest": [
         "docs/graph/",
         "docs/graph/graphcode.graph.json"
@@ -24055,6 +24064,7 @@
         "scripts/cr-messung.mjs",
         "scripts/grenzmenge-deklaration.mjs",
         "scripts/grenzmenge.mjs",
+        "scripts/lock-pruefung.mjs",
         "scripts/messung-stand.mjs",
         "scripts/messung.mjs",
         "scripts/migrate-req-kinds.mjs",
@@ -24140,6 +24150,9 @@
         "src/projections/report.ts",
         "src/projections/rtm.ts",
         "src/projections/se-author-uc.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
         "src/projections/test-selection-audit.ts",
@@ -24219,6 +24232,10 @@
         "tests/channel-rank.test.ts",
         "tests/claims.conformance.test.ts",
         "tests/claude-md-cr-knoten.test.ts",
+        "tests/claude-md-steering-lever3.test.ts",
+        "tests/claude-md-zusammenarbeit-init.test.ts",
+        "tests/claude-md-zusammenarbeit-remove.test.ts",
+        "tests/claude-md-zusammenarbeit-update.test.ts",
         "tests/claude-md.toolsearch.test.ts",
         "tests/cli-args.test.ts",
         "tests/cli-pipe-ausgabe.test.ts",
@@ -24297,6 +24314,11 @@
         "tests/helpers/format-e.ts",
         "tests/helpers/modell-kopie.ts",
         "tests/helpers/nachspielen-rein.ts",
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/helpers/sicht-repo.ts",
+        "tests/helpers/sicht-werkzeug.ts",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
         "tests/hooks.applied-delta.test.ts",
@@ -24308,7 +24330,9 @@
         "tests/hooks.inject-graph-slice.test.ts",
         "tests/hooks.learning-emit.test.ts",
         "tests/hooks.live-view.test.ts",
+        "tests/hooks.pre-commit-lockpruefung.test.ts",
         "tests/hooks.pre-commit-spurwahl.test.ts",
+        "tests/hooks.pre-commit-typpruefung.test.ts",
         "tests/hooks.prompt-relay.test.ts",
         "tests/hooks.warn-context-size.test.ts",
         "tests/host-ende-sichtbar.test.ts",
@@ -24326,6 +24350,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
         "tests/kontextgrenze.config.test.ts",
@@ -24421,13 +24446,53 @@
         "tests/setup/",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts",
+        "tests/sicht-ablage-fehler.test.ts",
+        "tests/sicht-ablage-fluesse.test.ts",
+        "tests/sicht-ablage-name.test.ts",
+        "tests/sicht-ablage-staende.test.ts",
+        "tests/sicht-aufloesung-staende.test.ts",
+        "tests/sicht-ausschnitt-aus-definition.test.ts",
+        "tests/sicht-ausschnitt-eingabe.test.ts",
+        "tests/sicht-ausschnitt-elemente.test.ts",
+        "tests/sicht-ausschnitt-fluesse.test.ts",
+        "tests/sicht-ausschnitt-fluss.test.ts",
+        "tests/sicht-ausschnitt-gleich-gliederung.test.ts",
+        "tests/sicht-ausschnitt-nennt-fehlendes.test.ts",
+        "tests/sicht-ausschnitt-pruefwert.test.ts",
+        "tests/sicht-ausschnitt-umgebung.test.ts",
+        "tests/sicht-bild-eingabe.test.ts",
+        "tests/sicht-bild-fehlend.test.ts",
+        "tests/sicht-bild-form.test.ts",
+        "tests/sicht-bild-handylesbar.test.ts",
+        "tests/sicht-bild-kantenzeile.test.ts",
+        "tests/sicht-bild-kennung.test.ts",
+        "tests/sicht-bild-marken.test.ts",
+        "tests/sicht-bild-nennt-stand.test.ts",
+        "tests/sicht-bild-nur-ausschnitt.test.ts",
+        "tests/sicht-bild-vorschlag-getrennt.test.ts",
+        "tests/sicht-unterschied-darunter.test.ts",
+        "tests/sicht-unterschied-ein-stand.test.ts",
+        "tests/sicht-unterschied-eingabe.test.ts",
+        "tests/sicht-unterschied-fehlend.test.ts",
+        "tests/sicht-unterschied-fluesse.test.ts",
+        "tests/sicht-unterschied-zwei-staende.test.ts",
+        "tests/sicht-vorschlag-als-stand.test.ts",
+        "tests/sicht-vorschlag-uebernommen.test.ts",
+        "tests/sicht-werkzeug-schritte.test.ts",
+        "tests/sicht-zeichnen-anfrage.test.ts",
+        "tests/sicht-zeichnen-bild.test.ts",
         "tests/sichten-nicht-in-git.test.ts",
         "tests/sitzung-kpi.test.ts",
         "tests/skill-altbestand.test.ts",
+        "tests/skill-author-req-befunde.test.ts",
         "tests/skill-authoring-gate.test.ts",
         "tests/skill-automaten.test.ts",
+        "tests/skill-bau-bericht-in-datei.test.ts",
         "tests/skill-bau-entscheidungen.test.ts",
+        "tests/skill-bau-frage-tabelle.test.ts",
+        "tests/skill-bau-lauf-vor-uebergabe.test.ts",
         "tests/skill-bau-stopp-nach-rang.test.ts",
+        "tests/skill-bau-umsetzer-schreibt-modell.test.ts",
         "tests/skill-bau.test.ts",
         "tests/skill-cdr-regel-statt-einzelfall.test.ts",
         "tests/skill-cdr.test.ts",
@@ -24456,6 +24521,7 @@
         "tests/skill-se-plan-ein-thema.test.ts",
         "tests/skill-se-plan-testpflicht.test.ts",
         "tests/skill-top-level-ausloeser.test.ts",
+        "tests/skill-umbau-breite.test.ts",
         "tests/skill-umbau-marken.test.ts",
         "tests/skill-vorbereitung-felder.test.ts",
         "tests/skill-wortlaut-angleich.test.ts",
@@ -24531,6 +24597,7 @@
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -24539,6 +24606,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-dauer.vertrag.test.ts",
         "tests/vertrag/SCHEMA-edit-source.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
@@ -24550,6 +24619,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-extract-code-facts-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-extract-mode-machines-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-finding.vertrag.test.ts",
         "tests/vertrag/SCHEMA-focus-violations-anfrage.vertrag.test.ts",
@@ -24598,6 +24668,8 @@
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kontextgrenze.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-live-test-cases-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-live-test-cases.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts",
         "tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts",
@@ -24647,6 +24719,13 @@
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-session-registry.vertrag.test.ts",
         "tests/vertrag/SCHEMA-shim-request.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-ablage-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-aufgeloest.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-ausschnitt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-bild.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-rueckmeldung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts",
         "tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts",
         "tests/vertrag/SCHEMA-skill-text.vertrag.test.ts",
@@ -24691,11 +24770,13 @@
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-work-order-silent.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-set.vertrag.test.ts",
         "tests/vertrag/SCHEMA-write-snapshot-stamp-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts",
+        "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
         "tests/views.auditor.test.ts",
@@ -24715,47 +24796,41 @@
     "tests/test-selection.audit.test.ts": {
       "hash": "63f903e297d4aea7",
       "liest": [
-        "CLAUDE.md",
-        "docs/cr/done/CR-GC-1173-engstellen-ratsche-ausbauen-parallele-pf.md",
-        "docs/cr/done/CR-GC-1175-vertragspflicht-an-der-modulgrenze-fests.md",
-        "docs/cr/done/CR-GC-1177-teil-b2-aus-cr-gc-1172-9-weitere-testdat.md",
-        "docs/cr/done/CR-GC-1178-teil-c-d-e-aus-cr-gc-1172-katalogzahlen-.md",
-        "docs/cr/done/CR-GC-1179-modellpflicht-teil-a-build-stamp-call-ed.md",
-        "docs/cr/done/CR-GC-1184-interfaces-mit-methoden-zerlegen-autoexp.md",
-        "docs/cr/done/CR-GC-1186-vitest-json-hat-zwei-leser-projections-v.md",
-        "docs/cr/done/CR-GC-1190-graph-export-verdeckt-testrefs-auf-fehle.md",
-        "docs/cr/done/CR-GC-1192-kontextgrenze-200-k-statt-150-k-hook-war.md",
-        "docs/cr/done/CR-GC-1194-gate-la-sst-neuen-testref-auf-fehlende-d.md",
-        "docs/cr/done/CR-GC-1196-graphcode-u-bernimmt-contracts-mit-rc-15.md",
-        "docs/cr/open/CR-GC-1180-modellpflicht-teil-b-export-marker-gate-.md",
-        "docs/cr/open/CR-GC-1181-modellpflicht-teil-c-package-version-sto.md",
-        "docs/cr/open/CR-GC-1182-modellpflicht-teil-d-focus-set-steering-.md",
-        "docs/cr/open/CR-GC-1183-modellpflicht-teil-e-stagnation-umbau-au.md",
-        "docs/cr/open/CR-GC-1185-ausnahmeliste-der-grenzmenge-abbauen-spr.md",
-        "docs/cr/open/CR-GC-1187-config-wird-zweimal-gelesen-surface-wiss.md",
-        "docs/cr/open/CR-GC-1188-pfad-graphcode-owner-lock-dreifach-gebau.md",
-        "docs/cr/open/CR-GC-1189-snapshot-pfad-geraten-statt-graphsnapsho.md",
-        "docs/cr/open/CR-GC-1191-se-plan-10-dateien-grenze-je-cr-entfa-ll.md",
-        "docs/cr/open/CR-GC-1193-se-bau-umsetzer-agent-schreibt-das-model.md",
-        "docs/cr/open/CR-GC-1195-ratschen-fangen-den-zuwachs-nicht-grenzm.md",
+        "README.md",
+        "docs/articles/00-intro.md",
+        "docs/articles/03-graphcode-harness-goal-and-concept.md",
+        "docs/articles/05-the-advisory-roundtrip.md",
+        "docs/articles/07-the-scoring-landscape.md",
+        "docs/articles/08-glossary.md",
+        "docs/cr/done/CR-GC-1208-bau-sicht-ablage-lo-st-namen-und-sta-nde.md",
+        "docs/cr/done/CR-GC-1209-bau-ausschnittsrechnung-der-sicht.md",
+        "docs/cr/done/CR-GC-1210-bau-unterschied-zweier-sta-nde-der-sicht.md",
+        "docs/cr/done/CR-GC-1211-bau-zeichner-der-sicht-liefert-das-bild.md",
+        "docs/cr/done/CR-GC-1212-bau-kette-frage-im-bild-als-ein-werkzeug.md",
+        "docs/cr/done/CR-GC-1223-bau-vertragstest-verb-wa-hlt-bei-demselb.md",
+        "docs/cr/done/CR-GC-1227-bau-bu-ndel-und-mehrfach-eltern-der-auss.md",
+        "docs/cr/done/CR-GC-1228-bau-abnahmen-und-chat-zeichner-folgen-um.md",
+        "docs/cr/open/CR-GC-1213-bau-systemtest-zusammenhang-sehen.md",
+        "docs/cr/open/CR-GC-1214-bau-systemtest-a-nderung-sehen.md",
+        "docs/cr/open/CR-GC-1215-bau-systemtest-lu-cken-sehen.md",
+        "docs/cr/open/CR-GC-1216-bau-systemtest-zum-bild-nachfragen.md",
+        "docs/cr/open/CR-GC-1217-bau-systemtest-sicht-wieder-aufrufen.md",
+        "docs/cr/open/CR-GC-1220-spike-graphcode-nutzen-findet-der-agent-.md",
+        "docs/cr/open/CR-GC-1221-altbestand-richten-alles-was-einen-funkt.md",
+        "docs/cr/open/CR-GC-1222-19-ungenutzte-symbole-und-tote-importe-i.md",
+        "docs/cr/open/CR-GC-1224-modellieren-im-concept-talk-use-cases-un.md",
+        "docs/cr/open/CR-GC-1226-regeln-skills-und-faq-geben-die-grenzreg.md",
         "docs/graph/",
         "docs/graph/graphcode.graph.json",
-        "docs/graphcode_leitlinie.md",
-        "docs/messung/stand.md"
+        "docs/graphcode_analyse_optimierungskonzept.md",
+        "docs/messung/kennzahlen.md",
+        "docs/messung/testdefinitionen.md"
       ],
       "laedt": [
-        ".claude/commands/se-test-ui.md",
-        ".claude/commands/se-test.md",
-        ".claude/commands/se-umbau.md",
-        ".claude/commands/se/constraints.md",
-        ".claude/hooks/warn-context-size.sh",
-        ".claude/settings.json",
-        "docs/messung/stand.json",
-        "docs/project/systemmodell-in-bildern.html",
         "scripts/aenderung-melden.mjs",
         "scripts/cr-messung.mjs",
-        "scripts/grenzmenge-nicht-pflichtig.json",
         "scripts/grenzmenge.mjs",
+        "scripts/lock-pruefung.mjs",
         "scripts/messung-stand.mjs",
         "scripts/messung.mjs",
         "scripts/migrate-req-kinds.mjs",
@@ -24846,6 +24921,10 @@
         "src/projections/report.ts",
         "src/projections/rtm.ts",
         "src/projections/se-author-uc.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
         "src/projections/srs.ts",
         "src/projections/test-schlupf.ts",
         "src/projections/test-selection-audit.ts",
@@ -24864,6 +24943,7 @@
         "src/surface/audit-stats.ts",
         "src/surface/audit.ts",
         "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
         "src/surface/cli-args.ts",
         "src/surface/cli-ausgabe.ts",
         "src/surface/config-nachziehen.ts",
@@ -24929,6 +25009,10 @@
         "tests/channel-rank.test.ts",
         "tests/claims.conformance.test.ts",
         "tests/claude-md-cr-knoten.test.ts",
+        "tests/claude-md-steering-lever3.test.ts",
+        "tests/claude-md-zusammenarbeit-init.test.ts",
+        "tests/claude-md-zusammenarbeit-remove.test.ts",
+        "tests/claude-md-zusammenarbeit-update.test.ts",
         "tests/claude-md.toolsearch.test.ts",
         "tests/cli-args.test.ts",
         "tests/cli-pipe-ausgabe.test.ts",
@@ -24968,6 +25052,7 @@
         "tests/fixtures/",
         "tests/fixtures/divergence-graph.ts",
         "tests/fixtures/import-doc/",
+        "tests/fixtures/sicht-gliederung-viewer.json",
         "tests/fixtures/steering-graphs.ts",
         "tests/fixtures/sysml-beispiel.ts",
         "tests/fixtures/sysml/",
@@ -25006,6 +25091,11 @@
         "tests/helpers/format-e.ts",
         "tests/helpers/modell-kopie.ts",
         "tests/helpers/nachspielen-rein.ts",
+        "tests/helpers/sicht-ausschnitte.ts",
+        "tests/helpers/sicht-befund.ts",
+        "tests/helpers/sicht-modell.ts",
+        "tests/helpers/sicht-repo.ts",
+        "tests/helpers/sicht-werkzeug.ts",
         "tests/helpers/store.ts",
         "tests/helpers/witness.ts",
         "tests/hooks.applied-delta.test.ts",
@@ -25017,7 +25107,9 @@
         "tests/hooks.inject-graph-slice.test.ts",
         "tests/hooks.learning-emit.test.ts",
         "tests/hooks.live-view.test.ts",
+        "tests/hooks.pre-commit-lockpruefung.test.ts",
         "tests/hooks.pre-commit-spurwahl.test.ts",
+        "tests/hooks.pre-commit-typpruefung.test.ts",
         "tests/hooks.prompt-relay.test.ts",
         "tests/hooks.warn-context-size.test.ts",
         "tests/host-ende-sichtbar.test.ts",
@@ -25035,6 +25127,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
         "tests/kontextgrenze.config.test.ts",
@@ -25130,13 +25223,53 @@
         "tests/setup/",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts",
+        "tests/sicht-ablage-fehler.test.ts",
+        "tests/sicht-ablage-fluesse.test.ts",
+        "tests/sicht-ablage-name.test.ts",
+        "tests/sicht-ablage-staende.test.ts",
+        "tests/sicht-aufloesung-staende.test.ts",
+        "tests/sicht-ausschnitt-aus-definition.test.ts",
+        "tests/sicht-ausschnitt-eingabe.test.ts",
+        "tests/sicht-ausschnitt-elemente.test.ts",
+        "tests/sicht-ausschnitt-fluesse.test.ts",
+        "tests/sicht-ausschnitt-fluss.test.ts",
+        "tests/sicht-ausschnitt-gleich-gliederung.test.ts",
+        "tests/sicht-ausschnitt-nennt-fehlendes.test.ts",
+        "tests/sicht-ausschnitt-pruefwert.test.ts",
+        "tests/sicht-ausschnitt-umgebung.test.ts",
+        "tests/sicht-bild-eingabe.test.ts",
+        "tests/sicht-bild-fehlend.test.ts",
+        "tests/sicht-bild-form.test.ts",
+        "tests/sicht-bild-handylesbar.test.ts",
+        "tests/sicht-bild-kantenzeile.test.ts",
+        "tests/sicht-bild-kennung.test.ts",
+        "tests/sicht-bild-marken.test.ts",
+        "tests/sicht-bild-nennt-stand.test.ts",
+        "tests/sicht-bild-nur-ausschnitt.test.ts",
+        "tests/sicht-bild-vorschlag-getrennt.test.ts",
+        "tests/sicht-unterschied-darunter.test.ts",
+        "tests/sicht-unterschied-ein-stand.test.ts",
+        "tests/sicht-unterschied-eingabe.test.ts",
+        "tests/sicht-unterschied-fehlend.test.ts",
+        "tests/sicht-unterschied-fluesse.test.ts",
+        "tests/sicht-unterschied-zwei-staende.test.ts",
+        "tests/sicht-vorschlag-als-stand.test.ts",
+        "tests/sicht-vorschlag-uebernommen.test.ts",
+        "tests/sicht-werkzeug-schritte.test.ts",
+        "tests/sicht-zeichnen-anfrage.test.ts",
+        "tests/sicht-zeichnen-bild.test.ts",
         "tests/sichten-nicht-in-git.test.ts",
         "tests/sitzung-kpi.test.ts",
         "tests/skill-altbestand.test.ts",
+        "tests/skill-author-req-befunde.test.ts",
         "tests/skill-authoring-gate.test.ts",
         "tests/skill-automaten.test.ts",
+        "tests/skill-bau-bericht-in-datei.test.ts",
         "tests/skill-bau-entscheidungen.test.ts",
+        "tests/skill-bau-frage-tabelle.test.ts",
+        "tests/skill-bau-lauf-vor-uebergabe.test.ts",
         "tests/skill-bau-stopp-nach-rang.test.ts",
+        "tests/skill-bau-umsetzer-schreibt-modell.test.ts",
         "tests/skill-bau.test.ts",
         "tests/skill-cdr-regel-statt-einzelfall.test.ts",
         "tests/skill-cdr.test.ts",
@@ -25165,6 +25298,7 @@
         "tests/skill-se-plan-ein-thema.test.ts",
         "tests/skill-se-plan-testpflicht.test.ts",
         "tests/skill-top-level-ausloeser.test.ts",
+        "tests/skill-umbau-breite.test.ts",
         "tests/skill-umbau-marken.test.ts",
         "tests/skill-vorbereitung-felder.test.ts",
         "tests/skill-wortlaut-angleich.test.ts",
@@ -25357,6 +25491,13 @@
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-session-registry.vertrag.test.ts",
         "tests/vertrag/SCHEMA-shim-request.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-ablage-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-aufgeloest.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-ausschnitt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-befund.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-bild.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-sicht-rueckmeldung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-sitzungsende.vertrag.test.ts",
         "tests/vertrag/SCHEMA-skill-sync-result.vertrag.test.ts",
         "tests/vertrag/SCHEMA-skill-text.vertrag.test.ts",
@@ -25406,6 +25547,7 @@
         "tests/vertrag/SCHEMA-write-snapshot-stamp-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-zug-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-zug-bericht.vertrag.test.ts",
+        "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
         "tests/views.auditor.test.ts",
@@ -29681,6 +29823,14 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts": {
+      "hash": "61708d0d62b2446d",
+      "liest": [],
+      "laedt": [
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts": {
       "hash": "4aaede09398969ac",
       "liest": [],
@@ -29756,6 +29906,26 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts": {
+      "hash": "c652d1064d305df5",
+      "liest": [],
+      "laedt": [
+        "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-dauer.vertrag.test.ts": {
+      "hash": "bb09ef9e2896faa0",
+      "liest": [],
+      "laedt": [
+        "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-edit-source.vertrag.test.ts": {
       "hash": "61c87b75a93508d5",
       "liest": [],
@@ -29806,7 +29976,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts": {
-      "hash": "ecc0c987d19aecab",
+      "hash": "d7365f3d6e6fc3f6",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -29939,6 +30109,18 @@
       "liest": [],
       "laedt": [
         "src/kernel/export-pending-contract.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-extract-code-facts-anfrage.vertrag.test.ts": {
+      "hash": "999c98a172ea827b",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -30835,6 +31017,30 @@
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-live-test-cases-anfrage.vertrag.test.ts": {
+      "hash": "18f7bcd1f1006086",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-live-test-cases.vertrag.test.ts": {
+      "hash": "6d3d8fd79cd26404",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -32032,10 +32238,11 @@
       ]
     },
     "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts": {
-      "hash": "8add23fec6226e3c",
+      "hash": "19182ce4856581ee",
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -32784,6 +32991,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-work-order-silent.vertrag.test.ts": {
+      "hash": "ef12d2934c83c323",
+      "liest": [],
+      "laedt": [
+        "src/kernel/measure/work-order.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-work-order.vertrag.test.ts": {
       "hash": "1b2986b5476e85fe",
       "liest": [],
@@ -33073,7 +33289,7 @@
       ]
     },
     "tests/vitest-bericht-leser.test.ts": {
-      "hash": "679b9b3917fe6d12",
+      "hash": "d2a3232ae880eedc",
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",

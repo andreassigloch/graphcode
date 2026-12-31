@@ -52,7 +52,7 @@ eine eigene Regel wäre dieselbe Aussage ein zweites Mal.
 
 **graphcode:** Gezählt werden die verschiedenen Verträge zwischen je zwei Modulen. Ab 3 meldet
 CR-01, heute an 13 Modulpaaren. Zyklen meldet R-12. Im Code hält ein Test die Importrichtung
-(`tests/import-boundaries.test.ts`), und RC-05 meldet Importe, die das Modell nicht kennt.
+(`tests/import-boundaries.test.ts`), und RC-13 meldet Aufrufe über den Rand eines Moduls oder Funktionsblocks, die das Modell nicht kennt.
 
 ![Kopplung und Kohäsion](img/architekturregeln/kopplung-kohaesion.svg)
 

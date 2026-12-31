@@ -5,7 +5,8 @@
  * Läuft im pre-commit-Hook, sobald eine `.ts`-Datei gestaget ist. Das Modell ist der GESTAGTE Snapshot
  * (`docs/graph/*.graph.json` im Index), der Code ist der Arbeitsbaum. Gemeldet wird jeder Befund, dessen FUNC- oder
  * FLOW-`realRef` in einer gestagten Datei liegt; ein Paar zählt mit, wenn eine seiner Seiten dort liegt. Ein
- * solcher Befund bricht den Commit ab. Befunde an Dateien, die der Commit nicht anfasst, nennt die Prüfung als Zahl.
+ * solcher Befund bricht den Commit ab. Bei RC-13 an Code ohne FUNC zählen dieser Code, seine Aufrufer und die FUNC,
+ * die er ruft (CR-GC-1226). Befunde an Dateien, die der Commit nicht anfasst, nennt die Prüfung als Zahl.
  *
  * Die Regeln urteilt contracts, die Aufrufe liefert `extractCallFacts` — dieselbe `conformanceEvaluation`, die
  * `rules_get_violations` mit `scope: "all"` fährt. Das Skript liest nur den Index und filtert.
@@ -79,11 +80,16 @@ const siteOf = (uid) => {
   const r = refOf(uid);
   return r ? `${r.file}#${r.symbol ?? ''}` : `${uid} (ohne realRef)`;
 };
-const inCommit = (...uids) => uids.some((u) => staged.has(refOf(u)?.file));
+/** Ein Ende ist eine uid oder, bei Code ohne FUNC, `<datei>#<symbol>`. */
+const fileOf = (end) => (byId.has(end) ? refOf(end)?.file : end.includes('#') ? end.slice(0, end.lastIndexOf('#')) : undefined);
+const inCommit = (...ends) => ends.some((e) => staged.has(fileOf(e)));
 
 /** Die Felder, die die Meldung trägt — aus dem Wortlaut der Regel in contracts. Passt er nicht, ist der Vertrag gebrochen. */
 const RC12 = /^(\S+) is sync, but no call between (\S+) and (\S+) within (\d+) calls/;
 const RC13 = /^(\S+) calls (\S+) without a flow — path: (.+)$/;
+/** RC-13 an Code ohne FUNC: `<datei>#<symbol> <Grund> — callers: a, b; blocks: x, y` oder `— calls: a, b`. */
+const RC13_OHNE_FUNC = /^(\S+#\S+) (?:is called across a module boundary|is shared by several function blocks|calls an anchored FUNC), .+ — (?:callers|calls): ([^;]*)/;
+const ohneFunc = (v) => RC13_OHNE_FUNC.exec(v.message);
 const parse = (re, v) => {
   const m = re.exec(v.message);
   if (!m) throw new Error(`${v.ruleId}: Meldung passt nicht zum Vertrag aus contracts — ${v.message}`);
@@ -139,7 +145,12 @@ function rc12(v) {
     `  Zug: ${v.fixHint}`,
   ];
 }
+function rc13Enden(v) {
+  const m = ohneFunc(v);
+  return m ? [m[1], ...m[2].split(', ').filter(Boolean)] : parse(RC13, v).slice(1, 3);
+}
 function rc13(v) {
+  if (ohneFunc(v)) return [`RC-13  ${v.message}`, `  Zug: ${v.fixHint}`];
   const [, a, b, path] = parse(RC13, v);
   return [`RC-13  ${a} → ${b}: Aufruf ohne Fluss`, `  Weg im Code: ${path}`, `  Zug: ${v.fixHint}`];
 }
@@ -148,7 +159,7 @@ const reported = [];
 let outside = 0;
 for (const v of ev.violations.filter((x) => RULES.has(x.ruleId))) {
   const ends =
-    v.ruleId === 'RC-12' ? [v.elementId, ...parse(RC12, v).slice(2, 4)] : v.ruleId === 'RC-13' ? parse(RC13, v).slice(1, 3) : [v.elementId];
+    v.ruleId === 'RC-12' ? [v.elementId, ...parse(RC12, v).slice(2, 4)] : v.ruleId === 'RC-13' ? rc13Enden(v) : [v.elementId];
   if (!inCommit(...ends)) {
     outside += 1;
     continue;

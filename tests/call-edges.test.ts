@@ -158,11 +158,20 @@ describe('call-edges: RC-12 und RC-13 urteilen über die gelieferten Kanten (CR-
     expect(befunde('RC-12')).toEqual(['FLOW-falsch', 'FLOW-versand']);
   });
 
-  it('ein Aufruf zwischen zwei verankerten Funktionen ohne Fluss gibt RC-13 am Aufrufer', () => {
-    expect(befunde('RC-13')).toEqual(['FUNC-werkzeug']);
+  it('RC-13: ein Aufruf ohne Fluss am Aufrufer, ein Aufrufer ohne FUNC an der gerufenen FUNC (CR-GC-1226)', () => {
+    // Ohne FUNC rufen `Maschine.lauf` und `eins.handler` nach `ziel`, `zwei.handler` nach `allein`.
+    expect(befunde('RC-13')).toEqual(['FUNC-allein', 'FUNC-werkzeug', 'FUNC-ziel', 'FUNC-ziel']);
+  });
+
+  it('RC-13 trägt die Datei des Codes ohne FUNC in `context` — daran ordnet `cr close` den Befund zu (CR-GC-1226)', () => {
+    const datei = (re: RegExp) =>
+      auswertung().violations.filter((v) => v.ruleId === 'RC-13' && re.test(v.message)).map((v) => (v.context as { file?: string } | undefined)?.file);
+    expect(datei(/belongs to none itself/)).toEqual(['src/a.ts', 'src/a.ts', 'src/a.ts']);
+    const paar = auswertung().violations.find((v) => v.ruleId === 'RC-13' && / without a flow /.test(v.message));
+    expect((paar?.context as { candidate_targets?: { id: string }[] } | undefined)?.candidate_targets?.length).toBe(1);
   });
 
   it('die Abdeckung zählt die Paare je Grund', () => {
-    expect(auswertung().callCoverage).toEqual({ checked: 6, unbound: 1, outOfScope: 1, async: 1, syncUnknown: 0, anchored: 7 });
+    expect(auswertung().callCoverage).toEqual({ checked: 6, unbound: 1, outOfScope: 1, async: 1, syncUnknown: 0, anchored: 7, callsWithoutFlowAnchored: 1, callsWithoutFlowUnanchored: 3 });
   });
 });

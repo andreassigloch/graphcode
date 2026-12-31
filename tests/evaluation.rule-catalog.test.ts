@@ -58,10 +58,11 @@ import type { HarnessConfig } from '@sigloch/contracts/harness';
  * CR-SM-468: RC-14 (Testdatei ohne TEST) ebenso — Signatur `(graph, CodeFacts)` (CR-GC-1067).
  * CR-SM-483: MA-01..MA-04 (Modus-Automat) ebenso — Signatur `(graph, CodeFacts)`, Profil `conformance` (CR-GC-1089).
  * CR-SM-539: RC-15 (passed auf fehlender/todo-only-Testdatei) ebenso — Signatur `(graph, CodeFacts)` (CR-GC-1196).
+ * CR-SM-543: die Importregel ist gestrichen, RC-13 prüft die Grenze an den Aufrufen (CR-GC-1226).
  */
 const NOT_IN_GATE = [
   'BQ-01', 'BQ-02', 'BQ-03', 'BQ-04', 'BQ-07', 'MA-01', 'MA-02', 'MA-03', 'MA-04', 'ND-01', 'ND-02',
-  'RC-01', 'RC-02', 'RC-03', 'RC-04', 'RC-05', 'RC-06', 'RC-07', 'RC-08', 'RC-09', 'RC-10',
+  'RC-01', 'RC-02', 'RC-03', 'RC-04', 'RC-06', 'RC-07', 'RC-08', 'RC-09', 'RC-10',
   'RC-11', 'RC-12', 'RC-13', 'RC-14', 'RC-15',
 ];
 
@@ -178,7 +179,9 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
     // "genau einem von zwei erlaubten Gründen" — eine Ausnahmeliste als Definition). ND wird
     // weiter lokal nachgeholt (CR-GC-442), jetzt als warning.
     const errors = ALL_RULE_DEFS.filter((r) => NOT_IN_GATE.includes(r.id) && r.severity === 'error');
-    expect(errors.map((r) => r.id)).toEqual([]);
+    // Einzige Ausnahme: Entscheidung des Auftraggebers vom 30.12.2026 (CR-GC-1226): RC-13 ist `error`, obwohl sie nie am Gate
+    // läuft — sie blockt keinen Zug, hält aber die Marke Bau an.
+    expect(errors.map((r) => r.id)).toEqual(['RC-13']);
     expect([...LOCALLY_EVALUATED_RULE_IDS]).toEqual(['ND-01', 'ND-02']);
     // CR-SM-305: kein error verschwindet still — jeder in der Lücke hat GENAU EINEN der zwei
     // erlaubten Gründe. ND wird lokal nachgeholt; RC kann hier strukturell nicht laufen und

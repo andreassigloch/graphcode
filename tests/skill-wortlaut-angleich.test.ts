@@ -154,6 +154,11 @@ describe('TEST-skill-wortlaut-angleich (CR-GC-997, CR-GC-1083): Zod als Quelle, 
     expect(authorReq).toMatch(/the test parses the measured result against that schema/);
   });
 
+  it('se:author-req: die Zahl einer globalen Invariante steht nur in der Konfiguration (CR-GC-1226)', () => {
+    expect(authorReq).toMatch(/global invariant[^.]*: its number stands only in the configuration, not in the contract package as well, and the test reads it from there/);
+    expect(authorReq).not.toMatch(/set in the code, not adjustable/);
+  });
+
   it('se:author-req: die Einheit ist eine SI-Einheit mit ISQ-Größenart (CR-GC-1083)', () => {
     expect(authorReq).toMatch(/Write the unit as an SI unit with its ISQ quantity kind \(ISO\/IEC 80000\)/);
     expect(authorReq).toContain('`kW·h` energy');

@@ -201,10 +201,10 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
       'kurz.test.mjs': OK,
     });
     try {
-      const d = dauerVon(lauf.bericht!, ['lang.test.mjs'], rel(lauf.root));
+      const d = dauerVon({ bericht: lauf.bericht!, auswahl: ['lang.test.mjs'], relativ: rel(lauf.root) });
       expect(d.auswahlMs).toBeGreaterThanOrEqual(400);
       expect(d.vollMs).toBeGreaterThanOrEqual(d.auswahlMs);
-      const keine = dauerVon(lauf.bericht!, [], rel(lauf.root));
+      const keine = dauerVon({ bericht: lauf.bericht!, auswahl: [], relativ: rel(lauf.root) });
       expect(keine.auswahlMs).toBe(0);
       expect(keine.vollMs).toBe(d.vollMs);
     } finally {

@@ -7,6 +7,10 @@
 
 Anlass: Entscheidung des Autors 25.12. „Altbestand bleibt, verhindert wird nur der Zuwachs"; die Ratschen sollten den Zuwachs fangen.
 
+**Nachtrag 30.12.2026 (CR-GC-1226), Umfang kleiner:** Eine neue Funktion über eine Grenze ohne FUNC meldet jetzt RC-13 als Fehler, und die Liste der nicht pflichtigen Symbole ist gelöscht.
+Damit entfallen Befund 1 für FUNC und Befund 2. Offen bleiben der Zuwachs bei SCHEMA (`scripts/grenzmenge.mjs` endet weiter mit Exit 0, wenn „fehlt“ wächst) und die `erlaubt`-Listen in
+`tests/engpass-ein-leser.test.ts`.
+
 Befund (Gegenprobe 25.12. auf master e219f1c2, Wegwerf-Worktree):
 1. `scripts/grenzmenge.mjs`: ein neues Symbol `src/kernel/neu-grenze.ts#neuesGrenzSymbol`, aus MOD-surface geholt, ohne FUNC → Tabelle FUNC „fehlt" 8 → 9, Exit 0. Rot (`exitCode = 1`, Zeile 359-362) wird nur ein Listeneintrag, der nicht mehr stimmt. `tests/grenzmenge.test.ts` prüft nur Wegwerf-Repos, nicht das echte Repo.
 2. `scripts/grenzmenge-nicht-pflichtig.json` darf beliebig wachsen; nichts vergleicht mit dem Stand davor.

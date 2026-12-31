@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { SchlupfZeileSchema as S } from '../../src/projections/test-schlupf.js';
 
-const INHALT_HASH = '3c1d39b696eff5645368eafbbd56d74b8aa52eea3eebd68cf837cd0de10fec42';
+const INHALT_HASH = '54c81b04ebe056f1a894fff9aac2ee052c49a795ec9436aae77d3936e7f93963';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -312,8 +312,8 @@ describe('Vertrag SCHEMA-schlupf-zeile', () => {
   it("lehnt ab: grenzmenge mit falschem Typ", () => {
     expect(S.safeParse({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"grund":"beispiel","ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":"__falsch__"}).success).toBe(false);
   });
-  it("grenzmenge: lehnt ab ohne FUNC", () => {
-    expect(S.safeParse({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"grund":"beispiel","ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":{"SCHEMA":{"pflicht":1,"da":1}}}).success).toBe(false);
+  it("grenzmenge: nimmt an ohne FUNC (optional)", () => {
+    expect(S.parse({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"grund":"beispiel","ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":{"SCHEMA":{"pflicht":1,"da":1}}})).toEqual({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"grund":"beispiel","ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":{"SCHEMA":{"pflicht":1,"da":1}}});
   });
   it("grenzmenge: lehnt ab: FUNC mit falschem Typ", () => {
     expect(S.safeParse({"cr":"CR-A-1","at":"beispiel","code":"beispiel","spur":"CODE","ausgewaehlt":1,"ausGraph":1,"gesamt":1,"rot":["beispiel"],"schlupf":["beispiel"],"schlupfNurGraph":["beispiel"],"zusage":{"blackbox":{"total":1,"gebunden":1,"offen":["beispiel"]},"schnittstelle":{"total":1,"gebunden":1,"offen":["beispiel"]}},"linkModus":true,"grund":"beispiel","ciRun":1,"umgebung":["beispiel"],"dauer":{"auswahlMs":0,"vollMs":0},"grenzmenge":{"FUNC":"__falsch__","SCHEMA":{"pflicht":1,"da":1}}}).success).toBe(false);

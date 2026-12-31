@@ -80,8 +80,8 @@ describe('laufUrteil ueber den einen Leser', () => {
 describe('dauerVon ueber den einen Leser', () => {
   it('summiert Auswahl und alle; eine Datei ohne Laufzeit bricht laut ab, statt als 0 zu zaehlen', () => {
     const roh = bericht(datei('/r/a.ts', 'passed', [], [0, 100]), datei('/r/b.ts', 'passed', [], [10, 40]));
-    expect(dauerVon(roh, ['a.ts'], rel)).toEqual({ auswahlMs: 100, vollMs: 130 });
-    expect(() => dauerVon(bericht(datei('/r/a.ts', 'passed', [])), [], rel)).toThrow(/Laufzeit/);
-    expect(() => dauerVon('{"foo":1}', [], rel)).toThrow();
+    expect(dauerVon({ bericht: roh, auswahl: ['a.ts'], relativ: rel })).toEqual({ auswahlMs: 100, vollMs: 130 });
+    expect(() => dauerVon({ bericht: bericht(datei('/r/a.ts', 'passed', [])), auswahl: [], relativ: rel })).toThrow(/Laufzeit/);
+    expect(() => dauerVon({ bericht: '{"foo":1}', auswahl: [], relativ: rel })).toThrow();
   });
 });

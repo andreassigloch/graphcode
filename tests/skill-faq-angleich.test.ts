@@ -48,6 +48,20 @@ describe('TEST-skill-faq-angleich (CR-GC-939)', () => {
     expect(importCode).toMatch(/SYS compose MOD/);
   });
 
+  it('CR-GC-1226: was eine Blackbox verlässt, ist FUNC mit Vertrag; ein Block je FUNC; geteilter Zustand ist eine FUNC', () => {
+    expect(topLevel).toContain('If anything has a dependency that leaves a modelled blackbox, it is in the model: as a FUNC, with a contract at both ends. No shortcut.');
+    expect(topLevel).toMatch(/Every FUNC lies in exactly one block/);
+    expect(topLevel).toMatch(/Shared mutable state is a FUNC with a contract/);
+    expect(topLevel).toContain('_proxiedDepth');
+    expect(topLevel).toContain('RC-13');
+  });
+
+  it('CR-GC-1226: ähnliche FUNCs derselben Nutzer werden eine; SCHEMA und FLOW behalten die strengere Bedingung', () => {
+    expect(closeV).toMatch(/ND-01 \(FUNC\): merge when the functions do similar things and the same users need them/);
+    expect(closeV).toMatch(/time-critical/);
+    expect(closeV).toMatch(/ND-02 \(SCHEMA\) and FLOWs: merge only when the contract and the connection are the same/);
+  });
+
   it('Nr. 12: ein Duplikat wird je Paar geprüft; FLOWs nur bei gleichem Vertrag und gleicher Verbindung', () => {
     expect(closeV).not.toContain('A duplicate (ND-01, ND-02) is merged, not deleted');
     expect(closeV).toMatch(/Check each pair/);

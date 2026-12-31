@@ -78,19 +78,31 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wo steht die Zahl einer globalen Invariante? | Nur in der Konfiguration, nicht zusätzlich im Vertragspaket. | Auftraggeber, 30.12.2026; Skill `se:author-req`, FAQ `systemparameter` Punkt 4 |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- **RC-13 am Modell gemessen: 65 Befunde vor den fünf Stellen** (42 über eine Modulgrenze, 15 über eine Blockgrenze im selben Modul, 8 Aufrufer ohne FUNC), 6 % unter 69. `focusMemoryOf` und `gedaempft` sind dabei. Andere Fehler hat das Modell nicht.
+- **Fünf Altbefunde vorgezogen (Freigabe des Auftraggebers, 31.12.2026).** Sie lagen an Dateien dieses Commits, die Commit-Prüfung hielt ihn deshalb auf. Modelliert sind `FUNC-extract-code-facts`, `FUNC-live-test-cases`, `FUNC-work-order-is-silent`, `FUNC-dauer-von` und der Aufruf von `FUNC-rule-catalogs` durch `FUNC-evaluate-all`. Danach bleiben 60 Befunde für CR-GC-1221.
+- **Zwei Einträge in der Altlast der Typbindung:** `FUNC-extract-code-facts` und `FUNC-live-test-cases` nehmen zwei Positionsargumente statt einer Anfrage. Der Umbau träfe Aufrufer, an denen weitere Altbefunde hängen; er gehört zu CR-GC-1221.
+- **Kein Fluss von `FUNC-test-ingest` zu `FUNC-live-test-cases`:** Der Aufruf existiert, liegt aber vier Aufrufe tief. RC-12 sucht höchstens drei und meldete den Fluss als unbelegt. Ihn zu kürzen gehört zu CR-GC-1221.
+- **`grenzmenge.mjs` misst nur noch SCHEMA:** 45 von 46. Es fehlt `CallableRegistry`, laut FAQ `was-ins-modell-code` ein Sprachelement ohne Knoten; das war vor dem Umbau genauso. T-V4 bleibt deshalb „nicht bestanden“.
+- **Schlupf-Zeile:** `FUNC` in `grenzmenge` ist optional, damit alte Zeilen gültig bleiben.
+- **`callCoverage`** führt die zwei neuen Zahlen aus contracts: Aufrufe ohne Fluss mit gebundenem und mit ungebundenem Aufrufer.
+- **`se:close-violations`:** ND-01 folgt der Entscheidung „Zusammenlegen vor Aufteilen“; für ND-02 und FLOW gilt weiter die strengere Bedingung.
+- **CR-GC-1195 und CR-GC-1221** sind an die neue Messung angeglichen, nicht gebaut.
+- **`se:author-req`** nennt die Konfiguration als einzigen Ort für die Zahl einer globalen Invariante (Entscheidung oben).
+- **Bilderseite `systemmodell-in-bildern.html`:** Katalogstand und Regelzahl nachgezogen; die Zeile über Importe zwischen Modulen beschreibt jetzt Aufrufe über Modul und Funktionsblock.
+- **Auftrag für graph-view-edit** angelegt, nicht gebaut: CR-GVE-425.
+- **Spur VOLL grün:** 15037 Tests, nach dem Aufsetzen auf master. Im ersten Lauf war zusätzlich `umbau-messung` rot, weil der laufende Graph-Host sein Lebenszeichen in den verglichenen Ordner schrieb; ohne Host grün.
+- **Commit-Prüfung (CR-GC-848) liest die neuen Meldungen von RC-13.** Vorher brach sie am Wortlaut ab. Ein Befund an Code ohne FUNC zählt zum Commit, wenn dieser Code, einer seiner Aufrufer oder die gerufene FUNC in einer gestagten Datei liegt. Sie blockt so streng wie bisher.
+- **`context` der Code-Regeln kommt jetzt beim Aufrufer an.** Die Auswertung ließ das Feld weg; `aise cr close` hätte deshalb einen Befund an Code ohne FUNC nie über dessen Datei zugeordnet.
+- **Nicht geändert:** `se-bau` nennt für die Invariante weiter die Konstante im Code (CR-GC-1219, gesperrt). Namen geschlossener CRs und eingefrorene Prüfmodelle behalten den alten Regelnamen.
+
 ---
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** keine Wurzel-uids angegeben (`cr new --wurzel <uid>[,…]`).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+Regelpaket, Messung, Skills und Doku. Am Modell ändern sich die Beschreibungen von `SCHEMA-schlupf-zeile` und `TEST-code-conformance`; dazu kommen die fünf freigegebenen Stellen (siehe „Im Bau entschieden“): vier FUNC mit Anforderung, Fluss, Vertrag und Vertragstest und der Fluss zwischen `FUNC-evaluate-all` und `FUNC-rule-catalogs`. Sonst bleibt das Modell, wie es ist (CR-GC-1221).

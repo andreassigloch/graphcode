@@ -357,8 +357,8 @@ describe('TEST-contract-door: zodSymbols, fileScope, RC-08 und RC-09 end-to-end 
   });
 });
 
-// ── CR-212: cross-module import drift (RC-05) end-to-end ─────────────────────
-describe('TEST-import-drift: extractImportEdges + RC-05 (CR-212)', () => {
+// ── CR-212: import graph end-to-end; the boundary itself is judged on calls (RC-13, tests/call-edges.test.ts) ──
+describe('TEST-import-drift: extractImportEdges + importCoverage (CR-212)', () => {
   let dir: string;
 
   beforeAll(() => {
@@ -371,24 +371,12 @@ describe('TEST-import-drift: extractImportEdges + RC-05 (CR-212)', () => {
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-  const driftGraph = (documented: boolean) => ({
+  const driftGraph = () => ({
     nodes: [
       { uid: 'MOD-A', type: 'MOD', name: 'A', description: '', attributes: { path: 'src/a' } },
       { uid: 'MOD-B', type: 'MOD', name: 'B', description: '', attributes: { path: 'src/b' } },
-      { uid: 'FUNC-a', type: 'FUNC', name: 'a', description: '', attributes: { realRef: { file: 'src/a/x.ts', symbol: 'x' } } },
-      { uid: 'FUNC-b', type: 'FUNC', name: 'b', description: '', attributes: { realRef: { file: 'src/b/y.ts', symbol: 'y' } } },
-      ...(documented ? [{ uid: 'FLOW-x', type: 'FLOW', name: 'f', description: '', attributes: {} }] : []),
     ],
-    edges: [
-      { sourceId: 'FUNC-a', targetId: 'MOD-A', edgeType: 'allocate', attributes: {} },
-      { sourceId: 'FUNC-b', targetId: 'MOD-B', edgeType: 'allocate', attributes: {} },
-      ...(documented
-        ? [
-            { sourceId: 'FUNC-b', targetId: 'FLOW-x', edgeType: 'io', attributes: {} },
-            { sourceId: 'FLOW-x', targetId: 'FUNC-a', edgeType: 'io', attributes: {} },
-          ]
-        : []),
-    ],
+    edges: [],
   });
 
   it('extractImportEdges resolves the .js→.ts relative import, skips node_modules', () => {
@@ -409,17 +397,10 @@ describe('TEST-import-drift: extractImportEdges + RC-05 (CR-212)', () => {
     expect(Object.keys(extractCodeFacts({ nodes: [], edges: [] } as never, dir).files)).toContain('src/a/x.test.ts');
   });
 
-  it('undocumented cross-MOD import → RC-05 warning with evidence', () => {
-    const v = conformanceEvaluation({ getGraph: () => driftGraph(false), getRepoRoot: () => dir }).violations;
-    const rc05 = v.filter((x) => x.ruleId === 'RC-05');
-    expect(rc05).toHaveLength(1);
-    expect(rc05[0].elementId).toBe('MOD-A');
-    expect(rc05[0].message).toContain('src/a/x.ts → src/b/y.ts');
-  });
-
-  it('same import once the graph documents the MOD adjacency (io FLOW) → no RC-05', () => {
-    const v = conformanceEvaluation({ getGraph: () => driftGraph(true), getRepoRoot: () => dir }).violations;
-    expect(v.some((x) => x.ruleId === 'RC-05')).toBe(false);
+  it('importCoverage counts the endpoints, and an import alone is no finding (CR-GC-1226)', () => {
+    const ev = conformanceEvaluation({ getGraph: driftGraph, getRepoRoot: () => dir });
+    expect(ev.importCoverage.endpoints).toBeGreaterThan(0);
+    expect(ev.violations.filter((x) => x.message.includes('src/b/y.ts'))).toEqual([]);
   });
 });
 
@@ -455,9 +436,6 @@ describe('TEST-import-drift-monorepo: workspace packages are scanned and resolve
     nodes: [
       { uid: 'MOD-app', type: 'MOD', name: 'app', description: '', attributes: { path: 'packages/app' } },
       { uid: 'MOD-lib', type: 'MOD', name: 'lib', description: '', attributes: { path: 'packages/lib' } },
-      // CR-GC-748: ein offener Auftrag — der Bau ist eroeffnet, die Abgleichregeln (Stufe 12) sind faellig.
-      // So haengt der Fall nicht daran, ob RC-05 auf den Bau wartet (im Katalog offen, CR-SM-395 §10.8).
-      { uid: 'CR-1', type: 'CR', name: 'Bauauftrag', description: '', attributes: { status: 'open' } },
     ],
     edges: [],
   });
@@ -477,12 +455,9 @@ describe('TEST-import-drift-monorepo: workspace packages are scanned and resolve
     );
   });
 
-  it('the undocumented cross-package import surfaces as RC-05 (was blind: 0 endpoints)', () => {
-    const v = conformanceEvaluation({ getGraph: monoGraph, getRepoRoot: () => dir }).violations;
-    const rc05 = v.filter((x) => x.ruleId === 'RC-05');
-    expect(rc05).toHaveLength(1);
-    expect(rc05[0].elementId).toBe('MOD-app');
-    expect(rc05[0].message).toContain('packages/app/src/main.ts → packages/lib/src/se/index.ts');
+  it('the cross-package import counts in importCoverage (was blind: 0 endpoints)', () => {
+    const { importCoverage } = conformanceEvaluation({ getGraph: monoGraph, getRepoRoot: () => dir });
+    expect(importCoverage.endpoints).toBe(3);
   });
 });
 

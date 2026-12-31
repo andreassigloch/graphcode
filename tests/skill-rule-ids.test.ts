@@ -279,11 +279,13 @@ describe('TEST-skill-rule-ids (e): Empfehlungen passen zu Regeln und Skills (CR-
     }
   });
 
-  it('error nur im Gate-Katalog — ohne Ausnahmeliste (CR-SM-353)', async () => {
+  it('error nur im Gate-Katalog (CR-SM-353), einzige Ausnahme RC-13 (CR-GC-1226)', async () => {
     const { SE_DESCRIPTOR } = await import('@sigloch/graph-api-core');
     const gate = new Set((SE_DESCRIPTOR.rules ?? []).map((r: { id: string }) => r.id));
     const errors = ALL_RULE_DEFS.filter((r) => r.severity === 'error').map((r) => r.id);
-    expect(errors.filter((id) => !gate.has(id))).toEqual([]);
+    // Entscheidung des Auftraggebers vom 30.12.2026 (CR-GC-1226): RC-13 ist `error`, obwohl sie nie am Gate
+    // läuft — sie blockt keinen Zug, hält aber die Marke Bau an.
+    expect(errors.filter((id) => !gate.has(id))).toEqual(['RC-13']);
   });
 
   it('keine Regel eines Arbeitsschritts hat Gate-Wirkung — der Task-Fokus reicht die Schwere trotzdem durch', async () => {

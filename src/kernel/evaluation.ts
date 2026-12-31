@@ -5,8 +5,8 @@
  * riefen nur `harness.evaluateRules()` (reiner Graph,
  * kein I/O), `graph_readiness` zusätzlich die RC-Konformanzregeln (Dateisystem).
  * Gemessen bei graphVersion 181: 128 gegen 137 Findings, Differenz exakt RC-04 (6)
- * und RC-05 (3). Die Trennung nach I/O ist begründet — falsch war, dass die
- * ABWESENHEIT unsichtbar blieb: `jq … | select(.ruleId=="RC-05")` lieferte stumm
+ * und der seit CR-SM-543 gestrichenen Importregel (3). Die Trennung nach I/O ist begründet — falsch war, dass die
+ * ABWESENHEIT unsichtbar blieb: `jq … | select(.ruleId=="RC-04")` lieferte stumm
  * `0` statt „nicht ausgewertet".
  *
  * Ab hier gilt: EINE Funktion wertet aus (`evaluateAll`), die Werkzeuge sind
@@ -101,7 +101,7 @@ export const ImportCoverageSchema = z.object({
   unassigned: z.array(z.string()),
 });
 
-/** Die Reichweite von RC-12 (CR-GC-846): die Fluss-Paare je Grund. */
+/** Die Reichweite von RC-12 (CR-GC-846), die Fluss-Paare je Grund, und die Aufrufe ohne FLOW (RC-13). */
 export const CallCoverageSchema = z.object({
   checked: z.number(),
   unbound: z.number(),
@@ -109,6 +109,10 @@ export const CallCoverageSchema = z.object({
   async: z.number(),
   syncUnknown: z.number(),
   anchored: z.number(),
+  /** Aufrufkanten zwischen zwei verankerten FUNCs, zwischen denen kein FLOW steht. */
+  callsWithoutFlowAnchored: z.number(),
+  /** Aufrufkanten aus Code ohne verankerte FUNC direkt in eine verankerte FUNC. */
+  callsWithoutFlowUnanchored: z.number(),
 });
 
 /**
@@ -296,7 +300,7 @@ export function evaluateAll(harness: z.infer<typeof EvaluateAllAnfrageSchema>): 
   if (conformanceRan) for (const id of conformanceRuleIds) evaluatedLocally.add(id);
   // CR-GC-519: „nicht im Gate" ist die zweite Lage und reist mit — `skipped` ist ihre
   // Teilmenge (minus alles, was lokal oder von der Konformanz nachgeholt wurde).
-  const notInGate = unevaluatedRuleIds(harness.getLoadedRuleIds());
+  const { notInGate } = ruleCatalogs(harness);
   const gap = new Set(notInGate.filter((id) => !evaluatedLocally.has(id)));
   // Und die Gegenrichtung, die `unevaluatedRuleIds` nicht leisten KANN: lief die Konformanz
   // nicht, sind ihre Regeln ausgelassen — auch dann, wenn der geladene Katalog sie fuehrt.

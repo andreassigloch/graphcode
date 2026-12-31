@@ -6,7 +6,7 @@
  * kind of import, the relative one. A monorepo (`packages/*` + `workspaces`) has neither:
  * its code sits under `packages/<x>/src`, and its packages reach each other through their
  * package NAME (`@sigloch/contracts/se`). Measured on sigloch-modules: 0 import endpoints,
- * RC-05 and RC-09 blind by construction, while `importCoverage` 0/0 read like "nothing to do".
+ * the import rules and RC-09 blind by construction, while `importCoverage` 0/0 read like "nothing to do".
  *
  * Two answers, one module:
  *   - `sourceLayout`  : the roots to scan — `<repo>/src` plus `<pkg>/src` of every workspace

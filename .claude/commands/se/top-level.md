@@ -1,6 +1,6 @@
 ---
 name: se:top-level
-version: 15
+version: 16
 description: Cut the top level — SYS blackbox, use cases, architecture targets, then the triad (FUNC / FCHAIN + contracts / MOD + stack) at the width per level that RD-04 and RD-05 judge, recursing by blackbox decomposition until a FUNC carries a realRef
 ---
 
@@ -105,6 +105,16 @@ _Warum hier keine feste Zahl mehr steht (CR-GC-629): diese Seite nannte an zwei 
 6. **The `realRef` names the symbol on the path, not a wrapper around it.**
 7. **`sync` answers one question: does the consumer await the delivery before it answers or goes on?** Judge from the consumer's side, one value per flow. The carrier does not decide — return value, callback, message, signal, pressure or force: a callback the answer waits for is `sync`, an event the receiver handles on its own is `async`. Take the value from the description the member is realized in — code, schematic, protocol, datasheet, drawing, or a REQ that demands the behaviour. If none shows it, ask the author; without an author (headless) leave the flow unmarked and FC-06 reports it. Examples per domain: `se-vorbereitung`, step 3.
 8. **One FLOW, one call site.** Note the file and symbol where the caller hands the content over. A flow whose call site you cannot name is a guess.
+
+### The boundary rule
+
+**If anything has a dependency that leaves a modelled blackbox, it is in the model: as a FUNC, with a contract at both ends. No shortcut.** A blackbox is a module or a function block; the edge of either one counts the same.
+
+- **Every FUNC lies in exactly one block**, its direct `compose` parent. A leaf FUNC without a parent is a block of its own, so every call it makes or receives crosses a boundary. Give it a parent when you cut the level.
+- **Both ends are FUNCs.** The called code has one, the caller lies in one, and a FLOW with a SCHEMA stands between them. RC-13 (`error`) reports a missing end and a missing FLOW. Code that only one block uses and that stays in its module needs no FUNC.
+- **A wrapper does not cover its content.** A class or factory whose methods are modelled leaves its other code uncovered.
+- **Shared mutable state is a FUNC with a contract**, even though no rule reports it: that FUNC owns the state, the others read and change it only through a FLOW. Example in graphcode: `_proxiedDepth` — two FUNCs in the same module, one sets it, one reads it, no call between them. Look for it yourself in file-level variables, class fields and files. The private cache of one FUNC does not count.
+- **A type that leaves the boundary is a SCHEMA.** A constant is either local, or it stands in a configuration and whoever reads it has a FLOW to it.
 
 **Over existing code, start bottom-up.** Run `se:import-code` first: it extracts one FLOW per resolved call. Group those calls into chains, then add the intent on top. A chain drawn from memory over existing code models what someone thinks the code does.
 

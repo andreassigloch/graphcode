@@ -32,6 +32,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript';
+import { z } from 'zod/v4';
 import { SRC_EXTS, sourceLayout, resolveImport, type SourceLayout } from './source-roots.js';
 import { extractCallFacts } from './call-edges.js';
 import { extractModeMachines, type ModeMachineCoverage } from './mode-machines.js';
@@ -52,9 +53,16 @@ import {
   type OntologyGraph,
 } from '@sigloch/contracts/se';
 import type { RuleViolation } from '@sigloch/contracts/harness';
-import type { Graph } from '@sigloch/graph-api-core';
+import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
+
+/** Anfrage an `liveTestCases`: der Text einer Testdatei und ihr Name (CR-GC-1226). */
+export const LiveTestCasesAnfrageSchema = z.object({ source: z.string(), fileName: z.string() });
+type LiveTestCasesAnfrage = z.infer<typeof LiveTestCasesAnfrageSchema>;
+
+/** Antwort von `liveTestCases`: die Namen der lebenden Testfaelle (CR-GC-1226). */
+export const LiveTestCasesSchema = z.array(z.string());
 
 /**
  * CR-GC-1194: die lebenden Testfaelle einer Datei — `it`/`test` (auch `.only`/`.concurrent`), nicht `.skip`/`.todo`/
@@ -62,7 +70,10 @@ type CGraph = Pick<Graph, 'nodes' | 'edges'>;
  * UND fuer graph_test_ingest: eine Auslegung.
  * shortcut: it.each nicht erkannt, ITEM-2026-2093
  */
-export function liveTestCases(source: string, fileName: string): string[] {
+export function liveTestCases(
+  source: LiveTestCasesAnfrage['source'],
+  fileName: LiveTestCasesAnfrage['fileName'],
+): z.infer<typeof LiveTestCasesSchema> {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
   const lebend = new Set<string>();
   const kopf = (callee: ts.Expression): { name: string; modus?: string } | undefined =>
@@ -103,14 +114,14 @@ const lastParsed = new Map<string, { source: string; facts: ParsedFacts }>();
 function parseFileFacts(source: string, fileName: string): ParsedFacts {
   let entry = lastParsed.get(fileName);
   if (entry?.source !== source) {
-    entry = { source, facts: parseSource(source, fileName) };
+    entry = { source, facts: { ...parseSource(source, fileName), liveTestCases: liveTestCases(source, fileName) } };
     lastParsed.set(fileName, entry);
   }
   return structuredClone(entry.facts);
 }
 
 /** Every declared symbol name in a source file — the compiler's own parser. */
-function parseSource(source: string, fileName: string): ParsedFacts {
+function parseSource(source: string, fileName: string): Omit<ParsedFacts, 'liveTestCases'> {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
   const declaredSymbols = new Set<string>();
   const testCases = new Set<string>();
@@ -195,7 +206,6 @@ function parseSource(source: string, fileName: string): ParsedFacts {
   return {
     declaredSymbols: [...declaredSymbols],
     testCases: [...testCases],
-    liveTestCases: liveTestCases(source, fileName),
     importedSymbols: [...importedSymbols],
     parsedSymbols: [...parsedSymbols],
     zodSymbols: [...zodSymbols],
@@ -260,6 +270,9 @@ function chainRoot(expr: ts.Expression): string | undefined {
     return ts.isIdentifier(e) ? e.text : undefined;
   }
 }
+
+/** Anfrage an `extractCodeFacts`: der Graph und die Repo-Wurzel, gegen die seine Bindungen aufgeloest werden (CR-GC-1226). */
+export const ExtractCodeFactsAnfrageSchema = z.object({ graph: GraphSchema, repoRoot: z.string() });
 
 /**
  * Extract CodeFacts for every file referenced by a realRef/testRefs in `graph`,
@@ -399,7 +412,7 @@ function extractDeclaredDependencies(repoRoot: string): string[] | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// CR-212: file-level import graph of the repo's `src` tree, for RC-05. TS parser
+// CR-212: file-level import graph of the repo's `src` tree, for RC-11 and `importCoverage`. TS parser
 // (not dependency-cruiser — a heavyweight runtime dep is unjustified for one warn
 // rule, per the CR's Build-vs-Buy gate). JS/TS only, deterministic, no LSP: walk
 // every source root, read each ImportDeclaration / re-export specifier, resolve it
@@ -558,7 +571,7 @@ export interface ConformanceEvaluation {
   /**
    * Wie viel des Import-Graphen die RC-Auflösung überhaupt ansehen konnte
    * (CR-GC-429 §2 / CR-SM-268 Teil 2). Eine Messung über den Lauf, kein Befund —
-   * derselbe `buildModResolver` wie RC-05, aus DENSELBEN facts, nie eine zweite
+   * derselbe `buildModResolver` wie RC-11, aus DENSELBEN facts, nie eine zweite
    * Extraktion.
    */
   importCoverage: ImportCoverage;
@@ -584,6 +597,7 @@ export function conformanceEvaluation(
       elementId: v.element_id,
       message: v.message,
       fixHint: v.fix_hint,
+      context: v.context,
     })),
     importCoverage: importCoverage(onto, facts),
     callCoverage: callCoverage(onto, facts),

@@ -9,6 +9,7 @@
  *   RC-13  `anfrage` ruft zusätzlich `allein`, kein FLOW dazwischen
  *   RC-12  `anfrage` ruft `ziel` nicht mehr, FLOW-x ist sync
  *   RC-01  `allein` heißt jetzt `alleinNeu`, die `realRef` steht noch auf `allein`
+ *   RC-13 an Code ohne FUNC (CR-GC-1226): von zwei Blöcken geteilt, Aufrufer ohne FUNC, über eine Modulgrenze gerufen
  *   docs   ein Commit nur mit docs/ — die Prüfung läuft nicht
  *
  * `VERIFY_MODEL_CMD=true` ersetzt nur den 45-s-Lauf der Modell-Spur (CR-GC-535), die Prüfung selbst ist echt.
@@ -138,6 +139,58 @@ describe('TEST-commit-check (CR-GC-848): Commit-Prüfung Fluss gegen Aufruf am W
     writeSnapshot();
     const mitZug = commit('src/a.ts', SNAPSHOT);
     expect(mitZug.status, mitZug.stderr).toBe(0);
+  }, 60_000);
+
+  it('RC-13: Code ohne FUNC, den zwei Blöcke rufen, bricht ab und nennt den Code und seine Aufrufer', () => {
+    const geteilt = `export function anfrage(): void { alleinNeu(); hilfe(); }\nexport function ziel(): void { hilfe(); }\nexport function alleinNeu(): void {}\nfunction hilfe(): void {}\n`;
+    write('src/a.ts', geteilt);
+    const r = commit('src/a.ts');
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('RC-13  src/a.ts#hilfe is shared by several function blocks');
+    expect(r.stderr).toContain('callers: FUNC-anfrage, FUNC-ziel');
+
+    const h1 = flow('FLOW-h1', 'FUNC-anfrage', 'FUNC-hilfe');
+    const h2 = flow('FLOW-h2', 'FUNC-ziel', 'FUNC-hilfe');
+    model.elements.push(func('hilfe'), h1.el, h2.el);
+    model.traces.push(...h1.tr, ...h2.tr);
+    writeSnapshot();
+    const mitZug = commit('src/a.ts', SNAPSHOT);
+    expect(mitZug.status, mitZug.stderr).toBe(0);
+  }, 60_000);
+
+  it('RC-13: Code ohne FUNC, der eine verankerte FUNC ruft, bricht ab und nennt den Code', () => {
+    write('src/b.ts', `import { ziel } from './a.js';\nexport function frei(): void { ziel(); }\n`);
+    const r = commit('src/b.ts');
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('RC-13  src/b.ts#frei calls an anchored FUNC, but belongs to none itself — calls: FUNC-ziel');
+
+    const f = flow('FLOW-frei', 'FUNC-frei', 'FUNC-ziel');
+    model.elements.push({ ...func('frei'), realRef: { file: 'src/b.ts', symbol: 'frei', lang: 'ts' } }, f.el);
+    model.traces.push(...f.tr);
+    writeSnapshot();
+    const mitZug = commit('src/b.ts', SNAPSHOT);
+    expect(mitZug.status, mitZug.stderr).toBe(0);
+  }, 60_000);
+
+  it('RC-13: der Ruf über die Modulgrenze zählt auch dann, wenn nur der Aufrufer im Commit liegt', () => {
+    model.elements.push(
+      { id: 'MOD-eins', type: 'MOD', name: 'eins', description: 'Modul eins', path: 'src/eins' },
+      { id: 'MOD-zwei', type: 'MOD', name: 'zwei', description: 'Modul zwei', path: 'src/zwei' },
+    );
+    writeSnapshot();
+    write('src/zwei/dort.ts', `export function dort(): void {}\n`);
+    write('src/eins/ruf.ts', `export function ruf(): void {}\n`);
+    const ohneRuf = commit('src/zwei/dort.ts', 'src/eins/ruf.ts', SNAPSHOT);
+    expect(ohneRuf.status, ohneRuf.stderr).toBe(0);
+
+    write('src/eins/ruf.ts', `import { dort } from '../zwei/dort.js';\nexport function ruf(): void { dort(); }\n`);
+    const r = commit('src/eins/ruf.ts');
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('RC-13  src/zwei/dort.ts#dort is called across a module boundary');
+    expect(r.stderr).toContain('callers: src/eins/ruf.ts#ruf');
+
+    write('src/eins/ruf.ts', `export function ruf(): void {}\n`);
+    execFileSync('git', ['add', 'src/eins/ruf.ts'], { cwd: repo });
   }, 60_000);
 
   it('ein Commit nur mit docs/ — die Prüfung läuft nicht', () => {

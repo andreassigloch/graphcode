@@ -16,7 +16,7 @@
  */
 import { z } from 'zod/v4';
 import type { Graph } from '@sigloch/graph-api-core';
-import { leseVitestBericht } from './verification-report.js';
+import { leseVitestBericht, VitestBerichtTextSchema } from './verification-report.js';
 
 /** CR-GC-1047: die CR-Kennungen einer Commit-Nachricht, in der Reihenfolge des ersten Auftretens, ohne Doppelte. */
 export function crIdsAusNachricht(nachricht: string): string[] {
@@ -25,6 +25,9 @@ export function crIdsAusNachricht(nachricht: string): string[] {
 
 const BindungsTeilSchema = z.object({ total: z.number().int(), gebunden: z.number().int(), offen: z.array(z.string()) });
 const BlackboxBindungSchema = z.object({ blackbox: BindungsTeilSchema, schnittstelle: BindungsTeilSchema });
+
+/** Antwort von `dauerVon`: Laufzeit in ms, Summe je Testdatei, der Auswahl und des Volllaufs. */
+export const DauerSchema = z.object({ auswahlMs: z.number().int().nonnegative(), vollMs: z.number().int().nonnegative() });
 
 /** Eine Zeile von `docs/messung/testauswahl.jsonl` — geprüft beim Schreiben und beim Lesen. */
 export const SchlupfZeileSchema = z.object({
@@ -54,10 +57,13 @@ export const SchlupfZeileSchema = z.object({
    */
   umgebung: z.array(z.string()).optional(),
   /** Laufzeit in ms, Summe je Testdatei (parallele Dateien addieren sich): der Auswahl und des Volllaufs. */
-  dauer: z.object({ auswahlMs: z.number().int().nonnegative(), vollMs: z.number().int().nonnegative() }).optional(),
-  /** FUNC und SCHEMA an Modulgrenzen: im Modell (`da`) von der Pflichtmenge (`scripts/grenzmenge.mjs`). */
+  dauer: DauerSchema.optional(),
+  /**
+   * Verträge an Modulgrenzen: im Modell (`da`) von der Pflichtmenge (`scripts/grenzmenge.mjs`). `FUNC` steht nur in
+   * Zeilen bis CR-GC-1226; seither prüft RC-13 die Aufrufe.
+   */
   grenzmenge: z
-    .object({ FUNC: z.object({ pflicht: z.number().int(), da: z.number().int() }), SCHEMA: z.object({ pflicht: z.number().int(), da: z.number().int() }) })
+    .object({ FUNC: z.object({ pflicht: z.number().int(), da: z.number().int() }).optional(), SCHEMA: z.object({ pflicht: z.number().int(), da: z.number().int() }) })
     .optional(),
 });
 export type SchlupfZeile = z.infer<typeof SchlupfZeileSchema>;
@@ -78,15 +84,18 @@ export function schlupfVon(
   return { schlupf: rot.filter((f) => !a.has(f)), schlupfNurGraph: rot.filter((f) => !g.has(f)) };
 }
 
+/** Anfrage an `dauerVon`: der Berichtstext, die Dateien der Auswahl und die Umrechnung der Berichtspfade (CR-GC-1226). */
+export const DauerAnfrageSchema = z.object({
+  bericht: VitestBerichtTextSchema,
+  auswahl: z.array(z.string()),
+  relativ: z.function({ input: [z.string()], output: z.string() }),
+});
+
 /**
  * Laufzeit aus dem JSON-Bericht von vitest: je Testdatei `endTime - startTime`, summiert — einmal für die
  * Dateien der Auswahl, einmal für alle. Dateien laufen parallel; die Summe ist Rechenzeit, nicht Wanduhr.
  */
-export function dauerVon(
-  bericht: string,
-  auswahl: readonly string[],
-  relativ: (abs: string) => string,
-): { auswahlMs: number; vollMs: number } {
+export function dauerVon({ bericht, auswahl, relativ }: z.infer<typeof DauerAnfrageSchema>): z.infer<typeof DauerSchema> {
   const a = new Set(auswahl);
   let auswahlMs = 0;
   let vollMs = 0;

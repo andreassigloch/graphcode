@@ -66,7 +66,7 @@ es die Elemente gibt.
 ## 3. Die Matrix
 
 > Stand des Entwurfs. Die gültige Matrix wird aus dem Katalog erzeugt: `docs/views/regel-matrix.md`, erzeugt mit `node scripts/regel-matrix.mjs` (nicht versioniert).
-> Abweichungen seit dem Entwurf stehen in §8, Punkte 13–23 (R-17, R-32, AF-01, RC-05, RC-07, IR-01; R-34 gibt es nicht).
+> Abweichungen seit dem Entwurf stehen in §8, Punkte 13–23 (R-17, R-32, AF-01, RC-07, RC-13, IR-01; R-34 gibt es nicht).
 
 Die Matrix gibt es bereits als erzeugte Sicht (`scripts/regel-matrix.mjs` → `docs/views/regel-matrix.md`, eine Zeile
 je Regel, jede Spalte aus der Quelle gelesen). Der Entwurf ändert ihre Spalten: „Stufe" und „Rolle" ersetzen „Phase"
@@ -149,7 +149,7 @@ Spalten je Regel: **Stufe** (daraus Rang und Marke), **Menge**, **Schwere**, **R
 | 12 Abgleich | RC-02 | testRefs entries resolve to runnable tests | TEST | Warnung |  | – | Bau |
 | 12 Abgleich | RC-03 | SCHEMA realRef resolves to a declared export | SCHEMA | Warnung |  | – | Bau |
 | 12 Abgleich | RC-04 | SCHEMA realRef is parsed at its interface | SCHEMA | Warnung |  | – | Bau |
-| 12 Abgleich | RC-05 | cross-module import drift | MOD | Warnung |  | – | Bau |
+| 12 Abgleich | RC-13 | Aufruf über Modul- oder Blockgrenze ohne Verbindung im Modell | FUNC, MOD | Fehler |  | – | Bau |
 | 12 Abgleich | RC-06 | external realRef names a declared dependency | FUNC, MOD, SCHEMA | Warnung |  | – | Bau |
 | 12 Abgleich | RC-07 | CR node agrees with docs/cr | CR, SYS | Warnung |  | – | Bau |
 | 12 Abgleich | RC-08 | SCHEMA realRef is a Zod schema | SCHEMA | Warnung |  | – | Bau |
@@ -324,7 +324,7 @@ Nach der Umsetzung im Katalog (CR-SM-395), zweiter Durchgang:
 19. Hinweise halten keine Marke.
 20. Der Abgleich von Auftragsdatei und Modell (RC-07) gilt immer, unabhängig vom Bau.
 21. Die Betriebskonzept-Analyse (AF-01) liegt hinter den Anforderungen (Stufe 3).
-22. Der Abgleich der Modulgrenzen (RC-05) gilt immer, wie RC-07.
+22. Der Abgleich der Modulgrenzen gilt immer, wie RC-07. Seit CR-SM-543 (30.12.2026) prüft ihn RC-13 an den Aufrufen, auch am Rand eines Funktionsblocks; die frühere Regel über Importe ist gestrichen.
 23. Analysen hinterlassen keinen Bauauftrag. Betriebskonzept, Fehleranalyse und Annahmen-Review schreiben
     Anforderungen mit Test; den Auftrag schneidet später der Bauplan. Nur der Variantenvergleich legt einen Auftrag
     an, als Träger der Entscheidung (`decides`), und der eröffnet den Bau nicht.

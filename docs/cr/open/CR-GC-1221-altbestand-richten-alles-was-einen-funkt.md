@@ -9,9 +9,9 @@ Konzept: `bok/docs/konzept/blackboxx.md` (§4 Punkt 10 und 11, §6, §10). Entsc
 Ersetzt die am 26.12.2026 als Altbestand verworfenen CR-GC-1180 bis 1183 und 1185. Zu groß für einen Bau: zuerst schneiden (se-plan), je Schnitt ein CR.
 
 ## Befund
-- `node scripts/grenzmenge.mjs` (30.12.2026): 8 Funktionen kreuzen eine Modulgrenze ohne FUNC, 22 weitere stehen auf der Liste `scripts/grenzmenge-nicht-pflichtig.json`, die laut
-  Leitlinie seit 24.12.2026 nicht mehr gilt. Zusammen 30.
-- Bis zu 30 weitere Funktionen verlassen einen Funktionsblock innerhalb ihres Moduls (eigene Auswertung, Näherung). `grenzmenge.mjs` misst diese Grenze nicht.
+- Gemessen wird mit RC-13 (seit CR-GC-1226): `rules_get_violations` mit `scope: "all"`. Stand 31.12.2026: 60 Befunde, davon 39 Ziele über eine Modulgrenze ohne FUNC, 14 über
+  eine Blockgrenze im selben Modul, 7 Aufrufer ohne FUNC. Offen aus CR-GC-1226: der Fluss von `FUNC-test-ingest` zu `FUNC-live-test-cases` liegt vier Aufrufe tief und fehlt im Modell; `FUNC-extract-code-facts` und `FUNC-live-test-cases` stehen in `tests/typbindung/altlast.json`.
+- Die frühere Zählung (30 Funktionen, davon 22 auf einer Ausnahmeliste) ist überholt: `scripts/grenzmenge.mjs` misst nur noch SCHEMA, die Ausnahmeliste ist gelöscht.
 - 17 modellierte Funktionen gehören zu keinem Funktionsblock.
 
 ## Zielbild
@@ -28,8 +28,7 @@ Ersetzt die am 26.12.2026 als Altbestand verworfenen CR-GC-1180 bis 1183 und 118
 - Die übrigen Symbole beim Schneiden einzeln einordnen: eigene FUNC, zusammenlegen, Elternfunktion oder Schnitt ändern.
 
 ## Akzeptanz
-- Grenzmenge 100 % ohne Ausnahmeliste; die Liste ist gelöscht.
-- Die Messung zählt auch die Grenze der Funktionsblöcke, im vorhandenen Skript, kein zweites Werkzeug.
+- RC-13 meldet keinen Befund, ohne Ausnahmeliste.
 - Keine FUNC ohne Funktionsblock.
 - Je zusammengelegter Funktion ist genannt, welche Verträge dadurch entfallen.
 - Ein schlechterer Steuerwert ist kein Grund zur Ablehnung.

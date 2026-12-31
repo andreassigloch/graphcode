@@ -76,13 +76,13 @@ describe('CR-GC-489: das Ausfall-Signal der Konformanz ist regelfein', () => {
   });
 
   it('die Aufloesungsregeln RC-01..03 sind namentlich sichtbar, nicht hinter einer Quelle', () => {
-    // CR-SM-353: RC traegt keinen error mehr (RC laeuft nie am Gate, `error` heisst blockt) — die
+    // CR-SM-353: RC-01..03 tragen keinen error (RC laeuft nie am Gate); error ist nur RC-13 (CR-GC-1226) — die
     // Sichtbarkeit haengt an der Regel, nicht an der Schwere. Die drei Aufloesungsregeln bleiben
     // die, deren Ausfall die Kongruenz-Aussage traegt (Praesenz/Aufloesungs-Split R-19/20/26 vs RC).
     const skipped = evaluateAll(harness).skipped;
     const aufloesung = getRuleDefsForProfile('conformance').map((r) => r.id).filter((id) => ['RC-01', 'RC-02', 'RC-03'].includes(id));
     expect(aufloesung).toEqual(['RC-01', 'RC-02', 'RC-03']);
-    expect(getRuleDefsForProfile('conformance').filter((r) => r.severity === 'error')).toEqual([]);
+    expect(getRuleDefsForProfile('conformance').filter((r) => r.severity === 'error').map((r) => r.id)).toEqual(['RC-13']);
     for (const id of aufloesung) expect(skipped).toContain(`${SKIPPED_RULE_PREFIX}${id}`);
   });
 

@@ -15,10 +15,10 @@
  * zweiter Pfad zu einer vorhandenen Fähigkeit und würde altern, während er besser wird.
  * graphcode liefert **Spezifikation und Verdict**, der Agent sind die Hände (§9.1).
  *
- * Was hier NICHT entsteht: die Drift-Meldung „Import steht quer". Die gibt es als **RC-05**, aus
+ * Was hier NICHT entsteht: die Drift-Meldung „Aufruf über die Grenze ohne Fluss". Die gibt es als **RC-13**, aus
  * `conformanceEvaluation` — sie hier nachzurechnen wäre eine zweite Definition derselben Frage.
- * Dieser Auftrag sagt genau das, was RC-05 nicht sagen kann: *welche Datei wegen des
- * Modell-Zugs wandern muss*, bevor irgendein Import quersteht.
+ * Dieser Auftrag sagt genau das, was RC-13 nicht sagen kann: *welche Datei wegen des
+ * Modell-Zugs wandern muss*, bevor irgendein Aufruf quersteht.
  *
  * @author andreas@siglochconsulting
  */
@@ -56,6 +56,9 @@ export const WorkOrder = z.object({
 });
 export type WorkOrder = z.infer<typeof WorkOrder>;
 
+/** Antwort von `workOrderIsSilent`: wahr, wenn der Auftrag nichts sagt (CR-GC-1226). */
+export const WorkOrderSilentSchema = z.boolean();
+
 /**
  * Sagt dieser Auftrag ueberhaupt etwas? (CR-GC-576)
  *
@@ -68,7 +71,7 @@ export type WorkOrder = z.infer<typeof WorkOrder>;
  * blinden FUNCs ist keine Stille, sondern die Fail-open-Luege, gegen die dieses Feld
  * ueberhaupt eingefuehrt wurde.
  */
-export function workOrderIsSilent(w: WorkOrder): boolean {
+export function workOrderIsSilent(w: WorkOrder): z.infer<typeof WorkOrderSilentSchema> {
   return w.moves.length === 0 && w.blind.length === 0;
 }
 

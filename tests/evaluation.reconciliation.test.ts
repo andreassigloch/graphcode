@@ -4,7 +4,7 @@
  *
  * Vorher lieferte dieselbe Frage an denselben Graphen zwei Summen: 128 aus
  * `rules_get_violations`, 137 aus `graph_readiness.violationsByRule`, Differenz
- * exakt die 9 Konformanz-Findings RC-04/RC-05, weil nur die Readiness den
+ * exakt die 9 Konformanz-Findings (RC-04 und das gestrichene Import-Pendant), weil nur die Readiness den
  * Dateisystem-Pfad lief. Ohne Zwang driftet das zurück — deshalb hält dieser
  * Test die Summen zusammen, statt die Regel als Prosa zu notieren.
  *

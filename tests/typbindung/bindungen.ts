@@ -3,7 +3,7 @@
 import { z } from 'zod/v4';
 import { InstallierteContractsAnfrageSchema as InstallierteContractsAnfrageSchema_SCHEMA_installierte_contracts_anfrage, InstallierteContractsAntwortSchema as InstallierteContractsAntwortSchema_SCHEMA_installierte_contracts_antwort, NeuesteAenderungAnfrageSchema as NeuesteAenderungAnfrageSchema_SCHEMA_neueste_aenderung_anfrage, NeuesteAenderungAntwortSchema as NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort, installierteContracts as fn_FUNC_installierte_contracts, neuesteAenderung as fn_FUNC_neueste_aenderung } from '../../src/kernel/build-stamp.js';
 import { ConfigError as fn_FUNC_config_error, ConfigErrorAnfrageSchema as ConfigErrorAnfrageSchema_SCHEMA_config_error_anfrage, ConfigErrorSchema as ConfigErrorSchema_SCHEMA_config_error, StripJsonCommentsAnfrageSchema as StripJsonCommentsAnfrageSchema_SCHEMA_strip_json_comments_anfrage, StripJsonCommentsAntwortSchema as StripJsonCommentsAntwortSchema_SCHEMA_strip_json_comments_antwort, stripJsonComments as fn_FUNC_strip_json_comments } from '../../src/kernel/config.js';
-import { toOntologyGraph as fn_FUNC_to_ontology_graph } from '../../src/kernel/conformance.js';
+import { ExtractCodeFactsAnfrageSchema as ExtractCodeFactsAnfrageSchema_SCHEMA_extract_code_facts_anfrage, LiveTestCasesAnfrageSchema as LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage, LiveTestCasesSchema as LiveTestCasesSchema_SCHEMA_live_test_cases, extractCodeFacts as fn_FUNC_extract_code_facts, liveTestCases as fn_FUNC_live_test_cases, toOntologyGraph as fn_FUNC_to_ontology_graph } from '../../src/kernel/conformance.js';
 import { EvaluateAllAnfrageSchema as EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage, EvaluationSchema as EvaluationSchema_SCHEMA_evaluation, GroupViolationsByRuleAnfrageSchema as GroupViolationsByRuleAnfrageSchema_SCHEMA_group_violations_anfrage, GroupViolationsByRuleAntwortSchema as GroupViolationsByRuleAntwortSchema_SCHEMA_group_violations_antwort, RuleCatalogsAnfrageSchema as RuleCatalogsAnfrageSchema_SCHEMA_rule_catalogs_anfrage, RuleCatalogsSchema as RuleCatalogsSchema_SCHEMA_rule_catalogs, StripViolationContextAnfrageSchema as StripViolationContextAnfrageSchema_SCHEMA_strip_violation_context_anfrage, StripViolationContextAntwortSchema as StripViolationContextAntwortSchema_SCHEMA_strip_violation_context_antwort, evaluateAll as fn_FUNC_evaluate_all, groupViolationsByRule as fn_FUNC_group_violations, readinessOf as fn_FUNC_compute_readiness, ruleCatalogs as fn_FUNC_rule_catalogs, stripViolationContext as fn_FUNC_strip_violation_context } from '../../src/kernel/evaluation.js';
 import { clearExportPending as fn_FUNC_export_marker_clear, setExportPending as fn_FUNC_export_marker } from '../../src/kernel/export-marker.js';
 import { ExportPending as ExportPending_SCHEMA_export_pending } from '../../src/kernel/export-pending-contract.js';
@@ -14,6 +14,7 @@ import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EingangsBefund as
 import { FocusViolationsAnfrageSchema as FocusViolationsAnfrageSchema_SCHEMA_focus_violations_anfrage, FocusViolationsAntwortSchema as FocusViolationsAntwortSchema_SCHEMA_focus_violations_antwort, focusViolations as fn_FUNC_fokusmenge_bilden } from '../../src/kernel/measure/focus-set.js';
 import { SteeringDelta as SteeringDelta_SCHEMA_steering_delta, SteeringSnapshotSchema as SteeringSnapshotSchema_SCHEMA_steering_snapshot, computeSteeringDelta as fn_FUNC_compute_steering_delta, takeSteeringSnapshot as fn_FUNC_take_steering_snapshot } from '../../src/kernel/measure/steering-snapshot.js';
 import { CodeLanePlanSchema as CodeLanePlanSchema_SCHEMA_code_lane_plan, TestImpactAnfrageSchema as TestImpactAnfrageSchema_SCHEMA_test_impact_anfrage, TestImpactResultSchema as TestImpactResultSchema_SCHEMA_impacted_tests, impactedTests as fn_FUNC_select_tests } from '../../src/kernel/measure/test-selection.js';
+import { WorkOrder as WorkOrder_SCHEMA_work_order, WorkOrderSilentSchema as WorkOrderSilentSchema_SCHEMA_work_order_silent, workOrderIsSilent as fn_FUNC_work_order_is_silent } from '../../src/kernel/measure/work-order.js';
 import { ArbeitsmengeAusAuditAnfrageSchema as ArbeitsmengeAusAuditAnfrageSchema_SCHEMA_arbeitsmenge_aus_audit_anfrage, ArbeitsmengeSchema as ArbeitsmengeSchema_SCHEMA_work_set, MitGetragenenReqAnfrageSchema as MitGetragenenReqAnfrageSchema_SCHEMA_mit_getragenen_req_anfrage, UmfangSchema as UmfangSchema_SCHEMA_umfang, arbeitsmengeAusAudit as fn_FUNC_arbeitsmenge_ableiten, mitGetragenenReq as fn_FUNC_arbeitsmenge_erweitern, schneide as fn_FUNC_arbeitsmenge_schneiden } from '../../src/kernel/measure/working-set.js';
 import { BerichtFehlt as BerichtFehlt_SCHEMA_bericht_fehlt, ZugAnfrage as ZugAnfrage_SCHEMA_zug_anfrage, ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
 import { MergeReportSchema as MergeReportSchema_SCHEMA_branch_merge_report, replayBranchLog as fn_FUNC_merge_nodes } from '../../src/kernel/merge.js';
@@ -34,7 +35,7 @@ import { CodeVerdictSchema as CodeVerdictSchema_SCHEMA_code_urteil, codeVerdict 
 import { SichtAblageAnfrageSchema as SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage } from '../../src/projections/sicht-ablage-contract.js';
 import { sichtAblage as fn_FUNC_sicht_ablage } from '../../src/projections/sicht-ablage.js';
 import { sichtZeichnen as fn_FUNC_sicht_zeichnen } from '../../src/projections/sicht-zeichnen.js';
-import { LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfZeileSchema as SchlupfZeileSchema_SCHEMA_schlupf_zeile, VitestLaufSchema as VitestLaufSchema_SCHEMA_vitest_lauf, laufUrteil as fn_FUNC_lauf_urteil, schlupfVon as fn_FUNC_measure_test_schlupf } from '../../src/projections/test-schlupf.js';
+import { DauerAnfrageSchema as DauerAnfrageSchema_SCHEMA_dauer_anfrage, DauerSchema as DauerSchema_SCHEMA_dauer, LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfZeileSchema as SchlupfZeileSchema_SCHEMA_schlupf_zeile, VitestLaufSchema as VitestLaufSchema_SCHEMA_vitest_lauf, dauerVon as fn_FUNC_dauer_von, laufUrteil as fn_FUNC_lauf_urteil, schlupfVon as fn_FUNC_measure_test_schlupf } from '../../src/projections/test-schlupf.js';
 import { planCodeLane as fn_FUNC_plan_code_lane } from '../../src/projections/test-selection-audit.js';
 import { materializeTrajectory as fn_FUNC_emit_trajectory } from '../../src/projections/trajectory.js';
 import { TypbindungEingabeSchema as TypbindungEingabeSchema_SCHEMA_typbindung_eingabe, TypbindungErgebnisSchema as TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis, typbindungen as fn_FUNC_erzeuge_typbindung } from '../../src/projections/typbindung.js';
@@ -64,7 +65,7 @@ import { RenderSysmlOptionenSchema as RenderSysmlOptionenSchema_SCHEMA_render_sy
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationSchema as RuleViolationSchema_SCHEMA_rule_violation } from '@sigloch/contracts/harness';
-import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, FunctionCriticality as FunctionCriticality_SCHEMA_function_criticality, ModuleMetrics as ModuleMetrics_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
+import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, CodeFactsSchema as CodeFactsSchema_SCHEMA_code_facts, FunctionCriticality as FunctionCriticality_SCHEMA_function_criticality, ModuleMetrics as ModuleMetrics_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
 import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, FormatEInputSchema as FormatEInputSchema_SCHEMA_format_e, GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
 import { ReadinessMarkSchema as ReadinessMarkSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
 
@@ -113,6 +114,8 @@ export const _FUNC_config_nachziehen: (p1: z.infer<typeof PolicyNachziehenAnfrag
 // FUNC-cr-groups — src/loop/se-plan.ts#crGroups
 export const _FUNC_cr_groups: (p1: z.infer<typeof CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage>) => (z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>) | Promise<z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>> = fn_FUNC_cr_groups;
 // FUNC-create-harness: nicht prüfbar — Richtung offen: FLOW-harness-handle, FLOW-harness-request-own-kuzu
+// FUNC-dauer-von — src/projections/test-schlupf.ts#dauerVon
+export const _FUNC_dauer_von: (p1: z.infer<typeof DauerAnfrageSchema_SCHEMA_dauer_anfrage>) => (z.infer<typeof DauerSchema_SCHEMA_dauer>) | Promise<z.infer<typeof DauerSchema_SCHEMA_dauer>> = fn_FUNC_dauer_von;
 // FUNC-decode — src/kernel/format-e-commands.ts#formatEToCommands
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_decode: (p1: z.infer<typeof FormatEInputSchema_SCHEMA_format_e>) => (z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>) | Promise<z.infer<typeof MutateCommandSchema_SCHEMA_mutate_command>> = fn_FUNC_decode;
@@ -144,6 +147,9 @@ export const _FUNC_export_marker: (p1: z.infer<typeof ExportPending_SCHEMA_expor
 // FUNC-export-marker-clear — src/kernel/export-marker.ts#clearExportPending
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_export_marker_clear: (p1: z.infer<typeof ExportPending_SCHEMA_export_pending>) => (void) | Promise<void> = fn_FUNC_export_marker_clear;
+// FUNC-extract-code-facts — src/kernel/conformance.ts#extractCodeFacts
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
+export const _FUNC_extract_code_facts: (p1: z.infer<typeof ExtractCodeFactsAnfrageSchema_SCHEMA_extract_code_facts_anfrage>) => (z.infer<typeof CodeFactsSchema_SCHEMA_code_facts>) | Promise<z.infer<typeof CodeFactsSchema_SCHEMA_code_facts>> = fn_FUNC_extract_code_facts;
 // FUNC-extract-mode-machines — src/kernel/mode-machines.ts#extractModeMachines
 export const _FUNC_extract_mode_machines: (p1: z.infer<typeof ExtractModeMachinesAnfrageSchema_SCHEMA_extract_mode_machines_anfrage>) => (z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>) | Promise<z.infer<typeof ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction>> = fn_FUNC_extract_mode_machines;
 // FUNC-fokusmenge-bilden — src/kernel/measure/focus-set.ts#focusViolations
@@ -204,6 +210,9 @@ export const _FUNC_lauf_urteil: (p1: z.infer<typeof VitestLaufSchema_SCHEMA_vite
 // FUNC-lese-vitest-bericht — src/projections/verification-report.ts#leseVitestBericht
 export const _FUNC_lese_vitest_bericht: (p1: z.infer<typeof VitestBerichtTextSchema_SCHEMA_vitest_bericht_text>) => (z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>) | Promise<z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>> = fn_FUNC_lese_vitest_bericht;
 // FUNC-list-elements: nicht prüfbar — Richtung offen: FLOW-store-query
+// FUNC-live-test-cases — src/kernel/conformance.ts#liveTestCases
+// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
+export const _FUNC_live_test_cases: (p1: z.infer<typeof LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage>) => (z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>) | Promise<z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>> = fn_FUNC_live_test_cases;
 // FUNC-load-config: nicht prüfbar — mehrere Operationen: SCHEMA-metric-policy, SCHEMA-repo-pfad
 // FUNC-measure-test-schlupf — src/projections/test-schlupf.ts#schlupfVon
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -304,6 +313,8 @@ export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_c
 export const _FUNC_vorschlag: () => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_vorschlag;
 // FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor
 export const _FUNC_vorschlag_als_batch: (p1: z.infer<typeof BatchForAnfrageSchema_SCHEMA_batch_for_anfrage>) => (z.infer<typeof BatchForAntwortSchema_SCHEMA_batch_for_antwort>) | Promise<z.infer<typeof BatchForAntwortSchema_SCHEMA_batch_for_antwort>> = fn_FUNC_vorschlag_als_batch;
+// FUNC-work-order-is-silent — src/kernel/measure/work-order.ts#workOrderIsSilent
+export const _FUNC_work_order_is_silent: (p1: z.infer<typeof WorkOrder_SCHEMA_work_order>) => (z.infer<typeof WorkOrderSilentSchema_SCHEMA_work_order_silent>) | Promise<z.infer<typeof WorkOrderSilentSchema_SCHEMA_work_order_silent>> = fn_FUNC_work_order_is_silent;
 // FUNC-write-snapshot-stamp — src/kernel/snapshot-stamp.ts#writeSnapshotStamp
 export const _FUNC_write_snapshot_stamp: (p1: z.infer<typeof WriteSnapshotStampAnfrageSchema_SCHEMA_write_snapshot_stamp_anfrage>) => (void) | Promise<void> = fn_FUNC_write_snapshot_stamp;
 // FUNC-zug-bericht — src/kernel/measure/zug-bericht.ts#zugBericht
