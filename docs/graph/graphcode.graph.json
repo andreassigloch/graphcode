@@ -1954,6 +1954,12 @@
       "description": "docs/cr/open/CR-GC-1247-claude-md-verweist-auf-gelo-schte-global.md"
     },
     {
+      "id": "CR-GC-1248",
+      "type": "CR",
+      "name": "Private Konzepte und Arbeitsstände aus dem öffentlichen Repo nach graphanalyze; Push-Prüfung sperrt die Pfade",
+      "description": "docs/cr/open/CR-GC-1248-private-konzepte-und-arbeitssta-nde-aus-.md"
+    },
+    {
       "id": "CR-GC-125",
       "type": "CR",
       "name": "Readiness-Modell definieren & realisieren (Phase/Impl/INCOSE)",
@@ -65594,5 +65600,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2524
+  "graphVersion": 2525
 }
