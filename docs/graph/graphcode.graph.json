@@ -1728,6 +1728,18 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1218",
+      "type": "CR",
+      "name": "Spike Blackboxx S4 – Hat Code ohne Modellknoten (Typen, Konstanten, Hilfsfunktionen) einen Platz in einer bestehenden Box oder einem bestehenden Vertrag, oder fehlt ein Element?",
+      "description": "docs/cr/open/CR-GC-1218-spike-blackboxx-s4-hat-code-ohne-modellk.md"
+    },
+    {
+      "id": "CR-GC-1219",
+      "type": "CR",
+      "name": "se-bau auf die Rollenteilung Blackboxx umstellen – der Architekt modelliert, der Coding Agent schreibt nur Code und stellt Änderungswünsche an Verträge",
+      "description": "docs/cr/open/CR-GC-1219-se-bau-auf-die-rollenteilung-blackboxx-u.md"
+    },
+    {
       "id": "CR-GC-122",
       "type": "CR",
       "name": "New-Member Bootstrap durchs Gate (Format-E Cold-Start)",
@@ -1737,11 +1749,23 @@
       "commitRef": "7876666"
     },
     {
+      "id": "CR-GC-1220",
+      "type": "CR",
+      "name": "\"Spike graphcode-Nutzen: Findet der Agent mit graphcode-Kontext die zu ändernden Stellen besser als mit Stichwortsuche (grep)?\"",
+      "description": "docs/cr/open/CR-GC-1220-spike-graphcode-nutzen-findet-der-agent-.md"
+    },
+    {
       "id": "CR-GC-1221",
       "type": "CR",
       "name": "Altbestand richten – alles, was einen Funktionsblock oder ein Modul verlässt, steht mit Vertrag im Modell; ähnliche Funktionen werden zusammengelegt",
-      "description": "docs/cr/done/CR-GC-1221-altbestand-richten-alles-was-einen-funkt.md",
+      "description": "docs/cr/open/CR-GC-1221-altbestand-richten-alles-was-einen-funkt.md",
       "status": "done"
+    },
+    {
+      "id": "CR-GC-1222",
+      "type": "CR",
+      "name": "19 ungenutzte Symbole und tote Importe in src entfernen",
+      "description": "docs/cr/open/CR-GC-1222-19-ungenutzte-symbole-und-tote-importe-i.md"
     },
     {
       "id": "CR-GC-1223",
@@ -1751,10 +1775,22 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1224",
+      "type": "CR",
+      "name": "Modellieren im Concept Talk – Use Cases und Struktur eines neuen Projekts direkt im Gespräch (auch am Handy) über das graphcode-Gate ins Modell schreiben, statt Prosa zu schreiben und am Mac nachzumodellieren",
+      "description": "docs/cr/open/CR-GC-1224-modellieren-im-concept-talk-use-cases-un.md"
+    },
+    {
+      "id": "CR-GC-1225",
+      "type": "CR",
+      "name": "Der Steuerer startet Aufträge, ohne zu prüfen, ob sie noch zum heutigen Stand passen – die Pflicht steht in se-bau, aber den meisten CRs fehlt die Angabe, gegen die er prüfen könnte",
+      "description": "docs/cr/open/CR-GC-1225-der-steuerer-startet-auftra-ge-ohne-zu-p.md"
+    },
+    {
       "id": "CR-GC-1226",
       "type": "CR",
       "name": "Regeln, Skills und FAQ geben die Grenzregel nicht vollständig her – Funktionsblock, geteilter Code und geteilter Zustand nachziehen, danach erst die Leitlinie",
-      "description": "docs/cr/done/CR-GC-1226-regeln-skills-und-faq-geben-die-grenzreg.md",
+      "description": "docs/cr/open/CR-GC-1226-regeln-skills-und-faq-geben-die-grenzreg.md",
       "status": "done"
     },
     {
@@ -1902,6 +1938,13 @@
       "type": "CR",
       "name": "Typbindung: Zugang zur Harness als Vertrag, Altlast-Liste abschaffen",
       "description": "docs/cr/open/CR-GC-1245-typbindung-zugang-zur-harness-als-vertra.md"
+    },
+    {
+      "id": "CR-GC-1246",
+      "type": "CR",
+      "name": "Entscheidung: Architektur der Sichten (Adaptive Views, Stufe 1)",
+      "description": "docs/cr/done/CR-GC-1246-entscheidung-architektur-der-sichten-ada.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-125",
@@ -34219,6 +34262,31 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1246",
+      "target": "FUNC-sicht-ablage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1246",
+      "target": "FUNC-sicht-ausschnitt",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1246",
+      "target": "FUNC-sicht-unterschied",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1246",
+      "target": "FUNC-sicht-werkzeug",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1246",
+      "target": "FUNC-sicht-zeichnen",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-125",
       "target": "MOD-surface",
       "type": "relation"
@@ -65569,5 +65637,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2507
+  "graphVersion": 2518
 }
