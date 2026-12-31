@@ -1874,6 +1874,36 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1241",
+      "type": "CR",
+      "name": "Typbindung: Verträge nennen den richtigen Gegenstand",
+      "description": "docs/cr/open/CR-GC-1241-typbindung-vertra-ge-nennen-den-richtige.md"
+    },
+    {
+      "id": "CR-GC-1242",
+      "type": "CR",
+      "name": "Typbindung: Kernel-Funktionen nehmen ihre Anfrage als ein Objekt",
+      "description": "docs/cr/open/CR-GC-1242-typbindung-kernel-funktionen-nehmen-ihre.md"
+    },
+    {
+      "id": "CR-GC-1243",
+      "type": "CR",
+      "name": "Typbindung: Berichte und Sichten nehmen ihre Anfrage als ein Objekt",
+      "description": "docs/cr/open/CR-GC-1243-typbindung-berichte-und-sichten-nehmen-i.md"
+    },
+    {
+      "id": "CR-GC-1244",
+      "type": "CR",
+      "name": "Typbindung: Jedes Verb der Kommandozeile hat eine eigene Anfrage",
+      "description": "docs/cr/open/CR-GC-1244-typbindung-jedes-verb-der-kommandozeile-.md"
+    },
+    {
+      "id": "CR-GC-1245",
+      "type": "CR",
+      "name": "Typbindung: Zugang zur Harness als Vertrag, Altlast-Liste abschaffen",
+      "description": "docs/cr/open/CR-GC-1245-typbindung-zugang-zur-harness-als-vertra.md"
+    },
+    {
       "id": "CR-GC-125",
       "type": "CR",
       "name": "Readiness-Modell definieren & realisieren (Phase/Impl/INCOSE)",
@@ -33914,6 +33944,216 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1241",
+      "target": "FUNC-compute-readiness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-export-marker",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-export-marker-clear",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-function-criticality",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-gve-sessions",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-load-config",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-module-metrics",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-schema-guard",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-score-completeness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1241",
+      "target": "FUNC-target-profile-load",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-apply-reseed",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-arbeitsmenge-schneiden",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-compute-steering-delta",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-decode",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-ein-adapter-je-akteur",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-eingaenge-nur-aus",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-grenze-nur-mit-schema",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-held-back-traces",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-seed-from-json",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1242",
+      "target": "FUNC-take-steering-snapshot",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-audit-trail",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-code-urteil",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-emit-trajectory",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-erzeuge-vertragstests",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-export-markdown",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-lauf-urteil",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-measure-test-schlupf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1243",
+      "target": "FUNC-plan-code-lane",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-harness-cli",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-import-code-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-init-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-render-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-rewind",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-serve-sse",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-serve-stdio",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1244",
+      "target": "FUNC-vertragstest-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-bind-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-eingebetteter-server",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-harness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-hook-system",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-messaufbau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1245",
+      "target": "FUNC-session-shutdown",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-125",
       "target": "MOD-surface",
       "type": "relation"
@@ -65174,5 +65414,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2496
+  "graphVersion": 2502
 }
