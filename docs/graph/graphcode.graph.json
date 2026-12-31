@@ -1634,19 +1634,22 @@
       "id": "CR-GC-1205",
       "type": "CR",
       "name": "\"Spike Blackboxx S2: Welche Abweichungen zwischen Modell und Code sind nach Typbindung und RC-Regeln heute noch möglich, und welche davon verhindert eine Importsperre?\"",
-      "description": "docs/cr/open/CR-GC-1205-spike-blackboxx-s2-welche-abweichungen-z.md"
+      "description": "docs/cr/done/CR-GC-1205-spike-blackboxx-s2-welche-abweichungen-z.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1206",
       "type": "CR",
       "name": "\"Spike Blackboxx S1: Kann die heutige Grammatik die zugeteilten Effekte einer Box ausdrücken (Datei, Prozess, Netz, Uhr, Umgebung, Bus), ohne neues Element und ohne Annahmen, die nur für Code gelten?\"",
-      "description": "docs/cr/open/CR-GC-1206-spike-blackboxx-s1-kann-die-heutige-gram.md"
+      "description": "docs/cr/done/CR-GC-1206-spike-blackboxx-s1-kann-die-heutige-gram.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1207",
       "type": "CR",
       "name": "\"Leitlinie §2 Geltungsbereich ergänzen: Implementiert wird heute nur Code, weitere Domain Renderer müssen integrierbar sein\"",
-      "description": "docs/cr/open/CR-GC-1207-leitlinie-2-geltungsbereich-erga-nzen-im.md"
+      "description": "docs/cr/done/CR-GC-1207-leitlinie-2-geltungsbereich-erga-nzen-im.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1208",
@@ -1731,7 +1734,8 @@
       "id": "CR-GC-1218",
       "type": "CR",
       "name": "Spike Blackboxx S4 – Hat Code ohne Modellknoten (Typen, Konstanten, Hilfsfunktionen) einen Platz in einer bestehenden Box oder einem bestehenden Vertrag, oder fehlt ein Element?",
-      "description": "docs/cr/open/CR-GC-1218-spike-blackboxx-s4-hat-code-ohne-modellk.md"
+      "description": "docs/cr/done/CR-GC-1218-spike-blackboxx-s4-hat-code-ohne-modellk.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1219",
@@ -1778,7 +1782,8 @@
       "id": "CR-GC-1224",
       "type": "CR",
       "name": "Modellieren im Concept Talk – Use Cases und Struktur eines neuen Projekts direkt im Gespräch (auch am Handy) über das graphcode-Gate ins Modell schreiben, statt Prosa zu schreiben und am Mac nachzumodellieren",
-      "description": "docs/cr/open/CR-GC-1224-modellieren-im-concept-talk-use-cases-un.md"
+      "description": "docs/cr/done/CR-GC-1224-modellieren-im-concept-talk-use-cases-un.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1225",
@@ -67109,5 +67114,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2548
+  "graphVersion": 2553
 }
