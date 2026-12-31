@@ -19,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHarness, type GraphCodeHarness } from '../src/index.js';
 import { bindToolsToHarness } from '../src/index.js';
-import { steerAdvisoryIsSilent } from '../src/kernel/measure/fit-advisory.js';
+import { dropSilentAdvisories } from '../src/surface/write.js';
 import { workOrderIsSilent } from '../src/kernel/measure/work-order.js';
 import { alsFormatE } from './helpers/format-e.js';
 
@@ -110,7 +110,7 @@ describe('TEST-silent-advisories: was nichts sagt, steht nicht da (CR-GC-576)', 
     expect(antwort.success).toBe(true);
     expect(antwort).not.toHaveProperty('fitAdvisory');
     expect(antwort).toHaveProperty('metricsAfter'); // die Probe traegt ihren Bericht weiter
-    // Beim echten Schreiben rechnet mitBericht den ℝ⁶ gar nicht (CR-GC-778).
+    // Beim echten Schreiben rechnet der Zug-Bericht den ℝ⁶ gar nicht (CR-GC-778).
   });
 
   it('confidence ist auf keiner Antwort — eine Konstante ohne Leser (CR-GC-590)', async () => {
@@ -126,11 +126,12 @@ describe('TEST-silent-advisories: was nichts sagt, steht nicht da (CR-GC-576)', 
 describe('TEST-silent-advisories: die Definition von "ohne Aussage" (CR-GC-576)', () => {
   it('steerAdvisory schweigt nur bei durchgehend null — ein Pegel ist eine Aussage', () => {
     const basis = { rules: ['R-04'], worstAt: null, removesElements: false };
-    expect(steerAdvisoryIsSilent({ ...basis, before: 0, after: 0, improvement: 0 })).toBe(true);
+    const schweigt = (steerAdvisory: object) => !('steerAdvisory' in dropSilentAdvisories({ steerAdvisory }));
+    expect(schweigt({ ...basis, before: 0, after: 0, improvement: 0 })).toBe(true);
     // Die verworfene weitere Fassung: improvement 0 bei stehendem Ueberschuss. Der Block
     // traegt dann den Pegel UND worstAt — das ist etwas, auch wenn der Zug es nicht bewegt hat.
-    expect(steerAdvisoryIsSilent({ ...basis, before: 3.75, after: 3.75, improvement: 0 })).toBe(false);
-    expect(steerAdvisoryIsSilent({ ...basis, before: 0, after: 0, improvement: 0, removesElements: true })).toBe(false);
+    expect(schweigt({ ...basis, before: 3.75, after: 3.75, improvement: 0 })).toBe(false);
+    expect(schweigt({ ...basis, before: 0, after: 0, improvement: 0, removesElements: true })).toBe(false);
   });
 
   it('workOrder schweigt nur ohne moves UND ohne blind — eine blinde FUNC ist keine Stille', () => {

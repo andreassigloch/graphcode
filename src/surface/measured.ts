@@ -30,30 +30,42 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { META_MODEL_VERSION, ONTOLOGY_VERSION, RULES_VERSION, type MetricPolicy } from '@sigloch/contracts/se';
+import { z } from 'zod';
+import { META_MODEL_VERSION, MetricPolicySchema, ONTOLOGY_VERSION, RULES_VERSION, type MetricPolicy } from '@sigloch/contracts/se';
 import { CONFIG_FILENAME, DEFAULT_CONFIG } from '../kernel/config.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { createHarness } from './create-harness.js';
 import type { MCPToolRegistry } from '../kernel/tool-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 
-/** Woher die Urteilsschwellen dieses Laufs kommen — nie zu erraten, immer im Ergebnis. */
-export interface PolicyProvenance {
-  /** `file` = beim Graphen lag eine Config · `inline` = der Aufrufer hat sie gesetzt · `default` = keine da. */
-  readonly source: 'file' | 'inline' | 'default';
-  /** Der QUELL-Pfad der Config, nicht die Kopie im Wegwerf-Repo. `null` bei `default`/`inline`. */
-  readonly from: string | null;
-}
+/**
+ * Woher die Urteilsschwellen dieses Laufs kommen — nie zu erraten, immer im Ergebnis.
+ *
+ * `source`: `file` = beim Graphen lag eine Config · `inline` = der Aufrufer hat sie gesetzt ·
+ * `default` = keine da. `from`: der QUELL-Pfad der Config, nicht die Kopie im Wegwerf-Repo;
+ * `null` bei `default`/`inline`.
+ */
+export const PolicyProvenanceSchema = z.object({
+  source: z.enum(['file', 'inline', 'default']),
+  from: z.string().nullable(),
+});
+export type PolicyProvenance = Readonly<z.infer<typeof PolicyProvenanceSchema>>;
 
-export interface Provenance {
-  /** `null` beim Greenfield-Start (CR-GC-493) — die Abwesenheit wird gesagt, nicht erfunden. */
-  readonly graph: { readonly path: string; readonly sha256: string; readonly elements: number; readonly traces: number } | null;
-  readonly policy: PolicyProvenance & { readonly value: MetricPolicy };
-  readonly versions: { readonly rules: string; readonly ontology: string; readonly metaModel: string };
-  readonly code: { readonly sha: string; readonly dirty: boolean };
-  readonly repoRoot: string;
-  readonly at: string;
-}
+/** Der Stempel einer Messung. `graph: null` beim Greenfield-Start (CR-GC-493) — die Abwesenheit wird gesagt, nicht erfunden. */
+export const ProvenanceSchema = z.object({
+  graph: z.object({
+    path: z.string(),
+    sha256: z.string(),
+    elements: z.number().int().nonnegative(),
+    traces: z.number().int().nonnegative(),
+  }).nullable(),
+  policy: PolicyProvenanceSchema.extend({ value: MetricPolicySchema }),
+  versions: z.object({ rules: z.string(), ontology: z.string(), metaModel: z.string() }),
+  code: z.object({ sha: z.string(), dirty: z.boolean() }),
+  repoRoot: z.string(),
+  at: z.string(),
+});
+export type Provenance = Readonly<z.infer<typeof ProvenanceSchema>>;
 
 export interface Measured {
   readonly harness: GraphCodeHarness;
@@ -68,22 +80,23 @@ export interface Measured {
   readonly close: () => Promise<void>;
 }
 
-export interface OpenMeasuredOptions {
+/** Was ein Aufrufer an `openMeasured` gibt. Ein unbekanntes Feld ist ein Fehler, kein stiller Default. */
+export const OpenMeasuredOptionsSchema = z.strictObject({
   /**
    * Absoluter Pfad auf den `*.graph.json`, der gemessen werden soll. Wird KOPIERT, nie geöffnet.
    *
    * CR-GC-493: **optional**. Ohne ihn startet ein leeres Wegwerf-Repo — der Greenfield-Fall der
    * Autorier-Rigs, die bis dahin von Hand bauten, weil dieser Parameter Pflicht war.
    */
-  readonly graph?: string;
-  readonly systemId: string;
-  readonly workspaceId?: string;
+  graph: z.string().optional(),
+  systemId: z.string(),
+  workspaceId: z.string().optional(),
   /**
    * Repo-Wurzel, deren `graphcode.config.jsonc` mitreisen soll. Ohne Angabe abgeleitet aus der
    * Konvention `<repo>/docs/graph/<name>.graph.json` — und das Ergebnis steht im Stempel, damit
    * die Ableitung sichtbar ist statt magisch.
    */
-  readonly configFrom?: string;
+  configFrom: z.string().optional(),
   /**
    * Die ECHTE Repo-Wurzel, gegen die geurteilt und aufgelöst wird (CR-GC-496). Ohne sie ist die
    * Wurzel das Wegwerf-Verzeichnis selbst — der Vorgabefall für einen fremden Graphen.
@@ -92,15 +105,19 @@ export interface OpenMeasuredOptions {
    * der Store im Temp liegt. Das Repo wird dabei **nur gelesen**: nichts wird hineingeschrieben,
    * und `close()` löscht ausschliesslich das Wegwerf-Verzeichnis.
    */
-  readonly repoRoot?: string;
+  repoRoot: z.string().optional(),
   /**
    * Policy direkt setzen (Alternativenvergleich, Test) — schlägt `configFrom`. Der Teil-Wert
    * wird auf `DEFAULT_CONFIG` GEMISCHT: die Schema-Prüfung verlangt eine vollständige Policy
    * (CR-GC-329, kein stiller Default), aber wer EINE Schwelle variiert, soll nicht acht
    * abschreiben müssen — genau das ist der Alternativenvergleich.
    */
-  readonly config?: { metricPolicy?: Partial<MetricPolicy>; focusThreshold?: number };
-}
+  config: z.object({
+    metricPolicy: MetricPolicySchema.partial().optional(),
+    focusThreshold: z.number().optional(),
+  }).optional(),
+});
+export type OpenMeasuredOptions = Readonly<z.infer<typeof OpenMeasuredOptionsSchema>>;
 
 const sha256 = (buf: Buffer): string => createHash('sha256').update(buf).digest('hex');
 
@@ -130,6 +147,7 @@ function repoOfGraph(graphPath: string): string {
  * Herkunftsstempel. Der Aufrufer schließt mit `close()`; das Wegwerf-Repo wird dabei gelöscht.
  */
 export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured> {
+  OpenMeasuredOptionsSchema.parse(opts);
   const storeRoot = mkdtempSync(join(tmpdir(), 'measured-'));
   // CR-GC-496: die Wurzel ist das echte Repo, wenn eins genannt ist — sonst das Wegwerf-Verzeichnis.
   const repoRoot = opts.repoRoot ?? storeRoot;
@@ -186,7 +204,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
   // `importGraph` statt `seedFromJson`: der Graph wird GELESEN, nie in ein fremdes Repo kopiert.
   if (ontology !== null) await harness.importGraph(ontology as Parameters<typeof harness.importGraph>[0]);
 
-  const provenance: Provenance = {
+  const provenance: Provenance = ProvenanceSchema.parse({
     graph: graphStamp,
     // CR-GC-937: eine Datei ohne `metricPolicy` liefert den Startwert, und das steht hier so.
     policy: {
@@ -199,7 +217,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
     code: codeStamp(),
     repoRoot,
     at: new Date().toISOString(),
-  };
+  } satisfies Provenance);
 
   return {
     harness,

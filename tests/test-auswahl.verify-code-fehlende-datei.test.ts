@@ -14,9 +14,9 @@ import {
   selectForChange,
   fileToNodes,
   modPaths,
-  snapshotToGraph,
   type AuditContext,
 } from '../src/projections/test-selection-audit.js';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const FEHLT = 'tests/nie-geschrieben.test.ts';
 const DA = 'tests/vorhanden.test.ts';
@@ -44,9 +44,9 @@ describe('TEST-verify-code-fehlende-datei: verify:code', () => {
   const vorhanden = new Set([DA]);
   const ctx = (): AuditContext =>
     ({
-      graph: snapshotToGraph(fixture),
-      byFile: fileToNodes(snapshotToGraph(fixture)),
-      mods: modPaths(snapshotToGraph(fixture)),
+      graph: leseSnapshot(fixture).graph,
+      byFile: fileToNodes(leseSnapshot(fixture).graph),
+      mods: modPaths(leseSnapshot(fixture).graph),
       importsByTest: new Map(),
       loadedByTest: new Map([[DA, new Set<string>()]]),
       listingChange: () => false,
@@ -67,10 +67,10 @@ describe('TEST-verify-code-fehlende-datei: verify:code', () => {
   });
 
   it('Gegenfall: ohne fehlende Bindung bleibt unresolvedTests leer', () => {
-    const ohne = snapshotToGraph({
+    const ohne = leseSnapshot({
       elements: fixture.elements.filter((e) => e.id !== 'TEST-fehlt'),
       traces: fixture.traces.filter((t) => t.source !== 'TEST-fehlt'),
-    });
+    }).graph;
     const c = { ...ctx(), graph: ohne, byFile: fileToNodes(ohne), mods: modPaths(ohne) };
     const sel = selectForChange(['src/x/thing.ts'], c);
 

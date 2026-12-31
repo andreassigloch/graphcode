@@ -6,8 +6,8 @@
  * Die Werte kommen aus Datei und Code, nicht aus einer Liste im Test:
  * - das Verb steht im Aufruf `npx @sigloch/graphcode <verb>` der Command-Datei;
  * - die Registrierung ist ein `case '<verb>':` in `main` (src/cli.ts);
- * - das Werkzeug ist `graph_export`, wie `executeImportCode` es an der Registry aufruft
- *   (src/surface/import-code-verb.ts).
+ * - das Werkzeug ist `graph_export`: `executeImportCode` ruft es über seine Anbindung `bindGraphExport`
+ *   (src/surface/import-code-verb.ts), den Namen trägt die Anbindung selbst (src/projections/export.ts).
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ import { join } from 'node:path';
 
 const REPO = join(__dirname, '..');
 const read = (rel: string): string => readFileSync(join(REPO, rel), 'utf8');
+const EXPORT = read('src/projections/export.ts');
 
 export interface Befund {
   verb: string | null;
@@ -27,7 +28,9 @@ export interface Befund {
 export function pruefeSkill(skillText: string, cliQuelle: string, verbQuelle: string): Befund {
   const verb = /npx @sigloch\/graphcode ([a-z][a-z-]*)/.exec(skillText)?.[1] ?? null;
   const verbImCli = verb !== null && new RegExp(`case '${verb}':`).test(cliQuelle);
-  const werkzeug = /registry\['(graph_export)'\]/.exec(verbQuelle)?.[1] ?? null;
+  const griff = /const (\w+) = bindGraphExport\(/.exec(verbQuelle)?.[1];
+  const gerufen = griff !== undefined && verbQuelle.includes(`${griff}.handler(`);
+  const werkzeug = gerufen ? (/function bindGraphExport[\s\S]*?name: '(\w+)'/.exec(EXPORT)?.[1] ?? null) : null;
   const werkzeugInDatei = werkzeug !== null && skillText.includes(werkzeug);
   return { verb, verbImCli, werkzeug, werkzeugInDatei };
 }
@@ -60,5 +63,10 @@ describe('TEST-skill-import-code-nennt-verb: se:import-code nennt das registrier
     const b = pruefeSkill(read(SKILL_PFAD).replace('graphcode import-code', 'graphcode import-nichts'), CLI, VERB);
     expect(b.verb).toBe('import-nichts');
     expect(b.verbImCli).toBe(false);
+  });
+
+  it('Gegenprobe: ein Import, der die Anbindung nicht mehr ruft, faellt durch', () => {
+    const b = pruefeSkill(read(SKILL_PFAD), CLI, VERB.split('.handler(').join('.nichts('));
+    expect(b.werkzeug).toBeNull();
   });
 });

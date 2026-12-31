@@ -30,8 +30,8 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHarness } from './create-harness.js';
 import { deriveMemberName } from './mcp-server.js';
-import { graphSnapshotRel } from '../kernel/harness-import.js';
-import { isExportPending, EXPORT_PENDING_REL } from '../kernel/export-marker.js';
+import { snapshotPfad } from '../kernel/harness-import.js';
+import { exportMarke, EXPORT_PENDING_REL } from '../kernel/export-marker.js';
 
 export const RewindSummarySchema = z.object({
   /** The git ref that was recalled, verbatim as given. */
@@ -116,11 +116,11 @@ export async function executeRewind(opts: {
 }): Promise<RewindSummary> {
   const trace = opts.trace ?? (() => {});
   const member = deriveMemberName(opts.repoRoot);
-  const snapshot = opts.snapshot ?? graphSnapshotRel(member);
+  const snapshot = opts.snapshot ?? snapshotPfad({ repoRoot: opts.repoRoot, systemId: member });
   const force = opts.force ?? false;
 
   // Everything that can fail without side effects runs first, in cost order.
-  const pending = isExportPending(opts.repoRoot);
+  const pending = exportMarke({ repoRoot: opts.repoRoot }).liegt;
   if (pending && !force) {
     throw new RewindError(
       `un-exported model changes pending (${EXPORT_PENDING_REL}) — a rewind replaces the ` +

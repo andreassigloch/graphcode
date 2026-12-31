@@ -13,6 +13,7 @@
  */
 import { z } from 'zod/v4';
 import { STEER_OPERATORS } from '@sigloch/se-engine';
+import { SitzungsgedaechtnisSchema } from './sitzungsgedaechtnis.js';
 
 /**
  * Die Regeln, deren offener Befund `graph_suggest` auslöst: genau die, für die se-engine einen Zug
@@ -52,35 +53,30 @@ export const alsBefund = (v: { rule_id: string; element_id: string }): Ausloeser
   elementId: v.element_id,
 });
 
-/** Anfrage von `hinweisAus`: die Befunde des Gates oder des Regellaufs; ohne Element gibt es keinen Zug. */
-export const HinweisAusAnfrageSchema = z.array(z.object({ ruleId: z.string(), elementId: z.string().optional() }));
+/**
+ * Anfrage von `hinweisAus`: die Befunde des Gates oder des Regellaufs (ohne Element gibt es keinen Zug), der
+ * Modellstand und der letzte Aufruf von `graph_suggest` aus dem Sitzungsgedaechtnis (null = keiner bekannt).
+ */
+export const HinweisAusAnfrageSchema = z.strictObject({
+  befunde: z.array(z.object({ ruleId: z.string(), elementId: z.string().optional() })),
+  graphVersion: z.number(),
+  letzterAufruf: SitzungsgedaechtnisSchema.shape.suggestAufruf,
+});
 
-/** Antwort von `hinweisAus`: der Hinweis, oder null, wenn kein Befund einer auslösenden Regel offen ist. */
+/** Antwort von `hinweisAus`: der Hinweis, oder null, wenn er schweigt. */
 export const HinweisAusAntwortSchema = z.nullable(UmbauHinweis);
 
-/** Der Hinweis ohne Gedächtnis: gesetzt, sobald ein Befund einer auslösenden Regel offen ist. */
-export function hinweisAus(befunde: z.infer<typeof HinweisAusAnfrageSchema>): z.infer<typeof HinweisAusAntwortSchema> {
-  const offen = offeneAusloeser(befunde);
-  return offen.length === 0 ? null : UmbauHinweis.parse({ werkzeug: 'graph_suggest', befunde: offen });
-}
-
-/** Der letzte Aufruf von `graph_suggest` je Harness: Modellstand und Befundmenge. */
-const letzterAufruf = new WeakMap<object, { graphVersion: number; schluessel: string }>();
 const schluesselVon = (befunde: readonly AusloeserBefund[]) => befunde.map((b) => `${b.ruleId}|${b.elementId}`).join(',');
 
-/** Merkt den Aufruf von `graph_suggest`: ab jetzt schweigt der Hinweis bis zur nächsten Modelländerung. */
-export function merkeSuggestAufruf(owner: object, graphVersion: number, befunde: readonly Befund[]): void {
-  letzterAufruf.set(owner, { graphVersion, schluessel: schluesselVon(offeneAusloeser(befunde)) });
-}
-
 /**
- * Der Hinweis nach dem Gedächtnis: `null`, wenn seit dem letzten Aufruf von `graph_suggest` der
- * Modellstand oder die Befundmenge gleich geblieben ist. Neu gerufen wird erst, wenn sich beides
- * geändert hat; ein Aufruf blockiert den Host 4,3 bis 4,6 s (CR-GVE-401).
+ * Der Hinweis: gesetzt, sobald ein Befund einer auslösenden Regel offen ist. Er schweigt, wenn seit dem letzten
+ * Aufruf von `graph_suggest` der Modellstand oder die Befundmenge gleich geblieben ist. Neu gerufen wird erst,
+ * wenn sich beides geändert hat; ein Aufruf blockiert den Host 4,3 bis 4,6 s (CR-GVE-401).
  */
-export function gedaempft(owner: object, graphVersion: number, hinweis: UmbauHinweis | null): UmbauHinweis | null {
-  if (!hinweis) return null;
-  const letzter = letzterAufruf.get(owner);
-  if (letzter && (letzter.graphVersion === graphVersion || letzter.schluessel === schluesselVon(hinweis.befunde))) return null;
-  return hinweis;
+export function hinweisAus(anfrage: z.infer<typeof HinweisAusAnfrageSchema>): z.infer<typeof HinweisAusAntwortSchema> {
+  const { befunde, graphVersion, letzterAufruf } = anfrage;
+  const offen = offeneAusloeser(befunde);
+  if (offen.length === 0) return null;
+  if (letzterAufruf && (letzterAufruf.graphVersion === graphVersion || schluesselVon(letzterAufruf.befunde) === schluesselVon(offen))) return null;
+  return UmbauHinweis.parse({ werkzeug: 'graph_suggest', befunde: offen });
 }

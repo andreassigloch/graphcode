@@ -9,7 +9,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { installierteContracts, InstallierteContractsAntwortSchema } from '../src/kernel/build-stamp.js';
-import { packageRootDir } from '../src/kernel/package-version.js';
+import { paketStand } from '../src/kernel/package-version.js';
 
 describe('installierteContracts', () => {
   let dir: string;
@@ -58,7 +58,7 @@ describe('installierteContracts', () => {
   });
 
   it('liest ohne Angabe neben der Paketwurzel des laufenden Prozesses (Abgleich mit der Platte)', () => {
-    const pfad = join(packageRootDir(), 'node_modules', '@sigloch', 'contracts', 'package.json');
+    const pfad = join(paketStand().wurzel, 'node_modules', '@sigloch', 'contracts', 'package.json');
     const auf = (JSON.parse(readFileSync(pfad, 'utf8')) as { version: string }).version;
     expect(installierteContracts()).toBe(auf);
   });

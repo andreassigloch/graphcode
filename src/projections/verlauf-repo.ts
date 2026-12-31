@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { MetricPolicySchema } from '@sigloch/contracts/se';
 import { loadGraphcodeConfig } from '../kernel/config.js';
+import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { PlattenCache } from './verlauf-cache.js';
 import { rechneVerlauf, verlaufPraefix, type Verlauf, type VerlaufCache } from './verlauf.js';
 
@@ -47,7 +48,7 @@ export function verlaufAmRepo(e: VerlaufAmRepoEingabe): Verlauf {
 }
 
 /** Der Verlauf eines Repos ohne Host: Policy aus `graphcode.config.jsonc`, Zwischenspeicher nur, wo `.graphcode/` schon liegt. */
-export function verlaufFuerRepo(repoRoot: string, window: number | null = null): Verlauf {
+export function verlaufFuerRepo(repoRoot: RepoPfad, window: number | null = null): Verlauf {
   const { config, source } = loadGraphcodeConfig(repoRoot);
   const storeDir = join(repoRoot, '.graphcode');
   return verlaufAmRepo({ repoRoot, storeDir: existsSync(storeDir) ? storeDir : null, policy: config.metricPolicy, policySource: source, window });

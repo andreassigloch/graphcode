@@ -3,7 +3,7 @@
  *
  * Je Commit, der `docs/graph/*.graph.json` geaendert hat, wird der Stand mit DENSELBEN Funktionen
  * gemessen wie der Live-Stand in `graph_readiness`: `evaluateAll` (Gate-Katalog + ND), `readinessOf`
- * (Marken), `countByStage` (Befunde je Stufe), `takeSteeringSnapshot` + `steerSpaceOf` (Steuerwert),
+ * (Marken), `countByStage` (Befunde je Stufe), `takeSteeringSnapshot` (Steuerwert),
  * `verificationReport` (Testergebnisse wie `graph_test_report`), `chainMetrics` (wie `graph_metrics`).
  * Es gibt keine zweite Rechnung — nur eine zweite Eingabe: ein aus Git gelesener Stand statt des Stores.
  *
@@ -22,7 +22,7 @@ import { countByStage } from '@sigloch/graphcode-client';
 import { createHash } from 'node:crypto';
 import { gateViolations } from '../kernel/gate.js';
 import { evaluateAll, readinessOf, SKIPPED_RULE_PREFIX, type EvaluationHarness } from '../kernel/evaluation.js';
-import { takeSteeringSnapshot, steerSpaceOf } from '../kernel/measure/steering-snapshot.js';
+import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { verificationReport } from './verification-report.js';
 
@@ -160,8 +160,7 @@ export function messeStand(json: unknown, meta: { hash: string; ts: string }, po
   const graph = fromOntologyGraph(json as Parameters<typeof fromOntologyGraph>[0]);
   const ev = evaluateAll(attrappe(graph, katalog));
   const report = readinessOf(ev);
-  const steer = steerSpaceOf(takeSteeringSnapshot(graph, policy));
-  const { terms, ...kopf } = steer;
+  const { terms, ...kopf } = takeSteeringSnapshot(graph, policy).steer;
   const jeRegel = new Map<string, { terms: number; over: number }>();
   for (const t of terms) {
     const z = jeRegel.get(t.ruleId) ?? { terms: 0, over: 0 };

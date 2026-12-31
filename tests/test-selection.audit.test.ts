@@ -32,16 +32,17 @@ import { impactedTests, TestImpactResultSchema, TestSelectionSchema, CodeLanePla
 import {
   buildContext,
   coverage,
-  recall,
-  loadedShare,
+  reichweite,
+  pruefeTestauswahl,
+  renderAudit,
   potential,
   selectForChange,
   planCodeLane,
   fileToNodes,
   modPaths,
-  snapshotToGraph,
   type AuditContext,
 } from '../src/projections/test-selection-audit.js';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const REPO_ROOT = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 
@@ -80,7 +81,7 @@ const fixture = {
   ],
 };
 
-const fixtureGraph = (): Graph => snapshotToGraph(fixture);
+const fixtureGraph = (): Graph => leseSnapshot(fixture).graph;
 
 describe('impactedTests: die Kantensemantik der Auswahl', () => {
   it('erreicht vom geänderten MOD über allocate → satisfy → verify den TEST', () => {
@@ -161,7 +162,7 @@ const contractFixture = {
 
 describe('impactedTests: der Vertragspfad FUNC → FLOW → SCHEMA → TEST (CR-GC-521)', () => {
   it('wählt für die geänderte Produzenten-FUNC den Vertragstest ihres FLOW-SCHEMAs', () => {
-    const result = impactedTests({ graph: snapshotToGraph(contractFixture), changeSet: ['FUNC-A'] });
+    const result = impactedTests({ graph: leseSnapshot(contractFixture).graph, changeSet: ['FUNC-A'] });
 
     expect(result.testIds).toEqual(['TEST-CONTRACT-A']);
     expect(result.anchors).toContain('FLOW-A'); // FUNC → FLOW (io, ausgehend)
@@ -169,7 +170,7 @@ describe('impactedTests: der Vertragspfad FUNC → FLOW → SCHEMA → TEST (CR-
   });
 
   it('läuft NICHT über den FLOW in die Konsumenten-FUNC und deren Vertrag', () => {
-    const result = impactedTests({ graph: snapshotToGraph(contractFixture), changeSet: ['FUNC-A'] });
+    const result = impactedTests({ graph: leseSnapshot(contractFixture).graph, changeSet: ['FUNC-A'] });
 
     expect(result.testIds).not.toContain('TEST-CONTRACT-B');
     expect(result.anchors).not.toContain('FUNC-B');
@@ -177,15 +178,15 @@ describe('impactedTests: der Vertragspfad FUNC → FLOW → SCHEMA → TEST (CR-
   });
 
   it('wählt für die Konsumenten-FUNC beide Verträge: den Eingang und den Ausgang', () => {
-    const result = impactedTests({ graph: snapshotToGraph(contractFixture), changeSet: ['FUNC-B'] });
+    const result = impactedTests({ graph: leseSnapshot(contractFixture).graph, changeSet: ['FUNC-B'] });
 
     expect([...result.testIds].sort()).toEqual(['TEST-CONTRACT-A', 'TEST-CONTRACT-B']);
     expect(result.anchors).not.toContain('FUNC-A'); // FLOW-A → FUNC-A wäre der Rückweg
   });
 
   it('ist deterministisch: gleiche Eingabe, gleiche Reihenfolge', () => {
-    const a = impactedTests({ graph: snapshotToGraph(contractFixture), changeSet: ['FUNC-B'] });
-    const b = impactedTests({ graph: snapshotToGraph(contractFixture), changeSet: ['FUNC-B'] });
+    const a = impactedTests({ graph: leseSnapshot(contractFixture).graph, changeSet: ['FUNC-B'] });
+    const b = impactedTests({ graph: leseSnapshot(contractFixture).graph, changeSet: ['FUNC-B'] });
 
     expect(a.testIds).toEqual(b.testIds);
     expect(a.anchors).toEqual(b.anchors);
@@ -286,48 +287,57 @@ describe('Audit über das echte Repo', () => {
     // Der reale Fund (CR-GC-385): `FUNC-upgrade` trug `testRefs` auf tests/upgrade.test.ts.
     // Das Audit las die Datei als verankert, während graph_test_ingest sie nicht auflösen
     // konnte — die Kennzahl behauptete Vollständigkeit, die das Gate nicht sah.
-    const graph = snapshotToGraph({
+    const graph = leseSnapshot({
       elements: [
         { id: 'FUNC-x', type: 'FUNC', name: 'Func x', testRefs: [{ file: 'tests/alpha.test.ts', tool: 'vitest' }] },
         { id: 'TEST-x', type: 'TEST', name: 'Test x', testRefs: [{ file: 'tests/beta.test.ts', tool: 'vitest' }] },
       ],
       traces: [],
-    });
+    }).graph;
     const cov = coverage({ ...ctx, graph, allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'], allSources: [] });
 
     expect(cov.tests.anchored).toBe(1);
     expect(cov.tests.unanchored).toEqual(['tests/alpha.test.ts']);
   });
 
-  it('misst Recall gegen tatsächlich importierende Tests, nie gegen sich selbst', () => {
-    const rec = recall(ctx);
+  it('misst die Reichweite gegen tatsächlich importierende Tests, nie gegen sich selbst', () => {
+    const r = reichweite(ctx);
 
-    expect(rec.hit).toBeLessThanOrEqual(rec.coupled);
-    expect(rec.hit).toBeLessThanOrEqual(rec.selected);
-    expect(rec.ratio).toBeGreaterThanOrEqual(0);
-    expect(rec.ratio).toBeLessThanOrEqual(1);
+    expect(r.hit).toBeGreaterThan(0);
+    expect(r.hit).toBeLessThanOrEqual(r.coupled);
+    expect(r.hit).toBeLessThanOrEqual(r.selected);
+    expect(r.loaded).toBeLessThanOrEqual(r.selected);
     // Jede getroffene Datei existiert wirklich — ein Recall über Phantompfade wäre wertlos.
-    for (const row of rec.rows) expect(existsSync(join(REPO_ROOT, row.file))).toBe(true);
+    for (const row of r.rows) expect(existsSync(join(REPO_ROOT, row.file))).toBe(true);
   });
 
-  it('loadedShare: zählt, wie viele vom Graphen gewählte Tests die geänderte Datei laden (CR-GC-1129)', () => {
-    const base = { ...ctx, graph: fixtureGraph(), byFile: new Map([['src/a.ts', ['FUNC-1']]]), mods: [], allSources: ['src/a.ts'] };
+  it('reichweite: zählt gekoppelte und ladende Tests getrennt (CR-GC-1129)', () => {
+    const base = {
+      ...ctx, graph: fixtureGraph(), byFile: new Map([['src/a.ts', ['FUNC-1']]]), mods: [], allSources: ['src/a.ts'],
+      importsByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])], ['tests/fremd.test.ts', new Set(['src/a.ts'])]]),
+    };
     // FUNC-1 → REQ-1 ← TEST-CODE: der Graph wählt tests/alpha.test.ts; ob der Lauf src/a.ts lädt, sagt allein die Messung.
-    const laedt = loadedShare({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])]]) });
-    expect(laedt).toMatchObject({ selected: 1, loaded: 1, ratio: 1 });
-    const laedtNicht = loadedShare({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/b.ts'])]]) });
-    expect(laedtNicht).toMatchObject({ selected: 1, loaded: 0, ratio: 0 });
+    const laedt = reichweite({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])]]) });
+    expect(laedt).toMatchObject({ selected: 1, coupled: 2, hit: 1, ratio: 0.5, loaded: 1, loadedRatio: 1 });
+    const laedtNicht = reichweite({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/b.ts'])]]) });
+    expect(laedtNicht).toMatchObject({ selected: 1, loaded: 0, loadedRatio: 0 });
     // Ein Test ohne Messung zählt als gewählt, nicht als ladend: kein stilles Aufrunden.
-    expect(loadedShare({ ...base, loadedByTest: new Map() })).toMatchObject({ selected: 1, loaded: 0 });
+    expect(reichweite({ ...base, loadedByTest: new Map() })).toMatchObject({ selected: 1, loaded: 0 });
+    // Ohne Quelldatei gibt es nichts zu verfehlen: beide Verhältnisse sind 1.
+    expect(reichweite({ ...base, allSources: [] })).toMatchObject({ selected: 0, ratio: 1, loadedRatio: 1 });
   });
 
-  it('loadedShare: wählt dieselben Tests wie recall und liegt nie darüber', () => {
-    const rec = recall(ctx);
-    const share = loadedShare(ctx);
+  it('pruefeTestauswahl: ein Bericht für Text und Zahlen, das Potenzial nur auf Anfrage', () => {
+    const ohne = pruefeTestauswahl({ repoRoot: REPO_ROOT, commits: null });
+    expect(ohne.potential).toBeNull();
+    expect(ohne.coverage).toEqual(coverage(ctx));
+    expect(ohne.reichweite).toEqual(reichweite(ctx));
+    expect(renderAudit(ohne)).toContain(`${ohne.reichweite.hit}/${ohne.reichweite.coupled} direkt gekoppelte Tests`);
+    expect(renderAudit(ohne)).not.toContain('M8 Potenzial');
 
-    expect(share.selected).toBe(rec.selected);
-    expect(share.loaded).toBeLessThanOrEqual(share.selected);
-    expect(share.ratio).toBeCloseTo(share.selected === 0 ? 1 : share.loaded / share.selected, 10);
+    const mit = pruefeTestauswahl({ repoRoot: REPO_ROOT, commits: 1 });
+    expect(mit.potential?.commits).toBe(1);
+    expect(renderAudit(mit)).toContain('M8 Potenzial');
   });
 
   it('eine nicht auflösbare Quelldatei erzwingt den VOLLLAUF, nie die leere Auswahl', () => {
@@ -436,7 +446,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
   it('nennt betroffene TESTs ohne testRefs, statt sie stillschweigend fallenzulassen', () => {
     // Ein TEST-Knoten ohne Laufadresse ist betroffen, kann aber nicht gefahren werden.
     // Faellt er still heraus, ist die Spur gruen, WEIL sie weniger gesehen hat.
-    const graph = snapshotToGraph({
+    const graph = leseSnapshot({
       elements: [
         { id: 'MOD-x', type: 'MOD', name: 'Mod x', description: 'gebunden an die Datei', path: 'src/x' },
         { id: 'FUNC-x', type: 'FUNC', name: 'Func x', description: 'erfuellt REQ-x' },
@@ -450,7 +460,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
         { source: 'TEST-REAL', target: 'REQ-x', type: 'verify' },
         { source: 'TEST-KONZEPT', target: 'REQ-x', type: 'verify' },
       ],
-    });
+    }).graph;
     const local: AuditContext = {
       ...ctx,
       graph,
@@ -472,10 +482,10 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
     // Gebunden, aber ohne einen einzigen verifizierenden TEST: auflösbar und trotzdem
     // nichts zu fahren. `vitest run` ohne Dateien waere die ganze Suite, mit
     // --passWithNoTests ein gruener Lauf ohne Test. Beides ist keine Auswahl.
-    const graph = snapshotToGraph({
+    const graph = leseSnapshot({
       elements: [{ id: 'MOD-y', type: 'MOD', name: 'Mod y', description: 'ohne Abnahme', path: 'src/y' }],
       traces: [],
-    });
+    }).graph;
     const local: AuditContext = {
       ...ctx,
       graph,

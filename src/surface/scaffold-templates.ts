@@ -17,7 +17,7 @@
 import { z } from 'zod';
 import { join, sep } from 'node:path';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { readPackageVersion, packageRootDir } from '../kernel/package-version.js';
+import { paketStand } from '../kernel/package-version.js';
 import { DEFAULT_CONFIG } from '../kernel/config.js';
 import { KNOWLEDGE_HOOK, withKnowledgeHooks, withKnowledgeInstruction } from './wissensdatei.js';
 
@@ -55,7 +55,7 @@ export const HOST_ENTRY = `node_modules/${PACKAGE_NAME}/dist/cli.js`;
  * resolves to an old line. A version bump now changes the scaffolded range with no
  * code edit.
  */
-export const PACKAGE_RANGE = `^${readPackageVersion()}`;
+export const PACKAGE_RANGE = `^${paketStand().version}`;
 
 export const MCP_CONFIG = '.mcp.json';
 /** OpenCode's host config in the target repo — same server, OpenCode's schema (CR-GC-263). */
@@ -109,7 +109,7 @@ export const SETTINGS_FILE = join('.claude', 'settings.json');
  * package.json `files`, so the npm tarball carries them (REQ-self-contained-dist).
  */
 export function packagedSkillsDir(): string {
-  return join(packageRootDir(), COMMANDS_DIR);
+  return join(paketStand().wurzel, COMMANDS_DIR);
 }
 
 /**
@@ -237,12 +237,12 @@ export type SettingsShape = {
 
 /** The `.claude/hooks/` dir shipped INSIDE this package (dev: repo root; bundled: package root). */
 export function packagedHooksDir(): string {
-  return join(packageRootDir(), HOOKS_DIR);
+  return join(paketStand().wurzel, HOOKS_DIR);
 }
 
 /** This package's own `settings.json` — the single source for WHICH hooks get registered. */
 export function packagedSettingsPath(): string {
-  return join(packageRootDir(), SETTINGS_FILE);
+  return join(paketStand().wurzel, SETTINGS_FILE);
 }
 
 /**

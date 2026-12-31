@@ -12,7 +12,7 @@
  * Fund-Set zurueck und liefert den naechsten Kandidaten derselben Rangfolge. Bleiben nur
  * zurueckgestellte Funde, endet sie `stalled` (generate.ts), nie `done`.
  *
- * Das Gedaechtnis gehoert der SITZUNG (Harness-Instanz, Prozesslebensdauer), nicht dem Graphen:
+ * Das Gedaechtnis (`sitzungsgedaechtnis.ts`) gehoert der SITZUNG (Harness-Instanz, Prozesslebensdauer), nicht dem Graphen:
  * es ist Laufzustand, kein Modellinhalt. Gleicher Graph, gleiche Version, gleicher Aufruf —
  * gleiche Antwort: wer graph_generate zweimal ohne Zug ruft, bekommt keinen Abbruch.
  *
@@ -20,7 +20,8 @@
  */
 import { z } from 'zod/v4';
 import type { GenerationStep } from './generate.js';
-import { TASK_ENTRY, type RuleTask } from '@sigloch/contracts/se';
+import type { Sitzungsgedaechtnis } from './sitzungsgedaechtnis.js';
+import { TASK_ENTRY } from '@sigloch/contracts/se';
 import { STEER_RULES } from '@sigloch/se-engine';
 
 /**
@@ -51,7 +52,8 @@ export const STEUER_EPS = 0.05;
 const STEUERREGELN: ReadonlySet<string> = new Set(STEER_RULES);
 
 /** Der Steuerzustand eines Graphen: kanonischer Termvektor, Steuerwert, lesbare Terme. */
-export interface SteerState { key: string; sum: number; terms: string[] }
+export const SteerStateSchema = z.strictObject({ key: z.string(), sum: z.number(), terms: z.array(z.string()) });
+export type SteerState = z.infer<typeof SteerStateSchema>;
 /** Ein lokales Optimum des Steuerwerts: Grund, Wert und Terme (Teil der Generierungsanfrage, CR-GC-1022). */
 export const SteerOptimumSchema = z.strictObject({ grund: z.enum(['kreis', 'plateau']), sum: z.number(), terms: z.array(z.string()) });
 export type SteerOptimum = z.infer<typeof SteerOptimumSchema>;
@@ -75,45 +77,20 @@ export function lokalesOptimum(
   return null;
 }
 
-export interface FocusMemory {
-  /** CR-GC-601: der Task, in dem die Sitzung gerade arbeitet — sie bleibt darin, bis graph_generate ohne task. */
-  task: RuleTask;
-  /** Der zuletzt ausgelieferte Fokus, die Graph-Version dazu und wie oft er nach einem Zug wiederkam. */
-  last: { key: string; version: number; repeats: number } | null;
-  /** Fund-Sets, die nach zwei Zuegen noch standen (CR-GC-606) — fuer diese Sitzung zurueckgestellt. */
-  readonly deferred: Set<string>;
-  /** CR-GC-608: Steuerzustaende rund um Steuerzuege, je mit Graph-Version. */
-  steerVerlauf: (SteerState & { version: number })[];
-  /** CR-GC-608: erreichtes lokales Optimum — die Steuerregeln verlassen den Fokus. */
-  steerOptimum: SteerOptimum | null;
-}
-
-const memories = new WeakMap<object, FocusMemory>();
-
-/** Das Gedaechtnis einer Sitzung — je Harness-Instanz genau eins. */
-export function focusMemoryOf(owner: object): FocusMemory {
-  let m = memories.get(owner);
-  if (!m) {
-    m = { task: 'kern', last: null, deferred: new Set(), steerVerlauf: [], steerOptimum: null };
-    memories.set(owner, m);
-  }
-  return m;
-}
-
 /**
  * Einen Schritt mit Abbruchregel und Fertig-Kriterium rechnen. `compute(defer, optimum)` ist
  * `generationStep` mit allen uebrigen Argumenten gebunden; `extraDefer` sind die vom Aufrufer
  * ausdruecklich gesetzten.
  */
 export function stepWithMemory(
-  memory: FocusMemory,
+  memory: Sitzungsgedaechtnis,
   version: number,
   compute: (defer: string[], optimum: SteerOptimum | null) => GenerationStep,
   extraDefer: readonly string[] = [],
 ): GenerationStep {
   // CR-GC-598: ein ausdrueckliches defer des Hosts gilt fuer die Sitzung — sonst bot der Folgeschritt beim
   // naechsten Zug das eben zurueckgestellte Fenster wieder an (Rewind opus5-12, Zug 23).
-  for (const k of extraDefer) memory.deferred.add(k);
+  for (const k of extraDefer) zurueckstellen(memory, k);
   const alle = () => [...memory.deferred];
   let step = compute(alle(), memory.steerOptimum);
   steuerVerlaufFuehren(memory, version, step);
@@ -133,7 +110,7 @@ export function stepWithMemory(
   const repeats = gleich ? memory.last!.repeats + 1 : 0;
   const ausgenommen = EINTRITTE.has(regelDes(step.focusKey ?? '')) || STEUERREGELN.has(regelDes(step.focusKey ?? ''));
   if (repeats >= WIEDERHOLUNGEN_BIS_ZURUECK && !ausgenommen) {
-    memory.deferred.add(step.focusKey!);
+    zurueckstellen(memory, step.focusKey!);
     step = compute(alle(), memory.steerOptimum);
     memory.last = step.focusKey ? { key: step.focusKey, version, repeats: 0 } : null;
     return step;
@@ -142,8 +119,13 @@ export function stepWithMemory(
   return step;
 }
 
+/** Ein Fund-Set steht hoechstens einmal in der Liste. */
+function zurueckstellen(memory: Sitzungsgedaechtnis, key: string): void {
+  if (!memory.deferred.includes(key)) memory.deferred.push(key);
+}
+
 /** CR-GC-608: Zustand festhalten, wenn ein Steuerfokus ausgeliefert wird oder ein Steuerzug fiel. */
-function steuerVerlaufFuehren(memory: FocusMemory, version: number, step: GenerationStep): void {
+function steuerVerlaufFuehren(memory: Sitzungsgedaechtnis, version: number, step: GenerationStep): void {
   const zustand = step.steer;
   if (!zustand) return;
   // ein neues Steuerproblem (Wert ueber dem Optimum) oeffnet die Steuerregeln wieder

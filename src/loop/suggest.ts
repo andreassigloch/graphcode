@@ -36,7 +36,8 @@ import { suggestEdits, SuggestionSchema } from '@sigloch/se-engine';
 import { SteerAdvisory } from '../kernel/measure/fit-advisory.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { generationStep, type GenerationStep } from './generate.js';
-import { focusMemoryOf, stepWithMemory, type SteerOptimum } from './stagnation.js';
+import { sitzungsgedaechtnis } from './sitzungsgedaechtnis.js';
+import { stepWithMemory, type SteerOptimum } from './stagnation.js';
 import { RULE_TASKS } from '@sigloch/contracts/se';
 import {
   loadTargetProfile,
@@ -44,9 +45,9 @@ import {
   isIntentTooThin,
   persistIntentAnchors,
 } from './target-profile.js';
-import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
-import { mitBericht, messeDavor } from '../kernel/measure/zug-bericht.js';
-import { gedaempft, merkeSuggestAufruf } from './umbau-ausloeser.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
+import { zugBericht } from '../kernel/measure/zug-bericht.js';
+import { offeneAusloeser } from './umbau-ausloeser.js';
 
 // -------------------------------------------------------------------------
 // Input schema
@@ -217,10 +218,10 @@ export type GraphSuggestResult = z.infer<typeof GraphSuggestAnswerSchema>;
 // Binding
 // -------------------------------------------------------------------------
 
-export function bindSuggestTools(ctx: ToolPort) {
+export function bindGraphSuggest(ctx: ToolPort): MCPTool<typeof GraphSuggestInputSchema, GraphSuggestResult> {
   const { harness, serializeToolWrite } = ctx;
 
-  const graph_suggest: MCPTool<typeof GraphSuggestInputSchema, GraphSuggestResult> = {
+  return {
     name: 'graph_suggest',
     description:
       'Which restructuring actually pays off? Ranks candidate edits by how far each lowers the ' +
@@ -259,17 +260,19 @@ export function bindSuggestTools(ctx: ToolPort) {
         // se-engine hergeleitet — hier wird kein Grammatikwissen nachgebaut.
         const outcomes = await harness.probeMany(mitEdit.map((s) => batchFor({ edit: s.edit! })));
         const policy = harness.getMetricPolicy();
-        const stand = outcomes.find((o) => o.states)?.states?.before;
-        const davor = stand ? messeDavor(stand, policy) : undefined;
+        let scoreDavor: number | undefined;
         const urteile: SuggestVerdict[] = [];
         mitEdit.forEach((_s, i) => {
           // CR-GC-778: den Steuerwert rechnet das Werkzeug aus dem Paar des Gates.
-          const res = mitBericht(outcomes[i], policy, { probe: true }, davor);
+          const { result: res, states } = outcomes[i]!;
+          const bericht = states ? zugBericht({ ...states, policy, probe: true, scoreDavor }) : undefined;
+          const steer = bericht && 'steerAdvisory' in bericht ? bericht.steerAdvisory : undefined;
+          scoreDavor ??= steer?.before;
           urteile.push({
             tier: res.tier,
             success: res.success,
             violations: res.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
-            steer: res.steerAdvisory,
+            steer,
           });
         });
         let n = 0;
@@ -317,15 +320,18 @@ export function bindSuggestTools(ctx: ToolPort) {
 
       // CR-GC-934: der Aufruf zaehlt fuer den Hinweis in graph_generate/rules_get_violations — bis
       // zur naechsten Modellaenderung nennen sie graph_suggest nicht wieder.
-      merkeSuggestAufruf(harness, ctx.graphVersion(), harness.evaluateRules());
+      sitzungsgedaechtnis(harness).suggestAufruf = { graphVersion: ctx.graphVersion(), befunde: offeneAusloeser(harness.evaluateRules()) };
       return GraphSuggestAnswerSchema.parse({
         suggestions: ranked.slice(0, input.k),
       });
     },
   };
+}
 
+export function bindGraphGenerate(ctx: ToolPort): MCPTool<typeof GraphGenerateInputSchema, GenerationStep> {
+  const { harness } = ctx;
 
-  const graph_generate: MCPTool<typeof GraphGenerateInputSchema, GenerationStep> = {
+  return {
     name: 'graph_generate',
     description:
       'Der Generierungstreiber (LLM schlägt vor, Gate wählt). Liefert aus ' +
@@ -344,9 +350,8 @@ export function bindSuggestTools(ctx: ToolPort) {
       // CR-GC-758: nachsehen heisst lesen — kein Anker-Write, kein Taskwechsel, kein Zaehlen. Der Schritt
       // kommt aus dem Stand der Sitzung (Task, Zurueckgestelltes, Steuer-Optimum), wie der naechste echte.
       if (input.peek) {
-        const m = focusMemoryOf(harness);
-        const step = generationStep({ graph: harness.getGraph(), policy: harness.getMetricPolicy(), threshold: input.threshold ?? harness.getFocusThreshold(), defer: [...m.deferred], profile, task: m.task, steerOptimum: m.steerOptimum });
-        return { ...step, umbau: gedaempft(harness, ctx.graphVersion(), step.umbau) };
+        const m = sitzungsgedaechtnis(harness);
+        return generationStep({ graph: harness.getGraph(), policy: harness.getMetricPolicy(), threshold: input.threshold ?? harness.getFocusThreshold(), defer: m.deferred, profile, task: m.task, steerOptimum: m.steerOptimum, graphVersion: ctx.graphVersion(), letzterAufruf: m.suggestAufruf });
       }
       // CR-GC-307: die Kernthemen der Intention werden STILL gesetzt — kein
       // Bestätigungsschritt beim Menschen, der Begriff dahinter ist Steuerungs-
@@ -359,17 +364,14 @@ export function bindSuggestTools(ctx: ToolPort) {
       }
       // CR-GC-601: der Task der Sitzung — ohne `task` zurueck in den Kern.
       const task = input.task ?? 'kern';
+      const memory = sitzungsgedaechtnis(harness);
+      memory.task = task;
+      // CR-GC-934: hat der Agent graph_suggest seit der letzten Modellaenderung gerufen, schweigt der Umbauhinweis.
       const compute = (defer: string[], optimum: SteerOptimum | null = null) =>
-        generationStep({ graph: harness.getGraph(), policy: harness.getMetricPolicy(), intent: input.intent, threshold: input.threshold ?? harness.getFocusThreshold(), defer, profile, task, steerOptimum: optimum });
+        generationStep({ graph: harness.getGraph(), policy: harness.getMetricPolicy(), intent: input.intent, threshold: input.threshold ?? harness.getFocusThreshold(), defer, profile, task, steerOptimum: optimum, graphVersion: ctx.graphVersion(), letzterAufruf: memory.suggestAufruf });
       // CR-GC-596: die Maschine fuehrt das Gedaechtnis (zweimal gleicher Fokus nach einem Zug →
       // zurueckstellen).
-      const memory = focusMemoryOf(harness);
-      memory.task = task;
-      const step = stepWithMemory(memory, ctx.graphVersion(), compute, input.defer ?? []);
-      // CR-GC-934: hat der Agent graph_suggest seit der letzten Modellaenderung gerufen, schweigt der Hinweis.
-      return { ...step, umbau: gedaempft(harness, ctx.graphVersion(), step.umbau) };
+      return stepWithMemory(memory, ctx.graphVersion(), compute, input.defer ?? []);
     },
   };
-
-  return { graph_suggest, graph_generate } satisfies MCPToolRegistry;
 }

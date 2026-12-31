@@ -44,53 +44,26 @@ export const SteerAdvisory = z.object({
 export type SteerAdvisory = z.infer<typeof SteerAdvisory>;
 
 /**
- * Sagt dieses Steer-Advisory ueberhaupt etwas? (CR-GC-576)
- *
- * Die Bedingung ist bewusst ENG: `before`, `after` und `improvement` alle exakt null, und
- * der Zug entfernt nichts. Gemessen an `runs/opus5-5` war das 21-mal von 21 — durchgehend,
- * bei 4.788 Zeichen.
- *
- * Die weitere Fassung („improvement === 0 genuegt") wurde erwogen und VERWORFEN: bei einem
- * Graphen mit Ueberschuss traegt der Block dann immer noch den absoluten Pegel und `worstAt`,
- * also WO die schlimmste Stelle sitzt. Das ist eine Aussage, auch wenn der Zug sie nicht
- * bewegt hat. Weggelassen wird nur, was nachweislich nichts sagt.
- */
-export function steerAdvisoryIsSilent(a: SteerAdvisory): boolean {
-  return a.before === 0 && a.after === 0 && a.improvement === 0 && !a.removesElements;
-}
-
-/**
  * CR-GC-1044: der Steuerwert liest nur `STEER_RULES` (se-engine `steerScore`); nur diese Regeln laufen
  * (`evaluateAllRules`-Filter, wie se-engine CR-SM-378). Das Ergebnis ist gleich dem des vollen Katalogs.
  */
 const STEUERREGELN: ReadonlySet<string> = new Set(STEER_RULES);
 
-/** Der Steuerwert des Standes davor: Score und Elementzahl (CR-GC-1044: einmal je Stand gemessen). */
-export interface SteerDavor {
-  readonly score: number;
-  readonly elements: number;
-}
-
-export function measureSteer(before: Graph, policy: MetricPolicy): SteerDavor {
+/**
+ * Der Chebyshev-Score vor und nach dem Zug. Pure Messung, deterministisch. `scoreDavor` ist der schon
+ * gemessene Score von `before` (CR-GC-1044: einmal je Stand); ohne Angabe wird er hier gemessen.
+ */
+export function computeSteerAdvisory(before: Graph, after: Graph, policy: MetricPolicy, scoreDavor?: number): SteerAdvisory {
   const b = toOntologyGraph(before);
-  return { score: steerScore(evaluateAllRules(b, policy, STEUERREGELN)).score, elements: b.elements.length };
-}
-
-/** Der Chebyshev-Score vor und nach dem Zug. Pure Messung, deterministisch. */
-export function computeSteerAdvisory(before: Graph, after: Graph, policy: MetricPolicy): SteerAdvisory {
-  return steerAdvisoryFrom(measureSteer(before, policy), after, policy);
-}
-
-/** Wie `computeSteerAdvisory`, mit dem schon gemessenen Stand davor (`measureSteer(before, policy)`). */
-export function steerAdvisoryFrom(davor: SteerDavor, after: Graph, policy: MetricPolicy): SteerAdvisory {
   const a = toOntologyGraph(after);
+  const davor = scoreDavor ?? steerScore(evaluateAllRules(b, policy, STEUERREGELN)).score;
   const sa = steerScore(evaluateAllRules(a, policy, STEUERREGELN));
   return {
     rules: STEER_RULES,
-    before: davor.score,
+    before: davor,
     after: sa.score,
-    improvement: davor.score - sa.score,
+    improvement: davor - sa.score,
     worstAt: sa.worstAt,
-    removesElements: a.elements.length < davor.elements,
+    removesElements: a.elements.length < b.elements.length,
   };
 }

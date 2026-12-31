@@ -8,7 +8,6 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect } from 'vitest';
-import { snapshotToGraph } from '../src/projections/test-selection-audit.js';
 import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { chainRoles } from '@sigloch/contracts/se';
 import { aufruferAus, typbindungen } from '../src/projections/typbindung.js';
@@ -16,6 +15,7 @@ import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { erzeugeTypbindung, TYPBINDUNG_ZIEL } from '../src/surface/typbindung-verb.js';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const el = (id: string, type: string, extra: Record<string, unknown> = {}) => ({ id, type, name: id, description: 'Vorlage CR-GC-1026', ...extra });
 const io = (source: string, target: string) => ({ source, target, type: 'io' });
@@ -24,7 +24,7 @@ const rel = (source: string, target: string) => ({ source, target, type: 'relati
 /** ACTOR → aufrufer → f → helfer; f bekommt `Ein`, antwortet `Aus`, fragt helfer und bekommt dessen Antwort. */
 function vorlage(zusatz: { elements?: object[]; traces?: object[] } = {}) {
   return toOntologyGraph(
-    snapshotToGraph({
+    leseSnapshot({
       elements: [
         el('ACTOR-nutzer', 'ACTOR'),
         el('FCHAIN-k', 'FCHAIN'),
@@ -55,7 +55,7 @@ function vorlage(zusatz: { elements?: object[]; traces?: object[] } = {}) {
         { source: 'FCHAIN-k', target: 'FUNC-helfer', type: 'compose' },
         ...(zusatz.traces ?? []),
       ],
-    } as never),
+    } as never).graph,
   );
 }
 
@@ -103,6 +103,11 @@ describe('typbindungen (CR-GC-1026)', () => {
     expect(typbindungen({ ...basis, quellen: privat, graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('nicht exportiert');
     const werkzeug = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'const f: MCPTool<typeof Ein, unknown> = {} as never;') };
     expect(typbindungen({ ...basis, quellen: werkzeug, graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('MCP-Werkzeug, MCPTool<…> bindet den Typ');
+    // CR-GC-1237: die exportierte Fabrik eines Werkzeugs zählt genauso, eine Fabrik mit anderem Rückgabetyp nicht.
+    const mit = (typ: string) => ({ 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', `export function f(\n  ctx: Ein,\n): ${typ} { return {} as never; }`) });
+    const grund = (typ: string) => typbindungen({ ...basis, quellen: mit(typ), graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund;
+    expect(grund('MCPTool<typeof Ein, unknown>')).toBe('MCP-Werkzeug, MCPTool<…> bindet den Typ');
+    expect(grund('Aus')).toBeUndefined();
   });
 
   it('markiert eine FUNC der Altlast mit @ts-expect-error direkt über ihrer Zeile', () => {

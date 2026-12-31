@@ -46,7 +46,7 @@ import { HookSystem } from './hooks.js';
 import { impactedTests, TestImpactResultSchema } from './measure/test-selection.js';
 import { CONFIG_FILENAME, DEFAULT_CONFIG, type LoadedConfig } from './config.js';
 import {
-  graphSnapshotRel,
+  snapshotPfad,
   importOntologyGraph,
   seedFromJsonFile,
   applyReseed,
@@ -393,7 +393,7 @@ export class GraphCodeHarness {
 
   /** Load + import the materialized graph JSON from `<repoRoot>/docs/graph/`. */
   async seedFromJson(
-    relPath = graphSnapshotRel(this.config.scope.systemId),
+    relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId }),
     opts?: { rejectUnverifiedReqs?: boolean },
   ): Promise<ImportResult> {
     return seedFromJsonFile(this.store.importTarget(), relPath, opts);
@@ -405,7 +405,7 @@ export class GraphCodeHarness {
    * so no writer ever sees the half-cleared store during the DETACH-DELETE + re-import.
    * The clear+re-import itself is harness-import.ts `applyReseed`.
    */
-  async reseed(relPath = graphSnapshotRel(this.config.scope.systemId)): Promise<{ nodes: number; edges: number }> {
+  async reseed(relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId })): Promise<{ nodes: number; edges: number }> {
     return this.serializeWrite(async () => {
       const seeded = await applyReseed(this.store.importTarget(), relPath);
       await this.hooks.runPostResetHooks();

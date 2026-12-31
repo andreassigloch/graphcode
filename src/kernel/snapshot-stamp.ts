@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'zod/v4';
-import { isExportPending, EXPORT_PENDING_REL } from './export-marker.js';
+import { exportMarke, EXPORT_PENDING_REL } from './export-marker.js';
 
 /** Stempel-Pfad relativ zum Repo-Wurzelverzeichnis (gitignoriert ueber `.graphcode/`). */
 export const SNAPSHOT_STAMP_REL = '.graphcode/snapshot.sha256';
@@ -66,7 +66,7 @@ export function detectSnapshotDrift(repoRoot: string, snapshotRel: string): Snap
   const stamp = readSnapshotStamp(repoRoot);
   if (stamp === null || !existsSync(abs)) return 'unknown';
   if (hashFile(abs) === stamp) return 'in-sync';
-  return isExportPending(repoRoot) ? 'export-conflict' : 'snapshot-newer';
+  return exportMarke({ repoRoot }).liegt ? 'export-conflict' : 'snapshot-newer';
 }
 
 /** Die Zeile fuer stderr, oder `null`, wenn nichts zu melden ist. */

@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import { GraphTestReportAnswerSchema as S } from '../../src/projections/testreport.js';
 
-const INHALT_HASH = '7768de0c56c150e17945adc469305caa76e37015311ba05759a9c39c3f004a02';
+const INHALT_HASH = 'a81c81d7b608fa942cb5d0cd729d81170f64654830cca579f4d2b5c5b59619ce';
 
 interface Z { _zod: { def: Record<string, unknown> } }
 const bei = (weg: Array<[string, (string | number)?]>): Z =>
@@ -108,17 +108,11 @@ describe('Vertrag SCHEMA-test-report-answer', () => {
   it("requirements[].tests[]: lehnt ab: result mit falschem Typ", () => {
     expect(S.safeParse({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":12345}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}}).success).toBe(false);
   });
-  it("requirements[].tests[].result (Variante 1): nimmt das Beispiel an", () => {
-    expect(S.parse({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":"passed"}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}})).toEqual({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":"passed"}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}});
+  it("requirements[].tests[]: lehnt ab: result außerhalb des Enums", () => {
+    expect(S.safeParse({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":"__ausserhalb__"}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}}).success).toBe(false);
   });
-  it("requirements[].tests[].result (Variante 1): Werteliste unverändert", () => {
-    expect(Object.values(bei([["shape","requirements"],["element"],["shape","tests"],["element"],["shape","result"],["options",0]])._zod.def.entries as Record<string, unknown>)).toEqual(["passed","failed","skipped","pending"]);
-  });
-  it("requirements[].tests[].result (Variante 2): nimmt das Beispiel an", () => {
-    expect(S.parse({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":"not-run"}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}})).toEqual({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[{"testUid":"beispiel","testName":"beispiel","testRefs":["beispiel"],"result":"not-run"}]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}});
-  });
-  it("requirements[].tests[].result (Variante 2): Werteliste unverändert", () => {
-    expect(Object.values(bei([["shape","requirements"],["element"],["shape","tests"],["element"],["shape","result"],["options",1]])._zod.def.values as Record<string, unknown>)).toEqual(["not-run"]);
+  it("requirements[].tests[].result: Werteliste unverändert", () => {
+    expect(Object.values(bei([["shape","requirements"],["element"],["shape","tests"],["element"],["shape","result"]])._zod.def.entries as Record<string, unknown>)).toEqual(["passed","failed","skipped","pending","not-run"]);
   });
   it("requirements[].tests: nimmt Liste mit 0 Elementen an (Untergrenze)", () => {
     expect(S.parse({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}})).toEqual({"requirements":[{"reqUid":"beispiel","reqName":"beispiel","hasVerifyTrace":true,"passed":true,"tests":[]}],"summary":{"requirements":1,"withVerifyTrace":1,"passed":1,"neverRun":1,"failed":1},"graphVersion":0,"umfang":{"art":"arbeitsmenge","elemente":1,"ausserhalb":1}});

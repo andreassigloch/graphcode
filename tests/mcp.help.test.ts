@@ -14,7 +14,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
-import { strengesSchema } from '../src/kernel/tool-contract.js';
+import { strengesSchema } from '../src/surface/mcp-server.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
 function makeHarness(repoRoot: string): GraphCodeHarness {
@@ -60,7 +60,7 @@ describe('TEST-help-tool (CR-GC-229): graph_help over MCP', () => {
   // CR-GC-847: die Betriebsart ohne token doppelte rules_get_violations und widersprach ihm.
   it('no argument → rejected, pointing at rules_get_violations (CR-GC-847)', async () => {
     const tools = bindToolsToHarness(harness);
-    // Das strenge Schema ist genau das, was die MCP-Grenze vor dem Handler parst (tool-contract.ts).
+    // Das strenge Schema ist genau das, was die MCP-Grenze vor dem Handler parst (mcp-server.ts).
     const ohne = strengesSchema(tools.graph_help).safeParse({});
     expect(ohne.success, 'token ist Pflicht im Eingabeschema').toBe(false);
     expect(JSON.stringify(ohne.error!.issues)).toContain('rules_get_violations');

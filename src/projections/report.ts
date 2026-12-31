@@ -12,11 +12,12 @@
  * @author andreas@siglochconsulting
  */
 
-import { gedaempft, hinweisAus, type UmbauHinweis } from '../loop/umbau-ausloeser.js';
+import { sitzungsgedaechtnis } from '../loop/sitzungsgedaechtnis.js';
+import { hinweisAus, type UmbauHinweis } from '../loop/umbau-ausloeser.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod/v4';
-import type { GraphNode } from '@sigloch/graph-api-core';
+import type { Graph, GraphNode } from '@sigloch/graph-api-core';
 import {
   readTestRefs,
   type TestRef,
@@ -26,7 +27,7 @@ import {
   type CallCoverage,
   type SteerSpaceType,
 } from '@sigloch/contracts/se';
-import { takeSteeringSnapshot, steerSpaceOf, type SteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
+import { takeSteeringSnapshot, type SteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { summarizeReadiness, type ReadinessReport } from '../kernel/measure/readiness.js';
 import {
   evaluateAll,
@@ -37,16 +38,14 @@ import {
   type RuleCatalogs,
 } from '../kernel/evaluation.js';
 import { countByStage, groupViolations, type ViolationGroup } from '@sigloch/graphcode-client';
-import { abgenommenIn } from '../kernel/measure/focus-set.js';
+import { befundEinordnen } from '../kernel/measure/focus-set.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import type { ModeMachineCoverage } from '../kernel/mode-machines.js';
 import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
-import { stufenRang } from '../loop/generate-step-core.js';
 import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
-import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 import { heldBackTraces, type RejectedTrace } from '../kernel/harness-import.js';
 import { schneide, type Umfang } from '../kernel/measure/working-set.js';
-import { bindHelpTools } from './report-help.js';
 import { verlaufAmRepo, VerlaufAmRepoEingabeSchema } from './verlauf-repo.js';
 import type { Verlauf } from './verlauf.js';
 
@@ -89,19 +88,19 @@ const SCHWERE: Record<string, number> = { error: 0, warning: 1, info: 2 };
 
 /**
  * Die Gruppen in ARBEITSREIHENFOLGE (CR-GC-750): Fehler zuerst (sie sperren jeden weiteren
- * Schreibzug), dann nach Stufe — frueheste zuerst, derselbe Rang wie beim Schritt (`stufenRang`) —,
+ * Schreibzug), dann nach Stufe — frueheste zuerst, derselbe Rang wie beim Schritt (`befundEinordnen`) —,
  * in einer Stufe die haeufigste Regel (die Ordnung, in der `groupViolations` liefert; der Sort ist
  * stabil). `se:close-violations` arbeitet die Liste so ab, wie sie kommt; die Reihenfolge stand dort
  * als Prosa und wich damit vom Katalog ab, sobald eine Regel die Stufe wechselte.
  */
-function inArbeitsreihenfolge(groups: ViolationGroup[], acceptedByRule: ReadonlyMap<string, number>): ViolationGroupWithStage[] {
+function inArbeitsreihenfolge(groups: ViolationGroup[], acceptedByRule: ReadonlyMap<string, number>, rangDer: ReadonlyMap<string, number>): ViolationGroupWithStage[] {
   return groups
     .map((g): ViolationGroupWithStage => {
       const stage = STAGE_OF.get(g.ruleId);
       const acceptedCount = acceptedByRule.get(g.ruleId);
       return { ...g, ...(stage === undefined ? {} : { stage }), ...(acceptedCount ? { acceptedCount } : {}) };
     })
-    .sort((a, b) => (SCHWERE[a.severity] ?? 3) - (SCHWERE[b.severity] ?? 3) || stufenRang(a.ruleId) - stufenRang(b.ruleId));
+    .sort((a, b) => (SCHWERE[a.severity] ?? 3) - (SCHWERE[b.severity] ?? 3) || rangDer.get(a.ruleId)! - rangDer.get(b.ruleId)!);
 }
 
 export const RulesGetViolationsInputSchema = z.object({
@@ -144,55 +143,58 @@ export const GraphTestsInputSchema = z.object({
 // Binding
 // -------------------------------------------------------------------------
 
-export function bindReportTools(ctx: ToolPort) {
+/**
+ * Projektion der EINEN Ergebnisliste — nie eine zweite Erhebung (CR-GC-398).
+ * `grouped` (CR-GC-411) delegiert an die SSOT-Aggregation aus
+ * @sigloch/graphcode-client, dieselbe, die das gve-Dashboard rendert — kein
+ * zweiter Gruppierungspfad in der Familie. Dazu je Gruppe die Stufe, in Arbeitsreihenfolge (CR-GC-750).
+ */
+const project = (findings: MarkedFinding[], detail: Detail, rangDer: ReadonlyMap<string, number>): MarkedFinding[] | ViolationGroupWithStage[] => {
+  if (detail === 'full') return findings;
+  if (detail === 'grouped') {
+    const acceptedByRule = new Map<string, number>();
+    for (const f of findings) if (f.accepted) acceptedByRule.set(f.ruleId, (acceptedByRule.get(f.ruleId) ?? 0) + 1);
+    return inArbeitsreihenfolge(groupViolations(findings), acceptedByRule, rangDer);
+  }
+  return stripViolationContext(findings).map((f, i) => (findings[i]!.accepted ? { ...f, accepted: true as const } : f));
+};
+
+/**
+ * CR-GC-1053: abgenommene Befunde markieren und getrennt zaehlen — dieselbe Bedingung wie die
+ * Fokusmenge (`befundEinordnen`). `open + accepted` ist die Zahl der gelieferten Befunde.
+ */
+const trenne = (graph: Graph, findings: Finding[]): { marked: MarkedFinding[]; open: number; accepted: number; rangDer: Map<string, number> } => {
+  const einordnung = befundEinordnen({
+    og: toOntologyGraph(graph),
+    violations: findings.map((f) => ({ rule_id: f.ruleId, element_id: f.elementId ?? '', severity: f.severity })),
+  });
+  const marked = findings.map((f, i): MarkedFinding => (einordnung[i]!.abgenommen ? { ...f, accepted: true } : f));
+  const accepted = marked.filter((f) => f.accepted).length;
+  return { marked, open: marked.length - accepted, accepted, rangDer: new Map(findings.map((f, i) => [f.ruleId, einordnung[i]!.rang])) };
+};
+
+export function bindRulesGetViolations(ctx: ToolPort): MCPTool<
+  typeof RulesGetViolationsInputSchema,
+  {
+    violations: MarkedFinding[] | ViolationGroupWithStage[];
+    total: number;
+    /** CR-GC-1053: von den gelieferten Befunden ohne / mit Abnahme; Summe = `total`. */
+    open: number;
+    accepted: number;
+    skipped: string[];
+    notInGate: string[];
+    umfang: Umfang;
+    /** CR-GC-1060: nur bei `scope: "all"`. */
+    importCoverage?: ImportCoverage | null;
+    callCoverage?: CallCoverage | null;
+    modeCoverage?: ModeMachineCoverage | null;
+    /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
+    umbau: UmbauHinweis | null;
+  }
+> {
   const { harness, graphVersion, arbeitsmenge } = ctx;
 
-  /**
-   * Projektion der EINEN Ergebnisliste — nie eine zweite Erhebung (CR-GC-398).
-   * `grouped` (CR-GC-411) delegiert an die SSOT-Aggregation aus
-   * @sigloch/graphcode-client, dieselbe, die das gve-Dashboard rendert — kein
-   * zweiter Gruppierungspfad in der Familie. Dazu je Gruppe die Stufe, in Arbeitsreihenfolge (CR-GC-750).
-   */
-  const project = (findings: MarkedFinding[], detail: Detail): MarkedFinding[] | ViolationGroupWithStage[] => {
-    if (detail === 'full') return findings;
-    if (detail === 'grouped') {
-      const acceptedByRule = new Map<string, number>();
-      for (const f of findings) if (f.accepted) acceptedByRule.set(f.ruleId, (acceptedByRule.get(f.ruleId) ?? 0) + 1);
-      return inArbeitsreihenfolge(groupViolations(findings), acceptedByRule);
-    }
-    return stripViolationContext(findings).map((f, i) => (findings[i]!.accepted ? { ...f, accepted: true as const } : f));
-  };
-
-  /**
-   * CR-GC-1053: abgenommene Befunde markieren und getrennt zaehlen — dieselbe Bedingung wie die
-   * Fokusmenge (`abgenommenIn`). `open + accepted` ist die Zahl der gelieferten Befunde.
-   */
-  const trenne = (findings: Finding[]): { marked: MarkedFinding[]; open: number; accepted: number } => {
-    const abgenommen = abgenommenIn(toOntologyGraph(harness.getGraph()));
-    const marked = findings.map((f): MarkedFinding => (abgenommen(f.ruleId, f.elementId ?? '') ? { ...f, accepted: true } : f));
-    const accepted = marked.filter((f) => f.accepted).length;
-    return { marked, open: marked.length - accepted, accepted };
-  };
-
-  const rules_get_violations: MCPTool<
-    typeof RulesGetViolationsInputSchema,
-    {
-      violations: MarkedFinding[] | ViolationGroupWithStage[];
-      total: number;
-      /** CR-GC-1053: von den gelieferten Befunden ohne / mit Abnahme; Summe = `total`. */
-      open: number;
-      accepted: number;
-      skipped: string[];
-      notInGate: string[];
-      umfang: Umfang;
-      /** CR-GC-1060: nur bei `scope: "all"`. */
-      importCoverage?: ImportCoverage | null;
-      callCoverage?: CallCoverage | null;
-      modeCoverage?: ModeMachineCoverage | null;
-      /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
-      umbau: UmbauHinweis | null;
-    }
-  > = {
+  return {
     name: 'rules_get_violations',
     description:
       'The work list: what is broken, each finding with its `fixHint` and candidate targets. Take it ' +
@@ -227,9 +229,9 @@ export function bindReportTools(ctx: ToolPort) {
       // detail:'grouped' (CR-GC-411): die gefilterte Grundgesamtheit ist die
       // Aussage, die Projektion ändert nur ihre Darstellung. Seit CR-GC-613 zaehlt sie die
       // GELIEFERTEN — was ausserhalb liegt, steht in `umfang.ausserhalb`, nie doppelt.
-      const t = trenne(genommen);
+      const t = trenne(harness.getGraph(), genommen);
       return {
-        violations: project(t.marked, input.detail),
+        violations: project(t.marked, input.detail, t.rangDer),
         total: genommen.length,
         open: t.open,
         accepted: t.accepted,
@@ -238,63 +240,66 @@ export function bindReportTools(ctx: ToolPort) {
         notInGate: ev.notInGate,
         ...(input.scope === 'all' ? { importCoverage: ev.importCoverage, callCoverage: ev.callCoverage, modeCoverage: ev.modeCoverage } : {}),
         // CR-GC-934: ueber das ganze Modell, nicht die Arbeitsmenge — ein Umbau-Zug ist nie lokal.
-        umbau: gedaempft(harness, graphVersion(), hinweisAus(ev.findings)),
+        umbau: hinweisAus({ befunde: ev.findings, graphVersion: graphVersion(), letzterAufruf: sitzungsgedaechtnis(harness).suggestAufruf }),
       };
     },
   };
+}
 
-  // READINESS tool — exposes the family readiness report (marks, findings per stage) (CR-GC-107 / MOD-readiness)
-  // over the agent surface. se-review / se-status read it instead of the retired
-  // GET /api/graph/readiness. Delegates to scoreReadiness(harness) → evaluateRules()
-  // (L2 gate) so the score is driven by contracts V3_RULES (R-/RD-), never foreign BQ-*.
+// READINESS tool — exposes the family readiness report (marks, findings per stage) (CR-GC-107 / MOD-readiness)
+// over the agent surface. se-review / se-status read it instead of the retired
+// GET /api/graph/readiness. Delegates to scoreReadiness(harness) → evaluateRules()
+// (L2 gate) so the score is driven by contracts V3_RULES (R-/RD-), never foreign BQ-*.
+export function bindGraphReadiness(ctx: ToolPort): MCPTool<
+  typeof GraphReadinessInputSchema,
+  // CR-GC-748: `marks` (SRR/PDR/CDR/TRR/Bau, je `reached` und `holding`) reist im Bericht des
+  // Clients mit — durchgereicht, hier weder gerechnet noch angereichert.
+  ReadinessReport & {
+    /** CR-GC-757: Befunde je Stufe (1–12, dann `immer`) — aus DEMSELBEN Snapshot wie graph_generate.
+     * Keine Prozentzahl, kein Nenner: gezaehlt wird, was meldet. */
+    stages: SteeringSnapshot['stages'];
+    /** CR-GC-537: der STEUERUNGSRAUM — `worst`/`worstAt`/`mean`/`score`/`measured` plus
+     * einen Term je gemessener Blackbox (`value`, `threshold`, normierter `overshoot`).
+     * Die DRITTE Projektion desselben Regelstroms: readiness misst Abdeckung, dieser
+     * Block Ausprägung. Aus se-engines `steerTerms`/`steerScore`, nie hier gerechnet. */
+    steer: SteerSpaceType;
+    /** CR-GC-613: was die Sitzung angefasst hat und wie viele Funde ausserhalb liegen. Die
+     * SCORES bleiben global — eine geschnittene Compliance-Zahl waere ein falsches Gruen. */
+    umfang: Umfang;
+    graphVersion: number;
+    /** Intent-Coverage-Read-out (CR-GC-295): je bestätigtem Anker, ob/wo er in
+     * UC/REQ/FUNC adressiert ist. KPI, NIE ein Gate-Blocker — Abdeckung sagt
+     * "adressiert", nicht "gut gelöst". null ohne Config/intentAnchors. */
+    intentCoverage: AnchorCoverage[] | null;
+    /** CR-GC-489: die Reichweite neben dem Urteil — wie viel des Import-Graphen die
+     * RC-Auflösung überhaupt ansehen konnte. `null`, wenn die Konformanz gar nicht lief
+     * (dann nennt `skipped` die RC-Regeln). Ohne sie sieht 0 % Bindung aus wie 0 Verstöße. */
+    importCoverage: ImportCoverage | null;
+    /** CR-GC-846: die Reichweite von RC-12 — die Fluss-Paare je Grund, neben `importCoverage`. */
+    callCoverage: CallCoverage | null;
+    /** CR-GC-1090: die Reichweite von MA-01..MA-04 — beurteilte Modus-Automaten und was nicht lesbar war. */
+    modeCoverage: ModeMachineCoverage | null;
+    /** CR-GC-398/428: was NICHT ausgewertet wurde — jede nicht ausgewertete Regel als
+     * `rule:<id>`, seit CR-GC-489 einschließlich der RC-Regeln beim Namen statt hinter
+     * einem Quellen-Token. Leer = vollständig. Ohne dieses Feld ist
+     * violationsByRule nicht interpretierbar. */
+    skipped: string[];
+    /** CR-GC-428: aus welchem Regelkatalog welcher Zahlenblock stammt. Die
+     * Verstoßzahlen kommen aus dem geladenen Gate-Katalog, stages
+     * aus dem vollen contracts-Katalog — bisher stand das nur im Beschreibungs-
+     * text, nie am Ergebnis. */
+    catalogs: RuleCatalogs;
+    /** CR-GC-532: committed traces no pattern admits, held back from the store (CR-GC-530).
+     * R-18 cannot report them — they are not in the graph. Derived, so it survives a restart;
+     * empties with the export that finishes the repair (delete-edge, then graph_export). */
+    heldBackTraces: RejectedTrace[];
+    /** CR-GC-946: nur mit Eingabe `verlauf` — dieselben Zahlen je committetem Stand, ohne Code-Abgleich (`skippedRules`). */
+    verlauf?: Verlauf;
+  }
+> {
+  const { harness, graphVersion, arbeitsmenge } = ctx;
 
-  const graph_readiness: MCPTool<
-    typeof GraphReadinessInputSchema,
-    // CR-GC-748: `marks` (SRR/PDR/CDR/TRR/Bau, je `reached` und `holding`) reist im Bericht des
-    // Clients mit — durchgereicht, hier weder gerechnet noch angereichert.
-    ReadinessReport & {
-      /** CR-GC-757: Befunde je Stufe (1–12, dann `immer`) — aus DEMSELBEN Snapshot wie graph_generate.
-       * Keine Prozentzahl, kein Nenner: gezaehlt wird, was meldet. */
-      stages: SteeringSnapshot['stages'];
-      /** CR-GC-537: der STEUERUNGSRAUM — `worst`/`worstAt`/`mean`/`score`/`measured` plus
-       * einen Term je gemessener Blackbox (`value`, `threshold`, normierter `overshoot`).
-       * Die DRITTE Projektion desselben Regelstroms: readiness misst Abdeckung, dieser
-       * Block Ausprägung. Aus se-engines `steerTerms`/`steerScore`, nie hier gerechnet. */
-      steer: SteerSpaceType;
-      /** CR-GC-613: was die Sitzung angefasst hat und wie viele Funde ausserhalb liegen. Die
-       * SCORES bleiben global — eine geschnittene Compliance-Zahl waere ein falsches Gruen. */
-      umfang: Umfang;
-      graphVersion: number;
-      /** Intent-Coverage-Read-out (CR-GC-295): je bestätigtem Anker, ob/wo er in
-       * UC/REQ/FUNC adressiert ist. KPI, NIE ein Gate-Blocker — Abdeckung sagt
-       * "adressiert", nicht "gut gelöst". null ohne Config/intentAnchors. */
-      intentCoverage: AnchorCoverage[] | null;
-      /** CR-GC-489: die Reichweite neben dem Urteil — wie viel des Import-Graphen die
-       * RC-Auflösung überhaupt ansehen konnte. `null`, wenn die Konformanz gar nicht lief
-       * (dann nennt `skipped` die RC-Regeln). Ohne sie sieht 0 % Bindung aus wie 0 Verstöße. */
-      importCoverage: ImportCoverage | null;
-      /** CR-GC-846: die Reichweite von RC-12 — die Fluss-Paare je Grund, neben `importCoverage`. */
-      callCoverage: CallCoverage | null;
-      /** CR-GC-1090: die Reichweite von MA-01..MA-04 — beurteilte Modus-Automaten und was nicht lesbar war. */
-      modeCoverage: ModeMachineCoverage | null;
-      /** CR-GC-398/428: was NICHT ausgewertet wurde — jede nicht ausgewertete Regel als
-       * `rule:<id>`, seit CR-GC-489 einschließlich der RC-Regeln beim Namen statt hinter
-       * einem Quellen-Token. Leer = vollständig. Ohne dieses Feld ist
-       * violationsByRule nicht interpretierbar. */
-      skipped: string[];
-      /** CR-GC-428: aus welchem Regelkatalog welcher Zahlenblock stammt. Die
-       * Verstoßzahlen kommen aus dem geladenen Gate-Katalog, stages
-       * aus dem vollen contracts-Katalog — bisher stand das nur im Beschreibungs-
-       * text, nie am Ergebnis. */
-      catalogs: RuleCatalogs;
-      /** CR-GC-532: committed traces no pattern admits, held back from the store (CR-GC-530).
-       * R-18 cannot report them — they are not in the graph. Derived, so it survives a restart;
-       * empties with the export that finishes the repair (delete-edge, then graph_export). */
-      heldBackTraces: RejectedTrace[];
-      /** CR-GC-946: nur mit Eingabe `verlauf` — dieselben Zahlen je committetem Stand, ohne Code-Abgleich (`skippedRules`). */
-      verlauf?: Verlauf;
-    }
-  > = {
+  return {
     name: 'graph_readiness',
     description:
       'Where does the project stand? Coverage and severity from ONE rule run: the marks ' +
@@ -342,7 +347,7 @@ export function bindReportTools(ctx: ToolPort) {
         // Bericht, dieselbe wie im Viewer und im Schritt (CR-GC-766); der Bericht zaehlt zusaetzlich den
         // Code-Abgleich (RC), den der Schritt je Batch nicht fahren kann.
         stages: countByStage(report.violations).map((s) => ({ name: s.name, findings: s.findings })),
-        steer: steerSpaceOf(snapshot),
+        steer: snapshot.steer,
         graphVersion: graphVersion(),
         intentCoverage: coverage,
         skipped: ev.skipped,
@@ -371,23 +376,26 @@ export function bindReportTools(ctx: ToolPort) {
       };
     },
   };
+}
 
-  // TEST-DEDUCTION tool — selective test set (CR-GC-134 + CR-GC-204 / FUNC-deduce-tests
-  // + FUNC-resolve-tests-from-code). Resolves the impacted TEST nodes via the SINGLE
-  // harness.testImpact() traversal (one getSubgraph primitive, no parallel blast-radius):
-  // a CODE changeset (MOD/FUNC) is walked DIRECTIONALLY `node →satisfy/allocate→ REQ
-  // →verify→ TEST`, a REQ changeset degenerates to its verify-dependents. Each impacted
-  // TEST is resolved via its `testRefs` runnable bindings to concrete files; the emitted
-  // command runs ONLY those affected test files — never the full suite. TESTs without a
-  // testRefs (unbound) surface under `unresolved`, never lost.
-  //
-  // git-diff → node: the changeSet is graph node uids, not paths. The agent maps a
-  // changed source file to its node by the repo's MOD/FUNC naming convention
-  // (`src/codec.ts` → `MOD-codec`, a function → its `FUNC-*`); `graph_elements({search})`
-  // looks the uid up when the convention is ambiguous. graph_tests stays path-agnostic so
-  // the same deduction works for any consumer regardless of its file layout.
+// TEST-DEDUCTION tool — selective test set (CR-GC-134 + CR-GC-204 / FUNC-deduce-tests
+// + FUNC-resolve-tests-from-code). Resolves the impacted TEST nodes via the SINGLE
+// harness.testImpact() traversal (one getSubgraph primitive, no parallel blast-radius):
+// a CODE changeset (MOD/FUNC) is walked DIRECTIONALLY `node →satisfy/allocate→ REQ
+// →verify→ TEST`, a REQ changeset degenerates to its verify-dependents. Each impacted
+// TEST is resolved via its `testRefs` runnable bindings to concrete files; the emitted
+// command runs ONLY those affected test files — never the full suite. TESTs without a
+// testRefs (unbound) surface under `unresolved`, never lost.
+//
+// git-diff → node: the changeSet is graph node uids, not paths. The agent maps a
+// changed source file to its node by the repo's MOD/FUNC naming convention
+// (`src/codec.ts` → `MOD-codec`, a function → its `FUNC-*`); `graph_elements({search})`
+// looks the uid up when the convention is ambiguous. graph_tests stays path-agnostic so
+// the same deduction works for any consumer regardless of its file layout.
+export function bindGraphTests(ctx: ToolPort): MCPTool<typeof GraphTestsInputSchema, TestSelection> {
+  const { harness } = ctx;
 
-  const graph_tests: MCPTool<typeof GraphTestsInputSchema, TestSelection> = {
+  return {
     name: 'graph_tests',
     description:
       'Deduce the minimal selective test set for a change (FUNC-deduce-tests / CR-GC-134 + ' +
@@ -467,14 +475,4 @@ export function bindReportTools(ctx: ToolPort) {
       });
     },
   };
-
-  const hilfe = bindHelpTools();
-
-
-  return {
-    rules_get_violations,
-    graph_readiness,
-    graph_tests,
-    ...hilfe,
-  } satisfies MCPToolRegistry;
 }

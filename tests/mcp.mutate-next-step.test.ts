@@ -20,7 +20,7 @@ import { DEFAULT_METRIC_POLICY, RULE_HELP, TASK_ENTRY } from '@sigloch/contracts
 import { VORSCHLAG_SEED, offenePunkteNachAnwendung } from '../src/loop/next-step.js';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import { SEED_STAGES } from '../src/loop/generate-step-core.js';
-import { focusMemoryOf } from '../src/loop/stagnation.js';
+import { sitzungsgedaechtnis, type Sitzungsgedaechtnis } from '../src/loop/sitzungsgedaechtnis.js';
 import { alsFormatE } from './helpers/format-e.js';
 
 type Antwort = Record<string, unknown>;
@@ -37,6 +37,8 @@ const SYS = knoten('SYS-s', 'SYS', 'S', 'Ein System, das Bestellungen fuer Kunde
 const mutiere = async (cmds: object[], dryRun = false): Promise<Antwort> =>
   (await tools.graph_mutate.handler({ formatE: alsFormatE(cmds, harness), consumerId: 'test', ...(dryRun ? { dryRun } : {}) })) as Antwort;
 const punkte = (a: Antwort): Punkt[] => a.offenePunkte as Punkt[];
+const offen = (graph: ReturnType<typeof todoLocalV9>, gedaechtnis: Sitzungsgedaechtnis) =>
+  offenePunkteNachAnwendung({ graph, policy: DEFAULT_METRIC_POLICY, threshold: 0.8, repoRoot: '/nicht-da', graphVersion: 1, gedaechtnis });
 const eintritte: string[] = Object.values(TASK_ENTRY).filter((e): e is string => e !== null);
 
 /** Was ein Satz der Liste nie enthaelt: Werkzeugaufrufe, Fix-Vorlagen, Abnahme, Regel-IDs. */
@@ -165,8 +167,8 @@ describe('CR-GC-1169: offene Punkte an der angewandten Mutation, fuer den Agente
 
   it('CR-GC-734 gedreht: ein Eintrittspunkt steht in jeder Antwort, die ihn zaehlt — auch beim vierten und fuenften Mal', () => {
     const graph = todoLocalV9();
-    const memory = focusMemoryOf({});
-    const zug = () => offenePunkteNachAnwendung(graph, DEFAULT_METRIC_POLICY, memory);
+    const memory = sitzungsgedaechtnis({});
+    const zug = () => offen(graph, memory);
     const af01 = (liste: Punkt[]) => liste.find((p) => p.ruleId === 'AF-01');
     const zaehler: number[] = [];
     for (let i = 0; i < 5; i++) zaehler.push(af01(zug())?.genannt ?? 0);
@@ -178,17 +180,17 @@ describe('CR-GC-1169: offene Punkte an der angewandten Mutation, fuer den Agente
 
   it('je laenger aufgeschoben, desto weiter oben: hoeherer Zaehler zuerst', () => {
     const graph = todoLocalV9();
-    const memory = focusMemoryOf({});
-    const zug = () => offenePunkteNachAnwendung(graph, DEFAULT_METRIC_POLICY, memory);
+    const memory = sitzungsgedaechtnis({});
+    const zug = () => offen(graph, memory);
     zug();
     zug();
     const liste = zug();
     expect(liste.length).toBeGreaterThan(1);
     expect(liste.map((p) => p.genannt)).toEqual([...liste.map((p) => p.genannt)].sort((a, b) => b - a));
     // Ein Punkt, der neu dazukommt (Zaehler 1), steht unter den bereits aufgeschobenen.
-    const memory2 = focusMemoryOf({});
+    const memory2 = sitzungsgedaechtnis({});
     const leer = { nodes: [], edges: [] } as never;
-    const nach = offenePunkteNachAnwendung(leer, DEFAULT_METRIC_POLICY, memory2);
+    const nach = offen(leer, memory2);
     expect(nach.every((p) => p.genannt === 1)).toBe(true);
   });
 
@@ -216,7 +218,7 @@ describe('CR-GC-1169: offene Punkte an der angewandten Mutation, fuer den Agente
   });
 
   it('ist der Kern fertig, stehen die Eintrittspunkte als Batch in der Liste', () => {
-    const liste = offenePunkteNachAnwendung(todoLocalV9(), DEFAULT_METRIC_POLICY, focusMemoryOf({}));
+    const liste = offen(todoLocalV9(), sitzungsgedaechtnis({}));
     expect(liste.map((p) => p.ruleId)).toEqual(['AF-01', 'AF-02', 'AF-03', 'AF-04']);
   });
 

@@ -18,34 +18,32 @@ import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import type { ZodObject, ZodRawShape, ZodType } from 'zod/v4';
+import { z, type ZodObject, type ZodRawShape, type ZodType } from 'zod/v4';
 import type { AuditLog, Graph } from '@sigloch/graph-api-core';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { createHarness } from './create-harness.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { bindToolsToHarness } from './mcp-tools.js';
-import { strengesSchema, type MCPTool, type MCPToolRegistry } from '../kernel/tool-contract.js';
+import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { registerAutoExport, type AutoExportHandle } from '../projections/auto-export.js';
 import { StoreOwnershipError } from '../kernel/store-lock.js';
 import { SessionLifecycle } from './session-lifecycle.js';
 import { attachGve } from './gve.js';
-import { RepoPfadSchema } from './repo-pfad-contract.js';
+import { RepoPfadSchema, type RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { startHostSocket, buildProxyRegistry, promoteNurMitAktuellemCode, HOST_SOCK_BASENAME, type HostSocket } from './host-shim.js';
 import { eigenerCodeVeraltet } from './status.js';
 import { HostBridge } from './host.js';
 import { LiveFeed } from './live-feed.js';
 import { loadGraphcodeConfig } from '../kernel/config.js';
 import type { LiveUpdateEvent } from './emit.js';
-import { readPackageVersion } from '../kernel/package-version.js';
+import { paketStand } from '../kernel/package-version.js';
 import { CLI_ONLY_TOOLS } from './service-verbs.js';
-
-// Der Handshake nennt dieselbe Zahl wie Lock-Stempel und `status` — ein Leser für alle (CR-GC-376).
-export { readPackageVersion };
 
 // Identity advertised to MCP clients during the initialize handshake.
 const SERVER_NAME = 'graphcode';
 
-const SERVER_VERSION = readPackageVersion();
+// Dieselbe Zahl wie Lock-Stempel und `status` — ein Leser für alle (CR-GC-376).
+const SERVER_VERSION = paketStand().version;
 
 /**
  * Turn a bound `MCPToolRegistry` into a live `McpServer`. Each registry tool's
@@ -77,6 +75,26 @@ const SERVER_VERSION = readPackageVersion();
  */
 export function serializeToolResult(result: unknown): string {
   return JSON.stringify(result);
+}
+
+/**
+ * CR-GC-623 — ein unbekannter Argumentname ist ein Fehler, keine leere Eingabe.
+ *
+ * Ein Zod-Objekt ist per Default nicht `strict`: aus `{id:'graph_metrics'}` wird `{}`, und
+ * `graph_help` beantwortet dann den Zweig "ohne Token" — die kontextuelle Massnahmenliste des
+ * ganzen Projekts statt der Erklaerung EINES Werkzeugs. Gemessen im Lauf `gefuehrt-0`
+ * (2026-09-22): sieben `graph_help` hintereinander, 11.002 Zeichen. Der Agent hat richtig
+ * gefragt, vier Werkzeugbeschreibungen haben ihm den falschen Parameternamen genannt, und die
+ * Grenze hat den Fehlgriff verschluckt.
+ *
+ * Das strenge Schema ist die EINZIGE Stelle dafuer, und es ist die richtige: das SDK parst die
+ * Argumente, BEVOR unser Callback sie sieht — eine eigene Pruefung danach kaeme immer zu spaet
+ * (nachgemessen: sie sah bereits `{}`). Ausserdem traegt die veroeffentlichte JSON-Schema-Zusage
+ * damit `additionalProperties: false`, ein Client kann den Fehlgriff also selbst abfangen.
+ */
+export function strengesSchema(tool: Pick<MCPTool, 'inputSchema'>): ZodType {
+  const schema = tool.inputSchema as unknown as ZodObject<ZodRawShape>;
+  return typeof schema.strict === 'function' ? schema.strict() : (schema as unknown as ZodType);
 }
 
 export function bindRegistryToMcpServer(registry: MCPToolRegistry): McpServer {
@@ -260,7 +278,7 @@ export async function serveStdio(opts?: {
     const socketPath = join(repoRoot, '.graphcode', HOST_SOCK_BASENAME);
     registry = buildProxyRegistry({
       socketPath,
-      promote: promoteNurMitAktuellemCode(electAndBoot, eigenerCodeVeraltet),
+      promote: promoteNurMitAktuellemCode(electAndBoot, () => eigenerCodeVeraltet()),
     });
     process.stderr.write(
       `[graphcode] client: store owned by pid ${err.owner.pid} — proxying stdio to ${socketPath}\n`,
@@ -333,10 +351,9 @@ export function firstStepHint(graph: Graph): string {
   return `[graphcode] Erster Schritt — sag deinem Agenten:\n[graphcode]   Lies GRAPHCODE.md, dann: ${step}\n`;
 }
 
-/** Extract the raw Zod shape a `z.object`/`z.looseObject` was built from. */
-function rawShapeOf(tool: MCPTool): ZodRawShape {
-  return (tool.inputSchema as unknown as ZodObject<ZodRawShape>).shape ?? {};
-}
+/** Der Name, unter dem ein Repo sein Modell führt: nicht leer (CR-GC-1236). */
+export const MitgliedsnameSchema = z.string().min(1);
+export type Mitgliedsname = z.infer<typeof MitgliedsnameSchema>;
 
 /**
  * Derive the family-member identity for the repo being served: the unscoped
@@ -344,7 +361,7 @@ function rawShapeOf(tool: MCPTool): ZodRawShape {
  * directory name, else `graphcode`. Used as the harness scope so re-export and
  * other tools default to a repo-specific name instead of the generic fallback.
  */
-export function deriveMemberName(repoRoot: string): string {
+export function deriveMemberName(repoRoot: RepoPfad): Mitgliedsname {
   try {
     const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as { name?: unknown };
     if (typeof pkg.name === 'string' && pkg.name.trim()) {

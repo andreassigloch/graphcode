@@ -257,10 +257,11 @@ describe('TEST-distribution: npx distribution', () => {
     expect(literalVersion).toBe(false);
 
     // And the value the server advertises must equal the manifest.
-    const { readPackageVersion } = (await import(pathToFileURL(built).href)) as {
-      readPackageVersion: () => string;
+    const { paketStand } = (await import(pathToFileURL(join(REPO_ROOT, 'dist', 'kernel', 'package-version.js')).href)) as {
+      paketStand: () => { version: string };
     };
-    expect(readPackageVersion()).toBe(pkgVersion);
+    expect(src).toMatch(/SERVER_VERSION\s*=\s*paketStand\(\)\.version/);
+    expect(paketStand().version).toBe(pkgVersion);
   });
 
   it(

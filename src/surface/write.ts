@@ -15,16 +15,16 @@ import type { MutateCommand, MutateResult, RuleViolation } from '@sigloch/contra
 import { GraphVersionSchema } from '@sigloch/contracts/harness';
 import { readTestRefs } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
-import { readBranchLog, replayBranchLog, type MergeReport } from '../kernel/merge.js';
+import { replayBranchLog, type MergeReport } from '../kernel/merge.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { computeSteeringDelta, takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { stripViolationContext, groupViolationsByRule, type GroupedViolation } from '../kernel/evaluation.js';
 import { GraphMutateAnswerSchema, type BindingReport, type GraphMutateAnswer } from './mutate-answer.js';
-import { steerAdvisoryIsSilent, type SteerAdvisory } from '../kernel/measure/fit-advisory.js';
+import type { SteerAdvisory } from '../kernel/measure/fit-advisory.js';
 import { workOrderIsSilent, type WorkOrder } from '../kernel/measure/work-order.js';
-import { mitBericht } from '../kernel/measure/zug-bericht.js';
-import { offenePunkteNachAnwendung, zugImGedaechtnis } from '../loop/next-step.js';
-import { focusMemoryOf } from '../loop/stagnation.js';
+import { zugBericht } from '../kernel/measure/zug-bericht.js';
+import { offenePunkteNachAnwendung } from '../loop/next-step.js';
+import { sitzungsgedaechtnis } from '../loop/sitzungsgedaechtnis.js';
 import type { RespondsToViolation } from '../projections/trajectory.js';
 import type { ToolContext } from './tool-context.js';
 import { formatEToCommands } from '../kernel/format-e-commands.js';
@@ -175,10 +175,11 @@ function summarizeViolations<T extends { violations: MutateResult['violations'] 
  * Fassung, denn der Trail ist Evidenz und kein Antwort-Budget — dieselbe Trennung, die
  * CR-GC-309 fuer die Violations gezogen hat.
  *
- * Was „nichts melden" heisst, steht je Block bei seinem ERZEUGER (`steerAdvisoryIsSilent`,
- * `workOrderIsSilent`) und nicht hier — hier wird nur angewandt.
+ * Beim Steuerwert heisst „nichts melden" bewusst ENG (CR-GC-576): `before`, `after` und `improvement` exakt null,
+ * und der Zug entfernt nichts. `improvement === 0` allein genuegt nicht: bei stehendem Ueberschuss traegt der
+ * Block den Pegel und `worstAt`. Bei der Dateiliste sagt es `workOrderIsSilent`.
  */
-function dropSilentAdvisories<T extends object>(result: T): T {
+export function dropSilentAdvisories<T extends object>(result: T): T {
   const r = result as T & {
     steerAdvisory?: SteerAdvisory;
     workOrder?: WorkOrder;
@@ -187,7 +188,8 @@ function dropSilentAdvisories<T extends object>(result: T): T {
   const out = { ...r };
   // CR-GC-590: `confidence` ist eine Konstante (0 oder 1) ohne einen einzigen Leser — weg.
   delete out.confidence;
-  if (out.steerAdvisory && steerAdvisoryIsSilent(out.steerAdvisory)) delete out.steerAdvisory;
+  const s = out.steerAdvisory;
+  if (s && s.before === 0 && s.after === 0 && s.improvement === 0 && !s.removesElements) delete out.steerAdvisory;
   if (out.workOrder && workOrderIsSilent(out.workOrder)) delete out.workOrder;
   return out as T;
 }
@@ -377,7 +379,9 @@ export async function mutiereAmGate(
     // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
     // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
     const outcome = await harness.mutateWithStates(commands, { dryRun: input.dryRun, modus });
-    const result = mitBericht(outcome, harness.getMetricPolicy(), { probe: input.dryRun });
+    // Ein geblockter Zug hat kein Paar und bleibt ohne Bericht.
+    const bericht = outcome.states ? zugBericht({ ...outcome.states, policy: harness.getMetricPolicy(), probe: input.dryRun }) : {};
+    const result = { ...outcome.result, ...bericht };
     if (input.dryRun) {
       // Der Gate-dryRun lässt den Applied-Zustand in-memory (CR-GC-234) —
       // GENAU JETZT messen (bei block hat das Gate schon zurückgerollt ⇒
@@ -412,10 +416,12 @@ export async function mutiereAmGate(
     // uebergehen nicht. Nichts davon geht ins Eingabefeld. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
     let offenePunkte = {};
     if (result.success) {
-      const memory = focusMemoryOf(harness);
-      // Der Zug meldet sich weiter im Gedaechtnis des Autopiloten (Stagnation, CR-GC-596); der Agent liest es nicht.
-      zugImGedaechtnis(harness.getGraph(), harness.getMetricPolicy(), harness.getFocusThreshold(), harness.getRepoRoot(), memory, graphVersion());
-      offenePunkte = { offenePunkte: offenePunkteNachAnwendung(harness.getGraph(), harness.getMetricPolicy(), memory) };
+      offenePunkte = {
+        offenePunkte: offenePunkteNachAnwendung({
+          graph: harness.getGraph(), policy: harness.getMetricPolicy(), threshold: harness.getFocusThreshold(),
+          repoRoot: harness.getRepoRoot(), graphVersion: graphVersion(), gedaechtnis: sitzungsgedaechtnis(harness),
+        }),
+      };
     }
     return {
       ...out,
@@ -468,15 +474,14 @@ export function bindWriteTools(ctx: ToolContext) {
       '`M source + target` (the target absorbs the source).',
     inputSchema: GraphMergeInputSchema,
     async handler(input) {
-      const logPath = isAbsolute(input.log) ? input.log : join(harness.getRepoRoot(), input.log);
-      const entries = readBranchLog(logPath, input.sinceVersion);
+      const log = isAbsolute(input.log) ? input.log : join(harness.getRepoRoot(), input.log);
       return serializeToolWrite(async () => {
         // CR-GC-434: respondsTo per replayed batch — the batches are sequential, so
         // each batch's before-state is the previous batch's after-state. editSource
         // stays ABSENT: the batch was authored on the branch, this session cannot
         // know whether a template produced it (absence = not recorded, never a guess).
         let mergeBaseline = input.dryRun ? null : harness.evaluateRules();
-        const report = await replayBranchLog(harness, entries, {
+        const report = await replayBranchLog(harness, { log, sinceVersion: input.sinceVersion }, {
           dryRun: input.dryRun,
           // Real merge: every replayed batch lands in the TARGET's durable log like
           // any gated write (applied → version++, conflicted → logged rejected).
@@ -492,7 +497,6 @@ export function bindWriteTools(ctx: ToolContext) {
                 mergeBaseline = after;
               },
         });
-        report.sinceVersion = input.sinceVersion;
         // Dry run: the gate's dryRun mode accumulated the preview in the in-memory
         // working copy — restore it from the (untouched) disk store.
         if (input.dryRun) await harness.loadGraph();

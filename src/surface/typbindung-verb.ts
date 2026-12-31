@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import { z } from 'zod/v4';
 import { chainRoles, funcCalls, readRealRef } from '@sigloch/contracts/se';
 import { extractCodeFacts, toOntologyGraph } from '../kernel/conformance.js';
-import { snapshotPathOf, snapshotToGraph } from '../projections/test-selection-audit.js';
+import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { typbindungen, type TypbindungErgebnis } from '../projections/typbindung.js';
 
 /** Ziel ohne `--ziel`, relativ zum Repo. */
@@ -47,11 +47,11 @@ export class TypbindungAufrufFehler extends Error {
 export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): TypbindungErgebnis {
   let pfad: string;
   try {
-    pfad = snapshotPathOf(repoRoot);
+    pfad = join(repoRoot, snapshotPfad({ repoRoot }));
   } catch (err) {
     throw new TypbindungAufrufFehler(err instanceof Error ? err.message : String(err));
   }
-  const graph = snapshotToGraph(JSON.parse(readFileSync(pfad, 'utf8')));
+  const graph = leseSnapshot(JSON.parse(readFileSync(pfad, 'utf8'))).graph;
   const onto = toOntologyGraph(graph);
   const facts = extractCodeFacts(graph, repoRoot);
 

@@ -311,7 +311,7 @@ export function renderTestMatrix(graph: Graph, name: string, config: GraphcodeCo
     if (testUids.length === 0) return '—';
     const results = testUids.map((uid) => {
       const node = idxByUid.get(uid);
-      return node ? resultOf(node) : 'not-run';
+      return node ? resultOf(node.attributes) : 'not-run';
     });
     if (results.some((r) => r === 'failed')) return '✗ failed';
     if (results.every((r) => r === 'passed')) return '✓ passed';

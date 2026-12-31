@@ -24,7 +24,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript';
+import { z } from 'zod/v4';
 import type { CallEdge } from '@sigloch/contracts/se';
+import type { RepoPfad } from './repo-pfad-contract.js';
 
 /** Ein Aufrufziel: ein Eintrag der Call Hierarchy, oder eine Signatur ohne Aufrufziel (`ersatz`). */
 interface Target {
@@ -140,14 +142,17 @@ function scopeFiles(repoRoot: string, config: ts.ParsedCommandLine): string[] {
   return config.fileNames.filter((f) => inRepo(f) && !f.endsWith('.d.ts'));
 }
 
+/** Die Dateien, deren Aufrufe geprüft werden: Pfade ab der Repo-Wurzel. */
+export const AufrufbereichSchema = z.array(z.string().min(1));
+
 /**
  * `callScope` ohne die Suche (CR-GC-848): dieselbe Menge, die `extractCallFacts` liefert, aus der tsconfig allein.
  * Für die Frage, OB eine Datei geprüft wird (Commit-Prüfung, `codeState.dirty`), ohne die 1,3 s der Suche.
- * `undefined` ohne `tsconfig.json`.
+ * Leer ohne `tsconfig.json`: dann prüft niemand Aufrufe.
  */
-export function readCallScope(repoRoot: string): string[] | undefined {
-  if (!existsSync(join(repoRoot, 'tsconfig.json'))) return undefined;
-  return scopeFiles(repoRoot, readConfig(repoRoot)).map((f) => relative(repoRoot, f)).sort();
+export function readCallScope(repoRoot: RepoPfad): string[] {
+  if (!existsSync(join(repoRoot, 'tsconfig.json'))) return [];
+  return AufrufbereichSchema.parse(scopeFiles(repoRoot, readConfig(repoRoot)).map((f) => relative(repoRoot, f)).sort());
 }
 
 /**

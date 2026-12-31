@@ -20,35 +20,31 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { z } from 'zod/v4';
+
+/** Die Anfrage an `paketStand`: die Datei, von der die Suche aufwärts geht (CR-GC-1236). */
+export const PaketStandAnfrageSchema = z.string().min(1);
+export type PaketStandAnfrage = z.infer<typeof PaketStandAnfrageSchema>;
+
+/** Paketwurzel und Version aus ihrer `package.json` (CR-GC-1236). */
+export const PaketStandSchema = z.object({ wurzel: z.string().min(1), version: z.string().min(1) });
+export type PaketStand = z.infer<typeof PaketStandSchema>;
 
 /**
- * Die Paketwurzel des LAUFENDEN Codes: das nächste Verzeichnis oberhalb dieser
- * Datei, das eine `package.json` trägt — hält im Dev-Baum (`src/kernel/…`) wie im
- * veröffentlichten Paket (`dist/kernel/…`), unabhängig von der Verzeichnistiefe.
+ * Wurzel und Version des Pakets, zu dem eine Datei gehört — ohne Angabe die des LAUFENDEN Codes:
+ * das nächste Verzeichnis oberhalb, das eine `package.json` trägt. Hält im Dev-Baum
+ * (`src/kernel/…`) wie im veröffentlichten Paket (`dist/kernel/…`), unabhängig von der Tiefe.
  */
-export function packageRootDir(): string {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  while (!existsSync(join(dir, 'package.json'))) {
-    const parent = dirname(dir);
-    if (parent === dir) throw new Error('graphcode: no package.json above ' + fileURLToPath(import.meta.url));
-    dir = parent;
+export function paketStand(vonDatei: PaketStandAnfrage = fileURLToPath(import.meta.url)): PaketStand {
+  let wurzel = dirname(vonDatei);
+  while (!existsSync(join(wurzel, 'package.json'))) {
+    const parent = dirname(wurzel);
+    if (parent === wurzel) throw new Error('graphcode: no package.json above ' + vonDatei);
+    wurzel = parent;
   }
-  return dir;
-}
-
-/**
- * Die eigene `version` aus der package.json neben dem laufenden Code.
- *
- * Bewusst OHNE Fallback: ist die package.json unlesbar, ist laut zu scheitern
- * richtiger, als eine geratene Version zu behaupten — eine Version, der man nicht
- * trauen kann, ist der Defekt, den diese Datei ausräumt.
- */
-export function readPackageVersion(): string {
-  const pkgPath = join(packageRootDir(), 'package.json');
-  const raw = readFileSync(pkgPath, 'utf8');
-  const version = (JSON.parse(raw) as { version?: unknown }).version;
-  if (typeof version !== 'string' || version.length === 0) {
-    throw new Error(`graphcode: package.json at ${pkgPath} has no usable "version"`);
-  }
-  return version;
+  const pkgPath = join(wurzel, 'package.json');
+  const { version } = JSON.parse(readFileSync(pkgPath, 'utf8')) as { version?: unknown };
+  const stand = PaketStandSchema.safeParse({ wurzel, version });
+  if (!stand.success) throw new Error(`graphcode: package.json at ${pkgPath} has no usable "version"`);
+  return stand.data;
 }

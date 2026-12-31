@@ -33,21 +33,23 @@ Umlagern bestehender Funktionen zwischen Blöcken (ITEM-2026-2130, eigener Schri
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- Ein Werkzeug, eine Anbindung: je Werkzeug eine exportierte Fabrik statt Sammel-Fabriken. Zwölf Funktionen hängen jetzt an ihrer eigenen Fabrik.
+- `import-code` und `import-sysml` rufen den Export über denselben Werkzeug-Kontext wie der Host. Ein zweiter Weg zum Export entfällt.
+- `openMeasured` weist ein unbekanntes Optionsfeld ab. Bisher blieb ein Tippfehler im Feldnamen ohne Folge.
+- FUNC-eingebetteter-server, FUNC-messaufbau und FUNC-import-code-verb stehen auf der Altlast der Typbindung. Bei FUNC-import-code-verb beschreibt der Anfrage-Vertrag das ganze Kommando statt der Optionen; das war vorher „nicht prüfbar“ und ist jetzt sichtbar.
+- RD-04 bleibt an FUNC-block-speicherwerk und MOD-surface offen: beide lagen schon über der Grenze, Umlagern ist nicht beauftragt.
+
 ---
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** kein Host in /Users/andreas/Developer/strang/altbestand/graphcode (keine host.sock).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+- Neu: FUNC-eingebetteter-server (REQ-eingebetteter-server-gleiche-werkzeuge), FUNC-messaufbau (REQ-messung-mit-herkunft), SCHEMA-messaufbau-anfrage, SCHEMA-messung-stempel, acht Flüsse.
+- Entfallen: FLOW-bind-request-import-sysml, die Sammel-Fabriken der Werkzeuge, die ungenutzte Funktion `rawShapeOf`.
+- Angepasst: FLOW-bind-request-import-code geht an FUNC-tool-context; FLOW-tool-context hat fünf weitere Abnehmer.
+- RC-13: 42 vorher, 33 nachher. RC-12: 0.

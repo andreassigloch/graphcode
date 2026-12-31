@@ -14,11 +14,11 @@
  */
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import type { z } from 'zod/v4';
-import type { bindMetricsTools, GraphMetricsAnswer } from '../src/projections/metrics.js';
+import type { bindGraphMetrics, GraphMetricsAnswer } from '../src/projections/metrics.js';
 import type { bindReadTools } from '../src/surface/read.js';
 import type { ToolRegistry } from '../src/surface/mcp-tools.js';
 
-type Metrics = ReturnType<typeof bindMetricsTools>['graph_metrics'];
+type Metrics = ReturnType<typeof bindGraphMetrics>;
 type Elements = ReturnType<typeof bindReadTools>['graph_elements'];
 
 describe('TEST-werkzeug-register-typ', () => {

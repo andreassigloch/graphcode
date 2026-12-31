@@ -14,10 +14,11 @@ import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
+import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { rechneVerlauf, type VerlaufCache, type VerlaufStand } from '../src/projections/verlauf.js';
-import { verlaufAmRepo } from '../src/projections/verlauf-repo.js';
+import { verlaufAmRepo, verlaufFuerRepo } from '../src/projections/verlauf-repo.js';
 import { VERLAUF_CACHE_DATEI } from '../src/projections/verlauf-cache.js';
 
 const req = (i: number) => ({ id: `REQ-r${i}`, type: 'REQ', name: `Anforderung ${i}`, description: `Das System muss ${i} tun.` });
@@ -159,6 +160,24 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
     expect(existsSync(join(repo, '.graphcode'))).toBe(false);
     const b = verlaufAmRepo({ repoRoot: repo, storeDir, policy: DEFAULT_METRIC_POLICY, policySource: 'default', window: null });
     expect([a.measured, b.measured, b.fromCache]).toEqual([3, 0, 3]);
+  });
+
+  it('ohne Host gelten die Schwellen des Repos, und ohne Store-Verzeichnis entsteht keines (CR-GC-1239)', () => {
+    const repo = repoMitDreiStaenden();
+    const mitHost = verlaufAmRepo({ repoRoot: repo, storeDir: null, policy: DEFAULT_METRIC_POLICY, policySource: 'default', window: null });
+    expect(verlaufFuerRepo(repo).states).toEqual(mitHost.states);
+    expect(existsSync(join(repo, '.graphcode'))).toBe(false);
+
+    // Jede geaenderte Schwelle des Repos verlangt eine neue Messung; dieselbe kommt aus dem Zwischenspeicher.
+    mkdirSync(join(repo, '.graphcode'));
+    const mitSchwelle = (riskRpn: number) => {
+      writeFileSync(join(repo, 'graphcode.config.jsonc'), JSON.stringify({ ...DEFAULT_CONFIG, metricPolicy: { ...DEFAULT_METRIC_POLICY, riskRpn } }));
+      const v = verlaufFuerRepo(repo);
+      return [v.policySource, v.measured, v.fromCache];
+    };
+    expect(mitSchwelle(50)).toEqual(['config', 3, 0]);
+    expect(mitSchwelle(60)).toEqual(['config', 3, 0]);
+    expect(mitSchwelle(60)).toEqual(['config', 0, 3]);
   });
 
   it('graph_readiness: ohne verlauf kein Feld, mit verlauf die Reihe', async () => {

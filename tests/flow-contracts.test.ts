@@ -17,8 +17,7 @@ import { join, dirname } from 'node:path';
 import {
   setExportPending,
   clearExportPending,
-  isExportPending,
-  readExportPending,
+  exportMarke,
   EXPORT_PENDING_REL,
 } from '../src/kernel/export-marker.js';
 import { ExportPending } from '../src/kernel/export-pending-contract.js';
@@ -41,7 +40,7 @@ describe('SCHEMA-export-pending: die Drift-Marke sagt, WIE WEIT der Snapshot zur
     try {
       const before = Date.now();
       setExportPending(repo);
-      const pending = readExportPending(repo);
+      const pending = exportMarke({ repoRoot: repo }).rueckstand;
       expect(pending).not.toBeNull();
       expect(ExportPending.safeParse(pending).success).toBe(true);
       expect(pending?.versionsBehind).toBe(1);
@@ -55,10 +54,10 @@ describe('SCHEMA-export-pending: die Drift-Marke sagt, WIE WEIT der Snapshot zur
     setup();
     try {
       setExportPending(repo);
-      const first = readExportPending(repo)!;
+      const first = exportMarke({ repoRoot: repo }).rueckstand!;
       setExportPending(repo);
       setExportPending(repo);
-      const third = readExportPending(repo)!;
+      const third = exportMarke({ repoRoot: repo }).rueckstand!;
       expect(third.versionsBehind).toBe(3);
       expect(third.since).toBe(first.since);
     } finally {
@@ -71,8 +70,8 @@ describe('SCHEMA-export-pending: die Drift-Marke sagt, WIE WEIT der Snapshot zur
     try {
       setExportPending(repo);
       clearExportPending(repo);
-      expect(isExportPending(repo)).toBe(false);
-      expect(readExportPending(repo)).toBeNull();
+      expect(exportMarke({ repoRoot: repo }).liegt).toBe(false);
+      expect(exportMarke({ repoRoot: repo }).rueckstand).toBeNull();
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }
@@ -88,11 +87,11 @@ describe('SCHEMA-export-pending: die Drift-Marke sagt, WIE WEIT der Snapshot zur
     setup();
     try {
       writeFileSync(marker(), 'live graph mutated since last graph_export — run graph_export before commit\n');
-      expect(isExportPending(repo)).toBe(true);
-      expect(readExportPending(repo)).toBeNull();
+      expect(exportMarke({ repoRoot: repo }).liegt).toBe(true);
+      expect(exportMarke({ repoRoot: repo }).rueckstand).toBeNull();
       // Ab der nächsten Mutation zählt sie wieder — ab jetzt, nicht rückwirkend.
       setExportPending(repo);
-      expect(readExportPending(repo)?.versionsBehind).toBe(1);
+      expect(exportMarke({ repoRoot: repo }).rueckstand?.versionsBehind).toBe(1);
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }
@@ -122,7 +121,7 @@ describe('SCHEMA-export-pending: die Drift-Marke sagt, WIE WEIT der Snapshot zur
       );
       const [since, behind] = out.split('|');
       expect(behind).toBe('2');
-      expect(since).toBe(readExportPending(repo)!.since);
+      expect(since).toBe(exportMarke({ repoRoot: repo }).rueckstand!.since);
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }

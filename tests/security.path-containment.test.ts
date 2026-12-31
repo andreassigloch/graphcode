@@ -24,7 +24,7 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { alsEingabe } from './helpers/format-e.js';
 import { HostBridge } from '../src/surface/host.js';
-import { isExportPending, setExportPending } from '../src/kernel/export-marker.js';
+import { exportMarke, setExportPending } from '../src/kernel/export-marker.js';
 import { assertInRepo } from '../src/projections/export.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
@@ -124,18 +124,18 @@ describe('TEST-path-containment: no graph-driven write escapes repoRoot (CR-GC-2
 
     expect(existsSync(join(outer, 'ESCAPED-NAME.graph.json'))).toBe(false);
     expect(existsSync(join(outer, 'nested', 'ESCAPED-NAME.graph.json'))).toBe(false);
-    expect(isExportPending(repoRoot)).toBe(true);
+    expect(exportMarke({ repoRoot: repoRoot }).liegt).toBe(true);
   });
 
   it('a plain export still writes inside repoRoot and clears the marker', async () => {
     // Die Marke stammt aus der Mutation in beforeEach, durchs Gate und mit Feed-Eintrag
     // (CR-GC-911) — keine Handmarke, die einen Schreibzug ohne Feed vorspielt.
-    expect(isExportPending(repoRoot)).toBe(true);
+    expect(exportMarke({ repoRoot: repoRoot }).liegt).toBe(true);
     const result = await tools.graph_export.handler({ name: 'auth-service', views: undefined, force: false });
     expect(result.unfedMutations).toBeUndefined();
     expect(result.graphJson.path).toBe(join('docs', 'graph', 'auth-service.graph.json'));
     expect(existsSync(join(repoRoot, result.graphJson.path))).toBe(true);
-    expect(isExportPending(repoRoot)).toBe(false);
+    expect(exportMarke({ repoRoot: repoRoot }).liegt).toBe(false);
   });
 });
 

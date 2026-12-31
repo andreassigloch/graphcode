@@ -12,7 +12,7 @@ import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
-import { HarnessConfigSchema, type HarnessConfig } from '@sigloch/contracts/harness';
+import { HarnessConfigSchema, type HarnessConfig, type MutateCommand } from '@sigloch/contracts/harness';
 import { KuzuAdapter } from './helpers/store.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { HarnessHandle } from '../src/kernel/harness-handle-contract.js';
@@ -54,6 +54,18 @@ describe('TEST-harness-handle: Zugriffe des Griffs und Uebergabe des Originals',
 
   it('der Scope erfuellt den Scope des Harness-Vertrags', () => {
     expect(HarnessConfigSchema.shape.scope.parse(harness.getScope())).toEqual({ workspaceId: 'hh-ws', systemId: 'hh-sys' });
+  });
+
+  it('zwei gleichzeitige Schreibvorgänge laufen nacheinander: der zweite sieht den ersten', async () => {
+    const zug = (n: string): MutateCommand[] => [
+      { op: 'add-node', node: { uid: `REQ-${n}`, type: 'REQ', name: n, description: '', attributes: {} } },
+      { op: 'add-node', node: { uid: `TEST-${n}`, type: 'TEST', name: n, description: '', attributes: {} } },
+      { op: 'add-edge', edge: { sourceId: `TEST-${n}`, targetId: `REQ-${n}`, edgeType: 'verify', attributes: {} } },
+    ] as unknown as MutateCommand[];
+    const [a, b] = await Promise.all([harness.mutateWithStates(zug('eins')), harness.mutateWithStates(zug('zwei'))]);
+    expect([a.result.success, b.result.success]).toEqual([true, true]);
+    expect(b.states?.before.nodes.map((n) => n.uid)).toContain('REQ-eins');
+    expect(harness.getGraph().nodes.map((n) => n.uid)).toEqual(expect.arrayContaining(['REQ-eins', 'REQ-zwei']));
   });
 
   it('die Fokus-Schwelle liegt in [0, 1]', () => {

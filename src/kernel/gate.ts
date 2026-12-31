@@ -20,7 +20,7 @@ import { z } from 'zod';
 import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
 import type { HookSystem } from './hooks.js';
 import type { GraphStore } from './graph-store.js';
-import { applyCommands, cloneGraph } from './apply-commands.js';
+import { entwurfAus } from './apply-commands.js';
 import { setExportPending } from './export-marker.js';
 import { blocktAmGate, type GateModus } from './gate-modus.js';
 
@@ -183,7 +183,7 @@ export class Gate {
     // The store's working copy stays untouched until the gate accepts — a block has
     // nothing to roll back.
     const { snapshot, baselineKeys } = basis ?? this.basis();
-    const { graph: candidate, delta } = applyCommands(cloneGraph(snapshot), commands);
+    const { graph: candidate, delta } = entwurfAus({ graph: snapshot, commands });
 
     // Step 3 — evaluate, then keep only the violations this mutation introduced.
     const newViolations = this.evaluate(candidate).filter((v) => !baselineKeys.has(violationKey(v)));

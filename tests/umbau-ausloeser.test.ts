@@ -17,7 +17,11 @@ import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { KuzuAdapter } from './helpers/store.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
-import { AUSLOESER_REGELN, gedaempft, hinweisAus, merkeSuggestAufruf } from '../src/loop/umbau-ausloeser.js';
+import { AUSLOESER_REGELN, hinweisAus as hinweisVon } from '../src/loop/umbau-ausloeser.js';
+
+type Anfrage = Parameters<typeof hinweisVon>[0];
+const hinweisAus = (befunde: Anfrage['befunde'], graphVersion = 5, letzterAufruf: Anfrage['letzterAufruf'] = null) =>
+  hinweisVon({ befunde, graphVersion, letzterAufruf });
 
 describe('CR-GC-934: welche Regeln auslösen', () => {
   it('die Liste ist die Zug-Tabelle von se-engine, keine zweite', () => {
@@ -45,19 +49,19 @@ describe('CR-GC-934: welche Regeln auslösen', () => {
 });
 
 describe('CR-GC-934: neu rufen erst nach einer Modelländerung', () => {
-  const owner = {};
-  const a = hinweisAus([{ ruleId: 'RD-04', elementId: 'FUNC-a' }]);
-  const ab = hinweisAus([{ ruleId: 'RD-04', elementId: 'FUNC-a' }, { ruleId: 'RD-04', elementId: 'FUNC-b' }]);
+  const a = [{ ruleId: 'RD-04', elementId: 'FUNC-a' }];
+  const ab = [...a, { ruleId: 'RD-04', elementId: 'FUNC-b' }];
 
   it('vor dem ersten Aufruf steht der Hinweis', () => {
-    expect(gedaempft(owner, 5, a)).toEqual(a);
+    expect(hinweisAus(a, 5)?.befunde).toEqual(a);
   });
 
   it('nach dem Aufruf schweigt er bei gleichem Stand oder gleicher Befundmenge, neu bei beidem geändert', () => {
-    merkeSuggestAufruf(owner, 5, a!.befunde);
-    expect(gedaempft(owner, 5, a)).toBeNull();
-    expect(gedaempft(owner, 6, a)).toBeNull();
-    expect(gedaempft(owner, 6, ab)).toEqual(ab);
+    const gerufen = { graphVersion: 5, befunde: a };
+    expect(hinweisAus(a, 5, gerufen)).toBeNull();
+    expect(hinweisAus(ab, 5, gerufen)).toBeNull();
+    expect(hinweisAus(a, 6, gerufen)).toBeNull();
+    expect(hinweisAus(ab, 6, gerufen)?.befunde).toEqual(ab);
   });
 });
 

@@ -15,7 +15,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHarness } from '../src/index.js';
-import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
+import { bindToolsWithContext } from '../src/surface/mcp-tools.js';
 import { reseedTransport, umbenennungen } from '../src/surface/import-code-verb.js';
 
 /** Was graphify (CR-GF-132/154) für `addDays/index.ts` mit `export function addDays` liefert. */
@@ -60,11 +60,11 @@ async function reimport(stempel: boolean) {
   const harness = await createHarness({ repoRoot, scope: { workspaceId: 'fix', systemId: 'fix' } });
   await harness.initialize();
   try {
-    const registry = bindToolsToHarness(harness);
+    const { registry, ctx } = bindToolsWithContext(harness);
     const seed = (await registry['graph_mutate'].handler({ formatE: bestand(stempel), consumerId: 'test' })) as { success: boolean };
     expect(seed.success).toBe(true);
 
-    const res = await reseedTransport(harness.getGraph(), registry, 'fix')(GELIEFERT);
+    const res = await reseedTransport(harness.getGraph(), ctx, 'fix')(GELIEFERT);
     const g = harness.getGraph();
     return { res, uids: g.nodes.map((n) => n.uid).sort(), nodes: g.nodes, edges: g.edges };
   } finally {

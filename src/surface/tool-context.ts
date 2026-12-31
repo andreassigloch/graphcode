@@ -16,11 +16,11 @@
  */
 
 import { join } from 'node:path';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
-import { readSnapshotVersion } from '../kernel/harness-import.js';
+import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { ToolContext } from './tool-context-contract.js';
 import type { AuditLog, AuditEntry, OperationsLog, Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import type { GateOutcome } from '../kernel/gate.js';
@@ -242,6 +242,13 @@ function touchedUidsOf(before: Graph, after: Graph): string[] {
 /** Der Typ des Kontexts lebt an seinem Vertrag (tool-context-contract.ts, CR-GC-523). */
 export type { ToolContext };
 
+/** Der Trailer graphVersion der committeten Modelldatei, 0 ohne Datei. */
+function versionDesSnapshots(harness: GraphCodeHarness): number {
+  const repoRoot = harness.getRepoRoot();
+  const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId: harness.getScope().systemId }));
+  return existsSync(abs) ? leseSnapshot(JSON.parse(readFileSync(abs, 'utf8'))).graphVersion : 0;
+}
+
 /**
  * Create the single tool-layer context for one harness.
  *
@@ -258,11 +265,11 @@ export function createToolContext(
   // never reset to 0 per session (CR-233 builds its OCC on this monotonicity).
   // Ein Arbeitsordner ohne Protokoll beginnt beim Trailer des Snapshots, aus dem sein Store befuellt wurde.
   const versioned = auditLog as Partial<Pick<OperationsLog, 'latestVersion'>>;
-  const snapshotVersion = opts.template ? 0 : readSnapshotVersion(harness.getRepoRoot(), harness.getScope().systemId);
+  const snapshotVersion = opts.template ? 0 : versionDesSnapshots(harness);
   let _graphVersion = Math.max(versioned.latestVersion?.() ?? 0, snapshotVersion);
   // Das Live-Event nennt die Version, die dieser Batch ergibt (CR-GC-809); gezählt wird hier. Die Vorlage
   // des Proxys bleibt ungebunden (CR-GC-235): sie hat keinen Harness und zählt nichts.
-  if (!opts.template) harness.getHooks().setVersionSource(() => _graphVersion);
+  if (!opts.template) harness.getHooks().setVersionSource(graphVersion);
 
   // Provenance (CR-GC-354). The session id is minted ONCE per context: it is the join key
   // that turns a flat record stream back into conversations, so it must be stable across
@@ -277,6 +284,9 @@ export function createToolContext(
   // The client process that owns this one (CR-GC-357) — resolved ONCE at bind: the ancestry
   // cannot change for a live process, and re-walking it per write would spawn `ps` per mutation.
   const _ownerPid = opts.ownerPid !== undefined ? opts.ownerPid : resolveOwnerPid();
+  function graphVersion(): number {
+    return _graphVersion;
+  }
   let _origin: AuditOrigin = {};
   function setOrigin(origin: AuditOrigin): void {
     _origin = { ...origin };
@@ -595,7 +605,7 @@ export function createToolContext(
   const context: ToolContext = {
     harness,
     auditLog,
-    graphVersion: () => _graphVersion,
+    graphVersion,
     recordAudit,
     recordPreview,
     noteConsulted,

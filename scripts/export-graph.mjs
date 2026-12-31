@@ -60,7 +60,7 @@ if (graph.nodes.length === 0) {
 // emit views built from a mismatched graph. Stamp-blind since CR-GC-313: the
 // `graphVersion` trailer graph_export writes is metadata about the snapshot, not
 // part of the model — the comparison itself stays byte-exact (src/exporter.ts).
-if (!isCanonicalSnapshot(raw, graph)) {
+if (!isCanonicalSnapshot({ raw, graph })) {
   console.error(
     '\n⛔ export-graph: re-export of the SSOT is NOT byte-identical to\n' +
     '   docs/graph/graphcode.graph.json. The graph file is not in canonical\n' +

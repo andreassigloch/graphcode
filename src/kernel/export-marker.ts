@@ -20,6 +20,7 @@
  */
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { z } from 'zod/v4';
 import { ExportPending } from './export-pending-contract.js';
 
 /** Marker path relative to a repo root (gitignored via `.graphcode/`). */
@@ -29,26 +30,29 @@ function markerPath(repoRoot: string): string {
   return join(repoRoot, EXPORT_PENDING_REL);
 }
 
+/** SCHEMA-export-marke-anfrage: das Repo, dessen Marke gelesen wird. */
+export const ExportMarkeAnfrageSchema = z.strictObject({ repoRoot: z.string().min(1) });
+/** SCHEMA-export-marke: ob die Marke liegt und wie weit der committete Snapshot zurueckhaengt. */
+export const ExportMarkeSchema = z.strictObject({ liegt: z.boolean(), rueckstand: ExportPending.nullable() });
+
 /**
- * Wie weit der committete Snapshot zurückhängt (CR-GC-426) — `null`, wenn keine
- * Marke liegt ODER sie keinen Vertrag erfüllt.
+ * Der eine Leser der Marke (CR-GC-1235): `liegt` blockt Commit und Rewind, `rueckstand` sagt,
+ * wie weit der committete Snapshot zurückhängt (CR-GC-426).
  *
- * Der zweite Fall ist der ABWÄRTSKOMPATIBLE: eine Marke, die ein graphcode vor
- * CR-GC-426 geschrieben hat, trägt einen Prosasatz statt JSON. Sie bleibt eine
- * gültige Marke — `isExportPending` sagt weiter „ja" und der Hook blockt weiter —
+ * `liegt` ohne `rueckstand` ist der ABWÄRTSKOMPATIBLE Fall: eine Marke, die ein graphcode vor
+ * CR-GC-426 geschrieben hat, trägt einen Prosasatz statt JSON. Sie bleibt eine gültige Marke,
  * nur die Frage „wie weit" ist an ihr nicht zu beantworten. Geraten wird nicht.
  */
-export function readExportPending(repoRoot: string): ExportPending | null {
-  const p = markerPath(repoRoot);
-  if (!existsSync(p)) return null;
-  let raw: unknown;
+export function exportMarke(anfrage: z.infer<typeof ExportMarkeAnfrageSchema>): z.infer<typeof ExportMarkeSchema> {
+  const p = markerPath(ExportMarkeAnfrageSchema.parse(anfrage).repoRoot);
+  if (!existsSync(p)) return ExportMarkeSchema.parse({ liegt: false, rueckstand: null });
+  let raw: unknown = null;
   try {
     raw = JSON.parse(readFileSync(p, 'utf8'));
   } catch {
-    return null; // Prosa-Marke (vor CR-GC-426) oder halb geschriebene Datei.
+    // Prosa-Marke (vor CR-GC-426) oder halb geschriebene Datei: sie liegt, ihr Rückstand ist unbekannt.
   }
-  const parsed = ExportPending.safeParse(raw);
-  return parsed.success ? parsed.data : null;
+  return ExportMarkeSchema.parse({ liegt: true, rueckstand: ExportPending.safeParse(raw).data ?? null });
 }
 
 /**
@@ -62,7 +66,7 @@ export function readExportPending(repoRoot: string): ExportPending | null {
 export function setExportPending(repoRoot: string): void {
   const p = markerPath(repoRoot);
   mkdirSync(dirname(p), { recursive: true });
-  const prev = readExportPending(repoRoot);
+  const prev = exportMarke({ repoRoot }).rueckstand;
   const next: ExportPending = prev
     ? { since: prev.since, versionsBehind: prev.versionsBehind + 1 }
     : { since: new Date().toISOString(), versionsBehind: 1 };
@@ -72,9 +76,4 @@ export function setExportPending(repoRoot: string): void {
 /** The committed snapshot is back in sync with the live model (export or reseed). */
 export function clearExportPending(repoRoot: string): void {
   rmSync(markerPath(repoRoot), { force: true });
-}
-
-/** True while the live model carries un-exported mutations (the pre-commit guard). */
-export function isExportPending(repoRoot: string): boolean {
-  return existsSync(markerPath(repoRoot));
 }

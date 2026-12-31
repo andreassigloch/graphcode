@@ -97,6 +97,10 @@ export function exportGraphJson({ graph }: z.infer<typeof ExportGraphJsonAnfrage
   return JSON.stringify(toExportedGraph(graph), null, 2) + '\n';
 }
 
+/** SCHEMA-snapshot-kanonisch-anfrage und SCHEMA-snapshot-kanonisch: der Text der Modelldatei gegen ihren Graphen. */
+export const SnapshotKanonischAnfrageSchema = z.strictObject({ raw: z.string(), graph: GraphSchema });
+export const SnapshotKanonischSchema = z.boolean();
+
 /**
  * Is the committed SSOT still in canonical form? (CR-GC-313)
  *
@@ -115,7 +119,7 @@ export function exportGraphJson({ graph }: z.infer<typeof ExportGraphJsonAnfrage
  *
  * Everything else stays byte-exact. This relaxes the guard's INPUT, never its verdict.
  */
-export function isCanonicalSnapshot(raw: string, graph: Graph): boolean {
+export function isCanonicalSnapshot({ raw, graph }: z.infer<typeof SnapshotKanonischAnfrageSchema>): z.infer<typeof SnapshotKanonischSchema> {
   let parsed: Record<string, unknown>;
   try {
     parsed = JSON.parse(raw) as Record<string, unknown>;

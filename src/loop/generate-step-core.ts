@@ -8,7 +8,7 @@
 import { ALL_RULE_DEFS, STAGE_SETS, TASK_ENTRY, acceptedRuleIds, type MetricPolicy, type RuleTask } from '@sigloch/contracts/se';
 import { STEER_RULES } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
-import { ABNEHMBAR, focusViolations as fokusmenge, blockingOf } from '../kernel/measure/focus-set.js';
+import { ABNEHMBAR, befundEinordnen, focusViolations as fokusmenge } from '../kernel/measure/focus-set.js';
 import { isIntentTooThin, intentCoverage, type LoadedTargetProfile } from './target-profile.js';
 import { winner } from './channel-rank.js';
 import type { SteerOptimum } from './stagnation.js';
@@ -64,15 +64,6 @@ export const SEED_STAGES = {
 export const SEED_RULE = { sys: 'R-33', uc: 'R-17', actor: 'UC-02' } as const;
 
 const REGEL = new Map(ALL_RULE_DEFS.map((r) => [r.id, r]));
-/**
- * Der Rang einer Regel in der Reihenfolge der Stufen (CR-GC-749) — aus `ALL_RULE_DEFS[].stage`.
- * `immer` (Regeln ueber alle Elemente) gilt an jeder Stufe, also schon vor der ersten. Eine Regel,
- * die der Katalog nicht kennt, hat keine Stufe und steht hinten.
- */
-export function stufenRang(ruleId: string): number {
-  const stage = REGEL.get(ruleId)?.stage;
-  return stage === undefined ? STAGE_SETS.length + 1 : stage === 'immer' ? 0 : stage;
-}
 /** Die Stufe einer Regel beim Namen ihrer Menge — fuer den Prompt. */
 function stufenName(ruleId: string): string {
   const stage = REGEL.get(ruleId)?.stage;
@@ -99,7 +90,9 @@ export function stepCore(
   const violations = task === 'kern'
     ? steerOptimum ? snap.focus.filter((v) => !(STEER_RULES as readonly string[]).includes(v.rule_id)) : snap.focus
     : fokusmenge({ og, violations: snap.violations, task });
-  const blockingErrors = task === 'kern' ? snap.blockingErrors : blockingOf(violations);
+  const einordnung = befundEinordnen({ og, violations });
+  const rangDer = new Map(violations.map((v, i) => [v.rule_id, einordnung[i]!.rang]));
+  const blockingErrors = task === 'kern' ? snap.blockingErrors : einordnung.filter((e) => e.blockiert).length;
   const taskVorsatz = task === 'kern' ? '' : `Task ${task} (Skill ${TASK_SKILL[task]}): `;
   // CR-GC-593/598: `violations` IST die Fokusmenge (focus-set.ts); fuer Hinweise am Element:
   const elementById = new Map(og.elements.map((e) => [e.id, e]));
@@ -246,7 +239,7 @@ export function stepCore(
     .sort(
       (a, b) =>
         Number(b === eintritt) - Number(a === eintritt) ||
-        stufenRang(a) - stufenRang(b) ||
+        rangDer.get(a)! - rangDer.get(b)! ||
         existenzRang(a) - existenzRang(b) ||
         schwereVon(a) - schwereVon(b) ||
         klauselRang(a) - klauselRang(b) ||

@@ -30,7 +30,7 @@ import { SE_DESCRIPTOR, AUDIT_BASENAME } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { countUnfedMutations } from '../src/projections/trajectory.js';
-import { readExportPending } from '../src/kernel/export-marker.js';
+import { exportMarke } from '../src/kernel/export-marker.js';
 import { alsFormatE } from './helpers/format-e.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
@@ -125,7 +125,7 @@ describe('CR-GC-449: the learning feed is anchored to the log it projects', () =
 
     // Die Gate-Marke zählt repoRoot-seitig JEDE angewendete Mutation (CR-GC-217/426) —
     // egal, in welchem Store sie landete. Der Repo-Feed hat davon keine Zeile.
-    expect(readExportPending(repoRoot)?.versionsBehind).toBe(3);
+    expect(exportMarke({ repoRoot: repoRoot }).rueckstand?.versionsBehind).toBe(3);
     expect(countUnfedMutations(repoRoot)).toBe(3);
 
     // Und der Export sagt es laut, statt die Marke still wegzuräumen.

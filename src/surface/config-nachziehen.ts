@@ -23,7 +23,7 @@ import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, stripJsonComments } from '../kernel/config.js';
-import { RepoPfadSchema } from './repo-pfad-contract.js';
+import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 
 /** Pflichtfelder der obersten Ebene, die `upgrade` mit dem Startwert nachträgt, mit dem CR, der sie einführte. */
 const OBERSTE_PFLICHTFELDER = { frameTextLanguage: 'CR-GC-1095', importDoc: 'CR-GC-910' } as const;

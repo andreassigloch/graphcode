@@ -18,8 +18,8 @@ import { clearExportPending } from '../kernel/export-marker.js';
 import { writeSnapshotStamp } from '../kernel/snapshot-stamp.js';
 import { countUnfedMutations } from './trajectory.js';
 import { TRAJECTORY_FILE } from '../kernel/workspace.js';
-import { graphSnapshotRel, heldBackTraces } from '../kernel/harness-import.js';
-import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
+import { snapshotPfad, heldBackTraces } from '../kernel/harness-import.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 import type { AuditEntry } from '@sigloch/graph-api-core';
 import type { MutateCommand } from '@sigloch/contracts/harness';
 
@@ -152,10 +152,10 @@ export const GraphExportInputSchema = z.object({
 // Binding
 // -------------------------------------------------------------------------
 
-export function bindExportTools(ctx: ToolPort) {
+export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputSchema, GraphExportAnswer> {
   const { harness, auditLog } = ctx;
   // "Since process start" (CR-GC-296): the version this registry booted at, BEFORE
-  // any of ITS OWN writes — bindExportTools runs once, immediately after
+  // any of ITS OWN writes — bindGraphExport runs once, immediately after
   // createToolContext, so this is the exact boundary. Only audited batches ABOVE
   // it were applied by this process (one owner process per repo — no other writer
   // can also be advancing the version concurrently).
@@ -165,7 +165,7 @@ export function bindExportTools(ctx: ToolPort) {
   // Serializes the LIVE in-memory graph (full fidelity) — the only place that
   // holds it across the session — to commit-able docs under the repo root.
 
-  const graph_export: MCPTool<typeof GraphExportInputSchema, GraphExportAnswer> = {
+  return {
     name: 'graph_export',
     description:
       'Re-export the live graph to commit-able docs — the ONE sync path. Writes the canonical ' +
@@ -188,7 +188,7 @@ export function bindExportTools(ctx: ToolPort) {
         const json = exportGraphJson({ graph });
         // CR-GC-374: the ONE derivation, shared with every reader (reseed, rewind,
         // schema-drift guard) — write and read can no longer drift apart.
-        const jsonRel = graphSnapshotRel(name);
+        const jsonRel = snapshotPfad({ repoRoot, systemId: name });
         // Containment BEFORE the clobber guards: an escaping target must not even be
         // read/compared, let alone written (CR-GC-255).
         const jsonAbs = assertInRepo(repoRoot, jsonRel);
@@ -305,6 +305,4 @@ export function bindExportTools(ctx: ToolPort) {
       });
     },
   };
-
-  return { graph_export } satisfies MCPToolRegistry;
 }

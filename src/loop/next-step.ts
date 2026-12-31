@@ -25,17 +25,18 @@
  *
  * @author andreas@siglochconsulting
  */
-import type { Graph } from '@sigloch/graph-api-core';
-import { ALL_RULE_DEFS, Mark, RULE_HELP, TASK_ENTRY, taskOf, type MetricPolicy, type RuleTask } from '@sigloch/contracts/se';
+import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
+import { ALL_RULE_DEFS, Mark, MetricPolicySchema, RULE_HELP, TASK_ENTRY, taskOf, type RuleTask } from '@sigloch/contracts/se';
 import { z } from 'zod/v4';
 import { STEER_RULES } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
-import { zaehlt } from '../kernel/measure/focus-set.js';
+import { befundEinordnen } from '../kernel/measure/focus-set.js';
 import { computeMarks } from '../kernel/measure/readiness.js';
-import { SEED_RULE, stufenRang } from './generate-step-core.js';
+import { SEED_RULE } from './generate-step-core.js';
 import { generationStep } from './generate.js';
 import { loadTargetProfile } from './target-profile.js';
-import { stepWithMemory, type FocusMemory } from './stagnation.js';
+import { SitzungsgedaechtnisSchema, type Sitzungsgedaechtnis } from './sitzungsgedaechtnis.js';
+import { stepWithMemory } from './stagnation.js';
 
 /**
  * Ein offener Punkt fuer den AGENTEN (SCHEMA-mutate-answer traegt ihn als `offenePunkte`): der Satz aus
@@ -121,26 +122,49 @@ function satzDes(regel: string, graph: Graph, uids: readonly string[]): string {
 /** Wie viele Fund-Elemente der Satz eines Punktes nennt — das Fenster des Schritts. */
 const NAMEN_JE_PUNKT = 3;
 
-/**
- * CR-GC-1169: wie oft ein offener Punkt (je Regel) in dieser Sitzung schon genannt wurde. Zaehlt Antworten,
- * nicht Agentenverhalten; ein Punkt, der nicht mehr offen ist, verliert seinen Zaehler. Sitzungszustand wie das
- * FocusMemory, an dem er haengt — Laufzustand, kein Modellinhalt.
- */
-const genannt = new WeakMap<FocusMemory, Map<string, number>>();
-
 const REGEL = new Map(ALL_RULE_DEFS.map((r) => [r.id, r]));
+
+/** Anfrage von `offenePunkteNachAnwendung`: der Stand nach dem Zug und das Gedaechtnis der Sitzung. */
+export const OffenePunkteAnfrageSchema = z.strictObject({
+  graph: GraphSchema,
+  policy: MetricPolicySchema,
+  /** Schwelle des Fokus (Harness-Konfiguration), wie bei graph_generate. */
+  threshold: z.number(),
+  /** Wurzel des Repos: dort liegt das Zielprofil. */
+  repoRoot: z.string(),
+  graphVersion: z.number(),
+  gedaechtnis: SitzungsgedaechtnisSchema,
+});
+/** Der Graph kommt als `Graph`, das Gedaechtnis ist der lebende Stand: gerechnet wird auf beiden, nicht auf Kopien. */
+export type OffenePunkteAnfrage = Omit<z.input<typeof OffenePunkteAnfrageSchema>, 'graph' | 'gedaechtnis'> & {
+  graph: Graph;
+  gedaechtnis: Sitzungsgedaechtnis;
+};
+/** Antwort: je offener Regel ein Punkt, der am oeftesten genannte zuerst. */
+export const OffenePunkteSchema = z.array(OffenerPunktSchema);
 
 /**
  * Die offenen Punkte nach einer angewandten Mutation — aus derselben Fokusmenge wie der Schritt von
  * `graph_generate` (abgenommene Funde fehlen dort), die Marken aus `computeMarks` ueber denselben Befunden
- * (abgenommene halten ihre Marke weiter, wie in graph_readiness). Das Sitzungsgedaechtnis wird nur gelesen
- * (Steuer-Optimum) und fuer den Zaehler ergaenzt; zurueckgestellt wird nichts.
+ * (abgenommene halten ihre Marke weiter, wie in graph_readiness).
+ *
+ * Zuerst meldet sich der Zug im Gedaechtnis des Autopiloten (CR-GC-596/606): derselbe Schritt wie bei
+ * `graph_generate`, dieselbe Zaehlung der Wiederholungen. Der Schritt selbst geht nirgends hin — der Agent bekommt
+ * ihn nur von `graph_generate`; die Liste stellt nichts zurueck, sie liest das Steuer-Optimum und fuehrt den Zaehler.
  */
-export function offenePunkteNachAnwendung(graph: Graph, policy: MetricPolicy, memory: FocusMemory): OffenerPunkt[] {
+export function offenePunkteNachAnwendung(anfrage: OffenePunkteAnfrage): OffenerPunkt[] {
+  const { policy, threshold, repoRoot, graphVersion } = OffenePunkteAnfrageSchema.parse(anfrage);
+  const { graph, gedaechtnis: memory } = anfrage;
+  const profile = loadTargetProfile(repoRoot);
+  stepWithMemory(memory, graphVersion, (defer, optimum) =>
+    generationStep({ graph, policy, threshold, defer, profile, task: memory.task, steerOptimum: optimum }),
+  );
   const snap = takeSteeringSnapshot(graph, policy);
+  const einordnung = befundEinordnen({ og: snap.og, violations: snap.violations });
+  const rangDer = new Map(snap.violations.map((v, i) => [v.rule_id, einordnung[i]!.rang]));
   const marks = computeMarks(
     snap.violations
-      .filter((v) => zaehlt(v.rule_id))
+      .filter((_, i) => einordnung[i]!.zaehlt)
       .map((v) => ({ ruleId: v.rule_id, severity: v.severity, elementId: v.element_id, message: v.message })) as Parameters<typeof computeMarks>[0],
   );
   const steuer: readonly string[] = STEER_RULES;
@@ -157,37 +181,17 @@ export function offenePunkteNachAnwendung(graph: Graph, policy: MetricPolicy, me
   const kernHaeltNaechste = !!naechste && regeln.some((r) => !TASK_OF_ENTRY.has(r) && naechste.holding.some((h) => h.ruleId === r));
   const gelistet = regeln.filter((r) => !(TASK_OF_ENTRY.has(r) && kernHaeltNaechste));
 
-  const vorher = genannt.get(memory) ?? new Map<string, number>();
+  const vorher = new Map(Object.entries(memory.genannt));
   // Ein offener, aber (noch) nicht genannter Punkt behaelt seinen Zaehler; ein erledigter verliert ihn.
   const nachher = new Map(regeln.filter((r) => vorher.has(r)).map((r) => [r, vorher.get(r)!]));
   for (const r of gelistet) nachher.set(r, (vorher.get(r) ?? 0) + 1);
-  genannt.set(memory, nachher);
+  memory.genannt = Object.fromEntries(nachher);
 
   const schwere = (regel: string): number => Math.min(...offen.filter((v) => v.rule_id === regel).map((v) => (v.severity === 'error' ? 0 : v.severity === 'warning' ? 1 : 2)));
   return gelistet
-    .sort((a, b) => nachher.get(b)! - nachher.get(a)! || stufenRang(a) - stufenRang(b) || schwere(a) - schwere(b) || a.localeCompare(b))
+    .sort((a, b) => nachher.get(b)! - nachher.get(a)! || rangDer.get(a)! - rangDer.get(b)! || schwere(a) - schwere(b) || a.localeCompare(b))
     .map((regel) => {
       const uids = [...new Set(offen.filter((v) => v.rule_id === regel).map((v) => v.element_id))].sort().slice(0, NAMEN_JE_PUNKT);
       return { ruleId: regel, satz: satzDes(regel, graph, uids), genannt: nachher.get(regel)!, marke: markeDer(regel) };
     });
-}
-
-/**
- * Der Zug meldet sich im Sitzungsgedaechtnis des Autopiloten (CR-GC-596/606, bis CR-GC-1169 Teil von
- * `vorschlagNachAnwendung`): derselbe Schritt wie bei `graph_generate`, dieselbe Zaehlung der Wiederholungen. Das
- * Ergebnis geht nirgends hin — der Agent bekommt seinen Schritt weiter nur von `graph_generate`; die Liste
- * `offenePunkte` stellt nichts zurueck. Verhalten unveraendert gegenueber vorher (tests/stagnation.test.ts).
- */
-export function zugImGedaechtnis(
-  graph: Graph,
-  policy: MetricPolicy,
-  threshold: number,
-  repoRoot: string,
-  memory: FocusMemory,
-  version: number,
-): void {
-  const profile = loadTargetProfile(repoRoot);
-  stepWithMemory(memory, version, (defer, optimum) =>
-    generationStep({ graph, policy, threshold, defer, profile, task: memory.task, steerOptimum: optimum }),
-  );
 }

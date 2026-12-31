@@ -21,8 +21,9 @@
 import { openSync, writeSync, closeSync, readFileSync, rmSync, mkdirSync, statSync, existsSync, utimesSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { hostname } from 'node:os';
+import { z } from 'zod/v4';
 import { LockOwner } from './lock-owner-contract.js';
-import { readPackageVersion } from './package-version.js';
+import { paketStand } from './package-version.js';
 import { bootStempel, bootStartedAt } from './build-stamp.js';
 
 /** Grace period after which an UNPARSEABLE lockfile is treated as stale (a mid-write window is sub-second). */
@@ -39,6 +40,14 @@ const HEARTBEAT_MS = 30_000;
  */
 const STALE_HEARTBEAT_MS = 90_000;
 
+/** Die Anfrage an `readLockOwner`: der Pfad der Sperrdatei (CR-GC-1236). */
+export const SperrbesitzerAnfrageSchema = z.string().min(1);
+export type SperrbesitzerAnfrage = z.infer<typeof SperrbesitzerAnfrageSchema>;
+
+/** Die Antwort von `readLockOwner`: der Besitzer, `null` ohne benennbaren Besitzer (CR-GC-1236). */
+export const SperrbesitzerSchema = z.nullable(LockOwner);
+export type Sperrbesitzer = z.infer<typeof SperrbesitzerSchema>;
+
 /**
  * DER Leser des Lockfiles — eine Datei, ein Vertrag, eine Auslegung (CR-GC-420).
  *
@@ -46,7 +55,7 @@ const STALE_HEARTBEAT_MS = 90_000;
  * oder erfüllt den Vertrag nicht. Alle drei Fälle sind für den Aufrufer derselbe —
  * er darf aus keinem von ihnen schließen, dass der bisherige Owner tot ist.
  */
-export function readLockOwner(lockPath: string): LockOwner | null {
+export function readLockOwner(lockPath: SperrbesitzerAnfrage): Sperrbesitzer {
   try {
     const parsed = LockOwner.safeParse(JSON.parse(readFileSync(lockPath, 'utf8')));
     return parsed.success ? parsed.data : null;
@@ -105,7 +114,7 @@ export class StoreLock {
       pid: process.pid,
       hostname: hostname(),
       startedAt: bootStartedAt,
-      version: readPackageVersion(),
+      version: paketStand().version,
       // CR-GC-620/1041: beim Laden des Moduls genommen, nicht bei der Lock-Uebernahme. Ein
       // befoerderter Proxy fuehrt den Code seines Starts aus, nicht den der Platte.
       boot: bootStempel,

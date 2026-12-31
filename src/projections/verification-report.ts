@@ -37,6 +37,12 @@ import { TestResult, readTestRefs } from '@sigloch/contracts/se';
 /** Das Ergebnis eines Laufs, wie die Ontologie es kennt. */
 export type TestResultValue = (typeof TestResult.options)[number];
 
+/** Die Attribute eines TEST-Knotens, aus denen sein Ergebnis folgt (`testRefs`, Altbestand `testResult`). */
+export const TestErgebnisAnfrageSchema = z.record(z.string(), z.unknown());
+/** Das Ergebnis einer Abnahme: das eines Laufs oder `not-run`. */
+export const TestErgebnisSchema = z.enum([...TestResult.options, 'not-run']);
+export type TestErgebnis = z.infer<typeof TestErgebnisSchema>;
+
 /** Eine Datei aus dem Runner-Report, auf das Nötigste reduziert. */
 export interface RunnerFileResult {
   /** Repo-relativer Pfad der Testdatei, wie der Runner ihn meldet. */
@@ -337,7 +343,7 @@ export const TestReportRowSchema = z.object({
   testName: z.string(),
   /** Die gebundenen Dateien — leer bei konzeptionellem TEST. */
   testRefs: z.array(z.string()),
-  result: z.union([TestResult, z.literal('not-run')]),
+  result: TestErgebnisSchema,
 });
 export type TestReportRow = z.infer<typeof TestReportRowSchema>;
 
@@ -376,8 +382,8 @@ export type VerificationReport = z.infer<typeof VerificationReportSchema>;
  * schlechteste vorliegende Ergebnis; fehlt eines, ist die Abnahme `not-run` — nicht gelaufen
  * ist nicht gruen.
  */
-export function resultOf(node: GraphNode): TestResultValue | 'not-run' {
-  const refs = readTestRefs(node.attributes);
+export function resultOf(attributes: z.infer<typeof TestErgebnisAnfrageSchema>): TestErgebnis {
+  const refs = readTestRefs(attributes);
   if (refs.state === 'bound') {
     const results = refs.value.map((r) => r.result);
     if (results.some((r) => r === undefined)) return 'not-run';
@@ -386,7 +392,7 @@ export function resultOf(node: GraphNode): TestResultValue | 'not-run' {
     if (results.some((r) => r === 'pending')) return 'pending';
     return 'passed';
   }
-  const parsed = TestResult.safeParse(node.attributes?.testResult);
+  const parsed = TestResult.safeParse(attributes.testResult);
   return parsed.success ? parsed.data : 'not-run';
 }
 
@@ -418,7 +424,7 @@ export function verificationReport(graph: Graph): VerificationReport {
         testUid: uid,
         testName: node.name,
         testRefs: testRefFiles(node),
-        result: resultOf(node),
+        result: resultOf(node.attributes),
       });
     }
     requirements.push({

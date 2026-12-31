@@ -13,7 +13,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHarness } from '../src/index.js';
-import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
+import { bindToolsWithContext } from '../src/surface/mcp-tools.js';
 import { reseedTransport } from '../src/surface/import-code-verb.js';
 
 const GELIEFERT = [
@@ -30,8 +30,8 @@ describe('import-code: Befunde tragen ihr Element (CR-GC-985)', () => {
     const harness = await createHarness({ repoRoot, scope: { workspaceId: 'fix', systemId: 'fix' } });
     await harness.initialize();
     try {
-      const registry = bindToolsToHarness(harness);
-      const res = await reseedTransport(harness.getGraph(), registry, 'fix')(GELIEFERT);
+      const { ctx } = bindToolsWithContext(harness);
+      const res = await reseedTransport(harness.getGraph(), ctx, 'fix')(GELIEFERT);
       const jeElement = (res.violations ?? []).filter((v) => /^(FUNC|MOD)-/.test(v.elementId));
       expect(jeElement.length, 'die Fixture muss Befunde an Elementen erzeugen').toBeGreaterThan(1);
       expect(jeElement.map((v) => v.elementId)).toEqual(expect.arrayContaining(['FUNC-a', 'FUNC-b']));

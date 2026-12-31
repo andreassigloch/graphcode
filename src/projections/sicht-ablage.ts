@@ -28,10 +28,10 @@ import {
   type SichtDefinition,
   type SichtRueckmeldung,
 } from '@sigloch/graph-api-core';
-import { applyCommands, cloneGraph } from '../kernel/apply-commands.js';
+import { entwurfAus } from '../kernel/apply-commands.js';
 import { formatEToCommands } from '../kernel/format-e-commands.js';
 import { SichtAblageAnfrageSchema, type SichtUmgebung } from './sicht-ablage-contract.js';
-import { graphSnapshotRel, ontologyJsonToGraph } from '../kernel/harness-import.js';
+import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 
 /** Invariante (REQ-sicht-ablage-name): hier liegen die abgelegten Sichten, eine Datei je Name. */
 export const SICHTEN_VERZEICHNIS = 'docs/sichten';
@@ -89,7 +89,7 @@ function commitKennung(ref: string, repoRoot: string): string {
 /** Die Modelldatei eines Commits, in der Form des Exports, als Graph. */
 function graphAusCommit(ref: string, u: SichtUmgebung): Graph {
   const kennung = commitKennung(ref, u.repoRoot);
-  const pfad = graphSnapshotRel(u.systemId);
+  const pfad = snapshotPfad({ repoRoot: u.repoRoot, systemId: u.systemId });
   const ohneModell = (grund: string): Fehler => new Fehler('commit-ohne-modell', `Der Commit ${kennung} trägt keine lesbare Modelldatei ${pfad} (${grund}).`);
   let text: string;
   try {
@@ -105,7 +105,7 @@ function graphAusCommit(ref: string, u: SichtUmgebung): Graph {
   }
   // dieselbe Abbildung wie beim Einlesen in den Store: ein Stand heute und ein Commit sind vergleichbar
   try {
-    return ontologyJsonToGraph(roh);
+    return leseSnapshot(roh).graph;
   } catch {
     throw ohneModell('nicht in der Form des Exports');
   }
@@ -130,7 +130,7 @@ function rechne(bestand: Graph, text: string, grund: Fehlergrund, wo: string, vo
   } catch (e) {
     throw new Fehler(grund, `${wo}: ${(e as Error).message}`);
   }
-  return { graph: applyCommands(cloneGraph(bestand), ergebnis.commands).graph, kommandos: ergebnis.commands, ohneName: new Set(ergebnis.unnamed) };
+  return { graph: entwurfAus({ graph: bestand, commands: ergebnis.commands }).graph, kommandos: ergebnis.commands, ohneName: new Set(ergebnis.unnamed) };
 }
 
 function graphAusFormatE(formatE: string): Graph {

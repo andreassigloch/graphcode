@@ -35,7 +35,7 @@ import {
   type MetricPolicy,
 } from '@sigloch/contracts/se';
 import { toOntologyGraph } from '../conformance.js';
-import { steerAdvisoryFrom, measureSteer, SteerAdvisory, type SteerDavor } from './fit-advisory.js';
+import { computeSteerAdvisory, SteerAdvisory } from './fit-advisory.js';
 import { congruenceWorkOrder, WorkOrder } from './work-order.js';
 
 const Kennungen = z.array(z.string());
@@ -113,47 +113,30 @@ export interface ZugStaende {
 }
 
 /**
- * Der Messwert des Standes davor, der in jedem Bericht gebraucht wird (CR-GC-1044). Mehrere Züge
- * über denselben Stand messen ihn einmal, nicht einmal je Zug.
- */
-export interface Davor {
-  readonly graph: Graph;
-  readonly steer: SteerDavor;
-}
-
-export function messeDavor(graph: Graph, policy: MetricPolicy): Davor {
-  return { graph, steer: measureSteer(graph, policy) };
-}
-
-/**
- * Aufrufvertrag von `zugBericht` (CR-GC-1055): der Stand davor und danach, die Schwellen, ob es ein
- * Probelauf ist, und optional der schon gemessene Stand davor (CR-GC-1044). Der Graph geht im selben
- * Prozess zwischen Store, Gate und Messung; `davor` traegt nur den Messwert, den der Bericht liest.
+ * Aufrufvertrag von `zugBericht` (CR-GC-1055): der Stand davor und danach, die Schwellen und ob es ein
+ * Probelauf ist. `scoreDavor` ist der Steuerwert des Standes davor aus einem frueheren Bericht
+ * (`steerAdvisory.before`): mehrere Zuege ueber denselben Stand messen ihn einmal, nicht einmal je Zug
+ * (CR-GC-1044). Wer ihn mitgibt, sagt zu, dass es derselbe Stand ist.
  */
 export const ZugAnfrage = z.strictObject({
   before: GraphSchema,
   after: GraphSchema,
   policy: MetricPolicySchema,
   probe: z.boolean(),
-  davor: z.looseObject({ steer: z.strictObject({ score: z.number(), elements: z.number().int().min(0) }) }).optional(),
+  scoreDavor: z.number().optional(),
 });
 /** Die Staende kommen als `Graph`, gerechnet wird auf ihnen. */
-export type ZugAnfrage = Omit<z.input<typeof ZugAnfrage>, 'before' | 'after' | 'davor'> & {
-  before: Graph;
-  after: Graph;
-  davor?: Davor;
-};
+export type ZugAnfrage = Omit<z.input<typeof ZugAnfrage>, 'before' | 'after'> & ZugStaende;
 
 export function zugBericht(anfrage: ZugAnfrage): ZugBericht | BerichtFehlt {
   try {
     // Geprueft sind die Felder; gerechnet wird auf den Originalen, die Kopie des Schemas verloere Felder.
-    const { policy, probe } = ZugAnfrage.parse(anfrage);
+    const { policy, probe, scoreDavor } = ZugAnfrage.parse(anfrage);
     const { before, after } = anfrage;
-    const davor = anfrage.davor ?? messeDavor(before, policy);
     const bericht: ZugBericht = {
       // `probe` ist der Probelauf: `metricsAfter` hat nur dort einen Leser (CR-GC-790).
       ...(probe ? { metricsAfter: computeMetricsAfter(before, after) } : {}),
-      steerAdvisory: steerAdvisoryFrom(davor.steer, after, policy),
+      steerAdvisory: computeSteerAdvisory(before, after, policy, scoreDavor),
       workOrder: congruenceWorkOrder(before, after),
     };
     // CR-GC-982: der Bericht quert die Grenze zur Werkzeugschicht — der Erzeuger prueft ihn (RC-04).
@@ -163,17 +146,4 @@ export function zugBericht(anfrage: ZugAnfrage): ZugBericht | BerichtFehlt {
   } catch (err) {
     return BerichtFehlt.parse({ berichtFehlt: `Bericht zum Zug nicht berechenbar: ${err instanceof Error ? err.message : String(err)}` });
   }
-}
-
-/** Das Urteil des Gates mit den Berichten dazu. Ein geblockter Zug hat kein Paar und bleibt ohne Bericht. */
-export function mitBericht<R extends object>(
-  outcome: { result: R; states: ZugStaende | null },
-  policy: MetricPolicy,
-  opts: { probe: boolean },
-  davor?: Davor,
-): R & Partial<ZugBericht & BerichtFehlt> {
-  if (!outcome.states) return outcome.result;
-  // Ein `davor` gilt nur für den Stand, den es gemessen hat (Identität), nie für einen anderen.
-  const passt = davor !== undefined && davor.graph === outcome.states.before ? davor : undefined;
-  return { ...outcome.result, ...zugBericht({ before: outcome.states.before, after: outcome.states.after, policy, probe: opts.probe, davor: passt }) };
 }

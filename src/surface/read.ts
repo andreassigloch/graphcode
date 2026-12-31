@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 // CR-GC-645: die Tuer der Familie direkt, nicht ueber den Kontext gereicht — eine gereichte Tuer
 // sieht keine Ratsche und kein RC-09.
-import { SE_FORMAT_E_CODEC, GraphNodeSchema } from '@sigloch/graph-api-core';
+import { SE_FORMAT_E_CODEC, GraphNodeSchema, GraphSchema } from '@sigloch/graph-api-core';
 import { ModeTableSchema } from '@sigloch/contracts/se';
 import { modeMachineOf } from '../kernel/mode-machines.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
@@ -148,11 +148,25 @@ const COMPOSE_EDGE = 'compose';
  */
 const JOB_EXCLUDED_TYPES = new Set(['CR', 'MS']);
 
-export function buildJobSlice(
-  graph: Graph,
-  anchorId: string,
-  depth = 1,
-): { slice: Graph; seeds: string[]; missingRefs: string[] } {
+/** Der Aufruf der Job-Scheibe (SCHEMA-job-scheibe-anfrage): der Stand, der Anker, die Ringtiefe. */
+export const JobScheibeAnfrageSchema = z.strictObject({
+  graph: GraphSchema,
+  anchorId: z.string().min(1),
+  depth: z.number().int().positive().default(1),
+});
+export type JobScheibeAnfrage = Omit<z.input<typeof JobScheibeAnfrageSchema>, 'graph'> & { graph: Graph };
+
+/** Die Job-Scheibe (SCHEMA-job-scheibe): der Ausschnitt, seine Startknoten, die fehlenden Codeanker. */
+export const JobScheibeSchema = z.strictObject({
+  slice: GraphSchema,
+  seeds: z.array(z.string()),
+  missingRefs: z.array(z.string()),
+});
+export type JobScheibe = z.infer<typeof JobScheibeSchema>;
+
+export function buildJobSlice(anfrage: JobScheibeAnfrage): JobScheibe {
+  const { depth } = JobScheibeAnfrageSchema.parse(anfrage);
+  const { graph, anchorId } = anfrage;
   const anchor = graph.nodes.find((n) => n.uid === anchorId);
   if (!anchor) throw new Error(`buildJobSlice: node '${anchorId}' not found`);
 
@@ -178,7 +192,9 @@ export function buildJobSlice(
   }
   const nodes = graph.nodes.filter((n) => keep.has(n.uid));
   const edges = graph.edges.filter((e) => keep.has(e.sourceId) && keep.has(e.targetId));
-  return { slice: { nodes, edges }, seeds, missingRefs: [...missingRefs] };
+  const scheibe: JobScheibe = { slice: { nodes, edges }, seeds, missingRefs: [...missingRefs] };
+  JobScheibeSchema.parse(scheibe);
+  return scheibe;
 }
 
 /**

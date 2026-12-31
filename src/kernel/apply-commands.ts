@@ -9,10 +9,10 @@
  *
  * @author andreas@siglochconsulting
  */
-import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
-import { updateEdge, mergeNodes } from '@sigloch/graph-api-core';
+import { z } from 'zod/v4';
+import { GraphDeltaSchema, GraphSchema, updateEdge, mergeNodes, type Graph, type GraphNode, type GraphEdge } from '@sigloch/graph-api-core';
 import { normalizeReqKinds } from '@sigloch/contracts/se';
-import type { MutateCommand } from '@sigloch/contracts/harness';
+import { MutateCommandSchema, type MutateCommand } from '@sigloch/contracts/harness';
 import type { GraphDelta } from './graph-store.js';
 
 /** Kopie, auf der ein Batch laufen darf, ohne das Original zu veraendern. */
@@ -65,6 +65,28 @@ function canonical(v: unknown): string {
 function normalisiereAttribute(attrs: Record<string, unknown>): Record<string, unknown> {
   if (attrs.kinds === undefined) return attrs;
   return { ...attrs, kinds: normalizeReqKinds(attrs.kinds) };
+}
+
+/** Der Aufruf von `entwurfAus` (SCHEMA-zug-entwurf-anfrage, CR-GC-1234): der Stand und die Kommandos des Zugs. */
+export const ZugEntwurfAnfrageSchema = z.strictObject({ graph: GraphSchema, commands: z.array(MutateCommandSchema) });
+export interface ZugEntwurfAnfrage {
+  graph: Graph;
+  commands: MutateCommand[];
+}
+
+/** Der Entwurf eines Zugs (SCHEMA-zug-entwurf): der Graph danach und das Delta fuer den Store. */
+export const ZugEntwurfSchema = z.strictObject({ graph: GraphSchema, delta: GraphDeltaSchema });
+export type ZugEntwurf = z.infer<typeof ZugEntwurfSchema>;
+
+/**
+ * Rechnet einen Zug auf einer Kopie (CR-GC-1234): der uebergebene Stand bleibt unberuehrt. Der eine Weg
+ * fuer das Gate (Kandidat vor dem Urteil) und die Sicht-Ablage (Stand mit Aenderungssatz).
+ */
+export function entwurfAus(anfrage: ZugEntwurfAnfrage): ZugEntwurf {
+  ZugEntwurfAnfrageSchema.parse(anfrage);
+  const entwurf: ZugEntwurf = applyCommands(cloneGraph(anfrage.graph), anfrage.commands);
+  ZugEntwurfSchema.parse(entwurf);
+  return entwurf;
 }
 
 /** Apply commands to `candidate`; return the resulting graph and the persistence delta. */

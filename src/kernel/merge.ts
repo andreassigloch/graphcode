@@ -68,6 +68,14 @@ export const MergeReportSchema = z.object({
 });
 export type MergeReport = z.infer<typeof MergeReportSchema>;
 
+/** Der Zweig, der nachgespielt wird: sein Kommando-Log und der Fork-Punkt (SCHEMA-branch-log). */
+export const BranchLogSchema = z.strictObject({
+  log: z.string().min(1),
+  /** Einträge bis hierher sind gemeinsame Geschichte. */
+  sinceVersion: z.number().int().nonnegative(),
+});
+export type BranchLog = z.infer<typeof BranchLogSchema>;
+
 /**
  * Read the replayable batches of a branch command log: applied entries with a
  * command batch, in log order, strictly AFTER the fork point. Checkpoint lines
@@ -195,7 +203,7 @@ function resurrectionConflicts(graph: Graph, commands: MutateCommand[]): RuleVio
 }
 
 /**
- * Replay `entries` (a branch command log after the fork point) through the gate
+ * Replay a branch's command log after the fork point through the gate
  * onto the current base. Every batch is gate-validated (O3-serialized inside
  * harness.mutate — no parallel write path). `onBatchResult` lets the caller
  * audit-log applied/conflicted batches (the MCP tool records them; a dry run
@@ -203,14 +211,16 @@ function resurrectionConflicts(graph: Graph, commands: MutateCommand[]): RuleVio
  */
 export async function replayBranchLog(
   harness: GraphCodeHarness,
-  entries: AuditEntry[],
+  zweig: BranchLog,
   opts: {
     dryRun: boolean;
     onBatchResult?: (result: MutateResult, commands: MutateCommand[], states: GateOutcome['states']) => Promise<void>;
   },
 ): Promise<MergeReport> {
+  const { log, sinceVersion } = BranchLogSchema.parse(zweig);
+  const entries = readBranchLog(log, sinceVersion);
   const report: MergeReport = {
-    sinceVersion: -1, // caller fills in
+    sinceVersion,
     dryRun: opts.dryRun,
     replayed: entries.length,
     applied: [],

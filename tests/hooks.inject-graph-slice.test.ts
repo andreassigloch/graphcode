@@ -172,7 +172,7 @@ describe('CR-GC-367: Job-Scheibe beim Task-Start', () => {
         edgeType: t.type,
         attributes: {},
       })),
-    } as unknown as Parameters<typeof buildJobSlice>[0];
+    } as unknown as Parameters<typeof buildJobSlice>[0]['graph'];
 
     const groundTruth: Record<string, string[]> = {
       'CR-GC-114': [
@@ -208,7 +208,7 @@ describe('CR-GC-367: Job-Scheibe beim Task-Start', () => {
     };
 
     for (const [cr, expected] of Object.entries(groundTruth)) {
-      const { slice } = buildJobSlice(graph, cr);
+      const { slice } = buildJobSlice({ graph, anchorId: cr });
       const have = new Set(slice.nodes.map((n) => n.uid));
       const missing = expected.filter((u) => !have.has(u));
       expect(missing, `${cr}: Scheibe verfehlt real geaenderte Knoten`).toEqual([]);

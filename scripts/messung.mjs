@@ -23,7 +23,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { buildContext, recall, loadedShare } from '../dist/projections/test-selection-audit.js';
+import { pruefeTestauswahl } from '../dist/projections/test-selection-audit.js';
 import { leseSchlupfZeilen, schlupfFreieFolge } from '../dist/projections/test-schlupf.js';
 import {
   parseStand, mitVorwert, alsStand, wochenTabelle, renderStand as renderStandDatei,
@@ -323,9 +323,8 @@ async function erhebe() {
   zeile('G7', 'Bindung der Blackbox- und Schnittstellen-Tests (keine Schwelle)', wertZusage(auswahl.at(-1)), 'ohne Schwelle');
   zeile('G9', 'Dauer Auswahl gegen Volllauf (keine Schwelle)', dauer, 'ohne Schwelle');
 
-  // Groesse 13: wie weit der Graph-Anteil der Testauswahl reicht (CR-GC-1129) — dieselben Funktionen wie `scripts/test-selection-audit.mjs`.
-  const actx = buildContext(REPO);
-  zeile('G13', 'Reichweite des Graph-Anteils der Testauswahl (keine Schwelle)', wertTestauswahl(recall(actx), loadedShare(actx)), 'ohne Schwelle');
+  // Groesse 13: wie weit der Graph-Anteil der Testauswahl reicht (CR-GC-1129) — dieselbe Funktion wie `scripts/test-selection-audit.mjs`.
+  zeile('G13', 'Reichweite des Graph-Anteils der Testauswahl (keine Schwelle)', wertTestauswahl(pruefeTestauswahl({ repoRoot: REPO, commits: null }).reichweite), 'ohne Schwelle');
 
   return { zeilen, stempel, verlauf };
 }

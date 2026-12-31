@@ -25,6 +25,7 @@ import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 import { MetricPolicySchema, RULE_TASKS } from '@sigloch/contracts/se';
 import { steerTerms } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
+import { SitzungsgedaechtnisSchema } from './sitzungsgedaechtnis.js';
 import { UmbauHinweis, alsBefund, hinweisAus } from './umbau-ausloeser.js';
 import { TargetProfileSchema } from './target-profile.js';
 import { SteerOptimumSchema, type SteerState } from './stagnation.js';
@@ -96,6 +97,9 @@ export const GenerationRequestSchema = z.strictObject({
   profile: z.strictObject({ profile: TargetProfileSchema }).nullable().default(null),
   task: z.enum(RULE_TASKS).default('kern'),
   steerOptimum: SteerOptimumSchema.nullable().default(null),
+  /** CR-GC-934/1233: Modellstand und letzter Aufruf von graph_suggest — danach schweigt der Umbauhinweis. */
+  graphVersion: z.number().default(0),
+  letzterAufruf: SitzungsgedaechtnisSchema.shape.suggestAufruf.default(null),
 });
 /** Der Graph kommt als `Graph` (Attribute gesetzt), gerechnet wird auf ihm. */
 export type GenerationRequest = z.input<typeof GenerationRequestSchema> & { graph: Graph };
@@ -116,7 +120,7 @@ export type GenerationRequest = z.input<typeof GenerationRequestSchema> & { grap
  * selben Batch). Ein Profil-Parameter existiert deshalb bewusst NICHT.
  */
 export function generationStep(eingabe: GenerationRequest): GenerationStep {
-  const { policy, intent, threshold, defer, profile, task, steerOptimum } = GenerationRequestSchema.parse(eingabe);
+  const { policy, intent, threshold, defer, profile, task, steerOptimum, graphVersion, letzterAufruf } = GenerationRequestSchema.parse(eingabe);
   // Der Graph ist geprueft; gerechnet wird auf dem Original — die Kopie des Schemas verloere Felder,
   // die der Vertrag nicht nennt.
   const graph = eingabe.graph;
@@ -143,7 +147,7 @@ export function generationStep(eingabe: GenerationRequest): GenerationStep {
           : core.focusStage
             ? (SKILL_FOR_STAGE[core.focusStage]?.name ?? null)
             : null;
-  const step: GenerationStep = { ...core, skill, steer: steerState(snap.violations), umbau: hinweisAus(snap.violations.map(alsBefund)) };
+  const step: GenerationStep = { ...core, skill, steer: steerState(snap.violations), umbau: hinweisAus({ befunde: snap.violations.map(alsBefund), graphVersion, letzterAufruf }) };
   // CR-GC-983: der Schritt ist die Antwort von graph_generate — der Erzeuger prueft ihn (RC-04).
   GenerationStep.parse(step);
   return step;

@@ -18,7 +18,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { snapshotPathOf } from '../projections/test-selection-audit.js';
+import { snapshotPfad } from '../kernel/harness-import.js';
 import {
   VertragstestBerichtSchema,
   VertragstestSatzSchema,
@@ -54,7 +54,7 @@ function paketVon(e: SnapshotElement): string | undefined {
 export function vertragstestSatz(repoRoot: string, ids: readonly string[]): VertragstestSatz {
   let pfad: string;
   try {
-    pfad = snapshotPathOf(repoRoot);
+    pfad = join(repoRoot, snapshotPfad({ repoRoot }));
   } catch (err) {
     throw new VertragstestAufrufFehler(err instanceof Error ? err.message : String(err));
   }

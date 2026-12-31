@@ -173,7 +173,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
       // Simulates a stale-but-not-obviously-so case: the deletion WAS a legitimate,
       // audited merge-nodes at some point, but not by THIS process instance — the
       // durable audit log survives, but processStartVersion (captured at THIS
-      // bindExportTools call) is now past it, so it must not count as self-provenance.
+      // bindGraphExport call) is now past it, so it must not count as self-provenance.
       const priorTools = bindToolsToHarness(harness);
       expect((await priorTools.graph_mutate.handler({ formatE: alsFormatE(SPEC, harness)})).success).toBe(true);
       await priorTools.graph_export.handler({ force: false }); // baseline commit
@@ -182,7 +182,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
       // Do NOT re-export here — the committed file still has MOD-reset (stale relative
       // to the live graph), exactly like a process that merged but crashed before export.
 
-      // A NEW registry (fresh bindExportTools call, fresh processStartVersion) on
+      // A NEW registry (fresh bindGraphExport call, fresh processStartVersion) on
       // the SAME harness/audit log — the prior process's merge is no longer "own".
       const freshTools = bindToolsToHarness(harness);
       await expect(freshTools.graph_export.handler({})).rejects.toThrow(/would delete .*MOD-reset\b/s);

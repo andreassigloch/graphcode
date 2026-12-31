@@ -33,14 +33,15 @@ import type { GraphCodeHarness } from '../kernel/harness.js';
 import { createToolContext, type ToolContext } from './tool-context.js';
 import { bindReadTools } from './read.js';
 import { bindWriteTools } from './write.js';
-import { bindReportTools } from '../projections/report.js';
+import { bindGraphReadiness, bindGraphTests, bindRulesGetViolations } from '../projections/report.js';
+import { bindGraphAuthoringGuide, bindGraphHelp } from '../projections/report-help.js';
 import { bindAuditTools } from './audit.js';
-import { bindExportTools } from '../projections/export.js';
-import { bindSuggestTools, batchFor, type GraphSuggestResult } from '../loop/suggest.js';
-import { bindMetricsTools } from '../projections/metrics.js';
-import { bindTestReportTools } from '../projections/testreport.js';
+import { bindGraphExport } from '../projections/export.js';
+import { bindGraphGenerate, bindGraphSuggest, batchFor, type GraphSuggestResult } from '../loop/suggest.js';
+import { bindGraphMetrics } from '../projections/metrics.js';
+import { bindGraphTestIngest, bindGraphTestReport } from '../projections/testreport.js';
 import { bindImportDocTools } from './import-doc-tool.js';
-import { bindSichtTools } from '../projections/sicht-werkzeug.js';
+import { bindGraphSicht } from '../projections/sicht-werkzeug.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -127,18 +128,7 @@ function withInputParsing<R extends MCPToolRegistry>(registry: R): CallableRegis
  * das Ergebnis liest, bekommt hier den echten Typ statt `any`: der Compiler sieht, ob es das
  * Werkzeug gibt, welche Eingabe es nimmt und was das Ergebnis traegt.
  */
-export type ToolRegistry = CallableRegistry<
-  ReturnType<typeof bindReadTools> &
-    ReturnType<typeof bindWriteTools> &
-    ReturnType<typeof bindReportTools> &
-    ReturnType<typeof bindAuditTools> &
-    ReturnType<typeof bindExportTools> &
-    ReturnType<typeof bindSuggestTools> &
-    ReturnType<typeof bindMetricsTools> &
-    ReturnType<typeof bindTestReportTools> &
-    ReturnType<typeof bindImportDocTools> &
-    ReturnType<typeof bindSichtTools>
->;
+export type ToolRegistry = ReturnType<typeof bindToolsWithContext>['registry'];
 
 // ---------------------------------------------------------------------------
 // Factory
@@ -169,7 +159,7 @@ export function bindToolsWithContext(
     ownerPid?: string | null;
     template?: boolean;
   },
-): { registry: ToolRegistry; ctx: ToolContext } {
+) {
   // Exactly one context per registry — the whole reason the groups take `ctx`
   // instead of `(harness, auditLog)` (CR-GC-256 Decision §1).
   const ctx = createToolContext(harness, auditLog, opts);
@@ -186,14 +176,20 @@ export function bindToolsWithContext(
     withInputParsing({
       ...bindReadTools(ctx),
       ...bindWriteTools(ctx),
-      ...bindReportTools(ctx),
+      rules_get_violations: bindRulesGetViolations(ctx),
+      graph_readiness: bindGraphReadiness(ctx),
+      graph_tests: bindGraphTests(ctx),
+      graph_help: bindGraphHelp(),
+      graph_authoring_guide: bindGraphAuthoringGuide(),
       ...bindAuditTools(ctx),
-      ...bindExportTools(ctx),
-      ...bindSuggestTools(ctx),
-      ...bindMetricsTools(ctx),
-      ...bindTestReportTools(ctx),
+      graph_export: bindGraphExport(ctx),
+      graph_suggest: bindGraphSuggest(ctx),
+      graph_generate: bindGraphGenerate(ctx),
+      graph_metrics: bindGraphMetrics(ctx),
+      graph_test_ingest: bindGraphTestIngest(ctx),
+      graph_test_report: bindGraphTestReport(ctx),
       ...bindImportDocTools(ctx),
-      ...bindSichtTools(ctx),
+      graph_sicht: bindGraphSicht(ctx),
     }),
     ctx,
   );

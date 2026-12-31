@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { RuleViolation } from '@sigloch/contracts/harness';
 import { blocktAmGate } from '../src/kernel/gate-modus.js';
-import { strengesSchema } from '../src/kernel/tool-contract.js';
+import { strengesSchema } from '../src/surface/mcp-server.js';
 import { createHarness } from '../src/surface/create-harness.js';
 import { bindToolsWithContext } from '../src/surface/mcp-tools.js';
 import { mutiereAmGate } from '../src/surface/write.js';

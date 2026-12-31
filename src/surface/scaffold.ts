@@ -37,7 +37,7 @@
  * @author andreas@siglochconsulting
  */
 import { join, dirname } from 'node:path';
-import { packageRootDir } from '../kernel/package-version.js';
+import { paketStand } from '../kernel/package-version.js';
 import {
   existsSync,
   mkdirSync,
@@ -126,7 +126,7 @@ export function packageRepoKind(repoRoot: string): 'self' | 'upstream' | undefin
   if (!existsSync(abs)) return undefined;
   const pkg = JSON.parse(readFileSync(abs, 'utf8')) as Record<string, unknown>;
   if (pkg.name === PACKAGE_NAME) return 'self';
-  const own = JSON.parse(readFileSync(join(packageRootDir(), 'package.json'), 'utf8')) as {
+  const own = JSON.parse(readFileSync(join(paketStand().wurzel, 'package.json'), 'utf8')) as {
     dependencies?: Record<string, string>;
   };
   const declared = PACKAGE_NAME in ((pkg[dependencySection(pkg)] as Record<string, string> | undefined) ?? {});

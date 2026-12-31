@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ALL_RULE_DEFS, DEFAULT_METRIC_POLICY, TASK_ENTRY, type OntologyGraph, type RuleViolation } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
-import { focusViolations, blockingOf, ABNEHMBAR, ABNEHMBAR_BEGRUENDET } from '../src/kernel/measure/focus-set.js';
+import { befundEinordnen, focusViolations, ABNEHMBAR, ABNEHMBAR_BEGRUENDET } from '../src/kernel/measure/focus-set.js';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import { alsFormatE } from './helpers/format-e.js';
 import { createHarness, bindToolsToHarness, type GraphCodeHarness } from '../src/index.js';
@@ -23,13 +23,14 @@ const v = (rule_id: string, severity: 'error' | 'warning' | 'info', element_id =
   ({ rule_id, severity, element_id, message: 'x' }) as RuleViolation;
 const og = (attrs: Record<string, unknown> = {}): OntologyGraph =>
   ({ elements: [{ id: 'SYS-s', type: 'SYS', name: 'S' }, { id: 'REQ-r', type: 'REQ', name: 'R', attributes: attrs }], traces: [] }) as never;
+const blockierend = (violations: RuleViolation[]): number => befundEinordnen({ og: og(), violations }).filter((e) => e.blockiert).length;
 
 describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () => {
   it('eine offene abnehmbare Regel zaehlt als Fund — abgenommen nicht mehr (AF-05 am SYS)', () => {
     const sysAb = { elements: [{ id: 'SYS-s', type: 'SYS', name: 'S', attributes: { acceptedFindings: [{ ruleId: 'AF-05', reason: 'lean' }] } }], traces: [] } as never;
     expect(focusViolations({ og: og(), violations: [v('AF-05', 'warning', 'SYS-s')] }).length).toBe(1);
     expect(focusViolations({ og: sysAb, violations: [v('AF-05', 'warning', 'SYS-s')] }).length).toBe(0);
-    expect(blockingOf(focusViolations({ og: og(), violations: [v('R-01', 'error')] }))).toBe(1); // R-01 ist ein echter Gate-Fehler
+    expect(blockierend(focusViolations({ og: og(), violations: [v('R-01', 'error')] }))).toBe(1); // R-01 ist ein echter Gate-Fehler
   });
 
   // CR-GC-748: bis contracts 10 nahm der Arbeitsschritt `fmea` dem Kern FM-01..03 ab (CR-GC-599/600).
@@ -70,7 +71,7 @@ describe('CR-GC-598: eine Fokusmenge, und blockingErrors kennt die Abnahme', () 
     expect(focusViolations({ og: og(), violations: [v('BQ-02', 'warning')] })).toEqual([]);
     // Die Schwere wird durchgereicht, nicht umgeschrieben — kein zweites Urteil im Fokus.
     expect(focusViolations({ og: og(), violations: [v('BQ-02', 'error')], task: 'anforderungsqualitaet' })[0]!.severity).toBe('error');
-    expect(blockingOf(bq)).toBe(0);
+    expect(blockierend(bq)).toBe(0);
   });
 
   it('CR-GC-748: abnehmbar sind die Analysen (Rolle am Katalog), die Eintrittsregeln und die begruendeten Ausnahmen — sonst nichts', () => {

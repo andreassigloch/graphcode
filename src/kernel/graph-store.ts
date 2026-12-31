@@ -24,7 +24,7 @@ import { GraphDeltaSchema, type GraphDelta } from '@sigloch/graph-api-core';
 import type { StorageAdapter, Graph, OntologyDescriptor } from '@sigloch/graph-api-core';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import type { StoreLock } from './store-lock.js';
-import { graphSnapshotRel, applyReseed, ImportTargetSchema, type ImportTarget } from './harness-import.js';
+import { snapshotPfad, applyReseed, ImportTargetSchema, type ImportTarget } from './harness-import.js';
 import { schemaFingerprint, readStoredFingerprint, writeStoredFingerprint, resetKuzuStore } from './schema-guard.js';
 import { detectSnapshotDrift, formatSnapshotDriftNotice } from './snapshot-stamp.js';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema, type StoreRebuildNotice } from './store-rebuild-notice.js';
@@ -71,7 +71,7 @@ export class GraphStore {
       const markerDir = storePath ? dirname(storePath) : null;
       // CR-GC-374: the SSOT to reseed from is docs/graph/<systemId>.graph.json — the
       // file graph_export actually writes.
-      const snapshotRel = graphSnapshotRel(scope.systemId);
+      const snapshotRel = snapshotPfad({ repoRoot, systemId: scope.systemId });
       const graphJson = join(repoRoot, snapshotRel);
       const current = schemaFingerprint(descriptor);
       const stored = markerDir ? readStoredFingerprint(markerDir) : null;

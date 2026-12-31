@@ -19,9 +19,9 @@ import type { MutateCommand } from '@sigloch/contracts/harness';
 import { commandsToFormatE, toExportedGraph, type Graph } from '@sigloch/graph-api-core';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { mitHarness } from './mit-harness.js';
-import { bindToolsWithContext } from './mcp-tools.js';
+import { createToolContext } from './tool-context.js';
+import { bindGraphExport } from '../projections/export.js';
 import { mutiereAmGate } from './write.js';
-import { blocktAmGate } from '../kernel/gate-modus.js';
 import { deriveMemberName } from './mcp-server.js';
 import { extractModeMachines } from '../kernel/mode-machines.js';
 
@@ -181,7 +181,8 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
       knoten: kommandos.filter((k) => k.op === 'add-node').length,
       kanten: kommandos.filter((k) => k.op === 'add-edge').length,
     };
-    const { registry, ctx } = bindToolsWithContext(harness);
+    const ctx = createToolContext(harness);
+    const exportWerkzeug = bindGraphExport(ctx); // vor dem Batch: ab hier zählen die eigenen Löschungen (CR-GC-296)
     const vorher = ctx.graphVersion();
     let gate: ImportSysmlSummary['gate'] = null;
     let exportPath: string | undefined;
@@ -208,13 +209,12 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
       gate = {
         success: antwort.success,
         violations: befunde,
-        angenommen: antwort.success
-          ? befunde.filter((v) => v.severity === 'error' && !blocktAmGate({ ...v, severity: 'error' }, 'import'))
-          : [],
+        // CR-GC-1234: was blockt, entscheidet allein das Gate. Ein error in einer angenommenen Antwort ist durchgelassen.
+        angenommen: antwort.success ? befunde.filter((v) => v.severity === 'error') : [],
       };
       if (apply && antwort.success) {
-        const exported = (await registry['graph_export'].handler({})) as { graphJson?: { path?: string } };
-        exportPath = exported.graphJson?.path;
+        const exported = await exportWerkzeug.handler({ force: false });
+        exportPath = exported.graphJson.path;
       }
     }
     const summary = {

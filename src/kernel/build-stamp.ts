@@ -1,7 +1,7 @@
 /**
  * build-stamp.ts — womit der laufende Prozess gebootet hat (CR-GC-620).
  *
- * `readPackageVersion()` nennt die Paketnummer. Die identifiziert ein RELEASE, keinen Build:
+ * `paketStand()` nennt die Paketnummer. Die identifiziert ein RELEASE, keinen Build:
  * `npm run build` macht `rm -rf dist && tsc` und lässt die Nummer stehen, und ein
  * `npm install` tauscht `@sigloch/contracts` unter derselben graphcode-Version aus. Ein
  * Prozess lebt aber mit dem Code weiter, mit dem er gestartet ist — beides ist für ihn
@@ -20,7 +20,7 @@ import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod/v4';
-import { packageRootDir } from './package-version.js';
+import { paketStand } from './package-version.js';
 
 /** Was ein Prozess über seinen eigenen Build weiss. */
 export interface BuildStamp {
@@ -33,13 +33,12 @@ export interface BuildStamp {
 }
 
 /**
- * Die Code-Wurzel des laufenden Prozesses: das Kind der Paketwurzel, auf dessen Pfad diese
+ * Die Code-Wurzel des laufenden Prozesses: das Kind der Paketwurzel `wurzel`, auf dessen Pfad diese
  * Datei liegt — `dist` im veröffentlichten Paket, `src` im Dev-Baum. Nicht fest verdrahtet,
- * aus demselben Grund wie in `packageRootDir()`: eine gezählte Ebene bricht beim nächsten
+ * aus demselben Grund wie in `paketStand()`: eine gezählte Ebene bricht beim nächsten
  * Verzeichnis-Umbau stumm.
  */
-export function codeRootDir(): string {
-  const wurzel = packageRootDir();
+export function codeRootDir(wurzel: string): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   while (dirname(dir) !== wurzel) {
     const eltern = dirname(dir);
@@ -106,7 +105,7 @@ export type InstallierteContractsAntwort = z.infer<typeof InstallierteContractsA
  * die Version des SCHON GELADENEN Moduls zurück, und genau deren Vergleich mit der Platte ist
  * die Frage.
  */
-export function installierteContracts(paketWurzel: InstallierteContractsAnfrage = packageRootDir()): InstallierteContractsAntwort {
+export function installierteContracts(paketWurzel: InstallierteContractsAnfrage = paketStand().wurzel): InstallierteContractsAntwort {
   const pfad = join(paketWurzel, 'node_modules', '@sigloch', 'contracts', 'package.json');
   if (!existsSync(pfad)) return undefined;
   try {
@@ -127,7 +126,7 @@ export function installierteContracts(paketWurzel: InstallierteContractsAnfrage 
  * (statische Importkette von `cli.ts`), der Stempel gehört also zum Code, den er ausführt.
  */
 export const bootStempel: BuildStamp = (() => {
-  const codeRoot = codeRootDir();
+  const codeRoot = codeRootDir(paketStand().wurzel);
   return { codeRoot, codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts() };
 })();
 

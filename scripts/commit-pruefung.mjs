@@ -20,10 +20,9 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { relative } from 'node:path';
 import { readCallScope } from '../dist/kernel/call-edges.js';
 import { conformanceEvaluation, extractCodeFacts } from '../dist/kernel/conformance.js';
-import { snapshotPathOf, snapshotToGraph } from '../dist/projections/test-selection-audit.js';
+import { leseSnapshot, snapshotPfad } from '../dist/kernel/harness-import.js';
 
 const RULES = new Set(['RC-01', 'RC-12', 'RC-13']);
 const t0 = performance.now();
@@ -64,15 +63,15 @@ if (argNachricht >= 0) {
 }
 const staged = new Set(lines(git(['diff', '--cached', '--name-only', '--no-renames'], repoRoot)));
 const deleted = new Set(lines(git(['diff', '--cached', '--name-only', '--no-renames', '--diff-filter=D'], repoRoot)));
-const scope = new Set(readCallScope(repoRoot) ?? []);
+const scope = new Set(readCallScope(repoRoot));
 const touched = [...staged].filter((f) => f.endsWith('.ts') && (scope.has(f) || deleted.has(f)));
 if (touched.length === 0) {
   log('keine gestagte .ts-Datei unter callScope — RC-01/RC-12/RC-13 laufen nicht.');
   process.exit(0);
 }
 
-const snapshot = relative(repoRoot, snapshotPathOf(repoRoot));
-const graph = snapshotToGraph(JSON.parse(git(['show', `:${snapshot}`], repoRoot)));
+const snapshot = snapshotPfad({ repoRoot });
+const graph = leseSnapshot(JSON.parse(git(['show', `:${snapshot}`], repoRoot))).graph;
 const ev = conformanceEvaluation({ getGraph: () => graph, getRepoRoot: () => repoRoot });
 const byId = new Map(graph.nodes.map((n) => [n.uid, n]));
 const refOf = (uid) => byId.get(uid)?.attributes?.realRef;

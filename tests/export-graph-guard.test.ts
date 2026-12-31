@@ -60,20 +60,20 @@ function stamped(raw: string, version: number): string {
 describe('TEST-export-graph-guard: canonicity is checked stamp-blind (CR-GC-313)', () => {
   it('accepts an unstamped canonical snapshot', () => {
     const { raw, graph } = canonical();
-    expect(isCanonicalSnapshot(raw, graph)).toBe(true);
+    expect(isCanonicalSnapshot({ raw, graph })).toBe(true);
   });
 
   it('accepts the same snapshot carrying a graphVersion stamp', () => {
     // The regression CR-GC-300 introduced: this returned false for every snapshot
     // written through graph_export, and the script aborted on all of them.
     const { raw, graph } = canonical();
-    expect(isCanonicalSnapshot(stamped(raw, 42), graph)).toBe(true);
+    expect(isCanonicalSnapshot({ raw: stamped(raw, 42), graph })).toBe(true);
   });
 
   it('accepts any stamp value — the number is metadata, not model', () => {
     const { raw, graph } = canonical();
     for (const v of [0, 1, 999999]) {
-      expect(isCanonicalSnapshot(stamped(raw, v), graph)).toBe(true);
+      expect(isCanonicalSnapshot({ raw: stamped(raw, v), graph })).toBe(true);
     }
   });
 
@@ -83,21 +83,21 @@ describe('TEST-export-graph-guard: canonicity is checked stamp-blind (CR-GC-313)
     const { raw, graph } = canonical();
     const edited = JSON.parse(raw) as { elements: Array<{ description: string }> };
     edited.elements[1].description = 'Von Hand geaendert.';
-    expect(isCanonicalSnapshot(JSON.stringify(edited, null, 2) + '\n', graph)).toBe(false);
+    expect(isCanonicalSnapshot({ raw: JSON.stringify(edited, null, 2) + '\n', graph })).toBe(false);
   });
 
   it('REFUSES reordered elements', () => {
     const { raw, graph } = canonical();
     const edited = JSON.parse(raw) as { elements: unknown[] };
     edited.elements.reverse();
-    expect(isCanonicalSnapshot(JSON.stringify(edited, null, 2) + '\n', graph)).toBe(false);
+    expect(isCanonicalSnapshot({ raw: JSON.stringify(edited, null, 2) + '\n', graph })).toBe(false);
   });
 
   it('REFUSES a stray added field', () => {
     const { raw, graph } = canonical();
     const edited = JSON.parse(raw) as { elements: Array<Record<string, unknown>> };
     edited.elements[0].notiz = 'nicht kanonisch';
-    expect(isCanonicalSnapshot(JSON.stringify(edited, null, 2) + '\n', graph)).toBe(false);
+    expect(isCanonicalSnapshot({ raw: JSON.stringify(edited, null, 2) + '\n', graph })).toBe(false);
   });
 
   it('REFUSES a dropped trace, stamp or no stamp', () => {
@@ -105,19 +105,19 @@ describe('TEST-export-graph-guard: canonicity is checked stamp-blind (CR-GC-313)
     const edited = JSON.parse(raw) as { traces: unknown[] };
     edited.traces = [];
     const bare = JSON.stringify(edited, null, 2) + '\n';
-    expect(isCanonicalSnapshot(bare, graph)).toBe(false);
-    expect(isCanonicalSnapshot(stamped(bare, 7), graph)).toBe(false);
+    expect(isCanonicalSnapshot({ raw: bare, graph })).toBe(false);
+    expect(isCanonicalSnapshot({ raw: stamped(bare, 7), graph })).toBe(false);
   });
 
   it('REFUSES unparseable JSON rather than throwing', () => {
     const { graph } = canonical();
-    expect(isCanonicalSnapshot('{ kein JSON', graph)).toBe(false);
+    expect(isCanonicalSnapshot({ raw: '{ kein JSON', graph })).toBe(false);
   });
 
   it('passes on THIS repo’s committed SSOT — the script is usable again', () => {
     // The end-to-end claim of the CR: `node scripts/export-graph.mjs` runs here.
     const path = join(process.cwd(), 'docs/graph/graphcode.graph.json');
     const raw = readFileSync(path, 'utf8');
-    expect(isCanonicalSnapshot(raw, toGraph(JSON.parse(raw)))).toBe(true);
+    expect(isCanonicalSnapshot({ raw: raw, graph: toGraph(JSON.parse(raw)) })).toBe(true);
   });
 });

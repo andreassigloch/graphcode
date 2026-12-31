@@ -194,3 +194,19 @@ export class HookSystem {
     return out;
   }
 }
+
+/**
+ * SCHEMA-hook-system — die Oberfläche des Hook-Systems, wie seine Nutzer sie holen (CR-GC-1238).
+ * Der Vertrag ist die Form: jedes öffentliche Mitglied ist eine Funktion; `satisfies` hält die
+ * Liste an der Klasse fest. `parse` liefert eine Kopie ohne Prototyp: wer prüft, gibt das
+ * Original weiter (wie `HarnessHandle`).
+ */
+export const HookSystemHandle = z.looseObject({
+  registerHook: z.function(),
+  runPreCommitHooks: z.function(),
+  runPostApplyHooks: z.function(),
+  runPostResetHooks: z.function(),
+  setVersionSource: z.function(),
+  currentVersion: z.function(),
+  scheduleNightlyBatch: z.function(),
+} satisfies Record<keyof HookSystem, z.ZodType>);

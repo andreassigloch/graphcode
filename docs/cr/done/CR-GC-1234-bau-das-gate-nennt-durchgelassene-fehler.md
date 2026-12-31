@@ -33,21 +33,23 @@ Umlagern bestehender Funktionen zwischen Blöcken (ITEM-2026-2130, eigener Schri
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- Kopieren und Anwenden ist eine Funktion mit Vertrag (FUNC-zug-entwurf). Gate und Sicht-Ablage nutzen sie; der übergebene Graph bleibt unberührt.
+- Ob ein Fehler einen Zug aufhält, entscheidet nur noch das Gate. Der SysML-Import liest es aus der Antwort und rechnet nicht nach.
+- FUNC-evaluate-rules hängt jetzt an dem Regellauf des Gates, dem Aufruf, den Gate und Verlauf teilen.
+- Der Vertrag wird bei jedem Entwurf geprüft. Das kostet bei 2780 Knoten rund 3 ms statt 0,2 ms je Zug.
+- Zwei Flüsse der Sicht-Ablage tragen den Aufrufort als Nachweis, weil der Weg dorthin länger ist als die drei Aufrufe, die RC-12 absucht.
+- Die Typbindung kann bei FUNC-evaluate-rules die Richtung nicht bestimmen und führt sie als „nicht prüfbar“.
+
 ---
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** kein Host in /Users/andreas/Developer/strang/altbestand/graphcode (keine host.sock).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+- Neu: FUNC-zug-entwurf (REQ-zug-entwurf-auf-kopie, TEST-zug-entwurf), SCHEMA-zug-entwurf-anfrage, SCHEMA-zug-entwurf, vier Flüsse.
+- Angepasst: Anker von FUNC-evaluate-rules.
+- RC-13: 27 vorher, 23 nachher. RC-12: 0.

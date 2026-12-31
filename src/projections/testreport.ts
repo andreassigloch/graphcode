@@ -40,7 +40,7 @@ import {
   VerificationReportSchema,
 } from './verification-report.js';
 import { mitGetragenenReq, schneide, UmfangSchema } from '../kernel/measure/working-set.js';
-import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 
 /** Geänderte Knoten, wie bei graph_tests. */
 const GeaenderteKnoten = z.array(z.string().min(1)).min(1);
@@ -104,56 +104,55 @@ export const GraphTestReportAnswerSchema = z.object({
 });
 export type GraphTestReportAnswer = z.infer<typeof GraphTestReportAnswerSchema>;
 
-export function bindTestReportTools(ctx: ToolPort) {
-  const { harness, graphVersion, recordAudit, serializeToolWrite, arbeitsmenge } = ctx;
-
-  /**
-   * CR-GC-799: die von einer Aenderung betroffenen Tests kommen aus `harness.testImpact` —
-   * derselben Auswahl wie `graph_tests` und `verify:code`, keine zweite. Ein TEST im changeSet
-   * ist selbst betroffen. Eine unbekannte uid wird abgewiesen: sie naehme still nichts zurueck.
-   */
-  async function planeRuecknahme(changeSet: string[] | undefined, frisch: RunnerFileResult[]): Promise<TestResultWithdrawal[]> {
-    if (!changeSet) return [];
-    const graph = harness.getGraph();
-    const bekannt = new Map(graph.nodes.map((n) => [n.uid, n.type]));
-    const fremd = changeSet.filter((id) => !bekannt.has(id));
-    if (fremd.length > 0) {
-      throw new Error(`graph_test_ingest: changeSet takes uids of this model; unknown: ${fremd.join(', ')}.`);
-    }
-    const impacted = await harness.testImpact(changeSet, 4);
-    const testUids = [
-      ...impacted.nodes.filter((n) => n.type === 'TEST').map((n) => n.uid),
-      ...changeSet.filter((id) => bekannt.get(id) === 'TEST'),
-    ];
-    return planWithdrawal(graph, testUids, frisch);
+/**
+ * CR-GC-799: die von einer Aenderung betroffenen Tests kommen aus `harness.testImpact` —
+ * derselben Auswahl wie `graph_tests` und `verify:code`, keine zweite. Ein TEST im changeSet
+ * ist selbst betroffen. Eine unbekannte uid wird abgewiesen: sie naehme still nichts zurueck.
+ */
+async function planeRuecknahme(harness: ToolPort['harness'], changeSet: string[] | undefined, frisch: RunnerFileResult[]): Promise<TestResultWithdrawal[]> {
+  if (!changeSet) return [];
+  const graph = harness.getGraph();
+  const bekannt = new Map(graph.nodes.map((n) => [n.uid, n.type]));
+  const fremd = changeSet.filter((id) => !bekannt.has(id));
+  if (fremd.length > 0) {
+    throw new Error(`graph_test_ingest: changeSet takes uids of this model; unknown: ${fremd.join(', ')}.`);
   }
+  const impacted = await harness.testImpact(changeSet, 4);
+  const testUids = [
+    ...impacted.nodes.filter((n) => n.type === 'TEST').map((n) => n.uid),
+    ...changeSet.filter((id) => bekannt.get(id) === 'TEST'),
+  ];
+  return planWithdrawal(graph, testUids, frisch);
+}
 
-  /**
-   * CR-GC-901: der Zugang zur Testdatei selbst — Pfad relativ zum Repo, Inhalt, Werkzeug. Der
-   * vitest-Report nennt kein Werkzeug, weil er selbst vitest ist; `results` muss es mitgeben.
-   */
-  function kopfZugang(ausVitestReport: boolean): KopfZugang {
-    const root = harness.getRepoRoot();
-    const lies = (relFile: string): string | undefined => {
-      const abs = join(root, relFile);
-      return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
-    };
-    return {
-      relativ(file) {
-        if (!isAbsolute(file)) return file.replace(/\\/g, '/').replace(/^\.\//, '');
-        const rel = relative(root, file);
-        return rel.startsWith('..') || isAbsolute(rel) ? undefined : rel.replace(/\\/g, '/');
-      },
-      lies,
-      tool: (entry) => entry.tool ?? (ausVitestReport ? 'vitest' : undefined),
-      lebendeFaelle(relFile) {
-        const quelle = lies(relFile);
-        return quelle === undefined ? undefined : liveTestCases(quelle, relFile).length;
-      },
-    };
-  }
+/**
+ * CR-GC-901: der Zugang zur Testdatei selbst — Pfad relativ zum Repo, Inhalt, Werkzeug. Der
+ * vitest-Report nennt kein Werkzeug, weil er selbst vitest ist; `results` muss es mitgeben.
+ */
+function kopfZugang(root: string, ausVitestReport: boolean): KopfZugang {
+  const lies = (relFile: string): string | undefined => {
+    const abs = join(root, relFile);
+    return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
+  };
+  return {
+    relativ(file) {
+      if (!isAbsolute(file)) return file.replace(/\\/g, '/').replace(/^\.\//, '');
+      const rel = relative(root, file);
+      return rel.startsWith('..') || isAbsolute(rel) ? undefined : rel.replace(/\\/g, '/');
+    },
+    lies,
+    tool: (entry) => entry.tool ?? (ausVitestReport ? 'vitest' : undefined),
+    lebendeFaelle(relFile) {
+      const quelle = lies(relFile);
+      return quelle === undefined ? undefined : liveTestCases(quelle, relFile).length;
+    },
+  };
+}
 
-  const graph_test_ingest: MCPTool<typeof GraphTestIngestInputSchema, GraphTestIngestAnswer> = {
+export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestIngestInputSchema, GraphTestIngestAnswer> {
+  const { harness, graphVersion, recordAudit, serializeToolWrite } = ctx;
+
+  return {
     name: 'graph_test_ingest',
     description:
       'Feed a test run into the model: each file is ' +
@@ -165,10 +164,10 @@ export function bindTestReportTools(ctx: ToolPort) {
       const input = GraphTestIngestInputSchema.parse(raw);
       const { ingest } = input;
       const files: RunnerFileResult[] = ingest.art === 'report' ? parseVitestJson(ingest.report) : ingest.art === 'results' ? ingest.results : [];
-      const plan = planIngest(harness.getGraph(), files, kopfZugang(ingest.art === 'report'));
+      const plan = planIngest(harness.getGraph(), files, kopfZugang(harness.getRepoRoot(), ingest.art === 'report'));
       // CR-GC-1194: `frisch` sind nur die angenommenen Dateien — eine abgelehnte nimmt ein altes passed nicht von der Ruecknahme aus.
       const angenommen = files.filter((f) => [...plan.assignments, ...plan.bindings].some((a) => samePath(a.file, f.file)));
-      const withdrawn = await planeRuecknahme(ingest.changeSet, angenommen);
+      const withdrawn = await planeRuecknahme(harness, ingest.changeSet, angenommen);
 
       if (input.dryRun || (plan.assignments.length === 0 && plan.bindings.length === 0 && withdrawn.length === 0)) {
         return GraphTestIngestAnswerSchema.parse({
@@ -252,8 +251,12 @@ export function bindTestReportTools(ctx: ToolPort) {
       });
     },
   };
+}
 
-  const graph_test_report: MCPTool<typeof GraphTestReportInputSchema, GraphTestReportAnswer> = {
+export function bindGraphTestReport(ctx: ToolPort): MCPTool<typeof GraphTestReportInputSchema, GraphTestReportAnswer> {
+  const { harness, graphVersion, arbeitsmenge } = ctx;
+
+  return {
     name: 'graph_test_report',
     description:
       'Verification report per REQ (CR-GC-327): which TESTs verify it, their testRef, and their ' +
@@ -280,6 +283,4 @@ export function bindTestReportTools(ctx: ToolPort) {
       return GraphTestReportAnswerSchema.parse({ requirements: genommen, summary: fasseZusammen(genommen), umfang, graphVersion: graphVersion() });
     },
   };
-
-  return { graph_test_ingest, graph_test_report } satisfies MCPToolRegistry;
 }

@@ -35,7 +35,7 @@ import { z } from 'zod';
 import { join, dirname } from 'node:path';
 import { hostname } from 'node:os';
 import { deriveMemberName } from './mcp-server.js';
-import { readPackageVersion } from '../kernel/package-version.js';
+import { paketStand } from '../kernel/package-version.js';
 import { PACKAGE_NAME, HOST_ENTRY } from './scaffold-templates.js';
 import { readLockOwner } from '../kernel/store-lock.js';
 import { LockOwner } from '../kernel/lock-owner-contract.js';
@@ -118,7 +118,7 @@ interface StatusDeps {
    * Der JETZIGE Stand des Code-Verzeichnisses, aus dem der HOST gebootet hat (CR-GC-620).
    * Injizierbar, weil ein Test keine Datei anfassen muss, um eine mtime zu setzen.
    */
-  plattenStand?: (codeRoot: string) => { codeMtimeMs: number; contracts?: string };
+  plattenStand?: (codeRoot: string) => PlattenStand;
 }
 
 /**
@@ -252,9 +252,26 @@ export function compareVersions(a: string, b: string): number {
  * schon liegt. Die Reihenfolge der Aktion ist nicht kosmetisch: der Repo-Install ist
  * zuerst dran, weil er das ist, was die nächste Agent-Session bootet.
  */
+/** Was JETZT auf der Platte liegt: neueste Änderung (0 = nicht lesbar) und installierte contracts-Version. */
+const PlattenStandSchema = z.object({ codeMtimeMs: z.number().min(0), contracts: z.string().min(1).optional() });
+type PlattenStand = z.infer<typeof PlattenStandSchema>;
+
+/** Der jetzige Stand eines fremden Code-Verzeichnisses — die Paketwurzel liegt eine Ebene darüber. */
+function plattenStandVon(codeRoot: string): PlattenStand {
+  return { codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts(dirname(codeRoot)) };
+}
+
+/** Die Anfrage an `judgeBootDrift`: der Stempel des Prozesses; `stand` ersetzt das Lesen der Platte (CR-GC-1236). */
+export const HostAlterAnfrageSchema = z.object({ boot: LockOwner.shape.boot, stand: PlattenStandSchema.optional() });
+export type HostAlterAnfrage = z.infer<typeof HostAlterAnfrageSchema>;
+
+/** Der Grund, warum der Code des Prozesses veraltet ist; `null` = aktuell oder nicht beurteilbar (CR-GC-1236). */
+export const HostAlterSchema = z.string().min(1).nullable();
+export type HostAlter = z.infer<typeof HostAlterSchema>;
+
 /**
- * CR-GC-620 — laeuft der Host noch mit dem, was auf der Platte liegt? Rein: zwei Staende rein,
- * Grund raus.
+ * CR-GC-620 — laeuft der Host noch mit dem, was auf der Platte liegt? Der Stempel
+ * des Prozesses rein, Grund raus; den Stand der Platte liest die Funktion selbst (CR-GC-1236).
  *
  * `judgeVersions` darunter vergleicht drei Versions-STRINGS. Die bewegen sich bei einem
  * `npm run build` nicht (`rm -rf dist && tsc` laesst die Nummer stehen) und auch nicht bei einem
@@ -267,35 +284,30 @@ export function compareVersions(a: string, b: string): number {
  * mtime-Zahlen `0` (Verzeichnis nicht lesbar), gibt es `null` — „nicht beurteilbar", nie
  * „unveraendert". Ein Vergleich gegen 0 meldete sonst jedem Host Drift.
  */
-export function judgeBootDrift(
-  boot: LockOwner['boot'],
-  jetzt: { codeMtimeMs: number; contracts?: string },
-): string | null {
-  if (!boot) return null;
-  if (boot.codeMtimeMs > 0 && jetzt.codeMtimeMs > 0 && jetzt.codeMtimeMs > boot.codeMtimeMs) {
-    return `Code unter ${boot.codeRoot} wurde nach dem Boot des Hosts gebaut`;
+export function judgeBootDrift(anfrage: HostAlterAnfrage): HostAlter {
+  const { boot, stand } = HostAlterAnfrageSchema.parse(anfrage);
+  let grund: HostAlter = null;
+  if (boot) {
+    const jetzt = stand ?? plattenStandVon(boot.codeRoot);
+    if (boot.codeMtimeMs > 0 && jetzt.codeMtimeMs > boot.codeMtimeMs) {
+      grund = `Code unter ${boot.codeRoot} wurde nach dem Boot des Hosts gebaut`;
+    } else if (boot.contracts && jetzt.contracts && boot.contracts !== jetzt.contracts) {
+      grund = `contracts ${boot.contracts} beim Boot, ${jetzt.contracts} installiert`;
+    }
   }
-  if (boot.contracts && jetzt.contracts && boot.contracts !== jetzt.contracts) {
-    return `contracts ${boot.contracts} beim Boot, ${jetzt.contracts} installiert`;
-  }
-  return null;
-}
-
-/** Der jetzige Stand eines fremden Code-Verzeichnisses — die Paketwurzel liegt eine Ebene darüber. */
-function plattenStandVon(codeRoot: string): { codeMtimeMs: number; contracts?: string } {
-  return { codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts(dirname(codeRoot)) };
+  return HostAlterSchema.parse(grund);
 }
 
 /** Ist der Code dieses Prozesses (Stempel beim Laden) aelter als der Build auf der Platte? Grund oder `null`. */
-export function eigenerCodeVeraltet(): string | null {
-  return judgeBootDrift(bootStempel, plattenStandVon(bootStempel.codeRoot));
+export function eigenerCodeVeraltet(): HostAlter {
+  return judgeBootDrift({ boot: bootStempel });
 }
 
 /** Die EINE Aktion, wenn der Host mit altem Code laeuft. Der Reconnect ersetzt den Prozess. */
 const RECONNECT = 'MCP-Server neu verbinden (/mcp → reconnect), sonst Agent-Session neu starten';
 
 function judgeVersions(repoRoot: string, host: HostStatus, deps: StatusDeps): VersionStatus {
-  const cli = deps.cliVersion ?? readPackageVersion();
+  const cli = deps.cliVersion ?? paketStand().version;
   const repo = readRepoInstallVersion(repoRoot);
   const hostVersion = host.state === 'running' ? host.version : undefined;
   const start = readHostStart(repoRoot);
@@ -335,8 +347,7 @@ function judgeVersions(repoRoot: string, host: HostStatus, deps: StatusDeps): Ve
   // wird der Stand DES HOSTS (`boot.codeRoot`), nicht der eigene: `status` kann aus einem
   // anderen Install laufen als der Host, und dessen `dist` ist die Antwort.
   if (host.state === 'running' && host.boot) {
-    const stand = (deps.plattenStand ?? plattenStandVon)(host.boot.codeRoot);
-    const grund = judgeBootDrift(host.boot, stand);
+    const grund = judgeBootDrift({ boot: host.boot, stand: deps.plattenStand?.(host.boot.codeRoot) });
     if (grund) return { ...base, state: 'drift', action: `${grund} → ${RECONNECT}` };
   }
   // Der fehlende Stempel kommt ZULETZT: ein Host ohne Versionsangabe ist ein

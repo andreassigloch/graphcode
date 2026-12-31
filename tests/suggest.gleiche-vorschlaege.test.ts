@@ -7,7 +7,7 @@
  *   1. REIHENFOLGE — die Liste (Regel, Element, Edit) steht als Festwert hier. Er wurde vor dem
  *      Umbau am alten Code gemessen und gilt nur für DIVERGENCE_FIXTURE, nicht für das Repo-Modell.
  *   2. URTEIL — je Vorschlag mit Edit ist `verdict` gleich dem Urteil, das der unveränderte Weg
- *      von graph_mutate (`mutateWithStates` mit dryRun, dann `mitBericht`) für denselben Edit liefert.
+ *      von graph_mutate (`mutateWithStates` mit dryRun, dann `zugBericht`) für denselben Edit liefert.
  *
  * Positivkontrolle: dieselben Prüfungen auf einer vertauschten Reihenfolge schlagen fehl.
  *
@@ -21,7 +21,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
-import { mitBericht } from '../src/kernel/measure/zug-bericht.js';
+import { zugBericht } from '../src/kernel/measure/zug-bericht.js';
 import { makeSteeringConfig } from './fixtures/steering-graphs.js';
 import { DIVERGENCE_FIXTURE } from './fixtures/divergence-graph.js';
 import { batchFor, type GraphSuggestResult } from '../src/loop/suggest.js';
@@ -70,13 +70,14 @@ describe('CR-GC-1044 graph_suggest: gleiche Vorschläge, gleiche Reihenfolge', (
       const mitEdit = res.suggestions.filter((s) => s.edit);
       expect(mitEdit.length).toBeGreaterThan(0);
       for (const s of mitEdit) {
-        const r = mitBericht(await h.mutateWithStates(batchFor({ edit: s.edit! }), { dryRun: true }), h.getMetricPolicy(), { probe: true });
+        const { result: r, states } = await h.mutateWithStates(batchFor({ edit: s.edit! }), { dryRun: true });
+        const bericht = states ? zugBericht({ ...states, policy: h.getMetricPolicy(), probe: true }) : {};
         await h.loadGraph();
         expect(s.verdict).toEqual({
           tier: r.tier,
           success: r.success,
           violations: r.violations.map((v) => ({ ruleId: v.ruleId, severity: v.severity, message: v.message })),
-          steer: r.steerAdvisory,
+          steer: 'steerAdvisory' in bericht ? bericht.steerAdvisory : undefined,
         });
       }
     });

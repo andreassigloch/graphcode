@@ -30,7 +30,7 @@ import { join } from 'node:path';
 import { evaluateAllRules } from '@sigloch/contracts/se';
 import { executeRewind, RewindError } from '../src/surface/rewind.js';
 import { createHarness } from '../src/index.js';
-import { setExportPending, isExportPending } from '../src/kernel/export-marker.js';
+import { setExportPending, exportMarke } from '../src/kernel/export-marker.js';
 
 /**
  * The one contract this file pins (CR-GC-374): a repo named "@acme/fremd-anlage"
@@ -197,7 +197,7 @@ describe('TEST-rewind: recall the graph state of a commit (CR-GC-311)', () => {
     await expect(executeRewind({ repoRoot: repo, ref: first })).rejects.toThrow(RewindError);
 
     expect(await liveUids(repo)).toEqual(before);
-    expect(isExportPending(repo), 'the marker must survive a refused rewind').toBe(true);
+    expect(exportMarke({ repoRoot: repo }).liegt, 'the marker must survive a refused rewind').toBe(true);
   });
 
   it('--force drops pending mutations and reports that it did', async () => {
@@ -207,7 +207,7 @@ describe('TEST-rewind: recall the graph state of a commit (CR-GC-311)', () => {
     expect(summary.forced).toBe(true);
     expect(await liveUids(repo)).not.toContain('REQ-beta');
     // reseed re-syncs store and snapshot, so the drift signal is gone afterwards.
-    expect(isExportPending(repo)).toBe(false);
+    expect(exportMarke({ repoRoot: repo }).liegt).toBe(false);
   });
 
   it('rejects an unknown ref without touching the store', async () => {

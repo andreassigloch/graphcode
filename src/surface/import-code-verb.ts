@@ -36,7 +36,9 @@ import { commandsToFormatE, type Graph } from '@sigloch/graph-api-core';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { mitHarness } from './mit-harness.js';
 import { GraphMutateAnswerSchema } from './mutate-answer.js';
-import { bindToolsToHarness } from './mcp-tools.js';
+import { createToolContext, type ToolContext } from './tool-context.js';
+import { bindGraphExport } from '../projections/export.js';
+import { mutiereAmGate } from './write.js';
 import { deriveMemberName } from './mcp-server.js';
 import { exportGraphJson } from '../projections/exporter.js';
 
@@ -146,8 +148,9 @@ export async function executeImportCode(opts: {
     //    entfernen (Store weicht von Memory ab). Wiederkehrende uids werden
     //    upsertet, die Topologie spiegelt trotzdem exakt die Extraktion;
     //    Gate-Bindings (codeRef) auf unveraenderten Funktionen ueberleben.
-    const registry = bindToolsToHarness(harness);
-    const transport = reseedTransport(prev, registry, member);
+    const ctx = createToolContext(harness);
+    const exportWerkzeug = bindGraphExport(ctx); // vor dem Batch: ab hier zählen die eigenen Löschungen (CR-GC-296)
+    const transport = reseedTransport(prev, ctx, member);
 
     const result = await extractCodeRepoPipeline(files, { gate: new McpConsumerGate(transport) });
 
@@ -166,10 +169,8 @@ export async function executeImportCode(opts: {
     let exportPath: string | undefined;
     let exportError: string | undefined;
     try {
-      const exported = (await registry['graph_export'].handler({})) as {
-        graphJson?: { path?: string };
-      };
-      exportPath = exported.graphJson?.path;
+      const exported = await exportWerkzeug.handler({ force: false });
+      exportPath = exported.graphJson.path;
     } catch (err) {
       exportError = err instanceof Error ? err.message : String(err);
     }
@@ -200,7 +201,7 @@ export async function executeImportCode(opts: {
  */
 export function reseedTransport(
   prev: Graph,
-  registry: ReturnType<typeof bindToolsToHarness>,
+  ctx: ToolContext,
   member: string,
 ): (commands: unknown[]) => Promise<MutateTransportResult> {
   const edgeKey = (e: { sourceId: string; targetId: string; edgeType: string }): string =>
@@ -293,11 +294,11 @@ export function reseedTransport(
     // CR-GC-985: je Element (`full`), denn graphify liest die elementId; die gefaltete Liste (summary, der Default)
     // trägt sie nicht. Die Antwort wird gegen ihren Vertrag gelesen, nicht gecastet.
     const res = GraphMutateAnswerSchema.parse(
-      await registry['graph_mutate'].handler({
+      await mutiereAmGate(ctx, {
         formatE: commandsToFormatE(batch as MutateCommand[], (uid) => typ.get(uid)),
         consumerId: 'import-code',
         violations: 'full',
-      }),
+      }, 'normal'),
     );
     return {
       success: res.success,

@@ -1,8 +1,8 @@
-// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-repo-pfad → src/surface/repo-pfad-contract.ts#RepoPfadSchema. Nicht von Hand ändern, neu erzeugen.
+// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-repo-pfad → src/kernel/repo-pfad-contract.ts#RepoPfadSchema. Nicht von Hand ändern, neu erzeugen.
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
-import { RepoPfadSchema as S } from '../../src/surface/repo-pfad-contract.js';
+import { RepoPfadSchema as S } from '../../src/kernel/repo-pfad-contract.js';
 
 const INHALT_HASH = 'c6ecdcaed424f77e9abb3cc72374ff7a269c0d9383dcf0f00cb6132d87e908a5';
 

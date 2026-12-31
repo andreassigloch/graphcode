@@ -36,7 +36,7 @@ import { OPENCODE_CONTEXT_NOTE, PACKAGE_NAME } from './scaffold-templates.js';
 import { packageRepoKind } from './scaffold.js';
 import { syncSkills, type SkillSyncResult } from './skill-sync.js';
 import { policyNachziehen } from './config-nachziehen.js';
-import { readPackageVersion } from '../kernel/package-version.js';
+import { paketStand } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
 import { isAlive } from './gve-sessions.js';
@@ -233,7 +233,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
     throw new UpgradeError(`graphcode upgrade: ${repoRoot} hat keine package.json — zuerst \`graphcode init\``);
   }
 
-  const cli = deps.cliVersion ?? readPackageVersion();
+  const cli = deps.cliVersion ?? paketStand().version;
   const repoBefore = readRepoInstallVersion(repoRoot);
   const host = readHostStatus(repoRoot, { pidAlive, hostnameImpl: deps.hostnameImpl });
   const hostBefore = host.state === 'running' ? host.version : undefined;

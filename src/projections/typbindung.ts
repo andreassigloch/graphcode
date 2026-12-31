@@ -19,6 +19,8 @@
  * 7. Ein Symbol, das die Quelldatei als `export class` deklariert, wird über seinen Konstruktor gebunden:
  *    `new (p1: Anfrage) => Antwort` (ohne `Promise`, ein Konstruktor ist nicht asynchron) (CR-GC-1179).
  * 6. Ein Symbol, das seine Datei nicht exportiert, wird nicht gebunden; `<symbol>: MCPTool<` heißt MCP-Werkzeug.
+ *    Ebenso eine exportierte Fabrik mit dem Rückgabetyp `MCPTool<…>`: Der Typ des Werkzeugs trägt die Bindung,
+ *    die Signatur der Fabrik ist nur sein Einbau (CR-GC-1237).
  *
  * Rein: Graph, Aufrufe, Abstände, Quelltexte und Altlast rein (`TypbindungEingabeSchema`), Text der
  * Bindungsdatei und Befunde raus (`TypbindungErgebnisSchema`).
@@ -134,6 +136,11 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     if (text !== undefined) {
       const sym = escape(real.symbol);
       const exportiert = new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${sym}\\b|export\\s*\\{[^}]*\\b${sym}\\b`).test(text);
+      const fabrik = new RegExp(`export\\s+function\\s+${sym}\\s*\\([^)]*\\)\\s*:\\s*MCPTool<`).test(text);
+      if (fabrik) {
+        nichtPruefbar(f, 'MCP-Werkzeug, MCPTool<…> bindet den Typ');
+        continue;
+      }
       if (!exportiert) {
         nichtPruefbar(f, new RegExp(`\\b${sym}\\s*:\\s*MCPTool<`).test(text) ? 'MCP-Werkzeug, MCPTool<…> bindet den Typ' : 'nicht exportiert');
         continue;

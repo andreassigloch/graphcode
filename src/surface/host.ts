@@ -114,7 +114,7 @@ export class HostBridge {
     // und ihre SSE-Senke.
     const member = deriveMemberName(this.opts.repoRoot);
     const owned = await ownKuzu({
-      open: createHarness,
+      oeffneHarness: createHarness,
       repoRoot: this.opts.repoRoot,
       scope: this.opts.scope ?? { workspaceId: member, systemId: member },
       ...(this.opts.harness ? { harness: this.opts.harness } : {}),
@@ -232,7 +232,7 @@ export class HostBridge {
         return;
       }
       try {
-        const { slice, seeds, missingRefs } = buildJobSlice(harness.getGraph(), anchor);
+        const { slice, seeds, missingRefs } = buildJobSlice({ graph: harness.getGraph(), anchorId: anchor });
         sendJson(res, 200, {
           anchor,
           seeds,

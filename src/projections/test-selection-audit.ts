@@ -23,7 +23,9 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, normalize, relative } from 'node:path';
+import { z } from 'zod';
 import type { Graph, GraphNode } from '@sigloch/graph-api-core';
+import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '../kernel/measure/test-selection.js';
 
 /** Änderungen hieran wirken auf JEDEN Test — sie können nie selektiv laufen. */
@@ -50,31 +52,6 @@ export function walk(dir: string, pred: (p: string) => boolean, out: string[] = 
   return out;
 }
 
-interface SnapshotElement extends Record<string, unknown> {
-  id: string;
-  type: string;
-  name?: string;
-  description?: string;
-}
-interface Snapshot {
-  elements: SnapshotElement[];
-  traces: Array<{ source: string; target: string; type: string }>;
-}
-
-/**
- * Snapshot (`{elements, traces}`) → Store-Graph (`{nodes, edges}`), damit
- * `impactedTests` beide Quellen gleich sieht.
- */
-export function snapshotToGraph(snapshot: Snapshot): Graph {
-  const nodes: GraphNode[] = snapshot.elements.map((el) => {
-    const { id, type, name, description, ...attributes } = el;
-    return { uid: id, type, name: name ?? id, description: description ?? '', attributes } as GraphNode;
-  });
-  const edges = snapshot.traces.map((t) => ({ sourceId: t.source, edgeType: t.type, targetId: t.target, attributes: {} }));
-  return { nodes, edges };
-}
-
-/** Datei → Knoten über `realRef` (die feine Ebene). */
 export function fileToNodes(graph: Graph): Map<string, string[]> {
   const map = new Map<string, string[]>();
   for (const node of graph.nodes) {
@@ -202,7 +179,7 @@ export interface AuditContext {
   graph: Graph;
   byFile: Map<string, string[]>;
   mods: Array<{ uid: string; path: string }>;
-  /** Nur das Vergleichsorakel von `recall` (M2). Die Auswahl liest `loadedByTest`. */
+  /** Nur das Vergleichsorakel von `reichweite` (M2). Die Auswahl liest `loadedByTest`. */
   importsByTest: Map<string, Set<string>>;
   /** Testdatei → Dateien, die ihr Lauf lädt (gemessen, CR-GC-1040). Die Quelle der Auswahl. */
   loadedByTest: Map<string, Set<string>>;
@@ -420,10 +397,14 @@ export function planCodeLane(changedFiles: string[], ctx: AuditContext, opts: { 
   });
 }
 
-export interface Coverage {
-  sources: { total: number; bound: number; unbound: string[] };
-  tests: { total: number; anchored: number; unanchored: string[] };
-}
+const zahl = z.number().int().nonnegative();
+const anteil = z.number().min(0).max(1);
+
+export const CoverageSchema = z.strictObject({
+  sources: z.strictObject({ total: zahl, bound: zahl, unbound: z.array(z.string()) }),
+  tests: z.strictObject({ total: zahl, anchored: zahl, unanchored: z.array(z.string()) }),
+});
+export type Coverage = z.infer<typeof CoverageSchema>;
 
 /** M1/M3 — was vom Repo überhaupt modelliert ist. */
 export function coverage(ctx: AuditContext): Coverage {
@@ -447,21 +428,34 @@ export function coverage(ctx: AuditContext): Coverage {
   };
 }
 
-export interface Recall {
-  selected: number;
-  coupled: number;
-  hit: number;
-  ratio: number;
-  rows: Array<{ file: string; selected: number; coupled: number; hit: number }>;
-}
+export const ReichweiteSchema = z.strictObject({
+  /** Summe über alle Quelldateien mit Knoten: vom Graph-Anteil gewählte Testdateien. */
+  selected: zahl,
+  /** Testdateien, die die Quelldatei direkt importieren. */
+  coupled: zahl,
+  /** Davon gewählt. */
+  hit: zahl,
+  /** `hit / coupled`; 1 ohne gekoppelten Test. */
+  ratio: anteil,
+  /** Gewählte Testdateien, deren gemessener Lauf die Quelldatei lädt (`ctx.loadedByTest`). */
+  loaded: zahl,
+  /** `loaded / selected`; 1 ohne Auswahl. */
+  loadedRatio: anteil,
+  rows: z.array(z.strictObject({ file: z.string(), selected: zahl, coupled: zahl, hit: zahl })),
+});
+export type Reichweite = z.infer<typeof ReichweiteSchema>;
 
-/** M2 — Recall der reinen Graph-Auswahl gegen das Direkt-Import-Orakel. */
-export function recall(ctx: AuditContext): Recall {
-  const { graph, byFile, mods, importsByTest, allSources } = ctx;
-  const rows: Recall['rows'] = [];
+/**
+ * M2 — wie weit der reine Graph-Anteil reicht: gegen das Direkt-Import-Orakel (Recall) und gegen den gemessenen Lauf
+ * (CR-GC-1129). Ein Test ohne Messung zählt als gewählt, nicht als ladend.
+ */
+export function reichweite(ctx: AuditContext): Reichweite {
+  const { graph, byFile, mods, importsByTest, loadedByTest: laedt, allSources } = ctx;
+  const rows: Reichweite['rows'] = [];
   let selected = 0;
   let coupled = 0;
   let hit = 0;
+  let loaded = 0;
   for (const file of allSources) {
     const nodes = nodesForFile(file, byFile, mods);
     if (nodes.length === 0) continue;
@@ -471,46 +465,26 @@ export function recall(ctx: AuditContext): Recall {
     selected += picked.length;
     coupled += truth.length;
     hit += intersection.length;
+    loaded += picked.filter((t) => laedt.get(t)?.has(file)).length;
     rows.push({ file, selected: picked.length, coupled: truth.length, hit: intersection.length });
   }
-  return { selected, coupled, hit, ratio: coupled === 0 ? 1 : hit / coupled, rows };
+  const verhaeltnis = (a: number, b: number): number => (b === 0 ? 1 : a / b);
+  return { selected, coupled, hit, ratio: verhaeltnis(hit, coupled), loaded, loadedRatio: verhaeltnis(loaded, selected), rows };
 }
 
-export interface LoadedShare {
-  /** Summe über alle Quelldateien mit Knoten: vom Graph-Anteil gewählte Testdateien (wie `Recall.selected`). */
-  selected: number;
-  /** Davon Testdateien, deren gemessener Lauf die geänderte Datei lädt (`ctx.loadedByTest`). */
-  loaded: number;
-  ratio: number;
-}
-
-/** CR-GC-1129 — wie viele der vom Graph-Anteil gewählten Tests die geänderte Datei wirklich laden. Ein Test ohne Messung zählt nicht als ladend. */
-export function loadedShare(ctx: AuditContext): LoadedShare {
-  const { graph, byFile, mods, loadedByTest: loaded, allSources } = ctx;
-  let selected = 0;
-  let loadedCount = 0;
-  for (const file of allSources) {
-    const nodes = nodesForFile(file, byFile, mods);
-    if (nodes.length === 0) continue;
-    const picked = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds).files;
-    selected += picked.length;
-    loadedCount += picked.filter((t) => loaded.get(t)?.has(file)).length;
-  }
-  return { selected, loaded: loadedCount, ratio: selected === 0 ? 1 : loadedCount / selected };
-}
-
-export interface Potential {
-  commits: number;
+export const PotentialSchema = z.strictObject({
+  commits: zahl,
   /** Dateiläufe mit dem heutigen Modell UND dem ehrlichen Fallback (Volllauf bei Lücke). */
-  selected: number;
+  selected: zahl,
   /** Dateiläufe, wenn jede geänderte Datei einen Knoten hätte — die Decke. */
-  ceiling: number;
-  graphOnly: number;
-  full: number;
-  savedPct: number;
-  ceilingSavedPct: number;
-  perCommit: Array<{ sha: string; selected: number; graphOnly: number; complete: boolean }>;
-}
+  ceiling: zahl,
+  graphOnly: zahl,
+  full: zahl,
+  savedPct: z.number(),
+  ceilingSavedPct: z.number(),
+  perCommit: z.array(z.strictObject({ sha: z.string(), selected: zahl, graphOnly: zahl, complete: z.boolean() })),
+});
+export type Potential = z.infer<typeof PotentialSchema>;
 
 /** M8 — was die Auswahl über die letzten `n` Commits an Dateiläufen gespart hätte. */
 export function potential(repoRoot: string, ctx: AuditContext, commits: number): Potential {
@@ -533,15 +507,6 @@ export function potential(repoRoot: string, ctx: AuditContext, commits: number):
   return { commits: shas.length, selected, ceiling, graphOnly, full, savedPct: saved(selected), ceilingSavedPct: saved(ceiling), perCommit };
 }
 
-/** Der Snapshot des Repos — der gleichnamige, sonst der einzige; keiner ist ein Fehler. */
-export function snapshotPathOf(repoRoot: string): string {
-  const dir = join(repoRoot, 'docs/graph');
-  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.graph.json')) : [];
-  if (files.length === 0) throw new Error(`test-selection-audit: kein Snapshot in ${dir}`);
-  const own = files.find((f) => f === `${repoRoot.split('/').pop()}.graph.json`);
-  return join(dir, own ?? files[0]);
-}
-
 /** Dateien im letzten Commit; ohne git oder ohne Commit leer, dann gilt jede Datei als neu (mehr Auswahl, nie weniger). */
 function headFiles(repoRoot: string): Set<string> {
   try {
@@ -551,8 +516,8 @@ function headFiles(repoRoot: string): Set<string> {
   }
 }
 
-export function buildContext(repoRoot: string, snapshotPath = snapshotPathOf(repoRoot)): AuditContext {
-  const graph = snapshotToGraph(JSON.parse(readFileSync(snapshotPath, 'utf8')) as Snapshot);
+export function buildContext(repoRoot: string, snapshotRel = snapshotPfad({ repoRoot })): AuditContext {
+  const graph = leseSnapshot(JSON.parse(readFileSync(join(repoRoot, snapshotRel), 'utf8'))).graph;
   const allSources = walk(join(repoRoot, 'src'), isSourceFile).map((p) => relative(repoRoot, p));
   const allTests = walk(join(repoRoot, 'tests'), isTestFile).map((p) => relative(repoRoot, p));
   const head = headFiles(repoRoot);
@@ -569,21 +534,47 @@ export function buildContext(repoRoot: string, snapshotPath = snapshotPathOf(rep
   };
 }
 
-/** Der ganze Bericht als Text — ein Aufruf, damit der Runner dünn bleibt. */
-export function renderAudit(repoRoot: string, commits = 60): string {
-  const snapshotPath = snapshotPathOf(repoRoot);
-  const ctx = buildContext(repoRoot, snapshotPath);
-  const cov = coverage(ctx);
-  const rec = recall(ctx);
-  const pot = potential(repoRoot, ctx, commits);
+/** Die Anfrage an die Prüfung der Testauswahl: das Repo und wie viele Commits das Potenzial rechnet (`null` = keines). */
+export const TestauswahlAnfrageSchema = z.strictObject({
+  repoRoot: z.string().min(1),
+  commits: z.number().int().min(1).nullable(),
+});
+export type TestauswahlAnfrage = z.infer<typeof TestauswahlAnfrageSchema>;
+
+/** Was die Prüfung der Testauswahl misst: M1/M3 Abdeckung, M2 Reichweite, M8 Potenzial. */
+export const TestauswahlBerichtSchema = z.strictObject({
+  snapshot: z.string().min(1),
+  coverage: CoverageSchema,
+  reichweite: ReichweiteSchema,
+  potential: PotentialSchema.nullable(),
+});
+export type TestauswahlBericht = z.infer<typeof TestauswahlBerichtSchema>;
+
+/** Misst am committeten Snapshot, ob der Graph sagen kann, welche Tests laufen müssen (FUNC-testauswahl-pruefen). */
+export function pruefeTestauswahl(anfrage: TestauswahlAnfrage): TestauswahlBericht {
+  const { repoRoot, commits } = TestauswahlAnfrageSchema.parse(anfrage);
+  const snapshot = snapshotPfad({ repoRoot });
+  const ctx = buildContext(repoRoot, snapshot);
+  return TestauswahlBerichtSchema.parse({
+    snapshot,
+    coverage: coverage(ctx),
+    reichweite: reichweite(ctx),
+    potential: commits === null ? null : potential(repoRoot, ctx, commits),
+  });
+}
+
+/** Der Bericht als Text — ein Aufruf, damit der Runner dünn bleibt. */
+export function renderAudit({ snapshot, coverage: cov, reichweite: rec, potential: pot }: TestauswahlBericht): string {
   const pct = (a: number, b: number): string => (b === 0 ? '—' : `${Math.round((100 * a) / b)} %`);
   const lines = [
-    `test-selection-audit — ${snapshotPath}`,
+    `test-selection-audit — ${snapshot}`,
     `  M1 Quellseite   ${cov.sources.bound}/${cov.sources.total} Dateien modelliert (${pct(cov.sources.bound, cov.sources.total)})`,
     `  M3 Testseite    ${cov.tests.anchored}/${cov.tests.total} Dateien verankert (${pct(cov.tests.anchored, cov.tests.total)})`,
     `  M2 Recall       ${rec.hit}/${rec.coupled} direkt gekoppelte Tests getroffen (${pct(rec.hit, rec.coupled)}), Auswahl ${rec.selected}`,
-    `  M8 Potenzial    ${pot.selected} statt ${pot.full} Dateiläufe über ${pot.commits} Commits (${Math.round(pot.savedPct)} % weniger), davon ${pot.graphOnly} aus dem Graphen`,
-    `     Decke        ${pot.ceiling} Dateiläufe (${Math.round(pot.ceilingSavedPct)} % weniger), wenn jede geänderte Datei einen Knoten hätte`,
+    ...(pot === null ? [] : [
+      `  M8 Potenzial    ${pot.selected} statt ${pot.full} Dateiläufe über ${pot.commits} Commits (${Math.round(pot.savedPct)} % weniger), davon ${pot.graphOnly} aus dem Graphen`,
+      `     Decke        ${pot.ceiling} Dateiläufe (${Math.round(pot.ceilingSavedPct)} % weniger), wenn jede geänderte Datei einen Knoten hätte`,
+    ]),
   ];
   const gaps = rec.rows.filter((r) => r.hit < r.coupled).sort((a, b) => b.coupled - b.hit - (a.coupled - a.hit));
   if (gaps.length > 0) {

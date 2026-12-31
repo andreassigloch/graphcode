@@ -18,9 +18,10 @@
  * @author andreas@siglochconsulting
  */
 import { readFile } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { z } from 'zod/v4';
+import { GraphSchema } from '@sigloch/graph-api-core';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import { traceRejection } from '@sigloch/contracts/se';
 import type { ElementType, ReqKind, TraceType } from '@sigloch/contracts/se';
@@ -28,28 +29,30 @@ import { elementToNode } from './element-node.js';
 import { clearExportPending } from './export-marker.js';
 import { writeSnapshotStamp } from './snapshot-stamp.js';
 
-/**
- * THE one derivation of the committed snapshot path (CR-GC-374):
- * `docs/graph/<systemId>.graph.json`, relative to the repo root — from the same
- * systemId the export writes with. The former constant `DEFAULT_GRAPH_JSON`
- * hardwired the name "graphcode" and pointed, in every other repo, at a file the
- * export never writes; it is gone WITHOUT a fallback — a second definition is
- * exactly the parallel path this helper removes.
- */
-export function graphSnapshotRel(systemId: string): string {
-  return join('docs', 'graph', `${systemId}.graph.json`);
-}
+/** SCHEMA-snapshot-pfad-anfrage: das Repo und, wenn bekannt, die systemId, mit der der Export schreibt. */
+export const SnapshotPfadAnfrageSchema = z.strictObject({
+  repoRoot: z.string().min(1),
+  systemId: z.string().min(1).optional(),
+});
+/** SCHEMA-snapshot-pfad: der Pfad der Modelldatei, relativ zum Repo. */
+export const SnapshotPfadSchema = z.string().min(1);
 
 /**
- * Der Trailer `graphVersion` des Snapshots: die Version des Graphen, aus dem die Datei geschrieben wurde
- * (CR-GC-300). 0 ohne Datei oder ohne Trailer. Startwert der Versionszaehlung in einem Arbeitsordner ohne
- * Protokoll (createToolContext).
+ * THE one derivation of the committed snapshot path (CR-GC-374, CR-GC-1235):
+ * `docs/graph/<systemId>.graph.json`, relative to the repo root — from the same
+ * systemId the export writes with. Wer die systemId nicht kennt (Testauswahl, Typbindung,
+ * Vertragstests), laesst sie weg: dann gilt die Datei mit dem Namen des Ordners, sonst die
+ * erste vorhandene; ohne Modelldatei ein Fehler, nie ein erfundener Pfad.
  */
-export function readSnapshotVersion(repoRoot: string, systemId: string): number {
-  const abs = join(repoRoot, graphSnapshotRel(systemId));
-  if (!existsSync(abs)) return 0;
-  const { graphVersion } = z.looseObject({ graphVersion: z.number().int().nonnegative().optional() }).parse(JSON.parse(readFileSync(abs, 'utf8')));
-  return graphVersion ?? 0;
+export function snapshotPfad(anfrage: z.infer<typeof SnapshotPfadAnfrageSchema>): z.infer<typeof SnapshotPfadSchema> {
+  const { repoRoot, systemId } = SnapshotPfadAnfrageSchema.parse(anfrage);
+  const verzeichnis = join('docs', 'graph');
+  if (systemId !== undefined) return SnapshotPfadSchema.parse(join(verzeichnis, `${systemId}.graph.json`));
+  const dir = join(repoRoot, verzeichnis);
+  const dateien = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.graph.json')).sort() : [];
+  if (dateien.length === 0) throw new Error(`kein Snapshot in ${dir}`);
+  const eigene = dateien.find((f) => f === `${basename(repoRoot)}.graph.json`);
+  return SnapshotPfadSchema.parse(join(verzeichnis, eigene ?? dateien[0]));
 }
 
 /**
@@ -61,8 +64,14 @@ export function readSnapshotVersion(repoRoot: string, systemId: string): number 
 export const OntologyJsonSchema = z.object({
   elements: z.array(z.looseObject({ id: z.string(), type: z.string(), name: z.string(), description: z.string().optional() })),
   traces: z.array(z.looseObject({ source: z.string(), target: z.string(), type: z.string() })),
+  /** Trailer: die Version des Graphen, aus dem die Datei geschrieben wurde (CR-GC-300). */
+  graphVersion: z.number().int().nonnegative().optional(),
 });
 export type OntologyJson = z.infer<typeof OntologyJsonSchema>;
+
+/** SCHEMA-snapshot-stand: der Graph einer Modelldatei und ihre Version, 0 ohne Trailer. */
+export const SnapshotStandSchema = z.strictObject({ graph: GraphSchema, graphVersion: z.number().int().nonnegative() });
+export type SnapshotStand = z.infer<typeof SnapshotStandSchema>;
 
 /** A committed trace the store cannot hold: no TRACE_PATTERN admits its type pair (CR-GC-530). Zod seit CR-GC-644. */
 export const RejectedTraceSchema = z.object({
@@ -73,11 +82,21 @@ export const RejectedTraceSchema = z.object({
 });
 export type RejectedTrace = z.infer<typeof RejectedTraceSchema>;
 
+/** SCHEMA-kanten-ohne-muster-anfrage und -antwort: der Graph hinein, seine nicht speicherbaren Kanten heraus. */
+export const KantenOhneMusterAnfrageSchema = z.strictObject({ graph: GraphSchema });
+export const KantenOhneMusterSchema = z.array(RejectedTraceSchema);
+
 export interface ImportResult {
   nodes: number;
   edges: number;
   unverifiedReqs: string[];
   rejectedTraces: RejectedTrace[];
+}
+
+/** `leeren` ersetzt den Store (Reseed): geleert wird erst, wenn die Quelle gelesen und geprueft ist. */
+export interface ImportOptionen {
+  rejectUnverifiedReqs?: boolean;
+  leeren?: boolean;
 }
 
 /**
@@ -147,31 +166,26 @@ export function ensureSystemNode(nodes: GraphNode[], systemId: string): GraphNod
 export async function importOntologyGraph(
   target: ImportTarget,
   input: unknown,
-  opts?: { rejectUnverifiedReqs?: boolean },
+  opts?: ImportOptionen,
 ): Promise<ImportResult> {
   // CR-GC-302: the SYS anchor is ensured HERE, on the one choke point every bulk path
   // funnels through (seedFromJsonFile → importOntologyGraph, applyReseed →
   // seedFromJsonFile), so there is no second place to forget it.
-  const abgebildet = ontologyJsonToGraph(input);
+  const abgebildet = leseSnapshot(input).graph;
   const nodes: GraphNode[] = ensureSystemNode(abgebildet.nodes, target.systemId);
   const traces: GraphEdge[] = abgebildet.edges;
 
   // CR-GC-530: a grammar change can remove a pattern the committed graph still uses
   // (CR-SM-266 D1: ACTOR -io-> UC). The store's rel tables are built from the same
   // patterns, so such a trace aborted the whole seed — and with it the gate that should
-  // repair it. Hold back the traces `noPatternFor` rejects; a kinds verdict loads and
+  // repair it. Hold back the traces `kantenOhneMuster` names; a kinds verdict loads and
   // stays visible as R-18. Held-back traces are NAMED, never silently dropped: the host
   // warns, graph_readiness lists them (CR-GC-532), and graph_export refuses until a gated
   // delete-edge accepts the repair.
-  const nodeByUid = new Map(nodes.map((n) => [n.uid, n]));
-  const rejectedTraces: RejectedTrace[] = [];
-  const edges = traces.filter((e) => {
-    const src = nodeByUid.get(e.sourceId);
-    const tgt = nodeByUid.get(e.targetId);
-    if (!src || !tgt || !noPatternFor(src, tgt, e)) return true; // dangling endpoint → R-08, not this check
-    rejectedTraces.push(RejectedTraceSchema.parse({ source: e.sourceId, target: e.targetId, type: e.edgeType, reason: 'no-pattern' }));
-    return false;
-  });
+  const rejectedTraces = kantenOhneMuster({ graph: { nodes, edges: traces } });
+  const edges = traces.filter(
+    (e) => !rejectedTraces.some((t) => t.source === e.sourceId && t.type === e.edgeType && t.target === e.targetId),
+  );
 
   // REQ-with-test invariant (CR-GC-203 item 6): bulk import bypasses the gate's
   // R-01 check, so a REQ without a verify-traced TEST could enter silently (how
@@ -190,24 +204,30 @@ export async function importOntologyGraph(
     );
   }
 
+  if (opts?.leeren) await target.clear();
   await target.replace({ nodes, edges });
   return { nodes: nodes.length, edges: edges.length, unverifiedReqs, rejectedTraces };
 }
 
 /**
- * Der eine Weg von der Inhaltsform der SSOT-Datei zum Graphen (CR-GC-1208): prueft den Vertrag
- * (`OntologyJsonSchema`, CR-GC-644) und bildet ab wie der Import in den Store. Rein; ohne SYS-Anker
- * und ohne Pruefung gegen Muster. Wer eine Modelldatei ausserhalb des Stores als Graph braucht
- * (die Sicht-Ablage liest die Datei eines Commits), ruft diese Funktion.
+ * Der eine Weg von der Inhaltsform der SSOT-Datei zum Graphen (CR-GC-1208, CR-GC-1235): prueft den
+ * Vertrag (`OntologyJsonSchema`, CR-GC-644) und bildet ab wie der Import in den Store. Rein; ohne
+ * SYS-Anker und ohne Pruefung gegen Muster. Import, Sicht-Ablage (die Datei eines Commits), Testauswahl,
+ * Typbindung und der Startwert der Versionszaehlung lesen den Inhalt hier.
  * Single import mapping, shared with scripts/export-graph.mjs (CR-GC-219): flattens the
  * redundant nested `attributes` artifact so the SSOT never carries it.
  */
-export function ontologyJsonToGraph(input: unknown): Graph {
+export function leseSnapshot(input: unknown): SnapshotStand {
   const ontology = OntologyJsonSchema.parse(input);
-  return {
-    nodes: ontology.elements.map((e) => elementToNode(e as Record<string, unknown>)),
-    edges: ontology.traces.map(traceToEdge),
+  const stand: SnapshotStand = {
+    graph: {
+      nodes: ontology.elements.map((e) => elementToNode(e as Record<string, unknown>)),
+      edges: ontology.traces.map(traceToEdge),
+    },
+    graphVersion: ontology.graphVersion ?? 0,
   };
+  SnapshotStandSchema.parse(stand);
+  return stand;
 }
 
 /** The one trace → edge mapping of the import path (seed and heldBackTraces read the same file). */
@@ -217,19 +237,28 @@ function traceToEdge(t: OntologyJson['traces'][number]): GraphEdge {
 }
 
 /**
- * R-18's own routine (`traceRejection`) with R-18's inputs, narrowed to `no-pattern` — the one
- * verdict the store cannot hold (CR-GC-530). The seed and heldBackTraces both judge through here.
+ * Die Kanten eines Graphen, die der Store nicht halten kann: R-18's own routine (`traceRejection`)
+ * with R-18's inputs, narrowed to `no-pattern` (CR-GC-530). The seed and heldBackTraces both judge
+ * through here. Eine Kante mit fehlendem Endpunkt ist R-08, nicht diese Pruefung.
  */
-function noPatternFor(src: GraphNode, tgt: GraphNode, e: GraphEdge): boolean {
-  return (
-    traceRejection({
-      source: src.type as ElementType,
-      target: tgt.type as ElementType,
-      type: e.edgeType as TraceType,
-      label: e.attributes.label as string | undefined,
-      sourceKinds: src.attributes.kinds as readonly ReqKind[] | undefined,
-      targetKinds: tgt.attributes.kinds as readonly ReqKind[] | undefined,
-    })?.reason === 'no-pattern'
+export function kantenOhneMuster(anfrage: z.infer<typeof KantenOhneMusterAnfrageSchema>): RejectedTrace[] {
+  const { graph } = KantenOhneMusterAnfrageSchema.parse(anfrage);
+  const nodeByUid = new Map(graph.nodes.map((n) => [n.uid, n]));
+  return KantenOhneMusterSchema.parse(
+    graph.edges.flatMap((e) => {
+      const src = nodeByUid.get(e.sourceId);
+      const tgt = nodeByUid.get(e.targetId);
+      if (!src || !tgt) return [];
+      const verdict = traceRejection({
+        source: src.type as ElementType,
+        target: tgt.type as ElementType,
+        type: e.edgeType as TraceType,
+        label: e.attributes.label as string | undefined,
+        sourceKinds: src.attributes.kinds as readonly ReqKind[] | undefined,
+        targetKinds: tgt.attributes.kinds as readonly ReqKind[] | undefined,
+      });
+      return verdict?.reason === 'no-pattern' ? [{ source: e.sourceId, target: e.targetId, type: e.edgeType, reason: 'no-pattern' }] : [];
+    }),
   );
 }
 
@@ -240,45 +269,33 @@ function noPatternFor(src: GraphNode, tgt: GraphNode, e: GraphEdge): boolean {
  * the graph_export that finishes the repair. Empty when there is no committed file.
  */
 export function heldBackTraces(repoRoot: string, systemId: string, live: Graph): RejectedTrace[] {
-  const abs = join(repoRoot, graphSnapshotRel(systemId));
+  const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId }));
   if (!existsSync(abs)) return [];
-  const committed = OntologyJsonSchema.parse(JSON.parse(readFileSync(abs, 'utf8')));
-  const nodeByUid = new Map(
-    committed.elements.map((el) => {
-      const n = elementToNode(el as Record<string, unknown>);
-      return [n.uid, n] as const;
-    }),
-  );
-  const liveKeys = new Set(live.edges.map((e) => `${e.sourceId}>${e.edgeType}>${e.targetId}`));
-  return committed.traces.map(traceToEdge).flatMap((e) => {
-    if (liveKeys.has(`${e.sourceId}>${e.edgeType}>${e.targetId}`)) return [];
-    const src = nodeByUid.get(e.sourceId);
-    const tgt = nodeByUid.get(e.targetId);
-    return src && tgt && noPatternFor(src, tgt, e)
-      ? [RejectedTraceSchema.parse({ source: e.sourceId, target: e.targetId, type: e.edgeType, reason: 'no-pattern' })]
-      : [];
-  });
+  const committed = leseSnapshot(JSON.parse(readFileSync(abs, 'utf8'))).graph;
+  const kantenSchluessel = (source: string, type: string, target: string): string => `${source}>${type}>${target}`;
+  const liveKeys = new Set(live.edges.map((e) => kantenSchluessel(e.sourceId, e.edgeType, e.targetId)));
+  return kantenOhneMuster({ graph: committed }).filter((t) => !liveKeys.has(kantenSchluessel(t.source, t.type, t.target)));
 }
 
 /** Load + import the materialized graph JSON from `<repoRoot>/docs/graph/`. */
 export async function seedFromJsonFile(
   target: ImportTarget,
-  relPath = graphSnapshotRel(target.systemId),
-  opts?: { rejectUnverifiedReqs?: boolean },
+  relPath = snapshotPfad({ repoRoot: target.repoRoot, systemId: target.systemId }),
+  opts?: ImportOptionen,
 ): Promise<ImportResult> {
   const abs = join(target.repoRoot, relPath);
   const raw = await readFile(abs, 'utf8');
   const result = await importOntologyGraph(target, JSON.parse(raw), opts);
   // CR-GC-931: der Store stammt jetzt aus dieser Datei — Stempel, damit der naechste Start eine
   // spaetere Aenderung der Datei (pull, checkout) erkennt. Nur fuer den Snapshot des Systems.
-  if (relPath === graphSnapshotRel(target.systemId)) writeSnapshotStamp({ repoRoot: target.repoRoot, snapshotRel: relPath });
+  if (relPath === snapshotPfad({ repoRoot: target.repoRoot, systemId: target.systemId })) writeSnapshotStamp({ repoRoot: target.repoRoot, snapshotRel: relPath });
   return result;
 }
 
 /**
- * Clear the store IN-PROCESS through the open handle (`deleteNodes` issues
+ * Read and check the committed graph, then clear the store IN-PROCESS through the open handle (`deleteNodes` issues
  * `DETACH DELETE`, dropping incident edges with each node — no separate edge wipe),
- * then re-import the committed graph. Replaces the stop-server → `rm .graphcode/kuzu*`
+ * and import it. Eine unlesbare Datei laesst den Store stehen (CR-GC-1235). Replaces the stop-server → `rm .graphcode/kuzu*`
  * → restart dance, which corrupts the store when the file is removed under a live
  * handle. Discards any un-exported gate mutations; pairs with the CR-GC-201 drift
  * warning. The CALLER holds the O3 write mutex — never invoke this bare.
@@ -287,8 +304,7 @@ export async function applyReseed(
   target: ImportTarget,
   relPath: string,
 ): Promise<{ nodes: number; edges: number }> {
-  await target.clear();
-  const result = await seedFromJsonFile(target, relPath);
+  const result = await seedFromJsonFile(target, relPath, { leeren: true });
   // CR-GC-217: the store now equals the committed snapshot again — clear the
   // drift marker so a post-checkout recall (`git checkout <sha>` + reseed) leaves
   // a clean working state, not a phantom "export pending".

@@ -208,10 +208,10 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
     expect(wertDauer([z('CR-2', 'VOLL', 300000, 300000)])).toBeNull();
   });
 
-  it('Nr 13: Testauswahl nennt beide Verhältnisse mit Zähler und Nenner, und rechnet nur, was `recall` und `loadedShare` liefern', () => {
-    const wert = wertTestauswahl({ hit: 280, coupled: 738 }, { loaded: 2028, selected: 5176 });
+  it('Nr 13: Testauswahl nennt beide Verhältnisse mit Zähler und Nenner, und rechnet nur, was `reichweite` liefert', () => {
+    const wert = wertTestauswahl({ hit: 280, coupled: 738, loaded: 2028, selected: 5176 });
     expect(wert).toBe('Graph-Anteil trifft 280 von 738 direkt importierenden Tests (38 %); 2028 von 5176 gewählten Tests laden die geänderte Datei (39 %)');
-    expect(wertTestauswahl({ hit: 0, coupled: 0 }, { loaded: 0, selected: 0 })).toContain('0 von 0');
+    expect(wertTestauswahl({ hit: 0, coupled: 0, loaded: 0, selected: 0 })).toContain('0 von 0');
   });
 });
 

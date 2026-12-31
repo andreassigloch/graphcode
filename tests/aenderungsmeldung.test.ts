@@ -16,10 +16,10 @@ import { join } from 'node:path';
 import {
   changeSetFor,
   fileToNodes,
-  snapshotToGraph,
   type AuditContext,
 } from '../src/projections/test-selection-audit.js';
 import { meldeZurueck } from '../scripts/aenderung-melden.mjs';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const SNAPSHOT = {
   elements: [
@@ -55,7 +55,7 @@ const SNAPSHOT = {
 };
 
 describe('TEST-lane-reports-change: geaenderte Dateien → changeSet (CR-GC-800)', () => {
-  const graph = snapshotToGraph(SNAPSHOT as never);
+  const graph = leseSnapshot(SNAPSHOT as never).graph;
   const ctx: AuditContext = {
     graph,
     byFile: fileToNodes(graph),

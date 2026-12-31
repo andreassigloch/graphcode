@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { SichtAufgeloestSchema, type Graph } from '@sigloch/graph-api-core';
-import { ontologyJsonToGraph } from '../../src/kernel/harness-import.js';
+import { leseSnapshot } from '../../src/kernel/harness-import.js';
 import { sichtAblage } from '../../src/projections/sicht-ablage.js';
 import type { SichtUmgebung } from '../../src/projections/sicht-ablage-contract.js';
 
@@ -83,7 +83,7 @@ export function committeOhneModell(repo: string): string {
 }
 
 export function graphVon(modell: Modell): Graph {
-  return ontologyJsonToGraph(modell);
+  return leseSnapshot(modell).graph;
 }
 
 /** Die beiden Staende einer aufgeloesten Sicht; wirft, wenn es nicht zwei sind. */

@@ -9,8 +9,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { snapshotToGraph } from '../src/projections/test-selection-audit.js';
 import { senktMaximum, zugText, messeSchnitt, wertT_O5, umbauMessung, MAX_ZUEGE } from '../scripts/umbau-messung.mjs';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const kenn = (q: number, innenanteil: number) => ({ qDeklariert: q, innenanteil });
 const lauf = (zuege: number, vor: ReturnType<typeof kenn>, nach: ReturnType<typeof kenn>) => ({ name: 'A', titel: 'greedy', zuege, vor, nach });
@@ -31,14 +31,14 @@ describe('umbau-messung: reine Teile', () => {
 
   it('messeSchnitt: Innenanteil = Verbindungen innerhalb eines MOD ÷ alle Blatt-Verbindungen', () => {
     const el = (id: string, type: string) => ({ id, type, name: id, description: '' });
-    const graph = snapshotToGraph({
+    const graph = leseSnapshot({
       elements: [el('MOD-1', 'MOD'), el('MOD-2', 'MOD'), el('FUNC-a', 'FUNC'), el('FUNC-b', 'FUNC'), el('FUNC-c', 'FUNC'), el('FLOW-ab', 'FLOW'), el('FLOW-bc', 'FLOW')],
       traces: [
         { source: 'FUNC-a', target: 'MOD-1', type: 'allocate' }, { source: 'FUNC-b', target: 'MOD-1', type: 'allocate' }, { source: 'FUNC-c', target: 'MOD-2', type: 'allocate' },
         { source: 'FUNC-a', target: 'FLOW-ab', type: 'io' }, { source: 'FLOW-ab', target: 'FUNC-b', type: 'io' },
         { source: 'FUNC-b', target: 'FLOW-bc', type: 'io' }, { source: 'FLOW-bc', target: 'FUNC-c', type: 'io' },
       ],
-    });
+    }).graph;
     const m = messeSchnitt(graph);
     expect(m.verbindungen).toBe(2);
     expect(m.innen).toBe(1); // a→b liegt in MOD-1, b→c kreuzt die Grenze

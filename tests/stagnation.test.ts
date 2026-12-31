@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { alsFormatE } from './helpers/format-e.js';
 import { createHarness, bindToolsToHarness, type GraphCodeHarness } from '../src/index.js';
-import { focusMemoryOf } from '../src/loop/stagnation.js';
+import { sitzungsgedaechtnis } from '../src/loop/sitzungsgedaechtnis.js';
 import { TARGET_PROFILE_REL } from '../src/loop/target-profile.js';
 
 type Antwort = { success: boolean };
@@ -173,14 +173,14 @@ describe('CR-GC-596: nur noch Zurueckgestelltes → stalled, nicht done', () => 
 describe('CR-GC-758: peek sieht nach, ohne die Sitzung zu aendern', () => {
   /** Der Sitzungsstand, wie die Abbruchregel ihn fuehrt — als Wert, zum Vergleichen. */
   const stand = () => {
-    const m = focusMemoryOf(harness);
+    const m = sitzungsgedaechtnis(harness);
     return { task: m.task, last: m.last ? { ...m.last } : null, deferred: [...m.deferred].sort(), steerVerlauf: m.steerVerlauf.length, steerOptimum: m.steerOptimum };
   };
 
   it('(a) der Peek steht im Task der Sitzung und laesst ihn stehen — ein Aufruf ohne peek und ohne task setzt ihn zurueck', async () => {
     const fmea = await tools.graph_generate.handler({ task: 'fmea' });
     expect(fmea.skill).toBe('se-fmea');
-    expect(focusMemoryOf(harness).task).toBe('fmea');
+    expect(sitzungsgedaechtnis(harness).task).toBe('fmea');
     const vorher = stand();
 
     const peek = await tools.graph_generate.handler({ peek: true });
@@ -197,13 +197,13 @@ describe('CR-GC-758: peek sieht nach, ohne die Sitzung zu aendern', () => {
     const mitTask = await tools.graph_generate.handler({ peek: true, task: 'plan' });
     expect(mitTask.skill).toBe('se-fmea');
     expect(mitTask.focusKey).toBe(fmea.focusKey);
-    expect(focusMemoryOf(harness).task).toBe('fmea');
+    expect(sitzungsgedaechtnis(harness).task).toBe('fmea');
     expect(stand()).toEqual(vorher);
 
     // Gegenprobe (bestehendes Verhalten, CR-GC-601): OHNE peek und ohne task geht es zurueck in den Kern —
     // und der Peek folgt der Sitzung dorthin.
     const kern = await tools.graph_generate.handler({});
-    expect(focusMemoryOf(harness).task).toBe('kern');
+    expect(sitzungsgedaechtnis(harness).task).toBe('kern');
     expect(kern.skill).not.toBe('se-fmea');
     const danach = await tools.graph_generate.handler({ peek: true });
     expect(danach.skill).toBe(kern.skill);
@@ -234,14 +234,14 @@ describe('CR-GC-758: peek sieht nach, ohne die Sitzung zu aendern', () => {
     // zweite die Schwelle (2) erreicht und das Fund-Set zurueckgestellt.
     await zehnPeeks('zwischen den Zuegen');
     expect(stand()).toEqual(s1);
-    expect(focusMemoryOf(harness).deferred.size).toBe(0);
+    expect(sitzungsgedaechtnis(harness).deferred.length).toBe(0);
     // Auch der echte Aufruf sieht den Fokus noch (kein Zug dazwischen: nichts zaehlen).
     expect((await tools.graph_generate.handler({})).focusKey).toBe(erst.focusKey);
 
     // Gegenprobe: zurueckgestellt wird erst mit dem ZWEITEN Zug — genau wie ohne jeden Peek (Fall oben).
     const zwei = await zugDannSchritt();
     expect(zwei.focusKey).not.toBe(erst.focusKey);
-    expect([...focusMemoryOf(harness).deferred]).toEqual([erst.focusKey]);
+    expect([...sitzungsgedaechtnis(harness).deferred]).toEqual([erst.focusKey]);
     // Und der Peek folgt der Sitzung: derselbe neue Fokus, wieder ohne etwas zu aendern.
     const s2 = stand();
     expect((await tools.graph_generate.handler({ peek: true })).focusKey).toBe(zwei.focusKey);
@@ -256,7 +256,7 @@ describe('CR-GC-758: peek sieht nach, ohne die Sitzung zu aendern', () => {
     // `defer` am Peek wird nicht uebernommen: der Fokus bleibt, die Sitzung stellt nichts zurueck.
     const peekMitDefer = await tools.graph_generate.handler({ peek: true, defer: [key] });
     expect(peekMitDefer.focusKey).toBe(key);
-    expect(focusMemoryOf(harness).deferred.size).toBe(0);
+    expect(sitzungsgedaechtnis(harness).deferred.length).toBe(0);
     // `intent` am Peek schreibt keine Anker (der Datei-Write ist ein Effekt des echten Aufrufs).
     const intent = 'Ein Bestellsystem fuer Ersatzteile: Kunden bestellen Teile, das Lager bestaetigt die Lieferung, die Buchhaltung stellt die Rechnung.';
     await tools.graph_generate.handler({ peek: true, intent });
@@ -265,7 +265,7 @@ describe('CR-GC-758: peek sieht nach, ohne die Sitzung zu aendern', () => {
     // Ein NORMALER Aufruf stellt zurueck — fuer die Sitzung (CR-GC-598).
     const weiter = await tools.graph_generate.handler({ defer: [key] });
     expect(weiter.focusKey).not.toBe(key);
-    expect([...focusMemoryOf(harness).deferred]).toEqual([key]);
+    expect([...sitzungsgedaechtnis(harness).deferred]).toEqual([key]);
     // Der Peek liefert denselben Folgeschritt, nicht das zurueckgestellte Fund-Set.
     const peek = await tools.graph_generate.handler({ peek: true });
     expect(peek.focusKey).toBe(weiter.focusKey);

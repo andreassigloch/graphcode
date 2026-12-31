@@ -335,16 +335,16 @@ describe('TEST-status', () => {
     const BOOT = { codeRoot: '/p/dist', codeMtimeMs: 1_000, contracts: '10.10.0' };
 
     it('urteilt ueber Code- und contracts-Drift, und nur mit Messwerten', () => {
-      expect(judgeBootDrift(BOOT, { codeMtimeMs: 1_000, contracts: '10.10.0' })).toBeNull();
-      expect(judgeBootDrift(BOOT, { codeMtimeMs: 2_000, contracts: '10.10.0' }))
+      expect(judgeBootDrift({ boot: BOOT, stand: { codeMtimeMs: 1_000, contracts: '10.10.0' } })).toBeNull();
+      expect(judgeBootDrift({ boot: BOOT, stand: { codeMtimeMs: 2_000, contracts: '10.10.0' } }))
         .toMatch(/\/p\/dist wurde nach dem Boot/);
-      expect(judgeBootDrift(BOOT, { codeMtimeMs: 1_000, contracts: '10.11.0' }))
+      expect(judgeBootDrift({ boot: BOOT, stand: { codeMtimeMs: 1_000, contracts: '10.11.0' } }))
         .toMatch(/contracts 10\.10\.0 beim Boot, 10\.11\.0 installiert/);
       // Aelterer Stand auf der Platte ist KEINE Drift: der Host ist dann der neuere.
-      expect(judgeBootDrift(BOOT, { codeMtimeMs: 500, contracts: '10.10.0' })).toBeNull();
+      expect(judgeBootDrift({ boot: BOOT, stand: { codeMtimeMs: 500, contracts: '10.10.0' } })).toBeNull();
       // Kein Urteil ohne Messwert — sonst meldet jedes unlesbare Verzeichnis Drift.
-      expect(judgeBootDrift(BOOT, { codeMtimeMs: 0 })).toBeNull();
-      expect(judgeBootDrift(undefined, { codeMtimeMs: 9_999 })).toBeNull();
+      expect(judgeBootDrift({ boot: BOOT, stand: { codeMtimeMs: 0 } })).toBeNull();
+      expect(judgeBootDrift({ boot: undefined, stand: { codeMtimeMs: 9_999 } })).toBeNull();
     });
 
     it('meldet Drift, wenn das dist des Hosts nach seinem Boot gebaut wurde', async () => {

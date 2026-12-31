@@ -46,10 +46,10 @@ export const GraphSichtInputSchema = z.strictObject({
 /** Die Antwort von graph_sicht: genau ein Bild oder genau eine Rückmeldung. */
 export type GraphSichtAnswer = SichtBild | SichtRueckmeldung;
 
-export function bindSichtTools(ctx: ToolPort) {
+export function bindGraphSicht(ctx: ToolPort): MCPTool<typeof GraphSichtInputSchema, GraphSichtAnswer> {
   const { harness } = ctx;
 
-  const graph_sicht: MCPTool<typeof GraphSichtInputSchema, GraphSichtAnswer> = {
+  return {
     name: 'graph_sicht',
     description:
       'Show the model as a picture: take it when the user asks to SEE a part of the model, a change, a gap or a stored view. ' +
@@ -79,6 +79,4 @@ export function bindSichtTools(ctx: ToolPort) {
       return SichtBildSchema.parse(sichtZeichnen(befund));
     },
   };
-
-  return { graph_sicht };
 }

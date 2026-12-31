@@ -2,7 +2,7 @@
  * report-help.ts — die Hilfe-Werkzeuge graph_help und graph_authoring_guide (MOD-mcp-tools).
  *
  * Aus report.ts herausgezogen (CR-GC-1073, 500-Zeilen-Grenze). Beide Werkzeuge sind lesend und
- * rechnen keine Auswertung; `bindReportTools` registriert sie aus `bindHelpTools`.
+ * rechnen keine Auswertung; das Register bindet jedes für sich.
  *
  * @author andreas@siglochconsulting
  */
@@ -37,8 +37,8 @@ export const GraphAuthoringGuideInputSchema = z.object({
   type: z.string().describe('The ElementType to author (e.g. UC, REQ, FUNC, TEST, MOD, ACTOR).'),
 });
 
-export function bindHelpTools() {
-  const graph_help: MCPTool<typeof GraphHelpInputSchema, HelpEntry> = {
+export function bindGraphHelp(): MCPTool<typeof GraphHelpInputSchema, HelpEntry> {
+  return {
     name: 'graph_help',
     description:
       'What does this rule / gate / panel / metric / tool mean, and what do I do about it? Plain ' +
@@ -60,7 +60,20 @@ export function bindHelpTools() {
       return GraphHelpAnswerSchema.parse(entry);
     },
   };
+}
 
+export function bindGraphAuthoringGuide(): MCPTool<
+  typeof GraphAuthoringGuideInputSchema,
+  {
+    type: string;
+    outgoing: Array<{ edgeType: string; targetType: string; cardinality?: string; description?: string }>;
+    incoming: Array<{ edgeType: string; sourceType: string; cardinality?: string; description?: string }>;
+    requiredAttrs: string[];
+    attributes?: AttributeHint[];
+    formatEExample?: string;
+    wiederholt?: string;
+  }
+> {
   /**
    * CR-GC-622 — die Sitzung merkt sich, welcher Typ schon einen vollen Leitfaden bekommen hat.
    *
@@ -69,24 +82,13 @@ export function bindHelpTools() {
    * Beschreibung ersetzt keine Idempotenz im Werkzeug — die Antwort haengt an `SE_DESCRIPTOR` und
    * `TRACE_PATTERNS`, nicht am Graphen, sie ist je Typ konstant.
    *
-   * Die Closure IST die Sitzung: `bindReportTools` wird einmal je Host gebunden (derselbe
+   * Die Closure IST die Sitzung: `bindGraphAuthoringGuide` wird einmal je Host gebunden (derselbe
    * Lebensdauer-Grund, aus dem `tool-context.ts` seinen Zustand hinter eine Fabrik legt).
    */
   const leitfadenAufruf = new Map<string, number>();
   let leitfadenZaehler = 0;
 
-  const graph_authoring_guide: MCPTool<
-    typeof GraphAuthoringGuideInputSchema,
-    {
-      type: string;
-      outgoing: Array<{ edgeType: string; targetType: string; cardinality?: string; description?: string }>;
-      incoming: Array<{ edgeType: string; sourceType: string; cardinality?: string; description?: string }>;
-      requiredAttrs: string[];
-      attributes?: AttributeHint[];
-      formatEExample?: string;
-      wiederholt?: string;
-    }
-  > = {
+  return {
     name: 'graph_authoring_guide',
     description:
       'How do I write THIS element type through the gate: the legal trace patterns, the attributes it ' +
@@ -152,6 +154,4 @@ export function bindHelpTools() {
       };
     },
   };
-
-  return { graph_help, graph_authoring_guide };
 }

@@ -23,9 +23,9 @@ import {
   isSourceFile,
   fileToNodes,
   modPaths,
-  snapshotToGraph,
   type AuditContext,
 } from '../src/projections/test-selection-audit.js';
+import { leseSnapshot } from '../src/kernel/harness-import.js';
 
 const REPO_ROOT = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const text = (rel: string): string => readFileSync(join(REPO_ROOT, rel), 'utf8');
@@ -137,7 +137,7 @@ describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listin
 
   it('Verzeichnis-Listing und Leser lokal: gelesene Datei, geänderte Testdatei, neue Datei im Verzeichnis', () => {
     const c: AuditContext = {
-      graph: snapshotToGraph({ elements: [], traces: [] }),
+      graph: leseSnapshot({ elements: [], traces: [] }).graph,
       byFile: new Map(),
       mods: [],
       importsByTest: new Map(),
@@ -160,7 +160,7 @@ describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listin
 });
 
 describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet nicht grün', () => {
-  const graph = snapshotToGraph({ elements: [], traces: [] });
+  const graph = leseSnapshot({ elements: [], traces: [] }).graph;
   const lokal = (loaded: Record<string, string[]>, allTests: string[]): AuditContext => ({
     graph,
     byFile: fileToNodes(graph),

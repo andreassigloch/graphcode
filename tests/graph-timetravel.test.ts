@@ -23,7 +23,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { alsEingabe } from './helpers/format-e.js';
-import { isExportPending, EXPORT_PENDING_REL } from '../src/kernel/export-marker.js';
+import { exportMarke, EXPORT_PENDING_REL } from '../src/kernel/export-marker.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 
 const SNAPSHOT_REL = 'docs/graph/graphcode.graph.json';
@@ -86,23 +86,23 @@ describe('TEST-graph-time-travel: per-commit snapshot freshness + recall (CR-GC-
 
   it('mutate sets the drift marker, export clears it, and reseeding an older snapshot recalls that exact state', async () => {
     const tools = bindToolsToHarness(harness);
-    expect(isExportPending(tmp)).toBe(false); // clean after seed
+    expect(exportMarke({ repoRoot: tmp }).liegt).toBe(false); // clean after seed
 
     // (1) A gate mutation makes the live model lead the snapshot → marker set.
     expect((await tools.graph_mutate.handler(alsEingabe({ commands: reqWithTest('b'), consumerId: 'test' }))).success).toBe(true);
     expect(harness.getGraph().nodes.find((n) => n.uid === 'REQ-b')).toBeDefined();
-    expect(isExportPending(tmp)).toBe(true);
+    expect(exportMarke({ repoRoot: tmp }).liegt).toBe(true);
 
     // (2) graph_export re-materializes the snapshot AND clears the marker → this is
     // the "commit S1" state: a snapshot that fits the (mutated) model.
     await tools.graph_export.handler({});
-    expect(isExportPending(tmp)).toBe(false);
+    expect(exportMarke({ repoRoot: tmp }).liegt).toBe(false);
     const s1Bytes = readFileSync(join(tmp, SNAPSHOT_REL), 'utf8');
     expect(s1Bytes).toContain('REQ-b'); // snapshot captured the mutation
 
     // (3) More work moves the live model to S2 (marker set again).
     expect((await tools.graph_mutate.handler(alsEingabe({ commands: reqWithTest('c'), consumerId: 'test' }))).success).toBe(true);
-    expect(isExportPending(tmp)).toBe(true);
+    expect(exportMarke({ repoRoot: tmp }).liegt).toBe(true);
 
     // (4) RECALL: a `git checkout <older-sha>` brings back S0's snapshot bytes. We
     // simulate that by restoring the committed file, then graph_reseed re-syncs.
@@ -116,7 +116,7 @@ describe('TEST-graph-time-travel: per-commit snapshot freshness + recall (CR-GC-
     expect(harness.getGraph().nodes.find((n) => n.uid === 'REQ-b')).toBeUndefined();
     expect(harness.getGraph().nodes.find((n) => n.uid === 'REQ-c')).toBeUndefined();
     // Recall left a clean working state (no phantom export-pending).
-    expect(isExportPending(tmp)).toBe(false);
+    expect(exportMarke({ repoRoot: tmp }).liegt).toBe(false);
 
     // Store-level proof: the DISK store was cleared + re-imported, not just the cache.
     const reloaded = await harness.loadGraph();

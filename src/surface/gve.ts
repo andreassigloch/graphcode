@@ -26,7 +26,7 @@ import {
   reserveSpawn,
   unregisterSession,
 } from './gve-sessions.js';
-import { RepoPfadSchema } from './repo-pfad-contract.js';
+import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 import { AufrufOhneDatenSchema } from './aufruf-ohne-daten-contract.js';
 
 /**

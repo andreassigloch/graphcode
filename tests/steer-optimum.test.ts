@@ -12,7 +12,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import { STEER_RULES } from '@sigloch/se-engine';
-import { lokalesOptimum, stepWithMemory, type FocusMemory, type SteerOptimum, type SteerState } from '../src/loop/stagnation.js';
+import { lokalesOptimum, stepWithMemory, type SteerOptimum, type SteerState } from '../src/loop/stagnation.js';
+import { sitzungsgedaechtnis } from '../src/loop/sitzungsgedaechtnis.js';
 import { generationStep, type GenerationStep } from '../src/loop/generate.js';
 import { steuerVermerk } from '../src/loop/generate-klauseln.js';
 
@@ -37,7 +38,7 @@ describe('CR-GC-608: lokalesOptimum (rein)', () => {
 });
 
 describe('CR-GC-608: das Sitzungsgedaechtnis zaehlt nur Steuerzuege', () => {
-  const neu = (): FocusMemory => ({ task: 'kern', last: null, deferred: new Set(), steerVerlauf: [], steerOptimum: null });
+  const neu = () => sitzungsgedaechtnis({});
   /** Ein Schritt: Fokus je nach Optimum, Steuerzustand fest (kein Zug senkt ihn). */
   const rechner = (fokusOhneOptimum: string) => {
     const aufrufe: (SteerOptimum | null)[] = [];
@@ -66,7 +67,7 @@ describe('CR-GC-608: das Sitzungsgedaechtnis zaehlt nur Steuerzuege', () => {
     const m = neu();
     const { compute } = rechner('Modul:R-04:MOD-a');
     for (let v = 1; v <= 3; v++) stepWithMemory(m, v, compute);
-    expect(m.deferred.size).toBe(0);
+    expect(m.deferred.length).toBe(0);
   });
 
   it('Zuege bei einem Nicht-Steuerfokus zaehlen nicht (REQ-Arbeit ist kein Plateau)', () => {

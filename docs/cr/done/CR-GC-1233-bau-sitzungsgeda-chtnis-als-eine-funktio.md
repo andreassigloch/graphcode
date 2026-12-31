@@ -33,21 +33,20 @@ Umlagern bestehender Funktionen zwischen Blöcken (ITEM-2026-2130, eigener Schri
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- Aus drei verstreuten Zuständen wurde einer: Fokus des Autopiloten, Zähler der offenen Punkte und letzter Aufruf von `graph_suggest` liegen im Sitzungsgedächtnis, mit Vertrag. Zurück geht der lebende Stand, keine Kopie: die Werkzeuge schreiben ihn fort.
+- `focusMemoryOf`, `zugImGedaechtnis`, `gedaempft` und `merkeSuggestAufruf` sind entfallen. Die offenen Punkte schreiben die Wiederholungen selbst fort; der Umbau-Hinweis bekommt den letzten Aufruf als Teil seiner Anfrage und entscheidet selbst, ob er schweigt.
+- `RD-04` nennt `MOD-loop` neu (10 statt 9 Funktionen). Bleibt offen: ein anderer Modulschnitt ist nicht Teil dieses Auftrags, und jedes andere Modul läge falsch zur Abhängigkeitsrichtung oder zum Inhalt.
+
 ---
 
 ## Umfang laut `graph_impact`
 
-**KEIN SCHNITT aus dem Modell:** kein Host in /Users/andreas/Developer/strang/altbestand/graphcode (keine host.sock).
-
-_(vor der Arbeit fuellen — sonst ist der Umfang geraten)_
-
-- `graph_impact(<uid>)` je Knoten am Umfang: welche `satisfy`, `io`, `compose` haengen daran?
-- `graph_tests({changeSet})`: die Testspur, statt der vollen Suite.
-- Beim Entfernen: `/se-umbau` fuehrt die Reihenfolge.
+- Neu: `FUNC-sitzungsgedaechtnis` mit eigener Anforderung und eigenem Test, drei Verträge (`SCHEMA-sitzungsgedaechtnis`, `SCHEMA-offene-punkte-anfrage`, `SCHEMA-offene-punkte`), sechs Flüsse.
+- Angepasst: `SCHEMA-hinweis-aus-anfrage`, `SCHEMA-generation-request`; der Generierungsschritt ins Gedächtnis geht an die offenen Punkte statt an das Schreibwerkzeug.
+- RC-13: 45 → 42, RC-12: keiner.

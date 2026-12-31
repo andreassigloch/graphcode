@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { extractCallFacts } from '../src/kernel/call-edges.js';
+import { extractCallFacts, readCallScope } from '../src/kernel/call-edges.js';
 import { conformanceEvaluation } from '../src/kernel/conformance.js';
 
 const QUELLE = `
@@ -82,6 +82,11 @@ describe('call-edges: der Lieferant der Aufrufkanten (CR-GC-846)', () => {
 
   it('callScope sind die Dateien der tsconfig, Skripte stehen nicht darin', () => {
     expect(extractCallFacts(repo)!.callScope).toEqual(['src/a.ts']);
+  });
+
+  it('readCallScope nennt ohne die Suche dieselben Dateien, ohne tsconfig.json keine (CR-GC-1239)', () => {
+    expect(readCallScope(repo)).toEqual(extractCallFacts(repo)!.callScope);
+    expect(readCallScope(join(repo, 'scripts'))).toEqual([]);
   });
 
   it('ohne tsconfig.json liefert er nichts: nicht gesucht', () => {

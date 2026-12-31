@@ -26,8 +26,9 @@ import { projectTrajectory, TrajectorySchema } from '@sigloch/learning-core';
 // Der Feed-Dateiname steht einmal (scaffold-templates) — dieselbe Konstante, die
 // `graphcode remove` beim Aufräumen der Alt-Kopie liest (CR-GC-331).
 import { TRAJECTORY_FILE, GRAPHCODE_DIR } from '../kernel/workspace.js';
-import { readExportPending } from '../kernel/export-marker.js';
+import { exportMarke } from '../kernel/export-marker.js';
 import { readCallScope } from '../kernel/call-edges.js';
+import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
 
 // ---------------------------------------------------------------------------
 // Trajectory stamps (CR-GC-434) — the trigger of a mutation, on the record.
@@ -96,24 +97,27 @@ export type TrajectoryStamps = z.infer<typeof TrajectoryStampsSchema>;
 /** Der Code-Stand einer Mutation (CR-GC-848). */
 export type CodeState = z.infer<typeof CodeStateSchema>;
 
+/** Die Auskunft über den Code-Stand; `null` ohne Commit. */
+export const CodeStandSchema = CodeStateSchema.nullable();
+
 /**
  * Der Code-Stand von `repoRoot` jetzt (CR-GC-848): der Commit, auf dem der Arbeitsbaum steht, und ob unter
  * `callScope` etwas offen ist (geändert, gestaget oder neu und nicht ignoriert). Damit lässt sich eine
- * Modelländerung einem Code-Stand zuordnen. `undefined` ohne Commit — dann ist der Stand nicht erfasst,
+ * Modelländerung einem Code-Stand zuordnen. `null` ohne Commit — dann ist der Stand nicht erfasst,
  * nicht geraten (die CR-GC-354-Asymmetrie).
  */
-export function codeStateOf(repoRoot: string): CodeState | undefined {
+export function codeStateOf(repoRoot: RepoPfad): CodeState | null {
   const rev = spawnSync('git', ['rev-parse', '--show-toplevel', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' });
-  if (rev.status !== 0) return undefined;
+  if (rev.status !== 0) return null;
   const [top, head] = rev.stdout.trim().split('\n');
-  const scope = new Set(readCallScope(repoRoot) ?? []);
+  const scope = new Set(readCallScope(repoRoot));
   // -z: Pfade unverändert, relativ zur Wurzel des Repos. Ein Umbenennen trägt zwei Pfade, beide zählen.
   const status = execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all'], { cwd: repoRoot, encoding: 'utf8' });
   const paths = status.split('\0').filter(Boolean).map((e) => (/^[ MADRCU?!]{2} /.test(e) ? e.slice(3) : e));
   // git nennt die Wurzel aufgelöst (/private/var statt /var auf macOS) — verglichen wird auf derselben Basis.
   const root = realpathSync(repoRoot);
   const dirty = paths.some((p) => scope.has(relative(root, join(top, p))));
-  return { head, dirty };
+  return CodeStandSchema.parse({ head, dirty });
 }
 
 /**
@@ -186,7 +190,7 @@ export async function materializeTrajectory(log: AuditLog, outDir: string): Prom
  * (dann ist ihr Rückstand unbekannt — geraten wird nicht, die CR-GC-354-Asymmetrie).
  */
 export function countUnfedMutations(repoRoot: string): number {
-  const pending = readExportPending(repoRoot);
+  const pending = exportMarke({ repoRoot }).rueckstand;
   if (!pending) return 0;
   const file = join(repoRoot, GRAPHCODE_DIR, TRAJECTORY_FILE);
   if (!existsSync(file)) return pending.versionsBehind;

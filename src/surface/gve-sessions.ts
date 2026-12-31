@@ -18,6 +18,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hostname } from 'node:os';
+import { z } from 'zod/v4';
+import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { SessionEntrySchema, type SessionEntry } from './gve-session-contract.js';
 
 /** Wo die Sessions eines Repos stehen — neben Store und Lock, also gitignored. */
@@ -139,11 +141,15 @@ export function rememberViewer(repoRoot: string, pid: number): void {
   writeFileSync(viewerPidFile(repoRoot), JSON.stringify({ pid, startedAt: new Date().toISOString() }));
 }
 
+/** Die Antwort von `rememberedViewerPid`: die PID, `null` ohne Vermerk (CR-GC-1236). */
+export const VermerkterViewerSchema = z.number().int().positive().nullable();
+export type VermerkterViewer = z.infer<typeof VermerkterViewerSchema>;
+
 /** Die PID des von graphcode gestarteten Viewers — `null`, wenn keiner vermerkt ist. */
-export function rememberedViewerPid(repoRoot: string): number | null {
+export function rememberedViewerPid(repoRoot: RepoPfad): VermerkterViewer {
   try {
-    const pid = (JSON.parse(readFileSync(viewerPidFile(repoRoot), 'utf8')) as { pid?: number }).pid;
-    return typeof pid === 'number' ? pid : null;
+    const { pid } = JSON.parse(readFileSync(viewerPidFile(repoRoot), 'utf8')) as { pid?: unknown };
+    return VermerkterViewerSchema.parse(pid ?? null);
   } catch {
     return null;
   }

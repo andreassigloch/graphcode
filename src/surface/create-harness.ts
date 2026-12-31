@@ -18,7 +18,7 @@ import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import { GraphCodeHarness } from '../kernel/harness.js';
 import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { loadGraphcodeConfig } from '../kernel/config.js';
-import { HookSystem } from '../kernel/hooks.js';
+import { HookSystem, HookSystemHandle } from '../kernel/hooks.js';
 import { KUZU_DIR } from '../kernel/workspace.js';
 import { registerEmitters } from './emit.js';
 
@@ -76,6 +76,7 @@ export async function createHarness(
     path: kuzuPath,
   });
   const hooks = new HookSystem({ preCommitTimeout: cfg.preCommitTimeout });
+  HookSystemHandle.parse(hooks);
   registerEmitters(hooks, {
     onEvent: opts?.onUpdateEvent,
   });

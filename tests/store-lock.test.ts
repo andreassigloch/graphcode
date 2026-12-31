@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { StoreLock, StoreOwnershipError, StoreLockLostError } from '../src/kernel/store-lock.js';
-import { readPackageVersion } from '../src/kernel/package-version.js';
+import { paketStand } from '../src/kernel/package-version.js';
 import { codeRootDir, neuesteAenderung, installierteContracts, bootStempel } from '../src/kernel/build-stamp.js';
 import { readHostStatus } from '../src/surface/status.js';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
@@ -60,7 +60,7 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
     const owner = JSON.parse(readFileSync(lockPath, 'utf8')) as { version?: string };
     // Kein Literal: verglichen wird gegen dieselbe package.json, die der Handshake nennt —
     // sonst pinnt der Test eine Zahl, die beim naechsten Release luegt.
-    expect(owner.version).toBe(readPackageVersion());
+    expect(owner.version).toBe(paketStand().version);
     a.release();
   });
 
@@ -298,8 +298,8 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
         const geschrieben = JSON.parse(readFileSync(lockPath, 'utf8')) as {
           version?: string; boot?: { codeRoot: string; codeMtimeMs: number; contracts?: string };
         };
-        expect(geschrieben.version).toBe(readPackageVersion());
-        expect(geschrieben.boot?.codeRoot).toBe(codeRootDir());
+        expect(geschrieben.version).toBe(paketStand().version);
+        expect(geschrieben.boot?.codeRoot).toBe(codeRootDir(paketStand().wurzel));
         expect(geschrieben.boot?.codeMtimeMs).toBeGreaterThan(0);
         expect(geschrieben.boot?.contracts).toBe(installierteContracts());
       } finally {
@@ -323,7 +323,7 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
     });
 
     it('nennt das Verzeichnis, aus dem der laufende Code geladen wurde', () => {
-      const root = codeRootDir();
+      const root = codeRootDir(paketStand().wurzel);
       // `src` im Dev-Baum, `dist` im veroeffentlichten Paket — nie die Paketwurzel selbst.
       expect(['src', 'dist']).toContain(root.split('/').pop());
       expect(bootStempel.codeRoot).toBe(root);

@@ -78,9 +78,9 @@ describe('TEST-attributvertraege: drei Zustaende, jeder mit eigener Aussage (CR-
   });
 
   it('Verifikationsbericht: nur eine GUELTIGE Bindung traegt ein Ergebnis — kaputt ist nicht gelaufen', () => {
-    expect(resultOf(knoten('TEST-gut'))).toBe('passed');
-    expect(resultOf(knoten('TEST-kaputt'))).toBe('not-run');
-    expect(resultOf(knoten('TEST-ohne'))).toBe('not-run');
+    expect(resultOf(knoten('TEST-gut').attributes)).toBe('passed');
+    expect(resultOf(knoten('TEST-kaputt').attributes)).toBe('not-run');
+    expect(resultOf(knoten('TEST-ohne').attributes)).toBe('not-run');
   });
 
   it('Code-Fakten: eine kaputte Bindung verweist auf keine Datei', () => {

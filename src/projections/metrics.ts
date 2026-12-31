@@ -53,7 +53,7 @@ import {
 } from '@sigloch/contracts/se';
 import { PolicySourceSchema } from '../kernel/config.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
-import type { MCPTool, MCPToolRegistry, ToolPort } from '../kernel/tool-contract.js';
+import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 
 export const GraphMetricsInputSchema = z.looseObject({
   scope: z
@@ -108,10 +108,10 @@ export const GraphMetricsAnswerSchema = z.object({
 });
 export type GraphMetricsAnswer = z.infer<typeof GraphMetricsAnswerSchema>;
 
-export function bindMetricsTools(ctx: ToolPort) {
+export function bindGraphMetrics(ctx: ToolPort): MCPTool<typeof GraphMetricsInputSchema, GraphMetricsAnswer> {
   const { harness, graphVersion } = ctx;
 
-  const graph_metrics: MCPTool<typeof GraphMetricsInputSchema, GraphMetricsAnswer> = {
+  return {
     name: 'graph_metrics',
     description:
       'Which module is the coupling problem? One row per MOD — fan-in/out, instability, LCOM4, ' +
@@ -158,6 +158,4 @@ export function bindMetricsTools(ctx: ToolPort) {
       });
     },
   };
-
-  return { graph_metrics } satisfies MCPToolRegistry;
 }

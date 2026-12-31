@@ -39,6 +39,7 @@ import {
   taskOf,
   TASK_ENTRY,
   RULE_TASKS,
+  STAGE_SETS,
   OntologyGraph,
   RuleViolation,
 } from '@sigloch/contracts/se';
@@ -78,25 +79,49 @@ const GATE_RULES = new Set((SE_DESCRIPTOR.rules ?? []).map((r) => r.id));
 /** CR-GC-287: vom Gate nie ausgewertet, von der Steuerung bewusst im Kern gezeigt. */
 const STEERING_ONLY_KERN: ReadonlySet<string> = new Set(['ND-01', 'ND-02']);
 
-/**
- * Zaehlt die Regel? Der Gate-Katalog und ND — dieselbe Menge, aus der Marken, Bericht und Viewer zaehlen
- * (CR-GC-766). Die Textregeln der Anforderungsqualitaet (BQ) stehen nicht darin: sie melden nur in ihrem
- * eigenen Arbeitsschritt.
- */
-export const zaehlt = (ruleId: string): boolean => GATE_RULES.has(ruleId) || STEERING_ONLY_KERN.has(ruleId);
+const STUFE = new Map(ALL_RULE_DEFS.map((r) => [r.id, r.stage]));
+
+/** Anfrage von `befundEinordnen`: der Graph mit den Traegern der Abnahmen und die Befunde (nur Regel, Element, Schwere). */
+export const BefundEinordnenAnfrageSchema = z.object({
+  og: OntologyGraph,
+  violations: z.array(RuleViolation.pick({ rule_id: true, element_id: true, severity: true })),
+});
+
+/** Antwort von `befundEinordnen`: je Befund der Anfrage eine Einordnung, in derselben Reihenfolge. */
+export const BefundEinordnungSchema = z.array(
+  z.object({
+    zaehlt: z.boolean(),
+    abgenommen: z.boolean(),
+    blockiert: z.boolean(),
+    rang: z.number().int().min(0),
+  }),
+);
 
 /**
- * Ist der Befund abgenommen? Die Regel ist abnehmbar (`ABNEHMBAR`) UND ihr Traeger fuehrt sie in
- * `acceptedRuleIds`; ohne Traeger im Graphen gilt das SYS (CR-GC-1053). Die EINE Stelle dieser
- * Bedingung — Fokusmenge und Antwort von rules_get_violations({scope:"all"}) rufen sie.
+ * Die Einordnung eines Befunds — die EINE Stelle fuer Fokusmenge, Messpunkt, Schritt, offene Punkte und
+ * rules_get_violations (CR-GC-1231, vorher `zaehlt`, `abgenommenIn`, `blockingOf`, `stufenRang`):
+ *   - `zaehlt`: die Regel steht im Gate-Katalog oder ist ND — dieselbe Menge, aus der Marken, Bericht und Viewer
+ *     zaehlen (CR-GC-766). Die Textregeln der Anforderungsqualitaet (BQ) melden nur in ihrem Arbeitsschritt.
+ *   - `abgenommen`: die Regel ist abnehmbar (`ABNEHMBAR`) UND ihr Traeger fuehrt sie in `acceptedRuleIds`; ohne
+ *     Traeger im Graphen gilt das SYS (CR-GC-1053).
+ *   - `blockiert`: ein Fehler, der nicht abgenommen ist (Rewind opus5-12: 0 → 8 durch FM-03).
+ *   - `rang`: die Stufe der Regel (CR-GC-749). `immer` gilt an jeder Stufe, also vor der ersten (0); eine Regel, die
+ *     der Katalog nicht kennt, hat keine Stufe und steht hinten.
  */
-export function abgenommenIn(og: OntologyGraph): (ruleId: string, elementId: string) => boolean {
+export function befundEinordnen({ og, violations }: z.infer<typeof BefundEinordnenAnfrageSchema>): z.infer<typeof BefundEinordnungSchema> {
   const byId = new Map(og.elements.map((e) => [e.id, e]));
   const sys = og.elements.find((e) => e.type === 'SYS');
-  return (ruleId, elementId) => {
-    const traeger = byId.get(elementId) ?? sys;
-    return !!traeger && ABNEHMBAR.has(ruleId) && acceptedRuleIds(traeger).has(ruleId);
-  };
+  return violations.map(({ rule_id, element_id, severity }) => {
+    const traeger = byId.get(element_id) ?? sys;
+    const abgenommen = !!traeger && ABNEHMBAR.has(rule_id) && acceptedRuleIds(traeger).has(rule_id);
+    const stufe = STUFE.get(rule_id);
+    return {
+      zaehlt: GATE_RULES.has(rule_id) || STEERING_ONLY_KERN.has(rule_id),
+      abgenommen,
+      blockiert: severity === 'error' && !abgenommen,
+      rang: stufe === undefined ? STAGE_SETS.length + 1 : stufe === 'immer' ? 0 : stufe,
+    };
+  });
 }
 
 /** Anfrage von `focusViolations`: Graph, Befunde und Arbeitsschritt (ohne Angabe der Kern). */
@@ -117,22 +142,12 @@ export const FocusViolationsAntwortSchema = z.array(RuleViolation);
  * abgenommene Funde.
  */
 export function focusViolations({ og, violations, task = 'kern' }: z.infer<typeof FocusViolationsAnfrageSchema>): z.infer<typeof FocusViolationsAntwortSchema> {
-  const abgenommen = abgenommenIn(og);
+  const einordnung = befundEinordnen({ og, violations });
   const eintritt = task === 'kern' ? null : TASK_ENTRY[task];
-  const imTask = (id: string): boolean =>
-    task === 'kern'
-      ? taskOf(id) === 'kern' && zaehlt(id)
-      : taskOf(id) === task || id === eintritt;
-  return violations
-    .filter((v) => {
-      if (v.severity === 'info' || !imTask(v.rule_id)) return false;
-      return !abgenommen(v.rule_id, v.element_id);
-    });
+  return violations.filter((v, i) => {
+    if (v.severity === 'info' || einordnung[i]!.abgenommen) return false;
+    return task === 'kern' ? taskOf(v.rule_id) === 'kern' && einordnung[i]!.zaehlt : taskOf(v.rule_id) === task || v.rule_id === eintritt;
+  });
   // CR-SM-353 / CR-GC-605: kein error → warning-Mapping mehr. Seit `error` die Gate-Wirkung IST,
   // wird die Schwere durchgereicht, nicht umgeschrieben.
-}
-
-/** Fehler-Funde der Fokusmenge — abgenommene zaehlen nicht (Rewind opus5-12: 0 → 8 durch FM-03). */
-export function blockingOf(focus: readonly RuleViolation[]): number {
-  return focus.filter((v) => v.severity === 'error').length;
 }

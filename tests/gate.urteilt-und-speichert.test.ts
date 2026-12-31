@@ -21,7 +21,7 @@ import { SE_DESCRIPTOR, type Graph } from '@sigloch/graph-api-core';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { zugBericht, mitBericht, ZugBericht, BerichtFehlt } from '../src/kernel/measure/zug-bericht.js';
+import { zugBericht, ZugBericht, BerichtFehlt } from '../src/kernel/measure/zug-bericht.js';
 
 const FIXTURE = {
   elements: [
@@ -105,11 +105,11 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
 
   it('der Bericht entsteht aus dem Paar: Steuerwert und Dateiliste immer, die Kennzahlen danach nur im Probelauf', async () => {
     const outcome = await harness.mutateWithStates(BRUECKE);
-    const ohne = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: false });
+    const ohne = zugBericht({ ...outcome.states!, policy: DEFAULT_METRIC_POLICY, probe: false });
     expect(ohne).toHaveProperty('steerAdvisory');
     expect(ohne).toHaveProperty('workOrder');
     expect(ohne).not.toHaveProperty('metricsAfter');
-    const mit = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: true });
+    const mit = zugBericht({ ...outcome.states!, policy: DEFAULT_METRIC_POLICY, probe: true });
     // CR-GC-790: die Kennzahlen danach kommen nur im Probelauf.
     expect(mit).toHaveProperty('metricsAfter');
     expect(mit).toHaveProperty('steerAdvisory');
@@ -125,16 +125,20 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
 
   it('ein geblockter Zug bleibt ohne Bericht', async () => {
     const outcome = await harness.mutateWithStates(ILLEGAL);
-    const res = mitBericht(outcome, DEFAULT_METRIC_POLICY, { probe: true });
-    expect(res).not.toHaveProperty('steerAdvisory');
-    expect(res).not.toHaveProperty('workOrder');
+    // Ohne Paar gibt es nichts zu berichten: das Gate gibt keines heraus, und sein Urteil traegt keinen Bericht.
+    expect(outcome.states).toBeNull();
+    expect(outcome.result).not.toHaveProperty('steerAdvisory');
+    expect(outcome.result).not.toHaveProperty('workOrder');
   });
 
   it('scheitert die Messung, bleibt der Zug angewandt und gemeldet — und die Antwort sagt, dass der Bericht fehlt', async () => {
     const outcome = await harness.mutateWithStates(BRUECKE);
     // Ein Stand, den keine Messung lesen kann: der Graph ohne Knotenliste.
-    const kaputt = { ...outcome, states: { before: outcome.states!.before, after: { edges: [] } as unknown as Graph } };
-    const res = mitBericht(kaputt, DEFAULT_METRIC_POLICY, { probe: true }) as { success: boolean; berichtFehlt?: string };
+    const kaputt = { before: outcome.states!.before, after: { edges: [] } as unknown as Graph };
+    const res: { success: boolean; berichtFehlt?: string } = {
+      ...outcome.result,
+      ...zugBericht({ ...kaputt, policy: DEFAULT_METRIC_POLICY, probe: true }),
+    };
     expect(res.success).toBe(true);
     expect(res.berichtFehlt).toMatch(/Bericht zum Zug nicht berechenbar/);
     // CR-GC-1055: der Fehlerfall hat sein Schema und parst dagegen.

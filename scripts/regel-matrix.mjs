@@ -32,15 +32,17 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { STEER_RULES, FIX_ROUNDTRIP } from '@sigloch/se-engine';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { ABNEHMBAR, ABNEHMBAR_BEGRUENDET } = await import(join(ROOT, 'dist', 'kernel', 'measure', 'focus-set.js'));
+const { ABNEHMBAR, ABNEHMBAR_BEGRUENDET, befundEinordnen } = await import(join(ROOT, 'dist', 'kernel', 'measure', 'focus-set.js'));
 const { TASK_SKILL, SKILL_FOR_STAGE, analyseSkill } = await import(join(ROOT, 'dist', 'loop', 'generate-klauseln.js'));
-const { stufenRang } = await import(join(ROOT, 'dist', 'loop', 'generate-step-core.js'));
 
 const gate = new Set((SE_DESCRIPTOR.rules ?? []).map((r) => r.id));
 const defs = new Map(se.ALL_RULE_DEFS.map((r) => [r.id, r]));
+const regelIds = [...defs.keys()];
+const einordnung = befundEinordnen({ og: { elements: [], traces: [] }, violations: regelIds.map((id) => ({ rule_id: id, element_id: '', severity: 'info' })) });
+const rangDer = new Map(regelIds.map((id, i) => [id, einordnung[i].rang]));
 // Reihenfolge wie beim Schritt (generate-step-core.ts): Stufe, in der Stufe die Existenz-Regel vorn, dann die ID.
-const ids = [...defs.keys()].sort((a, b) =>
-  stufenRang(a) - stufenRang(b) ||
+const ids = regelIds.sort((a, b) =>
+  rangDer.get(a) - rangDer.get(b) ||
   Number(defs.get(b).role === 'existence') - Number(defs.get(a).role === 'existence') ||
   a.localeCompare(b, 'de', { numeric: true }));
 const stufeVon = (def) => (def.stage === 'immer' ? 'immer' : `${def.stage} ${se.STAGE_SETS[def.stage - 1]}`);

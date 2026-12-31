@@ -8,7 +8,7 @@
  * alloziert; diese Datei ist der Code-Nachzug dazu.
  *
  * Zwei Modi, EIN Besitzer (CR-GC-237):
- *   - OWN    — kein fremder Harness gereicht: die hereingereichte Fabrik `open`
+ *   - OWN    — kein fremder Harness gereicht: die hereingereichte Fabrik `oeffneHarness`
  *              (die Composition Root der Oberfläche, `surface/create-harness`) öffnet
  *              den Store unter `<repoRoot>/.graphcode/kuzu`, der Aufrufer schließt ihn.
  *   - ATTACH — ein bereits gewählter Host (z. B. der MCP-stdio-Gewinner) reicht
@@ -40,7 +40,7 @@ export type OpenHarness = (
 
 export interface OwnKuzuOptions {
   /** Womit im OWN-Modus geöffnet wird (Composition Root der Oberfläche). */
-  open: OpenHarness;
+  oeffneHarness: OpenHarness;
   /** Repo, dessen `.graphcode/kuzu` geöffnet wird (nur im OWN-Modus benutzt). */
   repoRoot: string;
   /** Scope des zu öffnenden Harness (nur im OWN-Modus benutzt). */
@@ -56,7 +56,7 @@ export interface OwnKuzuOptions {
  * Texte, der Scope und — nur im ATTACH-Modus — der Griff des gewählten Besitzers.
  */
 export const OwnKuzuOptionsSchema = z.strictObject({
-  open: z.function(),
+  oeffneHarness: z.function(),
   repoRoot: z.string().min(1),
   scope: HarnessConfigSchema.shape.scope,
   harness: HarnessHandle.optional(),
@@ -82,7 +82,7 @@ export async function ownKuzu(opts: OwnKuzuOptions): Promise<OwnedKuzu> {
     // Sperre noch Event-Senke an — die stand zu SEINER createHarness-Zeit fest.
     return { harness: opts.harness, owns: false };
   }
-  const harness = await opts.open(
+  const harness = await opts.oeffneHarness(
     { repoRoot: opts.repoRoot, scope: opts.scope },
     opts.onUpdateEvent ? { onUpdateEvent: opts.onUpdateEvent } : {},
   );

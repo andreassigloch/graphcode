@@ -211,12 +211,12 @@ export function wertDauer(zeilen) {
 }
 
 /**
- * Nr 13 — Testauswahl, zwei Verhaeltnisse ueber alle Quelldateien mit Knoten (CR-GC-1129): `rec` ist `recall(ctx)`,
- * `laed` ist `loadedShare(ctx)` aus `src/projections/test-selection-audit.ts`. Hier steht nur der Satz, keine Rechnung.
+ * Nr 13 — Testauswahl, zwei Verhaeltnisse ueber alle Quelldateien mit Knoten (CR-GC-1129): `r` ist die `reichweite`
+ * aus `pruefeTestauswahl` (`src/projections/test-selection-audit.ts`). Hier steht nur der Satz, keine Rechnung.
  */
-export function wertTestauswahl(rec, laed) {
+export function wertTestauswahl(r) {
   const pct = (a, b) => (b === 0 ? '—' : `${Math.round((100 * a) / b)} %`);
-  return `Graph-Anteil trifft ${rec.hit} von ${rec.coupled} direkt importierenden Tests (${pct(rec.hit, rec.coupled)}); ${laed.loaded} von ${laed.selected} gewählten Tests laden die geänderte Datei (${pct(laed.loaded, laed.selected)})`;
+  return `Graph-Anteil trifft ${r.hit} von ${r.coupled} direkt importierenden Tests (${pct(r.hit, r.coupled)}); ${r.loaded} von ${r.selected} gewählten Tests laden die geänderte Datei (${pct(r.loaded, r.selected)})`;
 }
 
 /**
