@@ -41,10 +41,16 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | | |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Ergebnis:** 17 Abweichungen, Liste vorab festgelegt: 6 verhindert, 1 gemeldet, 10 unbemerkt. Eine Importsperre macht 2 der 10 sichtbar. Bericht: `bok/docs/konzept/spike-divergenz.md`.
+- **Altlast der Typbindung:** verdeckt an ihren 32 FUNC jede Signaturänderung.
+- **Empfehlung:** als Nächstes je Datei die erlaubten Wirkungsquellen sperren, samt `fetch` und `process.env` (nicht erprobt). Kein Folge-Item: Es hängt an der offenen Entscheidung aus CR-GC-1206.
+- **Grenzen:** je Abweichung ein Beispiel; die volle Suite lief für 12 Abweichungen gemeinsam, für die übrigen gezielt; die CI selbst lief nicht.
 
 ---
 
