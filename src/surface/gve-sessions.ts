@@ -72,6 +72,9 @@ export function unregisterSession(repoRoot: string, pid: number = process.pid): 
   rmSync(join(sessionsDir(repoRoot), `${pid}`), { force: true });
 }
 
+/** Die Antwort von `liveSessions`: die PIDs der lebenden Sessions, leer ohne Session (CR-GC-1241). */
+export const LebendeSitzungenSchema = z.array(z.number().int().positive());
+
 /**
  * Die noch lebenden Sessions dieses Repos — tote Eintraege werden dabei entfernt.
  *
@@ -101,6 +104,7 @@ export function liveSessions(repoRoot: string): number[] {
     if (isAlive(entry.pid)) alive.push(entry.pid);
     else rmSync(file, { force: true });
   }
+  LebendeSitzungenSchema.parse(alive);
   return alive;
 }
 

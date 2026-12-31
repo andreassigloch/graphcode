@@ -2525,7 +2525,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -3103,6 +3103,8 @@
         "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-modus.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-outcome.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-geladene-config.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-geladenes-zielprofil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generate-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generation-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generation-step.vertrag.test.ts",
@@ -3149,6 +3151,7 @@
         "tests/vertrag/SCHEMA-kanten-ohne-muster.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kontextgrenze.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-lebende-sitzungen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-live-test-cases-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-live-test-cases.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts",
@@ -3179,6 +3182,7 @@
         "tests/vertrag/SCHEMA-offene-punkte-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-offene-punkte.vertrag.test.ts",
         "tests/vertrag/SCHEMA-offener-punkt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-ontologie-beschreibung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-ontology-graph.vertrag.test.ts",
         "tests/vertrag/SCHEMA-ontology-json.vertrag.test.ts",
         "tests/vertrag/SCHEMA-own-kuzu-options.vertrag.test.ts",
@@ -3297,7 +3301,7 @@
       ]
     },
     "tests/conformance.wrapped-symbols.test.ts": {
-      "hash": "33e8dc076c04cf08",
+      "hash": "01647fef950e3f31",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -3333,7 +3337,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
         "scripts/commit-pruefung.mjs",
@@ -5333,7 +5337,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -15008,7 +15012,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -15060,6 +15064,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -17272,7 +17277,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "beispielgraphen/sigllm-v98.graph.json",
         "graphcode.config.jsonc",
         "scripts/",
@@ -17659,7 +17664,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -18407,7 +18412,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -18459,6 +18464,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -18518,7 +18524,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -18570,6 +18576,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -18662,7 +18669,9 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
+        ".graphcode/prompts/",
+        ".graphcode/prompts/0c7230a7-d15f-4dd2-aa9a-c4d678d8b79a.json",
         ".graphcode/target-profile.json",
         "graphcode.config.jsonc",
         "scripts/aenderung-melden.mjs",
@@ -19856,7 +19865,7 @@
         "docs/graph/graphcode.graph.json"
       ],
       "laedt": [
-        ".git",
+        ".env",
         ".graphcode/kuzu",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
@@ -19909,6 +19918,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -22195,7 +22205,7 @@
         ".claude/commands/se/import-doc.md",
         ".claude/commands/se/optimize.md",
         ".claude/commands/se/top-level.md",
-        ".git",
+        ".env",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",
@@ -22247,6 +22257,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -22350,7 +22361,7 @@
         ".claude/commands/se-fmea.md",
         ".claude/commands/se-laufzeit.md",
         ".claude/commands/se/optimize.md",
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -22401,6 +22412,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -29672,7 +29684,7 @@
       "hash": "5c53e5d8f14dec31",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         ".graphcode/",
         "scripts/model-test-set.trace.cjs",
         "scripts/umbau-messung.mjs",
@@ -31965,6 +31977,27 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-geladene-config.vertrag.test.ts": {
+      "hash": "6ee9146745157bcc",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/config.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-geladenes-zielprofil.vertrag.test.ts": {
+      "hash": "b7d0d3e5783e7771",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-generate-input.vertrag.test.ts": {
       "hash": "d4fc656f5268202b",
       "liest": [],
@@ -33110,6 +33143,17 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-lebende-sitzungen.vertrag.test.ts": {
+      "hash": "8c0bdff0587338b8",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-live-test-cases-anfrage.vertrag.test.ts": {
       "hash": "18f7bcd1f1006086",
       "liest": [],
@@ -33846,6 +33890,16 @@
         "src/loop/target-profile.ts",
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-ontologie-beschreibung.vertrag.test.ts": {
+      "hash": "2f9e5f41935006e5",
+      "liest": [],
+      "laedt": [
+        ".env",
+        "src/kernel/schema-fingerprint-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -36309,7 +36363,7 @@
       "hash": "70a9448bc4786696",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         "beispielgraphen/dummy-slicer.graph.json",
         "scripts/model-test-set.trace.cjs",
         "scripts/whitebox-messung.mjs",
@@ -36321,7 +36375,7 @@
       "hash": "8ea42f9bf4f6ead0",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -36372,6 +36426,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",
@@ -36546,7 +36601,7 @@
       "hash": "ab3e05abd3d9853a",
       "liest": [],
       "laedt": [
-        ".git",
+        ".env",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -36597,6 +36652,7 @@
         "src/loop/generate.ts",
         "src/loop/next-step.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/suggest.ts",
         "src/loop/target-profile-contract.ts",

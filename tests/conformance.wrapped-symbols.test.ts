@@ -36,11 +36,11 @@ describe('wrappedSymbols: umhüllendes Schema in derselben Datei (CR-GC-1006)', 
     expect(f.wrappedSymbols).not.toContain('GraphMetricsAnswerSchema');
   });
 
-  it('src/kernel/config.ts: das Symbol der Metrik-Vorgaben', () => {
+  it('src/kernel/config.ts: Metrik-Vorgaben und Config stehen in der geladenen Config, die geladene nicht (CR-GC-1241)', () => {
     const f = files['src/kernel/config.ts'];
-    expect(f.parsedSymbols).toContain('GraphcodeConfigSchema');
-    expect(f.wrappedSymbols).toContain('MetricPolicySchema');
-    expect(f.wrappedSymbols).not.toContain('GraphcodeConfigSchema');
+    expect(f.parsedSymbols).toEqual(expect.arrayContaining(['GraphcodeConfigSchema', 'LoadedConfigSchema']));
+    expect(f.wrappedSymbols).toEqual(expect.arrayContaining(['MetricPolicySchema', 'GraphcodeConfigSchema']));
+    expect(f.wrappedSymbols).not.toContain('LoadedConfigSchema');
   });
 
   it('eine Datei ohne umhüllendes Schema trägt eine leere Liste', () => {

@@ -27,3 +27,22 @@ export const SchemaFingerprintSchema = z.string().regex(/^[0-9a-f]{16}$/);
 
 /** Ein Schema-Fingerabdruck, aus seinem Vertrag abgeleitet. */
 export type SchemaFingerprint = z.infer<typeof SchemaFingerprintSchema>;
+
+/**
+ * Die Anfrage von `schemaFingerprint`: die Ontologie-Beschreibung, aus der die DDL entsteht
+ * (SCHEMA-ontologie-beschreibung, CR-GC-1241). Der Typ `OntologyDescriptor` aus
+ * `@sigloch/graph-api-core` trägt dazu Regeln; der Fingerabdruck liest sie nicht, deshalb
+ * stehen sie nicht im Vertrag.
+ */
+export const OntologieBeschreibungSchema = z.object({
+  name: z.string(),
+  version: z.string(),
+  nodeTypes: z.record(z.string(), z.object({ label: z.string(), requiredAttrs: z.array(z.string()) })),
+  edgeTypes: z.record(
+    z.string(),
+    z.object({ arrows: z.array(z.string()), validPairs: z.array(z.tuple([z.string(), z.string()])) }),
+  ),
+  patterns: z
+    .array(z.object({ source: z.string(), target: z.string(), type: z.string(), label: z.string().optional() }))
+    .optional(),
+});

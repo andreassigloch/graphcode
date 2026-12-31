@@ -58,12 +58,22 @@ Jeder Fluss dieser zehn Funktionen trägt den Vertrag, den der Code wirklich nim
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Vier neue Verträge**, weil es keinen passenden gab: SCHEMA-geladene-config, SCHEMA-geladenes-zielprofil, SCHEMA-lebende-sitzungen, SCHEMA-ontologie-beschreibung. Je ein Vertragstest. Die drei Erzeuger parsen ihre Antwort, der Schema-Guard parst seine Anfrage.
+- **SCHEMA-ontologie-beschreibung ohne Regeln:** Der Fingerabdruck liest sie nicht.
+- **Vorhandene Verträge genutzt:** SCHEMA-evaluation an den beiden Anfragen der Marken-Rechnung, SCHEMA-repo-pfad an den drei Marker-Flüssen und an der Config-Anfrage.
+- **Fünf fehlende Flüsse ergänzt**, jeder am Aufruf im Code belegt: Antwort der Config an das Harness, Anfrage der Aufsicht nach lebenden Sitzungen, drei Anfragen an das Laden des Zielprofils.
+- **Eine Kante entfernt:** Das Zielprofil ging im Modell an graph_mutate. Dieses Werkzeug lädt es nicht; die Aufrufer sind graph_generate, graph_readiness und der Vorschlag.
+- **Kontextgrenze:** Der Vertrag hängt nur noch an der Anfrage für die Leitplanken; dort wird er jetzt geprüft, sonst entstünde ein neuer Befund RC-04.
+- **Ein Test nachgezogen:** `tests/conformance.wrapped-symbols.test.ts` nahm die Config als äußersten Vertrag der Datei an. Das ist jetzt die geladene Config.
+- **Rot-Probe:** `name` in der Ontologie-Beschreibung umbenannt und den Eintrag der lebenden Sitzungen auf Text gestellt: Die Bindung wird rot. Bei Config und Zielprofil leitet der Code seinen Typ aus dem Vertrag ab; dort wird nicht die Bindung rot, sondern jeder Verwender.
+
+## Stand
+
+Sieben der zehn Funktionen sind gebunden und aus der Altlast-Liste. Offen sind FUNC-function-criticality, FUNC-module-metrics und FUNC-score-completeness: Ihre Listenverträge sind in sigloch-modules gebaut (CR-SM-546), aber nicht veröffentlicht. Nach der Veröffentlichung: Untergrenzen beider Pakete heben, Verträge umhängen, drei Einträge streichen, CR schließen.
 
 ---
 

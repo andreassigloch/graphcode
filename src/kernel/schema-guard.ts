@@ -19,7 +19,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { generateSchema } from '@sigloch/graph-api-core/kuzu';
 import type { OntologyDescriptor } from '@sigloch/graph-api-core';
-import { SchemaFingerprintSchema } from './schema-fingerprint-contract.js';
+import { OntologieBeschreibungSchema, SchemaFingerprintSchema } from './schema-fingerprint-contract.js';
 
 /** Marker file (next to the Kuzu store) holding the schema fingerprint. */
 export const SCHEMA_FINGERPRINT_BASENAME = 'ontology.schema';
@@ -30,6 +30,7 @@ export const SCHEMA_FINGERPRINT_BASENAME = 'ontology.schema';
  * fingerprint matches what was actually persisted.
  */
 export function schemaFingerprint(ontology: OntologyDescriptor): string {
+  OntologieBeschreibungSchema.parse(ontology);
   const ddl = generateSchema(ontology).ddl.join('\n');
   return createHash('sha256').update(ddl).digest('hex').slice(0, 16);
 }

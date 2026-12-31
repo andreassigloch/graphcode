@@ -10,7 +10,7 @@
  * @author andreas@siglochconsulting
  */
 import { join } from 'node:path';
-import { DEFAULT_CONFIG, type ContextLimitTokens } from '../kernel/config.js';
+import { ContextLimitTokensSchema, DEFAULT_CONFIG, type ContextLimitTokens } from '../kernel/config.js';
 import { readFileSync } from 'node:fs';
 import { MODELING_ELEMENT_TYPES, toElementUid } from '@sigloch/contracts/se';
 import { MARKDOWN_VIEWS, VIEW_FILENAMES, type MarkdownView } from '@sigloch/graphcode-client';
@@ -58,6 +58,7 @@ export function skillTableRows(): string[] {
  * was eine Regel bedeutet (`graph_help`, auf Abruf), welcher Schritt wann kommt (der Skill).
  */
 export function guardrailsContent(contextLimit: ContextLimitTokens = DEFAULT_CONFIG.contextLimitTokens): string {
+  ContextLimitTokensSchema.parse(contextLimit); // SCHEMA-kontextgrenze an der Schnittstelle (CR-GC-1241)
   return [
     '# graphcode — Harness Guardrails',
     '',

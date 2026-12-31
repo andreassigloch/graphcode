@@ -81,24 +81,22 @@ export const GraphcodeConfigSchema = z.object({
 });
 
 /** Die geltende Config: `metricPolicy`, `focusThreshold`, `contextLimitTokens`, `frameTextLanguage` und `importDoc` sind aufgelöst, nie leer. */
-export type GraphcodeConfig = z.infer<typeof GraphcodeConfigSchema> & {
-  metricPolicy: MetricPolicy;
-  focusThreshold: number;
-  contextLimitTokens: ContextLimitTokens;
-  frameTextLanguage: FrameTextLanguage;
-};
+const GeltendeConfigSchema = GraphcodeConfigSchema.required({ metricPolicy: true, focusThreshold: true, contextLimitTokens: true });
+export type GraphcodeConfig = z.infer<typeof GeltendeConfigSchema>;
 
 /** Woher die geltenden Werte stammen — geht mit den Kennzahlen an den Konsumenten. */
 export const PolicySourceSchema = z.enum(['config', 'default']);
 export type PolicySource = z.infer<typeof PolicySourceSchema>;
 
-export interface LoadedConfig {
-  config: GraphcodeConfig;
+/** Die Antwort von `loadGraphcodeConfig` (SCHEMA-geladene-config, CR-GC-1241). */
+export const LoadedConfigSchema = z.object({
+  config: GeltendeConfigSchema,
   /** Herkunft der `metricPolicy`: `config` nur, wenn die Datei sie trägt (CR-GC-937). */
-  source: PolicySource;
+  source: PolicySourceSchema,
   /** Absoluter Pfad der Datei — auch wenn sie fehlt (dann: wo sie erwartet wurde). */
-  path: string;
-}
+  path: z.string().min(1),
+});
+export type LoadedConfig = z.infer<typeof LoadedConfigSchema>;
 
 export const DEFAULT_CONFIG: GraphcodeConfig = {
   metricPolicy: DEFAULT_METRIC_POLICY,
@@ -200,7 +198,7 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
     raw = readFileSync(path, 'utf8');
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
-      return { config: DEFAULT_CONFIG, source: 'default', path };
+      return geprueft({ config: DEFAULT_CONFIG, source: 'default', path });
     }
     throw new ConfigError({ path, message: `not readable — ${(err as Error).message}` });
   }
@@ -222,7 +220,7 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
 
   // CR-GC-937: ein fehlendes Feld nimmt den Wert aus DEFAULT_CONFIG; die Herkunft folgt der Policy.
   const { metricPolicy, focusThreshold, contextLimitTokens, ...rest } = result.data;
-  return {
+  return geprueft({
     config: {
       ...rest,
       metricPolicy: metricPolicy ?? DEFAULT_CONFIG.metricPolicy,
@@ -231,7 +229,13 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
     },
     source: metricPolicy === undefined ? 'default' : 'config',
     path,
-  };
+  });
+}
+
+/** Prüft die Antwort am Vertrag und gibt das Original zurück, keine geparste Kopie. */
+function geprueft(geladen: LoadedConfig): LoadedConfig {
+  LoadedConfigSchema.parse(geladen);
+  return geladen;
 }
 
 /** Die geltende Metrik-Policy — der Wert, der mit jeder Kennzahl herausgeht. */

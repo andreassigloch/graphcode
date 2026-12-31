@@ -31,9 +31,9 @@ export const TARGET_PROFILE_REL = join('.graphcode', 'target-profile.json');
 // Loader — der EINE Lesepfad
 // ---------------------------------------------------------------------------
 
-export interface LoadedTargetProfile {
-  profile: TargetProfile;
-}
+/** Die Antwort von `loadTargetProfile`: das geprüfte Profil, `null` ohne Datei (SCHEMA-geladenes-zielprofil, CR-GC-1241). */
+export const LoadedTargetProfileSchema = z.object({ profile: TargetProfileSchema }).nullable();
+export type LoadedTargetProfile = NonNullable<z.infer<typeof LoadedTargetProfileSchema>>;
 
 /**
  * `.graphcode/target-profile.json` lesen und Zod-validieren.
@@ -54,7 +54,9 @@ export function loadTargetProfile(repoRoot: string): LoadedTargetProfile | null 
   if (!parsed.success) {
     throw new Error(`target-profile: ${path} verletzt das Schema — ${parsed.error.message}`);
   }
-  return { profile: parsed.data };
+  const geladen: LoadedTargetProfile = { profile: parsed.data };
+  LoadedTargetProfileSchema.parse(geladen);
+  return geladen;
 }
 
 // ---------------------------------------------------------------------------
