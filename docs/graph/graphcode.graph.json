@@ -23881,7 +23881,8 @@
           "file": "tests/sicht-bild-eingabe.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23895,7 +23896,8 @@
           "file": "tests/sicht-bild-fehlend.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23909,7 +23911,8 @@
           "file": "tests/sicht-bild-form.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23923,7 +23926,8 @@
           "file": "tests/sicht-bild-handylesbar.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23937,7 +23941,8 @@
           "file": "tests/sicht-bild-kantenzeile.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23951,7 +23956,8 @@
           "file": "tests/sicht-bild-kennung.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23965,7 +23971,8 @@
           "file": "tests/sicht-bild-marken.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23979,7 +23986,8 @@
           "file": "tests/sicht-bild-nennt-stand.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -23993,7 +24001,8 @@
           "file": "tests/sicht-bild-nur-ausschnitt.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -24007,7 +24016,8 @@
           "file": "tests/sicht-bild-vorschlag-getrennt.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2026-12-31T06:35:03.262Z"
+          "ranAt": "2026-12-31T06:35:03.262Z",
+          "level": "unit"
         }
       ]
     },
@@ -65559,5 +65569,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2506
+  "graphVersion": 2507
 }
