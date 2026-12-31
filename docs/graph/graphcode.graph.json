@@ -1784,7 +1784,8 @@
       "id": "CR-GC-1230",
       "type": "CR",
       "name": "Bau: Jede Funktion gehört zu einem Funktionsblock",
-      "description": "docs/cr/open/CR-GC-1230-bau-jede-funktion-geho-rt-zu-einem-funkt.md"
+      "description": "docs/cr/done/CR-GC-1230-bau-jede-funktion-geho-rt-zu-einem-funkt.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1231",
@@ -47679,6 +47680,11 @@
     },
     {
       "source": "FUNC-block-abfrage",
+      "target": "FUNC-code-urteil",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-abfrage",
       "target": "FUNC-deduce-tests",
       "type": "compose"
     },
@@ -47709,6 +47715,11 @@
     },
     {
       "source": "FUNC-block-abfrage",
+      "target": "FUNC-lese-vitest-bericht",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-abfrage",
       "target": "FUNC-list-elements",
       "type": "compose"
     },
@@ -47725,6 +47736,16 @@
     {
       "source": "FUNC-block-abfrage",
       "target": "FUNC-rules-tool",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-abfrage",
+      "target": "FUNC-stand-verlauf",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-abfrage",
+      "target": "FUNC-strip-violation-context",
       "type": "compose"
     },
     {
@@ -47879,6 +47900,16 @@
     },
     {
       "source": "FUNC-block-bedienung",
+      "target": "FUNC-import-sysml-verb",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-init-verb",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
       "target": "FUNC-lauf-urteil",
       "type": "compose"
     },
@@ -47904,6 +47935,11 @@
     },
     {
       "source": "FUNC-block-bedienung",
+      "target": "FUNC-render-sysml-verb",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
       "target": "FUNC-render-verb",
       "type": "compose"
     },
@@ -47915,6 +47951,16 @@
     {
       "source": "FUNC-block-bedienung",
       "target": "FUNC-service-verbs",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-sync-skills",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-bedienung",
+      "target": "FUNC-typbindung-verb",
       "type": "compose"
     },
     {
@@ -48009,6 +48055,11 @@
     },
     {
       "source": "FUNC-block-gate",
+      "target": "FUNC-rule-catalogs",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-gate",
       "target": "FUNC-to-ontology-graph",
       "type": "compose"
     },
@@ -48090,6 +48141,11 @@
     {
       "source": "FUNC-block-grounding",
       "target": "FUNC-block-speicherwerk",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-grounding",
+      "target": "FUNC-erzeuge-typbindung",
       "type": "compose"
     },
     {
@@ -48289,12 +48345,32 @@
     },
     {
       "source": "FUNC-block-ruestzeug",
+      "target": "FUNC-config-error",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-ruestzeug",
+      "target": "FUNC-installierte-contracts",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-ruestzeug",
       "target": "FUNC-load-config",
       "type": "compose"
     },
     {
       "source": "FUNC-block-ruestzeug",
+      "target": "FUNC-neueste-aenderung",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-ruestzeug",
       "target": "FUNC-schema-guard",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-ruestzeug",
+      "target": "FUNC-strip-json-comments",
       "type": "compose"
     },
     {
@@ -48400,6 +48476,11 @@
     {
       "source": "FUNC-block-speicherwerk",
       "target": "FUNC-write-snapshot-stamp",
+      "type": "compose"
+    },
+    {
+      "source": "FUNC-block-urteilsarbeit",
+      "target": "FUNC-cr-groups",
       "type": "compose"
     },
     {
@@ -49349,6 +49430,11 @@
       "source": "FUNC-generation-step",
       "target": "REQ-steering-promise-one-owner",
       "type": "satisfy"
+    },
+    {
+      "source": "FUNC-goal-steerer",
+      "target": "FUNC-agent-loop",
+      "type": "compose"
     },
     {
       "source": "FUNC-goal-steerer",
@@ -60164,5 +60250,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2447
+  "graphVersion": 2449
 }
