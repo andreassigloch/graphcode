@@ -65,10 +65,13 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | | |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Als Dublette geschlossen, nicht umgesetzt.** Derselbe Auftrag aus demselben Item (ITEM-2026-2011) steht als BOK-CR-150 in bok und wird dort geführt. graphcode braucht dafür laut Zielbild keine neue Funktion.
 
 ---
 
