@@ -18,6 +18,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { z } from 'zod/v4';
 import { snapshotPfad } from '../kernel/harness-import.js';
 import {
   VertragstestBerichtSchema,
@@ -85,14 +86,16 @@ const bericht = await erzeugeVertragstests({ satz, root, zielDir: ziel });
 process.stdout.write(JSON.stringify(bericht));
 `;
 
-export interface VertragstestOptionen {
-  repoRoot: string;
-  ids?: readonly string[];
-  ziel?: string;
-}
+/** Der Auftrag an `executeVertragstest` (SCHEMA-vertragstest-verb-anfrage, CR-GC-1244). */
+export const VertragstestVerbAnfrageSchema = z.strictObject({
+  repoRoot: z.string(),
+  ids: z.array(z.string()).readonly().optional(),
+  ziel: z.string().optional(),
+});
 
 /** Erzeugt die Vertragstests und liefert den Bericht je SCHEMA. */
-export function executeVertragstest(opt: VertragstestOptionen): VertragstestBericht {
+export function executeVertragstest(anfrage: z.infer<typeof VertragstestVerbAnfrageSchema>): VertragstestBericht {
+  const opt = VertragstestVerbAnfrageSchema.parse(anfrage);
   const root = resolve(opt.repoRoot);
   const satz = vertragstestSatz(root, opt.ids ?? []);
   const ziel = resolve(root, opt.ziel ?? VERTRAGSTEST_ZIEL);

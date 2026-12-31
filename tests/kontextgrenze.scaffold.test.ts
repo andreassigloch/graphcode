@@ -34,7 +34,7 @@ describe('TEST-kontextgrenze-scaffold: ein Wert, zwei Stellen (CR-GC-1192)', () 
     }));
 
   it('init ohne Schluessel: Startwert an beiden Stellen', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const s = lies(repo);
     expect(s.autoCompactWindow).toBe(DEFAULT_CONFIG.contextLimitTokens);
     expect(hookArg(s)).toBe(String(DEFAULT_CONFIG.contextLimitTokens));
@@ -42,7 +42,7 @@ describe('TEST-kontextgrenze-scaffold: ein Wert, zwei Stellen (CR-GC-1192)', () 
 
   it('init mit Schluessel: der Wert der Config an beiden Stellen', async () => {
     config(170_000);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const s = lies(repo);
     expect(s.autoCompactWindow).toBe(170_000);
     expect(hookArg(s)).toBe('170000');
@@ -50,13 +50,13 @@ describe('TEST-kontextgrenze-scaffold: ein Wert, zwei Stellen (CR-GC-1192)', () 
 
   it('update zieht eine geaenderte Config nach; ein zweiter Lauf aendert nichts', async () => {
     config(170_000);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     config(190_000);
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     const roh = readFileSync(join(repo, SETTINGS), 'utf8');
     expect(lies(repo).autoCompactWindow).toBe(190_000);
     expect(hookArg(lies(repo))).toBe('190000');
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(readFileSync(join(repo, SETTINGS), 'utf8')).toBe(roh);
   });
 
@@ -67,24 +67,24 @@ describe('TEST-kontextgrenze-scaffold: ein Wert, zwei Stellen (CR-GC-1192)', () 
   });
 
   it('remove nimmt Hook-Argument und autoCompactWindow weg, fremde Schluessel bleiben', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const abs = join(repo, SETTINGS);
     expect(lies(repo).autoCompactWindow).toBe(DEFAULT_CONFIG.contextLimitTokens);
     writeFileSync(abs, JSON.stringify({ ...lies(repo), model: 'x' }, null, 2) + '\n');
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(lies(repo)).toEqual({ model: 'x' });
   });
 
   it('remove laesst einen autoCompactWindow, der nicht der erzeugte Wert ist', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     writeFileSync(join(repo, SETTINGS), JSON.stringify({ ...lies(repo), autoCompactWindow: 123_456 }, null, 2) + '\n');
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(lies(repo)).toEqual({ autoCompactWindow: 123_456 });
   });
 
   it('opencode: nichts zur Grenze geschrieben, init meldet es in einem Satz', async () => {
     config(170_000);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     expect(readFileSync(join(repo, 'opencode.json'), 'utf8')).not.toMatch(/170000|compaction|autoCompact/);
     const text = formatInit(await executeInit({ repoRoot: repo }, { run: () => ({ status: 0, stdout: '', stderr: '' }), onPath: () => false }));
     expect(OPENCODE_CONTEXT_NOTE).toMatch(/OpenCode/);

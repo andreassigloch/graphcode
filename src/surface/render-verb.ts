@@ -72,12 +72,16 @@ export function requiredTools(format: RenderFormat): string[] {
   return format === 'pdf' ? ['pandoc', 'weasyprint'] : ['pandoc'];
 }
 
-export async function executeRender(opts: {
-  repoRoot: string;
-  view: string;
-  format: string;
-  out?: string;
-}): Promise<RenderSummary> {
+/** Der Auftrag an `executeRender` (SCHEMA-render-anfrage, CR-GC-1244): Sicht und Format wie auf der Kommandozeile getippt. */
+export const RenderAnfrageSchema = z.strictObject({
+  repoRoot: z.string(),
+  view: z.string(),
+  format: z.string(),
+  out: z.string().optional(),
+});
+
+export async function executeRender(anfrage: z.infer<typeof RenderAnfrageSchema>): Promise<RenderSummary> {
+  const opts = RenderAnfrageSchema.parse(anfrage);
   const view = MarkdownViewSchema.parse(opts.view);
   if (!(RENDER_FORMATS as readonly string[]).includes(opts.format)) {
     throw new Error(`graphcode render: unbekanntes Format "${opts.format}" — erlaubt: ${RENDER_FORMATS.join(', ')}`);

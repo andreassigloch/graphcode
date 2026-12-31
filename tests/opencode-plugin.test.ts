@@ -34,15 +34,15 @@ const altesPlugin = () => {
 
 describe('CR-GC-1169: kein Plugin mehr, das ins Eingabefeld schreibt', () => {
   it('init legt das Plugin nicht an', async () => {
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(existsSync(join(repo, OPENCODE_PLUGIN))).toBe(false);
     expect([...res.created, ...res.updated, ...res.preserved]).not.toContain(OPENCODE_PLUGIN);
   });
 
   it('update nimmt eine frueher ausgelieferte Datei mit und meldet es', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const ziel = altesPlugin();
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
     expect(existsSync(ziel)).toBe(false);
     expect(res.removed).toContain(OPENCODE_PLUGIN);
     // Der leere Ordner geht mit, die uebrigen OpenCode-Dateien (Skills) bleiben.
@@ -51,26 +51,26 @@ describe('CR-GC-1169: kein Plugin mehr, das ins Eingabefeld schreibt', () => {
   });
 
   it('update laesst ein fremdes Plugin stehen', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     altesPlugin();
     const fremd = join(repo, '.opencode', 'plugin', 'mein-plugin.js');
     writeFileSync(fremd, 'export const Mein = async () => ({});\n', 'utf8');
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(readdirSync(join(repo, '.opencode', 'plugin'))).toEqual(['mein-plugin.js']);
   });
 
   it('remove nimmt eine vorhandene Datei weiter mit; ein fremdes Plugin bleibt, leere Ordner gehen', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     altesPlugin();
     const fremd = join(repo, '.opencode', 'plugin', 'mein-plugin.js');
     writeFileSync(fremd, 'export const Mein = async () => ({});\n', 'utf8');
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, OPENCODE_PLUGIN))).toBe(false);
     expect(readdirSync(join(repo, '.opencode', 'plugin'))).toEqual(['mein-plugin.js']);
     rmSync(fremd);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     altesPlugin();
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, '.opencode'))).toBe(false);
   });
 

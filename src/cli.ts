@@ -166,11 +166,10 @@ async function main(): Promise<void> {
       // automatischem Backup; Report auf stderr (stdout bleibt MCP-reserviert).
       const dir = process.argv[3];
       try {
-        const summary = await executeImportCode({
-          repoRoot: process.cwd(),
-          dir,
-          trace: (line) => process.stderr.write(line + '\n'),
-        });
+        const summary = await executeImportCode(
+          { repoRoot: process.cwd(), dir },
+          { trace: (line) => process.stderr.write(line + '\n') },
+        );
         await berichteUndBeende(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`, summary.status === 'failed' ? 1 : 0);
       } catch (err) {
         if (err instanceof StoreOwnershipError) {
@@ -301,13 +300,10 @@ async function main(): Promise<void> {
         process.exit(1);
       }
       try {
-        const summary = await executeRewind({
-          repoRoot: process.cwd(),
-          ref,
-          force: process.argv.includes('--force'),
-          snapshot,
-          trace: (line) => process.stderr.write(line + '\n'),
-        });
+        const summary = await executeRewind(
+          { repoRoot: process.cwd(), ref, force: process.argv.includes('--force'), snapshot },
+          { trace: (line) => process.stderr.write(line + '\n') },
+        );
         process.stderr.write(`graphcode rewind: ${JSON.stringify(summary, null, 2)}\n`);
         process.exit(0);
       } catch (err) {
@@ -358,7 +354,7 @@ async function main(): Promise<void> {
       // Interner Einstieg (CR-GC-377 Schritt 3): der frisch installierte Build wird von
       // `executeUpgrade` re-exec't, damit die Artefakte aus SEINER Version stammen.
       if (flags.includes('--refresh-only')) {
-        const result = await scaffold('update', { repoRoot: process.cwd() });
+        const result = await scaffold({ action: 'update', repoRoot: process.cwd() });
         process.stderr.write(`graphcode upgrade --refresh-only: ${JSON.stringify(result, null, 2)}\n`);
         process.exit(0);
       }
@@ -391,7 +387,7 @@ async function main(): Promise<void> {
       process.exit(report.installOk ? 0 : 1);
     }
     case 'remove': {
-      const result = await scaffold('remove', { repoRoot: process.cwd() });
+      const result = await scaffold({ action: 'remove', repoRoot: process.cwd() });
       // stdout stays reserved for the MCP transport — report on stderr.
       process.stderr.write(`graphcode ${command}: ${JSON.stringify(result, null, 2)}\n`);
       process.exit(0);

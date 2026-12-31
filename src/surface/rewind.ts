@@ -94,6 +94,20 @@ function readSnapshotAt(repoRoot: string, commit: string, snapshot: string): str
   return blob;
 }
 
+/** Der Auftrag an `executeRewind` (SCHEMA-rewind-anfrage, CR-GC-1244). */
+export const RewindAnfrageSchema = z.strictObject({
+  repoRoot: z.string(),
+  ref: z.string(),
+  /** Reseed even though un-exported mutations exist. They are lost — that is the point of the flag. */
+  force: z.boolean().optional(),
+  /**
+   * Snapshot path inside the target commit. Default: docs/graph/<member>.graph.json,
+   * derived from the repo identity exactly as graph_export derives its write path
+   * (CR-GC-374) — one derivation, not two.
+   */
+  snapshot: z.string().optional(),
+});
+
 /**
  * Recall the graph state committed at `ref`.
  *
@@ -101,46 +115,36 @@ function readSnapshotAt(repoRoot: string, commit: string, snapshot: string): str
  * staged in the gitignored `.graphcode/` workspace, reseeded, and removed again. On
  * any failure the store is left untouched.
  */
-export async function executeRewind(opts: {
-  repoRoot: string;
-  ref: string;
-  /** Reseed even though un-exported mutations exist. They are lost — that is the point of the flag. */
-  force?: boolean;
-  /**
-   * Snapshot path inside the target commit. Default: docs/graph/<member>.graph.json,
-   * derived from the repo identity exactly as graph_export derives its write path
-   * (CR-GC-374) — one derivation, not two.
-   */
-  snapshot?: string;
-  trace?: (line: string) => void;
-}): Promise<RewindSummary> {
-  const trace = opts.trace ?? (() => {});
-  const member = deriveMemberName(opts.repoRoot);
-  const snapshot = opts.snapshot ?? snapshotPfad({ repoRoot: opts.repoRoot, systemId: member });
-  const force = opts.force ?? false;
+export async function executeRewind(
+  anfrage: z.infer<typeof RewindAnfrageSchema>,
+  { trace = () => {} }: { trace?: (line: string) => void } = {},
+): Promise<RewindSummary> {
+  const { repoRoot, ref, force = false, snapshot: vorgegeben } = RewindAnfrageSchema.parse(anfrage);
+  const member = deriveMemberName(repoRoot);
+  const snapshot = vorgegeben ?? snapshotPfad({ repoRoot: repoRoot, systemId: member });
 
   // Everything that can fail without side effects runs first, in cost order.
-  const pending = exportMarke({ repoRoot: opts.repoRoot }).liegt;
+  const pending = exportMarke({ repoRoot: repoRoot }).liegt;
   if (pending && !force) {
     throw new RewindError(
       `un-exported model changes pending (${EXPORT_PENDING_REL}) — a rewind replaces the ` +
         'store wholesale and would discard them. Run graph_export first, or pass --force to drop them.',
     );
   }
-  const commit = resolveCommit(opts.repoRoot, opts.ref);
-  const blob = readSnapshotAt(opts.repoRoot, commit, snapshot);
-  trace(`rewind: ${opts.ref} → ${commit.slice(0, 8)}, ${snapshot} (${blob.length} bytes)`);
+  const commit = resolveCommit(repoRoot, ref);
+  const blob = readSnapshotAt(repoRoot, commit, snapshot);
+  trace(`rewind: ${ref} → ${commit.slice(0, 8)}, ${snapshot} (${blob.length} bytes)`);
 
   // The staging file lives under .graphcode/ (gitignored) so the working tree stays
   // clean even if the process dies between write and unlink. reseed() resolves paths
   // against repoRoot, so it has to sit inside the repo.
   const stageRel = join('.graphcode', 'rewind-staged.graph.json');
-  const stageAbs = join(opts.repoRoot, stageRel);
+  const stageAbs = join(repoRoot, stageRel);
   mkdirSync(dirname(stageAbs), { recursive: true });
   writeFileSync(stageAbs, blob);
 
   const harness = await createHarness({
-    repoRoot: opts.repoRoot,
+    repoRoot,
     scope: { workspaceId: member, systemId: member },
   });
   await harness.initialize();
@@ -149,7 +153,7 @@ export async function executeRewind(opts: {
     // which is exactly the post-state a recall promises.
     const restored = await harness.reseed(stageRel);
     trace(`rewind: restored ${restored.nodes} nodes, ${restored.edges} edges`);
-    return RewindSummarySchema.parse({ ref: opts.ref, commit, snapshot, restored, forced: pending });
+    return RewindSummarySchema.parse({ ref, commit, snapshot, restored, forced: pending });
   } finally {
     await harness.close();
     rmSync(stageAbs, { force: true });

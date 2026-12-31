@@ -105,28 +105,33 @@ export const ImportCodeSummarySchema = z.object({
 });
 export type ImportCodeSummary = z.infer<typeof ImportCodeSummarySchema>;
 
+/** Der Auftrag an `executeImportCode` (SCHEMA-import-code-anfrage, CR-GC-1244). */
+export const ImportCodeAnfrageSchema = z.strictObject({
+  repoRoot: z.string(),
+  /** Scan-Wurzel (Default repoRoot). */
+  dir: z.string().optional(),
+  /** Test-Injektion — Produktion liest per discoverTsFiles vom Disk. */
+  files: z.array(z.object({ path: z.string(), content: z.string() })).optional(),
+});
+
 /**
  * Ein vollständiger `graphcode import-code`: Harness auf repoRoot (gleiche
  * Election wie `graphcode mcp` — Store belegt ⇒ StoreOwnershipError an den
  * Caller), Backup → Reseed-Batch durchs Gate → graph_export. Der Store-Lock
  * wird IMMER freigegeben.
  */
-export async function executeImportCode(opts: {
-  repoRoot: string;
-  /** Scan-Wurzel (Default repoRoot). */
-  dir?: string;
-  /** Test-Injektion — Produktion liest per discoverTsFiles vom Disk. */
-  files?: CodeRepoFile[];
-  trace?: (line: string) => void;
-}): Promise<ImportCodeSummary> {
-  const trace = opts.trace ?? (() => {});
-  const scanDir = opts.dir ? resolve(opts.repoRoot, opts.dir) : opts.repoRoot;
-  const files = opts.files ?? discoverTsFiles(scanDir);
+export async function executeImportCode(
+  anfrage: z.infer<typeof ImportCodeAnfrageSchema>,
+  { trace = () => {} }: { trace?: (line: string) => void } = {},
+): Promise<ImportCodeSummary> {
+  const { repoRoot, dir, files: vorgegeben } = ImportCodeAnfrageSchema.parse(anfrage);
+  const scanDir = dir ? resolve(repoRoot, dir) : repoRoot;
+  const files = vorgegeben ?? discoverTsFiles(scanDir);
   if (files.length === 0) {
     throw new Error(`graphcode import-code: keine .ts/.tsx-Dateien unter ${scanDir}.`);
   }
 
-  const member = deriveMemberName(opts.repoRoot);
+  const member = deriveMemberName(repoRoot);
   // Erstlauf in einem frischen Repo: der Store bleibt leer, es gibt nichts zu sichern.
   const arbeit = async (harness: GraphCodeHarness): Promise<ImportCodeSummary> => {
     // 1. Backup VOR jeder Änderung — der Recovery-Pfad (Entscheidung 2026-08-05).
@@ -135,7 +140,7 @@ export async function executeImportCode(opts: {
     if (prev.nodes.length > 0) {
       const ts = new Date().toISOString().replace(/[:.]/g, '-');
       backupPath = join('.graphcode', 'backup', `graph-${ts}.json`);
-      const abs = join(opts.repoRoot, backupPath);
+      const abs = join(repoRoot, backupPath);
       mkdirSync(dirname(abs), { recursive: true });
       writeFileSync(abs, exportGraphJson({ graph: prev }));
       trace(`backup: ${backupPath} (${prev.nodes.length} nodes, ${prev.edges.length} edges)`);
@@ -190,7 +195,7 @@ export async function executeImportCode(opts: {
     return summary;
   };
   let summary!: ImportCodeSummary; // mitHarness fährt die Arbeit zu Ende oder wirft
-  await mitHarness({ repoRoot: opts.repoRoot, fn: async (harness) => { summary = await arbeit(harness); } });
+  await mitHarness({ repoRoot, fn: async (harness) => { summary = await arbeit(harness); } });
   return summary;
 }
 

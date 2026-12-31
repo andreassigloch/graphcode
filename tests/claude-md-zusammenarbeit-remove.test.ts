@@ -22,17 +22,17 @@ describe('remove nimmt den Absatz Zusammenarbeit heraus (CR-GC-1158)', () => {
   });
 
   it('eine von init angelegte CLAUDE.md verschwindet', async () => {
-    await scaffold('init', { repoRoot: repo });
-    const res = await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, 'CLAUDE.md'))).toBe(false);
     expect(res.removed).toContain('CLAUDE.md');
   });
   it('eine CLAUDE.md mit eigenem Text behält ihn byte-gleich, nur der Absatz geht', async () => {
     const eigen = '# Mein Repo\n\nVon Hand.\n';
     writeFileSync(join(repo, 'CLAUDE.md'), eigen, 'utf8');
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     expect(readFileSync(join(repo, 'CLAUDE.md'), 'utf8')).toContain('# Zusammenarbeit');
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(readFileSync(join(repo, 'CLAUDE.md'), 'utf8')).toBe(eigen);
   });
 });

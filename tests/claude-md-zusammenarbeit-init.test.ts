@@ -50,17 +50,17 @@ describe('init schreibt CLAUDE.md mit dem Absatz Zusammenarbeit (CR-GC-1158)', (
   });
 
   it('im leeren Repo entsteht CLAUDE.md, und der Bericht nennt sie als angelegt', async () => {
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(existsSync(join(repo, 'CLAUDE.md'))).toBe(true);
     expect(res.created).toContain('CLAUDE.md');
   });
   it('der Absatz steht wörtlich in der Datei', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, 'CLAUDE.md'), 'utf8');
     expect(md).toContain(ABSATZ);
   });
   it('ein Satz nennt GRAPHCODE.md, und keine erzeugte Datei trägt @GRAPHCODE.md', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, 'CLAUDE.md'), 'utf8');
     expect(md).toMatch(/`GRAPHCODE\.md`/);
     for (const f of dateien(repo)) {

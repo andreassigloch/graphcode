@@ -50,7 +50,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
 
   it('init mit Schluessel schreibt Hook, den Eintrag der Hauptsitzung und instructions', async () => {
     mitSchluessel(wissen);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     expect(existsSync(join(repo, HOOK_REL))).toBe(true);
     const e = knowledgeEntries(repo, 'SessionStart');
     expect(e).toHaveLength(1);
@@ -61,7 +61,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
   });
 
   it('init ohne Schluessel schreibt nichts davon', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     expect(existsSync(join(repo, HOOK_REL))).toBe(false);
     expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(0);
     expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(0);
@@ -70,7 +70,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
 
   it('~ im Schluessel wird zum absoluten Pfad aufgeloest (OpenCode kennt kein ~)', async () => {
     mitSchluessel('~/irgendwo/index.md');
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const ins = readJson(join(repo, 'opencode.json')).instructions as string[];
     expect(ins[0].startsWith('~')).toBe(false);
     expect(ins[0].endsWith('/irgendwo/index.md')).toBe(true);
@@ -87,11 +87,11 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
       }),
     );
     writeFileSync(join(repo, 'opencode.json'), JSON.stringify({ model: 'y', instructions: ['fremd.md'] }));
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     expect(readJson(join(repo, 'opencode.json')).instructions).toEqual(['fremd.md', wissen]);
 
     config({});
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(existsSync(join(repo, HOOK_REL))).toBe(false);
     expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(0);
     expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(0);
@@ -105,26 +105,26 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
 
   it('update mit geaendertem Pfad ersetzt den alten Eintrag', async () => {
     mitSchluessel(wissen);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const neu = join(dir, 'neu.md');
     writeFileSync(neu, 'x');
     mitSchluessel(neu);
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([neu]);
     expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(1);
   });
 
   it('update ist wiederholbar ohne Doppelung', async () => {
     mitSchluessel(wissen);
-    await scaffold('init', { repoRoot: repo });
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([wissen]);
     expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(1);
   });
 
   it('CR-GC-1203 — update nimmt den frueheren Eintrag je Subagent heraus; Fremdes dort bleibt', async () => {
     mitSchluessel(wissen);
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const settings = readJson(join(repo, SETTINGS));
     const alt = settings.hooks.SessionStart.find((x: { hooks?: { command: string }[] }) =>
       x.hooks?.some((h) => h.command.includes('inject-knowledge.sh')),
@@ -133,7 +133,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
     writeFileSync(join(repo, SETTINGS), JSON.stringify(settings));
     expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(1);
 
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     expect(knowledgeEntries(repo, 'SubagentStart')).toHaveLength(0);
     expect(JSON.stringify(readJson(join(repo, SETTINGS)).hooks.SubagentStart)).toContain('echo fremd');
     expect(knowledgeEntries(repo, 'SessionStart')).toHaveLength(1);
@@ -142,8 +142,8 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
   it('remove entfernt Hook, Eintraege und instructions-Zeile', async () => {
     mitSchluessel(wissen);
     writeFileSync(join(repo, 'opencode.json'), JSON.stringify({ model: 'y', instructions: ['fremd.md'] }));
-    await scaffold('init', { repoRoot: repo });
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, HOOK_REL))).toBe(false);
     expect(existsSync(join(repo, SETTINGS))).toBe(false);
     expect(readJson(join(repo, 'opencode.json'))).toMatchObject({ model: 'y', instructions: ['fremd.md'] });
@@ -153,7 +153,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
   describe('kein Pfad des Rechners in settings.json (CR-GC-936)', () => {
     it('~ im Schluessel bleibt ~ in settings.json, opencode.json traegt den absoluten Pfad', async () => {
       mitSchluessel('~/x/y.md');
-      await scaffold('init', { repoRoot: repo });
+      await scaffold({ action: 'init', repoRoot: repo });
       const settings = readFileSync(join(repo, SETTINGS), 'utf8');
       expect(settings).not.toContain(homedir());
       expect(knowledgeEntries(repo, 'SessionStart')[0].hooks![0].command).toContain("'~/x/y.md'");
@@ -162,7 +162,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
 
     it('relativer Pfad bleibt relativ in settings.json, absolut in opencode.json', async () => {
       mitSchluessel('wissen/index.md');
-      await scaffold('init', { repoRoot: repo });
+      await scaffold({ action: 'init', repoRoot: repo });
       expect(readFileSync(join(repo, SETTINGS), 'utf8')).not.toContain(repo);
       expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([join(repo, 'wissen', 'index.md')]);
     });
@@ -176,7 +176,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
         ['~/home.md', 'Tilde-9902'],
       ]) {
         mitSchluessel(pfad);
-        await scaffold('init', { repoRoot: repo });
+        await scaffold({ action: 'init', repoRoot: repo });
         const cmd = knowledgeEntries(repo, 'SessionStart')[0].hooks![0].command;
         const r = spawnSync('bash', ['-c', cmd], {
           input: JSON.stringify({ hook_event_name: 'SessionStart' }),
@@ -189,16 +189,16 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
 
     it('Wechsel und Entfernen finden die alte instructions-Zeile trotz ~ in settings.json', async () => {
       mitSchluessel('~/x/y.md');
-      await scaffold('init', { repoRoot: repo });
+      await scaffold({ action: 'init', repoRoot: repo });
       mitSchluessel('~/x/z.md');
-      await scaffold('update', { repoRoot: repo });
+      await scaffold({ action: 'update', repoRoot: repo });
       expect(readJson(join(repo, 'opencode.json')).instructions).toEqual([join(homedir(), 'x', 'z.md')]);
       config({});
-      await scaffold('update', { repoRoot: repo });
+      await scaffold({ action: 'update', repoRoot: repo });
       expect(readJson(join(repo, 'opencode.json')).instructions).toBeUndefined();
       mitSchluessel('~/x/y.md');
-      await scaffold('update', { repoRoot: repo });
-      await scaffold('remove', { repoRoot: repo });
+      await scaffold({ action: 'update', repoRoot: repo });
+      await scaffold({ action: 'remove', repoRoot: repo });
       expect(existsSync(join(repo, 'opencode.json'))).toBe(false);
     });
   });
@@ -206,7 +206,7 @@ describe('TEST-knowledge-binding: Wissensdatei im Kontext des Agenten (CR-GC-935
   describe('der Hook als Prozess', () => {
     const run = (datei: string, event: string) => {
       mitSchluessel(datei);
-      return scaffold('init', { repoRoot: repo }).then(() => {
+      return scaffold({ action: 'init', repoRoot: repo }).then(() => {
         // Der Befehl steht nur unter SessionStart (CR-GC-1203); das Ereignis kommt ueber stdin.
         const cmd = knowledgeEntries(repo, 'SessionStart')[0].hooks![0].command;
         return spawnSync('bash', ['-c', cmd], {

@@ -1,16 +1,8 @@
 [
- "FUNC-bind-tools",
- "FUNC-eingebetteter-server",
- "FUNC-harness",
- "FUNC-harness-cli",
- "FUNC-hook-system",
- "FUNC-import-code-verb",
- "FUNC-init-verb",
- "FUNC-messaufbau",
- "FUNC-render-verb",
- "FUNC-rewind",
- "FUNC-serve-sse",
- "FUNC-serve-stdio",
- "FUNC-session-shutdown",
- "FUNC-vertragstest-verb"
+  "FUNC-bind-tools",
+  "FUNC-eingebetteter-server",
+  "FUNC-harness",
+  "FUNC-hook-system",
+  "FUNC-messaufbau",
+  "FUNC-session-shutdown"
 ]

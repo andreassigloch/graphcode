@@ -54,13 +54,20 @@ export function packageManager(repoRoot: string): 'pnpm' | 'yarn' | 'npm' {
   return 'npm';
 }
 
+/** Der Auftrag an `executeInit` (SCHEMA-init-anfrage, CR-GC-1244). */
+export const InitAnfrageSchema = z.strictObject({ repoRoot: z.string() });
+
 /** Scaffold, dann die eingetragene Abhaengigkeit installieren. */
-export async function executeInit(opts: { repoRoot: string }, deps: { run?: Run; onPath?: OnPath } = {}): Promise<InitReport> {
+export async function executeInit(
+  anfrage: z.infer<typeof InitAnfrageSchema>,
+  deps: { run?: Run; onPath?: OnPath } = {},
+): Promise<InitReport> {
+  const { repoRoot } = InitAnfrageSchema.parse(anfrage);
   const run = deps.run ?? defaultRun;
   const onPath = deps.onPath ?? defaultOnPath;
-  const result = await scaffold('init', { repoRoot: opts.repoRoot });
-  const pm = packageManager(opts.repoRoot);
-  const r = run(pm, ['install'], opts.repoRoot);
+  const result = await scaffold({ action: 'init', repoRoot });
+  const pm = packageManager(repoRoot);
+  const r = run(pm, ['install'], repoRoot);
   const report: InitReport = {
     result,
     installCommand: `${pm} install`,

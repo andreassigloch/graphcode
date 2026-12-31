@@ -58,12 +58,22 @@ Jedes Verb hat einen eigenen Anfragevertrag mit den Angaben, die es braucht. SCH
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Harness an der Brücke (FUNC-serve-sse):** Der Vertrag nennt die Oberfläche des Harness (`HarnessHandle`); dass dahinter der echte Harness steht, prüft die Brücke beim Anlegen und bricht sonst ab. Grund: So bindet der Typprüfer die Anfrage ohne Typumdeutung.
+- **Gesundheitsprüfung ist eine eigene Funktion:** Sie war eine private Methode der Brücke, deshalb war ihr Aufruf nicht erkennbar und die Richtung von FLOW-http-route offen. Jetzt ruft die Brücke sie als eigene Funktion; die Zahl der verbundenen Zuschauer bekommt sie übergeben. Die Antwort ist unverändert.
+- **Richtung FLOW-graph-state:** Die Kante zu FUNC-render-verb ist entfallen. Grund: Das Verb holt den Graphen selbst beim Harness.
+- **FLOW-tool-surface ist asynchron:** FUNC-serve-stdio gibt nichts zurück; die Werkzeugliste wird vorab bereitgestellt.
+- **Antwort der Brücke:** FLOW-host-ready trägt den neuen Vertrag SCHEMA-serve-sse-antwort (Port und Halt) statt des Gesundheitsberichts. Grund: Das ist, was die Kommandozeile zurückbekommt.
+- **SCHEMA-cli-command bleibt:** Andere Verben (Status, Dienstverben, Skill-Abgleich, Upgrade) tragen ihn noch; sie sind nicht Teil dieses CR.
+- **Inkompatibel für Nutzer der Paket-Exporte** (eine Changelog-Datei gibt es nicht): `scaffold` nimmt ein Objekt aus Aktion und Repo-Pfad. `HostBridgeOptions` ist jetzt der Typ des Anfragevertrags; der Harness darin ist als Oberfläche typisiert, unbekannte Felder werden abgelehnt. Die Rückmeldefunktion `trace` von Code-Import und Rückspulen ist ein zweites Argument.
+- **Ein Test geändert:** Er nannte die Datei der Brücke als Beispiel für „kein umhüllter Vertrag“; das gilt nicht mehr. Er nimmt jetzt eine andere Datei, die Erwartung ist gleich.
+- **Name des Anfragevertrags:** Der Auftrag des Verbs heißt SCHEMA-vertragstest-verb-anfrage, weil CR-GC-1243 parallel SCHEMA-vertragstest-anfrage für den Erzeuger vergeben hat.
+- **Rot-Probe:** Verlangt eine der acht Funktionen mehr als ihr Vertrag, meldet der Typprüfer die Bindung (acht von acht). Ein umbenanntes Vertragsfeld meldet er an der Funktion und an den Aufrufern, nicht in der Bindungsdatei, weil die Funktion ihren Typ aus dem Vertrag nimmt.
 
 ---
 

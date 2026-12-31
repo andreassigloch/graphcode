@@ -99,7 +99,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
 
   // ── STEP 1 — NEW MEMBER REPO (headline: create a new repo) ──────────────────
   it('1. scaffolds a NEW member repo: .mcp.json (repo-install form) + .graphcode/ + GRAPHCODE.md', async () => {
-    const res = await scaffold('init', { repoRoot: tmp });
+    const res = await scaffold({ action: 'init', repoRoot: tmp });
     expect(res.action).toBe('init');
 
     // .mcp.json launches the stdio server from the repo install (CR-GC-528) — the exact form a foreign repo needs.

@@ -96,7 +96,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('init scaffolds the current MCP-stdio architecture (REQ-repo-install)', async () => {
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(() => InstallResultSchema.parse(res)).not.toThrow();
 
     // .graphcode/ store dir created.
@@ -139,7 +139,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
     // truth); the toEqual(SHIPPED_SKILLS) round-trip below proves init copies exactly
     // that set. No hardcoded count to bump when a skill is added (CR-GC-205 Item 2).
     expect(SHIPPED_SKILLS.length).toBeGreaterThan(0);
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
 
     // Every shipped skill lands in the target repo, byte-identical to the source.
     for (const f of SHIPPED_SKILLS) {
@@ -155,7 +155,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('init liefert dieselben Skills fuer OpenCode aus: <name>/SKILL.md, Name ohne Doppelpunkt (CR-GC-721)', async () => {
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     const namen: string[] = [];
     for (const f of SHIPPED_SKILLS) {
       const rel = opencodePath(f);
@@ -184,20 +184,20 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('remove nimmt die OpenCode-Skills restlos mit, fremde bleiben stehen (CR-GC-721)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const eigen = join(repo, OPENCODE_SKILLS_DIR, 'mein-skill', 'SKILL.md');
     mkdirSync(dirname(eigen), { recursive: true });
     writeFileSync(eigen, '---\nname: mein-skill\ndescription: eigener Skill\n---\n', 'utf8');
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(readdirSync(join(repo, OPENCODE_SKILLS_DIR))).toEqual(['mein-skill']);
     rmSync(join(repo, OPENCODE_SKILLS_DIR, 'mein-skill'), { recursive: true });
-    await scaffold('init', { repoRoot: repo });
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, '.opencode'))).toBe(false);
   });
 
   it('GRAPHCODE.md carries the graph-first onboarding contract (CR-GC-207)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // (1) graph is SSOT, not the docs; query-first, not doc-ingest.
     expect(md).toMatch(/graph is the SSOT, not the docs/i);
@@ -213,7 +213,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('GRAPHCODE.md tells the agent where the live view is — and that ONE command starts it (CR-GC-306)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // The address source. An agent follows the graph-first rule and never reads
     // docs/views/README.md, so the pointer has to be HERE or it is invisible.
@@ -228,17 +228,17 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('GRAPHCODE.md is refreshed by `update`, not only written by `init` (CR-GC-306)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     // Simulate an older scaffold: the file predates the live-view section.
     writeFileSync(join(repo, GUARDRAILS), '# stale guardrails from an older version\n');
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     expect(md).toContain('docs/views/dashboard.url');
     expect(md).not.toContain('stale guardrails');
   });
 
   it('GRAPHCODE.md traegt die Anti-Grep-REGEL, aber nicht mehr den Werkzeugkatalog (CR-GC-450, geschnitten CR-GC-612)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // The section exists under a name the agent can be pointed at.
     expect(md).toMatch(/^## Ask the graph, don't grep for it$/m);
@@ -264,7 +264,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('GRAPHCODE.md macht die AUSGEWAEHLTE Menge zur inneren Schleife und die volle Suite zum Riegel (CR-GC-450)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // CR-GC-612: ohne den Werkzeugnamen — das Werkzeug nennt sich selbst. Die HAUSREGEL bleibt.
     expect(md).toMatch(/selected set/i);
@@ -278,7 +278,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('GRAPHCODE.md verweist auf die lebende Hilfe, ohne sie nachzuerzaehlen (CR-GC-230, geschnitten CR-GC-612)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // Der Skill steht in der Liste — die kommt live aus dem Frontmatter.
     expect(md).toContain('se:help');
@@ -287,7 +287,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('GRAPHCODE.md lists the available se-* skills (CR-GC-208)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // The section exists and points at the Skill tool + `skills sync`.
     expect(md).toMatch(/## Available se-\* skills/);
@@ -307,7 +307,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
 
   it('init ships the PreToolUse deny-hooks + registers them in settings.json (CR-GC-214)', async () => {
     expect(SHIPPED_HOOKS.length).toBeGreaterThan(0);
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
 
     // Every shipped hook lands byte-identical in the target repo.
     for (const f of SHIPPED_HOOKS) {
@@ -338,7 +338,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
       'utf8',
     );
 
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     const settings = JSON.parse(readFileSync(join(repo, SETTINGS), 'utf8'));
     // Member's non-hook key survives untouched.
@@ -351,7 +351,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
 
   it('eine devDependency bleibt eine: update traegt graphcode nicht in dependencies ein (CR-GC-887)', async () => {
     writeFileSync(join(repo, 'package.json'), JSON.stringify({ name: 'demo', devDependencies: { [PKG]: '^0.1.0' } }));
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'));
     expect(pkg.dependencies).toBeUndefined();
     expect(pkg.devDependencies[PKG]).toBe(`^${OWN_VERSION}`);
@@ -359,7 +359,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
 
   it('remove nimmt auch die devDependency mit (CR-GC-887)', async () => {
     writeFileSync(join(repo, 'package.json'), JSON.stringify({ name: 'demo', devDependencies: { [PKG]: '^0.1.0' } }));
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
     const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'));
     expect(pkg.devDependencies).toBeUndefined();
   });
@@ -367,18 +367,18 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   it.each(['@sigloch/graphcode', '@sigloch/graphify'])('init und update verweigern im Paket-Repo %s (CR-GC-887)', async (name) => {
     const manifest = JSON.stringify({ name });
     writeFileSync(join(repo, 'package.json'), manifest);
-    await expect(scaffold('init', { repoRoot: repo })).rejects.toThrow(/Paket-Repo/);
-    await expect(scaffold('update', { repoRoot: repo })).rejects.toThrow(/Paket-Repo/);
+    await expect(scaffold({ action: 'init', repoRoot: repo })).rejects.toThrow(/Paket-Repo/);
+    await expect(scaffold({ action: 'update', repoRoot: repo })).rejects.toThrow(/Paket-Repo/);
     expect(readFileSync(join(repo, 'package.json'), 'utf8')).toBe(manifest);
     expect(existsSync(join(repo, '.mcp.json'))).toBe(false);
   });
 
   it('init is idempotent — second run is stable, nothing duplicated/corrupted (REQ-install-idempotent)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const mcpAfterFirst = readFileSync(join(repo, MCP), 'utf8');
     const pkgAfterFirst = readFileSync(join(repo, 'package.json'), 'utf8');
 
-    const second = await scaffold('init', { repoRoot: repo });
+    const second = await scaffold({ action: 'init', repoRoot: repo });
 
     // Files byte-identical after a re-run.
     expect(readFileSync(join(repo, MCP), 'utf8')).toBe(mcpAfterFirst);
@@ -406,7 +406,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('update refreshes artifacts but preserves the existing store (REQ-repo-update)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     // Simulate a live store with data.
     const kuzuDir = join(repo, KUZU_DIR);
@@ -426,7 +426,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
       'utf8',
     );
 
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
 
     // Store untouched.
     expect(existsSync(marker)).toBe(true);
@@ -446,21 +446,21 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('update preserves a user-edited GRAPHCODE_HOST_PORT (CR-GC-237)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     // The user resolved a port conflict by editing .mcp.json.
     const edited = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
     edited.mcpServers.graphcode.env.GRAPHCODE_HOST_PORT = '4999';
     writeFileSync(join(repo, MCP), JSON.stringify(edited, null, 2) + '\n', 'utf8');
 
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
 
     const mcp = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
     expect(mcp.mcpServers.graphcode.env.GRAPHCODE_HOST_PORT).toBe('4999');
   });
 
   it('update preserves the operator own env switches', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     // The operator opted out of the auto-started viewer and pinned a local GVE build.
     const edited = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
@@ -468,7 +468,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
     edited.mcpServers.graphcode.env.GRAPHCODE_GVE_BIN = 'node ../graph-view-edit/bin/gve.mjs';
     writeFileSync(join(repo, MCP), JSON.stringify(edited, null, 2) + '\n', 'utf8');
 
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
 
     const mcp = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
     expect(mcp.mcpServers.graphcode.env).toEqual({
@@ -479,13 +479,13 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('update preserves the operator own environment switches in opencode.json', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     const edited = JSON.parse(readFileSync(join(repo, OPENCODE), 'utf8'));
     edited.mcp.graphcode.environment.GRAPHCODE_NO_GVE = '1';
     writeFileSync(join(repo, OPENCODE), JSON.stringify(edited, null, 2) + '\n', 'utf8');
 
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
 
     const cfg = JSON.parse(readFileSync(join(repo, OPENCODE), 'utf8'));
     expect(cfg.mcp.graphcode.environment).toEqual({
@@ -495,7 +495,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('update drops the two switches of the removed embedded executor, keeps the operator own ones (CR-GC-775)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     // Hand-set (or left behind by an older scaffold) in both host files.
     const mcpAlt = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
@@ -513,7 +513,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
     });
     writeFileSync(join(repo, OPENCODE), JSON.stringify(ocAlt, null, 2) + '\n', 'utf8');
 
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
 
     const erwartet = { GRAPHCODE_NO_GVE: '1', GRAPHCODE_HOST_PORT: String(deriveHostPort(repo)) };
     expect(JSON.parse(readFileSync(join(repo, MCP), 'utf8')).mcpServers.graphcode.env).toEqual(erwartet);
@@ -521,12 +521,12 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('remove deletes every installed artifact, restlos (REQ-repo-uninstall)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     // Add store data so we prove .graphcode/ is fully removed.
     mkdirSync(join(repo, KUZU_DIR), { recursive: true });
     writeFileSync(join(repo, KUZU_DIR, 'data.kz'), 'x', 'utf8');
 
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     expect(existsSync(join(repo, '.graphcode'))).toBe(false);
     expect(existsSync(join(repo, MCP))).toBe(false);
@@ -558,24 +558,24 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   // des Vorgängerprodukts. `remove` verspricht Restlosigkeit und kannte den Ordner nicht.
   // Geräumt wird genau unsere Datei; ein `.aimprove/` mit Fremdinhalt bleibt stehen.
   it('remove deletes the predecessor learning feed and its empty dir (CR-GC-331)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     mkdirSync(join(repo, LEGACY_WORKSPACE), { recursive: true });
     writeFileSync(join(repo, LEGACY_WORKSPACE, TRAJECTORY), '{"a":1}\n', 'utf8');
 
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     expect(res.removed).toContain(join(LEGACY_WORKSPACE, TRAJECTORY));
     expect(existsSync(join(repo, LEGACY_WORKSPACE))).toBe(false);
   });
 
   it('remove leaves a predecessor dir that still holds foreign data (CR-GC-331)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     mkdirSync(join(repo, LEGACY_WORKSPACE), { recursive: true });
     writeFileSync(join(repo, LEGACY_WORKSPACE, TRAJECTORY), '{"a":1}\n', 'utf8');
     // aimprove's own state — not ours to delete.
     writeFileSync(join(repo, LEGACY_WORKSPACE, 'learning.db'), 'sqlite', 'utf8');
 
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     expect(res.removed).toContain(join(LEGACY_WORKSPACE, TRAJECTORY));
     expect(existsSync(join(repo, LEGACY_WORKSPACE, TRAJECTORY))).toBe(false);
@@ -583,21 +583,21 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('remove without a predecessor dir reports nothing extra (CR-GC-331)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     expect(res.removed.some((p) => p.startsWith(LEGACY_WORKSPACE))).toBe(false);
     expect(existsSync(join(repo, LEGACY_WORKSPACE))).toBe(false);
   });
 
   it('remove preserves a member\'s own non-graphcode skills (only se-* are ours)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     // A skill the member authored — graphcode must NOT delete it.
     const own = join(repo, COMMANDS_DIR, 'my-own-skill.md');
     writeFileSync(own, '# mine\n', 'utf8');
 
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
 
     // Our se-* skills are gone; the member's skill (and the dir) survive.
     expect(existsSync(join(repo, COMMANDS_DIR, SHIPPED_SKILLS[0]))).toBe(false);
@@ -613,8 +613,8 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
       JSON.stringify({ env: { FOO: '1' }, hooks: { PreToolUse: [ownHook] } }, null, 2) + '\n',
       'utf8',
     );
-    await scaffold('init', { repoRoot: repo });
-    await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    await scaffold({ action: 'remove', repoRoot: repo });
 
     // settings.json survives with the member's key + their hook; only graphcode's are stripped.
     const settings = JSON.parse(readFileSync(join(repo, SETTINGS), 'utf8'));
@@ -632,7 +632,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   // ---------------------------------------------------------------------------
 
   it('init scaffolds opencode.json with the same server in OpenCode schema (CR-GC-263)', async () => {
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
 
     const oc = JSON.parse(readFileSync(join(repo, OPENCODE), 'utf8'));
     expect(oc).toEqual({
@@ -659,7 +659,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
     };
     writeFileSync(join(repo, OPENCODE), JSON.stringify(userCfg, null, 2) + '\n', 'utf8');
 
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     const oc = JSON.parse(readFileSync(join(repo, OPENCODE), 'utf8'));
     expect(oc.provider).toEqual(userCfg.provider);
@@ -677,7 +677,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
       'utf8',
     );
 
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
     const mcp = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
     expect(mcp.mcpServers.context7).toEqual(foreign);
@@ -685,11 +685,11 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('update is byte-stable for both host configs (REQ-install-idempotent)', async () => {
-    await scaffold('init', { repoRoot: repo });
-    await scaffold('update', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    await scaffold({ action: 'update', repoRoot: repo });
     const first = { mcp: readFileSync(join(repo, MCP), 'utf8'), oc: readFileSync(join(repo, OPENCODE), 'utf8') };
 
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
 
     expect(readFileSync(join(repo, MCP), 'utf8')).toBe(first.mcp);
     expect(readFileSync(join(repo, OPENCODE), 'utf8')).toBe(first.oc);
@@ -708,9 +708,9 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
       JSON.stringify({ model: 'lmstudio/qwen3.6-27b' }, null, 2) + '\n',
       'utf8',
     );
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
 
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     // Both files survive, carrying ONLY the user's content.
     const mcp = JSON.parse(readFileSync(join(repo, MCP), 'utf8'));
@@ -724,8 +724,8 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('remove deletes a host config that was graphcode-only (CR-GC-263)', async () => {
-    await scaffold('init', { repoRoot: repo });
-    const res = await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
 
     expect(existsSync(join(repo, MCP))).toBe(false);
     expect(existsSync(join(repo, OPENCODE))).toBe(false);
@@ -733,7 +733,7 @@ describe('TEST-cli-scaffold: graphcode init | update | remove', () => {
   });
 
   it('remove is idempotent — a clean repo removes nothing without erroring', async () => {
-    const res = await scaffold('remove', { repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
     expect(res.removed).toEqual([]);
   });
 
@@ -780,7 +780,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('an up-to-date repo yields all unchanged (REQ no-drift no-op)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const res = syncSkills(repo);
     expect(() => SkillSyncResultSchema.parse(res)).not.toThrow();
     expect(res.added).toEqual([]);
@@ -790,7 +790,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('a stale/older copy is restored — reports updated and rewrites the shipped version', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const victim = SHIPPED_SKILLS[0];
     const victimAbs = join(repo, COMMANDS_DIR, victim);
     const shipped = readFileSync(join(__dirname, '..', '.claude', 'commands', victim), 'utf8');
@@ -824,7 +824,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('eine veraltete OpenCode-Kopie wird nach derselben Versionsregel ersetzt (CR-GC-721)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const rel = opencodePath('se-fmea.md');
     const frisch = readFileSync(join(repo, rel), 'utf8');
     writeFileSync(join(repo, rel), '---\nname: se-fmea\nversion: 0\ndescription: "alt"\n---\nalt\n', 'utf8');
@@ -849,7 +849,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   }
 
   it('sync entfernt se-Kopien, die das Paket nicht mehr kennt; eigene Befehle bleiben (CR-GC-879)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const reste = legeRestAn();
     const res = syncSkills(repo);
     expect(res.removed.sort()).toEqual([...reste].sort());
@@ -861,16 +861,16 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('der Trockenlauf meldet die Reste und loescht keinen (CR-GC-879)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const reste = legeRestAn();
     expect(syncSkills(repo, { dry: true }).removed.sort()).toEqual([...reste].sort());
     for (const rel of reste) expect(existsSync(join(repo, rel)), rel).toBe(true);
   });
 
   it('update raeumt die Reste ebenfalls weg (CR-GC-879)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const reste = legeRestAn();
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
     for (const rel of reste) {
       expect(res.removed).toContain(rel);
       expect(existsSync(join(repo, rel)), rel).toBe(false);
@@ -879,7 +879,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('eine Kopie mit gleicher oder höherer Version bleibt Byte für Byte unberührt und steht unter unchanged (CR-GC-1001)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const gleich = join(COMMANDS_DIR, SHIPPED_SKILLS[0]);
     const hoeher = join(COMMANDS_DIR, SHIPPED_SKILLS[1]);
     const version = (rel: string): number => Number(/^version:\s*(\d+)\s*$/m.exec(readFileSync(join(repo, rel), 'utf8'))?.[1]);
@@ -925,22 +925,22 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   const read = () => readFileSync(join(repo, STEERING), 'utf8');
 
   it('init writes it, update refreshes it, remove deletes it (REQ-S01)', async () => {
-    const init = await scaffold('init', { repoRoot: repo });
+    const init = await scaffold({ action: 'init', repoRoot: repo });
     expect(existsSync(join(repo, STEERING))).toBe(true);
     expect(init.created).toContain(STEERING);
 
     // Unchanged content is reported as preserved, not updated (writeArtifact's
     // idempotence contract — same as GRAPHCODE.md). The refresh path is REQ-S08.
-    const upd = await scaffold('update', { repoRoot: repo });
+    const upd = await scaffold({ action: 'update', repoRoot: repo });
     expect(upd.preserved).toContain(STEERING);
 
-    const rm = await scaffold('remove', { repoRoot: repo });
+    const rm = await scaffold({ action: 'remove', repoRoot: repo });
     expect(existsSync(join(repo, STEERING))).toBe(false);
     expect(rm.removed).toContain(STEERING);
   });
 
   it('names all four levers the human actually holds (REQ-S02)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = read();
     // 1 intent paragraph, 2 the domain questions, 3 the choices handed back, 4 constraints (CR-GC-852).
     expect(md).toMatch(/intent paragraph/i);
@@ -953,7 +953,7 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('carries the copy-able opening line for both the empty and the seeded repo (REQ-S03)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = read();
     expect(md).toContain('se:generate');
     expect(md).toContain('graph_readiness');
@@ -963,7 +963,7 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('explains docs/views as a deterministic render, not a place to edit (REQ-S04)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = read();
     expect(md).toContain('docs/views/');
     expect(md).toContain('graph_export');
@@ -974,7 +974,7 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('documents EVERY view in the shared catalog, under its real filename (REQ-S05)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = read();
     for (const v of MARKDOWN_VIEWS) {
       const file = VIEW_FILENAMES[v];
@@ -991,7 +991,7 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('marks dashboard.url as NOT a view and hard-codes no port (REQ-S06)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = read();
     expect(md).toContain('docs/views/dashboard.url');
     expect(md).toMatch(/are \*\*not\*\* views/i);
@@ -1002,7 +1002,7 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('GRAPHCODE.md points at it once and names the REAL skill dir (REQ-S07)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const md = readFileSync(join(repo, GUARDRAILS), 'utf8');
     // The pointer exists — and exactly once, so the agent-facing doc stays short.
     expect(md.match(new RegExp(STEERING, 'g'))?.length).toBe(1);
@@ -1012,9 +1012,9 @@ describe('TEST-steering-doc: GRAPHCODE-STEERING.md (CR-GC-322)', () => {
   });
 
   it('update overwrites a stale copy — shipped doc, no user content to preserve (REQ-S08)', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     writeFileSync(join(repo, STEERING), '# steering doc from an older version\n', 'utf8');
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
     expect(res.updated).toContain(STEERING);
     const md = read();
     expect(md).not.toContain('from an older version');

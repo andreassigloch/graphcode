@@ -28,7 +28,7 @@ describe('TEST-graphcode-md-kontextgrenze: Vorlage nennt die Grenze (CR-GC-1192)
       writeFileSync(join(repo, 'graphcode.config.jsonc'), JSON.stringify({
         metricPolicy: DEFAULT_METRIC_POLICY, frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 }, contextLimitTokens: 170_000,
       }));
-      await scaffold('init', { repoRoot: repo });
+      await scaffold({ action: 'init', repoRoot: repo });
       expect(readFileSync(join(repo, 'GRAPHCODE.md'), 'utf8')).toMatch(/at about 170 k tokens/);
     });
   });

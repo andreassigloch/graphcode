@@ -28,7 +28,7 @@ describe('init und update ignorieren docs/views/ (CR-GC-1098)', () => {
 
   it('init legt .gitignore mit der Zeile an; die Sichten sind ignoriert', async () => {
     expect(existsSync(join(repo, '.gitignore'))).toBe(false);
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(res.created).toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(`${ZEILE}\n`);
     expect(ignoriert(repo, 'docs/views/srs.md')).toBe(true);
@@ -38,16 +38,16 @@ describe('init und update ignorieren docs/views/ (CR-GC-1098)', () => {
 
   it('init ergänzt eine vorhandene .gitignore ohne Zeilenende und lässt den Rest stehen', async () => {
     writeFileSync(join(repo, '.gitignore'), 'node_modules\ndist/', 'utf8');
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(res.updated).toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(`node_modules\ndist/\n${ZEILE}\n`);
   });
 
   it('ein zweiter Lauf von init und update ändert nichts', async () => {
-    await scaffold('init', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
     const nach1 = readFileSync(join(repo, '.gitignore'), 'utf8');
-    const init2 = await scaffold('init', { repoRoot: repo });
-    const upd = await scaffold('update', { repoRoot: repo });
+    const init2 = await scaffold({ action: 'init', repoRoot: repo });
+    const upd = await scaffold({ action: 'update', repoRoot: repo });
     expect(init2.preserved).toContain('.gitignore');
     expect(upd.preserved).toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(nach1);
@@ -56,7 +56,7 @@ describe('init und update ignorieren docs/views/ (CR-GC-1098)', () => {
 
   it('update ergänzt die Zeile in einem Repo, das sie noch nicht hat', async () => {
     writeFileSync(join(repo, '.gitignore'), 'docs/views/dashboard.url\n', 'utf8');
-    const res = await scaffold('update', { repoRoot: repo });
+    const res = await scaffold({ action: 'update', repoRoot: repo });
     expect(res.updated).toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(`docs/views/dashboard.url\n${ZEILE}\n`);
     expect(ignoriert(repo, 'docs/views/srs.md')).toBe(true);
@@ -64,14 +64,14 @@ describe('init und update ignorieren docs/views/ (CR-GC-1098)', () => {
 
   it.each(['docs/views', '/docs/views/', '/docs/views', 'docs/views/*'])('die vorhandene Form %s zählt als vorhanden', async (form) => {
     writeFileSync(join(repo, '.gitignore'), `${form}\n`, 'utf8');
-    const res = await scaffold('init', { repoRoot: repo });
+    const res = await scaffold({ action: 'init', repoRoot: repo });
     expect(res.preserved).toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(`${form}\n`);
   });
 
   it('remove lässt die Zeile stehen', async () => {
-    await scaffold('init', { repoRoot: repo });
-    const res = await scaffold('remove', { repoRoot: repo });
+    await scaffold({ action: 'init', repoRoot: repo });
+    const res = await scaffold({ action: 'remove', repoRoot: repo });
     expect(res.removed).not.toContain('.gitignore');
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(`${ZEILE}\n`);
   });

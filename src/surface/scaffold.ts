@@ -312,8 +312,14 @@ function pruneClaudeIfEmpty(repoRoot: string): void {
   }
 }
 
+/** Der Auftrag an `scaffold` (SCHEMA-scaffold-anfrage, CR-GC-1244): was mit welchem Repo geschehen soll. */
+export const ScaffoldAnfrageSchema = z.strictObject({
+  action: CliCommandSchema,
+  repoRoot: z.string(),
+});
+
 /**
- * Scaffold the harness into `opts.repoRoot`.
+ * Scaffold the harness into `repoRoot`.
  *
  * - `init`   : create `.graphcode/`, write `.mcp.json` + guardrails, register the
  *              dependency. Idempotent — re-running never duplicates or corrupts.
@@ -321,11 +327,8 @@ function pruneClaudeIfEmpty(repoRoot: string): void {
  *              (`.graphcode/kuzu` is never touched).
  * - `remove` : remove every artifact this CLI installed, restlos (incl. `.graphcode/`).
  */
-export async function scaffold(
-  action: CliCommand,
-  opts: { repoRoot: string },
-): Promise<InstallResult> {
-  const repoRoot = opts.repoRoot;
+export async function scaffold(anfrage: z.infer<typeof ScaffoldAnfrageSchema>): Promise<InstallResult> {
+  const { action, repoRoot } = ScaffoldAnfrageSchema.parse(anfrage);
   if (action !== 'remove' && packageRepoKind(repoRoot)) {
     throw new Error(
       `graphcode ${action}: ${repoRoot} ist ein Paket-Repo — graphcode darf hier keine Abhaengigkeit ` +

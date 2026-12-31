@@ -52,20 +52,22 @@ import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/sur
 import { PolicyNachziehenAnfrageSchema as PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage, PolicyNachziehenAntwortSchema as PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort, policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
 import { TypeOfDeletedAnfrageSchema as TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage, TypeOfDeletedAntwortSchema as TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort, typeOfDeleted as fn_FUNC_type_of_deleted } from '../../src/surface/emit.js';
 import { LebendeSitzungenSchema as LebendeSitzungenSchema_SCHEMA_lebende_sitzungen, VermerkterViewerSchema as VermerkterViewerSchema_SCHEMA_vermerkter_viewer, liveSessions as fn_FUNC_gve_sessions, rememberedViewerPid as fn_FUNC_vermerkter_viewer } from '../../src/surface/gve-sessions.js';
-import { ImportCodeSummarySchema as ImportCodeSummarySchema_SCHEMA_import_summary, executeImportCode as fn_FUNC_import_code_verb } from '../../src/surface/import-code-verb.js';
-import { InitReportSchema as InitReportSchema_SCHEMA_init_report, executeInit as fn_FUNC_init_verb } from '../../src/surface/init-verb.js';
-import { MitgliedsnameSchema as MitgliedsnameSchema_SCHEMA_mitgliedsname, buildMcpServer as fn_FUNC_eingebetteter_server, deriveMemberName as fn_FUNC_mitgliedsname, serveStdio as fn_FUNC_serve_stdio } from '../../src/surface/mcp-server.js';
+import { HostBridge as fn_FUNC_serve_sse, ServeSseAnfrageSchema as ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage, ServeSseAntwortSchema as ServeSseAntwortSchema_SCHEMA_serve_sse_antwort } from '../../src/surface/host.js';
+import { ImportCodeAnfrageSchema as ImportCodeAnfrageSchema_SCHEMA_import_code_anfrage, ImportCodeSummarySchema as ImportCodeSummarySchema_SCHEMA_import_summary, executeImportCode as fn_FUNC_import_code_verb } from '../../src/surface/import-code-verb.js';
+import { InitAnfrageSchema as InitAnfrageSchema_SCHEMA_init_anfrage, InitReportSchema as InitReportSchema_SCHEMA_init_report, executeInit as fn_FUNC_init_verb } from '../../src/surface/init-verb.js';
+import { MitgliedsnameSchema as MitgliedsnameSchema_SCHEMA_mitgliedsname, ServeStdioAnfrageSchema as ServeStdioAnfrageSchema_SCHEMA_serve_stdio_anfrage, buildMcpServer as fn_FUNC_eingebetteter_server, deriveMemberName as fn_FUNC_mitgliedsname, serveStdio as fn_FUNC_serve_stdio } from '../../src/surface/mcp-server.js';
 import { bindToolsToHarness as fn_FUNC_bind_tools } from '../../src/surface/mcp-tools.js';
 import { OpenMeasuredOptionsSchema as OpenMeasuredOptionsSchema_SCHEMA_messaufbau_anfrage, ProvenanceSchema as ProvenanceSchema_SCHEMA_messung_stempel, openMeasured as fn_FUNC_messaufbau } from '../../src/surface/measured.js';
 import { MitHarnessAnfrageSchema as MitHarnessAnfrageSchema_SCHEMA_mit_harness_anfrage, mitHarness as fn_FUNC_mit_harness } from '../../src/surface/mit-harness.js';
 import { JobScheibeAnfrageSchema as JobScheibeAnfrageSchema_SCHEMA_job_scheibe_anfrage, JobScheibeSchema as JobScheibeSchema_SCHEMA_job_scheibe, buildJobSlice as fn_FUNC_job_scheibe } from '../../src/surface/read.js';
-import { RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, executeRewind as fn_FUNC_rewind } from '../../src/surface/rewind.js';
-import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
+import { RenderAnfrageSchema as RenderAnfrageSchema_SCHEMA_render_anfrage, RenderSummarySchema as RenderSummarySchema_SCHEMA_render_summary, executeRender as fn_FUNC_render_verb } from '../../src/surface/render-verb.js';
+import { RewindAnfrageSchema as RewindAnfrageSchema_SCHEMA_rewind_anfrage, RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, executeRewind as fn_FUNC_rewind } from '../../src/surface/rewind.js';
+import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, ScaffoldAnfrageSchema as ScaffoldAnfrageSchema_SCHEMA_scaffold_anfrage, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
 import { SessionLifecycle as fn_FUNC_session_shutdown } from '../../src/surface/session-lifecycle.js';
 import { HostAlterAnfrageSchema as HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage, HostAlterSchema as HostAlterSchema_SCHEMA_host_alter, RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status, judgeBootDrift as fn_FUNC_host_alter } from '../../src/surface/status.js';
 import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
-import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
+import { VertragstestVerbAnfrageSchema as VertragstestVerbAnfrageSchema_SCHEMA_vertragstest_verb_anfrage, executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, CodeFactsSchema as CodeFactsSchema_SCHEMA_code_facts, FunctionCriticalityList as FunctionCriticalityList_SCHEMA_function_criticality, ModuleMetricsList as ModuleMetricsList_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
 import { GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
@@ -183,9 +185,8 @@ export const _FUNC_gve_sessions: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_
 // FUNC-gve-supervise: nicht prüfbar — mehrere Operationen: SCHEMA-aufruf-ohne-daten, SCHEMA-repo-pfad
 // FUNC-harness: nicht prüfbar — Richtung offen: FLOW-rule-findings
 // FUNC-harness-cli — src/surface/scaffold.ts#scaffold
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_harness_cli: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof InstallResultSchema_SCHEMA_install_result>) | Promise<z.infer<typeof InstallResultSchema_SCHEMA_install_result>> = fn_FUNC_harness_cli;
-// FUNC-health-endpoint: nicht prüfbar — nicht exportiert
+export const _FUNC_harness_cli: (p1: z.infer<typeof ScaffoldAnfrageSchema_SCHEMA_scaffold_anfrage>) => (z.infer<typeof InstallResultSchema_SCHEMA_install_result>) | Promise<z.infer<typeof InstallResultSchema_SCHEMA_install_result>> = fn_FUNC_harness_cli;
+// FUNC-health-endpoint: nicht prüfbar — mehrere Operationen: SCHEMA-aufruf-ohne-daten, SCHEMA-harness-handle
 // FUNC-held-back-traces — src/kernel/harness-import.ts#heldBackTraces
 export const _FUNC_held_back_traces: (p1: z.infer<typeof HeldBackTracesAnfrageSchema_SCHEMA_held_back_traces_anfrage>) => (z.infer<typeof KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster>) | Promise<z.infer<typeof KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster>> = fn_FUNC_held_back_traces;
 // FUNC-hook-system — src/kernel/hooks.ts#HookSystem
@@ -197,12 +198,10 @@ export const _FUNC_host_alter: (p1: z.infer<typeof HostAlterAnfrageSchema_SCHEMA
 // FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-dashboard-generate-call, FLOW-dashboard-metrics-call, FLOW-dashboard-readiness-call, FLOW-generate-answer, FLOW-metrics-answer, FLOW-readiness-report, FLOW-service-verb-aufruf
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb — src/surface/import-code-verb.ts#executeImportCode
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_import_code_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>) | Promise<z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>> = fn_FUNC_import_code_verb;
+export const _FUNC_import_code_verb: (p1: z.infer<typeof ImportCodeAnfrageSchema_SCHEMA_import_code_anfrage>) => (z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>) | Promise<z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>> = fn_FUNC_import_code_verb;
 // FUNC-import-sysml-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
 // FUNC-init-verb — src/surface/init-verb.ts#executeInit
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_init_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
+export const _FUNC_init_verb: (p1: z.infer<typeof InitAnfrageSchema_SCHEMA_init_anfrage>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
 // FUNC-installierte-contracts — src/kernel/build-stamp.ts#installierteContracts
 export const _FUNC_installierte_contracts: (p1: z.infer<typeof InstallierteContractsAnfrageSchema_SCHEMA_installierte_contracts_anfrage>) => (z.infer<typeof InstallierteContractsAntwortSchema_SCHEMA_installierte_contracts_antwort>) | Promise<z.infer<typeof InstallierteContractsAntwortSchema_SCHEMA_installierte_contracts_antwort>> = fn_FUNC_installierte_contracts;
 // FUNC-intent-abdeckung — src/loop/target-profile.ts#intentCoverage
@@ -245,12 +244,12 @@ export const _FUNC_paketstand: (p1: z.infer<typeof PaketStandAnfrageSchema_SCHEM
 export const _FUNC_plan_code_lane: (p1: z.infer<typeof CodeLaneAnfrageSchema_SCHEMA_code_lane_anfrage>) => (z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) | Promise<z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>> = fn_FUNC_plan_code_lane;
 // FUNC-read-tools: nicht prüfbar — mehrere Operationen: SCHEMA-context-input, SCHEMA-elements-input, SCHEMA-expand-input, SCHEMA-get-edges-input, SCHEMA-get-node-input, SCHEMA-impact-input, SCHEMA-tool-context
 // FUNC-render-sysml-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
-// FUNC-render-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
+// FUNC-render-verb — src/surface/render-verb.ts#executeRender
+export const _FUNC_render_verb: (p1: z.infer<typeof RenderAnfrageSchema_SCHEMA_render_anfrage>) => (z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>) | Promise<z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>> = fn_FUNC_render_verb;
 // FUNC-reseed: nicht prüfbar — nicht exportiert
 // FUNC-resolve-tests-from-code: nicht prüfbar — nicht exportiert
 // FUNC-rewind — src/surface/rewind.ts#executeRewind
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_rewind: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>) | Promise<z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>> = fn_FUNC_rewind;
+export const _FUNC_rewind: (p1: z.infer<typeof RewindAnfrageSchema_SCHEMA_rewind_anfrage>) => (z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>) | Promise<z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>> = fn_FUNC_rewind;
 // FUNC-rule-catalogs — src/kernel/evaluation.ts#ruleCatalogs
 export const _FUNC_rule_catalogs: (p1: z.infer<typeof RuleCatalogsAnfrageSchema_SCHEMA_rule_catalogs_anfrage>) => (z.infer<typeof RuleCatalogsSchema_SCHEMA_rule_catalogs>) | Promise<z.infer<typeof RuleCatalogsSchema_SCHEMA_rule_catalogs>> = fn_FUNC_rule_catalogs;
 // FUNC-rules-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
@@ -262,10 +261,10 @@ export const _FUNC_score_completeness: (p1: z.infer<typeof RuleViolationsSchema_
 export const _FUNC_seed_from_json: (p1: z.infer<typeof SeedFromJsonAnfrageSchema_SCHEMA_seed_from_json_anfrage>) => (z.infer<typeof ImportResultSchema_SCHEMA_import_result>) | Promise<z.infer<typeof ImportResultSchema_SCHEMA_import_result>> = fn_FUNC_seed_from_json;
 // FUNC-select-tests — src/kernel/measure/test-selection.ts#impactedTests
 export const _FUNC_select_tests: (p1: z.infer<typeof TestImpactAnfrageSchema_SCHEMA_test_impact_anfrage>) => (z.infer<typeof TestImpactResultSchema_SCHEMA_impacted_tests>) | Promise<z.infer<typeof TestImpactResultSchema_SCHEMA_impacted_tests>> = fn_FUNC_select_tests;
-// FUNC-serve-sse: nicht prüfbar — Richtung offen: FLOW-http-route
+// FUNC-serve-sse — src/surface/host.ts#HostBridge
+export const _FUNC_serve_sse: new (p1: z.infer<typeof ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage>) => (z.infer<typeof ServeSseAntwortSchema_SCHEMA_serve_sse_antwort>) = fn_FUNC_serve_sse;
 // FUNC-serve-stdio — src/surface/mcp-server.ts#serveStdio
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_serve_stdio: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_serve_stdio;
+export const _FUNC_serve_stdio: (p1: z.infer<typeof ServeStdioAnfrageSchema_SCHEMA_serve_stdio_anfrage>) => (void) | Promise<void> = fn_FUNC_serve_stdio;
 // FUNC-service-verbs: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
 // FUNC-session-shutdown — src/surface/session-lifecycle.ts#SessionLifecycle
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -321,8 +320,7 @@ export const _FUNC_verlauf_ohne_host: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_
 // FUNC-vermerkter-viewer — src/surface/gve-sessions.ts#rememberedViewerPid
 export const _FUNC_vermerkter_viewer: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof VermerkterViewerSchema_SCHEMA_vermerkter_viewer>) | Promise<z.infer<typeof VermerkterViewerSchema_SCHEMA_vermerkter_viewer>> = fn_FUNC_vermerkter_viewer;
 // FUNC-vertragstest-verb — src/surface/vertragstest-verb.ts#executeVertragstest
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_vertragstest_verb: (p1: z.infer<typeof CliVerbSchema_SCHEMA_cli_command>) => (void) | Promise<void> = fn_FUNC_vertragstest_verb;
+export const _FUNC_vertragstest_verb: (p1: z.infer<typeof VertragstestVerbAnfrageSchema_SCHEMA_vertragstest_verb_anfrage>) => (z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>) | Promise<z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>> = fn_FUNC_vertragstest_verb;
 // FUNC-vorschlag — src/loop/next-step.ts#offenePunkteNachAnwendung
 export const _FUNC_vorschlag: (p1: z.infer<typeof OffenePunkteAnfrageSchema_SCHEMA_offene_punkte_anfrage>) => (z.infer<typeof OffenePunkteSchema_SCHEMA_offene_punkte>) | Promise<z.infer<typeof OffenePunkteSchema_SCHEMA_offene_punkte>> = fn_FUNC_vorschlag;
 // FUNC-vorschlag-als-batch — src/loop/suggest.ts#batchFor

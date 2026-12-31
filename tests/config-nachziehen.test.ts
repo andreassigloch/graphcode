@@ -97,7 +97,7 @@ describe('CR-GC-915: fehlende Policy-Felder nachziehen', () => {
 
   it('upgrade --refresh-only (scaffold update) zieht die Config nach und meldet es', async () => {
     const { root } = alteConfig();
-    const res = await scaffold('update', { repoRoot: root });
+    const res = await scaffold({ action: 'update', repoRoot: root });
     expect(res.updated).toContain(`${CONFIG_FILENAME}#metricPolicy.needNameTerms`);
     expect(() => loadGraphcodeConfig(root)).not.toThrow();
   });
@@ -129,7 +129,7 @@ describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
 
   it('scaffold update (Einstieg von upgrade) traegt de ein, Kommentare bleiben, zweiter Lauf aendert nichts', async () => {
     const { root, pfad } = ohneFeld();
-    const res = await scaffold('update', { repoRoot: root });
+    const res = await scaffold({ action: 'update', repoRoot: root });
     expect(res.updated).toContain(`${CONFIG_FILENAME}#frameTextLanguage`);
     expect(res.updated).toContain(`${CONFIG_FILENAME}#importDoc`);
 
@@ -139,7 +139,7 @@ describe('CR-GC-1095: fehlendes frameTextLanguage nachziehen', () => {
     for (const zeile of OHNE_FELD.split('\n')) expect(neu).toContain(zeile);
     expect(loadGraphcodeConfig(root).config.focusThreshold).toBe(0.7);
 
-    await scaffold('update', { repoRoot: root });
+    await scaffold({ action: 'update', repoRoot: root });
     expect(readFileSync(pfad, 'utf8')).toBe(neu);
   });
 

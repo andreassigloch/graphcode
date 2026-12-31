@@ -20,7 +20,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z, type ZodObject, type ZodRawShape, type ZodType } from 'zod/v4';
 import type { AuditLog, Graph } from '@sigloch/graph-api-core';
-import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import { createHarness } from './create-harness.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { bindToolsToHarness } from './mcp-tools.js';
@@ -178,6 +178,12 @@ async function bootHost(
   return { registry, socket, autoExport };
 }
 
+/** Der Auftrag an `serveStdio` (SCHEMA-serve-stdio-anfrage, CR-GC-1244); ohne Angaben gilt das Arbeitsverzeichnis. */
+export const ServeStdioAnfrageSchema = z.strictObject({
+  repoRoot: z.string().optional(),
+  scope: HarnessConfigSchema.shape.scope.optional(),
+});
+
 /**
  * Boot the MCP-stdio server for this repo — with the singleton ELECTION
  * (CR-GC-235): the O2 store lock decides. The winner becomes the HOST (owns
@@ -191,16 +197,14 @@ async function bootHost(
  * yet, the committed `docs/graph/*.graph.json` (if present) is loaded so the
  * agent immediately sees the model; cold-start through the gate is CR-122.
  */
-export async function serveStdio(opts?: {
-  repoRoot?: string;
-  scope?: HarnessConfig['scope'];
-}): Promise<void> {
+export async function serveStdio(anfrage: z.infer<typeof ServeStdioAnfrageSchema> = {}): Promise<void> {
+  const opts = ServeStdioAnfrageSchema.parse(anfrage);
   // Der Pfad geht an Store, Sitzungsregister und Dashboard: ein leerer Pfad endet hier (CR-GC-989).
-  const repoRoot = RepoPfadSchema.parse(opts?.repoRoot ?? process.cwd());
+  const repoRoot = RepoPfadSchema.parse(opts.repoRoot ?? process.cwd());
   // Derive the member identity from the repo so graph_export et al. default to a
   // repo-specific name (e.g. auth-service.graph.json), not the generic 'graphcode'.
   const member = deriveMemberName(repoRoot);
-  const scope = opts?.scope ?? { workspaceId: member, systemId: member };
+  const scope = opts.scope ?? { workspaceId: member, systemId: member };
 
   /**
    * One election attempt: win the lock and come up as a full host — incl. the

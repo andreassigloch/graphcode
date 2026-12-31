@@ -49,10 +49,12 @@ import {
   META_MODEL_VERSION,
   V3_RULES,
 } from '@sigloch/contracts/se';
-import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { HarnessConfigSchema, type HarnessConfig } from '@sigloch/contracts/harness';
+import { z } from 'zod/v4';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { SE_FORMAT_E_CODEC } from '@sigloch/graph-api-core';
 import { buildJobSlice } from './read.js';
-import type { GraphCodeHarness } from '../kernel/harness.js';
+import { GraphCodeHarness } from '../kernel/harness.js';
 import { ownKuzu } from '../kernel/own-kuzu.js';
 import { createHarness } from './create-harness.js';
 import { deriveMemberName } from './mcp-server.js';
@@ -62,24 +64,81 @@ import { HealthPayloadSchema, type HealthPayload } from './health.js';
 /** A connected SSE client: its raw response stream. */
 type SseClient = ServerResponse;
 
-export interface HostBridgeOptions {
+/**
+ * Der Auftrag an die Bruecke (SCHEMA-serve-sse-anfrage, CR-GC-1244) — Konstruktor und serveHost nehmen ihn.
+ * Der Griff ist die Oberflaeche aus `HarnessHandle`; dass dahinter der echte Harness steht, prueft der Konstruktor.
+ */
+export const ServeSseAnfrageSchema = z.strictObject({
   /** Repo whose `.graphcode/kuzu` store this host owns (single owner). */
-  repoRoot: string;
+  repoRoot: z.string().min(1),
   /** Listen port. `0` (default) binds an ephemeral port — used by tests. */
-  port?: number;
+  port: z.number().int().nonnegative().optional(),
   /** Host scope; defaults to the repo-derived member identity if omitted. */
-  scope?: HarnessConfig['scope'];
+  scope: HarnessConfigSchema.shape.scope.optional(),
   /**
    * ATTACH mode (CR-GC-237): serve the HTTP surface over an already-elected
    * harness instead of owning a new one. The caller keeps the harness lifecycle
    * (`stop()` never closes it) and must feed mutations to `broadcast()` — the
    * injected harness's event sink was fixed at its own `createHarness` time.
    */
-  harness?: GraphCodeHarness;
-}
+  harness: z.object(HarnessHandle.shape).optional(),
+});
+
+export type HostBridgeOptions = z.infer<typeof ServeSseAnfrageSchema>;
+
+/** Die laufende Bruecke, wie serveHost sie an die CLI gibt (SCHEMA-serve-sse-antwort): Port und Halt. */
+export const ServeSseAntwortSchema = z.object({
+  port: z.number().int().positive(),
+  stop: z.function(),
+});
 
 // Der Health-Vertrag wohnt seit CR-GC-414 in `./health.ts` — importiert, nicht
 // hier zweitdefiniert. Wer ihn braucht, holt ihn dort (oder aus `src/index.ts`).
+
+/**
+ * REAL health check (REQ-real-health-check). Probes the store with an actual
+ * query and the gate with an actual rule-eval — a thrown error degrades the
+ * corresponding field instead of crashing the endpoint.
+ */
+export async function health(harness: GraphCodeHarness, sseClients: number): Promise<HealthPayload> {
+  let store: HealthPayload['store'] = 'unreachable';
+  let nodeCount = 0;
+  try {
+    const nodes = await harness.listElements({});
+    nodeCount = nodes.length;
+    store = 'reachable';
+  } catch {
+    store = 'unreachable';
+  }
+
+  let gate: HealthPayload['gate'] = 'broken';
+  try {
+    // A real rule-eval through the gate's engine — proves the gate is wired,
+    // not just that the process is alive.
+    harness.evaluateRules();
+    gate = 'functional';
+  } catch {
+    gate = 'broken';
+  }
+
+  // FLOW-health-report: die Antwort passiert ihren Vertrag, BEVOR sie den Host
+  // verlaesst (SCHEMA-health-report). Der Konsument ist ein fremder Prozess — ein
+  // fehlendes Feld waere dort als "degraded" gelesen worden, also als Aussage
+  // ueber den Store statt als das, was es ist: eine kaputte Antwort.
+  return HealthPayloadSchema.parse({
+    status: store === 'reachable' && gate === 'functional' ? 'ok' : 'degraded',
+    store,
+    gate,
+    nodeCount,
+    versions: {
+      ontology: ONTOLOGY_VERSION,
+      rules: RULES_VERSION,
+      metaModel: META_MODEL_VERSION,
+      ruleCount: V3_RULES.length,
+    },
+    sseClients,
+  });
+}
 
 /**
  * HostBridge — owns the harness (single Kuzu owner) and the read-only HTTP
@@ -87,7 +146,9 @@ export interface HostBridgeOptions {
  * store.
  */
 export class HostBridge {
-  private readonly opts: HostBridgeOptions;
+  private readonly opts: z.infer<typeof ServeSseAnfrageSchema>;
+  /** Der uebergebene Harness im ATTACH-Modus. */
+  private readonly attached: GraphCodeHarness | undefined;
   private harness: GraphCodeHarness | null = null;
   /** True when start() created the harness — only then does stop() close it. */
   private ownsHarness = false;
@@ -96,8 +157,14 @@ export class HostBridge {
   /** Monotonic broadcast version (REQ-versioned-broadcast). Never resets. */
   private seq = 0;
 
-  constructor(opts: HostBridgeOptions) {
-    this.opts = opts;
+  constructor(anfrage: z.infer<typeof ServeSseAnfrageSchema>) {
+    ServeSseAnfrageSchema.parse(anfrage); // Grenze (CR-GC-1244); weiter geht das Original mit dem echten Griff
+    const { harness } = anfrage;
+    if (harness !== undefined && !(harness instanceof GraphCodeHarness)) {
+      throw new Error('[HostBridge] harness is not a GraphCodeHarness');
+    }
+    this.opts = anfrage;
+    this.attached = harness;
   }
 
   /**
@@ -117,7 +184,7 @@ export class HostBridge {
       oeffneHarness: createHarness,
       repoRoot: this.opts.repoRoot,
       scope: this.opts.scope ?? { workspaceId: member, systemId: member },
-      ...(this.opts.harness ? { harness: this.opts.harness } : {}),
+      ...(this.attached ? { harness: this.attached } : {}),
       onUpdateEvent: (event) => this.broadcast(event),
     });
     this.harness = owned.harness;
@@ -202,7 +269,7 @@ export class HostBridge {
     }
 
     if (path === '/health') {
-      sendJson(res, 200, await this.health(harness));
+      sendJson(res, 200, await health(harness, this.clients.size));
       return;
     }
 
@@ -299,51 +366,6 @@ export class HostBridge {
     const frame = `id: ${id}\nevent: invalidate\ndata: ${JSON.stringify(event)}\n\n`;
     for (const client of this.clients) client.write(frame);
   }
-
-  /**
-   * REAL health check (REQ-real-health-check). Probes the store with an actual
-   * query and the gate with an actual rule-eval — a thrown error degrades the
-   * corresponding field instead of crashing the endpoint.
-   */
-  private async health(harness: GraphCodeHarness): Promise<HealthPayload> {
-    let store: HealthPayload['store'] = 'unreachable';
-    let nodeCount = 0;
-    try {
-      const nodes = await harness.listElements({});
-      nodeCount = nodes.length;
-      store = 'reachable';
-    } catch {
-      store = 'unreachable';
-    }
-
-    let gate: HealthPayload['gate'] = 'broken';
-    try {
-      // A real rule-eval through the gate's engine — proves the gate is wired,
-      // not just that the process is alive.
-      harness.evaluateRules();
-      gate = 'functional';
-    } catch {
-      gate = 'broken';
-    }
-
-    // FLOW-health-report: die Antwort passiert ihren Vertrag, BEVOR sie den Host
-    // verlaesst (SCHEMA-health-report). Der Konsument ist ein fremder Prozess — ein
-    // fehlendes Feld waere dort als "degraded" gelesen worden, also als Aussage
-    // ueber den Store statt als das, was es ist: eine kaputte Antwort.
-    return HealthPayloadSchema.parse({
-      status: store === 'reachable' && gate === 'functional' ? 'ok' : 'degraded',
-      store,
-      gate,
-      nodeCount,
-      versions: {
-        ontology: ONTOLOGY_VERSION,
-        rules: RULES_VERSION,
-        metaModel: META_MODEL_VERSION,
-        ruleCount: V3_RULES.length,
-      },
-      sseClients: this.clients.size,
-    });
-  }
 }
 
 /** Write a JSON response with the given status. */
@@ -357,10 +379,11 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
  * keep it running until the process is killed. Diagnostics go to stderr so they
  * never collide with any consumer expecting clean stdout.
  */
-export async function serveHost(opts: HostBridgeOptions): Promise<HostBridge> {
-  const bridge = new HostBridge(opts);
+export async function serveHost(anfrage: z.infer<typeof ServeSseAnfrageSchema>): Promise<HostBridge> {
+  const bridge = new HostBridge(anfrage);
   const port = await bridge.start();
   process.stderr.write(`[graphcode host] read-only bridge on http://127.0.0.1:${port}\n`);
   process.stderr.write(`[graphcode host]   GET /health   GET /events (SSE)   GET /elements   GET /subgraph/:root\n`);
+  ServeSseAntwortSchema.parse(bridge); // Erzeuger prueft, zurueck geht das Original
   return bridge;
 }
