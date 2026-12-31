@@ -42,10 +42,14 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | | |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Ergebnis:** Klassen A bis C decken 75 % der 1.017 Symbole, Schwelle 90 % verfehlt. Zahlen, Beispiele und Empfehlung: `bok/docs/konzept/blackboxx.md` §6, „Code ohne Modell“.
+- **Folgen haben eigene CRs:** CR-GC-1221 (erledigt) und CR-GC-1222 (offen).
 
 ---
 
