@@ -1737,6 +1737,13 @@
       "commitRef": "7876666"
     },
     {
+      "id": "CR-GC-1221",
+      "type": "CR",
+      "name": "Altbestand richten – alles, was einen Funktionsblock oder ein Modul verlässt, steht mit Vertrag im Modell; ähnliche Funktionen werden zusammengelegt",
+      "description": "docs/cr/done/CR-GC-1221-altbestand-richten-alles-was-einen-funkt.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-1223",
       "type": "CR",
       "name": "Bau: Vertragstest-Verb wählt bei demselben Symbol in mehreren Exports einen",
@@ -65167,5 +65174,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2495
+  "graphVersion": 2496
 }
