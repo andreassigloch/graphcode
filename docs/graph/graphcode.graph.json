@@ -2020,6 +2020,18 @@
       "description": "docs/cr/open/CR-GC-1255-typbindung-antwortvertra-ge-der-werkzeug.md"
     },
     {
+      "id": "CR-GC-1256",
+      "type": "CR",
+      "name": "Außenzugriffe vollständig ins Modell: fremde Programme als Akteure, Umgebungswerte als Parameter",
+      "description": "docs/cr/open/CR-GC-1256-au-enzugriffe-vollsta-ndig-ins-modell-fr.md"
+    },
+    {
+      "id": "CR-GC-1257",
+      "type": "CR",
+      "name": "Rahmen je Box aus dem Modell: nur Erlaubtes benutzbar, Adapter je Sprache mit gleichem Prüfkatalog",
+      "description": "docs/cr/open/CR-GC-1257-rahmen-je-box-aus-dem-modell-nur-erlaubt.md"
+    },
+    {
       "id": "CR-GC-126",
       "type": "CR",
       "name": "Query-Layer: Cypher, korrekte Impact-Richtung (KNOW statt guess)",
@@ -35656,6 +35668,86 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1256",
+      "target": "FUNC-codestand",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-init-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-messaufbau",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-plan-code-lane",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-render-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-rewind",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-sicht-ablage",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-stand-verlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-testauswahl-pruefen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-tool-context",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1256",
+      "target": "FUNC-upgrade",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1257",
+      "target": "FUNC-check-code-conformance",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1257",
+      "target": "FUNC-erzeuge-typbindung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1257",
+      "target": "FUNC-erzeuge-vertragstests",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1257",
+      "target": "FUNC-extract-code-facts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1257",
+      "target": "FUNC-typbindung-verb",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-126",
       "target": "MOD-kernel",
       "type": "relation"
@@ -67394,5 +67486,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2559
+  "graphVersion": 2562
 }
