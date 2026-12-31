@@ -231,9 +231,12 @@ async function erhebe() {
     // T-V4: Kongruenz + Bindung aus der Readiness, Grenzmenge aus dem Skript — alle drei Teile.
     const r = await dist.bindToolsToHarness(m.harness).graph_readiness.handler({});
     const g = m.graph();
-    const v = dist.codeVerdict(r, {
-      elements: g.nodes.map((n) => ({ id: n.uid, type: n.type, attributes: n.attributes ?? {} })),
-      traces: g.edges.map((e) => ({ source: e.sourceId, target: e.targetId, type: e.edgeType })),
+    const v = dist.codeVerdict({
+      readiness: r,
+      graph: {
+        elements: g.nodes.map((n) => ({ id: n.uid, type: n.type, attributes: n.attributes ?? {} })),
+        traces: g.edges.map((e) => ({ source: e.sourceId, target: e.targetId, type: e.edgeType })),
+      },
     });
     const { schema, feste } = messeGrenzmenge(REPO);
     zeile('T-V4', 'Urteil `kongruent`, Bindungsquote 100 %, Verträge an der Modulgrenze 100 % modelliert',

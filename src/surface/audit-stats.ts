@@ -11,18 +11,19 @@
 import { z } from 'zod/v4';
 
 /** One audit record as written to disk — only the fields projection and aggregation read. */
-export type RawAuditEntry = Record<string, unknown> & {
-  commands?: unknown[];
-  violations?: Array<Record<string, unknown>>;
-  rulesetVersion?: string;
-  rulesPassed?: string[];
-  sessionId?: string;
-  model?: string;
+export const RawAuditEntrySchema = z.looseObject({
+  commands: z.array(z.unknown()).optional(),
+  violations: z.array(z.record(z.string(), z.unknown())).optional(),
+  rulesetVersion: z.string().optional(),
+  rulesPassed: z.array(z.string()).optional(),
+  sessionId: z.string().optional(),
+  model: z.string().optional(),
   /** CR-GC-943: der Skill, den der Schreiber am Zug genannt hat. Fehlt = nicht erfasst. */
-  skill?: string;
-  intent?: string;
-  intentTruncated?: boolean;
-};
+  skill: z.string().optional(),
+  intent: z.string().optional(),
+  intentTruncated: z.boolean().optional(),
+});
+export type RawAuditEntry = z.infer<typeof RawAuditEntrySchema>;
 
 // -------------------------------------------------------------------------
 // Aggregation (across records) — CR-GC-347

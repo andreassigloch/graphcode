@@ -10,8 +10,8 @@
  * Eine Funktion (`z.function()`) ist ein Feld wie jedes andere: das Beispiel ist eine Funktion, die Datei nennt sie `fn`,
  * ein Wert ohne Funktion wird abgelehnt (CR-GC-990). Ein offenes Objekt (`z.looseObject`) nimmt ein Zusatzfeld an; ein nicht-striktes `z.object` bekommt keinen Zusatzfeld-Fall.
  * Ein Fall kommt nur in die Datei, wenn das Original-Schema ihn so urteilt, wie der Fall es
- * erwartet; angenommene Faelle frieren die Ausgabe ein. Das Laden der TS-Quellen des Ziel-Repos
- * gehoert dem Aufrufer (`laden`), weil es Node-Flags braucht (vertragstest-verb.ts).
+ * erwartet; angenommene Faelle frieren die Ausgabe ein. Geladen wird mit `import()`; die TS-Quellen
+ * des Ziel-Repos brauchen dafuer die Node-Flags, die vertragstest-verb.ts setzt.
  *
  * Ein SCHEMA mit `external: true` und `realRef` nach `packages/<name>/src/…` liegt als npm-Paket
  * `@sigloch/<name>` vor (CR-GC-981): `loeseAuf` waehlt den Export des installierten Pakets, dessen
@@ -27,6 +27,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, posix, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { AusdruckFehler, liesAusdruck, type Ausdruck } from './vertrag-ausdruck.js';
 
@@ -48,6 +49,16 @@ export const VertragstestBerichtSchema = z.array(
   ]),
 );
 export type VertragstestBericht = z.infer<typeof VertragstestBerichtSchema>;
+
+/** Anfrage an `erzeugeVertragstests`: die Vertraege, das Repo und der Zielordner. */
+export const VertragstestAnfrageSchema = z.object({
+  satz: VertragstestSatzSchema,
+  root: z.string().min(1),
+  zielDir: z.string().min(1),
+});
+
+/** Das Modul unter einem absoluten Pfad. */
+const laden = (datei: string): Promise<Record<string, unknown>> => import(pathToFileURL(datei).href);
 
 /** Sicht auf die Introspektion von zod 4 (`_zod.def`); nur die Felder, die der Erzeuger liest. */
 interface Def {
@@ -904,7 +915,6 @@ const exportZiel = (v: unknown): string | undefined => {
 async function loeseAuf(
   e: PaketVertrag,
   root: string,
-  laden: (ziel: string) => Promise<Record<string, unknown>>,
 ): Promise<{ spezifikator: string; modul: Record<string, unknown> }> {
   const manifest = join(root, 'node_modules', e.paket, 'package.json');
   if (!existsSync(manifest)) throw new Error(`Paket ${e.paket} nicht installiert (${relative(root, manifest)} fehlt)`);
@@ -916,13 +926,16 @@ async function loeseAuf(
     .map(([k, v]) => ({ k, ziel: exportZiel(v) }))
     .filter((x): x is { k: string; ziel: string } => x.ziel !== undefined && (dir(x.ziel) === '.' ? false : (dir(dist) + '/').startsWith(dir(x.ziel) + '/')));
   const tiefste = Math.max(-1, ...zuordnung.map((x) => dir(x.ziel).length));
-  const kandidaten = zuordnung.filter((x) => dir(x.ziel).length === tiefste).map((x) => (x.k === '.' ? e.paket : e.paket + x.k.slice(1)));
+  const kandidaten = zuordnung
+    .filter((x) => dir(x.ziel).length === tiefste)
+    .map((x) => ({ spezifikator: x.k === '.' ? e.paket : e.paket + x.k.slice(1), ziel: x.ziel }));
   if (kandidaten.length === 0) throw new Error(`Kein Export von ${e.paket} deckt ${dist} ab (exports: ${Object.keys(exportsMap).join(', ') || 'keine'})`);
   const treffer: Array<{ spezifikator: string; modul: Record<string, unknown> }> = [];
   const nichtLadbar: string[] = [];
-  for (const spezifikator of kandidaten) {
+  for (const { spezifikator, ziel } of kandidaten) {
     try {
-      const modul = await laden(spezifikator);
+      // Geladen wird die Zieldatei des Exports im Zielrepo, nicht der Spezifikator: der loeste sich vom Paket graphcode aus auf.
+      const modul = await laden(join(root, 'node_modules', e.paket, ziel));
       if (e.symbol in modul) treffer.push({ spezifikator, modul });
     } catch (err) {
       nichtLadbar.push(`${spezifikator}: ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
@@ -935,22 +948,17 @@ async function loeseAuf(
     treffer.sort((a, b) => a.spezifikator.length - b.spezifikator.length || (a.spezifikator < b.spezifikator ? -1 : 1));
   }
   if (treffer.length === 0) {
-    throw new Error(`Symbol ${e.symbol} steht in keinem Export von ${e.paket} (geprüft: ${kandidaten.join(', ')}): Symbol ist kein Zod-Schema, vermutlich nur ein TS-Typ${nichtLadbar.length > 0 ? `; nicht ladbar: ${nichtLadbar.join('; ')}` : ''}`);
+    throw new Error(`Symbol ${e.symbol} steht in keinem Export von ${e.paket} (geprüft: ${kandidaten.map((k) => k.spezifikator).join(', ')}): Symbol ist kein Zod-Schema, vermutlich nur ein TS-Typ${nichtLadbar.length > 0 ? `; nicht ladbar: ${nichtLadbar.join('; ')}` : ''}`);
   }
   return treffer[0] as { spezifikator: string; modul: Record<string, unknown> };
 }
 
 /**
  * Schreibt je SCHEMA `<id>.vertrag.test.ts` nach `zielDir`, fuer eine Vertragsdatei den Test von Hand
- * `<id>.vertrag.md` (CR-GC-965). `laden(ziel)` liefert das Modul mit dem Zod-Symbol; `ziel` ist ein
- * absoluter Pfad oder der Spezifikator eines Pakets (CR-GC-981). Ein Fehler je SCHEMA bricht den Lauf nicht ab; er steht im Bericht.
+ * `<id>.vertrag.md` (CR-GC-965). Ein Paket-SCHEMA wird aus `<root>/node_modules` geladen (CR-GC-981).
+ * Ein Fehler je SCHEMA bricht den Lauf nicht ab; er steht im Bericht.
  */
-export async function erzeugeVertragstests(
-  satz: VertragstestSatz,
-  root: string,
-  zielDir: string,
-  laden: (ziel: string) => Promise<Record<string, unknown>>,
-): Promise<VertragstestBericht> {
+export async function erzeugeVertragstests({ satz, root, zielDir }: z.infer<typeof VertragstestAnfrageSchema>): Promise<VertragstestBericht> {
   VertragstestSatzSchema.parse(satz);
   mkdirSync(zielDir, { recursive: true });
   const bericht: VertragstestBericht = [];
@@ -964,7 +972,7 @@ export async function erzeugeVertragstests(
         bericht.push({ schema: e.id, datei: relative(root, datei), faelle: punkte.length, verworfen, begrenzt: [] });
         continue;
       }
-      const aufgeloest = 'paket' in e ? await loeseAuf(e, root, laden) : undefined;
+      const aufgeloest = 'paket' in e ? await loeseAuf(e, root) : undefined;
       const mod = aufgeloest ? aufgeloest.modul : await laden(join(root, e.file));
       const S = mod[e.symbol] as Zod | undefined;
       if (!S?._zod) {

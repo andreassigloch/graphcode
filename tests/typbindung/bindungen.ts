@@ -34,20 +34,20 @@ import { SitzungsgedaechtnisSchema as SitzungsgedaechtnisSchema_SCHEMA_sitzungsg
 import { BatchForAnfrageSchema as BatchForAnfrageSchema_SCHEMA_batch_for_anfrage, BatchForAntwortSchema as BatchForAntwortSchema_SCHEMA_batch_for_antwort, batchFor as fn_FUNC_vorschlag_als_batch } from '../../src/loop/suggest.js';
 import { IntentCoverageAnfrageSchema as IntentCoverageAnfrageSchema_SCHEMA_intent_coverage_anfrage, IntentCoverageAntwortSchema as IntentCoverageAntwortSchema_SCHEMA_intent_coverage_antwort, LoadedTargetProfileSchema as LoadedTargetProfileSchema_SCHEMA_geladenes_zielprofil, intentCoverage as fn_FUNC_intent_abdeckung, loadTargetProfile as fn_FUNC_target_profile_load } from '../../src/loop/target-profile.js';
 import { HinweisAusAnfrageSchema as HinweisAusAnfrageSchema_SCHEMA_hinweis_aus_anfrage, HinweisAusAntwortSchema as HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort, hinweisAus as fn_FUNC_umbau_hinweis_ableiten } from '../../src/loop/umbau-ausloeser.js';
-import { ExportGraphJsonAnfrageSchema as ExportGraphJsonAnfrageSchema_SCHEMA_export_graph_json_anfrage, ExportGraphJsonAntwortSchema as ExportGraphJsonAntwortSchema_SCHEMA_export_graph_json_antwort, MarkdownTextSchema as MarkdownTextSchema_SCHEMA_markdown_text, MarkdownViewSchema as MarkdownViewSchema_SCHEMA_markdown_view, SnapshotKanonischAnfrageSchema as SnapshotKanonischAnfrageSchema_SCHEMA_snapshot_kanonisch_anfrage, SnapshotKanonischSchema as SnapshotKanonischSchema_SCHEMA_snapshot_kanonisch, exportGraphJson as fn_FUNC_graph_json_serialisieren, exportMarkdown as fn_FUNC_export_markdown, isCanonicalSnapshot as fn_FUNC_snapshot_kanonisch } from '../../src/projections/exporter.js';
-import { CodeVerdictSchema as CodeVerdictSchema_SCHEMA_code_urteil, codeVerdict as fn_FUNC_code_urteil } from '../../src/projections/kongruenz.js';
+import { ExportGraphJsonAnfrageSchema as ExportGraphJsonAnfrageSchema_SCHEMA_export_graph_json_anfrage, ExportGraphJsonAntwortSchema as ExportGraphJsonAntwortSchema_SCHEMA_export_graph_json_antwort, ExportMarkdownAnfrageSchema as ExportMarkdownAnfrageSchema_SCHEMA_export_markdown_anfrage, MarkdownTextSchema as MarkdownTextSchema_SCHEMA_markdown_text, SnapshotKanonischAnfrageSchema as SnapshotKanonischAnfrageSchema_SCHEMA_snapshot_kanonisch_anfrage, SnapshotKanonischSchema as SnapshotKanonischSchema_SCHEMA_snapshot_kanonisch, exportGraphJson as fn_FUNC_graph_json_serialisieren, exportMarkdown as fn_FUNC_export_markdown, isCanonicalSnapshot as fn_FUNC_snapshot_kanonisch } from '../../src/projections/exporter.js';
+import { CodeUrteilAnfrageSchema as CodeUrteilAnfrageSchema_SCHEMA_code_urteil_anfrage, CodeVerdictSchema as CodeVerdictSchema_SCHEMA_code_urteil, codeVerdict as fn_FUNC_code_urteil } from '../../src/projections/kongruenz.js';
 import { SichtAblageAnfrageSchema as SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage } from '../../src/projections/sicht-ablage-contract.js';
 import { sichtAblage as fn_FUNC_sicht_ablage } from '../../src/projections/sicht-ablage.js';
 import { sichtZeichnen as fn_FUNC_sicht_zeichnen } from '../../src/projections/sicht-zeichnen.js';
-import { DauerAnfrageSchema as DauerAnfrageSchema_SCHEMA_dauer_anfrage, DauerSchema as DauerSchema_SCHEMA_dauer, LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfZeileSchema as SchlupfZeileSchema_SCHEMA_schlupf_zeile, VitestLaufSchema as VitestLaufSchema_SCHEMA_vitest_lauf, dauerVon as fn_FUNC_dauer_von, laufUrteil as fn_FUNC_lauf_urteil, schlupfVon as fn_FUNC_measure_test_schlupf } from '../../src/projections/test-schlupf.js';
-import { TestauswahlAnfrageSchema as TestauswahlAnfrageSchema_SCHEMA_testauswahl_anfrage, TestauswahlBerichtSchema as TestauswahlBerichtSchema_SCHEMA_testauswahl_bericht, planCodeLane as fn_FUNC_plan_code_lane, pruefeTestauswahl as fn_FUNC_testauswahl_pruefen } from '../../src/projections/test-selection-audit.js';
-import { CodeStandSchema as CodeStandSchema_SCHEMA_codestand, codeStateOf as fn_FUNC_codestand, materializeTrajectory as fn_FUNC_emit_trajectory } from '../../src/projections/trajectory.js';
+import { DauerAnfrageSchema as DauerAnfrageSchema_SCHEMA_dauer_anfrage, DauerSchema as DauerSchema_SCHEMA_dauer, LaufUrteilSchema as LaufUrteilSchema_SCHEMA_lauf_urteil, SchlupfAnfrageSchema as SchlupfAnfrageSchema_SCHEMA_schlupf_anfrage, SchlupfAntwortSchema as SchlupfAntwortSchema_SCHEMA_schlupf_antwort, VitestLaufSchema as VitestLaufSchema_SCHEMA_vitest_lauf, dauerVon as fn_FUNC_dauer_von, laufUrteil as fn_FUNC_lauf_urteil, schlupfVon as fn_FUNC_measure_test_schlupf } from '../../src/projections/test-schlupf.js';
+import { CodeLaneAnfrageSchema as CodeLaneAnfrageSchema_SCHEMA_code_lane_anfrage, TestauswahlAnfrageSchema as TestauswahlAnfrageSchema_SCHEMA_testauswahl_anfrage, TestauswahlBerichtSchema as TestauswahlBerichtSchema_SCHEMA_testauswahl_bericht, planCodeLane as fn_FUNC_plan_code_lane, pruefeTestauswahl as fn_FUNC_testauswahl_pruefen } from '../../src/projections/test-selection-audit.js';
+import { CodeStandSchema as CodeStandSchema_SCHEMA_codestand, EmitTrajectoryAnfrageSchema as EmitTrajectoryAnfrageSchema_SCHEMA_emit_trajectory_anfrage, codeStateOf as fn_FUNC_codestand, materializeTrajectory as fn_FUNC_emit_trajectory } from '../../src/projections/trajectory.js';
 import { TypbindungEingabeSchema as TypbindungEingabeSchema_SCHEMA_typbindung_eingabe, TypbindungErgebnisSchema as TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis, typbindungen as fn_FUNC_erzeuge_typbindung } from '../../src/projections/typbindung.js';
 import { TestErgebnisAnfrageSchema as TestErgebnisAnfrageSchema_SCHEMA_testergebnis_anfrage, TestErgebnisSchema as TestErgebnisSchema_SCHEMA_testergebnis, VitestBerichtTextSchema as VitestBerichtTextSchema_SCHEMA_vitest_bericht_text, VitestDateienSchema as VitestDateienSchema_SCHEMA_vitest_dateien, leseVitestBericht as fn_FUNC_lese_vitest_bericht, resultOf as fn_FUNC_testergebnis } from '../../src/projections/verification-report.js';
 import { VerlaufAmRepoEingabeSchema as VerlaufAmRepoEingabeSchema_SCHEMA_verlauf_request, verlaufAmRepo as fn_FUNC_stand_verlauf, verlaufFuerRepo as fn_FUNC_verlauf_ohne_host } from '../../src/projections/verlauf-repo.js';
 import { VerlaufSchema as VerlaufSchema_SCHEMA_verlauf } from '../../src/projections/verlauf.js';
-import { VertragstestBerichtSchema as VertragstestBerichtSchema_SCHEMA_vertragstest_bericht, VertragstestSatzSchema as VertragstestSatzSchema_SCHEMA_vertragstest_satz, erzeugeVertragstests as fn_FUNC_erzeuge_vertragstests } from '../../src/projections/vertragstest.js';
-import { AuditTrailInputSchema as AuditTrailInputSchema_SCHEMA_audit_trail_input, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
+import { VertragstestAnfrageSchema as VertragstestAnfrageSchema_SCHEMA_vertragstest_anfrage, VertragstestBerichtSchema as VertragstestBerichtSchema_SCHEMA_vertragstest_bericht, erzeugeVertragstests as fn_FUNC_erzeuge_vertragstests } from '../../src/projections/vertragstest.js';
+import { AuditTrailAnfrageSchema as AuditTrailAnfrageSchema_SCHEMA_audit_trail_anfrage, AuditTrailAntwortSchema as AuditTrailAntwortSchema_SCHEMA_audit_trail_antwort, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
 import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/surface/cli-args.js';
 import { PolicyNachziehenAnfrageSchema as PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage, PolicyNachziehenAntwortSchema as PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort, policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
 import { TypeOfDeletedAnfrageSchema as TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage, TypeOfDeletedAntwortSchema as TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort, typeOfDeleted as fn_FUNC_type_of_deleted } from '../../src/surface/emit.js';
@@ -68,7 +68,7 @@ import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_
 import { executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { MutateCommandSchema as MutateCommandSchema_SCHEMA_mutate_command, RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, CodeFactsSchema as CodeFactsSchema_SCHEMA_code_facts, FunctionCriticalityList as FunctionCriticalityList_SCHEMA_function_criticality, ModuleMetricsList as ModuleMetricsList_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
-import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
+import { GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
 import { ReadinessMarksSchema as ReadinessMarksSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
 
 // FUNC-apply-reseed — src/kernel/harness-import.ts#applyReseed
@@ -81,8 +81,7 @@ export const _FUNC_arbeitsmenge_erweitern: (p1: z.infer<typeof MitGetragenenReqA
 export const _FUNC_arbeitsmenge_schneiden: (p1: z.infer<typeof SchnittAnfrageSchema_SCHEMA_schnitt_anfrage>) => (z.infer<typeof SchnittAntwortSchema_SCHEMA_schnitt_antwort>) | Promise<z.infer<typeof SchnittAntwortSchema_SCHEMA_schnitt_antwort>> = fn_FUNC_arbeitsmenge_schneiden;
 // FUNC-audit-stats: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-audit-trail — src/surface/audit.ts#projectAuditEntries
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_audit_trail: (p1: z.infer<typeof AuditTrailInputSchema_SCHEMA_audit_trail_input>) => (z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) | Promise<z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>> = fn_FUNC_audit_trail;
+export const _FUNC_audit_trail: (p1: z.infer<typeof AuditTrailAnfrageSchema_SCHEMA_audit_trail_anfrage>) => (z.infer<typeof AuditTrailAntwortSchema_SCHEMA_audit_trail_antwort>) | Promise<z.infer<typeof AuditTrailAntwortSchema_SCHEMA_audit_trail_antwort>> = fn_FUNC_audit_trail;
 // FUNC-aufrufbereich — src/kernel/call-edges.ts#readCallScope
 export const _FUNC_aufrufbereich: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof AufrufbereichSchema_SCHEMA_aufrufbereich>) | Promise<z.infer<typeof AufrufbereichSchema_SCHEMA_aufrufbereich>> = fn_FUNC_aufrufbereich;
 // FUNC-authoring-guide: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
@@ -101,8 +100,7 @@ export const _FUNC_chain_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontol
 // FUNC-claim-store-lock: nicht prüfbar — mehrere Operationen: SCHEMA-harness-handle, SCHEMA-lock-owner
 // FUNC-cli-dispatch: nicht prüfbar — nicht exportiert
 // FUNC-code-urteil — src/projections/kongruenz.ts#codeVerdict
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_code_urteil: (p1: z.infer<typeof ReadinessReportSchema_SCHEMA_readiness_report>) => (z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>) | Promise<z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>> = fn_FUNC_code_urteil;
+export const _FUNC_code_urteil: (p1: z.infer<typeof CodeUrteilAnfrageSchema_SCHEMA_code_urteil_anfrage>) => (z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>) | Promise<z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>> = fn_FUNC_code_urteil;
 // FUNC-codestand — src/projections/trajectory.ts#codeStateOf
 export const _FUNC_codestand: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof CodeStandSchema_SCHEMA_codestand>) | Promise<z.infer<typeof CodeStandSchema_SCHEMA_codestand>> = fn_FUNC_codestand;
 // FUNC-collect-status — src/surface/status.ts#collectStatus
@@ -131,20 +129,17 @@ export const _FUNC_eingaenge_nur_aus: (p1: z.infer<typeof EingaengeNurAusAnfrage
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_eingebetteter_server: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_eingebetteter_server;
 // FUNC-emit-trajectory — src/projections/trajectory.ts#materializeTrajectory
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_emit_trajectory: (p1: z.infer<typeof AuditEntrySchema_SCHEMA_audit_record>) => (void) | Promise<void> = fn_FUNC_emit_trajectory;
+export const _FUNC_emit_trajectory: (p1: z.infer<typeof EmitTrajectoryAnfrageSchema_SCHEMA_emit_trajectory_anfrage>) => (void) | Promise<void> = fn_FUNC_emit_trajectory;
 // FUNC-emit-update-event: nicht prüfbar — mehrere Operationen: SCHEMA-mutate-result, SCHEMA-update-event
 // FUNC-erzeuge-typbindung — src/projections/typbindung.ts#typbindungen
 export const _FUNC_erzeuge_typbindung: (p1: z.infer<typeof TypbindungEingabeSchema_SCHEMA_typbindung_eingabe>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_erzeuge_typbindung;
 // FUNC-erzeuge-vertragstests — src/projections/vertragstest.ts#erzeugeVertragstests
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_erzeuge_vertragstests: (p1: z.infer<typeof VertragstestSatzSchema_SCHEMA_vertragstest_satz>) => (z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>) | Promise<z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>> = fn_FUNC_erzeuge_vertragstests;
+export const _FUNC_erzeuge_vertragstests: (p1: z.infer<typeof VertragstestAnfrageSchema_SCHEMA_vertragstest_anfrage>) => (z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>) | Promise<z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>> = fn_FUNC_erzeuge_vertragstests;
 // FUNC-evaluate-all — src/kernel/evaluation.ts#evaluateAll
 export const _FUNC_evaluate_all: (p1: z.infer<typeof EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage>) => (z.infer<typeof EvaluationSchema_SCHEMA_evaluation>) | Promise<z.infer<typeof EvaluationSchema_SCHEMA_evaluation>> = fn_FUNC_evaluate_all;
 // FUNC-evaluate-rules: nicht prüfbar — Richtung offen: FLOW-graph-state-eval, FLOW-rule-findings
 // FUNC-export-markdown — src/projections/exporter.ts#exportMarkdown
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_export_markdown: (p1: z.infer<typeof MarkdownViewSchema_SCHEMA_markdown_view>) => (z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>) | Promise<z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>> = fn_FUNC_export_markdown;
+export const _FUNC_export_markdown: (p1: z.infer<typeof ExportMarkdownAnfrageSchema_SCHEMA_export_markdown_anfrage>) => (z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>) | Promise<z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>> = fn_FUNC_export_markdown;
 // FUNC-export-marke-lesen — src/kernel/export-marker.ts#exportMarke
 export const _FUNC_export_marke_lesen: (p1: z.infer<typeof ExportMarkeAnfrageSchema_SCHEMA_export_marke_anfrage>) => (z.infer<typeof ExportMarkeSchema_SCHEMA_export_marke>) | Promise<z.infer<typeof ExportMarkeSchema_SCHEMA_export_marke>> = fn_FUNC_export_marke_lesen;
 // FUNC-export-marker — src/kernel/export-marker.ts#setExportPending
@@ -217,7 +212,6 @@ export const _FUNC_job_scheibe: (p1: z.infer<typeof JobScheibeAnfrageSchema_SCHE
 // FUNC-kanten-ohne-muster — src/kernel/harness-import.ts#kantenOhneMuster
 export const _FUNC_kanten_ohne_muster: (p1: z.infer<typeof KantenOhneMusterAnfrageSchema_SCHEMA_kanten_ohne_muster_anfrage>) => (z.infer<typeof KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster>) | Promise<z.infer<typeof KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster>> = fn_FUNC_kanten_ohne_muster;
 // FUNC-lauf-urteil — src/projections/test-schlupf.ts#laufUrteil
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
 export const _FUNC_lauf_urteil: (p1: z.infer<typeof VitestLaufSchema_SCHEMA_vitest_lauf>) => (z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>) | Promise<z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>> = fn_FUNC_lauf_urteil;
 // FUNC-lese-vitest-bericht — src/projections/verification-report.ts#leseVitestBericht
 export const _FUNC_lese_vitest_bericht: (p1: z.infer<typeof VitestBerichtTextSchema_SCHEMA_vitest_bericht_text>) => (z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>) | Promise<z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>> = fn_FUNC_lese_vitest_bericht;
@@ -227,8 +221,7 @@ export const _FUNC_live_test_cases: (p1: z.infer<typeof LiveTestCasesAnfrageSche
 // FUNC-load-config — src/kernel/config.ts#loadGraphcodeConfig
 export const _FUNC_load_config: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof LoadedConfigSchema_SCHEMA_geladene_config>) | Promise<z.infer<typeof LoadedConfigSchema_SCHEMA_geladene_config>> = fn_FUNC_load_config;
 // FUNC-measure-test-schlupf — src/projections/test-schlupf.ts#schlupfVon
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_measure_test_schlupf: (p1: z.infer<typeof SchlupfZeileSchema_SCHEMA_schlupf_zeile>) => (z.infer<typeof SchlupfZeileSchema_SCHEMA_schlupf_zeile>) | Promise<z.infer<typeof SchlupfZeileSchema_SCHEMA_schlupf_zeile>> = fn_FUNC_measure_test_schlupf;
+export const _FUNC_measure_test_schlupf: (p1: z.infer<typeof SchlupfAnfrageSchema_SCHEMA_schlupf_anfrage>) => (z.infer<typeof SchlupfAntwortSchema_SCHEMA_schlupf_antwort>) | Promise<z.infer<typeof SchlupfAntwortSchema_SCHEMA_schlupf_antwort>> = fn_FUNC_measure_test_schlupf;
 // FUNC-merge-nodes: nicht prüfbar — Richtung offen: FLOW-audit-record
 // FUNC-messaufbau — src/surface/measured.ts#openMeasured
 // @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
@@ -249,8 +242,7 @@ export const _FUNC_neueste_aenderung: (p1: z.infer<typeof NeuesteAenderungAnfrag
 // FUNC-paketstand — src/kernel/package-version.ts#paketStand
 export const _FUNC_paketstand: (p1: z.infer<typeof PaketStandAnfrageSchema_SCHEMA_paketstand_anfrage>) => (z.infer<typeof PaketStandSchema_SCHEMA_paketstand>) | Promise<z.infer<typeof PaketStandSchema_SCHEMA_paketstand>> = fn_FUNC_paketstand;
 // FUNC-plan-code-lane — src/projections/test-selection-audit.ts#planCodeLane
-// @ts-expect-error Altlast: Signatur weicht vom Vertrag ab (tests/typbindung/altlast.json)
-export const _FUNC_plan_code_lane: (p1: z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) => (z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) | Promise<z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>> = fn_FUNC_plan_code_lane;
+export const _FUNC_plan_code_lane: (p1: z.infer<typeof CodeLaneAnfrageSchema_SCHEMA_code_lane_anfrage>) => (z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>) | Promise<z.infer<typeof CodeLanePlanSchema_SCHEMA_code_lane_plan>> = fn_FUNC_plan_code_lane;
 // FUNC-read-tools: nicht prüfbar — mehrere Operationen: SCHEMA-context-input, SCHEMA-elements-input, SCHEMA-expand-input, SCHEMA-get-edges-input, SCHEMA-get-node-input, SCHEMA-impact-input, SCHEMA-tool-context
 // FUNC-render-sysml-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
 // FUNC-render-verb: nicht prüfbar — Richtung offen: FLOW-graph-state

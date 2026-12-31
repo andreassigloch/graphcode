@@ -24,7 +24,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, normalize, relative } from 'node:path';
 import { z } from 'zod';
-import type { Graph, GraphNode } from '@sigloch/graph-api-core';
+import { GraphSchema, type Graph, type GraphNode } from '@sigloch/graph-api-core';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '../kernel/measure/test-selection.js';
 
@@ -52,7 +52,7 @@ export function walk(dir: string, pred: (p: string) => boolean, out: string[] = 
   return out;
 }
 
-export function fileToNodes(graph: Graph): Map<string, string[]> {
+export function fileToNodes(graph: Graph): Record<string, string[]> {
   const map = new Map<string, string[]>();
   for (const node of graph.nodes) {
     const file = (node.attributes?.realRef as { file?: string } | undefined)?.file;
@@ -61,7 +61,7 @@ export function fileToNodes(graph: Graph): Map<string, string[]> {
     if (bucket) bucket.push(node.uid);
     else map.set(file, [node.uid]);
   }
-  return map;
+  return Object.fromEntries(map);
 }
 
 /** MOD-Knoten mit `path` — die grobe Auflösung für Dateien ohne eigenen Knoten. */
@@ -72,8 +72,8 @@ export function modPaths(graph: Graph): Array<{ uid: string; path: string }> {
 }
 
 /** Die Knoten, über die eine geänderte Datei aufgelöst wird — fein vor grob. */
-export function nodesForFile(file: string, byFile: Map<string, string[]>, mods: Array<{ uid: string; path: string }>): string[] {
-  const exact = byFile.get(file);
+export function nodesForFile(file: string, byFile: Record<string, string[]>, mods: Array<{ uid: string; path: string }>): string[] {
+  const exact = byFile[file];
   if (exact?.length) return exact;
   const owner = mods
     .filter((m) => file === m.path || file.startsWith(`${m.path}/`))
@@ -142,8 +142,8 @@ export function testFilesOf(
 }
 
 /** Testdatei → die Quelldateien, die sie DIREKT importiert (das Vergleichsorakel). */
-export function directImports(repoRoot: string, testFiles: string[]): Map<string, Set<string>> {
-  const map = new Map<string, Set<string>>();
+export function directImports(repoRoot: string, testFiles: string[]): Record<string, string[]> {
+  const map = new Map<string, string[]>();
   for (const testFile of testFiles) {
     const text = readFileSync(join(repoRoot, testFile), 'utf8');
     const targets = new Set<string>();
@@ -154,9 +154,9 @@ export function directImports(repoRoot: string, testFiles: string[]): Map<string
         if (existsSync(abs) && statSync(abs).isFile()) targets.add(candidate);
       }
     }
-    map.set(testFile, targets);
+    map.set(testFile, [...targets]);
   }
-  return map;
+  return Object.fromEntries(map);
 }
 
 /**
@@ -165,31 +165,43 @@ export function directImports(repoRoot: string, testFiles: string[]): Map<string
  * in der Map — die Auswahl behandelt sie als ungemessen.
  */
 export const MESSUNG_DATEI = 'scripts/model-test-set.json';
-export function loadedByTest(repoRoot: string): Map<string, Set<string>> {
-  const map = new Map<string, Set<string>>();
+export function loadedByTest(repoRoot: string): Record<string, string[]> {
+  const map = new Map<string, string[]>();
   const file = join(repoRoot, MESSUNG_DATEI);
-  if (!existsSync(file)) return map;
+  if (!existsSync(file)) return {};
   const doc = JSON.parse(readFileSync(file, 'utf8')) as { dateien?: Record<string, { laedt?: string[] }> };
-  for (const [test, m] of Object.entries(doc.dateien ?? {})) if (Array.isArray(m.laedt)) map.set(test, new Set(m.laedt));
-  return map;
+  for (const [test, m] of Object.entries(doc.dateien ?? {})) if (Array.isArray(m.laedt)) map.set(test, m.laedt);
+  return Object.fromEntries(map);
 }
 
 /** Alles, was die Kennzahlen brauchen — einmal gelesen, an alle weitergereicht. */
-export interface AuditContext {
-  graph: Graph;
-  byFile: Map<string, string[]>;
-  mods: Array<{ uid: string; path: string }>;
+const AuditContextSchema = z.object({
+  graph: GraphSchema,
+  byFile: z.record(z.string(), z.array(z.string())),
+  mods: z.array(z.object({ uid: z.string(), path: z.string() })),
   /** Nur das Vergleichsorakel von `reichweite` (M2). Die Auswahl liest `loadedByTest`. */
-  importsByTest: Map<string, Set<string>>;
+  importsByTest: z.record(z.string(), z.array(z.string())),
   /** Testdatei → Dateien, die ihr Lauf lädt (gemessen, CR-GC-1040). Die Quelle der Auswahl. */
-  loadedByTest: Map<string, Set<string>>;
+  loadedByTest: z.record(z.string(), z.array(z.string())),
   /** Ändert die Datei ein Verzeichnis-Listing, ist sie neu (nicht in HEAD) oder weg? Nur dann wählt ein gemessenes Listing (CR-GC-1048). */
-  listingChange: (file: string) => boolean;
-  allSources: string[];
-  allTests: string[];
+  listingChange: z.function({ input: [z.string()], output: z.boolean() }),
+  allSources: z.array(z.string()),
+  allTests: z.array(z.string()),
   /** Gibt es die Datei im Arbeitsbaum? Eine gebundene, aber fehlende Testdatei faehrt keine Spur (CR-GC-1190). */
-  dateiVorhanden: (file: string) => boolean;
-}
+  dateiVorhanden: z.function({ input: [z.string()], output: z.boolean() }),
+});
+export type AuditContext = z.infer<typeof AuditContextSchema>;
+
+/**
+ * Anfrage an `planCodeLane`: die geänderten Dateien, der Prüfkontext und der Modell-Testsatz
+ * (`scripts/model-test-set.mjs`). Liegt neben Quelldateien auch der Snapshot im Diff, nimmt die
+ * CODE-Spur ihn dazu — Graph und Import sehen eine Modell-Aenderung nicht (Schlupf von CR-GC-719).
+ */
+export const CodeLaneAnfrageSchema = z.object({
+  changedFiles: z.array(z.string()),
+  ctx: AuditContextSchema,
+  modelTests: z.array(z.string()).optional(),
+});
 
 export interface Selection {
   /** Die Dateien, die laufen müssen. */
@@ -240,14 +252,14 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
   const fehlend = new Map<string, { test: string; file: string }>();
   const manuell = new Set<string>();
   const sources = changedFiles.filter((f) => isSourceFile(f) && !allTests.includes(f));
-  const measured = (f: string): string[] => [...loaded].filter(([, files]) => files.has(f)).map(([t]) => t);
+  const measured = (f: string): string[] => Object.entries(loaded).filter(([, files]) => files.includes(f)).map(([t]) => t);
   // Ein Eintrag `dir/` ist ein gemessenes Verzeichnis-Listing (CR-GC-1048): jede Datei darunter, auch eine neue, wählt den Lister.
   // Ein Listing liest die Datei nicht und bindet sie nicht: der Lister ist Auswahl, kein Leser für die Bindung.
   // Eine geänderte, bestehende Datei ändert kein Listing: sonst wählte jede Änderung in `src/` die 168 Tests, die es listen.
   const listers = (f: string): string[] =>
-    !listingChange(f) ? [] : [...loaded].filter(([, files]) => [...files].some((e) => e.endsWith('/') && f.startsWith(e))).map(([t]) => t);
+    !listingChange(f) ? [] : Object.entries(loaded).filter(([, files]) => files.some((e) => e.endsWith('/') && f.startsWith(e))).map(([t]) => t);
   // Eine Testdatei ohne Messung ist unsichtbar für die Auswahl: dann gibt es keine ehrliche Teilmenge.
-  const unmeasured = allTests.filter((t) => !loaded.has(t) && !selected.has(t));
+  const unmeasured = allTests.filter((t) => !(t in loaded) && !selected.has(t));
 
   for (const file of changedFiles) {
     // Jede Datei, die ein Lauf liest — Quelle, Fixture, Skill-Text, auch eine Testdatei (CR-GC-1048) — wählt ihre gemessenen Leser.
@@ -320,16 +332,11 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
 /** Der committete Snapshot im Diff — dann ist die Aenderung auch eine Modell-Aenderung (CR-GC-720). */
 const MODEL_SNAPSHOT = /^docs\/graph\/[^/]+\.graph\.json$/;
 
-/**
- * `opts.modelTests`: der Modell-Testsatz (`scripts/model-test-set.mjs`). Liegt neben Quelldateien
- * auch der Snapshot im Diff, nimmt die CODE-Spur ihn dazu — Graph und Import sehen eine
- * Modell-Aenderung nicht, und genau dort lag der Schlupf von CR-GC-719.
- */
-export function planCodeLane(changedFiles: string[], ctx: AuditContext, opts: { modelTests?: readonly string[] } = {}): CodeLanePlan {
+export function planCodeLane({ changedFiles, ctx, modelTests = [] }: z.infer<typeof CodeLaneAnfrageSchema>): CodeLanePlan {
   const selection = selectForChange(changedFiles, ctx);
   const modellAenderung = changedFiles.some((f) => MODEL_SNAPSHOT.test(f));
   const modellSatz = modellAenderung && selection.complete && selection.files.length > 0
-    ? (opts.modelTests ?? []).filter((t) => ctx.allTests.includes(t) && !selection.files.includes(t))
+    ? modelTests.filter((t) => ctx.allTests.includes(t) && !selection.files.includes(t))
     : [];
   if (modellSatz.length > 0) selection.files = [...selection.files, ...modellSatz].sort();
   const byUid = new Map(ctx.graph.nodes.map((n) => [n.uid, n]));
@@ -460,12 +467,12 @@ export function reichweite(ctx: AuditContext): Reichweite {
     const nodes = nodesForFile(file, byFile, mods);
     if (nodes.length === 0) continue;
     const picked = testFilesOf(graph, impactedTests({ graph, changeSet: nodes }).testIds).files;
-    const truth = [...importsByTest].filter(([, imports]) => imports.has(file)).map(([testFile]) => testFile);
+    const truth = Object.entries(importsByTest).filter(([, imports]) => imports.includes(file)).map(([testFile]) => testFile);
     const intersection = picked.filter((f) => truth.includes(f));
     selected += picked.length;
     coupled += truth.length;
     hit += intersection.length;
-    loaded += picked.filter((t) => laedt.get(t)?.has(file)).length;
+    loaded += picked.filter((t) => laedt[t]?.includes(file)).length;
     rows.push({ file, selected: picked.length, coupled: truth.length, hit: intersection.length });
   }
   const verhaeltnis = (a: number, b: number): number => (b === 0 ? 1 : a / b);

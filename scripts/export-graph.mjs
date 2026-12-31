@@ -73,7 +73,7 @@ if (!isCanonicalSnapshot({ raw, graph })) {
 const { config } = loadGraphcodeConfig(REPO_ROOT);
 mkdirSync(VIEWS_DIR, { recursive: true });
 for (const view of MARKDOWN_VIEWS) {
-  const md = exportMarkdown(graph, view, config);
+  const md = exportMarkdown({ graph, view, config });
   const out = join(VIEWS_DIR, VIEW_FILENAMES[view]);
   writeFileSync(out, md, 'utf8');
   console.log(`✔ ${view.padEnd(13)} → docs/views/${VIEW_FILENAMES[view]}`);

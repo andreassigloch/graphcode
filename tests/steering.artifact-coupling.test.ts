@@ -41,6 +41,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import type { Graph } from '@sigloch/graph-api-core';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -56,8 +57,8 @@ import { GATE_FIXTURE, GATE_FINDINGS, makeSteeringConfig, parseFocusKey, scripte
 import type { MutateCommand } from '@sigloch/contracts/harness';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
-const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
-  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
+const exportMarkdownDefault = (graph: Graph, view: Parameters<typeof exportMarkdown>[0]['view'], name?: string): string =>
+  exportMarkdown({ graph, view, config: DEFAULT_CONFIG, name });
 
 /** Which rendered view marks which rule's gap, and with what text. */
 interface GapSpec {

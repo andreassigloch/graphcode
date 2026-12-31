@@ -81,7 +81,7 @@ export const GraphcodeConfigSchema = z.object({
 });
 
 /** Die geltende Config: `metricPolicy`, `focusThreshold`, `contextLimitTokens`, `frameTextLanguage` und `importDoc` sind aufgelöst, nie leer. */
-const GeltendeConfigSchema = GraphcodeConfigSchema.required({ metricPolicy: true, focusThreshold: true, contextLimitTokens: true });
+export const GeltendeConfigSchema = GraphcodeConfigSchema.required({ metricPolicy: true, focusThreshold: true, contextLimitTokens: true });
 export type GraphcodeConfig = z.infer<typeof GeltendeConfigSchema>;
 
 /** Woher die geltenden Werte stammen — geht mit den Kennzahlen an den Konsumenten. */

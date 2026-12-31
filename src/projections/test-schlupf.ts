@@ -14,6 +14,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { relative } from 'node:path';
 import { z } from 'zod/v4';
 import type { Graph } from '@sigloch/graph-api-core';
 import { leseVitestBericht, VitestBerichtTextSchema } from './verification-report.js';
@@ -73,12 +74,13 @@ export function leseSchlupfZeilen(text: string): SchlupfZeile[] {
   return text.split('\n').filter(Boolean).map((l) => SchlupfZeileSchema.parse(JSON.parse(l)));
 }
 
+/** Anfrage an `schlupfVon`: die roten Dateien, die Auswahl und ihr Anteil aus dem Graphen. */
+export const SchlupfAnfrageSchema = z.object({ rot: z.array(z.string()), auswahl: z.array(z.string()), ausGraph: z.array(z.string()) });
+/** Antwort von `schlupfVon`: rote Dateien ausserhalb der Auswahl und ausserhalb ihres Graph-Anteils. */
+export const SchlupfAntwortSchema = z.object({ schlupf: z.array(z.string()), schlupfNurGraph: z.array(z.string()) });
+
 /** Rote Dateien gegen die Auswahl derselben Änderung. */
-export function schlupfVon(
-  rot: readonly string[],
-  auswahl: readonly string[],
-  ausGraph: readonly string[],
-): { schlupf: string[]; schlupfNurGraph: string[] } {
+export function schlupfVon({ rot, auswahl, ausGraph }: z.infer<typeof SchlupfAnfrageSchema>): z.infer<typeof SchlupfAntwortSchema> {
   const a = new Set(auswahl);
   const g = new Set(ausGraph);
   return { schlupf: rot.filter((f) => !a.has(f)), schlupfNurGraph: rot.filter((f) => !g.has(f)) };
@@ -174,11 +176,15 @@ export function blackboxBindung(graph: Graph): BlackboxBindung {
   };
 }
 
-/** Was ein vitest-Lauf über sich sagt: Exit, Signal und der Text des JSON-Berichts (`undefined` = nicht geschrieben). */
+/**
+ * Was ein vitest-Lauf über sich sagt: Exit, Signal und der Text des JSON-Berichts (`undefined` = nicht geschrieben),
+ * dazu der Ordner, in dem er lief: die roten Dateien werden relativ zu ihm genannt.
+ */
 export const VitestLaufSchema = z.object({
   status: z.number().nullable(),
   signal: z.string().nullable(),
   bericht: z.string().optional(),
+  wurzel: z.string().min(1),
 });
 export type VitestLauf = z.infer<typeof VitestLaufSchema>;
 
@@ -196,21 +202,21 @@ export type LaufUrteil = z.infer<typeof LaufUrteilSchema>;
  * am 2026-10-25 im Ruhezustand mit exit 0) und ein Fehler außerhalb eines Tests (Unhandled Error:
  * exit 1, im Bericht ist jede Datei `passed`).
  */
-export function laufUrteil(eingang: VitestLauf, relativ: (abs: string) => string): LaufUrteil {
-  const urteil = urteilAusLauf(eingang, relativ);
+export function laufUrteil(eingang: VitestLauf): LaufUrteil {
+  const urteil = urteilAusLauf(eingang);
   // CR-GC-983: das Urteil geht an die Lanes — der Erzeuger prueft es (RC-04).
   LaufUrteilSchema.parse(urteil);
   return urteil;
 }
 
-function urteilAusLauf(eingang: VitestLauf, relativ: (abs: string) => string): LaufUrteil {
+function urteilAusLauf(eingang: VitestLauf): LaufUrteil {
   const lauf = VitestLaufSchema.parse(eingang);
   const exit = `exit ${lauf.status ?? '-'}${lauf.signal ? `, Signal ${lauf.signal}` : ''}`;
   if (lauf.bericht === undefined) {
     return { beleg: false, grund: `vitest endete ohne Bericht (${exit}) — der Lauf ist unvollstaendig.` };
   }
   const dateien = leseVitestBericht(lauf.bericht);
-  const rot = dateien.filter((t) => t.status === 'failed').map((t) => relativ(t.name)).sort();
+  const rot = dateien.filter((t) => t.status === 'failed').map((t) => relative(lauf.wurzel, t.name)).sort();
   if (lauf.status !== 0 && rot.length === 0) {
     return { beleg: false, grund: `vitest meldet rot (${exit}), der Bericht nennt keine rote Datei — ein Fehler ausserhalb eines Tests.` };
   }

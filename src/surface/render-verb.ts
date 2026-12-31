@@ -95,7 +95,7 @@ export async function executeRender(opts: {
   await mitHarness({
     repoRoot: opts.repoRoot,
     fn: async (harness) => {
-      markdown = exportMarkdown(harness.getGraph(), view, harness.getGraphcodeConfig().config, member);
+      markdown = exportMarkdown({ graph: harness.getGraph(), view, config: harness.getGraphcodeConfig().config, name: member });
     },
   });
 

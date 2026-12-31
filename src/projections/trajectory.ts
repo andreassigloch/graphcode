@@ -21,7 +21,7 @@ import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { z } from 'zod/v4';
-import type { AuditLog } from '@sigloch/graph-api-core';
+import { AuditEntrySchema } from '@sigloch/graph-api-core';
 import { projectTrajectory, TrajectorySchema } from '@sigloch/learning-core';
 // Der Feed-Dateiname steht einmal (scaffold-templates) — dieselbe Konstante, die
 // `graphcode remove` beim Aufräumen der Alt-Kopie liest (CR-GC-331).
@@ -138,6 +138,12 @@ export function projectStamps(entry: Record<string, unknown>): TrajectoryStamps 
   return out;
 }
 
+/** Anfrage an `materializeTrajectory`: das Operations-Log (gelesen wird nur `query`) und der Ablageordner. */
+export const EmitTrajectoryAnfrageSchema = z.object({
+  log: z.object({ query: z.function({ input: [z.object({})], output: z.promise(z.array(AuditEntrySchema)) }) }),
+  outDir: z.string(),
+});
+
 /**
  * Materialize the learning feed `<outDir>/trajectory.jsonl` as a PURE PROJECTION
  * of the operations log (CR-252). Reads every log entry and projects each to a
@@ -151,7 +157,7 @@ export function projectStamps(entry: Record<string, unknown>): TrajectoryStamps 
  * the one place the operations log is produced. Deterministic: identical log ⇒
  * identical file.
  */
-export async function materializeTrajectory(log: AuditLog, outDir: string): Promise<void> {
+export async function materializeTrajectory({ log, outDir }: z.infer<typeof EmitTrajectoryAnfrageSchema>): Promise<void> {
   const entries = await log.query({});
   // CR-GC-434: the trigger stamps ride on the base line — same source entry, same
   // determinism (identical log ⇒ identical file). Absent on pre-CR-434 records.

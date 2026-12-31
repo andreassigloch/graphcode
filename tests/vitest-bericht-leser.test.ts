@@ -59,21 +59,21 @@ describe('parseVitestJson ueber den einen Leser: todo und skipped werden nie gru
 });
 
 describe('laufUrteil ueber den einen Leser', () => {
-  const lauf = (status: number, raw: string | undefined) => ({ status, signal: null, bericht: raw });
+  const lauf = (status: number, raw: string | undefined) => ({ status, signal: null, bericht: raw, wurzel: '/r' });
 
   it('nennt nur die roten Dateien; skipped und todo sind nicht rot', () => {
     const roh = bericht(datei('/r/ok.ts', 'passed', ['passed']), datei('/r/s.ts', 'skipped', ['skipped']), datei('/r/t.ts', 'todo', ['todo']), datei('/r/rot.ts', 'failed', ['failed']));
-    expect(laufUrteil(lauf(1, roh), rel)).toEqual({ beleg: true, rot: ['rot.ts'], gesamt: 4 });
+    expect(laufUrteil(lauf(1, roh))).toEqual({ beleg: true, rot: ['rot.ts'], gesamt: 4 });
   });
 
   it('Exit 1 ohne rote Datei im Bericht ist kein Beleg', () => {
-    const urteil = laufUrteil(lauf(1, bericht(datei('/r/t.ts', 'todo', ['todo']))), rel);
+    const urteil = laufUrteil(lauf(1, bericht(datei('/r/t.ts', 'todo', ['todo']))));
     expect(urteil.beleg).toBe(false);
   });
 
   it('ein Bericht ohne status je Datei oder kein JSON bricht laut ab, statt gruen zu urteilen', () => {
-    expect(() => laufUrteil(lauf(0, JSON.stringify({ testResults: [{ name: '/r/a.ts' }] })), rel)).toThrow();
-    expect(() => laufUrteil(lauf(0, 'kein json'), rel)).toThrow();
+    expect(() => laufUrteil(lauf(0, JSON.stringify({ testResults: [{ name: '/r/a.ts' }] })))).toThrow();
+    expect(() => laufUrteil(lauf(0, 'kein json'))).toThrow();
   });
 });
 

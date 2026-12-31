@@ -26,8 +26,8 @@ import { MARKDOWN_VIEWS, exportMarkdown } from '../src/projections/exporter.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
-const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
-  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
+const exportMarkdownDefault = (graph: Graph, view: Parameters<typeof exportMarkdown>[0]['view'], name?: string): string =>
+  exportMarkdown({ graph, view, config: DEFAULT_CONFIG, name });
 
 /**
  * Comments stripped. These greps assert what the CODE reads — the doc comments

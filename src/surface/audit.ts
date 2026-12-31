@@ -22,7 +22,7 @@ import type { OperationsLog } from '@sigloch/graph-api-core';
 import { ALL_RULE_DEFS } from '@sigloch/contracts/se';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import type { ToolContext } from './tool-context.js';
-import { aggregateAuditEntries, type AuditStats, type RawAuditEntry } from './audit-stats.js';
+import { aggregateAuditEntries, RawAuditEntrySchema, type AuditStats, type RawAuditEntry } from './audit-stats.js';
 
 // -------------------------------------------------------------------------
 // Input schemas
@@ -117,6 +117,16 @@ function projectViolations(
   return out;
 }
 
+/** Anfrage an `projectAuditEntries`: die gelesenen Saetze und welche schweren Haelften mitkommen. */
+export const AuditTrailAnfrageSchema = z.object({
+  entries: z.array(RawAuditEntrySchema),
+  includeCommands: z.boolean().optional(),
+  includeRulesPassed: z.boolean().optional(),
+  includeIntent: z.boolean().optional(),
+});
+/** Antwort: je Satz die schlanke Projektion. */
+export const AuditTrailAntwortSchema = z.array(z.record(z.string(), z.unknown()));
+
 /**
  * The lean `audit_trail` payload (CR-GC-319). Pure, so the size claim can be measured
  * against this repo's REAL trail instead of a fixture whose violation-to-command ratio
@@ -132,10 +142,10 @@ function projectViolations(
  * full — you ask for them when you intend to use them. The one consumer that truly needs
  * `commands`, the replay-merge, reads the JSONL file directly (src/merge.ts).
  */
-export function projectAuditEntries(
-  entries: readonly RawAuditEntry[],
-  opts: { includeCommands?: boolean; includeRulesPassed?: boolean; includeIntent?: boolean } = {},
-): Array<Record<string, unknown>> {
+export function projectAuditEntries({
+  entries,
+  ...opts
+}: z.infer<typeof AuditTrailAnfrageSchema>): z.infer<typeof AuditTrailAntwortSchema> {
   return entries.map((e) => ({
     id: e.id,
     timestamp: e.timestamp,
@@ -211,7 +221,8 @@ export function bindAuditTools(ctx: ToolContext) {
         includeArchived: true,
       });
       return {
-        entries: projectAuditEntries(entries as unknown as RawAuditEntry[], {
+        entries: projectAuditEntries({
+          entries: entries as unknown as RawAuditEntry[],
           includeCommands: input.includeCommands,
           includeRulesPassed: input.includeRulesPassed,
           includeIntent: input.includeIntent,

@@ -482,7 +482,7 @@ export function createToolContext(
     // harness must not touch the repo's live .graphcode") is kept by the feed too.
     // Read HERE (on a real write), never at bind time — the tool template must stay
     // unbound (host-shim proxy invariant, CR-GC-235).
-    await materializeTrajectory(auditLog, harness.getStoreDir());
+    await materializeTrajectory({ log: auditLog, outDir: harness.getStoreDir() });
   }
 
   // Preview-Audit (CR-GC-276): dryRun-Verdicts sind die halbe F2-Evidenz — auch
@@ -517,7 +517,7 @@ export function createToolContext(
     AuditEntrySchema.parse(entry); // CR-GC-1020, wie in recordAudit
     await auditLog.record(entry);
     // Same anchor as the mutate path (CR-GC-449): the feed belongs to its log.
-    await materializeTrajectory(auditLog, harness.getStoreDir());
+    await materializeTrajectory({ log: auditLog, outDir: harness.getStoreDir() });
   }
 
   // OCC (CR-GC-233): stale-write rejection at the tool layer. The check and the

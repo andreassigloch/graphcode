@@ -11,7 +11,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { laufUrteil } from '../dist/projections/test-schlupf.js';
 import { meldeZurueck } from './aenderung-melden.mjs';
@@ -29,8 +29,7 @@ export async function meldeVolleSuite({ repoRoot, cli }) {
       cwd: repoRoot,
     });
     const urteil = laufUrteil(
-      { status: lauf.status, signal: lauf.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined },
-      (abs) => relative(repoRoot, abs),
+      { status: lauf.status, signal: lauf.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined, wurzel: repoRoot },
     );
     // Ohne Änderung: die volle Suite nimmt nichts zurück, sie bringt nur frische Ergebnisse.
     const meldung = await meldeZurueck({ repoRoot, changeSet: [], berichtPfad: bericht, ...(cli ? { cli } : {}) });

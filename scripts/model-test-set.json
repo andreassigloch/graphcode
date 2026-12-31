@@ -2,7 +2,7 @@
   "hinweis": "Erzeugt von scripts/model-test-set.measure.mjs (CR-GC-1034). Nicht von Hand ändern.",
   "dateien": {
     "tests/aenderungsmeldung.test.ts": {
-      "hash": "7c8adcff3ae223c8",
+      "hash": "61af2a63178ce505",
       "liest": [],
       "laedt": [
         "scripts/aenderung-melden.mjs",
@@ -946,7 +946,7 @@
       ]
     },
     "tests/audit.trail-projection.test.ts": {
-      "hash": "288a8a2a0053534d",
+      "hash": "6b23476bfe831b94",
       "liest": [],
       "laedt": [
         ".graphcode/audit.jsonl",
@@ -3067,7 +3067,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -3082,7 +3083,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -3101,6 +3104,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -3108,6 +3112,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -3230,6 +3235,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -3293,8 +3300,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -3806,7 +3813,6 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
@@ -3951,7 +3957,6 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-set.vertrag.test.ts",
@@ -4982,7 +4987,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -4997,7 +5003,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -5016,6 +5024,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -5023,6 +5032,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -5145,6 +5155,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -5208,8 +5220,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -5829,7 +5841,6 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
@@ -5974,7 +5985,6 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-set.vertrag.test.ts",
@@ -6363,7 +6373,7 @@
       ]
     },
     "tests/exporter.test.ts": {
-      "hash": "904782233b2f4ff2",
+      "hash": "b1ef3b0c1c40c018",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -10374,7 +10384,7 @@
       ]
     },
     "tests/kongruenz.test.ts": {
-      "hash": "e9df41efb4dc0755",
+      "hash": "fae83db4ef7f541b",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12397,7 +12407,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -12412,7 +12423,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -12431,6 +12444,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -12438,6 +12452,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -12560,6 +12575,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -12623,8 +12640,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -15036,7 +15053,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -15051,7 +15069,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -15070,6 +15090,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -15077,6 +15098,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -15199,6 +15221,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -15262,8 +15286,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -16611,7 +16635,7 @@
       ]
     },
     "tests/mvp-e2e.test.ts": {
-      "hash": "c4d1cda304a1050b",
+      "hash": "4d0dea6d2e0272a7",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -17876,7 +17900,7 @@
       ]
     },
     "tests/rc04.erzeuger-parst-loop-projections.test.ts": {
-      "hash": "9280b8f90e678c91",
+      "hash": "c1c33a7ef9b1add6",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -17890,12 +17914,14 @@
         "src/loop/generate-klauseln.ts",
         "src/loop/generate-step-core.ts",
         "src/loop/generate.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
         "src/loop/task-artifact.ts",
         "src/loop/umbau-ausloeser.ts",
         "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -18510,7 +18536,6 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
@@ -18655,7 +18680,6 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-set.vertrag.test.ts",
@@ -19512,7 +19536,6 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-batch-for-anfrage.vertrag.test.ts",
@@ -19657,7 +19680,6 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-order.vertrag.test.ts",
         "tests/vertrag/SCHEMA-work-set.vertrag.test.ts",
@@ -23942,7 +23964,7 @@
       ]
     },
     "tests/steering.artifact-coupling.test.ts": {
-      "hash": "9f33574a6882b59e",
+      "hash": "efe4434b27ad8943",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -23983,6 +24005,7 @@
         "src/loop/generate-step-core.ts",
         "src/loop/generate.ts",
         "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
         "src/loop/stagnation.ts",
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
@@ -25514,7 +25537,7 @@
       ]
     },
     "tests/test-auswahl.verify-code-fehlende-datei.test.ts": {
-      "hash": "de617cf6fd452803",
+      "hash": "ecfe2d6cfddc5586",
       "liest": [],
       "laedt": [
         "src/kernel/element-node.ts",
@@ -25538,7 +25561,7 @@
       ]
     },
     "tests/test-schlupf.test.ts": {
-      "hash": "aeba27ed381f8e4b",
+      "hash": "fe7647ddd8ff2ec9",
       "liest": [
         "docs/graph/",
         "docs/graph/graphcode.graph.json"
@@ -26092,7 +26115,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -26107,7 +26131,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -26126,6 +26152,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -26133,6 +26160,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -26255,6 +26283,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -26318,8 +26348,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -26351,11 +26381,10 @@
       ]
     },
     "tests/test-selection.audit.test.ts": {
-      "hash": "40b16d9eba6946e6",
+      "hash": "3de2a97dd30f2578",
       "liest": [
         "docs/cr/done/* (22 Dateien)",
         "docs/cr/open/CR-GC-1195-ratschen-fangen-den-zuwachs-nicht-grenzm.md",
-        "docs/cr/open/CR-GC-1242-typbindung-kernel-funktionen-nehmen-ihre.md",
         "docs/cr/open/CR-GC-1243-typbindung-berichte-und-sichten-nehmen-i.md",
         "docs/cr/open/CR-GC-1244-typbindung-jedes-verb-der-kommandozeile-.md",
         "docs/cr/open/CR-GC-1245-typbindung-zugang-zur-harness-als-vertra.md",
@@ -26938,7 +26967,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -26953,7 +26983,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -26972,6 +27004,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -26979,6 +27012,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -27101,6 +27135,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -27164,8 +27200,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -27197,7 +27233,7 @@
       ]
     },
     "tests/test-selection.geladen.test.ts": {
-      "hash": "a4d84c68072cdbe9",
+      "hash": "f6ab9e427b47e38a",
       "liest": [
         "docs/graph/",
         "docs/graph/graphcode.graph.json"
@@ -27751,7 +27787,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -27766,7 +27803,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -27785,6 +27824,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -27792,6 +27832,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -27914,6 +27955,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -27977,8 +28020,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -29720,7 +29763,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -29735,7 +29779,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -29754,6 +29800,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -29761,6 +29808,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -29883,6 +29931,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -29946,8 +29996,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -30858,7 +30908,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -30873,7 +30924,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -30892,6 +30945,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -30899,6 +30953,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -31021,6 +31076,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -31084,8 +31141,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -31498,7 +31555,8 @@
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
@@ -31513,7 +31571,9 @@
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
@@ -31532,6 +31592,7 @@
         "tests/vertrag/SCHEMA-eingaenge-nur-aus-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-eingangs-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-elements-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-evaluation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts",
@@ -31539,6 +31600,7 @@
         "tests/vertrag/SCHEMA-export-graph-json-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-graph-json-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-input.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-marke.vertrag.test.ts",
         "tests/vertrag/SCHEMA-export-pending.vertrag.test.ts",
@@ -31661,6 +31723,8 @@
         "tests/vertrag/SCHEMA-rule-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rules-get-violations-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schema-fingerprint.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-schnitt-antwort.vertrag.test.ts",
@@ -31724,8 +31788,8 @@
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -31948,8 +32012,18 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertrag/SCHEMA-audit-trail-input.vertrag.test.ts": {
-      "hash": "eabc05b8fcfca1fe",
+    "tests/vertrag/SCHEMA-audit-trail-anfrage.vertrag.test.ts": {
+      "hash": "767613f2aa6171d1",
+      "liest": [],
+      "laedt": [
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts": {
+      "hash": "c278b3d7cf868827",
       "liest": [],
       "laedt": [
         "src/surface/audit-stats.ts",
@@ -32134,11 +32208,35 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts": {
+      "hash": "9a606d944d35a305",
+      "liest": [],
+      "laedt": [
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/projections/test-selection-audit.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts": {
       "hash": "4aaede09398969ac",
       "liest": [],
       "laedt": [
         "src/kernel/measure/test-selection.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts": {
+      "hash": "0d815603497bad63",
+      "liest": [],
+      "laedt": [
+        "src/projections/kongruenz.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -32327,6 +32425,19 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-emit-trajectory-anfrage.vertrag.test.ts": {
+      "hash": "67ec8938000b2eea",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/trajectory.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-evaluate-all-anfrage.vertrag.test.ts": {
       "hash": "881da5dce771bdd1",
       "liest": [],
@@ -32465,6 +32576,29 @@
         "src/projections/incose.ts",
         "src/projections/srs.ts",
         "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-export-markdown-anfrage.vertrag.test.ts": {
+      "hash": "f78cdcc02a9d3f3b",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/rtm.ts",
+        "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -35506,6 +35640,26 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-schlupf-anfrage.vertrag.test.ts": {
+      "hash": "99420ed159c2475b",
+      "liest": [],
+      "laedt": [
+        "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-schlupf-antwort.vertrag.test.ts": {
+      "hash": "25c9e9bc29183115",
+      "liest": [],
+      "laedt": [
+        "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-schlupf-zeile.vertrag.test.ts": {
       "hash": "19182ce4856581ee",
       "liest": [],
@@ -36428,8 +36582,8 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts": {
-      "hash": "95ab57fc2baf37af",
+    "tests/vertrag/SCHEMA-vertragstest-anfrage.vertrag.test.ts": {
+      "hash": "92bbfd764c10232a",
       "liest": [],
       "laedt": [
         "src/projections/vertrag-ausdruck.ts",
@@ -36438,8 +36592,8 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertrag/SCHEMA-vertragstest-satz.vertrag.test.ts": {
-      "hash": "4546872b658de876",
+    "tests/vertrag/SCHEMA-vertragstest-bericht.vertrag.test.ts": {
+      "hash": "95ab57fc2baf37af",
       "liest": [],
       "laedt": [
         "src/projections/vertrag-ausdruck.ts",
@@ -36476,10 +36630,11 @@
       ]
     },
     "tests/vertrag/SCHEMA-vitest-lauf.vertrag.test.ts": {
-      "hash": "d333010379721ade",
+      "hash": "d0388421c6bd1fac",
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",
+        "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -36571,7 +36726,7 @@
       ]
     },
     "tests/vertragstest-paket-export.test.ts": {
-      "hash": "0210e24ffe87b4b0",
+      "hash": "a9ecfd14992da353",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -36596,7 +36751,7 @@
       ]
     },
     "tests/view-fmea.test.ts": {
-      "hash": "6974ddc302ef492a",
+      "hash": "a37fc209ce864864",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -36605,11 +36760,13 @@
         "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
@@ -36642,7 +36799,7 @@
       ]
     },
     "tests/views.conformance.test.ts": {
-      "hash": "77c702817a293019",
+      "hash": "ebae224818c7007f",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -36651,11 +36808,13 @@
         "src/kernel/mode-machines.ts",
         "src/kernel/source-roots.ts",
         "src/loop/se-plan.ts",
+        "src/projections/aspice.ts",
         "src/projections/exporter.ts",
         "src/projections/frame-texts.ts",
         "src/projections/graphcode.ts",
         "src/projections/helpers.ts",
         "src/projections/incose.ts",
+        "src/projections/rtm.ts",
         "src/projections/srs.ts",
         "src/projections/verification-report.ts",
         "tests/setup/git-env.setup.ts",
@@ -36810,7 +36969,7 @@
       ]
     },
     "tests/vitest-bericht-leser.test.ts": {
-      "hash": "d2a3232ae880eedc",
+      "hash": "8ae1f2725c57ee80",
       "liest": [],
       "laedt": [
         "src/projections/test-schlupf.ts",

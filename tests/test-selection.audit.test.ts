@@ -313,16 +313,16 @@ describe('Audit über das echte Repo', () => {
 
   it('reichweite: zählt gekoppelte und ladende Tests getrennt (CR-GC-1129)', () => {
     const base = {
-      ...ctx, graph: fixtureGraph(), byFile: new Map([['src/a.ts', ['FUNC-1']]]), mods: [], allSources: ['src/a.ts'],
-      importsByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])], ['tests/fremd.test.ts', new Set(['src/a.ts'])]]),
+      ...ctx, graph: fixtureGraph(), byFile: { 'src/a.ts': ['FUNC-1'] }, mods: [], allSources: ['src/a.ts'],
+      importsByTest: { 'tests/alpha.test.ts': ['src/a.ts'], 'tests/fremd.test.ts': ['src/a.ts'] },
     };
     // FUNC-1 → REQ-1 ← TEST-CODE: der Graph wählt tests/alpha.test.ts; ob der Lauf src/a.ts lädt, sagt allein die Messung.
-    const laedt = reichweite({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/a.ts'])]]) });
+    const laedt = reichweite({ ...base, loadedByTest: { 'tests/alpha.test.ts': ['src/a.ts'] } });
     expect(laedt).toMatchObject({ selected: 1, coupled: 2, hit: 1, ratio: 0.5, loaded: 1, loadedRatio: 1 });
-    const laedtNicht = reichweite({ ...base, loadedByTest: new Map([['tests/alpha.test.ts', new Set(['src/b.ts'])]]) });
+    const laedtNicht = reichweite({ ...base, loadedByTest: { 'tests/alpha.test.ts': ['src/b.ts'] } });
     expect(laedtNicht).toMatchObject({ selected: 1, loaded: 0, loadedRatio: 0 });
     // Ein Test ohne Messung zählt als gewählt, nicht als ladend: kein stilles Aufrunden.
-    expect(reichweite({ ...base, loadedByTest: new Map() })).toMatchObject({ selected: 1, loaded: 0 });
+    expect(reichweite({ ...base, loadedByTest: {} })).toMatchObject({ selected: 1, loaded: 0 });
     // Ohne Quelldatei gibt es nichts zu verfehlen: beide Verhältnisse sind 1.
     expect(reichweite({ ...base, allSources: [] })).toMatchObject({ selected: 0, ratio: 1, loadedRatio: 1 });
   });
@@ -468,8 +468,8 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       graph,
       byFile: fileToNodes(graph),
       mods: modPaths(graph),
-      importsByTest: new Map(),
-      loadedByTest: new Map([['tests/alpha.test.ts', new Set<string>()], ['tests/beta.test.ts', new Set<string>()]]),
+      importsByTest: {},
+      loadedByTest: { 'tests/alpha.test.ts': [], 'tests/beta.test.ts': [] },
       allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'],
       dateiVorhanden: () => true, // CR-GC-1190: beide Dateien der Fixture gelten als vorhanden
     };
@@ -477,7 +477,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
 
     expect(result.unresolvedTests).toEqual(['TEST-KONZEPT']);
     expect(result.files).toEqual(['tests/alpha.test.ts']);
-    expect(planCodeLane(['src/x/thing.ts'], local).lines.join('\n')).toContain('TEST-KONZEPT');
+    expect(planCodeLane({ changedFiles: ['src/x/thing.ts'], ctx: local }).lines.join('\n')).toContain('TEST-KONZEPT');
   });
 
   it('eine Auswahl, die LEER bliebe, faellt auf die volle Spur — nie auf passWithNoTests', () => {
@@ -493,8 +493,8 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
       graph,
       byFile: fileToNodes(graph),
       mods: modPaths(graph),
-      importsByTest: new Map(),
-      loadedByTest: new Map([['tests/alpha.test.ts', new Set<string>()], ['tests/beta.test.ts', new Set<string>()]]),
+      importsByTest: {},
+      loadedByTest: { 'tests/alpha.test.ts': [], 'tests/beta.test.ts': [] },
       allTests: ['tests/alpha.test.ts', 'tests/beta.test.ts'],
     };
     const result = selectForChange(['src/y/thing.ts'], local);
@@ -507,29 +507,29 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
     // CR-GC-719: Quelle + docs/graph im Diff, CODE waehlte 4 Dateien — drei Tests des Modell-Satzes
     // wurden im Volllauf rot und lagen ausserhalb der Auswahl (Schlupf).
     const modelTests = ['tests/verify-model.completeness.test.ts', 'tests/mcp.tests-operational.test.ts'];
-    const mit = planCodeLane(['src/kernel/format-e-commands.ts', 'docs/graph/graphcode.graph.json'], ctx, { modelTests });
+    const mit = planCodeLane({ changedFiles: ['src/kernel/format-e-commands.ts', 'docs/graph/graphcode.graph.json'], ctx, modelTests });
     expect(mit.lane).toBe('CODE');
     for (const t of modelTests) expect(mit.files).toContain(t);
     expect(mit.lines.join('\n')).toMatch(/Modell-Satz/);
-    const ohne = planCodeLane(['src/kernel/format-e-commands.ts'], ctx, { modelTests });
+    const ohne = planCodeLane({ changedFiles: ['src/kernel/format-e-commands.ts'], ctx, modelTests });
     expect(ohne.files).not.toContain('tests/verify-model.completeness.test.ts');
   });
 
   it('der Plan sagt die Spur, den Befehl und die Reichweite an — und nie einen Befehl ohne Dateien', () => {
-    const code = planCodeLane(['src/kernel/format-e-commands.ts'], ctx);
+    const code = planCodeLane({ changedFiles: ['src/kernel/format-e-commands.ts'], ctx });
     expect(code.lane).toBe('CODE');
     expect(code.command).toMatch(/^npx vitest run tests\//);
     expect(code.command).toContain('tests/codec.roundtrip.test.ts');
     expect(code.lines.join('\n')).toMatch(/Bindung: 1\/1 Quelldatei/);
 
-    const voll = planCodeLane(['src/__gibt-es-nicht__.ts'], ctx);
+    const voll = planCodeLane({ changedFiles: ['src/__gibt-es-nicht__.ts'], ctx });
     expect(voll.lane).toBe('VOLL');
     expect(voll.files.length).toBe(ctx.allTests.length);
     expect(voll.lines.join('\n')).toContain('src/__gibt-es-nicht__.ts');
 
     // Reine Modell-/Doku-Aenderung: keine Quelldatei, also kein Befehl. Ein `vitest run`
     // ohne Dateiargumente waere hier die volle Suite — das Gegenteil einer Auswahl.
-    const keine = planCodeLane(['docs/graph/graphcode.graph.json'], ctx);
+    const keine = planCodeLane({ changedFiles: ['docs/graph/graphcode.graph.json'], ctx });
     expect(keine.lane).toBe('KEINE');
     expect(keine.command).toBeNull();
     expect(keine.lines.join('\n')).toContain('verify:model');
@@ -538,7 +538,7 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
   it('FLOW-code-lane-plan: der Plan erfuellt SCHEMA-code-lane-plan an seiner Modulgrenze', () => {
     // Der Runner und der pre-commit-Hook lesen diesen Plan aus `dist/` — ohne Typpruefung.
     // Eine formfremde Antwort faellt dort erst als leerer oder falscher Lauf auf.
-    expect(CodeLanePlanSchema.safeParse(planCodeLane(['src/kernel/format-e-commands.ts'], ctx)).success).toBe(true);
+    expect(CodeLanePlanSchema.safeParse(planCodeLane({ changedFiles: ['src/kernel/format-e-commands.ts'], ctx })).success).toBe(true);
 
     // Eine Spur OHNE die Reichweitenangabe passiert den Vertrag NICHT: `binding` und
     // `unresolvedTests` sind Teil der Antwort, nicht Beiwerk der Ausgabe.

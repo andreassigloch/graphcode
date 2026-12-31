@@ -35,6 +35,8 @@ const LAEUFE = 30;
 
 /** Berichte nennen absolute Pfade des CI-Rechners; alle Testdateien liegen unter `tests/` (vitest.config include). */
 export const relativ = (abs) => abs.slice(abs.indexOf('/tests/') + 1);
+/** Der Ordner des CI-Rechners, in dem der Lauf lag: alles vor `/tests/`. Ohne Ergebnis gibt es keine Datei zu nennen. */
+const wurzelVon = (testResults) => testResults[0]?.name.split('/tests/')[0] || '/';
 
 /**
  * Die Zeilen eines CI-Laufs, je CR eine. Rein: Berichte, Ergebnis und Änderung kommen als Argument.
@@ -60,15 +62,15 @@ export function zeilenAusLauf({ ciRun, at, code, nachricht, erfolg, berichte, oh
   // Zwei Hälften, ein Bericht: die Ergebnisse je Datei zusammenlegen, jede Datei läuft in genau einer Hälfte.
   const testResults = berichte.flatMap((b) => JSON.parse(b).testResults);
   const bericht = JSON.stringify({ testResults });
-  const urteil = laufUrteil({ status: erfolg ? 0 : 1, signal: null, bericht }, relativ);
+  const urteil = laufUrteil({ status: erfolg ? 0 : 1, signal: null, bericht, wurzel: wurzelVon(testResults) });
   if (!urteil.beleg) return { beleg: false, grund: urteil.grund };
   const zeilen = crs.map((cr) => {
     const files = dateienJeCr(cr);
-    const plan = planCodeLane(files, ctx, { modelTests });
+    const plan = planCodeLane({ changedFiles: files, ctx, modelTests });
     const auswahl = selectForChange(files, ctx);
     const spur = plan.lane;
     const gewaehlt = spur === 'CODE' ? plan.files : ctx.allTests;
-    const { schlupf, schlupfNurGraph } = schlupfVon(urteil.rot, gewaehlt, auswahl.graphOnly);
+    const { schlupf, schlupfNurGraph } = schlupfVon({ rot: urteil.rot, auswahl: gewaehlt, ausGraph: auswahl.graphOnly });
     return SchlupfZeileSchema.parse({
       cr,
       at,

@@ -29,7 +29,7 @@ import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import { renderSrs } from './srs.js';
 import { renderRtm } from './rtm.js';
 import { renderNfr, renderIcd, renderTestConcept, renderTestMatrix, renderIntPlan } from './incose.js';
-import type { GraphcodeConfig } from '../kernel/config.js';
+import { GeltendeConfigSchema, type GraphcodeConfig } from '../kernel/config.js';
 import { frameTexts, type FrameTexts } from './frame-texts.js';
 import { renderChangelog, renderFmea, renderConOps, renderImplPlan } from './graphcode.js';
 
@@ -225,13 +225,21 @@ function renderReferences(graph: Graph, name: string, t: FrameTexts): string {
   return lines.join('\n');
 }
 
+/** Anfrage an `exportMarkdown`: Graph, Sicht, Konfiguration und Systemname (Vorgabe `graphcode`). */
+export const ExportMarkdownAnfrageSchema = z.object({
+  graph: GraphSchema,
+  view: MarkdownViewSchema,
+  config: GeltendeConfigSchema,
+  name: z.string().optional(),
+});
+
 /**
  * Render a deterministic Markdown view of the graph with a GENERATED header.
  * Same (graph, view) → byte-identical output. Ordering is by uid / type / trace
  * key only (no insertion-order dependence). Renders no Mermaid, so the `()`/`|`
  * blank-diagram hazard does not apply; table cells are sanitized regardless.
  */
-export function exportMarkdown(graph: Graph, view: MarkdownView, config: GraphcodeConfig, name = 'graphcode'): MarkdownText {
+export function exportMarkdown({ graph, view, config, name = 'graphcode' }: z.infer<typeof ExportMarkdownAnfrageSchema>): MarkdownText {
   const text = renderView(graph, MarkdownViewSchema.parse(view), name, config);
   MarkdownTextSchema.parse(text); // Erzeuger parst an der Grenze (CR-GC-959)
   return text;

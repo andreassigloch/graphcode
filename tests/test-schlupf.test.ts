@@ -34,10 +34,10 @@ function zeile(cr: string, at: string, spur: SchlupfZeile['spur'], schlupf: stri
 
 describe('Schlupf (CR-GC-718)', () => {
   it('ein roter Test ausserhalb der Auswahl ist Schlupf, getrennt nach Auswahl und Graph-Anteil', () => {
-    const r = schlupfVon(['tests/a.test.ts', 'tests/b.test.ts'], ['tests/a.test.ts'], []);
+    const r = schlupfVon({ rot: ['tests/a.test.ts', 'tests/b.test.ts'], auswahl: ['tests/a.test.ts'], ausGraph: [] });
     expect(r.schlupf).toEqual(['tests/b.test.ts']);
     expect(r.schlupfNurGraph).toEqual(['tests/a.test.ts', 'tests/b.test.ts']);
-    expect(schlupfVon([], ['tests/a.test.ts'], []).schlupf).toEqual([]);
+    expect(schlupfVon({ rot: [], auswahl: ['tests/a.test.ts'], ausGraph: [] }).schlupf).toEqual([]);
   });
 
   it('die Folge zaehlt CODE-CRs ohne Schlupf rueckwaerts, VOLL ist neutral, Schlupf bricht ab, ein Schlupf in irgendeinem Lauf eines CR zaehlt', () => {
@@ -145,7 +145,7 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
       [join(repoRoot, 'node_modules/vitest/vitest.mjs'), 'run', '--root', root, '--reporter=json', `--outputFile.json=${bericht}`],
       { cwd: repoRoot, encoding: 'utf8', env: { ...process.env, VITEST: undefined, VITEST_POOL_ID: undefined, VITEST_WORKER_ID: undefined, NODE_ENV: undefined } },
     );
-    const lauf = { status: res.status, signal: res.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined, root };
+    const lauf = { status: res.status, signal: res.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined, root, wurzel: root };
     return lauf;
   }
   const rel = (root: string) => (abs: string) => relative(root, abs);
@@ -158,7 +158,7 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
     });
     try {
       expect(lauf.status).toBe(1);
-      expect(laufUrteil(lauf, rel(lauf.root))).toEqual({ beleg: true, rot: ['timeout.test.mjs'], gesamt: 2 });
+      expect(laufUrteil(lauf)).toEqual({ beleg: true, rot: ['timeout.test.mjs'], gesamt: 2 });
     } finally {
       rmSync(lauf.root, { recursive: true, force: true });
     }
@@ -169,7 +169,7 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
       'hook.test.mjs': "import { it, beforeAll } from 'vitest';\nbeforeAll(() => new Promise((r) => setTimeout(r, 2000)), 50);\nit('nie', () => {});\n",
     });
     try {
-      expect(laufUrteil(lauf, rel(lauf.root))).toEqual({ beleg: true, rot: ['hook.test.mjs'], gesamt: 1 });
+      expect(laufUrteil(lauf)).toEqual({ beleg: true, rot: ['hook.test.mjs'], gesamt: 1 });
     } finally {
       rmSync(lauf.root, { recursive: true, force: true });
     }
@@ -182,7 +182,7 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
     try {
       expect(lauf.status).toBe(1);
       expect(JSON.parse(lauf.bericht!).testResults.every((t: { status: string }) => t.status === 'passed')).toBe(true);
-      const urteil = laufUrteil(lauf, rel(lauf.root));
+      const urteil = laufUrteil(lauf);
       expect(urteil.beleg).toBe(false);
     } finally {
       rmSync(lauf.root, { recursive: true, force: true });
@@ -190,9 +190,9 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
   }, 60_000);
 
   it('ein Lauf ohne Bericht ist kein Beleg — auch mit exit 0 (der Lauf CR-GC-796 vom 2026-10-25)', () => {
-    const urteil = laufUrteil({ status: 0, signal: null, bericht: undefined }, (a) => a);
+    const urteil = laufUrteil({ status: 0, signal: null, bericht: undefined, wurzel: '/r' });
     expect(urteil).toEqual({ beleg: false, grund: expect.stringContaining('ohne Bericht') });
-    expect(laufUrteil({ status: null, signal: 'SIGTERM', bericht: undefined }, (a) => a).beleg).toBe(false);
+    expect(laufUrteil({ status: null, signal: 'SIGTERM', bericht: undefined, wurzel: '/r' }).beleg).toBe(false);
   });
 
   it('dauerVon summiert die Laufzeit je Testdatei, einmal fuer die Auswahl, einmal fuer alle (CR-GC-947)', () => {
@@ -215,7 +215,7 @@ describe('Lauf-Urteil: grün nur mit Bericht ohne rote Datei (CR-GC-854)', () =>
   it('ein gruener Lauf mit Bericht ist ein Beleg ohne rote Datei', () => {
     const lauf = fahre({ 'ok.test.mjs': OK });
     try {
-      expect(laufUrteil(lauf, rel(lauf.root))).toEqual({ beleg: true, rot: [], gesamt: 1 });
+      expect(laufUrteil(lauf)).toEqual({ beleg: true, rot: [], gesamt: 1 });
     } finally {
       rmSync(lauf.root, { recursive: true, force: true });
     }
@@ -248,7 +248,7 @@ describe('CR-GC-1047: Schlupf aus CI-Läufen', () => {
     });
 
   it('Vorbedingung: die geänderte Datei wählt tests/rc04.erzeuger-parst-loop-projections.test.ts, nicht tests/messung.test.ts', () => {
-    const plan = planCodeLane(GEAENDERT, ctx, {});
+    const plan = planCodeLane({ changedFiles: GEAENDERT, ctx });
     expect(plan.lane).toBe('CODE');
     expect(plan.files).toContain('tests/rc04.erzeuger-parst-loop-projections.test.ts');
     expect(plan.files).not.toContain('tests/messung.test.ts');

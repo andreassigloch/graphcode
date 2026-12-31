@@ -267,7 +267,7 @@ export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputS
 
         const views = input.views ?? MARKDOWN_VIEWS;
         const written = views.map((v) => {
-          const md = exportMarkdown(graph, v, harness.getGraphcodeConfig().config, name);
+          const md = exportMarkdown({ graph, view: v, config: harness.getGraphcodeConfig().config, name });
           const rel = join('docs', 'views', VIEW_FILENAMES[v]);
           const abs = assertInRepo(repoRoot, rel);
           mkdirSync(dirname(abs), { recursive: true });

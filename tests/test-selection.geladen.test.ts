@@ -72,7 +72,7 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
       'tests/working-set.spezlauf.test.ts',
     ];
     for (const t of nennen) expect(text(t), `${t} nennt die Fixture`).toContain('sigllm-v98');
-    const plan = planCodeLane([fixture], ctx);
+    const plan = planCodeLane({ changedFiles: [fixture], ctx });
     expect(plan.lane).toBe('CODE');
     for (const t of nennen) expect(plan.files, `${t} liest die Fixture`).toContain(t);
   });
@@ -81,7 +81,7 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
     const skill = '.claude/commands/se-bau.md';
     const leser = ctx.allTests.filter((t) => /^tests\/skill-[^/]+\.test\.ts$/.test(t) && t !== SELF && text(t).includes('se-bau'));
     expect(leser).toContain('tests/skill-bau.test.ts');
-    const plan = planCodeLane([skill], ctx);
+    const plan = planCodeLane({ changedFiles: [skill], ctx });
     expect(plan.lane).toBe('CODE');
     for (const t of leser) expect(plan.files, `${t} liest den Skill`).toContain(t);
   });
@@ -90,7 +90,7 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
     expect(isSourceFile('scripts/retro-kpi.mjs')).toBe(true);
     expect(isSourceFile('scripts/githooks/pre-commit')).toBe(false);
     expect(text('tests/retro-kpi.test.ts')).toContain('retro-kpi.mjs');
-    const plan = planCodeLane(['scripts/retro-kpi.mjs'], ctx);
+    const plan = planCodeLane({ changedFiles: ['scripts/retro-kpi.mjs'], ctx });
     expect(plan.lane).toBe('CODE');
     expect(plan.files).toContain('tests/retro-kpi.test.ts');
     expect(plan.lines.join('\n')).toContain('1 Quelldatei(en)');
@@ -99,7 +99,7 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
 
 describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listings (CR-GC-1048)', () => {
   it('eine geänderte Testdatei wählt tests/verify-model.completeness.test.ts, das jede Testdatei liest', () => {
-    const plan = planCodeLane(['tests/auto-export.test.ts'], ctx);
+    const plan = planCodeLane({ changedFiles: ['tests/auto-export.test.ts'], ctx });
     expect(plan.lane).toBe('CODE');
     expect(plan.files).toContain('tests/auto-export.test.ts');
     expect(plan.files).toContain('tests/verify-model.completeness.test.ts');
@@ -138,14 +138,14 @@ describe('TEST-selection-measured-loads: gelesene Dateien und Verzeichnis-Listin
   it('Verzeichnis-Listing und Leser lokal: gelesene Datei, geänderte Testdatei, neue Datei im Verzeichnis', () => {
     const c: AuditContext = {
       graph: leseSnapshot({ elements: [], traces: [] }).graph,
-      byFile: new Map(),
+      byFile: {},
       mods: [],
-      importsByTest: new Map(),
+      importsByTest: {},
       listingChange: (f) => f.includes('neu'),
-      loadedByTest: new Map([
-        ['tests/liest.test.ts', new Set(['tests/a.test.ts'])],
-        ['tests/listet.test.ts', new Set(['fixtures/'])],
-        ['tests/a.test.ts', new Set()],
+      loadedByTest: Object.fromEntries([
+        ['tests/liest.test.ts', ['tests/a.test.ts']],
+        ['tests/listet.test.ts', ['fixtures/']],
+        ['tests/a.test.ts', []],
       ]),
       allSources: [],
       allTests: ['tests/liest.test.ts', 'tests/listet.test.ts', 'tests/a.test.ts'],
@@ -165,9 +165,9 @@ describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet ni
     graph,
     byFile: fileToNodes(graph),
     mods: modPaths(graph),
-    importsByTest: new Map(),
+    importsByTest: {},
     listingChange: () => false,
-    loadedByTest: new Map(Object.entries(loaded).map(([t, f]) => [t, new Set(f)])),
+    loadedByTest: loaded,
     allSources: [],
     allTests,
     dateiVorhanden: () => true,
@@ -198,6 +198,6 @@ describe('TEST-selection-measured-loads: eine Spur, die weniger sieht, meldet ni
 
   it('eine Fixture ohne Leser wählt nichts und meldet KEINE Spur', () => {
     const c = lokal({ 'tests/a.test.ts': ['src/y.ts'] }, ['tests/a.test.ts']);
-    expect(planCodeLane(['beispielgraphen/z.json'], c).lane).toBe('KEINE');
+    expect(planCodeLane({ changedFiles: ['beispielgraphen/z.json'], ctx: c }).lane).toBe('KEINE');
   });
 });

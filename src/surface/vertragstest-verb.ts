@@ -76,13 +76,12 @@ export function vertragstestSatz(repoRoot: string, ids: readonly string[]): Vert
 /** Laeuft im Kindprozess: Hook registrieren, Erzeuger laden, Bericht als JSON nach stdout. */
 const KIND = `
 import { register } from 'node:module';
-import { pathToFileURL } from 'node:url';
 const hook = "export async function resolve(s, c, n) { try { return await n(s, c); } catch (e) { if (e && e.code === 'ERR_MODULE_NOT_FOUND' && (/^\\\\.\\\\.?\\\\//.test(s) || s.startsWith('file:')) && s.endsWith('.js')) return n(s.slice(0, -3) + '.ts', c); throw e; } }";
 register('data:text/javascript,' + encodeURIComponent(hook));
 const [erzeuger, auftrag] = process.argv.slice(1);
 const { satz, root, ziel } = JSON.parse(auftrag);
 const { erzeugeVertragstests } = await import(erzeuger);
-const bericht = await erzeugeVertragstests(satz, root, ziel, (z) => import(z.startsWith('/') ? pathToFileURL(z).href : z));
+const bericht = await erzeugeVertragstests({ satz, root, zielDir: ziel });
 process.stdout.write(JSON.stringify(bericht));
 `;
 

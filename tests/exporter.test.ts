@@ -34,8 +34,8 @@ import { SRS_OUTLINE, srsSection } from '../src/projections/srs.js';
 import { frameTexts } from '../src/projections/frame-texts.js';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
-const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
-  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
+const exportMarkdownDefault = (graph: Graph, view: Parameters<typeof exportMarkdown>[0]['view'], name?: string): string =>
+  exportMarkdown({ graph, view, config: DEFAULT_CONFIG, name });
 
 const REPO_ROOT = join(__dirname, '..');
 const GRAPH_JSON = join(REPO_ROOT, 'docs/graph/graphcode.graph.json');
@@ -326,7 +326,7 @@ describe('exportGraphJson / exportMarkdown (TEST-doc-export)', () => {
 
   it('CR-GC-1081: jede Sicht in de und in en; der Rahmentext folgt frameTextLanguage', () => {
     const render = (view: (typeof MARKDOWN_VIEWS)[number], frameTextLanguage: 'de' | 'en'): string =>
-      exportMarkdown(graph, view, { ...DEFAULT_CONFIG, frameTextLanguage }, 'test');
+      exportMarkdown({ graph, view, config: { ...DEFAULT_CONFIG, frameTextLanguage }, name: 'test' });
     for (const view of MARKDOWN_VIEWS) {
       const de = render(view, 'de');
       const en = render(view, 'en');

@@ -11,22 +11,27 @@
 import { z } from 'zod/v4';
 
 /** Ein Element des flachen Graphen: Felder direkt oder unter `attributes`. */
-export interface KongruenzElement {
-  id: string;
-  type: string;
-  realRef?: unknown;
-  attributes?: Record<string, unknown>;
-}
-export interface KongruenzGraph {
-  elements: KongruenzElement[];
-  traces?: { source: string; target: string; type: string }[];
-}
+const KongruenzElementSchema = z.object({
+  id: z.string(),
+  type: z.string(),
+  realRef: z.unknown().optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
+});
+const KongruenzGraphSchema = z.object({
+  elements: z.array(KongruenzElementSchema),
+  traces: z.array(z.object({ source: z.string(), target: z.string(), type: z.string() })).optional(),
+});
 /** Der Teil des Readiness-Berichts, den das Urteil liest. */
-export interface KongruenzReadiness {
-  violationsByRule?: Record<string, number>;
-  skipped?: string[];
-  importCoverage?: { endpoints: number; assigned: number } | null;
-}
+const KongruenzReadinessSchema = z.object({
+  violationsByRule: z.record(z.string(), z.number()).optional(),
+  skipped: z.array(z.string()).optional(),
+  importCoverage: z.object({ endpoints: z.number(), assigned: z.number() }).nullable().optional(),
+});
+export type KongruenzElement = z.infer<typeof KongruenzElementSchema>;
+export type KongruenzGraph = z.infer<typeof KongruenzGraphSchema>;
+export type KongruenzReadiness = z.infer<typeof KongruenzReadinessSchema>;
+/** Anfrage an `codeVerdict`: der Readiness-Bericht und der flache Graph. */
+export const CodeUrteilAnfrageSchema = z.object({ readiness: KongruenzReadinessSchema, graph: KongruenzGraphSchema });
 /** Der Vertrag des Urteils (SCHEMA-code-urteil): ein Leser ausserhalb des Repos parst damit an seiner Grenze. */
 export const BindungSchema = z.object({ leafFuncs: z.number().int(), bound: z.number().int(), pct: z.number().nullable() });
 export const CodeVerdictSchema = z.object({
@@ -57,7 +62,7 @@ export function binding(graph: KongruenzGraph): Bindung {
 }
 
 /** Das Urteil nennt IMMER seine Reichweite — nie nur das Wort. */
-export function codeVerdict(r: KongruenzReadiness, graph: KongruenzGraph): CodeVerdict {
+export function codeVerdict({ readiness: r, graph }: z.infer<typeof CodeUrteilAnfrageSchema>): CodeVerdict {
   const rc = Object.entries(r.violationsByRule ?? {}).filter(([id]) => id.startsWith('RC-'));
   const nieGelaufen = (r.skipped ?? []).filter((s) => s.startsWith('rule:RC-'));
   const cov = r.importCoverage ?? { endpoints: 0, assigned: 0 };

@@ -28,13 +28,13 @@ describe('CR-GC-983: generationStep parst den Schritt', () => {
 });
 
 describe('CR-GC-983: laufUrteil parst das Urteil', () => {
-  const lauf = { status: 1, signal: null, bericht: JSON.stringify({ testResults: [{ name: '/r/a.test.ts', status: 'failed' }] }) };
+  const lauf = { status: 1, signal: null, bericht: JSON.stringify({ testResults: [{ name: '/r/a.test.ts', status: 'failed' }] }), wurzel: '/r' };
 
-  it('lehnt ein Urteil ab, dessen rote Dateien keine Texte sind', () => {
-    expect(() => laufUrteil(lauf, (() => 42) as unknown as (abs: string) => string)).toThrow();
+  it('lehnt eine Anfrage ab, deren Wurzel kein Text ist', () => {
+    expect(() => laufUrteil({ ...lauf, wurzel: 42 as never })).toThrow();
   });
 
-  it('liefert fuer eine gueltige Abbildung das Urteil', () => {
-    expect(laufUrteil(lauf, (abs) => abs.replace('/r/', ''))).toEqual({ beleg: true, rot: ['a.test.ts'], gesamt: 1 });
+  it('nennt die roten Dateien relativ zur Wurzel', () => {
+    expect(laufUrteil(lauf)).toEqual({ beleg: true, rot: ['a.test.ts'], gesamt: 1 });
   });
 });

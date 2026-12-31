@@ -56,12 +56,18 @@ Jede dieser Funktionen nimmt ihre Anfrage als ein Objekt, so wie ihr Vertrag sie
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Testlauf-Urteil:** Statt der Funktion `relativ` nennt die Anfrage die Wurzel (`wurzel`), gegen die die Namen der roten Dateien gekürzt werden. Bei einem CI-Lauf auf einem anderen Rechner leitet der Aufrufer sie aus den Namen im Bericht ab.
+- **Vertragstests:** Die Ladefunktion entfällt, der Erzeuger lädt selbst. Ein Paketvertrag wird aus der Zieldatei des Exports im Zielrepo geladen; bei Paketen mit eigener `node`-Variante eines Exports kann das eine andere Datei sein als vorher.
+- **Testspur:** Der Prüfkontext trägt Listen und Verzeichnisse statt `Map` und `Set`, weil der Vertragstest-Erzeuger diese Typen nicht kennt.
+- **Audit-Projektion:** Anfrage sind die gelesenen Einträge und die Schalter. Die Werkzeugeingabe von `audit_trail` prüft weiter `AuditTrailInputSchema` im Code; im Modell hat dieser Vertrag keinen Fluss mehr, Element und Vertragstest sind entfernt.
+- **Code-Urteil:** Die Anfrage kommt vom Leser außerhalb des Repos. Dafür bekam die Funktion eine eigene Wirkkette „Code-Urteil für externe Leser"; in der Kette der Skill-Berichte hätte der zweite Akteurseingang deren Auslöser aufgehoben und fünf andere Typbindungen ungeprüft gemacht.
+- **Abgelöste Verträge:** Der reine Satz der Vertragstests steht nur noch als Feld der neuen Anfrage; sein Element und sein Vertragstest sind entfernt.
+
+**Inkompatible Änderungen** (Name und Pfad bleiben, die Signatur nimmt ein Objekt): `codeVerdict`, `exportMarkdown`, `materializeTrajectory` (Exporte des Pakets); intern `laufUrteil`, `schlupfVon`, `planCodeLane`, `erzeugeVertragstests`, `projectAuditEntries`.
 
 ---
 

@@ -51,8 +51,8 @@ import type { MutateCommand } from '@sigloch/contracts/harness';
 import { deriveHostPort, HOST_ENTRY } from '../src/surface/scaffold-templates.js';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
-const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
-  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
+const exportMarkdownDefault = (graph: Graph, view: Parameters<typeof exportMarkdown>[0]['view'], name?: string): string =>
+  exportMarkdown({ graph, view, config: DEFAULT_CONFIG, name });
 
 // Startzeile mit fester Version (CR-GC-378) — gegen die Konstante, nicht gegen ein Literal.
 

@@ -29,15 +29,15 @@ describe('kongruenz: Bindungsquote und Code-Urteil', () => {
     const graph = { elements: [{ id: 'FUNC-a', type: 'FUNC', realRef: { file: 'src/a.ts' } }], traces: [] };
     const reichweite = { endpoints: 10, assigned: 9 };
 
-    const nichtPruefbar = codeVerdict({ skipped: ['rule:RC-01'], importCoverage: reichweite }, graph);
+    const nichtPruefbar = codeVerdict({ readiness: { skipped: ['rule:RC-01'], importCoverage: reichweite }, graph });
     expect(nichtPruefbar.verdict).toBe('nicht pruefbar');
     expect(nichtPruefbar.why).toContain('RC-01');
 
-    const gedriftet = codeVerdict({ skipped: [], violationsByRule: { 'RC-02': 3, 'R-20': 7 }, importCoverage: reichweite }, graph);
+    const gedriftet = codeVerdict({ readiness: { skipped: [], violationsByRule: { 'RC-02': 3, 'R-20': 7 }, importCoverage: reichweite }, graph });
     expect(gedriftet.verdict).toBe('gedriftet');
     expect(gedriftet.rcViolations).toEqual({ 'RC-02': 3 });
 
-    const kongruent = codeVerdict({ skipped: [], violationsByRule: { 'R-20': 7 }, importCoverage: reichweite }, graph);
+    const kongruent = codeVerdict({ readiness: { skipped: [], violationsByRule: { 'R-20': 7 }, importCoverage: reichweite }, graph });
     expect(kongruent.verdict).toBe('kongruent');
     // Der Kern: auch das gruene Urteil traegt die Reichweite — ein Gate, das ohne Bindung "gruen" meldet,
     // ist schlimmer als keins.
@@ -46,7 +46,7 @@ describe('kongruenz: Bindungsquote und Code-Urteil', () => {
     expect(kongruent.why).toContain('90 % Reichweite');
 
     // Ohne Bindung und ohne aufloesbare Quelldatei gibt es nichts zu pruefen — kein falsches Gruen.
-    const leer = codeVerdict({ skipped: [], violationsByRule: {}, importCoverage: { endpoints: 0, assigned: 0 } }, { elements: [], traces: [] });
+    const leer = codeVerdict({ readiness: { skipped: [], violationsByRule: {}, importCoverage: { endpoints: 0, assigned: 0 } }, graph: { elements: [], traces: [] } });
     expect(leer.verdict).toBe('nicht pruefbar');
   });
 });

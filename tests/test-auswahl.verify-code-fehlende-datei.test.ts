@@ -47,8 +47,8 @@ describe('TEST-verify-code-fehlende-datei: verify:code', () => {
       graph: leseSnapshot(fixture).graph,
       byFile: fileToNodes(leseSnapshot(fixture).graph),
       mods: modPaths(leseSnapshot(fixture).graph),
-      importsByTest: new Map(),
-      loadedByTest: new Map([[DA, new Set<string>()]]),
+      importsByTest: {},
+      loadedByTest: { [DA]: [] },
       listingChange: () => false,
       allSources: ['src/x/thing.ts'],
       allTests: [DA],
@@ -57,7 +57,7 @@ describe('TEST-verify-code-fehlende-datei: verify:code', () => {
 
   it('nennt den TEST mit der fehlenden Datei und ihrem Pfad, und faehrt sie nicht', () => {
     const sel = selectForChange(['src/x/thing.ts'], ctx());
-    const plan = planCodeLane(['src/x/thing.ts'], ctx());
+    const plan = planCodeLane({ changedFiles: ['src/x/thing.ts'], ctx: ctx() });
 
     expect(sel.unresolvedTests).toEqual(['TEST-fehlt']);
     expect(sel.files).toEqual([DA]);

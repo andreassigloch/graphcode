@@ -37,7 +37,7 @@
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { buildContext, changeSetFor, planCodeLane } from '../dist/projections/test-selection-audit.js';
 import { laufUrteil } from '../dist/projections/test-schlupf.js';
 import { meldeZurueck, meldungsZeile } from './aenderung-melden.mjs';
@@ -65,7 +65,7 @@ function changedFiles() {
 
 const files = changedFiles();
 const ctx = buildContext(repoRoot);
-const result = planCodeLane(files, ctx, { modelTests: MODEL_TESTS });
+const result = planCodeLane({ changedFiles: files, ctx, modelTests: MODEL_TESTS });
 for (const line of result.lines) console.error(line);
 
 if (result.command === null) {
@@ -86,8 +86,7 @@ const args = result.lane === 'VOLL' ? ['vitest', 'run', ...reporter] : ['vitest'
 const res = spawnSync('npx', args, { stdio: 'inherit', cwd: repoRoot });
 // CR-GC-854: rot oder grün aus Bericht UND Exit — ein Lauf ohne Bericht ist rot, auch mit exit 0.
 const urteil = laufUrteil(
-  { status: res.status, signal: res.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined },
-  (abs) => relative(repoRoot, abs),
+  { status: res.status, signal: res.signal, bericht: existsSync(bericht) ? readFileSync(bericht, 'utf8') : undefined, wurzel: repoRoot },
 );
 
 // CR-GC-800: die Spur meldet zurück — Änderung und Lauf gehen an `graph_test_ingest`. Ein

@@ -260,7 +260,7 @@ describe.skipIf(!existsSync(trail))(REAL_TRAIL, () => {
 
     expect(raw.length, 'no audit records to measure against').toBeGreaterThan(0);
 
-    const projected = projectAuditEntries(raw);
+    const projected = projectAuditEntries({ entries: raw });
     const before = bytes({ entries: raw });
     const after = bytes({ entries: projected });
 
@@ -316,7 +316,7 @@ describe.skipIf(!existsSync(trail))(REAL_TRAIL, () => {
     };
 
     const before = bytes({ entries: [record] });
-    const after = bytes({ entries: projectAuditEntries([record]) });
+    const after = bytes({ entries: projectAuditEntries({ entries: [record] }) });
     expect(
       after,
       `${(after / 1024).toFixed(1)} KB projected vs ${(before / 1024).toFixed(1)} KB raw`,
@@ -345,7 +345,7 @@ describe.skipIf(!existsSync(trail))(REAL_TRAIL, () => {
       ],
     };
 
-    const [projected] = projectAuditEntries([record]);
+    const [projected] = projectAuditEntries({ entries: [record] });
     const violations = projected.violations as Array<Record<string, unknown>>;
 
     // error first and complete — a rejection must stay explainable from the default answer.
@@ -376,6 +376,6 @@ describe.skipIf(!existsSync(trail))(REAL_TRAIL, () => {
           return [];
         }
       });
-    expect(projectAuditEntries(raw)).toHaveLength(raw.length);
+    expect(projectAuditEntries({ entries: raw })).toHaveLength(raw.length);
   });
 });

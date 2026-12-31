@@ -15,8 +15,8 @@ import { exportMarkdown } from '../src/projections/exporter.js';
 import { DEFAULT_CONFIG } from '../src/kernel/config.js';
 
 // CR-GC-1078: exportMarkdown verlangt die Repo-Konfiguration; dieser Test reicht die Vorgabe beim Laden durch.
-const exportMarkdownDefault = (graph: Parameters<typeof exportMarkdown>[0], view: Parameters<typeof exportMarkdown>[1], name?: string): string =>
-  exportMarkdown(graph, view, DEFAULT_CONFIG, name);
+const exportMarkdownDefault = (graph: Graph, view: Parameters<typeof exportMarkdown>[0]['view'], name?: string): string =>
+  exportMarkdown({ graph, view, config: DEFAULT_CONFIG, name });
 
 const n = (uid: string, type: string, name: string, attributes: Record<string, unknown> = {}, description = `${name}.`) => ({
   uid,
@@ -141,7 +141,7 @@ describe('TEST-view-fmea: die Sicht zeigt Ort, Prioritaet, Traeger und Nachweis 
 
 describe('TEST-view-fmea-config: die Sicht liest Schwelle und AP-Tabelle der Repo-Konfiguration (CR-GC-1078)', () => {
   const mitSchwelle = (riskRpn: number | null): string =>
-    exportMarkdown(GRAPH, 'fmea', { ...DEFAULT_CONFIG, metricPolicy: { ...DEFAULT_CONFIG.metricPolicy, riskRpn } }, 'x');
+    exportMarkdown({ graph: GRAPH, view: 'fmea', config: { ...DEFAULT_CONFIG, metricPolicy: { ...DEFAULT_CONFIG.metricPolicy, riskRpn } }, name: 'x' });
 
   it('Vorgabe-Schwelle: RPN 32 ist Low', () => {
     expect(mitSchwelle(DEFAULT_CONFIG.metricPolicy.riskRpn)).toMatch(/Kleines Risiko[^\n]*\| 32 \| Low \|/);
