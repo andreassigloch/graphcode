@@ -32,7 +32,7 @@ describe('wrappedSymbols: umhüllendes Schema in derselben Datei (CR-GC-1006)', 
   it('src/projections/metrics.ts: die Symbole der drei Metrik-Verträge, nicht das umhüllende selbst', () => {
     const f = files['src/projections/metrics.ts'];
     expect(f.parsedSymbols).toContain('GraphMetricsAnswerSchema');
-    expect(f.wrappedSymbols).toEqual(expect.arrayContaining(['ChainMetrics', 'FunctionCriticality', 'ModuleMetrics']));
+    expect(f.wrappedSymbols).toEqual(expect.arrayContaining(['ChainMetrics', 'FunctionCriticalityList', 'ModuleMetricsList']));
     expect(f.wrappedSymbols).not.toContain('GraphMetricsAnswerSchema');
   });
 

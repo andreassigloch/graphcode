@@ -51,7 +51,7 @@
  */
 import { existsSync } from 'node:fs';
 import { z } from 'zod/v4';
-import { RuleViolationSchema, type RuleViolation } from '@sigloch/contracts/harness';
+import { RuleViolationSchema, RuleViolationsSchema, type RuleViolation, type RuleViolations } from '@sigloch/contracts/harness';
 import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 import {
   ALL_RULE_DEFS,
@@ -86,7 +86,7 @@ export const SKIPPED_RULE_PREFIX = 'rule:';
  * die nicht ausgewertete Differenz nur als Konstante pflegen.
  */
 export const EvaluateAllAnfrageSchema = z.object({
-  evaluateRules: z.function({ input: [], output: z.array(RuleViolationSchema) }),
+  evaluateRules: z.function({ input: [], output: RuleViolationsSchema }),
   getGraph: z.function({ input: [], output: GraphSchema }),
   getRepoRoot: z.function({ input: [], output: z.string() }),
   /** Die Regel-IDs, die diese Harness registriert hat (`GraphCodeHarness.getLoadedRuleIds`). */
@@ -338,10 +338,6 @@ export function readinessOf(evaluation: Evaluation): ReadinessReport {
   return bericht;
 }
 
-/** Die Anfrage an `stripViolationContext`: die Befunde, wie die Auswertung sie liefert (CR-GC-1179). */
-export const StripViolationContextAnfrageSchema = z.array(RuleViolationSchema);
-export type StripViolationContextAnfrage = z.infer<typeof StripViolationContextAnfrageSchema>;
-
 /** Die Antwort von `stripViolationContext`: dieselben Befunde in derselben Reihenfolge, jeder ohne `context` (CR-GC-1179). */
 export const StripViolationContextAntwortSchema = z.array(RuleViolationSchema.omit({ context: true }));
 export type StripViolationContextAntwort = z.infer<typeof StripViolationContextAntwortSchema>;
@@ -377,9 +373,6 @@ export const GroupedViolationSchema = z.strictObject({
 });
 export type GroupedViolation = z.infer<typeof GroupedViolationSchema>;
 
-/** Anfrage von `groupViolationsByRule`: die Befunde des Gates. */
-export const GroupViolationsByRuleAnfrageSchema = z.array(RuleViolationSchema);
-
 /** Antwort von `groupViolationsByRule`: die gefalteten Befunde. */
 export const GroupViolationsByRuleAntwortSchema = z.array(GroupedViolationSchema);
 
@@ -403,7 +396,7 @@ export const GroupViolationsByRuleAntwortSchema = z.array(GroupedViolationSchema
  * Reihenfolge = Fundreihenfolge — dieselbe Eingabe ergibt dieselbe Ausgabe, sonst wären
  * Ranking, Test und Replay nicht mehr vergleichbar.
  */
-export function groupViolationsByRule(violations: z.infer<typeof GroupViolationsByRuleAnfrageSchema>): z.infer<typeof GroupViolationsByRuleAntwortSchema> {
+export function groupViolationsByRule(violations: RuleViolations): z.infer<typeof GroupViolationsByRuleAntwortSchema> {
   const groups = new Map<string, GroupedViolation>();
   for (const v of violations) {
     // Nur die uid als GANZES Token ersetzen, nie als Teilstück eines längeren

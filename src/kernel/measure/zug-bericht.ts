@@ -28,8 +28,8 @@ import {
   functionCriticality,
   riskCarriers,
   ChainMetrics,
-  ModuleMetrics,
-  FunctionCriticality,
+  ModuleMetricsList,
+  FunctionCriticalityList,
   RiskCarriers,
   MetricPolicySchema,
   type MetricPolicy,
@@ -48,8 +48,8 @@ const Kennungen = z.array(z.string());
  */
 export const MetricsAfter = z.object({
   chains: ChainMetrics.shape.chains,
-  modules: z.array(ModuleMetrics),
-  functions: z.array(FunctionCriticality),
+  modules: ModuleMetricsList,
+  functions: FunctionCriticalityList,
   riskCarriers: RiskCarriers,
   removed: z.object({ chains: Kennungen, modules: Kennungen, functions: Kennungen, risks: Kennungen, surface: Kennungen }),
 });

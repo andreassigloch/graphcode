@@ -1,8 +1,8 @@
-// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-strip-violation-context-anfrage → src/kernel/evaluation.ts#StripViolationContextAnfrageSchema. Nicht von Hand ändern, neu erzeugen.
+// erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-regelbefunde → packages/contracts/src/harness/index.ts#RuleViolationsSchema. Nicht von Hand ändern, neu erzeugen.
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
-import { StripViolationContextAnfrageSchema as S } from '../../src/kernel/evaluation.js';
+import { RuleViolationsSchema as S } from '@sigloch/contracts/harness';
 
 const INHALT_HASH = 'f444e113341ea3faf3ab8d4697e16fa73fa0b2d832ab3b5bbcd96b7653b2441d';
 
@@ -14,7 +14,7 @@ const bei = (weg: Array<[string, (string | number)?]>): Z =>
     return k === undefined ? (d[art] as Z) : (d[art] as Record<string | number, Z>)[k]!;
   }, S as unknown as Z);
 
-describe('Vertrag SCHEMA-strip-violation-context-anfrage', () => {
+describe('Vertrag SCHEMA-regelbefunde', () => {
   it("nimmt das Beispiel an", () => {
     expect(S.parse([{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}])).toEqual([{"ruleId":"beispiel","severity":"error","message":"beispiel","elementId":"beispiel","fixHint":"beispiel","context":"beliebig"}]);
   });

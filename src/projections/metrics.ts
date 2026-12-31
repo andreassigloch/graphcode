@@ -47,8 +47,8 @@ import {
   ConstraintCarriers,
   RequirementScope,
   RiskCarriers,
-  ModuleMetrics,
-  FunctionCriticality,
+  ModuleMetricsList,
+  FunctionCriticalityList,
   MetricPolicySchema,
 } from '@sigloch/contracts/se';
 import { PolicySourceSchema } from '../kernel/config.js';
@@ -73,7 +73,7 @@ export const GraphMetricsInputSchema = z.looseObject({
  * behaelt ihren eigenen Vertrag aus contracts oder se-engine.
  */
 export const GraphMetricsAnswerSchema = z.object({
-  modules: z.array(ModuleMetrics),
+  modules: ModuleMetricsList,
   /**
    * CR-GC-518: Kritikalitaet je FUNC — Wirkketten und Use Cases darueber (CR-SM-314).
    *
@@ -81,7 +81,7 @@ export const GraphMetricsAnswerSchema = z.object({
    * Grundgesamtheit auf einem anderen Baum. MOD ist der Abhaengigkeitsbaum, FUNC der
    * Wertbaum, und sie spiegeln einander ausdruecklich nicht.
    */
-  functions: z.array(FunctionCriticality),
+  functions: FunctionCriticalityList,
   /**
    * CR-GC-767: eine Zeile je FCHAIN — die Kennzahlen, oder `reasons` statt jeder Zahl, wenn
    * die Kette nicht bewertbar ist. Graph-Reihenfolge, keine Rangfolge: die Zahl urteilt nicht.

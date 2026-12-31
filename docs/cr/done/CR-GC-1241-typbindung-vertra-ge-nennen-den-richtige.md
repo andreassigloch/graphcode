@@ -70,10 +70,13 @@ keine
 - **Kontextgrenze:** Der Vertrag hängt nur noch an der Anfrage für die Leitplanken; dort wird er jetzt geprüft, sonst entstünde ein neuer Befund RC-04.
 - **Ein Test nachgezogen:** `tests/conformance.wrapped-symbols.test.ts` nahm die Config als äußersten Vertrag der Datei an. Das ist jetzt die geladene Config.
 - **Rot-Probe:** `name` in der Ontologie-Beschreibung umbenannt und den Eintrag der lebenden Sitzungen auf Text gestellt: Die Bindung wird rot. Bei Config und Zielprofil leitet der Code seinen Typ aus dem Vertrag ab; dort wird nicht die Bindung rot, sondern jeder Verwender.
+- **Listenverträge aus den Paketen** (CR-SM-546, contracts 12.26.0, graphcode-client 3.5.0): Die drei vorhandenen Verträge für Kritikalität, Modulkennzahlen und Marken zeigen jetzt auf die Liste statt auf den Eintrag. Kein neuer Knoten: Jeder trägt nur einen Fluss, der Eintragsvertrag wäre ohne Fluss.
+- **SCHEMA-regelbefunde neu:** die Befundliste, die die Marken-Rechnung nimmt. Zwei lokale Nachbauten derselben Liste (Anfrage der Faltung, Anfrage der Kontextentfernung) sind samt Vertragstest entfernt, ihre Flüsse tragen den Paketvertrag. Die Fokusmenge bleibt: Ihre Befundform schreibt die Felder anders.
+- **Ein zweiter Test nachgezogen:** `tests/conformance.wrapped-symbols.test.ts` nennt die Listenverträge.
 
 ## Stand
 
-Sieben der zehn Funktionen sind gebunden und aus der Altlast-Liste. Offen sind FUNC-function-criticality, FUNC-module-metrics und FUNC-score-completeness: Ihre Listenverträge sind in sigloch-modules gebaut (CR-SM-546), aber nicht veröffentlicht. Nach der Veröffentlichung: Untergrenzen beider Pakete heben, Verträge umhängen, drei Einträge streichen, CR schließen.
+Alle zehn Funktionen sind gebunden, ihre Einträge stehen nicht mehr in der Altlast-Liste. Typbindung: 71 gebunden, 29 Altlast, 53 nicht prüfbar. Regellauf: 0 Fehler, RC-08, RC-09, RC-12 und RC-13 bei 0, RC-04 von 71 auf 70. `npm run verify:code` fuhr wegen der Sperrdatei die volle Suite: 618 Dateien, 17254 Tests, grün.
 
 ---
 
