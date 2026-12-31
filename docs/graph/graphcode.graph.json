@@ -1960,6 +1960,12 @@
       "description": "docs/cr/open/CR-GC-1248-private-konzepte-und-arbeitssta-nde-aus-.md"
     },
     {
+      "id": "CR-GC-1249",
+      "type": "CR",
+      "name": "README folgt der obersten Modellebene – Was, Warum, Wie, dann Installation",
+      "description": "docs/cr/open/CR-GC-1249-readme-folgt-der-obersten-modellebene-wa.md"
+    },
+    {
       "id": "CR-GC-125",
       "type": "CR",
       "name": "Readiness-Modell definieren & realisieren (Phase/Impl/INCOSE)",
@@ -65600,5 +65606,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2525
+  "graphVersion": 2526
 }
