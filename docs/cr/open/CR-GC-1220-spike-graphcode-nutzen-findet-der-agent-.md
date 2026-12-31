@@ -33,6 +33,10 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
 
+- **Teilergebnis (31.12.2026, ohne Modell-Lauf):** Fester Suchlauf über 25 gebaute CRs. Recall@5 Dateien: Stichwort 0,46, Graph 0,42, beides 0,47. Funktionen: 0,34, 0,12 (nachträglich korrigiert 0,22), 0,20. Bericht: `bok/docs/konzept/spike-suche-graph-stichwort.md`.
+- **Empfehlung daraus:** Stichwortsuche als Einstieg, Graph zum Erweitern und Prüfen.
+- **Bleibt offen:** der Vergleich mit einem suchenden Agenten. Er ist kostenpflichtig und braucht die Freigabe des Autors.
+
 ---
 
 ## Umfang laut `graph_impact`
