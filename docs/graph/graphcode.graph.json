@@ -1781,6 +1781,66 @@
       "commitRef": "df2a9d0"
     },
     {
+      "id": "CR-GC-1230",
+      "type": "CR",
+      "name": "Bau: Jede Funktion gehört zu einem Funktionsblock",
+      "description": "docs/cr/open/CR-GC-1230-bau-jede-funktion-geho-rt-zu-einem-funkt.md"
+    },
+    {
+      "id": "CR-GC-1231",
+      "type": "CR",
+      "name": "Bau: Befund einordnen als eine Funktion",
+      "description": "docs/cr/open/CR-GC-1231-bau-befund-einordnen-als-eine-funktion.md"
+    },
+    {
+      "id": "CR-GC-1232",
+      "type": "CR",
+      "name": "Bau: Steuerwert und Zug-Bericht kommen fertig aus dem Messwerk",
+      "description": "docs/cr/open/CR-GC-1232-bau-steuerwert-und-zug-bericht-kommen-fe.md"
+    },
+    {
+      "id": "CR-GC-1233",
+      "type": "CR",
+      "name": "Bau: Sitzungsgedächtnis als eine Funktion mit Vertrag",
+      "description": "docs/cr/open/CR-GC-1233-bau-sitzungsgeda-chtnis-als-eine-funktio.md"
+    },
+    {
+      "id": "CR-GC-1234",
+      "type": "CR",
+      "name": "Bau: Das Gate nennt durchgelassene Fehler und rechnet Züge auf einer Kopie",
+      "description": "docs/cr/open/CR-GC-1234-bau-das-gate-nennt-durchgelassene-fehler.md"
+    },
+    {
+      "id": "CR-GC-1235",
+      "type": "CR",
+      "name": "Bau: Snapshot und Export-Marke lesen",
+      "description": "docs/cr/open/CR-GC-1235-bau-snapshot-und-export-marke-lesen.md"
+    },
+    {
+      "id": "CR-GC-1236",
+      "type": "CR",
+      "name": "Bau: Auskunft über Paket, Sperre, Name und Viewer",
+      "description": "docs/cr/open/CR-GC-1236-bau-auskunft-u-ber-paket-sperre-name-und.md"
+    },
+    {
+      "id": "CR-GC-1237",
+      "type": "CR",
+      "name": "Bau: Ein Werkzeug, eine Anbindung",
+      "description": "docs/cr/open/CR-GC-1237-bau-ein-werkzeug-eine-anbindung.md"
+    },
+    {
+      "id": "CR-GC-1238",
+      "type": "CR",
+      "name": "Bau: Harness, Hook-System und Host-Brücke als Funktionen",
+      "description": "docs/cr/open/CR-GC-1238-bau-harness-hook-system-und-host-bru-cke.md"
+    },
+    {
+      "id": "CR-GC-1239",
+      "type": "CR",
+      "name": "Bau: Verlauf, Testauswahl und Protokoll-Leser",
+      "description": "docs/cr/open/CR-GC-1239-bau-verlauf-testauswahl-und-protokoll-le.md"
+    },
+    {
       "id": "CR-GC-124",
       "type": "CR",
       "name": "OpenCode-Execution: agent-agnostic 2nd client, headless BYOK",
@@ -1788,6 +1848,12 @@
       "status": "done",
       "created_at": "2026-06-17T00:00:00.000Z",
       "commitRef": "fccbc71"
+    },
+    {
+      "id": "CR-GC-1240",
+      "type": "CR",
+      "name": "Bau: Offene Reste aus CR-GC-1226",
+      "description": "docs/cr/open/CR-GC-1240-bau-offene-reste-aus-cr-gc-1226.md"
     },
     {
       "id": "CR-GC-125",
@@ -31475,6 +31541,206 @@
       "created_at": "2026-06-17T00:00:00.000Z"
     },
     {
+      "source": "CR-GC-1230",
+      "target": "FUNC-agent-loop",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1230",
+      "target": "FUNC-stand-verlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1230",
+      "target": "FUNC-typbindung-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1231",
+      "target": "FUNC-fokusmenge-bilden",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1231",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1231",
+      "target": "FUNC-take-steering-snapshot",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1231",
+      "target": "FUNC-vorschlag",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1232",
+      "target": "FUNC-graph-readiness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1232",
+      "target": "FUNC-graph-suggest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1232",
+      "target": "FUNC-take-steering-snapshot",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1232",
+      "target": "FUNC-zug-bericht",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1233",
+      "target": "FUNC-graph-generate-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1233",
+      "target": "FUNC-graph-mutate-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1233",
+      "target": "FUNC-graph-suggest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1233",
+      "target": "FUNC-vorschlag",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1234",
+      "target": "FUNC-evaluate-rules",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1234",
+      "target": "FUNC-import-sysml-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1234",
+      "target": "FUNC-mutate",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1234",
+      "target": "FUNC-stand-verlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1235",
+      "target": "FUNC-apply-reseed",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1235",
+      "target": "FUNC-export-marker",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1235",
+      "target": "FUNC-graph-export-snapshot",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1235",
+      "target": "FUNC-import",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1235",
+      "target": "FUNC-rewind",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1236",
+      "target": "FUNC-claim-store-lock",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1236",
+      "target": "FUNC-collect-status",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1236",
+      "target": "FUNC-installierte-contracts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1236",
+      "target": "FUNC-upgrade",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1237",
+      "target": "FUNC-bind-tools",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1237",
+      "target": "FUNC-import-code-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1237",
+      "target": "FUNC-rules-tool",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1237",
+      "target": "FUNC-test-ingest",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1237",
+      "target": "FUNC-tool-context",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1238",
+      "target": "FUNC-create-harness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1238",
+      "target": "FUNC-hook-system",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1238",
+      "target": "FUNC-serve-sse",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1239",
+      "target": "FUNC-merge-nodes",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1239",
+      "target": "FUNC-select-tests",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1239",
+      "target": "FUNC-stand-verlauf",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1239",
+      "target": "FUNC-tool-context",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-124",
       "target": "FUNC-serve-stdio",
       "type": "relation",
@@ -31506,6 +31772,21 @@
       "type": "relation",
       "weight": 1,
       "created_at": "2026-06-17T00:00:00.000Z"
+    },
+    {
+      "source": "CR-GC-1240",
+      "target": "FUNC-extract-code-facts",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1240",
+      "target": "FUNC-live-test-cases",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1240",
+      "target": "FUNC-test-ingest",
+      "type": "relation"
     },
     {
       "source": "CR-GC-125",
@@ -59883,5 +60164,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2435
+  "graphVersion": 2447
 }

@@ -36,6 +36,24 @@ Ersetzt die am 26.12.2026 als Altbestand verworfenen CR-GC-1180 bis 1183 und 118
 ## Nicht im Umfang
 Umlagern bestehender Funktionen zwischen den Blöcken (eigener Schritt danach). Feste Werte (Leitlinie §2). Die Rollenteilung in `se-bau` (CR-GC-1219, gestoppt).
 
+## Schnitt
+
+Ein Teil-CR je Thema, gebaut in der Reihenfolge der Nummern. `CR -relation-> CR` ist nach R-18 nicht zulässig, darum steht die Reihenfolge hier.
+
+| CR | Thema |
+|---|---|
+| CR-GC-1230 | Jede Funktion gehört zu einem Funktionsblock |
+| CR-GC-1231 | Befund einordnen |
+| CR-GC-1232 | Steuerwert und Zug-Bericht |
+| CR-GC-1233 | Sitzungsgedächtnis |
+| CR-GC-1234 | Gate-Antwort und Züge auf einer Kopie |
+| CR-GC-1235 | Snapshot und Export-Marke |
+| CR-GC-1236 | Paket, Sperre, Name, Viewer |
+| CR-GC-1237 | Ein Werkzeug, eine Anbindung |
+| CR-GC-1238 | Harness, Hook-System, Host-Brücke |
+| CR-GC-1239 | Verlauf, Testauswahl, Protokoll-Leser |
+| CR-GC-1240 | Offene Reste aus CR-GC-1226 |
+
 ---
 
 ## Entscheidungen
