@@ -24,7 +24,6 @@
  *
  * @author andreas@siglochconsulting
  */
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -39,6 +38,7 @@ import { createHarness } from './create-harness.js';
 import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { MCPToolRegistrySchema, type MCPToolRegistry } from '../kernel/tool-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
+import { rufeGit } from '../projections/git.js';
 
 /**
  * Woher die Urteilsschwellen dieses Laufs kommen — nie zu erraten, immer im Ergebnis.
@@ -143,8 +143,8 @@ function codeStamp(): { sha: string; dirty: boolean } {
   let dir = dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 8 && !existsSync(join(dir, '.git')); i++) dir = dirname(dir);
   try {
-    const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
-    const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf8' }).trim().length > 0;
+    const sha = rufeGit({ argumente: ['rev-parse', '--short', 'HEAD'], ordner: dir }).trim();
+    const dirty = rufeGit({ argumente: ['status', '--porcelain'], ordner: dir }).trim().length > 0;
     return { sha, dirty };
   } catch {
     // Kein git (Tarball-Installation) — ein leerer Stempel ist ehrlicher als ein erfundener.

@@ -29,6 +29,7 @@ import {
 } from './gve-sessions.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 import { AufrufOhneDatenSchema } from './aufruf-ohne-daten-contract.js';
+import { ViewerAnfrageSchema, ViewerKonfigurationSchema } from './viewer-config-contract.js';
 
 /**
  * A path in its physical form — the only form two processes can compare. A path
@@ -131,10 +132,12 @@ async function probeViewer(
   if (!existsSync(urlFile)) return null;
   const url = readFileSync(urlFile, 'utf8').trim();
   try {
-    const res = await (deps.fetchImpl ?? fetch)(new URL('api/config', url), {
+    const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
-    const served = res.ok ? ((await res.json()) as { repoRoot?: unknown }).repoRoot : undefined;
+    const roh: unknown = res.ok ? await res.json() : {};
+    if (roh === null) throw new TypeError('api/config antwortet mit null'); // wie keine Antwort
+    const served = ViewerKonfigurationSchema.safeParse(roh).data?.repoRoot;
     return { url, servedBy: typeof served === 'string' ? served : null };
   } catch {
     return null; // Stale file from a crashed instance — no viewer answering.

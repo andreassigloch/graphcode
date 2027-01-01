@@ -21,12 +21,12 @@
  * @author andreas@siglochconsulting
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { join, dirname, normalize, relative } from 'node:path';
 import { z } from 'zod';
 import { GraphSchema, type Graph, type GraphNode } from '@sigloch/graph-api-core';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '../kernel/measure/test-selection.js';
+import { rufeGit } from './git.js';
 
 /** Änderungen hieran wirken auf JEDEN Test — sie können nie selektiv laufen. */
 const FULL_RUN_TRIGGERS = [/^package(-lock)?\.json$/, /^tsconfig/, /^vitest\.config\./];
@@ -495,7 +495,7 @@ export type Potential = z.infer<typeof PotentialSchema>;
 
 /** M8 — was die Auswahl über die letzten `n` Commits an Dateiläufen gespart hätte. */
 export function potential(repoRoot: string, ctx: AuditContext, commits: number): Potential {
-  const git = (args: string[]): string => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' });
+  const git = (args: string[]): string => rufeGit({ argumente: args, ordner: repoRoot });
   const shas = git(['log', `-n${commits}`, '--format=%H']).trim().split('\n').filter(Boolean);
   const perCommit: Potential['perCommit'] = [];
   let selected = 0;
@@ -517,7 +517,7 @@ export function potential(repoRoot: string, ctx: AuditContext, commits: number):
 /** Dateien im letzten Commit; ohne git oder ohne Commit leer, dann gilt jede Datei als neu (mehr Auswahl, nie weniger). */
 function headFiles(repoRoot: string): Set<string> {
   try {
-    return new Set(execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean));
+    return new Set(rufeGit({ argumente: ['ls-tree', '-r', '--name-only', 'HEAD'], ordner: repoRoot, maxPuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean));
   } catch {
     return new Set();
   }

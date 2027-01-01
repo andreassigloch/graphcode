@@ -73,13 +73,18 @@ export const ImportDocStructureResultSchema = z.strictObject({
 export type ImportDocStructureInput = z.input<typeof ImportDocStructureInputSchema>;
 export type ImportDocStructureResult = z.infer<typeof ImportDocStructureResultSchema>;
 
+/** Der Auftrag an pdftotext (über `@sigloch/graphify`): der Pfad der PDF (CR-GC-1256). */
+export const PdfPfadSchema = z.string();
+/** Seine Antwort: der Text des Dokuments. */
+export const PdfTextSchema = z.string();
+
 /** PDF-Bytes → Text über pdftotext; die Datei lebt nur für den Aufruf. */
 function pdfText(base64: string): string {
   const dir = mkdtempSync(join(tmpdir(), 'gc-import-doc-'));
   try {
     const pfad = join(dir, 'doc.pdf');
     writeFileSync(pfad, Buffer.from(base64, 'base64'));
-    return pdfToText(pfad);
+    return PdfTextSchema.parse(pdfToText(PdfPfadSchema.parse(pfad)));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

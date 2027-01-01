@@ -77,6 +77,17 @@ export interface AuditOrigin {
 /** Where `.claude/hooks/record-prompt.sh` relays the verbatim user prompt (CR-GC-356). */
 export const PROMPT_RELAY_DIR = join(GRAPHCODE_DIR, 'prompts');
 
+/** Die Frage an `ps`: ein Feld eines Prozesses (CR-GC-1256). */
+export const ProzessAbfrageSchema = z.strictObject({
+  pid: z.number().int().positive(),
+  feld: z.enum(['comm', 'ppid']),
+});
+/** Die Antwort von `ps`: die Zeile zum Feld. */
+export const ProzessAuskunftSchema = z.string();
+/** Startprozess der Suche nach dem Sitzungsprozess und ihr Ergebnis: dessen Nummer als Text, sonst keine (CR-GC-1256). */
+export const EignerProzessStartSchema = z.number().int();
+export const EignerProzessSchema = z.string().nullable();
+
 /**
  * The client process this graphcode process belongs to (CR-GC-357), or null.
  *
@@ -90,18 +101,22 @@ export const PROMPT_RELAY_DIR = join(GRAPHCODE_DIR, 'prompts');
  * that is measured, not assumed: this machine ran FIVE live client processes with four relay
  * files written inside 24 minutes — no window separates them, but the ancestry does.
  */
-export function resolveOwnerPid(startPid: number = process.ppid): string | null {
+export function resolveOwnerPid(startPid: number = process.ppid): z.infer<typeof EignerProzessSchema> {
+  const frage = (abfrage: z.infer<typeof ProzessAbfrageSchema>): string => {
+    const { pid, feld } = ProzessAbfrageSchema.parse(abfrage);
+    return ProzessAuskunftSchema.parse(execFileSync('ps', ['-o', `${feld}=`, '-p', String(pid)], { encoding: 'utf8' })).trim();
+  };
   let pid = startPid;
   for (let hop = 0; hop < 8 && pid > 1; hop++) {
     let comm: string;
     let ppid: string;
     try {
-      comm = execFileSync('ps', ['-o', 'comm=', '-p', String(pid)], { encoding: 'utf8' }).trim();
-      ppid = execFileSync('ps', ['-o', 'ppid=', '-p', String(pid)], { encoding: 'utf8' }).trim();
+      comm = frage({ pid, feld: 'comm' });
+      ppid = frage({ pid, feld: 'ppid' });
     } catch {
       return null; // process gone mid-walk, or no `ps` — not recorded, never a guess
     }
-    if (comm.split('/').pop() === 'claude') return String(pid);
+    if (comm.split('/').pop() === 'claude') return EignerProzessSchema.parse(String(pid));
     const next = Number(ppid);
     if (!Number.isFinite(next) || next === pid) return null;
     pid = next;
@@ -295,7 +310,7 @@ export function createToolContext(
   const _bootAt = new Date().toISOString();
   // The client process that owns this one (CR-GC-357) — resolved ONCE at bind: the ancestry
   // cannot change for a live process, and re-walking it per write would spawn `ps` per mutation.
-  const _ownerPid = opts.ownerPid !== undefined ? opts.ownerPid : resolveOwnerPid();
+  const _ownerPid = opts.ownerPid !== undefined ? opts.ownerPid : resolveOwnerPid(EignerProzessStartSchema.parse(process.ppid));
   function graphVersion(): number {
     return _graphVersion;
   }

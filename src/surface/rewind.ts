@@ -24,7 +24,6 @@
  *
  * @author andreas@siglochconsulting
  */
-import { execFileSync } from 'node:child_process';
 import { z } from 'zod/v4';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,6 +31,7 @@ import { createHarness } from './create-harness.js';
 import { deriveMemberName } from './mcp-server.js';
 import { snapshotPfad } from '../kernel/harness-import.js';
 import { exportMarke, EXPORT_PENDING_REL } from '../kernel/export-marker.js';
+import { rufeGit } from '../projections/git.js';
 
 export const RewindSummarySchema = z.object({
   /** The git ref that was recalled, verbatim as given. */
@@ -56,7 +56,7 @@ export class RewindError extends Error {
 }
 
 function git(repoRoot: string, args: string[]): string {
-  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return rufeGit({ argumente: args, ordner: repoRoot, maxPuffer: 64 * 1024 * 1024 });
 }
 
 /**

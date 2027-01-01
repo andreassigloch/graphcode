@@ -40,6 +40,7 @@ import { paketStand } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
 import { isAlive } from './gve-sessions.js';
+import { ProgrammAufrufSchema, ProgrammErgebnisSchema } from './programm-lauf-contract.js';
 
 /**
  * Ab dieser Version kennt der installierte Build `upgrade --refresh-only`.
@@ -173,8 +174,9 @@ function familyDrift(
 }
 
 function defaultRun(cmd: string, args: string[], cwd: string): { status: number; stdout: string; stderr: string } {
-  const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', shell: false });
-  return { status: r.status ?? 1, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error?.message ?? '') };
+  const { programm, argumente, ordner } = ProgrammAufrufSchema.parse({ programm: cmd, argumente: args, ordner: cwd });
+  const r = spawnSync(programm, argumente, { cwd: ordner, encoding: 'utf8', shell: false });
+  return ProgrammErgebnisSchema.parse({ status: r.status ?? 1, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error?.message ?? '') });
 }
 
 

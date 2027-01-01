@@ -14,6 +14,7 @@ import { join, delimiter } from 'node:path';
 import { z } from 'zod';
 import { scaffold, InstallResultSchema } from './scaffold.js';
 import { GUARDRAILS_FILE, OPENCODE_CONTEXT_NOTE, STEERING_FILE } from './scaffold-templates.js';
+import { ProgrammAufrufSchema, ProgrammErgebnisSchema } from './programm-lauf-contract.js';
 
 export type Run = (cmd: string, args: string[], cwd: string) => { status: number; stdout: string; stderr: string };
 /** Liegt ein Programm dieses Namens im PATH? */
@@ -38,8 +39,9 @@ export const InitReportSchema = z.object({
 export type InitReport = z.infer<typeof InitReportSchema>;
 
 function defaultRun(cmd: string, args: string[], cwd: string): ReturnType<Run> {
-  const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', shell: false });
-  return { status: r.status ?? 1, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error?.message ?? '') };
+  const { programm, argumente, ordner } = ProgrammAufrufSchema.parse({ programm: cmd, argumente: args, ordner: cwd });
+  const r = spawnSync(programm, argumente, { cwd: ordner, encoding: 'utf8', shell: false });
+  return ProgrammErgebnisSchema.parse({ status: r.status ?? 1, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error?.message ?? '') });
 }
 
 function defaultOnPath(program: string): boolean {

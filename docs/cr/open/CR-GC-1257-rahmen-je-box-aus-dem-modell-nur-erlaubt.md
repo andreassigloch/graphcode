@@ -5,7 +5,7 @@ CR-GC-1205, CR-GC-1256 / bok/items/ITEM-2026-2130.json
 
 ---
 
-Schnitt vom 2026-12-31, nur geschnitten, Bau nicht freigegeben. Zweiter von zwei CR, setzt CR-GC-1256 voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
+Schnitt vom 2026-12-31, nur geschnitten, Bau nicht freigegeben. Letzter CR der Reihe, setzt CR-GC-1256 und CR-GC-1258 (Besitzer der gemeinsam genutzten Dateien) voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
 
 ## Befund
 

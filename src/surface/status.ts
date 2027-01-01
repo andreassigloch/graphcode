@@ -45,6 +45,7 @@ import { neuesteAenderung, installierteContracts, bootStempel } from '../kernel/
 import { PROBE_TIMEOUT_MS } from './gve.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
 import { isAlive, rememberedViewerPid } from './gve-sessions.js';
+import { ViewerAnfrageSchema, ViewerKonfigurationSchema } from './viewer-config-contract.js';
 
 
 export const HostStatusSchema = z.object({
@@ -162,10 +163,12 @@ async function readDashboardStatus(repoRoot: string, deps: StatusDeps): Promise<
   const url = readFileSync(urlFile, 'utf8').trim();
   if (!url) return { state: 'not-running' };
   try {
-    const res = await (deps.fetchImpl ?? fetch)(new URL('api/config', url), {
+    const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
-    const served = res.ok ? ((await res.json()) as { repoRoot?: unknown }).repoRoot : undefined;
+    const roh: unknown = res.ok ? await res.json() : {};
+    if (roh === null) throw new TypeError('api/config antwortet mit null'); // wie keine Antwort
+    const served = ViewerKonfigurationSchema.safeParse(roh).data?.repoRoot;
     if (typeof served === 'string' && physicalPath(served) === physicalPath(repoRoot)) {
       return { state: 'running', url };
     }

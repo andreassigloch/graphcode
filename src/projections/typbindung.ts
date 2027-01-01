@@ -17,6 +17,9 @@
  *    Nicht prüfbar ist ein Fehler, kein Befund: `typbindungen` bricht mit Funktion und Grund ab (CR-GC-1255).
  *    Nennt der `realRef` am FLOW ein Symbol im Rumpf der Partner-Funktion, ist es deren Operation und kein Teil
  *    der Signatur von f, auch in derselben Datei (CR-GC-1254).
+ * 2b: Die Antwort eines gerufenen Akteurs ist keine Signatur: Ein FLOW vom ACTOR an f, wenn f an denselben
+ *    ACTOR einen `async`-FLOW stellt. Das ist das Paar aus Anfrage (`async`) und Antwort (`sync`) eines
+ *    Fremdsystems; f ruft, die Antwort ist kein Parameter von f (CR-GC-1256).
  * 2a: Ein Steuerungskanal (`channelRank`) ohne eigenes Symbol am SCHEMA ist keine Signatur (CR-GC-1253).
  * 3. Parameter: je IN-FLOW der Signatur einer, gleiches SCHEMA = ein Parameter, Reihenfolge nach uid.
  *    3a: Je Operation eine Zeile (CR-GC-1253). Die Operation eines FLOW ist das Symbol seines `realRef` in der
@@ -236,6 +239,10 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     const s = readFlowSync(byId.get(flow)?.attributes as Parameters<typeof readFlowSync>[0]);
     return s.state === 'bound' && s.value === 'sync';
   };
+  const istAsync = (flow: string): boolean => {
+    const s = readFlowSync(byId.get(flow)?.attributes as Parameters<typeof readFlowSync>[0]);
+    return s.state === 'bound' && s.value === 'async';
+  };
   const schemaVon = (flow: string): string | null => {
     const s = graph.traces.filter((t) => t.source === flow && typeOf(t.target) === 'SCHEMA').map((t) => t.target);
     return s.length === 1 ? s[0] : null;
@@ -353,6 +360,11 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       .map((t) => ({ flow: t.source === f ? t.target : t.source, dir: t.source === f ? ('OUT' as const) : ('IN' as const) }))
       .filter((x) => typeOf(x.flow) === 'FLOW' && istSync(x.flow) && !faehrtMit(x.flow));
     const einstieg = text !== undefined && istProzessEinstieg(text, real.symbol);
+    // Regel 2b: die Akteure, die f selbst ruft (Anfrage `async`).
+    const gerufeneAkteure = new Set(
+      io.filter((t) => t.source === f && typeOf(t.target) === 'FLOW' && istAsync(t.target))
+        .flatMap((t) => io.filter((u) => u.source === t.target && typeOf(u.target) === 'ACTOR').map((u) => u.target)),
+    );
     const ausserhalb = (p: string): boolean => typeOf(p) === 'ACTOR' || byId.get(p)?.attributes?.['external'] === true;
     const sig: typeof flows = [];
     const offen: string[] = [];
@@ -361,6 +373,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       const funcs = partner.filter((p) => typeOf(p) === 'FUNC');
       if (einstieg && partner.length > 0 && partner.every(ausserhalb)) continue; // Regel 9
       if (funcs.length === 0) {
+        if (x.dir === 'IN' && partner.length > 0 && partner.every((p) => gerufeneAkteure.has(p))) continue; // Regel 2b
         if (partner.some((p) => typeOf(p) === 'ACTOR')) sig.push(x);
         else offen.push(`${x.flow} ohne Partner`);
         continue;

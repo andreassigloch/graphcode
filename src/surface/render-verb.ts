@@ -61,9 +61,33 @@ const INSTALL: Record<string, string> = {
   weasyprint: 'brew install weasyprint  (Linux: pip install weasyprint)',
 };
 
+/** Ein Aufruf an einen Dokumentwandler (CR-GC-1256). Ohne `maxPuffer` gilt die Grenze von Node. */
+export const WandlerAufrufSchema = z.strictObject({
+  programm: z.string(),
+  argumente: z.array(z.string()),
+  eingabe: z.string().optional(),
+  maxPuffer: z.number().int().positive().optional(),
+});
+
+/** `status` ist `null`, wenn das Programm nicht startet oder an einem Signal endet. */
+export const WandlerAntwortSchema = z.strictObject({
+  status: z.number().int().nullable(),
+  signal: z.string().nullable(),
+  stderr: z.string(),
+});
+
+function rufeWandler(aufruf: z.infer<typeof WandlerAufrufSchema>): z.infer<typeof WandlerAntwortSchema> {
+  const { programm, argumente, eingabe, maxPuffer } = WandlerAufrufSchema.parse(aufruf);
+  const r = spawnSync(programm, argumente, {
+    encoding: 'utf8',
+    ...(eingabe === undefined ? {} : { input: eingabe }),
+    ...(maxPuffer === undefined ? {} : { maxBuffer: maxPuffer }),
+  });
+  return WandlerAntwortSchema.parse({ status: r.status, signal: r.signal ?? null, stderr: r.stderr ?? '' });
+}
+
 function requireTool(tool: string): void {
-  const probe = spawnSync(tool, ['--version'], { encoding: 'utf8' });
-  if (probe.error || probe.status !== 0) throw new RenderToolMissingError(tool, INSTALL[tool] ?? tool);
+  if (rufeWandler({ programm: tool, argumente: ['--version'] }).status !== 0) throw new RenderToolMissingError(tool, INSTALL[tool] ?? tool);
 }
 
 /** Die Programme, die ein Format braucht — geprueft, bevor der Store geoeffnet wird. */
@@ -113,10 +137,10 @@ export async function executeRender(anfrage: z.infer<typeof RenderAnfrageSchema>
       args.push('--to', 'html5', '--standalone', '--pdf-engine', 'weasyprint', '--metadata', `title=${base} · ${member}`);
       if (vorlage) args.push('--css', stylesheet);
     }
-    const run = spawnSync('pandoc', args, { input: markdown, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const run = rufeWandler({ programm: 'pandoc', argumente: args, eingabe: markdown, maxPuffer: 64 * 1024 * 1024 });
     if (run.status !== 0) {
       rmSync(out, { force: true }); // keine halbe Datei liegen lassen
-      throw new Error(`graphcode render: pandoc endete mit ${run.status ?? run.signal}: ${(run.stderr ?? '').trim()}`);
+      throw new Error(`graphcode render: pandoc endete mit ${run.status ?? run.signal}: ${run.stderr.trim()}`);
     }
   }
   const summary = { view, format, out, bytes: statSync(out).size, vorlage };

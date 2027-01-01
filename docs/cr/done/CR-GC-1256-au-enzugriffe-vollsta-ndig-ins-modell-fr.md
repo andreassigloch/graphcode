@@ -66,10 +66,112 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Ist die Antwort eines Akteurs, den eine Funktion selbst fragt, ein Parameter ihrer Signatur? | Nein (Typbindung, Regel 2b). | Die Antwort entsteht in der Funktion, sie wird ihr nicht übergeben. |
+| Wie kommt git ins System? | Über die eine Funktion `git-aufruf`. | Vorhandene Vorgabe „ein Adapter je Akteur". |
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Fünf Akteure statt vier:** Versionsverwaltung, Dokumentwandler, Paketmanager, Betriebssystem und neu **Viewer-Server**. Abweichung vom Befund („Viewer = ACTOR-dashboard"): Das Dashboard im Browser fragt graphcode, den Viewer-Server startet, beendet und fragt graphcode. Das sind zwei Rollen; mit einem Akteur meldet FC-06 zwei Ketten mit widersprüchlichen Auslösern. Start und Ende des Viewers sind auf den neuen Akteur umgehängt.
+- **Neue Funktion `sitzungsprozess`** (`resolveOwnerPid`, eine vorhandene Funktion): Die Prozessauskunft hängt an ihr statt am Werkzeug-Kontext. Am Werkzeug-Kontext macht die Antwort des Betriebssystems zwei Ketten auslöserlos (FC-06).
+- **Umgebungswerte** sind die Umgebungsvariablen samt HOME und TMPDIR. Prozessnummer, Arbeitsordner, Argumente, Plattform und Rechnername sind gezählt, aber nicht als Parameter modelliert. `env` unverändert an Kindprozesse weiterzureichen ist kein gelesener Wert.
+- **Anforderungen der Umgebungswerte** hängen als Kinder unter vorhandenen Anforderungen.
+- **Verhalten:** unverändert. Neu sind nur Parse-Schritte an den Grenzen; ein unpassender Wert, den es bisher nicht gab, wirft.
+- **Sicht-Ablage:** Die Hilfsfunktion `git` entfällt, das Lesen des Commit-Standes steht in `loeseFest`. Mit dem gemeinsamen git-Zugang lag der Aufruf sonst vier Aufrufe tief, RC-12 sieht drei.
+- **Unverträgliche Exporte:** keine.
+
+## Offen
+
+- Gemeinsam genutzte Dateien (Tabelle oben) gehören noch nicht je einer Funktion mit Vertrag. Ausgegliedert nach CR-GC-1258, vor CR-GC-1257: je Datei eine Funktion, teils Umbau im Code.
+- `tests/aussenzugriffe.test.ts` liest ganz `src/`, die Testauswahl je Änderung wählt ihn dabei nicht; eine neue Stelle meldet erst der volle Lauf. Die Sperre in Hook und CI bringt CR-GC-1257.
+
+## Zählung (Stand Bauende)
+
+`node scripts/aussenzugriffe.mjs` über `src/`, 446 Fundstellen: prozessstart 7, netz 4, umgebung 86, signal 7, datei 309, uhr 29, zufall 3, unklar 1. Gegenprobe: `tests/aussenzugriffe.test.ts`; über den Stand vor dem Bau (1cacebf8) findet sie alle Stellen der Tabelle im Befund. Nicht sichtbar: Zugriffe innerhalb fremder Pakete (u. a. ruft `@sigloch/graphify` selbst `pdftotext`), berechnete Namen und Verweise, die erst in einer anderen Datei benutzt werden. Zugeordnet wird über `realRef`; eine Hilfsfunktion zählt bei den Funktionen, die sie benutzen.
+
+| Funktion | Prozessstart | Netz | Umgebung | Signal | Datei | Uhr | Zufall | unklar |
+|---|---|---|---|---|---|---|---|---|
+| (keine) build-stamp.ts |  |  |  |  |  | 2 |  |  |
+| (keine) scaffold-docs.ts |  |  |  |  | 1 |  |  |  |
+| aufrufbereich |  |  |  |  | 1 |  |  |  |
+| auto-export |  |  |  |  |  | 1 |  |  |
+| bind-tools |  |  | TMPDIR |  | 3 |  |  |  |
+| check-code-conformance |  |  |  |  | 25 |  |  |  |
+| claim-store-lock |  |  | hostname, pid | 1 | 11 | 3 |  |  |
+| cli-dispatch |  |  | GRAPHCODE_HOST_PORT, argv, cwd | 2 |  |  |  |  |
+| codestand |  |  |  |  | 1 |  |  |  |
+| collect-status |  | Viewer fragen | hostname, pid | 1 | 8 |  |  |  |
+| config-nachziehen |  |  |  |  | 3 |  |  |  |
+| create-harness |  |  |  |  | 1 | 1 |  |  |
+| deduce-tests |  |  |  |  | 1 |  |  |  |
+| emit-trajectory |  |  |  |  | 2 |  |  |  |
+| emit-update-event |  |  |  |  |  | 1 |  |  |
+| erzeuge-vertragstests |  |  |  |  | 6 |  |  | 1 |
+| evaluate-all |  |  |  |  | 1 |  |  |  |
+| export-marke-lesen |  |  |  |  | 2 |  |  |  |
+| export-marker |  |  |  |  | 2 | 1 |  |  |
+| export-marker-clear |  |  |  |  | 1 |  |  |  |
+| extract-code-facts |  |  |  |  | 25 |  |  |  |
+| extract-mode-machines |  |  |  |  | 2 |  |  |  |
+| git-aufruf | git |  |  |  |  |  |  |  |
+| graph-export-snapshot |  |  | pid |  | 9 |  |  |  |
+| graph-generate-tool |  |  |  |  | 4 |  |  |  |
+| graph-mutate-tool |  |  |  |  | 2 |  |  |  |
+| guardrails-content |  |  |  |  | 5 |  |  |  |
+| gve-sessions |  |  | hostname, pid | 1 | 5 |  |  |  |
+| gve-supervise | Viewer | Viewer fragen | CI, GRAPHCODE_GVE_BIN, GRAPHCODE_NO_GVE, VITEST, alle weitergereicht, execPath, hostname, pid | 2 | 16 | 6 |  |  |
+| harness-cli |  |  | HOME |  | 88 |  |  |  |
+| held-back-traces |  |  |  |  | 2 |  |  |  |
+| host-socket |  | eigener Socket |  |  | 2 |  |  |  |
+| import-code-verb |  |  |  |  | 4 | 1 |  |  |
+| import-sysml-verb |  |  |  |  | 1 |  |  |  |
+| init-verb | Paketmanager |  | PATH, platform |  | 3 |  |  |  |
+| installierte-contracts |  |  |  |  | 2 |  |  |  |
+| load-config |  |  |  |  | 1 |  |  |  |
+| merge-nodes |  |  |  |  | 1 |  |  |  |
+| messaufbau |  |  | TMPDIR |  | 8 | 1 |  |  |
+| mitgliedsname |  |  |  |  | 1 |  |  |  |
+| mutate |  |  |  |  | 2 |  |  |  |
+| neueste-aenderung |  |  |  |  | 2 |  |  |  |
+| open-store |  |  |  |  | 12 |  |  |  |
+| paketstand |  |  |  |  | 2 |  |  |  |
+| precommit-hooks |  |  |  |  |  | 1 |  |  |
+| render-sysml-verb |  |  |  |  | 3 |  |  |  |
+| render-verb | pandoc/weasyprint |  |  |  | 5 |  |  |  |
+| rewind |  |  |  |  | 3 |  |  |  |
+| seed-from-json |  |  |  |  | 1 |  |  |  |
+| serve-sse |  | Bridge (HTTP) |  |  |  |  |  |  |
+| serve-stdio |  |  | GRAPHCODE_HOST_PORT, alle weitergereicht, cwd |  |  |  |  |  |
+| service-verbs |  |  |  |  | 1 |  |  |  |
+| session-shutdown |  |  |  | 1 |  | 1 |  |  |
+| sicht-ablage |  |  | pid |  | 9 |  |  |  |
+| sitzungsprozess | ps |  | ppid |  |  |  |  |  |
+| snapshot-pfad |  |  |  |  | 2 |  |  |  |
+| sperrbesitzer |  |  |  |  | 1 |  |  |  |
+| stand-verlauf |  |  | pid |  | 5 | 2 |  |  |
+| sync-skills |  |  |  |  | 17 |  |  |  |
+| target-profile-load |  |  |  |  | 2 |  |  |  |
+| test-ingest |  |  |  |  | 2 | 1 |  |  |
+| testauswahl-pruefen |  |  |  |  | 10 |  |  |  |
+| tool-context |  |  | ppid |  | 4 | 6 | 3 |  |
+| typbindung-verb |  |  |  |  | 5 |  |  |  |
+| upgrade | Paketmanager |  | execPath, hostname, pid | 2 | 10 | 1 |  |  |
+| verlauf-ohne-host |  |  |  |  | 1 |  |  |  |
+| vermerkter-viewer |  |  | pid |  | 1 |  |  |  |
+| vertragstest-verb | eigener Kindprozess |  | execPath |  | 2 |  |  |  |
+| write-snapshot-stamp |  |  |  |  | 3 |  |  |  |
+
+Dateien, die mehr als eine Funktion nutzt (aus dem Code zusammengestellt, nicht maschinell; **noch nicht im Modell**, siehe „Offen"):
+
+| Datei | genutzt von |
+|---|---|
+| `.graphcode/owner.lock` | claim-store-lock, collect-status, upgrade |
+| `.graphcode/sessions/` | gve-sessions, Aufsicht über den Viewer (gve-supervise) |
+| `docs/views/dashboard.url` | gve-supervise, collect-status (schreibt der Viewer) |
+| Modell-Snapshot unter `docs/graph` | graph-export-snapshot schreibt; rewind, sicht-ablage, stand-verlauf, vertragstest-verb lesen |
+| `.mcp.json` | harness-cli, collect-status |
+| `graphcode.config.jsonc` | harness-cli schreibt, load-config liest |
+| `.claude/settings.json` | harness-cli, config-nachziehen |
+| Audit-Protokoll und Trajektorie unter `.graphcode/` | tool-context, emit-trajectory, audit-trail, audit-stats |
 
 ---
 

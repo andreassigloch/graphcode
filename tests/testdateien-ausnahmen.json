@@ -1,4 +1,5 @@
 {
+  "tests/aussenzugriffe.test.ts": "Messung (CR-GC-1256): prüft das Zählskript scripts/aussenzugriffe.mjs (Grundlage für CR-GC-1257); Messung, keine Anforderung an graphcode.",
   "tests/cr-messung.test.ts": "Prüft das Messwerkzeug scripts/cr-messung.mjs (eine Zeile Werkzeugnutzung je CR-Abschluss); Messung, keine Anforderung an graphcode.",
   "tests/grenzmenge.test.ts": "Messung (CR-GC-1128): prüft das Messwerkzeug scripts/grenzmenge.mjs auf Wegwerf-Repos; Messung, keine Anforderung an graphcode.",
   "tests/messung.test.ts": "Prüft das Messwerkzeug npm run messung (Runner und stand.md); Messung, keine Anforderung an graphcode.",

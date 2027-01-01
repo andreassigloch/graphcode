@@ -7,7 +7,7 @@
  * @author andreas@siglochconsulting
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { executeInit, formatInit, packageManager, type Run, type OnPath } from '../src/surface/init-verb.js';
@@ -94,5 +94,23 @@ describe('TEST-init-verb (CR-GC-900)', () => {
   it('init kennt --json und kein anderes Flag', () => {
     expect(checkVerbArgs('init', ['--json'])).toEqual({ kind: 'run' });
     expect(checkVerbArgs('init', ['--yes']).kind).toBe('error');
+  });
+});
+
+describe('init liest PATH (CR-GC-1256)', () => {
+  it('findet nur die Agenten, die in einem Verzeichnis von PATH liegen', async () => {
+    const repo = mkdtempSync(join(tmpdir(), 'gc-init-path-'));
+    const bin = join(repo, 'bin');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'opencode'), '');
+    const vorher = process.env.PATH;
+    process.env.PATH = bin;
+    try {
+      const report = await executeInit({ repoRoot: repo }, { run: () => ({ status: 0, stdout: '', stderr: '' }) });
+      expect(report.agentHosts).toEqual(['opencode']);
+    } finally {
+      process.env.PATH = vorher;
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 });

@@ -19,7 +19,6 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
 import { z } from 'zod/v4';
 import { AuditEntrySchema } from '@sigloch/graph-api-core';
 import { projectTrajectory, TrajectorySchema } from '@sigloch/learning-core';
@@ -29,6 +28,7 @@ import { TRAJECTORY_FILE, GRAPHCODE_DIR } from '../kernel/workspace.js';
 import { exportMarke } from '../kernel/export-marker.js';
 import { readCallScope } from '../kernel/call-edges.js';
 import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
+import { rufeGit } from './git.js';
 
 // ---------------------------------------------------------------------------
 // Trajectory stamps (CR-GC-434) — the trigger of a mutation, on the record.
@@ -107,12 +107,16 @@ export const CodeStandSchema = CodeStateSchema.nullable();
  * nicht geraten (die CR-GC-354-Asymmetrie).
  */
 export function codeStateOf(repoRoot: RepoPfad): CodeState | null {
-  const rev = spawnSync('git', ['rev-parse', '--show-toplevel', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' });
-  if (rev.status !== 0) return null;
-  const [top, head] = rev.stdout.trim().split('\n');
+  let rev: string;
+  try {
+    rev = rufeGit({ argumente: ['rev-parse', '--show-toplevel', 'HEAD'], ordner: repoRoot, fehlerausgabeErfassen: true });
+  } catch {
+    return null;
+  }
+  const [top, head] = rev.trim().split('\n');
   const scope = new Set(readCallScope(repoRoot));
   // -z: Pfade unverändert, relativ zur Wurzel des Repos. Ein Umbenennen trägt zwei Pfade, beide zählen.
-  const status = execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all'], { cwd: repoRoot, encoding: 'utf8' });
+  const status = rufeGit({ argumente: ['status', '--porcelain', '-z', '--untracked-files=all'], ordner: repoRoot });
   const paths = status.split('\0').filter(Boolean).map((e) => (/^[ MADRCU?!]{2} /.test(e) ? e.slice(3) : e));
   // git nennt die Wurzel aufgelöst (/private/var statt /var auf macOS) — verglichen wird auf derselben Basis.
   const root = realpathSync(repoRoot);

@@ -13,7 +13,6 @@
  *
  * @author andreas@siglochconsulting
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -32,6 +31,7 @@ import { entwurfAus } from '../kernel/apply-commands.js';
 import { formatEToCommands } from '../kernel/format-e-commands.js';
 import { SichtAblageAnfrageSchema, type SichtUmgebung } from './sicht-ablage-contract.js';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
+import { rufeGit } from './git.js';
 
 /** Invariante (REQ-sicht-ablage-name): hier liegen die abgelegten Sichten, eine Datei je Name. */
 export const SICHTEN_VERZEICHNIS = 'docs/sichten';
@@ -50,13 +50,8 @@ class Fehler extends Error {
   }
 }
 
-function git(repoRoot: string, args: string[]): string {
-  return execFileSync('git', ['-C', repoRoot, ...args], {
-    encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-}
+/** Puffergrenze und erfasste Fehlerausgabe jedes git-Aufrufs der Ablage. */
+const GIT_LESEN = { maxPuffer: 256 * 1024 * 1024, fehlerausgabeErfassen: true };
 
 const dateiVon = (name: string): string => `${SICHTEN_VERZEICHNIS}/${name}.json`;
 
@@ -78,37 +73,12 @@ function commitKennung(ref: string, repoRoot: string): string {
   if (ref.startsWith('-')) throw unbekannt;
   let kennung: string;
   try {
-    kennung = git(repoRoot, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]).trim();
+    kennung = rufeGit({ argumente: ['-C', repoRoot, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`], ...GIT_LESEN }).trim();
   } catch {
     throw unbekannt;
   }
   if (!/^[0-9a-f]{40}$/.test(kennung)) throw unbekannt;
   return kennung;
-}
-
-/** Die Modelldatei eines Commits, in der Form des Exports, als Graph. */
-function graphAusCommit(ref: string, u: SichtUmgebung): Graph {
-  const kennung = commitKennung(ref, u.repoRoot);
-  const pfad = snapshotPfad({ repoRoot: u.repoRoot, systemId: u.systemId });
-  const ohneModell = (grund: string): Fehler => new Fehler('commit-ohne-modell', `Der Commit ${kennung} trägt keine lesbare Modelldatei ${pfad} (${grund}).`);
-  let text: string;
-  try {
-    text = git(u.repoRoot, ['cat-file', 'blob', `${kennung}:${pfad}`]);
-  } catch {
-    throw ohneModell('Datei fehlt');
-  }
-  let roh: unknown;
-  try {
-    roh = JSON.parse(text);
-  } catch {
-    throw ohneModell('kein JSON');
-  }
-  // dieselbe Abbildung wie beim Einlesen in den Store: ein Stand heute und ein Commit sind vergleichbar
-  try {
-    return leseSnapshot(roh).graph;
-  } catch {
-    throw ohneModell('nicht in der Form des Exports');
-  }
 }
 
 // --- Stand: gespeichert (Format-E gegen einen leeren Bestand) ----------------------------------------
@@ -203,10 +173,31 @@ function istUebernommen({ kommandos, ohneName }: Rechnung, heute: Graph): boolea
 
 // --- Aufloesung ---------------------------------------------------------------------------------------
 
+/** Ein fester Stand als Graph: heute, aus dem Format-E-Text oder aus der Modelldatei eines Commits (Form des Exports). */
 function loeseFest(stand: FesterStand, u: SichtUmgebung): Graph {
   if (stand.art === 'heute') return u.heute();
-  if (stand.art === 'commit') return graphAusCommit(stand.ref, u);
-  return graphAusFormatE(stand.formatE);
+  if (stand.art !== 'commit') return graphAusFormatE(stand.formatE);
+  const kennung = commitKennung(stand.ref, u.repoRoot);
+  const pfad = snapshotPfad({ repoRoot: u.repoRoot, systemId: u.systemId });
+  const ohneModell = (grund: string): Fehler => new Fehler('commit-ohne-modell', `Der Commit ${kennung} trägt keine lesbare Modelldatei ${pfad} (${grund}).`);
+  let text: string;
+  try {
+    text = rufeGit({ argumente: ['-C', u.repoRoot, 'cat-file', 'blob', `${kennung}:${pfad}`], ...GIT_LESEN });
+  } catch {
+    throw ohneModell('Datei fehlt');
+  }
+  let roh: unknown;
+  try {
+    roh = JSON.parse(text);
+  } catch {
+    throw ohneModell('kein JSON');
+  }
+  // dieselbe Abbildung wie beim Einlesen in den Store: ein Stand heute und ein Commit sind vergleichbar
+  try {
+    return leseSnapshot(roh).graph;
+  } catch {
+    throw ohneModell('nicht in der Form des Exports');
+  }
 }
 
 function loese(definition: SichtDefinition, u: SichtUmgebung): SichtAufgeloest {

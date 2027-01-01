@@ -6,7 +6,6 @@
  *
  * @author andreas@siglochconsulting
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
@@ -15,6 +14,7 @@ import { loadGraphcodeConfig } from '../kernel/config.js';
 import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { PlattenCache } from './verlauf-cache.js';
 import { rechneVerlauf, verlaufPraefix, type Verlauf, type VerlaufCache } from './verlauf.js';
+import { rufeGit } from './git.js';
 
 /** Der Auftrag des Hosts an die Verlaufsrechnung (SCHEMA-verlauf-request, CR-GC-1018). */
 export const VerlaufAmRepoEingabeSchema = z.strictObject({
@@ -32,12 +32,7 @@ export function verlaufAmRepo(e: VerlaufAmRepoEingabe): Verlauf {
   const platte = e.storeDir ? new PlattenCache(e.storeDir) : null;
   const cache: VerlaufCache = platte ?? { get: () => undefined, set: () => undefined };
   const v = rechneVerlauf({
-    git: (args) =>
-      execFileSync('git', ['-C', e.repoRoot, ...args], {
-        encoding: 'utf8',
-        maxBuffer: 256 * 1024 * 1024,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      }),
+    git: (args) => rufeGit({ argumente: ['-C', e.repoRoot, ...args], maxPuffer: 256 * 1024 * 1024, fehlerausgabeErfassen: true }),
     policy: e.policy,
     policySource: e.policySource,
     window: e.window,

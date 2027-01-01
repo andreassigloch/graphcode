@@ -337,3 +337,22 @@ describe('Bindungsdatei im Repo (CR-GC-1027)', () => {
     expect(readFileSync(TYPBINDUNG_ZIEL, 'utf8')).toBe(text);
   }, 60_000);
 });
+
+describe('Antwort eines gerufenen Akteurs (CR-GC-1256)', () => {
+  const fremd = (anfrage: 'async' | 'sync') =>
+    vorlage({
+      elements: [el('ACTOR-fremd', 'ACTOR'), el('FLOW-befehl', 'FLOW', { sync: anfrage }), el('FLOW-ausgabe', 'FLOW', { sync: 'sync' })],
+      traces: [io('FUNC-f', 'FLOW-befehl'), io('FLOW-befehl', 'ACTOR-fremd'), io('ACTOR-fremd', 'FLOW-ausgabe'), io('FLOW-ausgabe', 'FUNC-f'),
+        rel('FLOW-befehl', 'SCHEMA-ein'), rel('FLOW-ausgabe', 'SCHEMA-aus')],
+    });
+
+  it('ist kein Parameter: f ruft den Akteur (Anfrage async) und bekommt seine Antwort', () => {
+    const { text } = typbindungen({ ...basis, graph: fremd('async') });
+    expect(zeileVon(text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein');
+    expect(zeileVon(text, 'FUNC-f')).not.toContain('p2:');
+  });
+
+  it('bleibt Parameter ohne async-Anfrage an den Akteur: dann ruft der Akteur', () => {
+    expect(grundVon({ ...basis, graph: fremd('sync') })).toContain('mehrere Operationen');
+  });
+});
