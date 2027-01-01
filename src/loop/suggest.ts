@@ -218,7 +218,7 @@ export type GraphSuggestResult = z.infer<typeof GraphSuggestAnswerSchema>;
 // Binding
 // -------------------------------------------------------------------------
 
-export function bindGraphSuggest(ctx: ToolPort): MCPTool<typeof GraphSuggestInputSchema, GraphSuggestResult> {
+export function bindGraphSuggest(ctx: ToolPort) {
   const { harness, serializeToolWrite } = ctx;
 
   return {
@@ -325,10 +325,10 @@ export function bindGraphSuggest(ctx: ToolPort): MCPTool<typeof GraphSuggestInpu
         suggestions: ranked.slice(0, input.k),
       });
     },
-  };
+  } satisfies MCPTool<typeof GraphSuggestInputSchema, GraphSuggestResult>;
 }
 
-export function bindGraphGenerate(ctx: ToolPort): MCPTool<typeof GraphGenerateInputSchema, GenerationStep> {
+export function bindGraphGenerate(ctx: ToolPort) {
   const { harness } = ctx;
 
   return {
@@ -373,5 +373,5 @@ export function bindGraphGenerate(ctx: ToolPort): MCPTool<typeof GraphGenerateIn
       // zurueckstellen).
       return stepWithMemory(memory, ctx.graphVersion(), compute, input.defer ?? []);
     },
-  };
+  } satisfies MCPTool<typeof GraphGenerateInputSchema, GenerationStep>;
 }

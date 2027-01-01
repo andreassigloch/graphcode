@@ -152,7 +152,7 @@ export const GraphExportInputSchema = z.object({
 // Binding
 // -------------------------------------------------------------------------
 
-export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputSchema, GraphExportAnswer> {
+export function bindGraphExport(ctx: ToolPort) {
   const { harness, auditLog } = ctx;
   // "Since process start" (CR-GC-296): the version this registry booted at, BEFORE
   // any of ITS OWN writes — bindGraphExport runs once, immediately after
@@ -304,5 +304,5 @@ export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputS
         });
       } });
     },
-  };
+  } satisfies MCPTool<typeof GraphExportInputSchema, GraphExportAnswer>;
 }

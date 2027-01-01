@@ -142,13 +142,13 @@ export async function importDocStructure(rawInput: ImportDocStructureInput, gren
 }
 
 export function bindImportDocTools(ctx: Pick<ToolPort, 'harness'>) {
-  const graph_import_doc_structure: MCPTool<typeof ImportDocStructureInputSchema, ImportDocStructureResult> = {
+  const graph_import_doc_structure = {
     name: 'graph_import_doc_structure',
     description:
       'import-doc Stufe 1: Gliederungs-Skelett eines Dokuments (Text, PDF als Base64) mit Typ-Vorschlag ' +
       'je Knoten, ohne LLM, schreibt nichts. Fehlt pdftotext, steht das in `rejected`. Anleitung: Skill se:import-doc.',
     inputSchema: ImportDocStructureInputSchema,
     handler: (input) => importDocStructure(input, ctx.harness.getGraphcodeConfig().config.importDoc),
-  };
+  } satisfies MCPTool<typeof ImportDocStructureInputSchema, ImportDocStructureResult>;
   return { graph_import_doc_structure };
 }

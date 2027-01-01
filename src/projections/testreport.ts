@@ -149,7 +149,7 @@ function kopfZugang(root: string, ausVitestReport: boolean): KopfZugang {
   };
 }
 
-export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestIngestInputSchema, GraphTestIngestAnswer> {
+export function bindGraphTestIngest(ctx: ToolPort) {
   const { harness, graphVersion, recordAudit, serializeToolWrite } = ctx;
 
   return {
@@ -250,10 +250,10 @@ export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestInge
         });
       } });
     },
-  };
+  } satisfies MCPTool<typeof GraphTestIngestInputSchema, GraphTestIngestAnswer>;
 }
 
-export function bindGraphTestReport(ctx: ToolPort): MCPTool<typeof GraphTestReportInputSchema, GraphTestReportAnswer> {
+export function bindGraphTestReport(ctx: ToolPort) {
   const { harness, graphVersion, arbeitsmenge } = ctx;
 
   return {
@@ -284,5 +284,5 @@ export function bindGraphTestReport(ctx: ToolPort): MCPTool<typeof GraphTestRepo
       // in einer Antwort.
       return GraphTestReportAnswerSchema.parse({ requirements: genommen, summary: fasseZusammen(genommen), umfang, graphVersion: graphVersion() });
     },
-  };
+  } satisfies MCPTool<typeof GraphTestReportInputSchema, GraphTestReportAnswer>;
 }

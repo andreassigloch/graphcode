@@ -12,7 +12,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { TRACE_PATTERNS } from '@sigloch/contracts/se';
 import type { MCPTool } from '../kernel/tool-contract.js';
 import { helpEntry, GraphHelpAnswerSchema, type HelpEntry } from './help.js';
-import { attributesFor, formatEExampleFor, type AttributeHint } from './authoring-example.js';
+import { attributesFor, formatEExampleFor, AttributeHintSchema } from './authoring-example.js';
 
 /**
  * CR-GC-847: `token` ist Pflicht. Die Betriebsart ohne token rechnete eine volle Erhebung und
@@ -37,7 +37,7 @@ export const GraphAuthoringGuideInputSchema = z.object({
   type: z.string().describe('The ElementType to author (e.g. UC, REQ, FUNC, TEST, MOD, ACTOR).'),
 });
 
-export function bindGraphHelp(): MCPTool<typeof GraphHelpInputSchema, HelpEntry> {
+export function bindGraphHelp() {
   return {
     name: 'graph_help',
     description:
@@ -59,21 +59,26 @@ export function bindGraphHelp(): MCPTool<typeof GraphHelpInputSchema, HelpEntry>
       }
       return GraphHelpAnswerSchema.parse(entry);
     },
-  };
+  } satisfies MCPTool<typeof GraphHelpInputSchema, HelpEntry>;
 }
 
-export function bindGraphAuthoringGuide(): MCPTool<
-  typeof GraphAuthoringGuideInputSchema,
-  {
-    type: string;
-    outgoing: Array<{ edgeType: string; targetType: string; cardinality?: string; description?: string }>;
-    incoming: Array<{ edgeType: string; sourceType: string; cardinality?: string; description?: string }>;
-    requiredAttrs: string[];
-    attributes?: AttributeHint[];
-    formatEExample?: string;
-    wiederholt?: string;
-  }
-> {
+/** Eine legale Kante des Typs; im Wiederholungsaufruf ohne Beschreibung. */
+const KantenMuster = { edgeType: z.string(), cardinality: z.string().optional(), description: z.string().optional() };
+const Leitfaden = {
+  type: z.string(),
+  outgoing: z.array(z.object({ ...KantenMuster, targetType: z.string() })),
+  incoming: z.array(z.object({ ...KantenMuster, sourceType: z.string() })),
+  requiredAttrs: z.array(z.string()),
+};
+
+/** SCHEMA-graph-authoring-guide-antwort: der volle Leitfaden je Typ, danach nur die Kanten-Grammatik. */
+export const GraphAuthoringGuideAnswerSchema = z.union([
+  z.object({ ...Leitfaden, attributes: z.array(AttributeHintSchema), formatEExample: z.string() }),
+  z.object({ ...Leitfaden, wiederholt: z.string() }),
+]);
+export type GraphAuthoringGuideAnswer = z.infer<typeof GraphAuthoringGuideAnswerSchema>;
+
+export function bindGraphAuthoringGuide() {
   /**
    * CR-GC-622 — die Sitzung merkt sich, welcher Typ schon einen vollen Leitfaden bekommen hat.
    *
@@ -120,38 +125,40 @@ export function bindGraphAuthoringGuide(): MCPTool<
       const requiredAttrs = [...(descriptor.requiredAttrs ?? [])];
       const ersterAufruf = leitfadenAufruf.get(input.type);
       leitfadenZaehler += 1;
-      if (ersterAufruf !== undefined) {
-        // GEKUERZT, nicht leer: die Kanten-Grammatik bleibt vollstaendig. Der Executor bettet sie
-        // JEDE Runde neu in den Rundenprompt ein (`buildRoundChannels`) und liest dafuer genau
-        // `outgoing`/`incoming`/`requiredAttrs` — ein Stub haette ab Runde 2 den Block geleert,
-        // dessen Vorhandensein derselbe Prompt zusichert. Weg fallen die Attribut-Hinweise, das
-        // Format-E-Beispiel und die Kanten-Beschreibungen: 1.823 → 402 Zeichen im Mittel ueber
-        // alle 12 Elementtypen.
-        const ohneText = <T extends { description?: string }>(e: T): Omit<T, 'description'> => {
-          const { description: _weg, ...rest } = e;
-          return rest;
-        };
-        return {
-          type: input.type,
-          outgoing: outgoing.map(ohneText),
-          incoming: incoming.map(ohneText),
-          requiredAttrs,
-          wiederholt:
-            `Attribut-Hinweise und Format-E-Beispiel fuer ${input.type} standen in Aufruf ` +
-            `${ersterAufruf} dieser Sitzung; die Kanten-Grammatik steht hier vollstaendig.`,
-        };
-      }
-      leitfadenAufruf.set(input.type, leitfadenZaehler);
-      return {
-        type: input.type,
-        outgoing,
-        incoming,
-        requiredAttrs,
-        attributes: attributesFor(input.type),
-        // CR-GC-625: das Beispiel zeigt den Kanten-Fan-out an einem ECHTEN Muster dieses Typs —
-        // `outgoing` liegt hier schon, es wird gereicht statt neu abgeleitet.
-        formatEExample: formatEExampleFor(input.type, outgoing),
+      if (ersterAufruf === undefined) leitfadenAufruf.set(input.type, leitfadenZaehler);
+      // GEKUERZT, nicht leer: die Kanten-Grammatik bleibt beim Wiederholungsaufruf vollstaendig. Der Executor
+      // bettet sie JEDE Runde neu in den Rundenprompt ein (`buildRoundChannels`) und liest dafuer genau
+      // `outgoing`/`incoming`/`requiredAttrs` — ein Stub haette ab Runde 2 den Block geleert, dessen
+      // Vorhandensein derselbe Prompt zusichert. Weg fallen die Attribut-Hinweise, das Format-E-Beispiel und die
+      // Kanten-Beschreibungen: 1.823 → 402 Zeichen im Mittel ueber alle 12 Elementtypen.
+      const ohneText = <T extends { description?: string }>(e: T): Omit<T, 'description'> & { description?: string } => {
+        const { description: _weg, ...rest } = e;
+        return rest;
       };
+      // Ein Ausdruck statt zweier `return`: so sieht die Typbindung jedes Feld beider Formen.
+      const antwort =
+        ersterAufruf !== undefined
+          ? {
+              type: input.type,
+              outgoing: outgoing.map(ohneText),
+              incoming: incoming.map(ohneText),
+              requiredAttrs,
+              wiederholt:
+                `Attribut-Hinweise und Format-E-Beispiel fuer ${input.type} standen in Aufruf ` +
+                `${ersterAufruf} dieser Sitzung; die Kanten-Grammatik steht hier vollstaendig.`,
+            }
+          : {
+              type: input.type,
+              outgoing,
+              incoming,
+              requiredAttrs,
+              attributes: attributesFor(input.type),
+              // CR-GC-625: das Beispiel zeigt den Kanten-Fan-out an einem ECHTEN Muster dieses Typs —
+              // `outgoing` liegt hier schon, es wird gereicht statt neu abgeleitet.
+              formatEExample: formatEExampleFor(input.type, outgoing),
+            };
+      GraphAuthoringGuideAnswerSchema.parse(antwort);
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphAuthoringGuideInputSchema, GraphAuthoringGuideAnswer>;
 }

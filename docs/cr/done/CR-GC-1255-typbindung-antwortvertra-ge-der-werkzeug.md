@@ -69,10 +69,20 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie wird ein Werkzeug deklariert? | `{ … } satisfies MCPTool<Eingabe, Antwort>`, nicht als annotierter Typ. | Nur so sieht der Generator, was der Handler wirklich liefert. Ein annotiertes Werkzeug ist ein Fehler der Typbindung. |
+| Was tut die Typbindung mit einem Fall, den sie nicht prüfen kann? | Sie bricht ab und nennt Funktion und Grund. | Eine dritte Klasse neben grün und rot sammelt ungeprüfte Fälle. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Antworten unverändert:** Der Handler parst und gibt das Original zurück. Verglichen wurden 88 Aufrufe auf demselben Modellstand; Unterschiede nur in Zeitstempeln, Audit-Kennungen, Messdauer und Temp-Pfaden.
+- **Abdeckung im Readiness-Bericht:** Der Vertrag nutzt `ImportCoverageSchema` und `CallCoverageSchema` aus der Messung. Die Feldprüfung hatte gezeigt, dass eine eigene Nachbildung drei Felder nicht nannte.
+- **Nicht kompatible Exporte:** `TypbindungBefundSchema` entfällt. `TypbindungErgebnisSchema` trägt `gebunden` statt `befunde`. Neu ist die Fehlerklasse `TypbindungNichtPruefbar`. `AttributeHint` ist aus dem Schema abgeleitet.
+- **Anfrage-Verträge für `graph_merge` und `graph_sicht`:** Im Modell steht jetzt das Eingabe-Schema des Werkzeugs (SCHEMA-graph-merge-anfrage, SCHEMA-graph-sicht-anfrage).
+- **Entfernt, weil ohne Fluss:** SCHEMA-format-e, SCHEMA-branch-log, SCHEMA-sicht-anfrage mit ihren Vertragstests; FLOW-formatE-artifact-read-tools ist durch die Antwort-Flüsse je Lese-Werkzeug ersetzt.
+- **Anfrage-Flüsse der Schreibkette:** Über die im Abschnitt „Übernommen“ genannten hinaus hat auch `graph_merge` den Fluss zu `serializeToolWrite`; der Codebeleg ist derselbe.
+- **Zugabe im Handler:** `graph_authoring_guide` baut seine Antwort in einem Ausdruck, damit der abgeleitete Typ beide Formen trägt.
 
 ---
 

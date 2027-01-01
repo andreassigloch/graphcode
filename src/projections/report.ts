@@ -13,7 +13,7 @@
  */
 
 import { sitzungsgedaechtnis } from '../loop/sitzungsgedaechtnis.js';
-import { hinweisAus, type UmbauHinweis } from '../loop/umbau-ausloeser.js';
+import { hinweisAus, UmbauHinweis } from '../loop/umbau-ausloeser.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod/v4';
@@ -23,31 +23,30 @@ import {
   type TestRef,
   ALL_RULE_DEFS,
   type RuleStage,
-  type ImportCoverage,
-  type CallCoverage,
-  type SteerSpaceType,
+  SteerSpace,
 } from '@sigloch/contracts/se';
-import { takeSteeringSnapshot, type SteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
-import { summarizeReadiness, type ReadinessReport } from '../kernel/measure/readiness.js';
+import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
+import { summarizeReadiness, ReadinessReportSchema } from '../kernel/measure/readiness.js';
 import {
   evaluateAll,
   readinessOf,
   ruleCatalogs,
   stripViolationContext,
+  FindingSchema,
+  RuleCatalogsSchema,
   type Finding,
-  type RuleCatalogs,
 } from '../kernel/evaluation.js';
 import { countByStage, groupViolations, type ViolationGroup } from '@sigloch/graphcode-client';
 import { befundEinordnen } from '../kernel/measure/focus-set.js';
-import { toOntologyGraph } from '../kernel/conformance.js';
-import type { ModeMachineCoverage } from '../kernel/mode-machines.js';
-import { loadTargetProfile, intentCoverage, type AnchorCoverage } from '../loop/target-profile.js';
+import { toOntologyGraph, CallCoverageSchema, ImportCoverageSchema } from '../kernel/conformance.js';
+import { ModeMachineCoverageSchema } from '../kernel/mode-machines.js';
+import { loadTargetProfile, intentCoverage, AnchorCoverageSchema } from '../loop/target-profile.js';
 import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
 import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
-import { heldBackTraces, type RejectedTrace } from '../kernel/harness-import.js';
-import { schneide, type Umfang } from '../kernel/measure/working-set.js';
+import { heldBackTraces, RejectedTraceSchema } from '../kernel/harness-import.js';
+import { schneide, UmfangSchema } from '../kernel/measure/working-set.js';
 import { verlaufAmRepo, VerlaufAmRepoEingabeSchema } from './verlauf-repo.js';
-import type { Verlauf } from './verlauf.js';
+import { VerlaufSchema } from './verlauf.js';
 
 // -------------------------------------------------------------------------
 // Input schemas
@@ -173,25 +172,75 @@ const trenne = (graph: Graph, findings: Finding[]): { marked: MarkedFinding[]; o
   return { marked, open: marked.length - accepted, accepted, rangDer: new Map(findings.map((f, i) => [f.ruleId, einordnung[i]!.rang])) };
 };
 
-export function bindRulesGetViolations(ctx: ToolPort): MCPTool<
-  typeof RulesGetViolationsInputSchema,
-  {
-    violations: MarkedFinding[] | ViolationGroupWithStage[];
-    total: number;
-    /** CR-GC-1053: von den gelieferten Befunden ohne / mit Abnahme; Summe = `total`. */
-    open: number;
-    accepted: number;
-    skipped: string[];
-    notInGate: string[];
-    umfang: Umfang;
-    /** CR-GC-1060: nur bei `scope: "all"`. */
-    importCoverage?: ImportCoverage | null;
-    callCoverage?: CallCoverage | null;
-    modeCoverage?: ModeMachineCoverage | null;
-    /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
-    umbau: UmbauHinweis | null;
-  }
-> {
+/** Ein Befund in der Antwort: wie im Regellauf; `source` fehlt, wo der Familienbericht es nicht nennt. */
+const BefundSchema = z.object({ ...FindingSchema.shape, accepted: z.literal(true).optional() });
+
+/** Eine Regelgruppe (`ViolationGroup` aus dem Client) mit Stufe und Zahl der Abnahmen. */
+const BefundGruppeSchema = z.object({
+  ruleId: z.string(),
+  severity: z.enum(['error', 'warning', 'info']),
+  count: z.number(),
+  message: z.string(),
+  fixHint: z.string().optional(),
+  elementIds: z.array(z.string()),
+  elementIdsOmitted: z.number(),
+  stage: z.union([z.number(), z.literal('immer')]).optional(),
+  acceptedCount: z.number().optional(),
+});
+
+/** SCHEMA-rules-get-violations-antwort: die Arbeitsliste mit Zählern, Umfang und Reichweite. */
+export const RulesGetViolationsAnswerSchema = z.object({
+  violations: z.union([z.array(BefundSchema), z.array(BefundGruppeSchema)]),
+  total: z.number(),
+  /** CR-GC-1053: von den gelieferten Befunden ohne / mit Abnahme; Summe = `total`. */
+  open: z.number(),
+  accepted: z.number(),
+  skipped: z.array(z.string()),
+  notInGate: z.array(z.string()),
+  umfang: UmfangSchema,
+  /** CR-GC-1060: nur bei `scope: "all"`. */
+  importCoverage: ImportCoverageSchema.nullable().optional(),
+  callCoverage: CallCoverageSchema.nullable().optional(),
+  modeCoverage: ModeMachineCoverageSchema.nullable().optional(),
+  /** CR-GC-934: ein Befund einer Regel mit Zug ist offen — weiter mit graph_suggest; null sonst. */
+  umbau: UmbauHinweis.nullable(),
+});
+export type RulesGetViolationsAnswer = z.infer<typeof RulesGetViolationsAnswerSchema>;
+
+const BerichtBefundSchema = z.object({ ...FindingSchema.shape, source: FindingSchema.shape.source.optional() });
+
+/**
+ * SCHEMA-graph-readiness-antwort: der Bericht des Clients (`ReadinessReportSchema`) und die Blöcke, die der
+ * Host dazulegt (CR-GC-1255).
+ */
+export const GraphReadinessAnswerSchema = z.object({
+  ...ReadinessReportSchema.shape,
+  violations: z.array(BerichtBefundSchema),
+  marks: z.array(z.object({ ...ReadinessReportSchema.shape.marks.element.shape, holding: z.array(BerichtBefundSchema) })),
+  /** CR-GC-757: Befunde je Stufe (1–12, dann `immer`). Keine Prozentzahl, kein Nenner. */
+  stages: z.array(z.object({ name: z.string(), findings: z.number() })),
+  /** CR-GC-537: der Steuerungsraum aus se-engines `steerTerms`/`steerScore`. */
+  steer: SteerSpace,
+  /** CR-GC-613: was die Sitzung angefasst hat; die Zahlen bleiben global. */
+  umfang: UmfangSchema,
+  graphVersion: z.number(),
+  /** CR-GC-295: je bestätigtem Anker, ob er adressiert ist; null ohne Anker. Nie ein Gate-Blocker. */
+  intentCoverage: z.array(AnchorCoverageSchema).nullable(),
+  /** CR-GC-489/846/1090: die Reichweite neben dem Urteil; null, wenn die Konformanz nicht lief. */
+  importCoverage: ImportCoverageSchema.nullable(),
+  callCoverage: CallCoverageSchema.nullable(),
+  modeCoverage: ModeMachineCoverageSchema.nullable(),
+  /** CR-GC-398/428: nicht ausgewertete Regeln als `rule:<id>`. Leer = vollständig. */
+  skipped: z.array(z.string()),
+  catalogs: RuleCatalogsSchema,
+  /** CR-GC-532: committete Kanten, die kein Muster zulässt und die der Store nicht hält. */
+  heldBackTraces: z.array(RejectedTraceSchema),
+  /** CR-GC-946: nur mit Eingabe `verlauf`. */
+  verlauf: VerlaufSchema.optional(),
+});
+export type GraphReadinessAnswer = z.infer<typeof GraphReadinessAnswerSchema>;
+
+export function bindRulesGetViolations(ctx: ToolPort) {
   const { harness, graphVersion, arbeitsmenge } = ctx;
 
   return {
@@ -232,7 +281,7 @@ export function bindRulesGetViolations(ctx: ToolPort): MCPTool<
       // Aussage, die Projektion ändert nur ihre Darstellung. Seit CR-GC-613 zaehlt sie die
       // GELIEFERTEN — was ausserhalb liegt, steht in `umfang.ausserhalb`, nie doppelt.
       const t = trenne(harness.getGraph(), genommen);
-      return {
+      const antwort = {
         violations: project(t.marked, input.detail, t.rangDer),
         total: genommen.length,
         open: t.open,
@@ -244,61 +293,17 @@ export function bindRulesGetViolations(ctx: ToolPort): MCPTool<
         // CR-GC-934: ueber das ganze Modell, nicht die Arbeitsmenge — ein Umbau-Zug ist nie lokal.
         umbau: hinweisAus({ befunde: ev.findings, graphVersion: graphVersion(), letzterAufruf: sitzungsgedaechtnis(harness).suggestAufruf }),
       };
+      RulesGetViolationsAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof RulesGetViolationsInputSchema, RulesGetViolationsAnswer>;
 }
 
 // READINESS tool — exposes the family readiness report (marks, findings per stage) (CR-GC-107 / MOD-readiness)
 // over the agent surface. se-review / se-status read it instead of the retired
 // GET /api/graph/readiness. Delegates to scoreReadiness(harness) → evaluateRules()
 // (L2 gate) so the score is driven by contracts V3_RULES (R-/RD-), never foreign BQ-*.
-export function bindGraphReadiness(ctx: ToolPort): MCPTool<
-  typeof GraphReadinessInputSchema,
-  // CR-GC-748: `marks` (SRR/PDR/CDR/TRR/Bau, je `reached` und `holding`) reist im Bericht des
-  // Clients mit — durchgereicht, hier weder gerechnet noch angereichert.
-  ReadinessReport & {
-    /** CR-GC-757: Befunde je Stufe (1–12, dann `immer`) — aus DEMSELBEN Snapshot wie graph_generate.
-     * Keine Prozentzahl, kein Nenner: gezaehlt wird, was meldet. */
-    stages: SteeringSnapshot['stages'];
-    /** CR-GC-537: der STEUERUNGSRAUM — `worst`/`worstAt`/`mean`/`score`/`measured` plus
-     * einen Term je gemessener Blackbox (`value`, `threshold`, normierter `overshoot`).
-     * Die DRITTE Projektion desselben Regelstroms: readiness misst Abdeckung, dieser
-     * Block Ausprägung. Aus se-engines `steerTerms`/`steerScore`, nie hier gerechnet. */
-    steer: SteerSpaceType;
-    /** CR-GC-613: was die Sitzung angefasst hat und wie viele Funde ausserhalb liegen. Die
-     * SCORES bleiben global — eine geschnittene Compliance-Zahl waere ein falsches Gruen. */
-    umfang: Umfang;
-    graphVersion: number;
-    /** Intent-Coverage-Read-out (CR-GC-295): je bestätigtem Anker, ob/wo er in
-     * UC/REQ/FUNC adressiert ist. KPI, NIE ein Gate-Blocker — Abdeckung sagt
-     * "adressiert", nicht "gut gelöst". null ohne Config/intentAnchors. */
-    intentCoverage: AnchorCoverage[] | null;
-    /** CR-GC-489: die Reichweite neben dem Urteil — wie viel des Import-Graphen die
-     * RC-Auflösung überhaupt ansehen konnte. `null`, wenn die Konformanz gar nicht lief
-     * (dann nennt `skipped` die RC-Regeln). Ohne sie sieht 0 % Bindung aus wie 0 Verstöße. */
-    importCoverage: ImportCoverage | null;
-    /** CR-GC-846: die Reichweite von RC-12 — die Fluss-Paare je Grund, neben `importCoverage`. */
-    callCoverage: CallCoverage | null;
-    /** CR-GC-1090: die Reichweite von MA-01..MA-04 — beurteilte Modus-Automaten und was nicht lesbar war. */
-    modeCoverage: ModeMachineCoverage | null;
-    /** CR-GC-398/428: was NICHT ausgewertet wurde — jede nicht ausgewertete Regel als
-     * `rule:<id>`, seit CR-GC-489 einschließlich der RC-Regeln beim Namen statt hinter
-     * einem Quellen-Token. Leer = vollständig. Ohne dieses Feld ist
-     * violationsByRule nicht interpretierbar. */
-    skipped: string[];
-    /** CR-GC-428: aus welchem Regelkatalog welcher Zahlenblock stammt. Die
-     * Verstoßzahlen kommen aus dem geladenen Gate-Katalog, stages
-     * aus dem vollen contracts-Katalog — bisher stand das nur im Beschreibungs-
-     * text, nie am Ergebnis. */
-    catalogs: RuleCatalogs;
-    /** CR-GC-532: committed traces no pattern admits, held back from the store (CR-GC-530).
-     * R-18 cannot report them — they are not in the graph. Derived, so it survives a restart;
-     * empties with the export that finishes the repair (delete-edge, then graph_export). */
-    heldBackTraces: RejectedTrace[];
-    /** CR-GC-946: nur mit Eingabe `verlauf` — dieselben Zahlen je committetem Stand, ohne Code-Abgleich (`skippedRules`). */
-    verlauf?: Verlauf;
-  }
-> {
+export function bindGraphReadiness(ctx: ToolPort) {
   const { harness, graphVersion, arbeitsmenge } = ctx;
 
   return {
@@ -342,7 +347,7 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
        */
       const umfang = schneide({ elemente: report.violations.map((v) => v.elementId ?? null), arbeitsmenge: await arbeitsmenge() }).umfang;
       const shown = input.detail ? report : summarizeReadiness(report);
-      return {
+      const antwort = {
         ...shown,
         umfang,
         // CR-GC-758: aus DENSELBEN Befunden wie die Marken (`report.violations`) — eine Zahl je Stufe im
@@ -376,8 +381,10 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
             }
           : {}),
       };
+      GraphReadinessAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphReadinessInputSchema, GraphReadinessAnswer>;
 }
 
 // TEST-DEDUCTION tool — selective test set (CR-GC-134 + CR-GC-204 / FUNC-deduce-tests
@@ -394,7 +401,7 @@ export function bindGraphReadiness(ctx: ToolPort): MCPTool<
 // (`src/codec.ts` → `MOD-codec`, a function → its `FUNC-*`); `graph_elements({search})`
 // looks the uid up when the convention is ambiguous. graph_tests stays path-agnostic so
 // the same deduction works for any consumer regardless of its file layout.
-export function bindGraphTests(ctx: ToolPort): MCPTool<typeof GraphTestsInputSchema, TestSelection> {
+export function bindGraphTests(ctx: ToolPort) {
   const { harness } = ctx;
 
   return {
@@ -476,5 +483,5 @@ export function bindGraphTests(ctx: ToolPort): MCPTool<typeof GraphTestsInputSch
         manuell,
       });
     },
-  };
+  } satisfies MCPTool<typeof GraphTestsInputSchema, TestSelection>;
 }

@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import type { Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 // CR-GC-645: die Tuer der Familie direkt, nicht ueber den Kontext gereicht — eine gereichte Tuer
 // sieht keine Ratsche und kein RC-09.
-import { SE_FORMAT_E_CODEC, GraphNodeSchema, GraphSchema } from '@sigloch/graph-api-core';
+import { SE_FORMAT_E_CODEC, GraphEdgeSchema, GraphNodeSchema, GraphSchema } from '@sigloch/graph-api-core';
 import { ModeTableSchema } from '@sigloch/contracts/se';
 import { modeMachineOf } from '../kernel/mode-machines.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
@@ -411,14 +411,55 @@ export function buildContextSlice(
 // Binding
 // -------------------------------------------------------------------------
 
+/** SCHEMA-graph-elements-antwort: die Liste als Knoten oder als Format-E. */
+export const GraphElementsAnswerSchema = z.union([
+  z.object({ nodes: z.array(GraphNodeSchema), total: z.number(), graphVersion: z.number(), legende: z.string().optional() }),
+  z.object({ formatE: z.string(), total: z.number(), graphVersion: z.number() }),
+]);
+export type GraphElementsAnswer = z.infer<typeof GraphElementsAnswerSchema>;
+
+/** SCHEMA-graph-get-edges-antwort: die Kanten als Liste oder als Format-E. */
+export const GraphGetEdgesAnswerSchema = z.union([
+  z.object({ edges: z.array(GraphEdgeSchema), total: z.number(), graphVersion: z.number() }),
+  z.object({ formatE: z.string(), total: z.number(), graphVersion: z.number() }),
+]);
+export type GraphGetEdgesAnswer = z.infer<typeof GraphGetEdgesAnswerSchema>;
+
+/** SCHEMA-graph-impact-antwort: die Scheibe der Abhängigen, je Knoten seine Rolle im Schnitt. */
+export const GraphImpactAnswerSchema = z.object({
+  formatE: z.string(),
+  nodeCount: z.number(),
+  edgeCount: z.number(),
+  rootId: z.string(),
+  roles: z.record(z.string(), z.enum(['seed', 'whitebox', 'blackbox'])),
+  graphVersion: z.number(),
+});
+export type GraphImpactAnswer = z.infer<typeof GraphImpactAnswerSchema>;
+
+/** SCHEMA-graph-expand-antwort: der vertiefte Zweig mit den Zahlen der ganzen Nachbarschaft. */
+export const GraphExpandAnswerSchema = z.object({
+  formatE: z.string(),
+  nodeCount: z.number(),
+  edgeCount: z.number(),
+  handle: z.string(),
+});
+export type GraphExpandAnswer = z.infer<typeof GraphExpandAnswerSchema>;
+
+/** SCHEMA-graph-context-antwort: das Kontextpaket eines Knotens und seine fehlenden Bindungen. */
+export const GraphContextAnswerSchema = z.object({
+  formatE: z.string(),
+  nodeCount: z.number(),
+  edgeCount: z.number(),
+  rootId: z.string(),
+  missingRefs: z.array(z.string()),
+  graphVersion: z.number(),
+});
+export type GraphContextAnswer = z.infer<typeof GraphContextAnswerSchema>;
+
 export function bindReadTools(ctx: ToolContext) {
   const { harness, graphVersion } = ctx;
 
-  const graph_elements: MCPTool<
-    typeof GraphElementsInputSchema,
-    | { nodes: GraphNode[]; total: number; graphVersion: number; legende?: string }
-    | { formatE: string; total: number; graphVersion: number }
-  > = {
+  const graph_elements = {
     name: 'graph_elements',
     description:
       'List graph elements (nodes) with optional type/search filter. Returns a slice, not a full dump. ' +
@@ -444,22 +485,26 @@ export function bindReadTools(ctx: ToolContext) {
         // CR-GC-631: `roundTrip` ist genau das, was der Wrapper hier tat — gemessen bytegleich
         // ueber den eigenen Graphen (883 Knoten, 2.169 Kanten, 395.018 Zeichen).
         const formatE = SE_FORMAT_E_CODEC.serialize({ nodes: sliced, edges }, { roundTrip: true });
-        return {
+        const antwort = {
           formatE: gekuerzt ? `${KUERZUNGS_LEGENDE}\n${formatE}` : formatE,
           total,
           graphVersion: graphVersion(),
         };
+        GraphElementsAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+        return antwort;
       }
-      return {
+      const antwort = {
         nodes: sliced,
         total,
         graphVersion: graphVersion(),
         ...(gekuerzt ? { legende: KUERZUNGS_LEGENDE } : {}),
       };
+      GraphElementsAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphElementsInputSchema, GraphElementsAnswer>;
 
-  const graph_get_node: MCPTool<typeof GraphGetNodeInputSchema, GraphGetNodeAnswer> = {
+  const graph_get_node = {
     name: 'graph_get_node',
     description:
       'Get a single graph node by uid. At a SCHEMA whose realRef binds a mode enumeration with a ModeTable ' +
@@ -472,12 +517,9 @@ export function bindReadTools(ctx: ToolContext) {
       const modeMachine = node?.type === 'SCHEMA' ? modeMachineOf({ graph, onto: toOntologyGraph(graph), repoRoot: harness.getRepoRoot(), uid: node.uid }) : undefined;
       return GraphGetNodeAnswerSchema.parse({ node, graphVersion: graphVersion(), ...(modeMachine ? { modeMachine } : {}) });
     },
-  };
+  } satisfies MCPTool<typeof GraphGetNodeInputSchema, GraphGetNodeAnswer>;
 
-  const graph_get_edges: MCPTool<
-    typeof GraphGetEdgesInputSchema,
-    { edges: GraphEdge[]; total: number; graphVersion: number } | { formatE: string; total: number; graphVersion: number }
-  > = {
+  const graph_get_edges = {
     name: 'graph_get_edges',
     description:
       'Get edges, optionally filtered by incident node uid, edge type, or direction. ' +
@@ -519,27 +561,21 @@ export function bindReadTools(ctx: ToolContext) {
         // CR-GC-373: Agenten-Sicht wie bei jeder anderen Leseschreibe — Provenienz ist keine
         // Arbeitsanweisung. Damit faellt auch `__name`; wer den Namen braucht, fragt den Knoten.
         const formatE = SE_FORMAT_E_CODEC.serialize({ nodes, edges }, { omitProvenance: true });
-        return {
+        const antwort = {
           formatE: gekuerzt ? `${KUERZUNGS_LEGENDE}\n${formatE}` : formatE,
           total: edges.length,
           graphVersion: graphVersion(),
         };
+        GraphGetEdgesAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+        return antwort;
       }
-      return { edges, total: edges.length, graphVersion: graphVersion() };
+      const antwort = { edges, total: edges.length, graphVersion: graphVersion() };
+      GraphGetEdgesAnswerSchema.parse(antwort);
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphGetEdgesInputSchema, GraphGetEdgesAnswer>;
 
-  const graph_impact: MCPTool<
-    typeof GraphImpactInputSchema,
-    {
-      formatE: string;
-      nodeCount: number;
-      edgeCount: number;
-      rootId: string;
-      roles: Record<string, 'seed' | 'whitebox' | 'blackbox'>;
-      graphVersion: number;
-    }
-  > = {
+  const graph_impact = {
     name: 'graph_impact',
     description:
       'Compute the exact blast-radius (FUNC-graph-impact / R6 / R12): the root node + its ' +
@@ -580,7 +616,7 @@ export function bindReadTools(ctx: ToolContext) {
           '\n\n## Blackbox (Slice-Rand bei depth+1 — Schnittstelle, nicht geöffnet)\n' +
           ring.map((n) => line(n.uid, n.type, n.name)).join('\n');
       }
-      return {
+      const antwort = {
         rootId: input.id,
         nodeCount: slice.nodes.length,
         edgeCount: slice.edges.length,
@@ -588,13 +624,12 @@ export function bindReadTools(ctx: ToolContext) {
         formatE,
         graphVersion: graphVersion(),
       };
+      GraphImpactAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphImpactInputSchema, GraphImpactAnswer>;
 
-  const graph_expand: MCPTool<
-    typeof GraphExpandInputSchema,
-    { formatE: string; nodeCount: number; edgeCount: number; handle: string }
-  > = {
+  const graph_expand = {
     name: 'graph_expand',
     description:
       'Progressively deepen one branch on demand via Kuzu Cypher re-traversal (FUNC-graph-expand / R13). ' +
@@ -621,19 +656,18 @@ export function bindReadTools(ctx: ToolContext) {
         ? `${KUERZUNGS_LEGENDE}\n`
         : '';
       const formatE = legende + SE_FORMAT_E_CODEC.serialize(gekuerzt, { omitProvenance: true }); // CR-GC-373: Agenten-Sicht
-      return {
+      const antwort = {
         handle: input.handle,
         nodeCount: subgraph.nodes.length,
         edgeCount: subgraph.edges.length,
         formatE,
       };
+      GraphExpandAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphExpandInputSchema, GraphExpandAnswer>;
 
-  const graph_context: MCPTool<
-    typeof GraphContextInputSchema,
-    { formatE: string; nodeCount: number; edgeCount: number; rootId: string; missingRefs: string[]; graphVersion: number }
-  > = {
+  const graph_context = {
     name: 'graph_context',
     description:
       'Definition-of-Done context-pack for ONE realization node (CR-GC-213). Returns the node + its ' +
@@ -663,7 +697,7 @@ export function bindReadTools(ctx: ToolContext) {
         legende +
         SE_FORMAT_E_CODEC.serialize(gekuerzt, { omitProvenance: true }) +
         (rand ? `\n\n${RAND_UEBERSCHRIFT}\n${rand}` : '');
-      return {
+      const antwort = {
         rootId: input.id,
         nodeCount: slice.nodes.length,
         edgeCount: slice.edges.length,
@@ -671,8 +705,10 @@ export function bindReadTools(ctx: ToolContext) {
         formatE,
         graphVersion: graphVersion(),
       };
+      GraphContextAnswerSchema.parse(antwort); // CR-GC-1255: Antwortvertrag; zurück geht das Original
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphContextInputSchema, GraphContextAnswer>;
 
   return { graph_elements, graph_get_node, graph_get_edges, graph_impact, graph_expand, graph_context } satisfies MCPToolRegistry;
 }

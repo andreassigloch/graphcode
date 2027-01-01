@@ -198,10 +198,7 @@ export function projectAuditEntries({
 export function bindAuditTools(ctx: ToolContext) {
   const { auditLog, graphVersion } = ctx;
 
-  const audit_trail: MCPTool<
-    typeof AuditTrailInputSchema,
-    { entries: Array<Record<string, unknown>> }
-  > = {
+  const audit_trail = {
     name: 'audit_trail',
     description:
       'Return mutation history from the audit log as a LEAN PROJECTION (CR-GC-319): what ' +
@@ -229,9 +226,12 @@ export function bindAuditTools(ctx: ToolContext) {
         }),
       };
     },
-  };
+  } satisfies MCPTool<
+    typeof AuditTrailInputSchema,
+    { entries: Array<Record<string, unknown>> }
+  >;
 
-  const audit_stats: MCPTool<typeof AuditStatsInputSchema, AuditStats> = {
+  const audit_stats = {
     name: 'audit_stats',
     description:
       'Aggregate the audit log per rule, consumer, model and skill (CR-GC-347, CR-GC-943): which rule ' +
@@ -258,7 +258,7 @@ export function bindAuditTools(ctx: ToolContext) {
         catalog: ALL_RULE_DEFS.map((r) => r.id),
       });
     },
-  };
+  } satisfies MCPTool<typeof AuditStatsInputSchema, AuditStats>;
 
   return { audit_trail, audit_stats } satisfies MCPToolRegistry;
 }

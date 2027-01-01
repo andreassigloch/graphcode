@@ -12,17 +12,19 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import { ELEMENT_ATTRIBUTES, ReqKind, ACCEPTED_FINDINGS_ATTRIBUTE, isValidTrace, toElementUid, type ElementType } from '@sigloch/contracts/se';
 import { ABNEHMBAR } from '../loop/decisions.js';
 
 /** Ein Attribut, wie ein Autor es schreiben muss — Schluessel, erlaubte Werte, Schreibform. */
-export interface AttributeHint {
-  key: string;
-  type: string;
-  enumValues?: readonly string[];
-  description: string;
-  syntax: string;
-}
+export const AttributeHintSchema = z.object({
+  key: z.string(),
+  type: z.string(),
+  enumValues: z.array(z.string()).readonly().optional(),
+  description: z.string(),
+  syntax: z.string(),
+});
+export type AttributeHint = z.infer<typeof AttributeHintSchema>;
 
 /**
  * Die Attribute eines Typs, samt erlaubter Werte (CR-GC-581).

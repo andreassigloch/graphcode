@@ -108,7 +108,7 @@ export const GraphMetricsAnswerSchema = z.object({
 });
 export type GraphMetricsAnswer = z.infer<typeof GraphMetricsAnswerSchema>;
 
-export function bindGraphMetrics(ctx: ToolPort): MCPTool<typeof GraphMetricsInputSchema, GraphMetricsAnswer> {
+export function bindGraphMetrics(ctx: ToolPort) {
   const { harness, graphVersion } = ctx;
 
   return {
@@ -157,5 +157,5 @@ export function bindGraphMetrics(ctx: ToolPort): MCPTool<typeof GraphMetricsInpu
         graphVersion: graphVersion(),
       });
     },
-  };
+  } satisfies MCPTool<typeof GraphMetricsInputSchema, GraphMetricsAnswer>;
 }

@@ -14,6 +14,7 @@
  *    einen ACTOR gehören zur Signatur. Offen → der `realRef` am FLOW entscheidet: Er nennt das angesprochene
  *    Symbol, also gehört der FLOW zur Signatur der Funktion, in deren Datei es steht (CR-GC-1253).
  *    Ohne das → die FUNC ist nicht prüfbar.
+ *    Nicht prüfbar ist ein Fehler, kein Befund: `typbindungen` bricht mit Funktion und Grund ab (CR-GC-1255).
  *    Nennt der `realRef` am FLOW ein Symbol im Rumpf der Partner-Funktion, ist es deren Operation und kein Teil
  *    der Signatur von f, auch in derselben Datei (CR-GC-1254).
  * 2a: Ein Steuerungskanal (`channelRank`) ohne eigenes Symbol am SCHEMA ist keine Signatur (CR-GC-1253).
@@ -27,9 +28,14 @@
  * 5. Typ eines SCHEMA: `z.infer<typeof <symbol>>` aus seinem `realRef`.
  * 7. Ein Symbol, das die Quelldatei als `export class` deklariert, wird über seinen Konstruktor gebunden:
  *    `new (p1: Anfrage) => Antwort` (ohne `Promise`, ein Konstruktor ist nicht asynchron) (CR-GC-1179).
- * 6. Ein Symbol, das seine Datei nicht exportiert, wird nicht gebunden; `<symbol>: MCPTool<` heißt MCP-Werkzeug.
- *    Ebenso eine exportierte Fabrik mit dem Rückgabetyp `MCPTool<…>`: Der Typ des Werkzeugs trägt die Bindung,
- *    die Signatur der Fabrik ist nur sein Einbau (CR-GC-1237).
+ * 6. Ein Symbol, das seine Datei nicht exportiert, wird nicht gebunden.
+ *    MCP-Werkzeug (`{…} satisfies MCPTool<…>`, als Rückgabe einer exportierten Fabrik oder als ihr Glied; eine
+ *    Fabrik mit mehreren Gliedern bindet jedes) (CR-GC-1255): Gebunden wird nicht die Fabrik, sondern das
+ *    Werkzeug. Anfrage ist der FLOW, dessen SCHEMA das Symbol von `inputSchema` trägt; Antwort die Vereinigung
+ *    der SCHEMA aller FLOW zurück an dessen Absender, bei mehreren Gliedern nur die, deren `realRef` das Glied
+ *    nennt. Ein SCHEMA ohne `realRef` (Steuerungskanal) zählt neben einem gebundenen nicht. Eingabe und
+ *    Handler-Antwort müssen zum Vertrag passen, auch ohne Feld, das der Vertrag nicht nennt. Ein Werkzeug mit
+ *    erklärtem Typ (`: MCPTool<…>`) ist nicht prüfbar: Der Typprüfer sieht seine Antwortfelder nicht.
  *
  * 8. Ein Symbol, das die Datei nicht selbst exportiert, aber als Methode einer exportierten Klasse oder eines
  *    exportierten Handle-Typs (`type`, `interface`) trägt, wird über den Träger gebunden:
@@ -77,18 +83,20 @@ export function aufruferAus(rufe: TypbindungEingabe['rufe'], tiefen: TypbindungE
   };
 }
 
-export const TypbindungBefundSchema = z.strictObject({
-  func: z.string(),
-  klasse: z.enum(['gebunden', 'nicht prüfbar']),
-  grund: z.string().optional(),
-});
-export type TypbindungBefund = z.infer<typeof TypbindungBefundSchema>;
-
 export const TypbindungErgebnisSchema = z.strictObject({
   text: z.string(),
-  befunde: z.array(TypbindungBefundSchema),
+  /** Die gebundenen Blatt-FUNC. Eine nicht prüfbare steht nie hier: Sie ist ein Fehler. */
+  gebunden: z.array(z.string()),
 });
 export type TypbindungErgebnis = z.infer<typeof TypbindungErgebnisSchema>;
+
+/** Nicht prüfbare Blatt-FUNC: Der Generator kann sie nicht gegen das Modell halten (CR-GC-1255). */
+export class TypbindungNichtPruefbar extends Error {
+  constructor(readonly faelle: { func: string; grund: string }[]) {
+    super(faelle.map((f) => `${f.func}: ${f.grund}`).join('\n'));
+    this.name = 'TypbindungNichtPruefbar';
+  }
+}
 
 interface Ref { file: string; symbol: string }
 
@@ -162,6 +170,62 @@ function istProzessEinstieg(text: string, symbol: string): boolean {
   );
 }
 
+/** Ein MCP-Werkzeug einer Quelldatei (Regel 6). `sichtbar`: der Typprüfer sieht die Felder der Antwort. */
+interface Werkzeug { fabrik: string | null; glied: string | null; eingabe: string | null; sichtbar: boolean }
+
+function werkzeugeVon(text: string): Werkzeug[] {
+  const quelle = ts.createSourceFile('quelle.ts', text, ts.ScriptTarget.Latest, true);
+  const werkzeuge: Werkzeug[] = [];
+  const istWerkzeugTyp = (t: ts.TypeNode | undefined): boolean => t !== undefined && ts.isTypeReferenceNode(t) && t.typeName.getText() === 'MCPTool';
+  const eingabeVon = (e: ts.Expression): string | null => {
+    const feld = ts.isObjectLiteralExpression(e)
+      ? e.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText() === 'inputSchema')
+      : undefined;
+    return feld && ts.isIdentifier(feld.initializer) ? feld.initializer.text : null;
+  };
+  const sucht = (n: ts.Node, fabrik: string | null): void => {
+    if (ts.isVariableDeclaration(n) && n.initializer) {
+      const geprueft = ts.isSatisfiesExpression(n.initializer) && istWerkzeugTyp(n.initializer.type) ? n.initializer.expression : null;
+      if (geprueft || istWerkzeugTyp(n.type)) {
+        werkzeuge.push({ fabrik, glied: n.name.getText(), eingabe: eingabeVon(geprueft ?? n.initializer), sichtbar: geprueft !== null });
+        return;
+      }
+    }
+    if (ts.isReturnStatement(n) && n.expression && ts.isSatisfiesExpression(n.expression) && istWerkzeugTyp(n.expression.type)) {
+      werkzeuge.push({ fabrik, glied: null, eingabe: eingabeVon(n.expression.expression), sichtbar: true });
+      return;
+    }
+    ts.forEachChild(n, (c) => sucht(c, fabrik));
+  };
+  for (const s of quelle.statements) {
+    const exportiert = ts.canHaveModifiers(s) && ts.getModifiers(s)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) === true;
+    if (ts.isFunctionDeclaration(s) && s.name && exportiert) {
+      if (istWerkzeugTyp(s.type)) werkzeuge.push({ fabrik: s.name.text, glied: null, eingabe: null, sichtbar: false });
+      else sucht(s, s.name.text);
+    } else sucht(s, null);
+  }
+  return werkzeuge;
+}
+
+/** Die Typprüfungen der Werkzeug-Zeilen: ein Feld, das die andere Seite nicht kennt, macht die Zeile zum Typfehler. */
+const WERKZEUG_TYPEN = [
+  'type Schluessel<M> = M extends unknown ? keyof M : never;',
+  'type Feld<M, K> = M extends unknown ? (K extends keyof M ? M[K] : never) : never;',
+  'type Passend<A, M> = M extends unknown ? (A extends M ? M : never) : never;',
+  'type Element<M> = M extends readonly (infer E)[] ? E : never;',
+  '/** Die Namen der Felder von A, die M nicht kennt, in jeder Tiefe bis 6. */',
+  'type Fremd<A, M, T extends 0[] = []> = unknown extends M ? never : T["length"] extends 6 ? never',
+  '  : A extends readonly (infer E)[] ? Fremd<E, Element<M>, [...T, 0]>',
+  '  : A extends (...a: never[]) => unknown ? never',
+  '  : A extends object ? FremdIn<A, [Passend<A, M>] extends [never] ? Extract<M, object> : Passend<A, M>, T>',
+  '  : never;',
+  'type FremdIn<A, M, T extends 0[]> = string extends keyof A ? Fremd<A[keyof A], Feld<M, string>, [...T, 0]>',
+  '  : { [K in keyof A]-?: [NonNullable<A[K]>] extends [never] ? never : K extends Schluessel<M> ? Fremd<NonNullable<A[K]>, NonNullable<Feld<M, K>>, [...T, 0]> : K }[keyof A];',
+  'type OhneFremde<A, M> = [Fremd<A, M>] extends [never] ? true : { unbekannteFelder: Fremd<A, M> };',
+  'type Gleich<W, M> = [W] extends [M] ? [M] extends [W] ? OhneFremde<W, M> & OhneFremde<M, W> : { demWerkzeugFehlt: M } : { demVertragFehlt: W };',
+  '',
+];
+
 export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
   const { graph, rufe, tiefen, quellen, ziel } = TypbindungEingabeSchema.parse(eingabe);
   const aufrufer = aufruferAus(rufe, tiefen);
@@ -195,31 +259,83 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     imports.get(pfad)!.add(symbol === alias ? symbol : `${symbol} as ${alias}`);
   };
   const zeilen: string[] = [];
-  const befunde: TypbindungBefund[] = [];
-  const nichtPruefbar = (func: string, grund: string): void => {
-    befunde.push({ func, klasse: 'nicht prüfbar', grund });
-    zeilen.push(`// ${func}: nicht prüfbar — ${grund}`);
+  const gebunden: string[] = [];
+  const faelle: { func: string; grund: string }[] = [];
+  const nichtPruefbar = (func: string, grund: string): void => { faelle.push({ func, grund }); };
+  let mitWerkzeug = false;
+  // Typ eines SCHEMA: `z.infer<typeof <symbol>>` aus seinem `realRef` (Regel 5).
+  const vertrag = (s: string, art: 'infer' | 'output'): string => {
+    const r = ref(byId.get(s)!.attributes)!;
+    const alias = `${r.symbol}_${kennung(s)}`;
+    importiere(importPfad(r.file, ziel), r.symbol, alias);
+    return `z.${art}<typeof ${alias}>`;
+  };
+  const gegenueber = (flow: string, dir: 'IN' | 'OUT', f: string): string[] =>
+    io.filter((t) => (dir === 'IN' ? t.target === flow : t.source === flow)).map((t) => (dir === 'IN' ? t.source : t.target)).filter((p) => p !== f);
+
+  /** Regel 6: die Zeilen eines Werkzeugs; bei einem Grund nichts. */
+  const bindeWerkzeug = (f: string, real: Ref, w: Werkzeug, mehrere: boolean): string | null => {
+    const werkzeugName = w.glied ?? real.symbol;
+    if (!w.sichtbar) return `${werkzeugName}: Werkzeug mit erklärtem Typ (\`: MCPTool<…>\`), die Antwort ist nicht sichtbar; \`satisfies MCPTool<…>\` schreiben`;
+    if (w.fabrik === null) return `${werkzeugName}: keine exportierte Fabrik`;
+    if (w.eingabe === null) return `${werkzeugName}: \`inputSchema\` nennt keinen Vertrag beim Namen`;
+    const flows = io
+      .filter((t) => t.source === f || t.target === f)
+      .map((t) => ({ flow: t.source === f ? t.target : t.source, dir: t.source === f ? ('OUT' as const) : ('IN' as const) }))
+      .filter((x) => typeOf(x.flow) === 'FLOW' && istSync(x.flow));
+    const ohnePartner = flows.filter((x) => gegenueber(x.flow, x.dir, f).length === 0).map((x) => x.flow);
+    if (ohnePartner.length) return `ohne Partner: ${ohnePartner.sort().join(', ')}`;
+    const symbolVon = (flow: string): string | undefined => {
+      const s = schemaVon(flow);
+      return s === null ? undefined : ref(byId.get(s)?.attributes)?.symbol;
+    };
+    const anfragen = flows.filter((x) => x.dir === 'IN' && symbolVon(x.flow) === w.eingabe);
+    if (!anfragen.length) return `${werkzeugName}: kein Anfrage-FLOW trägt ${w.eingabe}`;
+    const absender = new Set(anfragen.flatMap((x) => gegenueber(x.flow, 'IN', f)));
+    if (!mehrere) {
+      const andere = flows.filter((x) => x.dir === 'IN' && symbolVon(x.flow) !== undefined && symbolVon(x.flow) !== w.eingabe && gegenueber(x.flow, 'IN', f).some((p) => absender.has(p)));
+      if (andere.length) return `mehrere Operationen: ${[...new Set([...anfragen, ...andere].map((x) => schemaVon(x.flow)!))].sort().join(', ')}`;
+    }
+    const zurueck = flows.filter((x) => x.dir === 'OUT' && gegenueber(x.flow, 'OUT', f).some((p) => absender.has(p)) && (!mehrere || ref(byId.get(x.flow)?.attributes)?.symbol === w.glied));
+    const antworten = zurueck.filter((x) => symbolVon(x.flow) !== undefined).sort((a, b) => a.flow.localeCompare(b.flow));
+    if (!antworten.length) return zurueck.length ? `SCHEMA ohne realRef: ${zurueck.map((x) => x.flow).sort().join(', ')}` : `${werkzeugName}: kein Antwort-FLOW`;
+
+    const name = mehrere ? `${kennung(f)}__${w.glied}` : kennung(f);
+    const fabrik = `fn_${name}`;
+    importiere(importPfad(real.file, ziel), w.fabrik, fabrik);
+    const anfrage = vertrag(schemaVon(anfragen[0].flow)!, 'output');
+    const antwort = [...new Set(antworten.map((x) => vertrag(schemaVon(x.flow)!, 'infer')))].join(' | ');
+    const tat = `Awaited<ReturnType<(typeof werkzeug_${name})['handler']>>`;
+    mitWerkzeug = true;
+    zeilen.push(
+      `// ${f} — ${real.file}#${werkzeugName}`,
+      `declare const werkzeug_${name}: ReturnType<typeof ${fabrik}>${w.glied === null ? '' : `['${w.glied}']`};`,
+      `export const _${name}__anfrage: Gleich<z.output<(typeof werkzeug_${name})['inputSchema']>, ${anfrage}> = true;`,
+      `export const _${name}__antwort: (p1: ${tat}) => (${antwort}) = (p1) => p1;`,
+      `export const _${name}__felder: OhneFremde<${tat}, ${antwort}> = true;`,
+    );
+    return null;
   };
 
   for (const { id: f, real } of kandidaten) {
     // Regel 6
     const text = quellen[real.file];
+    const alle = text === undefined ? [] : werkzeugeVon(text);
+    const eigenes = alle.filter((w) => w.glied === real.symbol);
+    const werkzeuge = eigenes.length ? eigenes : alle.filter((w) => w.fabrik === real.symbol);
+    if (werkzeuge.length) {
+      const mehrere = werkzeuge.length > 1;
+      const gruende = werkzeuge.map((w) => bindeWerkzeug(f, real, w, mehrere)).filter((g): g is string => g !== null);
+      if (gruende.length) nichtPruefbar(f, [...new Set(gruende)].join('; '));
+      else gebunden.push(f);
+      continue;
+    }
     const istKlasse = text !== undefined && new RegExp(`export\\s+(abstract\\s+)?class\\s+${escape(real.symbol)}\\b`).test(text);
     // Regel 8: der Träger, über den eine Methode gebunden wird.
     let traeger: Traeger | null = null;
     if (text !== undefined) {
-      const sym = escape(real.symbol);
       const exportiert = exportiertIn(text, real.symbol);
-      const fabrik = new RegExp(`export\\s+function\\s+${sym}\\s*\\([^)]*\\)\\s*:\\s*MCPTool<`).test(text);
-      if (fabrik) {
-        nichtPruefbar(f, 'MCP-Werkzeug, MCPTool<…> bindet den Typ');
-        continue;
-      }
       if (!exportiert) {
-        if (new RegExp(`\\b${sym}\\s*:\\s*MCPTool<`).test(text)) {
-          nichtPruefbar(f, 'MCP-Werkzeug, MCPTool<…> bindet den Typ');
-          continue;
-        }
         const treffer = traegerVon(text, real.symbol);
         if (treffer.length !== 1) {
           const orte = treffer.map((t) => `${t.name}.${real.symbol} (${real.file}:${t.zeile})`).join(', ');
@@ -282,13 +398,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     if (doppelt) { nichtPruefbar(f, `mehrere Operationen: ${doppelt.join(', ')}`); continue; }
     if (ohneSchema.length) { nichtPruefbar(f, `SCHEMA ohne realRef: ${ohneSchema.sort().join(', ')}`); continue; }
     // Regel 3, 4, 5
-    const typ = (flow: string): string => {
-      const s = schemaVon(flow)!;
-      const r = ref(byId.get(s)!.attributes)!;
-      const alias = `${r.symbol}_${kennung(s)}`;
-      importiere(importPfad(r.file, ziel), r.symbol, alias);
-      return `z.infer<typeof ${alias}>`;
-    };
+    const typ = (flow: string): string => vertrag(schemaVon(flow)!, 'infer');
     const fn = `fn_${kennung(f)}`;
     // Regel 8: Eine Methode hat kein eigenes Importsymbol; ihr Typ steht am Träger.
     const deklariere = (alias: string, t: Traeger, glied: string): void => {
@@ -296,7 +406,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       importiere(importPfad(real.file, ziel), t.name, name);
       zeilen.push(`declare const ${alias}: ${t.klasse ? `InstanceType<typeof ${name}>` : name}['${glied}'];`);
     };
-    befunde.push({ func: f, klasse: 'gebunden' });
+    gebunden.push(f);
     for (const op of operationen) {
       const eigen = op === real.symbol;
       const name = eigen ? kennung(f) : `${kennung(f)}__${op}`;
@@ -341,12 +451,14 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     }
   }
 
+  if (faelle.length) throw new TypbindungNichtPruefbar(faelle);
   const kopf = [
     '// erzeugt aus dem Modell (graphcode typbindung) — je Blatt-FUNC die Signatur gegen Anfrage- und Antwort-SCHEMA.',
     '// Nicht von Hand ändern, neu erzeugen. Der Typprüfer (npm run type-check) meldet jede Abweichung (CR-GC-1026).',
     "import { z } from 'zod/v4';",
     ...[...imports].sort(([a], [b]) => a.localeCompare(b)).map(([pfad, syms]) => `import { ${[...syms].sort().join(', ')} } from '${pfad}';`),
     '',
+    ...(mitWerkzeug ? WERKZEUG_TYPEN : []),
   ];
-  return TypbindungErgebnisSchema.parse({ text: [...kopf, ...zeilen, ''].join('\n'), befunde });
+  return TypbindungErgebnisSchema.parse({ text: [...kopf, ...zeilen, ''].join('\n'), gebunden });
 }

@@ -16,7 +16,7 @@ import type { MutateCommand, MutateResult, RuleViolation } from '@sigloch/contra
 import { GraphVersionSchema } from '@sigloch/contracts/harness';
 import { readTestRefs } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
-import { replayBranchLog, type MergeReport } from '../kernel/merge.js';
+import { replayBranchLog, MergeReportSchema } from '../kernel/merge.js';
 import type { GateOutcome } from '../kernel/gate.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { computeSteeringDelta, takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
@@ -198,7 +198,7 @@ export function dropSilentAdvisories<T extends object>(result: T): T {
 }
 
 /** Replay-based branch reintegration (CR-GC-234) — the semantic rebase. */
-const GraphMergeInputSchema = z.object({
+export const GraphMergeInputSchema = z.object({
   log: z
     .string()
     .describe(
@@ -463,6 +463,14 @@ export async function mutiereAmGate({
   return answer;
 }
 
+/** SCHEMA-graph-merge-antwort: der Bericht des Nachspielens und die Version danach. */
+export const GraphMergeAnswerSchema = z.object({ ...MergeReportSchema.shape, graphVersion: z.number().int() });
+export type GraphMergeAnswer = z.infer<typeof GraphMergeAnswerSchema>;
+
+/** SCHEMA-graph-reseed-antwort: was aus der committeten Datei neu geladen wurde. */
+export const GraphReseedAnswerSchema = z.object({ reseeded: z.literal(true), nodes: z.number(), edges: z.number() });
+export type GraphReseedAnswer = z.infer<typeof GraphReseedAnswerSchema>;
+
 export function bindWriteTools(ctx: ToolContext) {
   const { harness, graphVersion, recordAudit, recordPreview, serializeToolWrite, occReject } = ctx;
 
@@ -471,7 +479,7 @@ export function bindWriteTools(ctx: ToolContext) {
   // WRITE tools — gate symmetry (L2): delegate to harness.mutate(), no bypass
   // -------------------------------------------------------------------------
 
-  const graph_mutate: MCPTool<typeof GraphMutateInputSchema, GraphMutateAnswer> = {
+  const graph_mutate = {
     name: 'graph_mutate',
     description:
       'The ONE write path: apply a `formatE` block through the Apply-Gate. It carries adds, ' +
@@ -483,12 +491,9 @@ export function bindWriteTools(ctx: ToolContext) {
     // Die Eingabe kommt geparst aus dem Register (CR-GC-866); ein Schema-Fehler endet dort,
     // vor dem Gate — ueber MCP wie beim direkten Aufruf.
     handler: (eingabe) => mutiereAmGate({ ctx, eingabe, modus: 'normal' }),
-  };
+  } satisfies MCPTool<typeof GraphMutateInputSchema, GraphMutateAnswer>;
 
-  const graph_merge: MCPTool<
-    typeof GraphMergeInputSchema,
-    MergeReport & { graphVersion: number }
-  > = {
+  const graph_merge = {
     name: 'graph_merge',
     description:
       "Replay a BRANCH's command log onto this store — the semantic rebase for parallel worktrees " +
@@ -527,16 +532,18 @@ export function bindWriteTools(ctx: ToolContext) {
         // Dry run: the gate's dryRun mode accumulated the preview in the in-memory
         // working copy — restore it from the (untouched) disk store.
         if (input.dryRun) await harness.loadGraph();
-        return { ...report, graphVersion: graphVersion() };
+        const antwort = { ...report, graphVersion: graphVersion() };
+        GraphMergeAnswerSchema.parse(antwort);
+        return antwort;
       } });
     },
-  };
+  } satisfies MCPTool<typeof GraphMergeInputSchema, GraphMergeAnswer>;
 
   // RESEED tool — re-sync the live store to the committed SSOT (CR-GC-203 item 4).
   // In-process clear+reimport behind the single writer; replaces the corrupting
   // stop-server → rm .graphcode/kuzu → restart dance.
 
-  const graph_reseed: MCPTool<typeof GraphReseedInputSchema, { reseeded: true; nodes: number; edges: number }> = {
+  const graph_reseed = {
     name: 'graph_reseed',
     description:
       'Re-sync the live store to the committed SSOT JSON (CR-GC-203 item 4). The single-writer owner ' +
@@ -548,9 +555,11 @@ export function bindWriteTools(ctx: ToolContext) {
     async handler(raw) {
       const input = GraphReseedInputSchema.parse(raw);
       const { nodes, edges } = await harness.reseed({ relPath: input.path });
-      return { reseeded: true as const, nodes, edges };
+      const antwort = { reseeded: true as const, nodes, edges };
+      GraphReseedAnswerSchema.parse(antwort);
+      return antwort;
     },
-  };
+  } satisfies MCPTool<typeof GraphReseedInputSchema, GraphReseedAnswer>;
 
   return { graph_mutate, graph_merge, graph_reseed } satisfies MCPToolRegistry;
 }

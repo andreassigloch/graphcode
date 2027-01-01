@@ -46,7 +46,7 @@ export const GraphSichtInputSchema = z.strictObject({
 /** Die Antwort von graph_sicht: genau ein Bild oder genau eine Rückmeldung. */
 export type GraphSichtAnswer = SichtBild | SichtRueckmeldung;
 
-export function bindGraphSicht(ctx: ToolPort): MCPTool<typeof GraphSichtInputSchema, GraphSichtAnswer> {
+export function bindGraphSicht(ctx: ToolPort) {
   const { harness } = ctx;
 
   return {
@@ -78,5 +78,5 @@ export function bindGraphSicht(ctx: ToolPort): MCPTool<typeof GraphSichtInputSch
       // 4. Zeichner (FLOW-sicht-zeichnen-anfrage herein, FLOW-sicht-zeichnen-bild heraus).
       return SichtBildSchema.parse(sichtZeichnen(befund));
     },
-  };
+  } satisfies MCPTool<typeof GraphSichtInputSchema, GraphSichtAnswer>;
 }

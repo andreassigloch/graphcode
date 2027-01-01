@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { toOntologyGraph } from '../src/kernel/conformance.js';
 import { chainRoles } from '@sigloch/contracts/se';
-import { aufruferAus, typbindungen } from '../src/projections/typbindung.js';
+import { aufruferAus, typbindungen, TypbindungNichtPruefbar } from '../src/projections/typbindung.js';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
@@ -49,7 +49,7 @@ function vorlage(zusatz: { elements?: object[]; traces?: object[] } = {}) {
         io('FUNC-helfer', 'FLOW-antwort'), io('FLOW-antwort', 'FUNC-f'),
         io('FLOW-datei', 'FUNC-f'),
         rel('FLOW-ein', 'SCHEMA-ein'), rel('FLOW-aus', 'SCHEMA-aus'),
-        rel('FLOW-frage', 'SCHEMA-ein'), rel('FLOW-antwort', 'SCHEMA-aus'),
+        rel('FLOW-frage', 'SCHEMA-ein'), rel('FLOW-antwort', 'SCHEMA-aus'), rel('FLOW-start', 'SCHEMA-aus'),
         { source: 'FCHAIN-k', target: 'FUNC-aufrufer', type: 'compose' },
         { source: 'FCHAIN-k', target: 'FUNC-f', type: 'compose' },
         { source: 'FCHAIN-k', target: 'FUNC-helfer', type: 'compose' },
@@ -65,16 +65,51 @@ const quellen = { 'src/code.ts': 'export const Ein = 1; export const Aus = 2;\ne
 const basis = { rufe: richtig, tiefen: [], quellen, ziel: 'tests/typbindung/bindungen.ts' };
 const zeileVon = (text: string, func: string) => text.split('\n').find((l) => l.startsWith(`export const _${func.replace(/\W/g, '_')}:`));
 
+/** Die Gründe je FUNC, die den Lauf beenden (CR-GC-1255); leer, wenn alle gebunden sind. */
+function gruende(args: Parameters<typeof typbindungen>[0]): Record<string, string> {
+  try {
+    typbindungen(args);
+  } catch (e) {
+    if (!(e instanceof TypbindungNichtPruefbar)) throw e;
+    return Object.fromEntries(e.faelle.map((x) => [x.func, x.grund]));
+  }
+  return {};
+}
+const grundVon = (args: Parameters<typeof typbindungen>[0], func = 'FUNC-f') => gruende(args)[func];
+
+/** Die Fehler des Typprüfers für Bindungsdatei + Quelle, in einem Wegwerf-Verzeichnis im Repo (für die Auflösung von zod). */
+function typfehler(quelle: string, bindungen: string): string[] {
+  const dir = mkdtempSync(join(process.cwd(), '.tmp-typbindung-'));
+  try {
+    writeFileSync(join(dir, 'code.ts'), quelle);
+    writeFileSync(join(dir, 'bindungen.ts'), bindungen.replace(/'src\/code\.js'/g, "'./code.js'"));
+    const programm = ts.createProgram([join(dir, 'bindungen.ts')], {
+      strict: true, noEmit: true, skipLibCheck: true, target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    });
+    return ts.getPreEmitDiagnostics(programm).filter((d) => d.file?.fileName.startsWith(dir)).map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 describe('typbindungen (CR-GC-1026)', () => {
   it('bindet f an Anfrage `Ein` und Antwort `Aus`; Aufruf an helfer und async-FLOW gehören nicht zur Signatur', () => {
-    const { text, befunde } = typbindungen({ ...basis, graph: vorlage() });
+    const { text, gebunden } = typbindungen({ ...basis, graph: vorlage() });
     expect(zeileVon(text, 'FUNC-f')).toBe(
       'export const _FUNC_f: (p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>) | Promise<z.infer<typeof Aus_SCHEMA_aus>> = fn_FUNC_f;',
     );
-    expect(text).toContain("import { Aus as Aus_SCHEMA_aus, Ein as Ein_SCHEMA_ein, f as fn_FUNC_f, helfer as fn_FUNC_helfer } from '../../src/code.js';");
-    expect(befunde.find((b) => b.func === 'FUNC-f')).toEqual({ func: 'FUNC-f', klasse: 'gebunden' });
-    // FLOW-start vom Akteur trägt kein SCHEMA: aufrufer wird nicht gebunden, sondern mit Grund genannt.
-    expect(befunde.find((b) => b.func === 'FUNC-aufrufer')).toEqual({ func: 'FUNC-aufrufer', klasse: 'nicht prüfbar', grund: 'SCHEMA ohne realRef: FLOW-start' });
+    expect(text).toContain("import { Aus as Aus_SCHEMA_aus, Ein as Ein_SCHEMA_ein, aufrufer as fn_FUNC_aufrufer, f as fn_FUNC_f, helfer as fn_FUNC_helfer } from '../../src/code.js';");
+    expect(gebunden).toEqual(['FUNC-aufrufer', 'FUNC-f', 'FUNC-helfer']);
+  });
+
+  it('wirft, wo eine FUNC nicht prüfbar ist, und nennt Funktion und Grund (CR-GC-1255)', () => {
+    // FLOW-start vom Akteur ohne SCHEMA: aufrufer ist nicht prüfbar.
+    const graph = vorlage();
+    const ohne = { ...graph, traces: graph.traces.filter((t) => !(t.source === 'FLOW-start' && t.type === 'relation')) };
+    expect(() => typbindungen({ ...basis, graph: ohne })).toThrow(TypbindungNichtPruefbar);
+    expect(() => typbindungen({ ...basis, graph: ohne })).toThrow('FUNC-aufrufer: SCHEMA ohne realRef: FLOW-start');
+    expect(gruende({ ...basis, graph: ohne })).toEqual({ 'FUNC-aufrufer': 'SCHEMA ohne realRef: FLOW-start' });
   });
 
   it('dreht die Richtung um, wenn der Aufrufer es sagt: dann ist FLOW-frage die Anfrage an f', () => {
@@ -85,9 +120,7 @@ describe('typbindungen (CR-GC-1026)', () => {
   });
 
   it('nennt die FUNC nicht prüfbar, wenn die Richtung eines FLOW offen ist', () => {
-    const { text, befunde } = typbindungen({ ...basis, rufe: [], graph: vorlage() });
-    expect(zeileVon(text, 'FUNC-f')).toBeUndefined();
-    expect(befunde.find((b) => b.func === 'FUNC-f')).toEqual({ func: 'FUNC-f', klasse: 'nicht prüfbar', grund: 'Richtung offen: FLOW-antwort, FLOW-aus, FLOW-ein, FLOW-frage' });
+    expect(grundVon({ ...basis, rufe: [], graph: vorlage() })).toBe('Richtung offen: FLOW-antwort, FLOW-aus, FLOW-ein, FLOW-frage');
   });
 
   it('nennt mehrere Operationen, wenn die Anfrage-FLOW der Signatur mehr als ein SCHEMA tragen', () => {
@@ -95,7 +128,7 @@ describe('typbindungen (CR-GC-1026)', () => {
       elements: [el('ACTOR-zweit', 'ACTOR'), el('FLOW-stopp', 'FLOW', { sync: 'sync' }), el('SCHEMA-stopp', 'SCHEMA', { realRef: { file: 'src/code.ts', symbol: 'Aus' } })],
       traces: [io('ACTOR-zweit', 'FLOW-stopp'), io('FLOW-stopp', 'FUNC-f'), rel('FLOW-stopp', 'SCHEMA-stopp')],
     });
-    expect(typbindungen({ ...basis, graph }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('mehrere Operationen: SCHEMA-ein, SCHEMA-stopp');
+    expect(grundVon({ ...basis, graph })).toBe('mehrere Operationen: SCHEMA-ein, SCHEMA-stopp');
   });
 
   // CR-GC-1253: eine Funktion mit zwei Operationen. Der FLOW der zweiten nennt per `realRef` das Symbol, das der Aufrufer anspricht.
@@ -110,13 +143,13 @@ describe('typbindungen (CR-GC-1026)', () => {
     });
 
   it('schreibt je Operation eine Zeile, jede gegen ihr eigenes Symbol (CR-GC-1253)', () => {
-    const { text, befunde } = typbindungen({ ...basis, graph: zweiOperationen() });
+    const { text, gebunden } = typbindungen({ ...basis, graph: zweiOperationen() });
     expect(zeileVon(text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
     expect(text).toContain("declare const op_FUNC_f__halt: NonNullable<Awaited<ReturnType<typeof fn_FUNC_f>>>['halt'];");
     expect(zeileVon(text, 'FUNC-f__halt')).toBe(
       'export const _FUNC_f__halt: (p1: z.infer<typeof Aus_SCHEMA_stopp>) => (void) | Promise<void> = op_FUNC_f__halt;',
     );
-    expect(befunde.filter((b) => b.func === 'FUNC-f')).toEqual([{ func: 'FUNC-f', klasse: 'gebunden' }]);
+    expect(gebunden.filter((f) => f === 'FUNC-f')).toEqual(['FUNC-f']);
     // Methode einer Klasse und eigene exportierte Funktion: derselbe Name, anderer Weg zum Typ.
     const klasse = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'export class f {}') };
     expect(typbindungen({ ...basis, quellen: klasse, graph: zweiOperationen() }).text).toContain("declare const op_FUNC_f__halt: InstanceType<typeof fn_FUNC_f>['halt'];");
@@ -130,10 +163,9 @@ describe('typbindungen (CR-GC-1026)', () => {
         elements: [el('ACTOR-k', 'ACTOR'), el('FLOW-kanal', 'FLOW', { sync: 'sync', channelRank: 1 }), el('SCHEMA-kanal', 'SCHEMA', schema)],
         traces: [io('ACTOR-k', 'FLOW-kanal'), io('FLOW-kanal', 'FUNC-f'), rel('FLOW-kanal', 'SCHEMA-kanal')],
       });
-    const zeile = (schema: Record<string, unknown>) => zeileVon(typbindungen({ ...basis, graph: kanal(schema) }).text, 'FUNC-f');
-    expect(zeile({})).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
+    expect(zeileVon(typbindungen({ ...basis, graph: kanal({}) }).text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
     // Mit eigenem Symbol am SCHEMA ist es eine zweite Anfrage derselben Operation: keine Zeile.
-    expect(zeile({ realRef: { file: 'src/code.ts', symbol: 'Aus' } })).toBeUndefined();
+    expect(grundVon({ ...basis, graph: kanal({ realRef: { file: 'src/code.ts', symbol: 'Aus' } }) })).toMatch(/^mehrere Operationen/);
   });
 
   it('liest die Richtung am Symbol des FLOW, wo Code und Kette schweigen (CR-GC-1253)', () => {
@@ -150,16 +182,9 @@ describe('typbindungen (CR-GC-1026)', () => {
     expect(zeileVon(text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
   });
 
-  it('bindet ein nicht exportiertes Symbol nicht und erkennt ein MCP-Werkzeug', () => {
+  it('bindet ein nicht exportiertes Symbol nicht', () => {
     const privat = { 'src/code.ts': quellen['src/code.ts'].replace('export function f()', 'function f()') };
-    expect(typbindungen({ ...basis, quellen: privat, graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('nicht exportiert');
-    const werkzeug = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'const f: MCPTool<typeof Ein, unknown> = {} as never;') };
-    expect(typbindungen({ ...basis, quellen: werkzeug, graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('MCP-Werkzeug, MCPTool<…> bindet den Typ');
-    // CR-GC-1237: die exportierte Fabrik eines Werkzeugs zählt genauso, eine Fabrik mit anderem Rückgabetyp nicht.
-    const mit = (typ: string) => ({ 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', `export function f(\n  ctx: Ein,\n): ${typ} { return {} as never; }`) });
-    const grund = (typ: string) => typbindungen({ ...basis, quellen: mit(typ), graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund;
-    expect(grund('MCPTool<typeof Ein, unknown>')).toBe('MCP-Werkzeug, MCPTool<…> bindet den Typ');
-    expect(grund('Aus')).toBeUndefined();
+    expect(grundVon({ ...basis, quellen: privat, graph: vorlage() })).toBe('nicht exportiert');
   });
 
   // CR-GC-1254: Methoden exportierter Klassen und Handle-Typen werden über ihren Träger gebunden.
@@ -168,11 +193,11 @@ describe('typbindungen (CR-GC-1026)', () => {
   const signatur = 'export const _FUNC_f: (p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>) | Promise<z.infer<typeof Aus_SCHEMA_aus>> = fn_FUNC_f;';
 
   it('bindet die Methode einer exportierten Klasse über den Instanztyp', () => {
-    const { text, befunde } = erzeugeF('export class Lager {\n  async f(a: string) { return a; }\n}');
+    const { text, gebunden } = erzeugeF('export class Lager {\n  async f(a: string) { return a; }\n}');
     expect(text).toContain("declare const fn_FUNC_f: InstanceType<typeof traeger_FUNC_f>['f'];");
     expect(text).toContain('Lager as traeger_FUNC_f');
     expect(zeileVon(text, 'FUNC-f')).toBe(signatur);
-    expect(befunde.find((b) => b.func === 'FUNC-f')?.klasse).toBe('gebunden');
+    expect(gebunden).toContain('FUNC-f');
   });
 
   it('bindet die Methode eines exportierten Handle-Typs über den Typ', () => {
@@ -184,9 +209,9 @@ describe('typbindungen (CR-GC-1026)', () => {
 
   it('nennt einen Methodennamen mit zwei Trägern mehrdeutig, mit beiden Fundstellen; private und fremde zählen nicht', () => {
     const doppelt = 'export class Lager { f() {} }\nexport interface Griff { f(): void }';
-    expect(erzeugeF(doppelt).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('mehrdeutig: Lager.f (src/code.ts:3), Griff.f (src/code.ts:4)');
+    expect(grundVon({ ...basis, quellen: mitF(doppelt), graph: vorlage() })).toBe('mehrdeutig: Lager.f (src/code.ts:3), Griff.f (src/code.ts:4)');
     const verdeckt = 'export class Lager { private f() {} }\ninterface Griff { f(): void }';
-    expect(erzeugeF(verdeckt).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('nicht exportiert');
+    expect(grundVon({ ...basis, quellen: mitF(verdeckt), graph: vorlage() })).toBe('nicht exportiert');
   });
 
   // CR-GC-1254: Eine Operation, die im Rumpf des Partners steht, gehört dem Partner, auch in derselben Datei.
@@ -234,7 +259,7 @@ describe('typbindungen (CR-GC-1026)', () => {
     const graph = vorlage();
     const aus = graph.elements.find((e) => e.id === 'SCHEMA-aus')!;
     (aus as { attributes?: Record<string, unknown> }).attributes = {};
-    expect(typbindungen({ ...basis, graph }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('SCHEMA ohne realRef: FLOW-aus');
+    expect(grundVon({ ...basis, graph })).toBe('SCHEMA ohne realRef: FLOW-aus');
   });
 });
 
@@ -244,28 +269,12 @@ describe('Klassen-FUNC wird über den Konstruktor gebunden (CR-GC-1179)', () => 
     `export function aufrufer() {}\nexport class f { b = 1; constructor(${konstruktor}) {} }\nexport function helfer(_p: z.infer<typeof Ein>): z.infer<typeof Aus> { return { b: 1 }; }\n`;
   const erzeuge = (konstruktor: string) =>
     typbindungen({ ...basis, ziel: 'bindungen.ts', quellen: { 'src/code.ts': klassenQuelle(konstruktor) }, graph: vorlage() });
-  /** Die Fehler des Typprüfers für Bindungsdatei + Quelle, in einem Wegwerf-Verzeichnis im Repo (für die Auflösung von zod). */
-  function typfehler(quelle: string, bindungen: string): string[] {
-    const dir = mkdtempSync(join(process.cwd(), '.tmp-typbindung-'));
-    try {
-      writeFileSync(join(dir, 'code.ts'), quelle);
-      writeFileSync(join(dir, 'bindungen.ts'), bindungen.replace(/'src\/code\.js'/g, "'./code.js'"));
-      const programm = ts.createProgram([join(dir, 'bindungen.ts')], {
-        strict: true, noEmit: true, skipLibCheck: true, target: ts.ScriptTarget.ES2022,
-        module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext,
-      });
-      return ts.getPreEmitDiagnostics(programm).filter((d) => d.file?.fileName.startsWith(dir)).map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '));
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }
-
   it('schreibt für `export class` die Konstruktor-Signatur statt einer Funktion', () => {
-    const { text, befunde } = erzeuge('p: z.infer<typeof Ein>');
+    const { text, gebunden } = erzeuge('p: z.infer<typeof Ein>');
     expect(zeileVon(text, 'FUNC-f')).toBe(
       'export const _FUNC_f: new (p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>) = fn_FUNC_f;',
     );
-    expect(befunde.find((b) => b.func === 'FUNC-f')).toEqual({ func: 'FUNC-f', klasse: 'gebunden' });
+    expect(gebunden).toContain('FUNC-f');
   });
 
   it('eine Klasse mit passendem Konstruktor ist für den Typprüfer grün', () => {
@@ -279,6 +288,44 @@ describe('Klassen-FUNC wird über den Konstruktor gebunden (CR-GC-1179)', () => 
     expect(fehler.length).toBeGreaterThan(0);
     expect(fehler.join('\n')).toMatch(/not assignable[\s\S]*new \(p1/);
     expect(fehler.join('\n')).not.toMatch(/Cannot find module/);
+  });
+});
+
+describe('Werkzeuge: Eingabe und Antwort gegen die Verträge (CR-GC-1255)', () => {
+  const werkzeugQuelle = (antwort: string, erklaert = false) =>
+    `import { z } from 'zod/v4';\nexport const Ein = z.object({ a: z.string() });\nexport const Aus = z.object({ b: z.number() });\n` +
+    `interface MCPTool<I, O> { name: string; inputSchema: I; handler(roh: unknown): Promise<O> }\n` +
+    `export function aufrufer() {}\n` +
+    `export function f()${erklaert ? ': MCPTool<typeof Ein, z.infer<typeof Aus>>' : ''} {\n` +
+    `  return { name: 'f', inputSchema: Ein, async handler(_roh: unknown) { const antwort = ${antwort}; return antwort; } }` +
+    `${erklaert ? '' : ' satisfies MCPTool<typeof Ein, unknown>'};\n}\n` +
+    `export function helfer(_p: z.infer<typeof Ein>): z.infer<typeof Aus> { return { b: 1 }; }\n`;
+  const args = (quelle: string, graph = vorlage()) => ({ ...basis, ziel: 'bindungen.ts', quellen: { 'src/code.ts': quelle }, graph });
+  const fehlerVon = (antwort: string) => typfehler(werkzeugQuelle(antwort), typbindungen(args(werkzeugQuelle(antwort))).text).join('\n');
+
+  it('eine Antwort nach Vertrag ist gebunden und für den Typprüfer grün', () => {
+    const { text, gebunden } = typbindungen(args(werkzeugQuelle('{ b: 1 }')));
+    expect(gebunden).toContain('FUNC-f');
+    expect(text).toContain('export const _FUNC_f__felder: OhneFremde<');
+    expect(fehlerVon('{ b: 1 }')).toBe('');
+  });
+
+  it('ein umbenanntes Antwortfeld ist rot', () => {
+    expect(fehlerVon('{ c: 1 }')).toMatch(/not assignable/);
+  });
+
+  it('ein geliefertes Feld, das der Vertrag nicht nennt, ist rot und wird genannt', () => {
+    expect(fehlerVon('{ b: 1, c: 2 }')).toMatch(/unbekannteFelder: "c"/);
+    expect(fehlerVon('{ b: 1, c: 2 }')).not.toMatch(/Cannot find module/);
+  });
+
+  it('ein Werkzeug mit erklärtem Typ verbirgt seine Antwort und beendet den Lauf', () => {
+    expect(grundVon(args(werkzeugQuelle('{ b: 1 }', true)))).toMatch(/die Antwort ist nicht sichtbar/);
+  });
+
+  it('ein Fluss ohne Gegenüber beendet den Lauf', () => {
+    const graph = vorlage({ elements: [el('FLOW-lose', 'FLOW', { sync: 'sync' })], traces: [io('FUNC-f', 'FLOW-lose')] });
+    expect(grundVon(args(werkzeugQuelle('{ b: 1 }'), graph))).toBe('ohne Partner: FLOW-lose');
   });
 });
 

@@ -47,6 +47,7 @@ import { executeUpgrade, formatUpgrade, UpgradeError } from './upgrade.js';
 import { checkVerbArgs, CliVerbSchema } from './cli-args.js';
 import { executeVertragstest, VertragstestAufrufFehler } from './vertragstest-verb.js';
 import { executeTypbindung, TypbindungAufrufFehler } from './typbindung-verb.js';
+import { TypbindungNichtPruefbar } from '../projections/typbindung.js';
 import { executeServiceVerb, ServiceVerbError, ServiceVerbSchema } from './service-verbs.js';
 
 const USAGE = `graphcode — governed graph substrate (MCP-stdio)
@@ -270,14 +271,18 @@ export async function main(): Promise<void> {
       const args = process.argv.slice(3);
       const zi = args.indexOf('--ziel');
       try {
-        const { befunde } = executeTypbindung({ repoRoot: process.cwd(), ...(zi >= 0 ? { ziel: args[zi + 1] } : {}) });
-        const je = (k: string) => befunde.filter((b) => b.klasse === k).length;
-        process.stderr.write(`graphcode typbindung: gebunden ${je('gebunden')}, nicht prüfbar ${je('nicht prüfbar')}\n`);
+        const { gebunden } = executeTypbindung({ repoRoot: process.cwd(), ...(zi >= 0 ? { ziel: args[zi + 1] } : {}) });
+        process.stderr.write(`graphcode typbindung: gebunden ${gebunden.length}\n`);
         process.exit(0);
       } catch (err) {
         if (err instanceof TypbindungAufrufFehler) {
           process.stderr.write(`graphcode typbindung: ${err.message}\n`);
           process.exit(2);
+        }
+        // CR-GC-1255: nicht prüfbar ist ein Fehler — je Funktion eine Zeile mit Grund, nichts geschrieben.
+        if (err instanceof TypbindungNichtPruefbar) {
+          process.stderr.write(`graphcode typbindung: nicht prüfbar\n${err.message}\n`);
+          process.exit(1);
         }
         throw err;
       }
