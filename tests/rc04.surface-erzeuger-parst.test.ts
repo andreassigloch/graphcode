@@ -20,7 +20,7 @@ const ERGEBNIS = { success: true, appliedCommands: 1, mutations: 1, violations: 
 describe('CR-GC-984: der Erzeuger des Update-Ereignisses parst', () => {
   it('gibt ein Ereignis mit gueltiger Version an die Senke', () => {
     const got: LiveUpdateEvent[] = [];
-    makeUpdateEventHook((e) => got.push(e))({ phase: 'post-apply', result: ERGEBNIS, version: 3 } as never);
+    makeUpdateEventHook({ onEvent: (e) => { got.push(e); } })({ phase: 'post-apply', result: ERGEBNIS, version: 3 } as never);
     expect(got).toHaveLength(1);
     expect(got[0]).toMatchObject({ type: 'invalidate', version: 3 });
   });
@@ -28,7 +28,7 @@ describe('CR-GC-984: der Erzeuger des Update-Ereignisses parst', () => {
   it('lehnt ein Ereignis mit Version NaN ab, die Senke bekommt nichts', () => {
     const got: LiveUpdateEvent[] = [];
     expect(() =>
-      makeUpdateEventHook((e) => got.push(e))({ phase: 'post-apply', result: ERGEBNIS, version: Number.NaN } as never),
+      makeUpdateEventHook({ onEvent: (e) => { got.push(e); } })({ phase: 'post-apply', result: ERGEBNIS, version: Number.NaN } as never),
     ).toThrow();
     expect(got).toHaveLength(0);
   });

@@ -101,7 +101,7 @@ export class GraphCodeHarness implements NachspielZiel {
     this.storeDir = lockDir ?? join(this.config.repoRoot, '.graphcode');
     this.store = new GraphStore({
       storage,
-      lock: new StoreLock(join(this.storeDir, 'owner.lock'), { onLockLost }),
+      lock: new StoreLock({ lockPath: join(this.storeDir, 'owner.lock'), onLockLost }),
       scope: this.config.scope,
       repoRoot: this.config.repoRoot,
       storePath: storePath ?? null,

@@ -31,7 +31,7 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
 
   it('assertHeld (CR-GC-1042): passes while owned; after a takeover it throws and reports the loss once', () => {
     let lost = 0;
-    const a = new StoreLock(lockPath, { onLockLost: () => lost++ });
+    const a = new StoreLock({ lockPath, onLockLost: () => { lost++; } });
     a.acquire();
     expect(() => a.assertHeld()).not.toThrow();
     // Ein anderer Host nimmt die Datei: fremde PID im Lock.
@@ -44,18 +44,18 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
   });
 
   it('refuses a second owner while the first is held (loud, not silent)', () => {
-    const a = new StoreLock(lockPath);
+    const a = new StoreLock({ lockPath });
     a.acquire();
     expect(existsSync(lockPath)).toBe(true);
 
-    const b = new StoreLock(lockPath);
+    const b = new StoreLock({ lockPath });
     // Owner pid is THIS process → alive → refused.
     expect(() => b.acquire()).toThrow(StoreOwnershipError);
     a.release();
   });
 
   it('stempelt den eigenen Build in den Lock — die Quelle der Host-Version in `status` (CR-GC-376)', () => {
-    const a = new StoreLock(lockPath);
+    const a = new StoreLock({ lockPath });
     a.acquire();
     const owner = JSON.parse(readFileSync(lockPath, 'utf8')) as { version?: string };
     // Kein Literal: verglichen wird gegen dieselbe package.json, die der Handshake nennt —
@@ -65,11 +65,11 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
   });
 
   it('release removes the lock so it can be re-acquired', () => {
-    const a = new StoreLock(lockPath);
+    const a = new StoreLock({ lockPath });
     a.acquire();
     a.release();
     expect(existsSync(lockPath)).toBe(false);
-    const b = new StoreLock(lockPath);
+    const b = new StoreLock({ lockPath });
     expect(() => b.acquire()).not.toThrow();
     b.release();
   });
@@ -78,7 +78,7 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
     mkdirSync(join(dir, '.graphcode'), { recursive: true });
     // A dead owner: an improbable PID on this host.
     writeFileSync(lockPath, JSON.stringify({ pid: 2147480000, hostname: hostname(), startedAt: '2020-01-01T00:00:00.000Z' }));
-    const lock = new StoreLock(lockPath);
+    const lock = new StoreLock({ lockPath });
     expect(() => lock.acquire()).not.toThrow(); // stale → reclaimed
     lock.release();
   });
@@ -87,21 +87,21 @@ describe('TEST-store-lock (CR-GC-218 O2): store-ownership lock', () => {
     mkdirSync(join(dir, '.graphcode'), { recursive: true });
     // Live owner (this very process pid).
     writeFileSync(lockPath, JSON.stringify({ pid: process.pid, hostname: hostname(), startedAt: new Date(0).toISOString() }));
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
     // Cross-host owner — liveness unverifiable → refuse.
     writeFileSync(lockPath, JSON.stringify({ pid: 12345, hostname: 'some-other-host', startedAt: new Date(0).toISOString() }));
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
   });
 
   it('reclaims an unparseable lock only after the mid-write grace window', () => {
     mkdirSync(join(dir, '.graphcode'), { recursive: true });
     writeFileSync(lockPath, 'not-json-garbage');
     // Fresh corrupt file (mid-write window) → refuse.
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
     // Age it past the grace window → reclaim.
     const old = new Date(Date.now() - 60_000);
     utimesSync(lockPath, old, old);
-    expect(() => new StoreLock(lockPath).acquire()).not.toThrow();
+    expect(() => new StoreLock({ lockPath }).acquire()).not.toThrow();
   });
 });
 
@@ -178,10 +178,10 @@ describe('TEST-store-lock (CR-GC-372): Puls statt nur PID', () => {
   }
 
   it('übernimmt einen pulslosen Lock, obwohl die PID lebt', () => {
-    const owner = new StoreLock(lockPath);
+    const owner = new StoreLock({ lockPath });
     owner.acquire(); // PID = dieser Prozess, also nachweislich am Leben
     age(120_000); // zwei Minuten kein Schlag
-    const other = new StoreLock(lockPath);
+    const other = new StoreLock({ lockPath });
     expect(() => other.acquire()).not.toThrow();
     other.release();
   });
@@ -192,7 +192,7 @@ describe('TEST-store-lock (CR-GC-372): Puls statt nur PID', () => {
       JSON.stringify({ pid: 1234, hostname: 'ein-anderer-rechner', startedAt: '2020-01-01T00:00:00.000Z' }),
     );
     age(120_000);
-    const lock = new StoreLock(lockPath);
+    const lock = new StoreLock({ lockPath });
     expect(() => lock.acquire()).not.toThrow();
     lock.release();
   });
@@ -202,22 +202,22 @@ describe('TEST-store-lock (CR-GC-372): Puls statt nur PID', () => {
       lockPath,
       JSON.stringify({ pid: 1234, hostname: 'ein-anderer-rechner', startedAt: '2020-01-01T00:00:00.000Z' }),
     );
-    const lock = new StoreLock(lockPath);
+    const lock = new StoreLock({ lockPath });
     expect(() => lock.acquire()).toThrow(StoreOwnershipError);
   });
 
   it('hält den eigenen Lock mit jedem Schlag jung', () => {
-    const owner = new StoreLock(lockPath);
+    const owner = new StoreLock({ lockPath });
     owner.acquire();
     age(120_000);
     expect(owner.heartbeat()).toBe(true); // stempelt neu
-    const other = new StoreLock(lockPath);
+    const other = new StoreLock({ lockPath });
     expect(() => other.acquire()).toThrow(StoreOwnershipError);
     owner.release();
   });
 
   it('meldet den Verlust, wenn ein anderer den Lock übernommen hat', () => {
-    const owner = new StoreLock(lockPath);
+    const owner = new StoreLock({ lockPath });
     owner.acquire();
     // Übernahme durch einen anderen Prozess: fremder Inhalt an derselben Stelle.
     writeFileSync(lockPath, JSON.stringify({ pid: 1234, hostname: 'anderer', startedAt: '2026-01-01T00:00:00.000Z' }));
@@ -225,7 +225,7 @@ describe('TEST-store-lock (CR-GC-372): Puls statt nur PID', () => {
   });
 
   it('meldet den Verlust auch, wenn die Lock-Datei verschwindet', () => {
-    const owner = new StoreLock(lockPath);
+    const owner = new StoreLock({ lockPath });
     owner.acquire();
     rmSync(lockPath, { force: true });
     expect(owner.heartbeat()).toBe(false);
@@ -255,15 +255,15 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
     // wirft TypeError (ERR_INVALID_ARG_TYPE), NICHT EPERM ⇒ „Prozess nachweislich weg"
     // ⇒ rmSync auf den Lock eines moeglicherweise lebenden Owners.
     writeFileSync(lockPath, JSON.stringify({ hostname: hostname(), startedAt: new Date().toISOString() }));
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
     expect(existsSync(lockPath)).toBe(true); // nicht geklaut
   });
 
   it('behandelt einen unvollständigen Lock wie einen korrupten: erst nach der Gnadenfrist', () => {
     writeFileSync(lockPath, JSON.stringify({ pid: process.pid })); // hostname/startedAt fehlen
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
     age(60_000); // ueber STALE_CORRUPT_MS hinaus
-    const lock = new StoreLock(lockPath);
+    const lock = new StoreLock({ lockPath });
     expect(() => lock.acquire()).not.toThrow();
     lock.release();
   });
@@ -273,7 +273,7 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
       lockPath,
       JSON.stringify({ pid: '4242', hostname: hostname(), startedAt: new Date().toISOString() }),
     );
-    expect(() => new StoreLock(lockPath).acquire()).toThrow(StoreOwnershipError);
+    expect(() => new StoreLock({ lockPath }).acquire()).toThrow(StoreOwnershipError);
     expect(existsSync(lockPath)).toBe(true);
   });
 
@@ -292,7 +292,7 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
   describe('Boot-Stempel im Lock (CR-GC-620)', () => {
     it('schreibt codeRoot, Code-mtime und die contracts-Version in den Lock', () => {
       const lockPath = join(dir, 'owner.lock');
-      const lock = new StoreLock(lockPath);
+      const lock = new StoreLock({ lockPath });
       lock.acquire();
       try {
         const geschrieben = JSON.parse(readFileSync(lockPath, 'utf8')) as {

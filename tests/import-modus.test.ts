@@ -118,7 +118,7 @@ describe('Import-Modus am Gate (CR-GC-1088)', () => {
     const { harness, ctx } = await oeffne(repo);
     try {
       const vorher = ctx.graphVersion();
-      const res = await mutiereAmGate(ctx, { formatE: ILLEGALE_KANTE, consumerId: 'test', violations: 'full' }, 'import');
+      const res = await mutiereAmGate({ ctx, eingabe: { formatE: ILLEGALE_KANTE, consumerId: 'test', violations: 'full' }, modus: 'import' });
       expect(res.success).toBe(false);
       expect(res.violations.some((v) => v.ruleId === 'R-18')).toBe(true);
       expect(ctx.graphVersion()).toBe(vorher);

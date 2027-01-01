@@ -82,7 +82,7 @@ describe('Startwert der graphVersion aus dem Snapshot', () => {
     harness = await openHarness();
     await harness.seedFromJson();
     const { registry } = bindToolsWithContext(harness);
-    const autoExport = registerAutoExport(harness, registry.graph_export);
+    const autoExport = registerAutoExport({ harness, graphExport: registry.graph_export });
     await autoExport.flush();
     expect(readFileSync(join(repoRoot, SNAPSHOT), 'utf8')).toBe(before);
   });

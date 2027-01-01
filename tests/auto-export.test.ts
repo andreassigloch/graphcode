@@ -115,7 +115,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     const calls: Promise<unknown>[] = [];
     const tracked: ToolRegistry['graph_export'] = { ...counted, handler: (input) => { const p = counted.handler(input); calls.push(p); return p; } };
     await mitFalscherUhr(async () => {
-      registerAutoExport(harness, tracked, { debounceMs: DEBOUNCE });
+      registerAutoExport({ harness, graphExport: tracked, opts: { debounceMs: DEBOUNCE } });
       expect(existsSync(join(tmp, GRAPH_JSON))).toBe(false);
 
       const res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
@@ -142,7 +142,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     const tracked: ToolRegistry['graph_export'] = { ...counted, handler: (input) => (written = counted.handler(input)) };
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
-      registerAutoExport(harness, tracked, { debounceMs: DEBOUNCE });
+      registerAutoExport({ harness, graphExport: tracked, opts: { debounceMs: DEBOUNCE } });
 
       await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
       await registry['graph_mutate'].handler(alsEingabe(addReq(2)));
@@ -178,7 +178,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     const calls: Promise<unknown>[] = [];
     const tracked: ToolRegistry['graph_export'] = { ...slow, handler: (input) => { const p = slow.handler(input); calls.push(p); return p; } };
     await mitFalscherUhr(async () => {
-      registerAutoExport(harness, tracked, { debounceMs: DEBOUNCE });
+      registerAutoExport({ harness, graphExport: tracked, opts: { debounceMs: DEBOUNCE } });
 
       await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
       await vi.advanceTimersByTimeAsync(DEBOUNCE); // Export #1 laeuft und haengt
@@ -203,7 +203,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
 
   it('kein Export ohne echte Änderung: no-op-Batch und geblockter Batch lösen nichts aus', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    registerAutoExport(harness, counted, { debounceMs: DEBOUNCE });
+    registerAutoExport({ harness, graphExport: counted, opts: { debounceMs: DEBOUNCE } });
 
     // no-op: update-edge auf eine Kante, die es nicht gibt → applied, aber mutations === 0
     // (delete-edge ist idempotent-by-delta und zählt als Mutation, harness.ts:654)
@@ -237,7 +237,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     };
     let res!: Awaited<ReturnType<ToolRegistry['graph_mutate']['handler']>>;
     await mitFalscherUhr(async () => {
-      registerAutoExport(harness, failing, { debounceMs: DEBOUNCE, onError: (e) => errors.push(e) });
+      registerAutoExport({ harness, graphExport: failing, opts: { debounceMs: DEBOUNCE, onError: (e) => errors.push(e) } });
       res = await registry['graph_mutate'].handler(alsEingabe(addReq(1)));
       await vi.advanceTimersByTimeAsync(DEBOUNCE);
     });

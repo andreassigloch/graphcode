@@ -94,12 +94,19 @@ export const ServeSseAntwortSchema = z.object({
 // Der Health-Vertrag wohnt seit CR-GC-414 in `./health.ts` — importiert, nicht
 // hier zweitdefiniert. Wer ihn braucht, holt ihn dort (oder aus `src/index.ts`).
 
+/** SCHEMA-health-anfrage: der Griff und die Zahl der verbundenen SSE-Clients (CR-GC-1253). */
+export const HealthAnfrageSchema = z.object({
+  harness: HarnessHandle,
+  sseClients: z.number().int().nonnegative(),
+});
+
 /**
  * REAL health check (REQ-real-health-check). Probes the store with an actual
  * query and the gate with an actual rule-eval — a thrown error degrades the
  * corresponding field instead of crashing the endpoint.
  */
-export async function health(harness: GraphCodeHarness, sseClients: number): Promise<HealthPayload> {
+export async function health({ harness, sseClients }: z.infer<typeof HealthAnfrageSchema>): Promise<HealthPayload> {
+  if (!(harness instanceof GraphCodeHarness)) throw new Error('[health] harness is not a GraphCodeHarness');
   let store: HealthPayload['store'] = 'unreachable';
   let nodeCount = 0;
   try {
@@ -267,7 +274,7 @@ export class HostBridge {
     }
 
     if (path === '/health') {
-      sendJson(res, 200, await health(harness, this.clients.size));
+      sendJson(res, 200, await health({ harness, sseClients: this.clients.size }));
       return;
     }
 

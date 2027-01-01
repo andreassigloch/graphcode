@@ -24,7 +24,9 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { GraphCodeHarness } from '../kernel/harness.js';
+import { type MutateResult } from '@sigloch/contracts/harness';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
+import { GraphCodeHarness } from '../kernel/harness.js';
 import type { MCPTool } from '../kernel/tool-contract.js';
 
 /** Ruhezeit nach der letzten Mutation, bevor exportiert wird. */
@@ -39,11 +41,27 @@ export const AutoExportHandleSchema = z.object({
   hookId: z.string(),
 });
 export type AutoExportHandle = z.infer<typeof AutoExportHandleSchema> & {
+  /** Der Post-apply-Hook je Modellzug: eine echte Änderung plant den Export (CR-GC-1253). */
+  onMutate(result: MutateResult): void;
   /** Sofort exportieren statt auf den Timer zu warten; resolved nach dem Schreiben. */
   flush(): Promise<void>;
   /** Anstehenden Timer verwerfen (Shutdown, Tests). */
   cancel(): void;
 };
+
+/** SCHEMA-auto-export-anfrage: der Griff, das gebundene graph_export und die Optionen (CR-GC-1253). */
+export const AutoExportAnfrageSchema = z.object({
+  harness: HarnessHandle,
+  graphExport: z.object({
+    handler: z.function({ input: [z.object({ force: z.boolean() })], output: z.promise(z.unknown()) }),
+  }),
+  opts: z
+    .object({
+      debounceMs: z.number().int().nonnegative().optional(),
+      onError: z.function({ input: [z.unknown()], output: z.void() }).optional(),
+    })
+    .optional(),
+});
 
 /**
  * Registriert den Auto-Export am Harness. Aufrufer ist der ELECTED HOST (`bootHost`) —
@@ -53,15 +71,12 @@ export type AutoExportHandle = z.infer<typeof AutoExportHandleSchema> & {
  * `graphExport` ist das gebundene `graph_export`-Tool derselben Registry — derselbe
  * Refuse-to-Clobber-Guard, derselbe Pfad, kein zweiter Schreibweg.
  */
-export function registerAutoExport(
-  harness: GraphCodeHarness,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  graphExport: MCPTool<any, any>,
-  opts: {
-    debounceMs?: number;
-    onError?: (err: unknown) => void;
-  } = {},
-): AutoExportHandle {
+export function registerAutoExport({
+  harness,
+  graphExport,
+  opts = {},
+}: z.infer<typeof AutoExportAnfrageSchema>): AutoExportHandle {
+  if (!(harness instanceof GraphCodeHarness)) throw new Error('[registerAutoExport] harness is not a GraphCodeHarness');
   const debounceMs = opts.debounceMs ?? AUTO_EXPORT_DEBOUNCE_MS;
   const onError =
     opts.onError ??
@@ -108,21 +123,24 @@ export function registerAutoExport(
     timer.unref?.();
   }
 
+  function onMutate(result: MutateResult): void {
+    // Nur echte Änderungen: ein geblockter oder no-op-Batch hat nichts zu exportieren.
+    if (!result.success || result.mutations === 0) return;
+    mutated = true;
+    schedule();
+  }
+
   const hookId = harness.getHooks().registerHook(
     'post-apply',
     (data) => {
-      if (data.phase !== 'post-apply') return;
-      const { success, mutations } = data.result;
-      // Nur echte Änderungen: ein geblockter oder no-op-Batch hat nichts zu exportieren.
-      if (!success || mutations === 0) return;
-      mutated = true;
-      schedule();
+      if (data.phase === 'post-apply') onMutate(data.result);
     },
     { id: 'auto-export' },
   );
 
   return {
     hookId,
+    onMutate,
     async flush(): Promise<void> {
       if (timer) {
         clearTimeout(timer);

@@ -80,7 +80,7 @@ describe('TEST-service-verbs (CR-GC-1058): merge, reseed, audit-trail, audit-sta
     await tools.graph_mutate.handler({ formatE: alsFormatE(reqSet('base')), consumerId: 'shared', baseVersion: 0 });
     await branchTools.graph_mutate.handler({ formatE: alsFormatE(reqSet('base')), consumerId: 'shared', baseVersion: 0 });
     await branchTools.graph_mutate.handler({ formatE: alsFormatE(reqSet('b1')), consumerId: 'agent-b', baseVersion: 1 });
-    sock = await startHostSocket(tools, join(repo, '.graphcode', HOST_SOCK_BASENAME));
+    sock = await startHostSocket({ registry: tools, socketPath: join(repo, '.graphcode', HOST_SOCK_BASENAME) });
   });
 
   afterEach(async () => {

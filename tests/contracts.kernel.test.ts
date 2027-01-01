@@ -47,7 +47,7 @@ describe('SCHEMA-graph-delta wird an der Persistenzgrenze geprüft', () => {
     storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     store = new GraphStore({
       storage,
-      lock: new StoreLock(join(tmp, '.graphcode', 'owner.lock')),
+      lock: new StoreLock({ lockPath: join(tmp, '.graphcode', 'owner.lock') }),
       scope: SCOPE,
       repoRoot: tmp,
       storePath: null,

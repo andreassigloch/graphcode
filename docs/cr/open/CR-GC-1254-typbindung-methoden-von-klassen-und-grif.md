@@ -55,6 +55,15 @@ Die Leseanfrage an die Harness (FLOW-read-request) trägt außerdem den Zugang z
 - `npm run type-check` grün, ohne neues `@ts-expect-error` und ohne neues `as any`.
 - `npm run verify:code` grün.
 
+## Übernommen aus CR-GC-1253 (2027-01-01)
+
+Vier Funktionen sind dort offen geblieben. Die Ursache ist dieselbe wie hier: Eine Methode nimmt einzelne Argumente, oder die Operation hat kein ansprechbares Symbol. Sie gehören zur Abnahme dieses CR, jede ist danach geprüft:
+
+- **FUNC-graph-store:** Der Konstruktor nimmt `GraphStoreOptions`, das Modell nennt den Harness-Griff; `commit(candidate, delta)` nimmt zwei Argumente. Nötig sind ein Vertrag für die Optionen, eine Anfrage für `commit` und `realRef` je Operation.
+- **FUNC-mutate:** Die Rufer der Flüsse `mutate-cmd-*` rufen `harness.mutate` oder `mutateWithStates`, nicht `Gate.apply`. Die Station dazwischen fehlt im Modell. Eine Anfrage je Operation; die Rufer in `src` und `tests` ziehen mit, kein zweiter Weg daneben.
+- **FUNC-tool-context:** `recordAudit` und `serializeToolWrite` bekommen je ein Anfrage-Objekt mit Vertrag.
+- **FUNC-host-proxy:** Die Operation „Werkzeug rufen“ ist die innere Funktion `dispatch` in `buildProxyRegistry`. Sie wird auf Dateiebene gerufen, mit Anfrage-Objekt.
+
 ## Nicht in diesem CR
 
 - CR-GC-1222 (ungenutzte Symbole): eigene Liste; `cancel` steht hier, weil es eine Funktion im Modell ist.

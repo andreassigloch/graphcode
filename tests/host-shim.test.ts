@@ -58,7 +58,7 @@ describe('TEST-host-shim (CR-GC-235): host election + thin socket proxy', () => 
     await host.initialize(); // the winner of the election
     hostTools = bindToolsToHarness(host);
     socketPath = join(tmp, '.graphcode', HOST_SOCK_BASENAME);
-    hostSock = await startHostSocket(hostTools, socketPath);
+    hostSock = await startHostSocket({ registry: hostTools, socketPath });
   });
 
   afterEach(async () => {

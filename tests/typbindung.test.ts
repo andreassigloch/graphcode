@@ -98,6 +98,58 @@ describe('typbindungen (CR-GC-1026)', () => {
     expect(typbindungen({ ...basis, graph }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('mehrere Operationen: SCHEMA-ein, SCHEMA-stopp');
   });
 
+  // CR-GC-1253: eine Funktion mit zwei Operationen. Der FLOW der zweiten nennt per `realRef` das Symbol, das der Aufrufer anspricht.
+  const zweiOperationen = () =>
+    vorlage({
+      elements: [
+        el('ACTOR-zweit', 'ACTOR'),
+        el('FLOW-stopp', 'FLOW', { sync: 'sync', realRef: { file: 'src/code.ts', symbol: 'halt' } }),
+        el('SCHEMA-stopp', 'SCHEMA', { realRef: { file: 'src/code.ts', symbol: 'Aus' } }),
+      ],
+      traces: [io('ACTOR-zweit', 'FLOW-stopp'), io('FLOW-stopp', 'FUNC-f'), rel('FLOW-stopp', 'SCHEMA-stopp')],
+    });
+
+  it('schreibt je Operation eine Zeile, jede gegen ihr eigenes Symbol (CR-GC-1253)', () => {
+    const { text, befunde } = typbindungen({ ...basis, graph: zweiOperationen() });
+    expect(zeileVon(text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
+    expect(text).toContain("declare const op_FUNC_f__halt: NonNullable<Awaited<ReturnType<typeof fn_FUNC_f>>>['halt'];");
+    expect(zeileVon(text, 'FUNC-f__halt')).toBe(
+      'export const _FUNC_f__halt: (p1: z.infer<typeof Aus_SCHEMA_stopp>) => (void) | Promise<void> = op_FUNC_f__halt;',
+    );
+    expect(befunde.filter((b) => b.func === 'FUNC-f')).toEqual([{ func: 'FUNC-f', klasse: 'gebunden' }]);
+    // Methode einer Klasse und eigene exportierte Funktion: derselbe Name, anderer Weg zum Typ.
+    const klasse = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'export class f {}') };
+    expect(typbindungen({ ...basis, quellen: klasse, graph: zweiOperationen() }).text).toContain("declare const op_FUNC_f__halt: InstanceType<typeof fn_FUNC_f>['halt'];");
+    const exportiert = { 'src/code.ts': quellen['src/code.ts'] + 'export function halt() {}\n' };
+    expect(zeileVon(typbindungen({ ...basis, quellen: exportiert, graph: zweiOperationen() }).text, 'FUNC-f__halt')).toContain('= fn_FUNC_f__halt;');
+  });
+
+  it('zaehlt einen Steuerungskanal ohne eigenes Symbol nicht zur Signatur (CR-GC-1253)', () => {
+    const kanal = (schema: Record<string, unknown>) =>
+      vorlage({
+        elements: [el('ACTOR-k', 'ACTOR'), el('FLOW-kanal', 'FLOW', { sync: 'sync', channelRank: 1 }), el('SCHEMA-kanal', 'SCHEMA', schema)],
+        traces: [io('ACTOR-k', 'FLOW-kanal'), io('FLOW-kanal', 'FUNC-f'), rel('FLOW-kanal', 'SCHEMA-kanal')],
+      });
+    const zeile = (schema: Record<string, unknown>) => zeileVon(typbindungen({ ...basis, graph: kanal(schema) }).text, 'FUNC-f');
+    expect(zeile({})).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
+    // Mit eigenem Symbol am SCHEMA ist es eine zweite Anfrage derselben Operation: keine Zeile.
+    expect(zeile({ realRef: { file: 'src/code.ts', symbol: 'Aus' } })).toBeUndefined();
+  });
+
+  it('liest die Richtung am Symbol des FLOW, wo Code und Kette schweigen (CR-GC-1253)', () => {
+    const graph = vorlage({ elements: [], traces: [] });
+    const setze = (id: string, attributes: Record<string, unknown>) => {
+      (graph.elements.find((x) => x.id === id) as { attributes?: Record<string, unknown> }).attributes = attributes;
+    };
+    // f wird angesprochen (FLOW-ein/aus nennen f), f spricht helfer an (FLOW-frage/antwort nennen helfer).
+    for (const id of ['FLOW-ein', 'FLOW-aus']) setze(id, { sync: 'sync', realRef: { file: 'src/code.ts', symbol: 'f' } });
+    for (const id of ['FLOW-frage', 'FLOW-antwort']) setze(id, { sync: 'sync', realRef: { file: 'src/helfer.ts', symbol: 'helfer' } });
+    setze('FUNC-helfer', { realRef: { file: 'src/helfer.ts', symbol: 'helfer' } });
+    const dazu = { ...quellen, 'src/helfer.ts': 'export function helfer() {}\n' };
+    const { text } = typbindungen({ ...basis, quellen: dazu, rufe: [], graph });
+    expect(zeileVon(text, 'FUNC-f')).toContain('(p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>)');
+  });
+
   it('bindet ein nicht exportiertes Symbol nicht und erkennt ein MCP-Werkzeug', () => {
     const privat = { 'src/code.ts': quellen['src/code.ts'].replace('export function f()', 'function f()') };
     expect(typbindungen({ ...basis, quellen: privat, graph: vorlage() }).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('nicht exportiert');

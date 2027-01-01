@@ -299,11 +299,15 @@ export function reseedTransport(
     // CR-GC-985: je Element (`full`), denn graphify liest die elementId; die gefaltete Liste (summary, der Default)
     // trägt sie nicht. Die Antwort wird gegen ihren Vertrag gelesen, nicht gecastet.
     const res = GraphMutateAnswerSchema.parse(
-      await mutiereAmGate(ctx, {
-        formatE: commandsToFormatE(batch as MutateCommand[], (uid) => typ.get(uid)),
-        consumerId: 'import-code',
-        violations: 'full',
-      }, 'normal'),
+      await mutiereAmGate({
+        ctx,
+        eingabe: {
+          formatE: commandsToFormatE(batch as MutateCommand[], (uid) => typ.get(uid)),
+          consumerId: 'import-code',
+          violations: 'full',
+        },
+        modus: 'normal',
+      }),
     );
     return {
       success: res.success,

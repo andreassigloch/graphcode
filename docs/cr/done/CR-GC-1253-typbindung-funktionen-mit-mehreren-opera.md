@@ -68,7 +68,25 @@ Beide CR haben ihre Abnahme nur zum Teil erreicht. Der Rest hat dieselbe Ursache
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+**Stand:** Typbindung 123 gebunden, 31 nicht prüfbar (Start 114 und 40). 0 Fehler, RC-08/09/12/13 ohne Befund, FC-06 4 statt 12.
+
+**Offen aus der Abnahme** (9 der 13 Funktionen sind geprüft, 4 nicht); übernommen in CR-GC-1254):
+
+| Funktion | Meldung | Grund am Code |
+|---|---|---|
+| FUNC-graph-store | mehrere Operationen: graph-delta, harness-handle | Der Konstruktor nimmt `GraphStoreOptions`, nicht den Harness-Griff; `commit(candidate, delta)` hat zwei Parameter. Nötig: Optionen-Vertrag, Anfrage-Vertrag für `commit`, `realRef` je Operation. |
+| FUNC-host-proxy | mehrere Operationen: graph-mutate-anfrage, mcp-tool-registry | Die Operation „Werkzeug rufen“ ist die innere Funktion `dispatch` in `buildProxyRegistry` und hat kein ansprechbares Symbol; das Register verträgt kein zusätzliches Glied. |
+| FUNC-mutate | mehrere Operationen: gate-anfrage, mutate-command | Die Rufer der Flüsse `mutate-cmd-*` rufen `harness.mutate`/`mutateWithStates` mit Positionsargumenten, nicht `Gate.apply`: Den Flüssen fehlt eine Station. |
+| FUNC-tool-context | mehrere Operationen: audit-record, export-answer, harness-handle, mutate-command | `recordAudit` und `serializeToolWrite` sind Positions-Operationen mit vielen Rufern. |
+
+| Entschieden | Grund |
+|---|---|
+| Ein Fluss mit `channelRank`, dessen SCHEMA keine `realRef` trägt, ist keine Signatur (Generator) | Der Steuerungskanal fährt als Text auf einer anderen Antwort mit (CR-GC-573). |
+| Aufrufe in FUNC-harness je Operation als eigener Fluss (`getGraph`, `evaluateRules`, `close`, `getRepoRoot`), Antworten als eigene Flüsse | Nur mit Codebeleg; ein Erzeuger je Fluss. |
+| `SCHEMA-mutate-input` entfällt; `graph-mutate-anfrage` und `health-anfrage` sind die eine Anfrage je Operation | Eine Operation, eine Anfrage. |
+| `FUNC-graph-store` hat `replace`; der Import schreibt darüber | Ein Schreibweg, Erlaubnisliste unverändert. |
+
+**Inkompatible Exporte:** Konstruktor `StoreLock({lockPath, onLockLost})`, `registerAutoExport({harness, graphExport, opts})`, `makeUpdateEventHook({onEvent})`, `startHostSocket({registry, socketPath, feed})`, `health({harness, sseClients})`, `mutiereAmGate({ctx, eingabe, modus})`.
 
 ---
 

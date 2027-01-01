@@ -93,23 +93,28 @@ export class StoreLockLostError extends Error {
   }
 }
 
+/** SCHEMA-store-lock-anfrage: die Lock-Datei und wer erfährt, dass der Lock entzogen wurde (CR-GC-1253). */
+export const StoreLockAnfrageSchema = z.object({
+  lockPath: z.string().min(1),
+  onLockLost: z.function({ input: [], output: z.void() }).optional(),
+});
+
 /** A single-owner lock over a store directory, held for the life of the harness process. */
 export class StoreLock {
   private held = false;
   private readonly me: LockOwner;
   private pulse: NodeJS.Timeout | null = null;
 
-  constructor(
-    private readonly lockPath: string,
-    private readonly opts: {
-      /**
-       * Der Lock gehört uns nicht mehr (ein anderer hat ihn übernommen, während wir
-       * pulslos waren). Der Aufrufer MUSS die Session beenden — zwei Schreiber auf
-       * einem Kuzu-Store sind der Fall, den O2 ausschließt.
-       */
-      onLockLost?: () => void;
-    } = {},
-  ) {
+  private readonly lockPath: string;
+  /**
+   * Der Lock gehört uns nicht mehr (ein anderer hat ihn übernommen, während wir pulslos waren). Der
+   * Aufrufer MUSS die Session beenden — zwei Schreiber auf einem Kuzu-Store sind der Fall, den O2 ausschließt.
+   */
+  private readonly onLockLost: (() => void) | undefined;
+
+  constructor({ lockPath, onLockLost }: z.infer<typeof StoreLockAnfrageSchema>) {
+    this.lockPath = lockPath;
+    this.onLockLost = onLockLost;
     this.me = {
       pid: process.pid,
       hostname: hostname(),
@@ -189,7 +194,7 @@ export class StoreLock {
     if (this.held) {
       this.stopPulse();
       this.held = false;
-      this.opts.onLockLost?.();
+      this.onLockLost?.();
     }
     throw new StoreLockLostError(this.lockPath);
   }
@@ -202,7 +207,7 @@ export class StoreLock {
       // informieren, damit die Session endet statt weiterzuschreiben.
       this.stopPulse();
       this.held = false;
-      this.opts.onLockLost?.();
+      this.onLockLost?.();
     }, HEARTBEAT_MS);
     this.pulse.unref?.(); // ein Lock darf den Prozess nicht am Leben halten
   }

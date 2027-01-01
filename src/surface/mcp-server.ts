@@ -175,10 +175,10 @@ async function bootHost(
   // Der Export folgt der Mutation (CR-GC-323) — entprellt + single-flight. NUR hier, im
   // gewählten Host: er allein besitzt den Store und schreibt. Ein Proxy oder eine
   // Test-Registry bindet dieselben Tools, darf davon aber nichts ins Repo schreiben.
-  const autoExport = registerAutoExport(harness, registry.graph_export);
+  const autoExport = registerAutoExport({ harness, graphExport: registry.graph_export });
   // ONE write channel (CR-GC-235): the elected host also serves later sessions
   // over the local socket shim — an internal hop, not a second API surface.
-  const socket = await startHostSocket(registry, join(harness.getStoreDir(), HOST_SOCK_BASENAME), feed);
+  const socket = await startHostSocket({ registry, socketPath: join(harness.getStoreDir(), HOST_SOCK_BASENAME), feed });
   // Der Handle wird gebraucht, nicht weggeworfen: beim Sessionende muss die Socket-Datei
   // weg, sonst zeigt sie auf einen toten Host (CR-GC-370).
   return { registry, socket, autoExport };

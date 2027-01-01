@@ -11,9 +11,16 @@
  *    contracts, Bedeutung von RC-13), gilt das. Sonst das Glied mit dem kleineren Abstand vom Auslöser
  *    (`tiefen`, je Kette `ChainRoles.depth`), wenn alle Ketten mit beiden Gliedern einig sind. Sonst offen.
  *    Ruft p, gehört der FLOW zur Signatur von f; ruft f, ist er ein Aufruf von f. FLOW von oder an
- *    einen ACTOR gehören zur Signatur. Offen → die FUNC ist nicht prüfbar.
+ *    einen ACTOR gehören zur Signatur. Offen → der `realRef` am FLOW entscheidet: Er nennt das angesprochene
+ *    Symbol, also gehört der FLOW zur Signatur der Funktion, in deren Datei es steht (CR-GC-1253).
+ *    Ohne das → die FUNC ist nicht prüfbar.
+ * 2a: Ein Steuerungskanal (`channelRank`) ohne eigenes Symbol am SCHEMA ist keine Signatur (CR-GC-1253).
  * 3. Parameter: je IN-FLOW der Signatur einer, gleiches SCHEMA = ein Parameter, Reihenfolge nach uid.
- *    3a: Tragen die IN-FLOW der Signatur mehr als ein SCHEMA, hat die FUNC mehrere Operationen.
+ *    3a: Je Operation eine Zeile (CR-GC-1253). Die Operation eines FLOW ist das Symbol seines `realRef` in der
+ *    Datei der FUNC, ohne ihn das Symbol der FUNC. Tragen die IN-FLOW derselben Operation mehr als ein SCHEMA,
+ *    nennen zwei Anfragen dasselbe Symbol: „mehrere Operationen“.
+ *    3b: Eine Operation neben dem Symbol der FUNC wird so gebunden: exportiertes Symbol direkt; `return <symbol>;`
+ *    → Rückgabe der Funktion; Methode einer Klasse → `InstanceType<typeof C>[…]`; sonst Glied der Rückgabe.
  * 4. Rückgabe: Vereinigung der SCHEMA der OUT-FLOW der Signatur, sonst `void`; verglichen mit `R | Promise<R>`.
  * 5. Typ eines SCHEMA: `z.infer<typeof <symbol>>` aus seinem `realRef`.
  * 7. Ein Symbol, das die Quelldatei als `export class` deklariert, wird über seinen Konstruktor gebunden:
@@ -93,6 +100,11 @@ function importPfad(file: string, ziel: string): string {
 const kennung = (uid: string): string => uid.replace(/\W/g, '_');
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+const exportiertIn = (text: string, symbol: string): boolean => {
+  const sym = escape(symbol);
+  return new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${sym}\\b|export\\s*\\{[^}]*\\b${sym}\\b`).test(text);
+};
+
 export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
   const { graph, rufe, tiefen, quellen, ziel } = TypbindungEingabeSchema.parse(eingabe);
   const aufrufer = aufruferAus(rufe, tiefen);
@@ -108,6 +120,12 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     return s.length === 1 ? s[0] : null;
   };
   const block = new Set(graph.traces.filter((t) => t.type === 'compose' && typeOf(t.source) === 'FUNC' && typeOf(t.target) === 'FUNC').map((t) => t.source));
+  // Ein Steuerungskanal (`channelRank`) fährt als Text auf einer anderen Antwort mit; ohne eigenes Symbol
+  // an seinem SCHEMA ist er keine Signatur (CR-GC-573, CR-GC-1253).
+  const faehrtMit = (flow: string): boolean => {
+    const s = schemaVon(flow);
+    return byId.get(flow)?.attributes?.['channelRank'] !== undefined && s !== null && !ref(byId.get(s)?.attributes);
+  };
   const kandidaten = graph.elements
     .filter((e) => e.type === 'FUNC' && !block.has(e.id))
     .map((e) => ({ id: e.id, real: ref(e.attributes) }))
@@ -132,7 +150,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     const istKlasse = text !== undefined && new RegExp(`export\\s+(abstract\\s+)?class\\s+${escape(real.symbol)}\\b`).test(text);
     if (text !== undefined) {
       const sym = escape(real.symbol);
-      const exportiert = new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${sym}\\b|export\\s*\\{[^}]*\\b${sym}\\b`).test(text);
+      const exportiert = exportiertIn(text, real.symbol);
       const fabrik = new RegExp(`export\\s+function\\s+${sym}\\s*\\([^)]*\\)\\s*:\\s*MCPTool<`).test(text);
       if (fabrik) {
         nichtPruefbar(f, 'MCP-Werkzeug, MCPTool<…> bindet den Typ');
@@ -144,10 +162,12 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       }
     }
     // Regel 1 und 2
+    // Das Symbol, das ein FLOW in einer Datei anspricht (`realRef` am FLOW).
+    const angesprochen = (flow: string): Ref | null => ref(byId.get(flow)?.attributes);
     const flows = io
       .filter((t) => t.source === f || t.target === f)
       .map((t) => ({ flow: t.source === f ? t.target : t.source, dir: t.source === f ? ('OUT' as const) : ('IN' as const) }))
-      .filter((x) => typeOf(x.flow) === 'FLOW' && istSync(x.flow));
+      .filter((x) => typeOf(x.flow) === 'FLOW' && istSync(x.flow) && !faehrtMit(x.flow));
     const sig: typeof flows = [];
     const offen: string[] = [];
     for (const x of flows) {
@@ -160,37 +180,73 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       }
       const rufer = new Set(funcs.map((p) => aufrufer(f, p)));
       if (rufer.size === 1 && rufer.has(f)) continue; // Aufruf von f
-      if (![...rufer].some((r) => r === f || r === null)) sig.push(x);
-      else offen.push(x.flow);
+      if (![...rufer].some((r) => r === f || r === null)) { sig.push(x); continue; }
+      const ziel_ = angesprochen(x.flow);
+      const beimPartner = ziel_ !== null && funcs.some((p) => {
+        const r = ref(byId.get(p)?.attributes);
+        return r !== null && r.file === ziel_.file && (ziel_.file !== real.file || ziel_.symbol === r.symbol);
+      });
+      if (ziel_?.file === real.file && !beimPartner) sig.push(x);
+      else if (!beimPartner) offen.push(x.flow); // beim Partner: Aufruf von f
     }
     if (offen.length) { nichtPruefbar(f, `Richtung offen: ${offen.sort().join(', ')}`); continue; }
     // Regel 3a
-    const anfrageSchemas = [...new Set(sig.filter((x) => x.dir === 'IN').map((x) => schemaVon(x.flow) ?? x.flow))].sort();
-    if (anfrageSchemas.length > 1) { nichtPruefbar(f, `mehrere Operationen: ${anfrageSchemas.join(', ')}`); continue; }
+    const operationVon = (flow: string): string => {
+      const r = angesprochen(flow);
+      return r && r.file === real.file ? r.symbol : real.symbol;
+    };
+    const ohneSchema = sig.filter((x) => schemaVon(x.flow) === null || !ref(byId.get(schemaVon(x.flow)!)?.attributes)).map((x) => x.flow);
+    const operationen = [...new Set(sig.map((x) => operationVon(x.flow)))].sort((a, b) => Number(b === real.symbol) - Number(a === real.symbol) || a.localeCompare(b));
+    if (!operationen.length) operationen.push(real.symbol);
+    const anfragen = (op: string) => sig.filter((x) => x.dir === 'IN' && operationVon(x.flow) === op);
+    const doppelt = operationen
+      .map((op) => [...new Set(anfragen(op).map((x) => schemaVon(x.flow) ?? x.flow))].sort())
+      .find((schemas) => schemas.length > 1);
+    if (doppelt) { nichtPruefbar(f, `mehrere Operationen: ${doppelt.join(', ')}`); continue; }
+    if (ohneSchema.length) { nichtPruefbar(f, `SCHEMA ohne realRef: ${ohneSchema.sort().join(', ')}`); continue; }
     // Regel 3, 4, 5
-    const typ = (flow: string): string | null => {
-      const s = schemaVon(flow);
-      const r = s ? ref(byId.get(s)?.attributes) : null;
-      if (!s || !r) return null;
+    const typ = (flow: string): string => {
+      const s = schemaVon(flow)!;
+      const r = ref(byId.get(s)!.attributes)!;
       const alias = `${r.symbol}_${kennung(s)}`;
       importiere(importPfad(r.file, ziel), r.symbol, alias);
       return `z.infer<typeof ${alias}>`;
     };
-    const ohneSchema = sig.filter((x) => schemaVon(x.flow) === null || !ref(byId.get(schemaVon(x.flow)!)?.attributes)).map((x) => x.flow);
-    if (ohneSchema.length) { nichtPruefbar(f, `SCHEMA ohne realRef: ${ohneSchema.sort().join(', ')}`); continue; }
-    const params = anfrageSchemas.length ? [typ(sig.find((x) => x.dir === 'IN')!.flow)!] : [];
-    const rueck = [...new Set(sig.filter((x) => x.dir === 'OUT').sort((a, b) => a.flow.localeCompare(b.flow)).map((x) => typ(x.flow)!))];
-    const R = rueck.length ? rueck.join(' | ') : 'void';
     const fn = `fn_${kennung(f)}`;
-    importiere(importPfad(real.file, ziel), real.symbol, fn);
     befunde.push({ func: f, klasse: 'gebunden' });
-    zeilen.push(`// ${f} — ${real.file}#${real.symbol}`);
-    const paramListe = params.map((p, i) => `p${i + 1}: ${p}`).join(', ');
-    zeilen.push(
-      istKlasse
-        ? `export const _${kennung(f)}: new (${paramListe}) => (${R}) = ${fn};`
-        : `export const _${kennung(f)}: (${paramListe}) => (${R}) | Promise<${R}> = ${fn};`,
-    );
+    for (const op of operationen) {
+      const eigen = op === real.symbol;
+      const name = eigen ? kennung(f) : `${kennung(f)}__${op}`;
+      const anfrage = anfragen(op)[0];
+      const params = anfrage ? [typ(anfrage.flow)] : [];
+      const rueck = [...new Set(sig.filter((x) => x.dir === 'OUT' && operationVon(x.flow) === op).sort((a, b) => a.flow.localeCompare(b.flow)).map((x) => typ(x.flow)))];
+      const R = rueck.length ? rueck.join(' | ') : 'void';
+      const paramListe = params.map((p, i) => `p${i + 1}: ${p}`).join(', ');
+      zeilen.push(`// ${f} — ${real.file}#${op}`);
+      // Regel 3b
+      let wert = fn;
+      if (eigen) importiere(importPfad(real.file, ziel), real.symbol, fn);
+      else if (text !== undefined && exportiertIn(text, op)) {
+        wert = `fn_${name}`;
+        importiere(importPfad(real.file, ziel), op, wert);
+      } else {
+        importiere(importPfad(real.file, ziel), real.symbol, fn);
+        wert = `op_${name}`;
+        const rueckgabe = `NonNullable<Awaited<ReturnType<typeof ${fn}>>>`;
+        const art =
+          text !== undefined && new RegExp(`return\\s+${escape(op)}\\s*;`).test(text)
+            ? rueckgabe
+            : istKlasse
+              ? `InstanceType<typeof ${fn}>['${op}']`
+              : `${rueckgabe}['${op}']`;
+        zeilen.push(`declare const ${wert}: ${art};`);
+      }
+      zeilen.push(
+        eigen && istKlasse
+          ? `export const _${name}: new (${paramListe}) => (${R}) = ${wert};`
+          : `export const _${name}: (${paramListe}) => (${R}) | Promise<${R}> = ${wert};`,
+      );
+    }
   }
 
   const kopf = [

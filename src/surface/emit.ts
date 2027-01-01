@@ -95,14 +95,21 @@ function deltaText({ delta, deletedTypes }: AppliedDelta): string | undefined {
 // Hook factories
 // ---------------------------------------------------------------------------
 
+/** SCHEMA-update-hook-anfrage: die Senke, an die jedes Live-Ereignis geht (CR-GC-1253). */
+export const UpdateHookAnfrageSchema = z.object({
+  onEvent: z.function({ input: [LiveUpdateEventSchema], output: z.void() }),
+});
+/** SCHEMA-update-hook-antwort: der Post-apply-Hook, den der Aufrufer am HookSystem anmeldet. */
+export const UpdateHookAntwortSchema = z.function();
+
 /**
  * Returns a post-apply HookHandler that emits exactly ONE LiveUpdateEvent per
  * mutation via `onEvent`. Does not block (post-apply fire-and-collect).
  */
-export function makeUpdateEventHook(
-  onEvent: (event: LiveUpdateEvent) => void,
-): (data: HookData) => HookResult | void {
-  return (data: HookData): HookResult | void => {
+export function makeUpdateEventHook({
+  onEvent,
+}: z.infer<typeof UpdateHookAnfrageSchema>): (data: HookData) => void {
+  const updateEventHook = (data: HookData): void => {
     if (data.phase !== 'post-apply') return;
     const result = data.result;
     const formatE = result.success && data.applied ? deltaText(data.applied) : undefined;
@@ -119,6 +126,7 @@ export function makeUpdateEventHook(
     onEvent(event);
     // No return → HookResult is { hookId: <registered id> } via the runner default.
   };
+  return updateEventHook;
 }
 
 /** After a reseed: one `reset`, whatever was running; a reader takes the whole graph again (CR-GC-885). */
@@ -166,7 +174,7 @@ export function registerEmitters(
   const sink = opts.onEvent ?? (() => { /* no-op when no SSE host */ });
   const updateEventHookId = hooks.registerHook(
     'post-apply',
-    makeUpdateEventHook(sink),
+    makeUpdateEventHook({ onEvent: sink }),
     { id: 'emit-update-event' },
   );
   hooks.registerHook('post-reset', makeResetEventHook(sink), { id: 'emit-reset-event' });

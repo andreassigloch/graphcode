@@ -190,16 +190,16 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
       // Der Typ einer Kante zwischen bestehenden Knoten kommt aus dem Bestand, der eines neuen Knotens aus dem Batch.
       const typ = new Map([...bestand.nodes.map((n) => [n.uid, n.type] as const), ...ergebnis.graph.elements.map((e) => [e.id, e.type] as const)]);
       // CR-GC-1088: derselbe Rumpf wie graph_mutate (Decode, OCC, Gate, Audit), im Modus `import`.
-      const antwort = await mutiereAmGate(
+      const antwort = await mutiereAmGate({
         ctx,
-        {
+        eingabe: {
           formatE: commandsToFormatE(kommandos, (uid) => typ.get(uid)),
           consumerId: 'import-sysml',
           dryRun: !apply,
           violations: 'full',
         },
-        'import',
-      );
+        modus: 'import',
+      });
       const befunde = antwort.violations.map((v) => ({
         ruleId: v.ruleId,
         severity: v.severity,

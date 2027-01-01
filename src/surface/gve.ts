@@ -12,6 +12,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -252,6 +253,9 @@ export async function ensureViewer(repoRoot: string, deps: StartGveDeps = {}): P
 const POLL_MS = 10_000;
 /** So lange muss ein Viewer gelebt haben, damit seine Vorgaenger nicht mehr zaehlen. */
 const STABLE_MS = 60_000;
+/** SCHEMA-gve-supervise-antwort: der Griff zum Abmelden, oder `null`, wenn der Viewer abgeschaltet ist (CR-GC-1253). */
+export const GveSuperviseAntwortSchema = z.object({ stop: z.function() }).nullable();
+
 /** So viele erfolglose Startversuche in Folge, dann nur noch eine ehrliche stderr-Zeile. */
 const MAX_ATTEMPTS = 3;
 

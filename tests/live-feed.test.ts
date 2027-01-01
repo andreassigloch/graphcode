@@ -47,7 +47,7 @@ describe('Live-Feed', () => {
     feed = new LiveFeed({ graph: () => harness.getGraph(), version: () => harness.getHooks().currentVersion() });
     publish = (e) => feed.publish(e);
     socketPath = join(dir, 'host.sock');
-    socket = await startHostSocket(registry, socketPath, feed);
+    socket = await startHostSocket({ registry, socketPath, feed });
     mutateTool = async (commands) => {
       const r = await registry.graph_mutate.handler({ formatE: alsFormatE(commands, harness.getGraph()), consumerId: 'test' } as never) as { success: boolean; violations: unknown };
       if (!r.success) throw new Error(JSON.stringify(r.violations).slice(0, 400));

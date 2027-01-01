@@ -9,6 +9,7 @@
  * @author andreas@siglochconsulting
  */
 
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { z } from 'zod/v4';
 import { isAbsolute, join } from 'node:path';
 import type { MutateCommand, MutateResult, RuleViolation } from '@sigloch/contracts/harness';
@@ -28,6 +29,7 @@ import { offenePunkteNachAnwendung } from '../loop/next-step.js';
 import { sitzungsgedaechtnis } from '../loop/sitzungsgedaechtnis.js';
 import type { RespondsToViolation } from '../projections/trajectory.js';
 import type { ToolContext } from './tool-context.js';
+import { ToolContext as ToolContextSchema } from './tool-context-contract.js';
 import { formatEToCommands } from '../kernel/format-e-commands.js';
 import type { GateModus } from '../kernel/gate-modus.js';
 import { COMMANDS_DIR, skillNames } from './scaffold-templates.js';
@@ -309,16 +311,38 @@ const refsReport = (
     : { refs: { resolved, introduced, openRefs: nachher.size } };
 };
 
+/** Prüft den Werkzeug-Kontext an der Grenze und verengt den Typ; weiter geht das Original. */
+function istToolContext(kandidat: unknown): kandidat is ToolContext {
+  return ToolContextSchema.safeParse(kandidat).success;
+}
+
+/**
+ * SCHEMA-graph-mutate-anfrage: der eine Auftrag an das Gate hinter graph_mutate. MCP-Handler, Socket und
+ * die Import-Verben teilen diesen Vertrag (CR-GC-1253).
+ */
+export const GraphMutateAnfrageSchema = z.object({
+  // Der Vertrag haelt den Griff und das Audit-Log genauer als der Werkzeug-Kontext selbst: Dort bleiben sie
+  // Objekte, weil der Host-Shim die Vorlage an einen gesperrten Stand-in bindet.
+  ctx: z.strictObject({
+    ...ToolContextSchema.shape,
+    harness: HarnessHandle,
+    auditLog: z.object({ record: z.function(), query: z.function() }),
+  }),
+  eingabe: GraphMutateInputSchema,
+  modus: z.enum(['normal', 'import']),
+});
+
 /**
  * Der Rumpf von graph_mutate (CR-GC-1088): Decode, OCC, Gate, Audit, Antwort. Das MCP-Werkzeug ruft ihn mit
  * `normal`; den Modus `import` setzen nur die Import-Verben (import-sysml). Das Eingabeschema des Werkzeugs
  * kennt kein Feld fuer den Modus — kein zweiter Weg am Gate.
  */
-export async function mutiereAmGate(
-  ctx: ToolContext,
-  eingabe: z.input<typeof GraphMutateInputSchema>,
-  modus: GateModus,
-): Promise<GraphMutateAnswer> {
+export async function mutiereAmGate({
+  ctx,
+  eingabe,
+  modus,
+}: z.input<typeof GraphMutateAnfrageSchema>): Promise<GraphMutateAnswer> {
+  if (!istToolContext(ctx)) throw new Error('[mutiereAmGate] ctx is not a ToolContext');
   const { harness, graphVersion, recordAudit, recordPreview, serializeToolWrite, occReject } = ctx;
   const input = GraphMutateInputSchema.parse(eingabe);
   const answer = await serializeToolWrite(async () => {
@@ -458,7 +482,7 @@ export function bindWriteTools(ctx: ToolContext) {
     inputSchema: GraphMutateInputSchema,
     // Die Eingabe kommt geparst aus dem Register (CR-GC-866); ein Schema-Fehler endet dort,
     // vor dem Gate — ueber MCP wie beim direkten Aufruf.
-    handler: (input) => mutiereAmGate(ctx, input, 'normal'),
+    handler: (eingabe) => mutiereAmGate({ ctx, eingabe, modus: 'normal' }),
   };
 
   const graph_merge: MCPTool<

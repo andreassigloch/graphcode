@@ -21,6 +21,7 @@
  *
  * @author andreas@siglochconsulting
  */
+import { z } from 'zod/v4';
 import { createServer, type Server, type Socket } from 'node:net';
 import { fremdaufruf } from './tool-context.js';
 import { rmSync } from 'node:fs';
@@ -49,8 +50,30 @@ export type { ShimRequest, ShimResponse };
 /** A running host-side socket endpoint. */
 export interface HostSocket {
   socketPath: string;
+  /** Ein Werkzeugruf eines fremden Prozesses, wie er über den Socket kommt. */
+  beantworte(anfrage: ShimRequest): Promise<ShimResponse>;
   close(): Promise<void>;
 }
+
+/** SCHEMA-host-socket-anfrage: das Werkzeugregister, der Socket-Pfad und der Live-Feed (CR-GC-1253). */
+export const HostSocketAnfrageSchema = z.object({
+  registry: z.record(z.string(), z.object({ handler: z.function({ input: [z.any()], output: z.promise(z.unknown()) }) })),
+  socketPath: z.string().min(1),
+  feed: z
+    .object({
+      subscribe: z.function({
+        input: [z.function({ input: [z.unknown()], output: z.void() })],
+        output: z.function({ input: [], output: z.void() }),
+      }),
+    })
+    .optional(),
+});
+/** SCHEMA-host-socket-antwort: der laufende Socket. */
+export const HostSocketAntwortSchema = z.object({
+  socketPath: z.string(),
+  beantworte: z.function(),
+  close: z.function(),
+});
 
 /**
  * Serve `registry` on a local Unix socket. Only the elected host (the lock
@@ -58,7 +81,7 @@ export interface HostSocket {
  * removed before listen. The registry parses every input against the tool's own
  * Zod schema (CR-GC-866) — the proxy hop adds NO semantics (gate symmetry, CR-124 analog).
  */
-export function startHostSocket(registry: MCPToolRegistry, socketPath: string, feed?: LiveFeed): Promise<HostSocket> {
+export function startHostSocket({ registry, socketPath, feed }: z.infer<typeof HostSocketAnfrageSchema>): Promise<HostSocket> {
   rmSync(socketPath, { force: true }); // stale file from a killed host; we hold the lock
   const sockets = new Set<Socket>();
 
@@ -78,6 +101,27 @@ export function startHostSocket(registry: MCPToolRegistry, socketPath: string, f
     socket.on('error', () => socket.destroy()); // a dying client never kills the host
   });
 
+  async function beantworte(req: ShimRequest): Promise<ShimResponse> {
+    try {
+      const tool = registry[req.tool];
+      if (!tool) throw new Error(`unknown tool '${req.tool}'`);
+      // Serving another session (CR-GC-357): while this is in flight, no write in this
+      // process may stamp OUR relayed prompt onto it — see fremdaufruf.
+      fremdaufruf('beginn');
+      try {
+        // Die Eingangspruefung macht das Register selbst (CR-GC-866).
+        const result = await tool.handler(req.input ?? {});
+        const antwort: ShimResponse = { id: req.id, ok: true, result };
+        ShimResponseSchema.parse(antwort); // Erzeuger parst an der Grenze (CR-GC-1252); gesendet wird das Original
+        return antwort;
+      } finally {
+        fremdaufruf('ende');
+      }
+    } catch (err) {
+      return { id: req.id, ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  }
+
   async function handleLine(line: string, socket: Socket): Promise<void> {
     let response: ShimResponse;
     let id = -1;
@@ -90,20 +134,7 @@ export function startHostSocket(registry: MCPToolRegistry, socketPath: string, f
         socket.on('close', unsubscribe);
         return;
       }
-      const tool = registry[req.tool];
-      if (!tool) throw new Error(`unknown tool '${req.tool}'`);
-      // Serving another session (CR-GC-357): while this is in flight, no write in this
-      // process may stamp OUR relayed prompt onto it — see fremdaufruf.
-      fremdaufruf('beginn');
-      try {
-        // Die Eingangspruefung macht das Register selbst (CR-GC-866).
-        const result = await tool.handler(req.input ?? {});
-        const antwort: ShimResponse = { id, ok: true, result };
-        ShimResponseSchema.parse(antwort); // Erzeuger parst an der Grenze (CR-GC-1252); gesendet wird das Original
-        response = antwort;
-      } finally {
-        fremdaufruf('ende');
-      }
+      response = await beantworte(req);
     } catch (err) {
       response = { id, ok: false, error: err instanceof Error ? err.message : String(err) };
     }
@@ -115,14 +146,16 @@ export function startHostSocket(registry: MCPToolRegistry, socketPath: string, f
     server.listen(socketPath, () => {
       resolve({
         socketPath,
-        close: () =>
-          new Promise<void>((done) => {
+        beantworte,
+        close(): Promise<void> {
+          return new Promise<void>((done) => {
             for (const s of sockets) s.destroy();
             server.close(() => {
               rmSync(socketPath, { force: true });
               done();
             });
-          }),
+          });
+        },
       });
     });
   });

@@ -47,7 +47,7 @@ const geladen = Date.now();
 await new Promise((r) => setTimeout(r, 1200));
 const build = join(process.argv[2], 'dist', 'neu-gebaut.js');
 writeFileSync(build, '// build nach dem Start');
-const lock = new StoreLock(join(process.argv[2], 'owner.lock'));
+const lock = new StoreLock({ lockPath: join(process.argv[2], 'owner.lock') });
 lock.acquire();
 writeFileSync(join(process.argv[2], 'kopie.json'), readFileSync(join(process.argv[2], 'owner.lock'), 'utf8'));
 console.log(JSON.stringify({ geladen, buildMtimeMs: statSync(build).mtimeMs }));

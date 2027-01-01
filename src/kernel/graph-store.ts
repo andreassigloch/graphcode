@@ -164,6 +164,14 @@ export class GraphStore {
     this.graph = candidate;
   }
 
+  /** Ersetzt den Stand durch den importierten Graphen. */
+  async replace(graph: Graph): Promise<void> {
+    this.opts.lock.assertHeld();
+    await this.opts.storage.saveNodes(graph.nodes);
+    await this.opts.storage.saveEdges(graph.edges);
+    this.graph = graph;
+  }
+
   /**
    * The port the import path gets (CR-GC-260): replace and clear — no store handle and
    * no setter, so harness-import.ts cannot write past the owner.
@@ -173,12 +181,7 @@ export class GraphStore {
     const port: ImportTarget = {
       repoRoot,
       systemId: scope.systemId,
-      replace: async (graph: Graph) => {
-        this.opts.lock.assertHeld();
-        await storage.saveNodes(graph.nodes);
-        await storage.saveEdges(graph.edges);
-        this.graph = graph;
-      },
+      replace: (graph: Graph) => this.replace(graph),
       clear: async () => {
         this.opts.lock.assertHeld();
         // `deleteNodes` issues DETACH DELETE — incident edges go with each node.
