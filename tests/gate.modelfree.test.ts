@@ -69,8 +69,8 @@ describe('TEST-reduced-llm: das Gate braucht kein Modell', () => {
     const harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, `kuzu-${name}`) }) });
     await harness.initialize();
     try {
-      const angewandt = await harness.mutate(validSet);
-      const geblockt = await harness.mutate(lonelyReq);
+      const angewandt = await harness.mutate({ commands: validSet });
+      const geblockt = await harness.mutate({ commands: lonelyReq });
       const regeln = (await harness.evaluateRules()).map((v) => `${v.ruleId}:${v.severity}`).sort();
       // computedAt ist ein Uhrstempel, keine Messung.
       const { computedAt: _uhr, ...readiness } = await bindToolsToHarness(harness).graph_readiness.handler({});

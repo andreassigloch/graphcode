@@ -71,7 +71,28 @@ Vier Funktionen sind dort offen geblieben. Die Ursache ist dieselbe wie hier: Ei
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+Stand: Nicht prüfbar bleiben nur die MCP-Werkzeuge, FUNC-read-tools und FUNC-guardrails-content (beide CR-GC-1255).
+
+**Unverträgliche Änderungen an Exporten** (wer das Paket direkt ruft, muss die Aufrufform anpassen):
+
+- Harness: `impact`, `subgraph`, `testImpact`, `mutate`, `mutateWithStates`, `probeMany`, `reseed` nehmen je ein Anfrage-Objekt.
+- GraphStore: Konstruktor (prüft seine Anfrage jetzt) und `commit`.
+- Werkzeug-Kontext: `recordAudit` und `serializeToolWrite` nehmen je ein Anfrage-Objekt.
+- `createToolContext` ist gegen den Vertrag des Harness-Griffs getypt.
+- `cancel` am Auto-Export entfällt.
+- Neu exportiert: `dispatch` im Stellvertreter; der Einsprung der Kommandozeile liegt in `src/surface/cli-dispatch.ts`.
+
+**Entschieden, statt zu fragen:**
+
+- `serializeToolWrite` und `dispatch` haben die Antwort „beliebig“ (`z.unknown()`): Beide reichen durch, was die eingereihte Arbeit oder das gerufene Werkzeug liefert. Die Typprüfung sagt dort nichts über die Antwort.
+- `createToolContext` prüft zur Laufzeit nicht, ob der Griff ein Exemplar der Harness-Klasse ist. Der Vertrag nennt die Glieder, ihre Signaturen stehen nur an der Klasse; deshalb eine Typzusage im Code statt eines `instanceof`, das bei zwei Paketkopien bräche. Wer ein unpassendes Objekt übergibt, merkt es erst beim ersten Zugriff.
+- Im Vertrag des Werkzeug-Kontexts sind Griff und Protokoll als „Objekt“ getypt. Die Prüfung zur Laufzeit ist unverändert.
+- Generator, zwei neue Regeln: Eine Operation, die im Rumpf der Partner-Funktion steht, gehört dem Partner (`beantworte`). Beim Prozesseinstieg (ohne Parameter, ohne Rückgabe) gehören die Flüsse zu Akteuren und externen Funktionen nicht zur Signatur; die Bindung der Kommandozeile sagt deshalb nur „nimmt nichts, gibt nichts“.
+- FUNC-mutate zeigt weiter auf die Klasse `Gate`; `apply` wird als ihre Operation gebunden.
+- Der Fluss „Audit-Eintrag“ zu den Lesern zeigt auf `createToolContext`: Er wird über den Kontext geliefert, `recordAudit` gibt nichts zurück. Die Typprüfung ist an dieser Stelle schwach.
+- Der Vertrag des Stellvertreter-Rufs nennt auch Socket, Neuwahl und eigenes Register, die die Sitzung nicht schickt; er beschreibt die Anfrage an `dispatch`, wie dieser CR sie verlangt.
+
+**Lücke, vorbestehend, übernommen in CR-GC-1255:** graph_mutate und graph_test_ingest nutzen die Schreibkette auch, ihre Anfrage-Flüsse dazu stehen nicht im Modell; die Antwort der Schreibkette ist nur zu den zwei modellierten Rufern gezogen.
 
 ---
 

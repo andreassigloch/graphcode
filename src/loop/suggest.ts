@@ -251,14 +251,14 @@ export function bindGraphSuggest(ctx: ToolPort): MCPTool<typeof GraphSuggestInpu
       // mit echten Writes). Alle Edits werden gegen DENSELBEN Stand beurteilt (`probeMany`):
       // die Probezüge schreiben nichts in die Arbeitskopie, es bleibt nichts liegen. CR-GC-1044:
       // Regelbasis und Steuerwert des Standes davor entstehen einmal je Aufruf, nicht je Edit.
-      const verdicts = await serializeToolWrite(async () => {
+      const verdicts = await serializeToolWrite({ body: async () => {
         const mitEdit = suggestions.filter((s) => s.edit);
         // Der Dry-Run urteilt über den VOLLSTÄNDIGEN Verbund (CR-GC-435/444).
         // Das Gate bewertet nur den Endzustand des Batches; Zwischenzustände
         // („zwei Allokationen", „zwei SCHEMAs an einem FLOW") werden nie
         // gemessen. Welche Kante weicht bzw. welcher Merge mitlaufen muss, hat
         // se-engine hergeleitet — hier wird kein Grammatikwissen nachgebaut.
-        const outcomes = await harness.probeMany(mitEdit.map((s) => batchFor({ edit: s.edit! })));
+        const outcomes = await harness.probeMany({ batches: mitEdit.map((s) => batchFor({ edit: s.edit! })) });
         const policy = harness.getMetricPolicy();
         let scoreDavor: number | undefined;
         const urteile: SuggestVerdict[] = [];
@@ -277,7 +277,7 @@ export function bindGraphSuggest(ctx: ToolPort): MCPTool<typeof GraphSuggestInpu
         });
         let n = 0;
         return suggestions.map((s) => (s.edit ? urteile[n++] : undefined));
-      });
+      } });
 
       // CR-GC-431 — die publizierte Zahl misst das, was ausgeliefert wird:
       // Wo ein Template-Edit anwendbar ist, ist `score` der Steuerwert GENAU

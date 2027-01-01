@@ -44,7 +44,14 @@ import {
   type RuleViolation,
 } from '@sigloch/contracts/harness';
 import { HookSystem } from './hooks.js';
-import { HarnessAnfrageSchema } from './harness-handle-contract.js';
+import {
+  HarnessAnfrageSchema,
+  type ChangesetTestsAnfrageSchema,
+  type ImpactAnfrageSchema,
+  type MutateAnfrageSchema, type ProbeAnfrageSchema,
+  type ReseedAnfrageSchema,
+  type SubgraphAnfrageSchema,
+} from './harness-handle-contract.js';
 import { impactedTests, TestImpactResultSchema } from './measure/test-selection.js';
 import { CONFIG_FILENAME, DEFAULT_CONFIG, type LoadedConfig } from './config.js';
 import {
@@ -59,7 +66,6 @@ import { StoreLock } from './store-lock.js';
 import { listElements, type ElementFilter } from './element-slice.js';
 import { GraphStore } from './graph-store.js';
 import { Gate, gateViolations, type GateOutcome } from './gate.js';
-import type { GateModus } from './gate-modus.js';
 
 export class GraphCodeHarness implements NachspielZiel {
   private readonly config: HarnessConfig;
@@ -229,7 +235,7 @@ export class GraphCodeHarness implements NachspielZiel {
    * den Schnitt. Facade wie `listElements`: Store + Scope sammelt der Aufrufer
    * nicht selbst ein.
    */
-  async impact(rootId: string, depth: number): Promise<ImpactSlice> {
+  async impact({ rootId, depth }: z.infer<typeof ImpactAnfrageSchema>): Promise<ImpactSlice> {
     const graph = await this.storage.loadGraph(this.config.scope);
     return impactSlice(graph, [rootId], depth);
   }
@@ -240,7 +246,7 @@ export class GraphCodeHarness implements NachspielZiel {
    * `all` = both directions; trace/test branches use the full neighbourhood and
    * are filtered to the relevant edge types by the caller.
    */
-  async subgraph(rootId: string, depth: number, direction: 'in' | 'out' | 'both'): Promise<Graph> {
+  async subgraph({ rootId, depth, direction }: z.infer<typeof SubgraphAnfrageSchema>): Promise<Graph> {
     return this.storage.getSubgraph(rootId, depth, direction);
   }
 
@@ -281,7 +287,7 @@ export class GraphCodeHarness implements NachspielZiel {
     return listElements({ nodes, filter });
   }
 
-  async testImpact(changeSet: string[], depth: number): Promise<Graph> {
+  async testImpact({ changeSet, depth }: z.infer<typeof ChangesetTestsAnfrageSchema>): Promise<Graph> {
     // The full store read is the same primitive `listElements` (element-slice.ts) uses; a plain
     // `getSubgraph(both)` fetch on the changeset would NOT reach the tests (it is the
     // UNION of pure-in and pure-out reachability, and a code node reaches its TESTs
@@ -312,11 +318,8 @@ export class GraphCodeHarness implements NachspielZiel {
    * copy afterwards via `loadGraph()` (graph_merge does). Post-apply hooks are
    * skipped on a dry run (no phantom live-update/learning events).
    */
-  async mutate(
-    commands: MutateCommand[],
-    opts?: { dryRun?: boolean },
-  ): Promise<MutateResult> {
-    return (await this.mutateWithStates(commands, opts)).result;
+  async mutate(anfrage: z.infer<typeof MutateAnfrageSchema>): Promise<MutateResult> {
+    return (await this.mutateWithStates(anfrage)).result;
   }
 
   /**
@@ -324,8 +327,8 @@ export class GraphCodeHarness implements NachspielZiel {
    * Zug berichten (`measure/zug-bericht.ts`). Das Paar entsteht IM serialisierten Schreiben: ein
    * Aufrufer, der den Stand davor selbst vorher liest, saehe einen fremden Zug dazwischen.
    */
-  async mutateWithStates(commands: MutateCommand[], opts?: { dryRun?: boolean; modus?: GateModus }): Promise<GateOutcome> {
-    return this.serializeWrite(() => this.gate.apply({ commands, dryRun: opts?.dryRun, modus: opts?.modus }));
+  async mutateWithStates({ commands, dryRun, modus }: z.infer<typeof MutateAnfrageSchema>): Promise<GateOutcome> {
+    return this.serializeWrite(() => this.gate.apply({ commands, dryRun, modus }));
   }
 
   /**
@@ -333,7 +336,7 @@ export class GraphCodeHarness implements NachspielZiel {
    * mit dryRun, aber Regelbasis des Standes einmal und ohne Schreiben in die Arbeitskopie — es gibt
    * nichts mit `loadGraph()` wiederherzustellen. Alle Urteile tragen dasselbe `states.before`.
    */
-  async probeMany(batches: MutateCommand[][]): Promise<GateOutcome[]> {
+  async probeMany({ batches }: z.infer<typeof ProbeAnfrageSchema>): Promise<GateOutcome[]> {
     return this.serializeWrite(async () => {
       const basis = this.gate.basis();
       const out: GateOutcome[] = [];
@@ -377,7 +380,9 @@ export class GraphCodeHarness implements NachspielZiel {
    * so no writer ever sees the half-cleared store during the DETACH-DELETE + re-import.
    * The clear+re-import itself is harness-import.ts `applyReseed`.
    */
-  async reseed(relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId })): Promise<{ nodes: number; edges: number }> {
+  async reseed({
+    relPath = snapshotPfad({ repoRoot: this.config.repoRoot, systemId: this.config.scope.systemId }),
+  }: z.infer<typeof ReseedAnfrageSchema> = {}): Promise<ImportResult> {
     return this.serializeWrite(async () => {
       const seeded = await applyReseed({ target: this.store.importTarget(), relPath });
       await this.hooks.runPostResetHooks();
@@ -395,6 +400,6 @@ export class GraphCodeHarness implements NachspielZiel {
 /** Was das Nachspielen eines Zweigs von der Harness aufruft (src/kernel/merge.ts). */
 export interface NachspielZiel {
   getGraph(): Graph;
-  mutateWithStates(commands: MutateCommand[], opts?: { dryRun?: boolean; modus?: GateModus }): Promise<GateOutcome>;
+  mutateWithStates(anfrage: z.infer<typeof MutateAnfrageSchema>): Promise<GateOutcome>;
 }
 

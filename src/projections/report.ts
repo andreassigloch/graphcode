@@ -413,7 +413,7 @@ export function bindGraphTests(ctx: ToolPort): MCPTool<typeof GraphTestsInputSch
       const input = GraphTestsInputSchema.parse(raw);
       // Directed code→REQ→TEST resolution via the SINGLE getSubgraph primitive
       // (harness.testImpact — one traversal path, no second blast-radius).
-      const directed = await harness.testImpact(input.changeSet, input.depth);
+      const directed = await harness.testImpact({ changeSet: input.changeSet, depth: input.depth });
       const impacted = new Map<string, GraphNode>();
       for (const node of directed.nodes) impacted.set(node.uid, node);
 

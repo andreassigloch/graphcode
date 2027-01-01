@@ -62,7 +62,7 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
   });
 
   it('gate BLOCKS a malformed command with SCHEMA-01 + fixHint, nothing applied', async () => {
-    const result = await harness.mutate([MALFORMED as unknown as MutateCommand]);
+    const result = await harness.mutate({ commands: [MALFORMED as unknown as MutateCommand] });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
     expect(result.appliedCommands).toBe(0);
@@ -81,7 +81,7 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
   });
 
   it('one malformed command blocks the WHOLE batch (valid siblings not applied)', async () => {
-    const result = await harness.mutate([...VALID, MALFORMED as unknown as MutateCommand]);
+    const result = await harness.mutate({ commands: [...VALID, MALFORMED as unknown as MutateCommand] });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
     expect(harness.getGraph().nodes.some((n) => n.uid === 'REQ-ok')).toBe(false);
@@ -107,7 +107,7 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
   });
 
   it('canonical batches are regression-free (valid set still applies)', async () => {
-    const result = await harness.mutate(VALID);
+    const result = await harness.mutate({ commands: VALID });
     expect(result.success).toBe(true);
     expect(result.mutations).toBe(3);
   });
@@ -117,10 +117,10 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
   // Zod strips the unknown key, the batch "applies" with 0 change and a
   // graphVersion bump. Unknown node fields must block as SCHEMA-01, not vanish.
   it('update-node with an unknown node field (flattened realRef) BLOCKS as SCHEMA-01', async () => {
-    await harness.mutate(VALID);
+    await harness.mutate({ commands: VALID });
     const before = harness.getGraph().nodes.find((n) => n.uid === 'REQ-ok');
     const flat = { op: 'update-node', node: { uid: 'REQ-ok', realRef: { file: 'src/x.ts', symbol: 'x' } } };
-    const result = await harness.mutate([flat as unknown as MutateCommand]);
+    const result = await harness.mutate({ commands: [flat as unknown as MutateCommand] });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
     expect(result.mutations).toBe(0);
@@ -132,7 +132,7 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
 
   it('add-node with an unknown node field BLOCKS as SCHEMA-01 (same guard, both ops)', async () => {
     const flat = { op: 'add-node', node: { uid: 'FUNC-x', type: 'FUNC', name: 'x', realRef: { file: 'a', symbol: 'b' } } };
-    const result = await harness.mutate([flat as unknown as MutateCommand]);
+    const result = await harness.mutate({ commands: [flat as unknown as MutateCommand] });
     expect(result.success).toBe(false);
     expect(result.violations.some((x) => x.ruleId === 'SCHEMA-01' && x.message.includes('realRef'))).toBe(true);
   });
@@ -177,7 +177,7 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
     harness = makeHarness(repoRoot);
     await harness.initialize();
     tools = bindToolsToHarness(harness);
-    await harness.mutate(VALID);
+    await harness.mutate({ commands: VALID });
   });
 
   afterEach(async () => {
@@ -205,10 +205,10 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
   });
 
   it('a status outside the contract (dropped) BLOCKS the whole batch with R-08', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'CR-x', type: 'CR', name: 'x', description: '', attributes: { status: 'dropped' } } },
       { op: 'update-node', node: { uid: 'REQ-ok', attributes: { status: 'approved' } } },
-    ]);
+    ] });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
     const messages = r08(result.violations).map((x) => x.message);
@@ -221,10 +221,10 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
   });
 
   it('an unknown kind and an unknown method block too — the enum is the contract, not just the shape', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: ['operational'] } } },
       { op: 'update-node', node: { uid: 'TEST-ok', attributes: { method: 'review' } } },
-    ]);
+    ] });
     expect(result.success).toBe(false);
     expect(r08(result.violations).map((x) => x.elementId).sort()).toEqual(['REQ-ok', 'TEST-ok']);
   });
@@ -237,7 +237,7 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
     expect(res.success, JSON.stringify(res.violations)).toBe(true);
     expect(kindsOf('REQ-ok')).toEqual(['functional']);
 
-    const cleared = await harness.mutate([{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: null } } }]);
+    const cleared = await harness.mutate({ commands: [{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: null } } }] });
     expect(cleared.success, JSON.stringify(cleared.violations)).toBe(true);
   });
 
@@ -253,10 +253,10 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
       'REQ-leg.kinds = ["risk"] is outside the element contract',
     ]);
     // … and blocks neither a move on the node itself nor one elsewhere: it is not NEW.
-    const self = await harness.mutate([{ op: 'update-node', node: { uid: 'REQ-leg', description: 'neu' } }]);
+    const self = await harness.mutate({ commands: [{ op: 'update-node', node: { uid: 'REQ-leg', description: 'neu' } }] });
     expect(self.success, JSON.stringify(self.violations)).toBe(true);
     // (the import replaced the state, so the neighbour move brings its own valid set)
-    const other = await harness.mutate(VALID);
+    const other = await harness.mutate({ commands: VALID });
     expect(other.success, JSON.stringify(other.violations)).toBe(true);
   });
 
@@ -284,7 +284,7 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
   // POSITIVKONTROLLE: ohne den role-Zweig in R-08 (contracts `elementContract`) geht `role:"hazard"` durch
   // (success:true) — die FM-Regeln saehen die Rolle dann still nicht.
   it('an old kind (risk) blocks, and the hint names role instead', async () => {
-    const res = await harness.mutate([{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: ['risk'] } } }]);
+    const res = await harness.mutate({ commands: [{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: ['risk'] } } }] });
     expect(res.success).toBe(false);
     const v = r08(res.violations)[0];
     expect(v?.message).toBe('REQ-ok.kinds = ["risk"] is outside the element contract');
@@ -294,19 +294,19 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
   });
 
   it('a REQ role outside risk|mitigation blocks — on update-node without type, too', async () => {
-    const res = await harness.mutate([{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { role: 'hazard' } } }]);
+    const res = await harness.mutate({ commands: [{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { role: 'hazard' } } }] });
     expect(res.success).toBe(false);
     expect(r08(res.violations)[0]?.message).toBe('REQ-ok.role = "hazard" is outside the element contract');
   });
 
   it('a valid role passes and persists; a foreign node with its own role attribute is not judged', async () => {
-    const ok = await harness.mutate([
+    const ok = await harness.mutate({ commands: [
       { op: 'update-node', node: { uid: 'REQ-ok', attributes: { kinds: ['non-functional'], role: 'mitigation' } } },
       { op: 'add-node', node: { uid: 'CR-t', type: 'CR', name: 't', description: '', attributes: { role: 'decision' } } },
-    ]);
+    ] });
     expect(ok.success, JSON.stringify(ok.violations)).toBe(true);
     expect(harness.getGraph().nodes.find((n) => n.uid === 'REQ-ok')?.attributes).toMatchObject({ role: 'mitigation' });
-    const cleared = await harness.mutate([{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { role: null } } }]);
+    const cleared = await harness.mutate({ commands: [{ op: 'update-node', node: { uid: 'REQ-ok', attributes: { role: null } } }] });
     expect(cleared.success, JSON.stringify(cleared.violations)).toBe(true);
   });
 });

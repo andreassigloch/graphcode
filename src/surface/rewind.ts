@@ -151,7 +151,7 @@ export async function executeRewind(
   try {
     // reseed() clears EXPORT_PENDING itself — store and snapshot are back in sync,
     // which is exactly the post-state a recall promises.
-    const restored = await harness.reseed(stageRel);
+    const restored = await harness.reseed({ relPath: stageRel });
     trace(`rewind: restored ${restored.nodes} nodes, ${restored.edges} edges`);
     return RewindSummarySchema.parse({ ref, commit, snapshot, restored, forced: pending });
   } finally {

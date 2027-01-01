@@ -330,7 +330,7 @@ export class HostBridge {
         return;
       }
       const depth = Math.min(Math.max(Number(url.searchParams.get('depth') ?? 1), 1), 10);
-      sendJson(res, 200, await harness.subgraph(root, depth, 'both'));
+      sendJson(res, 200, await harness.subgraph({ rootId: root, depth, direction: 'both' }));
       return;
     }
 

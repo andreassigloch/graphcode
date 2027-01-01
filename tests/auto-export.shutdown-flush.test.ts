@@ -54,7 +54,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  autoExport?.cancel();
+  await autoExport?.flush(); // kein Timer schreibt mehr, wenn das Repo verschwindet
   await harness?.close?.();
   rmSync(repoRoot, { recursive: true, force: true });
 });
@@ -93,7 +93,6 @@ describe('CR-GC-392: Shutdown im Entprell-Fenster laesst kein unvollstaendiges A
 
   it('OHNE flush: das Artefakt bleibt hinter dem Store zurueck — der Grund, warum es ihn braucht', async () => {
     await mutateThrough();
-    autoExport.cancel(); // Shutdown reisst den Timer ab, ohne zu exportieren
     expect(snapshotHas(UID), 'ohne flush darf der Batch NICHT im Artefakt stehen').toBe(false);
     // Der Store hat ihn trotzdem — die Quelle war nie falsch, nur das Artefakt.
     expect(harness.getGraph().nodes.some((n) => n.uid === UID)).toBe(true);

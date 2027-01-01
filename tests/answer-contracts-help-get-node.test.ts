@@ -59,7 +59,7 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
     writeFileSync(join(repoRoot, 'src/lamp.ts'), LAMP_TS);
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    await harness.mutate(SPEC);
+    await harness.mutate({ commands: SPEC });
   });
 
   afterEach(async () => {

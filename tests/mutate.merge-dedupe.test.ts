@@ -68,7 +68,7 @@ describe('TEST-merge-no-duplicate-edge: merge-nodes erzeugt keine Doppelkante', 
   });
 
   it('führt die identische verify-Kante nur einmal, egal in welcher Reihenfolge sie stand', async () => {
-    const res = await harness.mutate([{ op: 'merge-nodes', sourceUid: 'TEST-gone', targetUid: 'TEST-keep' }]);
+    const res = await harness.mutate({ commands: [{ op: 'merge-nodes', sourceUid: 'TEST-gone', targetUid: 'TEST-keep' }] });
     expect(res.success).toBe(true);
 
     const verify = harness.getGraph().edges.filter((e) => e.edgeType === 'verify' && e.targetId === 'REQ-shared');
@@ -77,7 +77,7 @@ describe('TEST-merge-no-duplicate-edge: merge-nodes erzeugt keine Doppelkante', 
   });
 
   it('Speicher und Disk zählen dasselbe — sonst meldet der Reseed einen erfundenen Verlust', async () => {
-    await harness.mutate([{ op: 'merge-nodes', sourceUid: 'TEST-gone', targetUid: 'TEST-keep' }]);
+    await harness.mutate({ commands: [{ op: 'merge-nodes', sourceUid: 'TEST-gone', targetUid: 'TEST-keep' }] });
     const inMemory = harness.getGraph().edges.length;
 
     const fromDisk = await harness.loadGraph();

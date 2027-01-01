@@ -74,7 +74,7 @@ describe('TEST-test-von-hand: Testbeschreibung von Hand (CR-GC-964)', () => {
     await harness.initialize();
     mkdirSync(join(repoRoot, 'tests'), { recursive: true });
     writeFileSync(join(repoRoot, 'tests/code.test.ts'), "it('a', () => {});\n");
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     tools = bindToolsToHarness(harness);
     // Kopf der Testbeschreibung: die TEST-uid in der Ueberschrift.
     writeFileSync(

@@ -94,7 +94,7 @@ describe('TEST-bridge-follows-lock: elected host serves the read-only bridge (CR
       { op: 'add-node', node: { uid: 'TEST-bfl-01', type: 'TEST', name: 'Bridge follows lock test', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-bfl-01', targetId: 'REQ-bfl-01', edgeType: 'verify', attributes: {} } },
     ];
-    const result = await harness.mutate(commands);
+    const result = await harness.mutate({ commands });
     expect(result.success).toBe(true);
 
     const deadline = Date.now() + 5000;

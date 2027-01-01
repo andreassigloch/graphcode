@@ -49,7 +49,7 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
       { op: 'add-node', node: { uid: 'TEST-001', type: 'TEST', name: 'Login test', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-001', targetId: 'REQ-001', edgeType: 'verify', attributes: {} } },
     ];
-    const result = await harness.mutate(commands);
+    const result = await harness.mutate({ commands });
 
     expect(result.success).toBe(true);
     // No error-severity violation → applied. Tier is auto-apply (clean) or
@@ -75,16 +75,16 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
   });
 
   it('(b) mutate returns a violations array', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-arr', type: 'REQ', name: 'arr', attributes: {} } },
-    ]);
+    ] });
     expect(result.violations).toBeInstanceOf(Array);
   });
 
   it('(c) BLOCKS on an error-severity rule (R-01: REQ without verify)', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-unverified', type: 'REQ', name: 'no test', description: 'orphan req', attributes: {} } },
-    ]);
+    ] });
 
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
@@ -112,20 +112,20 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
 
   it('(d) BLOCKS a structurally-invalid mutation at the gate, atomically — no partial persist (CR-GC-200)', async () => {
     // A clean member first (REQ verified by TEST).
-    const ok = await harness.mutate([
+    const ok = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-struct', type: 'REQ', name: 'r', description: '', attributes: {} } },
       { op: 'add-node', node: { uid: 'TEST-struct', type: 'TEST', name: 't', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-struct', targetId: 'REQ-struct', edgeType: 'verify', attributes: {} } },
-    ]);
+    ] });
     expect(ok.success).toBe(true);
 
     // verify runs TEST->REQ, so REQ->verify->TEST is an unsupported TRACE_PATTERNS
     // pair: rejected AT THE GATE via the ENGINE rule R-18 (CR-GC-205 Item 1 — pair
     // legality is no longer a separate codec.validate() call), not at Kuzu persist
     // mid-transaction. Atomic delta-block, no partial persist.
-    const bad = await harness.mutate([
+    const bad = await harness.mutate({ commands: [
       { op: 'add-edge', edge: { sourceId: 'REQ-struct', targetId: 'TEST-struct', edgeType: 'verify', attributes: {} } },
-    ]);
+    ] });
     expect(bad.success).toBe(false);
     expect(bad.tier).toBe('block');
     expect(bad.mutations).toBe(0);
@@ -145,17 +145,17 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
   // CR-GC-238: native edge ops — ONE semantic command instead of delete+add batches.
   describe('update-edge (CR-GC-238)', () => {
     it('flip:true produces the reversed edge, the old one is gone — as ONE command', async () => {
-      const ok = await harness.mutate([
+      const ok = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'MS-a', type: 'MS', name: 'a', attributes: {} } },
         { op: 'add-node', node: { uid: 'MS-b', type: 'MS', name: 'b', attributes: {} } },
         // MS→MS relation requires label 'depends-on' (TRACE_PATTERNS); the flip keeps it.
         { op: 'add-edge', edge: { sourceId: 'MS-a', targetId: 'MS-b', edgeType: 'relation', attributes: { label: 'depends-on' } } },
-      ]);
+      ] });
       expect(ok.success).toBe(true);
 
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'update-edge', edge: { sourceId: 'MS-a', targetId: 'MS-b', edgeType: 'relation' }, set: { flip: true } },
-      ]);
+      ] });
       expect(result.success).toBe(true);
       expect(result.appliedCommands).toBe(1); // one semantic audit entry, not delete+add
       const edges = harness.getGraph().edges;
@@ -174,16 +174,16 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     });
 
     it('attribute-only patch keeps the edge identity and persists the merged attributes', async () => {
-      const ok = await harness.mutate([
+      const ok = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'REQ-ue', type: 'REQ', name: 'r', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-ue', type: 'TEST', name: 't', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-ue', targetId: 'REQ-ue', edgeType: 'verify', attributes: { kept: 'yes' } } },
-      ]);
+      ] });
       expect(ok.success).toBe(true);
 
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'update-edge', edge: { sourceId: 'TEST-ue', targetId: 'REQ-ue', edgeType: 'verify' }, set: { attributes: { note: 'patched' } } },
-      ]);
+      ] });
       expect(result.success).toBe(true);
 
       await harness.close();
@@ -200,17 +200,17 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     });
 
     it('BLOCKS when the flipped edge is an illegal pair (R-18), atomically', async () => {
-      const ok = await harness.mutate([
+      const ok = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'REQ-fl', type: 'REQ', name: 'r', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-fl', type: 'TEST', name: 't', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-fl', targetId: 'REQ-fl', edgeType: 'verify', attributes: {} } },
-      ]);
+      ] });
       expect(ok.success).toBe(true);
 
       // REQ -verify-> TEST is not a TRACE_PATTERNS pair → gate blocks, original edge intact.
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'update-edge', edge: { sourceId: 'TEST-fl', targetId: 'REQ-fl', edgeType: 'verify' }, set: { flip: true } },
-      ]);
+      ] });
       expect(result.success).toBe(false);
       expect(result.tier).toBe('block');
       const edges = harness.getGraph().edges;
@@ -219,9 +219,9 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     });
 
     it('is a no-op (mutations 0) on an unknown edge', async () => {
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'update-edge', edge: { sourceId: 'NO-a', targetId: 'NO-b', edgeType: 'relation' }, set: { flip: true } },
-      ]);
+      ] });
       expect(result.success).toBe(true);
       expect(result.mutations).toBe(0);
     });
@@ -229,19 +229,19 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
 
   describe('merge-nodes (CR-GC-238)', () => {
     it('rewires all incident edges of source onto target and deletes source', async () => {
-      const ok = await harness.mutate([
+      const ok = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'REQ-keep', type: 'REQ', name: 'keep', attributes: {} } },
         { op: 'add-node', node: { uid: 'REQ-gone', type: 'REQ', name: 'gone', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-k', type: 'TEST', name: 'tk', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-g', type: 'TEST', name: 'tg', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-k', targetId: 'REQ-keep', edgeType: 'verify', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-g', targetId: 'REQ-gone', edgeType: 'verify', attributes: {} } },
-      ]);
+      ] });
       expect(ok.success).toBe(true);
 
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'merge-nodes', sourceUid: 'REQ-gone', targetUid: 'REQ-keep' },
-      ]);
+      ] });
       expect(result.success).toBe(true);
       expect(result.appliedCommands).toBe(1); // one semantic audit entry
 
@@ -258,18 +258,18 @@ describe('TEST-mutate-gate: FCHAIN-apply-gate', () => {
     });
 
     it('BLOCKS (tier block) when the merged result is structurally illegal', async () => {
-      const ok = await harness.mutate([
+      const ok = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'REQ-m', type: 'REQ', name: 'r', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-m1', type: 'TEST', name: 't1', attributes: {} } },
         { op: 'add-node', node: { uid: 'TEST-m2', type: 'TEST', name: 't2', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-m1', targetId: 'REQ-m', edgeType: 'verify', attributes: {} } },
-      ]);
+      ] });
       expect(ok.success).toBe(true);
 
       // Absorbing REQ-m into TEST-m2 would rewire TEST-m1 -verify-> TEST-m2 (illegal pair).
-      const result = await harness.mutate([
+      const result = await harness.mutate({ commands: [
         { op: 'merge-nodes', sourceUid: 'REQ-m', targetUid: 'TEST-m2' },
-      ]);
+      ] });
       expect(result.success).toBe(false);
       expect(result.tier).toBe('block');
       // Rollback: source node and original edge untouched.

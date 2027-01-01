@@ -68,7 +68,7 @@ describe('SCHEMA-graph-delta wird an der Persistenzgrenze geprüft', () => {
     const delta = { upsertNodes: [node], deleteNodes: [], upsertEdges: [], deleteEdges: [] };
     expect(GraphDeltaSchema.safeParse(delta).success).toBe(true);
 
-    await store.commit(candidate, delta);
+    await store.commit({ candidate, delta });
 
     expect((await store.load()).nodes.map((n) => n.uid)).toEqual(['FUNC-a']);
   });
@@ -76,7 +76,7 @@ describe('SCHEMA-graph-delta wird an der Persistenzgrenze geprüft', () => {
   it('ein formfremdes Delta wird vor dem ersten Schreibzug abgewiesen — die Platte bleibt leer', async () => {
     // Ein Knoten ohne `type`: ohne den Parse schriebe saveNodes einen typlosen Knoten.
     const broken = { upsertNodes: [{ uid: 'FUNC-x', name: 'x' }], deleteNodes: [], upsertEdges: [], deleteEdges: [] };
-    await expect(store.commit({ nodes: [], edges: [] }, broken as never)).rejects.toThrow(/type/);
+    await expect(store.commit({ candidate: { nodes: [], edges: [] }, delta: broken as never })).rejects.toThrow(/type/);
     expect((await store.load()).nodes).toEqual([]);
   });
 

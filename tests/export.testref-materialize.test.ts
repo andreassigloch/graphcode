@@ -190,9 +190,9 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
     // CR-GC-1194: das Gate nimmt nur eine vorhandene Datei neu an; der Export darf sie nicht anfassen.
     mkdirSync(join(tmp, 'tests'), { recursive: true });
     writeFileSync(join(tmp, 'tests', 'e.test.ts'), '// von Hand\n');
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'update-node', node: { uid: 'TEST-e', type: 'TEST', attributes: { testRefs: [{ file: 'tests/e.test.ts', tool: 'vitest' }] } } },
-    ]);
+    ] });
     expect(bauEroeffnet()).toBe(true);
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
 

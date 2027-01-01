@@ -46,7 +46,7 @@ describe('CR-SM-309: IO-02 blocks at the Apply-Gate', () => {
 
   it('a second producer on an existing FLOW is refused, and IO-02 is the reason', async () => {
     // FLOW-document is already sent by ACTOR-operator.
-    const res = await harness.mutate([addEdge('ACTOR-auditor', 'io', 'FLOW-document')]);
+    const res = await harness.mutate({ commands: [addEdge('ACTOR-auditor', 'io', 'FLOW-document')] });
     expect(res.success).toBe(false);
     const blocking = (res.violations ?? []).filter((v) => v.severity === 'error').map((v) => v.ruleId);
     expect(blocking).toEqual(['IO-02']);
@@ -54,18 +54,18 @@ describe('CR-SM-309: IO-02 blocks at the Apply-Gate', () => {
   });
 
   it('another READER is not a producer — passes', async () => {
-    const res = await harness.mutate([addEdge('FLOW-result', 'io', 'ACTOR-auditor')]);
+    const res = await harness.mutate({ commands: [addEdge('FLOW-result', 'io', 'ACTOR-auditor')] });
     expect(res.success).toBe(true);
     expect(harness.evaluateRules().filter((v) => v.ruleId === 'IO-02')).toEqual([]);
   });
 
   it("the IO-02 fix — the new source gets its own FLOW, the SCHEMA is shared — passes", async () => {
-    const res = await harness.mutate([
+    const res = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'FLOW-review-request', type: 'FLOW', name: 'review request', description: 'The result the auditor hands back into the review chain.', attributes: {} } } as unknown as MutateCommand,
       addEdge('ACTOR-auditor', 'io', 'FLOW-review-request'),
       addEdge('FLOW-review-request', 'io', 'FUNC-render'),
       { op: 'add-edge', edge: { sourceId: 'FLOW-review-request', targetId: 'SCHEMA-result', edgeType: 'relation', attributes: {} } } as unknown as MutateCommand,
-    ]);
+    ] });
     expect(res.success, JSON.stringify(res.violations)).toBe(true);
     expect(harness.evaluateRules().filter((v) => v.ruleId === 'IO-02')).toEqual([]);
   });

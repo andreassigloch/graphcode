@@ -72,9 +72,9 @@ describe('CR-GC-435: Umhängen geht atomar durchs Gate', () => {
     const rig = await makeRig(DIVERGENCE_FIXTURE);
     try {
       // FUNC-report ist in MOD-delivery alloziert — die zweite Allokation allein ist illegal.
-      const res = await rig.harness.mutate([
+      const res = await rig.harness.mutate({ commands: [
         { op: 'add-edge', edge: { sourceId: 'FUNC-report', targetId: 'MOD-retention', edgeType: 'allocate', attributes: {} } },
-      ]);
+      ] });
       expect(res.success).toBe(false);
       expect(
         res.violations.some((v) => v.ruleId === 'R-18' && v.severity === 'error'),
@@ -88,10 +88,10 @@ describe('CR-GC-435: Umhängen geht atomar durchs Gate', () => {
   it('der Verbund [delete-edge(alt), add-edge(neu)] kommt durch; der Store trägt danach genau EINE Allokation', async () => {
     const rig = await makeRig(DIVERGENCE_FIXTURE);
     try {
-      const res = await rig.harness.mutate([
+      const res = await rig.harness.mutate({ commands: [
         { op: 'delete-edge', edge: { sourceId: 'FUNC-report', targetId: 'MOD-delivery', edgeType: 'allocate' } },
         { op: 'add-edge', edge: { sourceId: 'FUNC-report', targetId: 'MOD-retention', edgeType: 'allocate', attributes: {} } },
-      ]);
+      ] });
       expect(res.success, `Gate wies den Verbund ab: ${res.violations.map((v) => `${v.ruleId}: ${v.message}`).join(' | ')}`).toBe(true);
 
       // Entscheidend: AUS DEM STORE zurückgelesen, nicht aus dem Memory-Zustand.
@@ -113,10 +113,10 @@ describe('CR-GC-435: Umhängen geht atomar durchs Gate', () => {
     // muss nachgezogen werden.
     const rig = await makeRig(DIVERGENCE_FIXTURE);
     try {
-      const res = await rig.harness.mutate([
+      const res = await rig.harness.mutate({ commands: [
         { op: 'delete-edge', edge: { sourceId: 'FUNC-report', targetId: 'MOD-delivery', edgeType: 'allocate' } },
         { op: 'add-edge', edge: { sourceId: 'FUNC-report', targetId: 'MOD-delivery', edgeType: 'allocate', attributes: {} } },
-      ]);
+      ] });
       // Das Gate urteilt über den Endzustand (unverändert legal) — es lässt durch.
       expect(res.success).toBe(true);
       // Memory: die Kante steht (delete, dann add, in Reihenfolge angewandt).

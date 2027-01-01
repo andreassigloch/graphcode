@@ -249,7 +249,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
    */
   it('ohne Config: es gilt der contracts-Startwert, policySource sagt "default"', async () => {
     const harness = await harnessOn(repo());
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     const tools = bindToolsToHarness(harness);
 
     const res = await tools.graph_metrics.handler({});
@@ -264,7 +264,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
   it('"instability": null → MT-01 schweigt im GATE, die Zahl bleibt in der Modulzeile', async () => {
     const root = repo('{ "metricPolicy": { "instability": null, "lcom4": { "info": 4, "warning": 6 }, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const harness = await harnessOn(root);
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     const tools = bindToolsToHarness(harness);
 
     // Kein Verstoss mehr — und zwar dort, wo geurteilt wird (Apply-Gate), nicht nur
@@ -282,7 +282,7 @@ describe('CR-GC-329: die Config wirkt — Gate, Kennzahl und Herkunft in EINER A
   it('Wert und Schwelle kommen aus DERSELBEN Antwort — ein Konsument braucht keinen eigenen Zielwert', async () => {
     const root = repo('{ "metricPolicy": { "instability": 0.5, "lcom4": null, "crossingFlows": { "warning": 3 }, "decompositionBreadth": { "min": 3, "warning": 9 }, "boundaryWidth": { "warning": 5 }, "criticality": { "infrastructure": 3 }, "riskRpn": 100, "apTable": null, "needNameTerms": ["KI", "MCP", "Gate", "Lauf", "Ziel"] }, "focusThreshold": 0.8, "frameTextLanguage": "de", "importDoc": { "maxTextChars": 100, "maxPdfBytes": 100 } }');
     const harness = await harnessOn(root);
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     const tools = bindToolsToHarness(harness);
 
     const res = await tools.graph_metrics.handler({});

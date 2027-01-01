@@ -66,7 +66,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('die Antwort des Gates traegt keinen der drei Berichte mehr', async () => {
-    const res = await harness.mutate(BRUECKE);
+    const res = await harness.mutate({ commands: BRUECKE });
     expect(res.success).toBe(true);
     expect(res).not.toHaveProperty('steerAdvisory');
     expect(res).not.toHaveProperty('workOrder');
@@ -81,7 +81,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
 
   it('ein angewandter Zug gibt den Stand davor und danach heraus — danach ist der Stand des Stores', async () => {
     const vorher = harness.getGraph();
-    const { result, states } = await harness.mutateWithStates(BRUECKE);
+    const { result, states } = await harness.mutateWithStates({ commands: BRUECKE });
     expect(result.success).toBe(true);
     expect(states).not.toBeNull();
     expect(states!.before).toBe(vorher);
@@ -90,13 +90,13 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('ein geblockter Zug gibt kein Paar heraus — es gibt nichts zu berichten', async () => {
-    const { result, states } = await harness.mutateWithStates(ILLEGAL);
+    const { result, states } = await harness.mutateWithStates({ commands: ILLEGAL });
     expect(result.success).toBe(false);
     expect(states).toBeNull();
   });
 
   it('der Probelauf gibt das Paar heraus, ohne zu speichern', async () => {
-    const { result, states } = await harness.mutateWithStates(BRUECKE, { dryRun: true });
+    const { result, states } = await harness.mutateWithStates({ commands: BRUECKE, dryRun: true });
     expect(result.success).toBe(true);
     expect(states!.after.edges.length).toBe(states!.before.edges.length + 1);
     await harness.loadGraph();
@@ -104,7 +104,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('der Bericht entsteht aus dem Paar: Steuerwert und Dateiliste immer, die Kennzahlen danach nur im Probelauf', async () => {
-    const outcome = await harness.mutateWithStates(BRUECKE);
+    const outcome = await harness.mutateWithStates({ commands: BRUECKE });
     const ohne = zugBericht({ ...outcome.states!, policy: DEFAULT_METRIC_POLICY, probe: false });
     expect(ohne).toHaveProperty('steerAdvisory');
     expect(ohne).toHaveProperty('workOrder');
@@ -116,7 +116,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('der Bericht traegt seinen Vertrag — ohne Dateiliste ist es keiner', async () => {
-    const { states } = await harness.mutateWithStates(BRUECKE);
+    const { states } = await harness.mutateWithStates({ commands: BRUECKE });
     const bericht = zugBericht({ before: states!.before, after: states!.after, policy: DEFAULT_METRIC_POLICY, probe: true });
     expect(ZugBericht.parse(bericht)).toEqual(bericht);
     const { workOrder: _ohne, ...rest } = bericht as ZugBericht;
@@ -124,7 +124,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('ein geblockter Zug bleibt ohne Bericht', async () => {
-    const outcome = await harness.mutateWithStates(ILLEGAL);
+    const outcome = await harness.mutateWithStates({ commands: ILLEGAL });
     // Ohne Paar gibt es nichts zu berichten: das Gate gibt keines heraus, und sein Urteil traegt keinen Bericht.
     expect(outcome.states).toBeNull();
     expect(outcome.result).not.toHaveProperty('steerAdvisory');
@@ -132,7 +132,7 @@ describe('CR-GC-778: das Gate urteilt und speichert', () => {
   });
 
   it('scheitert die Messung, bleibt der Zug angewandt und gemeldet — und die Antwort sagt, dass der Bericht fehlt', async () => {
-    const outcome = await harness.mutateWithStates(BRUECKE);
+    const outcome = await harness.mutateWithStates({ commands: BRUECKE });
     // Ein Stand, den keine Messung lesen kann: der Graph ohne Knotenliste.
     const kaputt = { before: outcome.states!.before, after: { edges: [] } as unknown as Graph };
     const res: { success: boolean; berichtFehlt?: string } = {

@@ -102,12 +102,12 @@ describe('CR-GC-407 Spike: Konvergenz-Zeuge (w·m(G) + Zustands-Archiv)', () => 
       const samples: WitnessSample[] = [witnessSample(freeze(harness))];
       for (const t of removed) {
         const { source, target, type, ...attrs } = t;
-        const res = await harness.mutate([
+        const res = await harness.mutate({ commands: [
           {
             op: 'add-edge',
             edge: { sourceId: source, targetId: target, edgeType: type, attributes: attrs },
           } as MutateCommand,
-        ]);
+        ] });
         expect(res.success).toBe(true);
         samples.push(witnessSample(freeze(harness)));
       }
@@ -186,7 +186,7 @@ describe('CR-GC-407 Spike: Konvergenz-Zeuge (w·m(G) + Zustands-Archiv)', () => 
       [['FUNC-b', 'FUNC-f'], ['FUNC-d', 'FUNC-f']], // C→A
     ];
     for (const [del, add] of steps) {
-      const res = await harness.mutate(swap(del, add));
+      const res = await harness.mutate({ commands: swap(del, add) });
       expect(res.success).toBe(true);
       states.push(freeze(harness));
     }
@@ -225,12 +225,12 @@ describe('CR-GC-407 Spike: Konvergenz-Zeuge (w·m(G) + Zustands-Archiv)', () => 
     await boot(CYCLE_FIXTURE);
     const samples: WitnessSample[] = [witnessSample(freeze(harness))];
     for (let i = 1; i <= 5; i++) {
-      const res = await harness.mutate([
+      const res = await harness.mutate({ commands: [
         {
           op: 'update-node',
           node: { uid: 'FUNC-f', description: `Doku-Feinschliff ${i}, Topologie unangetastet` },
         } as MutateCommand,
-      ]);
+      ] });
       expect(res.success).toBe(true);
       samples.push(witnessSample(freeze(harness)));
     }

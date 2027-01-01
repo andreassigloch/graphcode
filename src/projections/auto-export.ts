@@ -33,7 +33,7 @@ import type { MCPTool } from '../kernel/tool-contract.js';
 export const AUTO_EXPORT_DEBOUNCE_MS = 250;
 
 /**
- * Der Handle zerfällt (CR-GC-1184): die Daten sind dieses Schema, die zwei Methoden `flush` und `cancel`
+ * Der Handle zerfällt (CR-GC-1184): die Daten sind dieses Schema, die Methoden `onMutate` und `flush`
  * sind FUNC in `registerAutoExport`.
  */
 export const AutoExportHandleSchema = z.object({
@@ -45,8 +45,6 @@ export type AutoExportHandle = z.infer<typeof AutoExportHandleSchema> & {
   onMutate(result: MutateResult): void;
   /** Sofort exportieren statt auf den Timer zu warten; resolved nach dem Schreiben. */
   flush(): Promise<void>;
-  /** Anstehenden Timer verwerfen (Shutdown, Tests). */
-  cancel(): void;
 };
 
 /** SCHEMA-auto-export-anfrage: der Griff, das gebundene graph_export und die Optionen (CR-GC-1253). */
@@ -149,11 +147,6 @@ export function registerAutoExport({
       while (running) await running;
       // Ein Start ohne Modellzug laesst den Snapshot, wie er ist.
       if (mutated) await runExport();
-    },
-    cancel(): void {
-      if (timer) clearTimeout(timer);
-      timer = null;
-      pending = false;
     },
   };
 }

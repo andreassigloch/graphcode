@@ -43,7 +43,7 @@ describe('TEST-help-tool (CR-GC-229): graph_help over MCP', () => {
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-help-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    await harness.mutate(SPEC);
+    await harness.mutate({ commands: SPEC });
   });
 
   afterEach(async () => {

@@ -140,7 +140,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
         `Gate wies den Zug ab: ${s?.verdict?.violations.map((v) => `${v.ruleId}: ${v.message}`).join(' | ')}`,
       ).toBe(true);
 
-      const applied = await rig.harness.mutate(batchFor({ edit: s!.edit! }));
+      const applied = await rig.harness.mutate({ commands: batchFor({ edit: s!.edit! }) });
       expect(applied.success).toBe(true);
       await rig.harness.loadGraph();
       expect(rig.harness.getGraph().nodes.some((n) => n.uid === s!.edit!.node!.uid)).toBe(true);
@@ -165,7 +165,7 @@ describe('CR-GC-684: add-node-Vorschlaege am echten Gate', () => {
       expect(s!.verdict!.steer!.improvement).toBeGreaterThan(0);
       expect(s!.score).toBe(s!.verdict!.steer!.improvement);
 
-      const applied = await rig.harness.mutate(batchFor({ edit: s!.edit! }));
+      const applied = await rig.harness.mutate({ commands: batchFor({ edit: s!.edit! }) });
       expect(applied.success).toBe(true);
       await rig.harness.loadGraph();
       expect(has(rig, 'RD-04', 'FUNC-P')).toBe(false);

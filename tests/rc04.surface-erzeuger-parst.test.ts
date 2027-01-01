@@ -47,7 +47,7 @@ describe('CR-GC-984: das Verb der CLI ist ein Schema', () => {
     }
     // Statt einer festen Zahl (17): der Verbkatalog stimmt mit dem Schalter in `cli.ts` ueberein, in beide Richtungen.
     // Ein Verb ohne `case` liefe in keinen Zweig, ein `case` ohne Verb nimmt `main` nie an.
-    const quelle = readFileSync(join(__dirname, '..', 'src', 'cli.ts'), 'utf8');
+    const quelle = readFileSync(join(__dirname, '..', 'src', 'surface', 'cli-dispatch.ts'), 'utf8');
     const schalter = quelle.slice(quelle.indexOf('switch (verb)'));
     const faelle = [...schalter.matchAll(/^ {4}case '([a-z-]+)':/gm)].map((m) => m[1]);
     expect([...CliVerbSchema.options].sort()).toEqual([...new Set(faelle)].sort());

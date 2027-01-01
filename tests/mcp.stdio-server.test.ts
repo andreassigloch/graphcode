@@ -100,7 +100,7 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
     const viaMcp = payload<{ success: boolean; tier: string; violations: { ruleId: string }[] }>(
       await client.callTool({ name: 'graph_mutate', arguments: { formatE: alsFormatE(VALID_SET), consumerId: 'mcp-it' } }),
     );
-    const direct = await twinHarness.mutate(VALID_SET);
+    const direct = await twinHarness.mutate({ commands: VALID_SET });
 
     expect(viaMcp.success).toBe(true);
     expect(viaMcp.success).toBe(direct.success);
@@ -121,7 +121,7 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
     const viaMcp = payload<{ success: boolean; tier: string; mutations: number; violations: { ruleId: string }[] }>(
       await client.callTool({ name: 'graph_mutate', arguments: { formatE: alsFormatE(orphan), consumerId: 'mcp-it' } }),
     );
-    const direct = await twinHarness.mutate(orphan);
+    const direct = await twinHarness.mutate({ commands: orphan });
 
     expect(viaMcp.success).toBe(false);
     expect(direct.success).toBe(false);

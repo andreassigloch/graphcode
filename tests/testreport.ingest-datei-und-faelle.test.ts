@@ -61,14 +61,14 @@ describe('TEST-ingest-datei-und-faelle (CR-GC-1194)', () => {
     await harness.initialize();
     tools = bindToolsToHarness(harness);
     const ref = (file: string, extra: Record<string, unknown> = {}) => ({ file, tool: 'vitest', ...extra });
-    const seed = await harness.mutate([
+    const seed = await harness.mutate({ commands: [
       test('TEST-todo', [ref(TODO)]),
       test('TEST-lebt', [ref(LEBT)]),
       test('TEST-fehlt', [ref(FEHLT)]),
       test('TEST-alt', [ref(ALT, { result: 'passed', ranAt: '2026-12-01T10:00:00.000Z' })]),
       test('TEST-m', [{ file: PROTOKOLL, tool: 'manuell' }]),
       test('TEST-kopf'),
-    ]);
+    ] });
     expect(seed.violations.filter((v) => v.severity === 'error')).toEqual([]);
     rmSync(join(root, FEHLT)); // gebunden, dann verschwunden
   });

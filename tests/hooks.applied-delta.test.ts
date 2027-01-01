@@ -64,8 +64,8 @@ describe('Gate gibt post-apply-Hooks AppliedDelta als Daten', () => {
     const hooks: HookData[] = [];
     harness.getHooks().registerHook('post-apply', (d) => { hooks.push(d); });
     const node = (uid: string, type: string) => ({ op: 'add-node', node: { uid, type, name: uid, description: '', attributes: {} } }) as MutateCommand;
-    expect((await harness.mutate([node('FUNC-d-1', 'FUNC'), node('FUNC-d-2', 'FUNC')])).success).toBe(true);
-    expect((await harness.mutate([{ op: 'delete-node', uid: 'FUNC-d-1' } as MutateCommand])).success).toBe(true);
+    expect((await harness.mutate({ commands: [node('FUNC-d-1', 'FUNC'), node('FUNC-d-2', 'FUNC')] })).success).toBe(true);
+    expect((await harness.mutate({ commands: [{ op: 'delete-node', uid: 'FUNC-d-1' } as MutateCommand] })).success).toBe(true);
 
     const letzter = hooks[hooks.length - 1];
     expect(HookDataSchema.safeParse(letzter).success).toBe(true);

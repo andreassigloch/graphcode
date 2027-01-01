@@ -150,7 +150,7 @@ describe('TEST-store-lock (CR-GC-218): harness enforces one owner + serializes w
         { op: 'add-node', node: { uid: 'SYS-x', type: 'SYS', name: 'X', description: '', attributes: {} } },
       ];
       // Fire both writes without awaiting between them — the serializer must FIFO them.
-      const [, res] = await Promise.all([harness.mutate(spec), harness.mutate(spec)]);
+      const [, res] = await Promise.all([harness.mutate({ commands: spec }), harness.mutate({ commands: spec })]);
       expect(res.success).toBe(true);
       // Store is consistent (the upsert-by-uid means one SYS-x, no corruption/dup crash).
       expect(harness.getGraph().nodes.filter((n) => n.uid === 'SYS-x')).toHaveLength(1);

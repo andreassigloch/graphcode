@@ -82,7 +82,7 @@ describe('TEST-testref-kopf-bindung: graph_test_ingest bindet ueber den Kopf (CR
     // CR-GC-1194: ein neu gebundener testRef braucht die Datei, ein passed einen lebenden Fall.
     mkdirSync(join(repoRoot, 'tests'), { recursive: true });
     writeFileSync(join(repoRoot, 'tests/alt.test.ts'), "it('a', () => {});\n");
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     tools = bindToolsToHarness(harness);
   });
 

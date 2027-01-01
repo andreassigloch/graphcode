@@ -65,10 +65,10 @@ describe('CR-GC-503: GraphStore ist der einzige Schreiber des Graph-Zustands', (
     const edgesBefore = edgeKeys(harness.getGraph());
     // Ein gueltiger Knoten und eine Kante ins Leere im SELBEN Batch: der Batch blockt,
     // also darf auch der gueltige Knoten nirgends ankommen.
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'FUNC-c', type: 'FUNC', name: 'c', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'FUNC-a', targetId: 'FUNC-gibt-es-nicht', edgeType: 'compose', attributes: {} } },
-    ]);
+    ] });
     expect(result.success).toBe(false);
     expect(nodeIds(harness.getGraph())).toEqual(nodesBefore);
     expect(edgeKeys(harness.getGraph())).toEqual(edgesBefore);
@@ -78,13 +78,10 @@ describe('CR-GC-503: GraphStore ist der einzige Schreiber des Graph-Zustands', (
   });
 
   it('ein Probelauf haelt den Kandidaten nur im Speicher, bis loadGraph ihn verwirft', async () => {
-    const result = await harness.mutate(
-      [
+    const result = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'FUNC-c', type: 'FUNC', name: 'c', description: '', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'FUNC-a', targetId: 'FUNC-c', edgeType: 'compose', attributes: {} } },
-      ],
-      { dryRun: true },
-    );
+      ], dryRun: true });
     expect(result.success).toBe(true);
     expect(nodeIds(harness.getGraph())).toContain('FUNC-c');
     const onDisk = await harness.getStore().loadGraph(makeConfig(tmp).scope);

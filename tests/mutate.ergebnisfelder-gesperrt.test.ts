@@ -47,7 +47,7 @@ describe('TEST-mutate-ergebnisfelder (CR-GC-1194)', () => {
     await harness.initialize();
     tools = bindToolsToHarness(harness);
     // Der Bestand: ein TEST mit Ergebnis — das Gate selbst nimmt es an (Ingest, Replay, Reseed laufen so).
-    const seed = await harness.mutate([{ op: 'add-node', node: { uid: 'TEST-x', type: 'TEST', name: 't', description: '', attributes: { testRefs: [mitErgebnis] } } }]);
+    const seed = await harness.mutate({ commands: [{ op: 'add-node', node: { uid: 'TEST-x', type: 'TEST', name: 't', description: '', attributes: { testRefs: [mitErgebnis] } } }] });
     expect(seed.success).toBe(true);
   });
 
@@ -115,7 +115,7 @@ describe('TEST-mutate-ergebnisfelder (CR-GC-1194)', () => {
   });
 
   it('das Gate selbst bleibt offen (Replay, Reseed, Seeds): harness.mutate mit result wird angewandt', async () => {
-    const r = await harness.mutate([setze([{ ...mitErgebnis, result: 'failed' }])]);
+    const r = await harness.mutate({ commands: [setze([{ ...mitErgebnis, result: 'failed' }])] });
     expect(r.success).toBe(true);
   });
 });

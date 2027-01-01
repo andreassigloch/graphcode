@@ -119,7 +119,7 @@ describe('TEST-import-rejected-traces: Seed mit musterfremder Kante (CR-GC-530)'
   it('das Gate blockt dieselbe Kante als neue Kante weiterhin (R-18)', async () => {
     await harness.seedFromJson();
 
-    const add = await harness.mutate([{ op: 'add-edge', edge: { ...LEGACY_EDGE, attributes: {} } }]);
+    const add = await harness.mutate({ commands: [{ op: 'add-edge', edge: { ...LEGACY_EDGE, attributes: {} } }] });
 
     expect(add.success).toBe(false);
     expect(add.violations.some((v) => v.ruleId === 'R-18')).toBe(true);

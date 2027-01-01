@@ -142,7 +142,7 @@ const FIXED_GRAPH = buildFixedSizeGraph(BASIS_GRAPH, FIXED_NODES);
 async function measureRound(harness: GraphCodeHarness, impactRootId: string) {
   // ① read -- graph_impact's own engine call
   const t0 = performance.now();
-  await harness.impact(impactRootId, 2);
+  await harness.impact({ rootId: impactRootId, depth: 2 });
   const readMs = performance.now() - t0;
 
   // ② status -- evaluateRules() against the whole in-memory graph
@@ -165,10 +165,7 @@ async function measureRound(harness: GraphCodeHarness, impactRootId: string) {
   // nothing persisted) -- the same dryRun preview graph_suggest itself runs
   // per suggestion before ever reaching a real graph_mutate.
   const t3 = performance.now();
-  await harness.mutate(
-    [{ op: 'update-node', node: { uid: impactRootId, attributes: {} } }],
-    { dryRun: true },
-  );
+  await harness.mutate({ commands: [{ op: 'update-node', node: { uid: impactRootId, attributes: {} } }], dryRun: true });
   const applyMs = performance.now() - t3;
 
   return { readMs, statusMs, proposeMs, applyMs, totalMs: readMs + statusMs + proposeMs + applyMs, suggestionCount: suggestions.length };

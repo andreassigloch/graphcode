@@ -10,10 +10,11 @@ import { ListElementsAnfrageSchema as ListElementsAnfrageSchema_SCHEMA_list_elem
 import { EvaluateAllAnfrageSchema as EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage, EvaluationSchema as EvaluationSchema_SCHEMA_evaluation, GroupViolationsByRuleAntwortSchema as GroupViolationsByRuleAntwortSchema_SCHEMA_group_violations_antwort, RuleCatalogsAnfrageSchema as RuleCatalogsAnfrageSchema_SCHEMA_rule_catalogs_anfrage, RuleCatalogsSchema as RuleCatalogsSchema_SCHEMA_rule_catalogs, StripViolationContextAntwortSchema as StripViolationContextAntwortSchema_SCHEMA_strip_violation_context_antwort, evaluateAll as fn_FUNC_evaluate_all, groupViolationsByRule as fn_FUNC_group_violations, readinessOf as fn_FUNC_compute_readiness, ruleCatalogs as fn_FUNC_rule_catalogs, stripViolationContext as fn_FUNC_strip_violation_context } from '../../src/kernel/evaluation.js';
 import { ExportMarkeAnfrageSchema as ExportMarkeAnfrageSchema_SCHEMA_export_marke_anfrage, ExportMarkeSchema as ExportMarkeSchema_SCHEMA_export_marke, clearExportPending as fn_FUNC_export_marker_clear, exportMarke as fn_FUNC_export_marke_lesen, setExportPending as fn_FUNC_export_marker } from '../../src/kernel/export-marker.js';
 import { DecodeAnfrageSchema as DecodeAnfrageSchema_SCHEMA_decode_anfrage, DecodeAntwortSchema as DecodeAntwortSchema_SCHEMA_decode_antwort, formatEToCommands as fn_FUNC_decode } from '../../src/kernel/format-e-commands.js';
-import { RegellaufAnfrageSchema as RegellaufAnfrageSchema_SCHEMA_regellauf_anfrage, RegellaufAntwortSchema as RegellaufAntwortSchema_SCHEMA_regellauf_antwort, gateViolations as fn_FUNC_evaluate_rules } from '../../src/kernel/gate.js';
-import { HarnessAnfrageSchema as HarnessAnfrageSchema_SCHEMA_harness_anfrage, HarnessHandle as HarnessHandle_SCHEMA_harness_handle } from '../../src/kernel/harness-handle-contract.js';
-import { ApplyReseedAnfrageSchema as ApplyReseedAnfrageSchema_SCHEMA_apply_reseed_anfrage, HeldBackTracesAnfrageSchema as HeldBackTracesAnfrageSchema_SCHEMA_held_back_traces_anfrage, ImportAnfrageSchema as ImportAnfrageSchema_SCHEMA_import_anfrage, ImportResultSchema as ImportResultSchema_SCHEMA_import_result, KantenOhneMusterAnfrageSchema as KantenOhneMusterAnfrageSchema_SCHEMA_kanten_ohne_muster_anfrage, KantenOhneMusterSchema as KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster, OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, SeedFromJsonAnfrageSchema as SeedFromJsonAnfrageSchema_SCHEMA_seed_from_json_anfrage, SnapshotPfadAnfrageSchema as SnapshotPfadAnfrageSchema_SCHEMA_snapshot_pfad_anfrage, SnapshotPfadSchema as SnapshotPfadSchema_SCHEMA_snapshot_pfad, SnapshotStandSchema as SnapshotStandSchema_SCHEMA_snapshot_stand, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, importOntologyGraph as fn_FUNC_import, kantenOhneMuster as fn_FUNC_kanten_ohne_muster, leseSnapshot as fn_FUNC_snapshot_lesen, seedFromJsonFile as fn_FUNC_seed_from_json, snapshotPfad as fn_FUNC_snapshot_pfad } from '../../src/kernel/harness-import.js';
-import { GraphCodeHarness as fn_FUNC_harness } from '../../src/kernel/harness.js';
+import { Gate as fn_FUNC_mutate, GateAnfrageSchema as GateAnfrageSchema_SCHEMA_gate_anfrage, GateOutcomeSchema as GateOutcomeSchema_SCHEMA_gate_outcome, RegellaufAnfrageSchema as RegellaufAnfrageSchema_SCHEMA_regellauf_anfrage, RegellaufAntwortSchema as RegellaufAntwortSchema_SCHEMA_regellauf_antwort, gateViolations as fn_FUNC_evaluate_rules } from '../../src/kernel/gate.js';
+import { CommitAnfrageSchema as CommitAnfrageSchema_SCHEMA_commit_anfrage, GraphStore as fn_FUNC_graph_store, GraphStore as traeger_FUNC_open_store, GraphStoreAnfrageSchema as GraphStoreAnfrageSchema_SCHEMA_graph_store_anfrage } from '../../src/kernel/graph-store.js';
+import { ChangesetTestsAnfrageSchema as ChangesetTestsAnfrageSchema_SCHEMA_changeset_tests_anfrage, HarnessAnfrageSchema as HarnessAnfrageSchema_SCHEMA_harness_anfrage, HarnessHandle as HarnessHandle_SCHEMA_harness_handle, ImpactAnfrageSchema as ImpactAnfrageSchema_SCHEMA_impact_anfrage, MutateAnfrageSchema as MutateAnfrageSchema_SCHEMA_mutate_anfrage, ProbeAnfrageSchema as ProbeAnfrageSchema_SCHEMA_probe_anfrage, ProbeAntwortSchema as ProbeAntwortSchema_SCHEMA_probe_antwort, ReseedAnfrageSchema as ReseedAnfrageSchema_SCHEMA_reseed_anfrage, SubgraphAnfrageSchema as SubgraphAnfrageSchema_SCHEMA_subgraph_anfrage } from '../../src/kernel/harness-handle-contract.js';
+import { ApplyReseedAnfrageSchema as ApplyReseedAnfrageSchema_SCHEMA_apply_reseed_anfrage, HeldBackTracesAnfrageSchema as HeldBackTracesAnfrageSchema_SCHEMA_held_back_traces_anfrage, ImportAnfrageSchema as ImportAnfrageSchema_SCHEMA_import_anfrage, ImportResultSchema as ImportResultSchema_SCHEMA_import_result, ImportTargetSchema as ImportTargetSchema_SCHEMA_import_access, KantenOhneMusterAnfrageSchema as KantenOhneMusterAnfrageSchema_SCHEMA_kanten_ohne_muster_anfrage, KantenOhneMusterSchema as KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster, OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, SeedFromJsonAnfrageSchema as SeedFromJsonAnfrageSchema_SCHEMA_seed_from_json_anfrage, SnapshotPfadAnfrageSchema as SnapshotPfadAnfrageSchema_SCHEMA_snapshot_pfad_anfrage, SnapshotPfadSchema as SnapshotPfadSchema_SCHEMA_snapshot_pfad, SnapshotStandSchema as SnapshotStandSchema_SCHEMA_snapshot_stand, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, importOntologyGraph as fn_FUNC_import, kantenOhneMuster as fn_FUNC_kanten_ohne_muster, leseSnapshot as fn_FUNC_snapshot_lesen, seedFromJsonFile as fn_FUNC_seed_from_json, snapshotPfad as fn_FUNC_snapshot_pfad } from '../../src/kernel/harness-import.js';
+import { GraphCodeHarness as fn_FUNC_harness, GraphCodeHarness as traeger_FUNC_graph_expand, GraphCodeHarness as traeger_FUNC_graph_impact, GraphCodeHarness as traeger_FUNC_reseed, GraphCodeHarness as traeger_FUNC_resolve_tests_from_code } from '../../src/kernel/harness.js';
 import { HookDataSchema as HookDataSchema_SCHEMA_hook_data, HookErgebnisseSchema as HookErgebnisseSchema_SCHEMA_hook_result, HookSystem as fn_FUNC_hook_system, HookSystemAnfrageSchema as HookSystemAnfrageSchema_SCHEMA_hook_system_anfrage, HookSystemHandle as HookSystemHandle_SCHEMA_hook_system, PreCommitAnfrageSchema as PreCommitAnfrageSchema_SCHEMA_precommit_anfrage, runPreCommitHooks as fn_FUNC_precommit_hooks } from '../../src/kernel/hooks.js';
 import { AdapterBefund as AdapterBefund_SCHEMA_adapter_befund, EinAdapterJeAkteurAnfrageSchema as EinAdapterJeAkteurAnfrageSchema_SCHEMA_ein_adapter_je_akteur_anfrage, EingaengeNurAusAnfrageSchema as EingaengeNurAusAnfrageSchema_SCHEMA_eingaenge_nur_aus_anfrage, EingangsBefund as EingangsBefund_SCHEMA_eingangs_befund, GrenzBefund as GrenzBefund_SCHEMA_grenz_befund, GrenzeNurMitSchemaAnfrageSchema as GrenzeNurMitSchemaAnfrageSchema_SCHEMA_grenze_nur_mit_schema_anfrage, einAdapterJeAkteur as fn_FUNC_ein_adapter_je_akteur, eingaengeNurAus as fn_FUNC_eingaenge_nur_aus, grenzeNurMitSchema as fn_FUNC_grenze_nur_mit_schema } from '../../src/kernel/measure/constraints.js';
 import { BefundEinordnenAnfrageSchema as BefundEinordnenAnfrageSchema_SCHEMA_befund_einordnen_anfrage, BefundEinordnungSchema as BefundEinordnungSchema_SCHEMA_befund_einordnung, FocusViolationsAnfrageSchema as FocusViolationsAnfrageSchema_SCHEMA_focus_violations_anfrage, FocusViolationsAntwortSchema as FocusViolationsAntwortSchema_SCHEMA_focus_violations_antwort, befundEinordnen as fn_FUNC_befund_einordnen, focusViolations as fn_FUNC_fokusmenge_bilden } from '../../src/kernel/measure/focus-set.js';
@@ -38,7 +39,7 @@ import { SitzungsgedaechtnisSchema as SitzungsgedaechtnisSchema_SCHEMA_sitzungsg
 import { BatchForAnfrageSchema as BatchForAnfrageSchema_SCHEMA_batch_for_anfrage, BatchForAntwortSchema as BatchForAntwortSchema_SCHEMA_batch_for_antwort, batchFor as fn_FUNC_vorschlag_als_batch } from '../../src/loop/suggest.js';
 import { IntentCoverageAnfrageSchema as IntentCoverageAnfrageSchema_SCHEMA_intent_coverage_anfrage, IntentCoverageAntwortSchema as IntentCoverageAntwortSchema_SCHEMA_intent_coverage_antwort, LoadedTargetProfileSchema as LoadedTargetProfileSchema_SCHEMA_geladenes_zielprofil, intentCoverage as fn_FUNC_intent_abdeckung, loadTargetProfile as fn_FUNC_target_profile_load } from '../../src/loop/target-profile.js';
 import { HinweisAusAnfrageSchema as HinweisAusAnfrageSchema_SCHEMA_hinweis_aus_anfrage, HinweisAusAntwortSchema as HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort, hinweisAus as fn_FUNC_umbau_hinweis_ableiten } from '../../src/loop/umbau-ausloeser.js';
-import { AutoExportAnfrageSchema as AutoExportAnfrageSchema_SCHEMA_auto_export_anfrage, AutoExportHandleSchema as AutoExportHandleSchema_SCHEMA_auto_export_handle, registerAutoExport as fn_FUNC_auto_export } from '../../src/projections/auto-export.js';
+import { AutoExportAnfrageSchema as AutoExportAnfrageSchema_SCHEMA_auto_export_anfrage, AutoExportHandle as traeger_FUNC_auto_export_flush, AutoExportHandleSchema as AutoExportHandleSchema_SCHEMA_auto_export_handle, registerAutoExport as fn_FUNC_auto_export } from '../../src/projections/auto-export.js';
 import { ExportGraphJsonAnfrageSchema as ExportGraphJsonAnfrageSchema_SCHEMA_export_graph_json_anfrage, ExportGraphJsonAntwortSchema as ExportGraphJsonAntwortSchema_SCHEMA_export_graph_json_antwort, ExportMarkdownAnfrageSchema as ExportMarkdownAnfrageSchema_SCHEMA_export_markdown_anfrage, MarkdownTextSchema as MarkdownTextSchema_SCHEMA_markdown_text, SnapshotKanonischAnfrageSchema as SnapshotKanonischAnfrageSchema_SCHEMA_snapshot_kanonisch_anfrage, SnapshotKanonischSchema as SnapshotKanonischSchema_SCHEMA_snapshot_kanonisch, exportGraphJson as fn_FUNC_graph_json_serialisieren, exportMarkdown as fn_FUNC_export_markdown, isCanonicalSnapshot as fn_FUNC_snapshot_kanonisch } from '../../src/projections/exporter.js';
 import { CodeUrteilAnfrageSchema as CodeUrteilAnfrageSchema_SCHEMA_code_urteil_anfrage, CodeVerdictSchema as CodeVerdictSchema_SCHEMA_code_urteil, codeVerdict as fn_FUNC_code_urteil } from '../../src/projections/kongruenz.js';
 import { SichtAblageAnfrageSchema as SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage } from '../../src/projections/sicht-ablage-contract.js';
@@ -55,14 +56,15 @@ import { VertragstestAnfrageSchema as VertragstestAnfrageSchema_SCHEMA_vertragst
 import { AuditTrailAnfrageSchema as AuditTrailAnfrageSchema_SCHEMA_audit_trail_anfrage, AuditTrailAntwortSchema as AuditTrailAntwortSchema_SCHEMA_audit_trail_antwort, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
 import { AufrufOhneDatenSchema as AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten } from '../../src/surface/aufruf-ohne-daten-contract.js';
 import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/surface/cli-args.js';
+import { main as fn_FUNC_cli_dispatch } from '../../src/surface/cli-dispatch.js';
 import { PolicyNachziehenAnfrageSchema as PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage, PolicyNachziehenAntwortSchema as PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort, policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
 import { createHarness as fn_FUNC_create_harness } from '../../src/surface/create-harness.js';
 import { TypeOfDeletedAnfrageSchema as TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage, TypeOfDeletedAntwortSchema as TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort, UpdateHookAnfrageSchema as UpdateHookAnfrageSchema_SCHEMA_update_hook_anfrage, UpdateHookAntwortSchema as UpdateHookAntwortSchema_SCHEMA_update_hook_antwort, makeUpdateEventHook as fn_FUNC_emit_update_event, typeOfDeleted as fn_FUNC_type_of_deleted } from '../../src/surface/emit.js';
 import { LebendeSitzungenSchema as LebendeSitzungenSchema_SCHEMA_lebende_sitzungen, VermerkterViewerSchema as VermerkterViewerSchema_SCHEMA_vermerkter_viewer, liveSessions as fn_FUNC_gve_sessions, rememberedViewerPid as fn_FUNC_vermerkter_viewer } from '../../src/surface/gve-sessions.js';
 import { GveSuperviseAntwortSchema as GveSuperviseAntwortSchema_SCHEMA_gve_supervise_antwort, attachGve as fn_FUNC_gve_supervise } from '../../src/surface/gve.js';
 import { HealthPayloadSchema as HealthPayloadSchema_SCHEMA_health_report } from '../../src/surface/health.js';
-import { HostSocketAnfrageSchema as HostSocketAnfrageSchema_SCHEMA_host_socket_anfrage, HostSocketAntwortSchema as HostSocketAntwortSchema_SCHEMA_host_socket_antwort, startHostSocket as fn_FUNC_host_socket } from '../../src/surface/host-shim.js';
-import { HealthAnfrageSchema as HealthAnfrageSchema_SCHEMA_health_anfrage, HostBridge as fn_FUNC_serve_sse, ServeSseAnfrageSchema as ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage, ServeSseAntwortSchema as ServeSseAntwortSchema_SCHEMA_serve_sse_antwort, health as fn_FUNC_health_endpoint } from '../../src/surface/host.js';
+import { HostSocketAnfrageSchema as HostSocketAnfrageSchema_SCHEMA_host_socket_anfrage, HostSocketAntwortSchema as HostSocketAntwortSchema_SCHEMA_host_socket_antwort, ProxyBauAnfrageSchema as ProxyBauAnfrageSchema_SCHEMA_proxy_bau_anfrage, ProxyRufAnfrageSchema as ProxyRufAnfrageSchema_SCHEMA_proxy_ruf_anfrage, ProxyRufAntwortSchema as ProxyRufAntwortSchema_SCHEMA_proxy_ruf_antwort, buildProxyRegistry as fn_FUNC_host_proxy, dispatch as fn_FUNC_host_proxy__dispatch, startHostSocket as fn_FUNC_host_socket } from '../../src/surface/host-shim.js';
+import { HealthAnfrageSchema as HealthAnfrageSchema_SCHEMA_health_anfrage, HostBridge as fn_FUNC_serve_sse, HostBridge as traeger_FUNC_broadcast_diff, ServeSseAnfrageSchema as ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage, ServeSseAntwortSchema as ServeSseAntwortSchema_SCHEMA_serve_sse_antwort, health as fn_FUNC_health_endpoint } from '../../src/surface/host.js';
 import { ImportCodeAnfrageSchema as ImportCodeAnfrageSchema_SCHEMA_import_code_anfrage, ImportCodeSummarySchema as ImportCodeSummarySchema_SCHEMA_import_summary, executeImportCode as fn_FUNC_import_code_verb } from '../../src/surface/import-code-verb.js';
 import { InitAnfrageSchema as InitAnfrageSchema_SCHEMA_init_anfrage, InitReportSchema as InitReportSchema_SCHEMA_init_report, executeInit as fn_FUNC_init_verb } from '../../src/surface/init-verb.js';
 import { McpServerSchema as McpServerSchema_SCHEMA_mcp_server, MitgliedsnameSchema as MitgliedsnameSchema_SCHEMA_mitgliedsname, ServeStdioAnfrageSchema as ServeStdioAnfrageSchema_SCHEMA_serve_stdio_anfrage, buildMcpServer as fn_FUNC_eingebetteter_server, deriveMemberName as fn_FUNC_mitgliedsname, serveStdio as fn_FUNC_serve_stdio } from '../../src/surface/mcp-server.js';
@@ -80,14 +82,15 @@ import { SessionLifecycle as fn_FUNC_session_shutdown, SessionLifecycleAnfrageSc
 import { SkillSyncResultSchema as SkillSyncResultSchema_SCHEMA_skill_sync_result, SyncSkillsAnfrageSchema as SyncSkillsAnfrageSchema_SCHEMA_sync_skills_anfrage, syncSkills as fn_FUNC_sync_skills } from '../../src/surface/skill-sync.js';
 import { HostAlterAnfrageSchema as HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage, HostAlterSchema as HostAlterSchema_SCHEMA_host_alter, RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status, judgeBootDrift as fn_FUNC_host_alter } from '../../src/surface/status.js';
 import { ImportSysmlOptionenSchema as ImportSysmlOptionenSchema_SCHEMA_import_sysml_optionen, ImportSysmlSummarySchema as ImportSysmlSummarySchema_SCHEMA_import_sysml_summary, RenderSysmlOptionenSchema as RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen, RenderSysmlSummarySchema as RenderSysmlSummarySchema_SCHEMA_render_sysml_summary, executeImportSysml as fn_FUNC_import_sysml_verb, executeRenderSysml as fn_FUNC_render_sysml_verb } from '../../src/surface/sysml-verbs.js';
-import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
+import { RecordAuditAnfrageSchema as RecordAuditAnfrageSchema_SCHEMA_record_audit_anfrage, ToolContext as ToolContext_SCHEMA_tool_context, WriteSlotAnfrageSchema as WriteSlotAnfrageSchema_SCHEMA_write_slot_anfrage, WriteSlotAntwortSchema as WriteSlotAntwortSchema_SCHEMA_write_slot_antwort } from '../../src/surface/tool-context-contract.js';
+import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, createToolContext as fn_FUNC_tool_context, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
 import { UpgradeAnfrageSchema as UpgradeAnfrageSchema_SCHEMA_upgrade_anfrage, UpgradeReportSchema as UpgradeReportSchema_SCHEMA_upgrade_report, executeUpgrade as fn_FUNC_upgrade } from '../../src/surface/upgrade.js';
 import { VertragstestVerbAnfrageSchema as VertragstestVerbAnfrageSchema_SCHEMA_vertragstest_verb_anfrage, executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
 import { GraphMutateAnfrageSchema as GraphMutateAnfrageSchema_SCHEMA_graph_mutate_anfrage, mutiereAmGate as fn_FUNC_graph_mutate_tool } from '../../src/surface/write.js';
-import { HarnessConfigSchema as HarnessConfigSchema_SCHEMA_harness_config, MutateResultSchema as MutateResultSchema_SCHEMA_mutate_result, RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
+import { HarnessConfigSchema as HarnessConfigSchema_SCHEMA_harness_config, LiveUpdateEventSchema as LiveUpdateEventSchema_SCHEMA_update_event, MutateResultSchema as MutateResultSchema_SCHEMA_mutate_result, RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, CodeFactsSchema as CodeFactsSchema_SCHEMA_code_facts, FunctionCriticalityList as FunctionCriticalityList_SCHEMA_function_criticality, ModuleMetricsList as ModuleMetricsList_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
-import { GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
+import { AuditEntrySchema as AuditEntrySchema_SCHEMA_audit_record, GraphSchema as GraphSchema_SCHEMA_store_graph, ImpactSliceSchema as ImpactSliceSchema_SCHEMA_impact_slice, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
 import { ReadinessMarksSchema as ReadinessMarksSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, ShimRequestSchema as ShimRequestSchema_SCHEMA_shim_request, ShimResponseSchema as ShimResponseSchema_SCHEMA_shim_response, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
 
 // FUNC-apply-reseed — src/kernel/harness-import.ts#applyReseed
@@ -112,13 +115,16 @@ export const _FUNC_auto_export__flush: (p1: z.infer<typeof AufrufOhneDatenSchema
 // FUNC-auto-export — src/projections/auto-export.ts#onMutate
 declare const op_FUNC_auto_export__onMutate: NonNullable<Awaited<ReturnType<typeof fn_FUNC_auto_export>>>['onMutate'];
 export const _FUNC_auto_export__onMutate: (p1: z.infer<typeof MutateResultSchema_SCHEMA_mutate_result>) => (void) | Promise<void> = op_FUNC_auto_export__onMutate;
-// FUNC-auto-export-cancel: nicht prüfbar — nicht exportiert
-// FUNC-auto-export-flush: nicht prüfbar — nicht exportiert
+// FUNC-auto-export-flush — src/projections/auto-export.ts#flush
+declare const fn_FUNC_auto_export_flush: traeger_FUNC_auto_export_flush['flush'];
+export const _FUNC_auto_export_flush: (p1: z.infer<typeof AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten>) => (void) | Promise<void> = fn_FUNC_auto_export_flush;
 // FUNC-befund-einordnen — src/kernel/measure/focus-set.ts#befundEinordnen
 export const _FUNC_befund_einordnen: (p1: z.infer<typeof BefundEinordnenAnfrageSchema_SCHEMA_befund_einordnen_anfrage>) => (z.infer<typeof BefundEinordnungSchema_SCHEMA_befund_einordnung>) | Promise<z.infer<typeof BefundEinordnungSchema_SCHEMA_befund_einordnung>> = fn_FUNC_befund_einordnen;
 // FUNC-bind-tools — src/surface/mcp-tools.ts#bindToolsToHarness
 export const _FUNC_bind_tools: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_bind_tools;
-// FUNC-broadcast-diff: nicht prüfbar — nicht exportiert
+// FUNC-broadcast-diff — src/surface/host.ts#broadcast
+declare const fn_FUNC_broadcast_diff: InstanceType<typeof traeger_FUNC_broadcast_diff>['broadcast'];
+export const _FUNC_broadcast_diff: (p1: z.infer<typeof LiveUpdateEventSchema_SCHEMA_update_event>) => (void) | Promise<void> = fn_FUNC_broadcast_diff;
 // FUNC-chain-metrics — packages/contracts/src/se/chain-metrics.ts#chainMetrics
 export const _FUNC_chain_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof ChainMetrics_SCHEMA_chain_metrics>) | Promise<z.infer<typeof ChainMetrics_SCHEMA_chain_metrics>> = fn_FUNC_chain_metrics;
 // FUNC-check-code-conformance — src/kernel/conformance.ts#conformanceEvaluation
@@ -131,7 +137,8 @@ export const _FUNC_claim_store_lock__acquire: (p1: z.infer<typeof AufrufOhneDate
 // FUNC-claim-store-lock — src/kernel/store-lock.ts#release
 declare const op_FUNC_claim_store_lock__release: InstanceType<typeof fn_FUNC_claim_store_lock>['release'];
 export const _FUNC_claim_store_lock__release: (p1: z.infer<typeof AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten>) => (void) | Promise<void> = op_FUNC_claim_store_lock__release;
-// FUNC-cli-dispatch: nicht prüfbar — nicht exportiert
+// FUNC-cli-dispatch — src/surface/cli-dispatch.ts#main
+export const _FUNC_cli_dispatch: () => (void) | Promise<void> = fn_FUNC_cli_dispatch;
 // FUNC-code-urteil — src/projections/kongruenz.ts#codeVerdict
 export const _FUNC_code_urteil: (p1: z.infer<typeof CodeUrteilAnfrageSchema_SCHEMA_code_urteil_anfrage>) => (z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>) | Promise<z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>> = fn_FUNC_code_urteil;
 // FUNC-codestand — src/projections/trajectory.ts#codeStateOf
@@ -196,11 +203,15 @@ export const _FUNC_fremdaufruf: (p1: z.infer<typeof FremdaufrufSchrittSchema_SCH
 export const _FUNC_function_criticality: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof FunctionCriticalityList_SCHEMA_function_criticality>) | Promise<z.infer<typeof FunctionCriticalityList_SCHEMA_function_criticality>> = fn_FUNC_function_criticality;
 // FUNC-generation-step — src/loop/generate.ts#generationStep
 export const _FUNC_generation_step: (p1: z.infer<typeof GenerationRequestSchema_SCHEMA_generation_request>) => (z.infer<typeof GenerationStep_SCHEMA_generation_step>) | Promise<z.infer<typeof GenerationStep_SCHEMA_generation_step>> = fn_FUNC_generation_step;
-// FUNC-graph-expand: nicht prüfbar — nicht exportiert
+// FUNC-graph-expand — src/kernel/harness.ts#subgraph
+declare const fn_FUNC_graph_expand: InstanceType<typeof traeger_FUNC_graph_expand>['subgraph'];
+export const _FUNC_graph_expand: (p1: z.infer<typeof SubgraphAnfrageSchema_SCHEMA_subgraph_anfrage>) => (z.infer<typeof GraphSchema_SCHEMA_store_graph>) | Promise<z.infer<typeof GraphSchema_SCHEMA_store_graph>> = fn_FUNC_graph_expand;
 // FUNC-graph-export-snapshot: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-generate-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-help: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-graph-impact: nicht prüfbar — nicht exportiert
+// FUNC-graph-impact — src/kernel/harness.ts#impact
+declare const fn_FUNC_graph_impact: InstanceType<typeof traeger_FUNC_graph_impact>['impact'];
+export const _FUNC_graph_impact: (p1: z.infer<typeof ImpactAnfrageSchema_SCHEMA_impact_anfrage>) => (z.infer<typeof ImpactSliceSchema_SCHEMA_impact_slice>) | Promise<z.infer<typeof ImpactSliceSchema_SCHEMA_impact_slice>> = fn_FUNC_graph_impact;
 // FUNC-graph-import-doc-structure: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-json-serialisieren — src/projections/exporter.ts#exportGraphJson
 export const _FUNC_graph_json_serialisieren: (p1: z.infer<typeof ExportGraphJsonAnfrageSchema_SCHEMA_export_graph_json_anfrage>) => (z.infer<typeof ExportGraphJsonAntwortSchema_SCHEMA_export_graph_json_antwort>) | Promise<z.infer<typeof ExportGraphJsonAntwortSchema_SCHEMA_export_graph_json_antwort>> = fn_FUNC_graph_json_serialisieren;
@@ -210,7 +221,26 @@ export const _FUNC_graph_json_serialisieren: (p1: z.infer<typeof ExportGraphJson
 export const _FUNC_graph_mutate_tool: (p1: z.infer<typeof GraphMutateAnfrageSchema_SCHEMA_graph_mutate_anfrage>) => (z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>) | Promise<z.infer<typeof GraphMutateAnswerSchema_SCHEMA_mutate_answer>> = fn_FUNC_graph_mutate_tool;
 // FUNC-graph-readiness: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-reseed-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-graph-store: nicht prüfbar — mehrere Operationen: SCHEMA-graph-delta, SCHEMA-harness-handle
+// FUNC-graph-store — src/kernel/graph-store.ts#GraphStore
+export const _FUNC_graph_store: new (p1: z.infer<typeof GraphStoreAnfrageSchema_SCHEMA_graph_store_anfrage>) => (void) = fn_FUNC_graph_store;
+// FUNC-graph-store — src/kernel/graph-store.ts#close
+declare const op_FUNC_graph_store__close: InstanceType<typeof fn_FUNC_graph_store>['close'];
+export const _FUNC_graph_store__close: (p1: z.infer<typeof AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten>) => (void) | Promise<void> = op_FUNC_graph_store__close;
+// FUNC-graph-store — src/kernel/graph-store.ts#commit
+declare const op_FUNC_graph_store__commit: InstanceType<typeof fn_FUNC_graph_store>['commit'];
+export const _FUNC_graph_store__commit: (p1: z.infer<typeof CommitAnfrageSchema_SCHEMA_commit_anfrage>) => (void) | Promise<void> = op_FUNC_graph_store__commit;
+// FUNC-graph-store — src/kernel/graph-store.ts#current
+declare const op_FUNC_graph_store__current: InstanceType<typeof fn_FUNC_graph_store>['current'];
+export const _FUNC_graph_store__current: () => (z.infer<typeof GraphSchema_SCHEMA_store_graph>) | Promise<z.infer<typeof GraphSchema_SCHEMA_store_graph>> = op_FUNC_graph_store__current;
+// FUNC-graph-store — src/kernel/graph-store.ts#importTarget
+declare const op_FUNC_graph_store__importTarget: InstanceType<typeof fn_FUNC_graph_store>['importTarget'];
+export const _FUNC_graph_store__importTarget: () => (z.infer<typeof ImportTargetSchema_SCHEMA_import_access>) | Promise<z.infer<typeof ImportTargetSchema_SCHEMA_import_access>> = op_FUNC_graph_store__importTarget;
+// FUNC-graph-store — src/kernel/graph-store.ts#load
+declare const op_FUNC_graph_store__load: InstanceType<typeof fn_FUNC_graph_store>['load'];
+export const _FUNC_graph_store__load: () => (z.infer<typeof GraphSchema_SCHEMA_store_graph>) | Promise<z.infer<typeof GraphSchema_SCHEMA_store_graph>> = op_FUNC_graph_store__load;
+// FUNC-graph-store — src/kernel/graph-store.ts#replace
+declare const op_FUNC_graph_store__replace: InstanceType<typeof fn_FUNC_graph_store>['replace'];
+export const _FUNC_graph_store__replace: (p1: z.infer<typeof GraphSchema_SCHEMA_store_graph>) => (void) | Promise<void> = op_FUNC_graph_store__replace;
 // FUNC-graph-suggest: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-grenze-nur-mit-schema — src/kernel/measure/constraints.ts#grenzeNurMitSchema
 export const _FUNC_grenze_nur_mit_schema: (p1: z.infer<typeof GrenzeNurMitSchemaAnfrageSchema_SCHEMA_grenze_nur_mit_schema_anfrage>) => (z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>) | Promise<z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>> = fn_FUNC_grenze_nur_mit_schema;
@@ -238,6 +268,12 @@ export const _FUNC_harness__getGraph: (p1: z.infer<typeof AufrufOhneDatenSchema_
 // FUNC-harness — src/kernel/harness.ts#getRepoRoot
 declare const op_FUNC_harness__getRepoRoot: InstanceType<typeof fn_FUNC_harness>['getRepoRoot'];
 export const _FUNC_harness__getRepoRoot: (p1: z.infer<typeof AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten>) => (z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) | Promise<z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>> = op_FUNC_harness__getRepoRoot;
+// FUNC-harness — src/kernel/harness.ts#mutateWithStates
+declare const op_FUNC_harness__mutateWithStates: InstanceType<typeof fn_FUNC_harness>['mutateWithStates'];
+export const _FUNC_harness__mutateWithStates: (p1: z.infer<typeof MutateAnfrageSchema_SCHEMA_mutate_anfrage>) => (z.infer<typeof GateOutcomeSchema_SCHEMA_gate_outcome>) | Promise<z.infer<typeof GateOutcomeSchema_SCHEMA_gate_outcome>> = op_FUNC_harness__mutateWithStates;
+// FUNC-harness — src/kernel/harness.ts#probeMany
+declare const op_FUNC_harness__probeMany: InstanceType<typeof fn_FUNC_harness>['probeMany'];
+export const _FUNC_harness__probeMany: (p1: z.infer<typeof ProbeAnfrageSchema_SCHEMA_probe_anfrage>) => (z.infer<typeof ProbeAntwortSchema_SCHEMA_probe_antwort>) | Promise<z.infer<typeof ProbeAntwortSchema_SCHEMA_probe_antwort>> = op_FUNC_harness__probeMany;
 // FUNC-harness-cli — src/surface/scaffold.ts#scaffold
 export const _FUNC_harness_cli: (p1: z.infer<typeof ScaffoldAnfrageSchema_SCHEMA_scaffold_anfrage>) => (z.infer<typeof InstallResultSchema_SCHEMA_install_result>) | Promise<z.infer<typeof InstallResultSchema_SCHEMA_install_result>> = fn_FUNC_harness_cli;
 // FUNC-health-endpoint — src/surface/host.ts#health
@@ -248,7 +284,10 @@ export const _FUNC_held_back_traces: (p1: z.infer<typeof HeldBackTracesAnfrageSc
 export const _FUNC_hook_system: new (p1: z.infer<typeof HookSystemAnfrageSchema_SCHEMA_hook_system_anfrage>) => (z.infer<typeof HookSystemHandle_SCHEMA_hook_system>) = fn_FUNC_hook_system;
 // FUNC-host-alter — src/surface/status.ts#judgeBootDrift
 export const _FUNC_host_alter: (p1: z.infer<typeof HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage>) => (z.infer<typeof HostAlterSchema_SCHEMA_host_alter>) | Promise<z.infer<typeof HostAlterSchema_SCHEMA_host_alter>> = fn_FUNC_host_alter;
-// FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-graph-mutate-anfrage, SCHEMA-mcp-tool-registry
+// FUNC-host-proxy — src/surface/host-shim.ts#buildProxyRegistry
+export const _FUNC_host_proxy: (p1: z.infer<typeof ProxyBauAnfrageSchema_SCHEMA_proxy_bau_anfrage>) => (z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>) | Promise<z.infer<typeof MCPToolRegistrySchema_SCHEMA_mcp_tool_registry>> = fn_FUNC_host_proxy;
+// FUNC-host-proxy — src/surface/host-shim.ts#dispatch
+export const _FUNC_host_proxy__dispatch: (p1: z.infer<typeof ProxyRufAnfrageSchema_SCHEMA_proxy_ruf_anfrage>) => (z.infer<typeof ProxyRufAntwortSchema_SCHEMA_proxy_ruf_antwort>) | Promise<z.infer<typeof ProxyRufAntwortSchema_SCHEMA_proxy_ruf_antwort>> = fn_FUNC_host_proxy__dispatch;
 // FUNC-host-socket — src/surface/host-shim.ts#startHostSocket
 export const _FUNC_host_socket: (p1: z.infer<typeof HostSocketAnfrageSchema_SCHEMA_host_socket_anfrage>) => (z.infer<typeof HostSocketAntwortSchema_SCHEMA_host_socket_antwort>) | Promise<z.infer<typeof HostSocketAntwortSchema_SCHEMA_host_socket_antwort>> = fn_FUNC_host_socket;
 // FUNC-host-socket — src/surface/host-shim.ts#beantworte
@@ -297,10 +336,14 @@ export const _FUNC_mitgliedsname: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo
 export const _FUNC_mode_machine_of: (p1: z.infer<typeof ModeMachineOfAnfrageSchema_SCHEMA_mode_machine_of_anfrage>) => (z.infer<typeof ModeMachineOfAntwortSchema_SCHEMA_mode_machine_of_antwort>) | Promise<z.infer<typeof ModeMachineOfAntwortSchema_SCHEMA_mode_machine_of_antwort>> = fn_FUNC_mode_machine_of;
 // FUNC-module-metrics — packages/contracts/src/se/metric-rules.ts#moduleMetrics
 export const _FUNC_module_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof ModuleMetricsList_SCHEMA_module_metrics>) | Promise<z.infer<typeof ModuleMetricsList_SCHEMA_module_metrics>> = fn_FUNC_module_metrics;
-// FUNC-mutate: nicht prüfbar — mehrere Operationen: SCHEMA-gate-anfrage, SCHEMA-mutate-command
+// FUNC-mutate — src/kernel/gate.ts#apply
+declare const op_FUNC_mutate__apply: InstanceType<typeof fn_FUNC_mutate>['apply'];
+export const _FUNC_mutate__apply: (p1: z.infer<typeof GateAnfrageSchema_SCHEMA_gate_anfrage>) => (z.infer<typeof GateOutcomeSchema_SCHEMA_gate_outcome>) | Promise<z.infer<typeof GateOutcomeSchema_SCHEMA_gate_outcome>> = op_FUNC_mutate__apply;
 // FUNC-neueste-aenderung — src/kernel/build-stamp.ts#neuesteAenderung
 export const _FUNC_neueste_aenderung: (p1: z.infer<typeof NeuesteAenderungAnfrageSchema_SCHEMA_neueste_aenderung_anfrage>) => (z.infer<typeof NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort>) | Promise<z.infer<typeof NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort>> = fn_FUNC_neueste_aenderung;
-// FUNC-open-store: nicht prüfbar — nicht exportiert
+// FUNC-open-store — src/kernel/graph-store.ts#open
+declare const fn_FUNC_open_store: InstanceType<typeof traeger_FUNC_open_store>['open'];
+export const _FUNC_open_store: (p1: z.infer<typeof AufrufOhneDatenSchema_SCHEMA_aufruf_ohne_daten>) => (void) | Promise<void> = fn_FUNC_open_store;
 // FUNC-own-kuzu-host — src/surface/own-kuzu.ts#ownKuzu
 export const _FUNC_own_kuzu_host: (p1: z.infer<typeof OwnKuzuOptionsSchema_SCHEMA_own_kuzu_options>) => (z.infer<typeof OwnKuzuAntwortSchema_SCHEMA_own_kuzu_antwort>) | Promise<z.infer<typeof OwnKuzuAntwortSchema_SCHEMA_own_kuzu_antwort>> = fn_FUNC_own_kuzu_host;
 // FUNC-paketstand — src/kernel/package-version.ts#paketStand
@@ -314,8 +357,12 @@ export const _FUNC_precommit_hooks: (p1: z.infer<typeof PreCommitAnfrageSchema_S
 export const _FUNC_render_sysml_verb: (p1: z.infer<typeof RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen>) => (z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>) | Promise<z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>> = fn_FUNC_render_sysml_verb;
 // FUNC-render-verb — src/surface/render-verb.ts#executeRender
 export const _FUNC_render_verb: (p1: z.infer<typeof RenderAnfrageSchema_SCHEMA_render_anfrage>) => (z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>) | Promise<z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>> = fn_FUNC_render_verb;
-// FUNC-reseed: nicht prüfbar — nicht exportiert
-// FUNC-resolve-tests-from-code: nicht prüfbar — nicht exportiert
+// FUNC-reseed — src/kernel/harness.ts#reseed
+declare const fn_FUNC_reseed: InstanceType<typeof traeger_FUNC_reseed>['reseed'];
+export const _FUNC_reseed: (p1: z.infer<typeof ReseedAnfrageSchema_SCHEMA_reseed_anfrage>) => (z.infer<typeof ImportResultSchema_SCHEMA_import_result>) | Promise<z.infer<typeof ImportResultSchema_SCHEMA_import_result>> = fn_FUNC_reseed;
+// FUNC-resolve-tests-from-code — src/kernel/harness.ts#testImpact
+declare const fn_FUNC_resolve_tests_from_code: InstanceType<typeof traeger_FUNC_resolve_tests_from_code>['testImpact'];
+export const _FUNC_resolve_tests_from_code: (p1: z.infer<typeof ChangesetTestsAnfrageSchema_SCHEMA_changeset_tests_anfrage>) => (z.infer<typeof GraphSchema_SCHEMA_store_graph>) | Promise<z.infer<typeof GraphSchema_SCHEMA_store_graph>> = fn_FUNC_resolve_tests_from_code;
 // FUNC-rewind — src/surface/rewind.ts#executeRewind
 export const _FUNC_rewind: (p1: z.infer<typeof RewindAnfrageSchema_SCHEMA_rewind_anfrage>) => (z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>) | Promise<z.infer<typeof RewindSummarySchema_SCHEMA_rewind_summary>> = fn_FUNC_rewind;
 // FUNC-rule-catalogs — src/kernel/evaluation.ts#ruleCatalogs
@@ -376,7 +423,14 @@ export const _FUNC_testauswahl_pruefen: (p1: z.infer<typeof TestauswahlAnfrageSc
 export const _FUNC_testergebnis: (p1: z.infer<typeof TestErgebnisAnfrageSchema_SCHEMA_testergebnis_anfrage>) => (z.infer<typeof TestErgebnisSchema_SCHEMA_testergebnis>) | Promise<z.infer<typeof TestErgebnisSchema_SCHEMA_testergebnis>> = fn_FUNC_testergebnis;
 // FUNC-to-ontology-graph — src/kernel/conformance.ts#toOntologyGraph
 export const _FUNC_to_ontology_graph: (p1: z.infer<typeof GraphSchema_SCHEMA_store_graph>) => (z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) | Promise<z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>> = fn_FUNC_to_ontology_graph;
-// FUNC-tool-context: nicht prüfbar — mehrere Operationen: SCHEMA-audit-record, SCHEMA-export-answer, SCHEMA-harness-handle, SCHEMA-mutate-command
+// FUNC-tool-context — src/surface/tool-context.ts#createToolContext
+export const _FUNC_tool_context: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) => (z.infer<typeof AuditEntrySchema_SCHEMA_audit_record> | z.infer<typeof ToolContext_SCHEMA_tool_context> | z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>) | Promise<z.infer<typeof AuditEntrySchema_SCHEMA_audit_record> | z.infer<typeof ToolContext_SCHEMA_tool_context> | z.infer<typeof ArbeitsmengeSchema_SCHEMA_work_set>> = fn_FUNC_tool_context;
+// FUNC-tool-context — src/surface/tool-context.ts#recordAudit
+declare const op_FUNC_tool_context__recordAudit: NonNullable<Awaited<ReturnType<typeof fn_FUNC_tool_context>>>['recordAudit'];
+export const _FUNC_tool_context__recordAudit: (p1: z.infer<typeof RecordAuditAnfrageSchema_SCHEMA_record_audit_anfrage>) => (void) | Promise<void> = op_FUNC_tool_context__recordAudit;
+// FUNC-tool-context — src/surface/tool-context.ts#serializeToolWrite
+declare const op_FUNC_tool_context__serializeToolWrite: NonNullable<Awaited<ReturnType<typeof fn_FUNC_tool_context>>>['serializeToolWrite'];
+export const _FUNC_tool_context__serializeToolWrite: (p1: z.infer<typeof WriteSlotAnfrageSchema_SCHEMA_write_slot_anfrage>) => (z.infer<typeof WriteSlotAntwortSchema_SCHEMA_write_slot_antwort>) | Promise<z.infer<typeof WriteSlotAntwortSchema_SCHEMA_write_slot_antwort>> = op_FUNC_tool_context__serializeToolWrite;
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
 // FUNC-type-of-deleted — src/surface/emit.ts#typeOfDeleted

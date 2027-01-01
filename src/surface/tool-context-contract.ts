@@ -18,10 +18,10 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { MutateCommand, MutateResult } from '@sigloch/contracts/harness';
-import type { GateOutcome } from '../kernel/gate.js';
+import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult } from '@sigloch/contracts/harness';
+import { GateOutcomeSchema, type GateOutcome } from '../kernel/gate.js';
 import type { ToolPort } from '../kernel/tool-contract.js';
-import type { EditSource, TrajectoryStamps } from '../projections/trajectory.js';
+import { TrajectoryStampsSchema, type EditSource, type TrajectoryStamps } from '../projections/trajectory.js';
 import type { AuditOrigin } from './tool-context.js';
 
 /** Everything a tool group needs; the state behind it exists once per bound registry. */
@@ -30,12 +30,9 @@ export interface ToolContext extends ToolPort {
    * The ONLY writer of the version + the audit log (no audit bypass, CR-GC-232).
    * `stamps` (CR-GC-434) carries what only the GATE PATH can determine.
    */
-  recordAudit(
-    consumerId: string,
-    result: MutateResult,
-    commands?: MutateCommand[],
-    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'> & { states?: GateOutcome['states'] },
-  ): Promise<void>;
+  recordAudit(anfrage: z.infer<typeof RecordAuditAnfrageSchema>): Promise<void>;
+  /** Die Schreibkette: `body` läuft erst, wenn alle Schreibpfade davor fertig sind. */
+  serializeToolWrite<T>(anfrage: { body: () => Promise<T> }): Promise<T>;
   /** Audit a dryRun preview as `operation:'validate'` (CR-GC-276) — the version does NOT move. */
   recordPreview(consumerId: string, result: MutateResult, commands: MutateCommand[], skill?: string): Promise<void>;
   /** Note a READ tool that completed (CR-GC-434) — drained onto the next recorded mutation. */
@@ -59,6 +56,29 @@ export interface ToolContext extends ToolPort {
   ): Promise<(MutateResult & { graphVersion: number }) | null>;
 }
 
+/** Die Anfrage an `recordAudit` (SCHEMA-record-audit-anfrage, CR-GC-1254): ein gegateter Schreibzug und seine Stempel. */
+export const RecordAuditAnfrageSchema = z.object({
+  consumerId: z.string(),
+  result: MutateResultSchema,
+  commands: z.array(MutateCommandSchema).optional(),
+  stamps: z
+    .object({
+      respondsTo: TrajectoryStampsSchema.shape.respondsTo,
+      editSource: TrajectoryStampsSchema.shape.editSource,
+      skill: TrajectoryStampsSchema.shape.skill,
+      states: GateOutcomeSchema.shape.states.optional(),
+    })
+    .optional(),
+});
+
+/** Die Antwort von `serializeToolWrite`: was die eingereihte Arbeit zurueckgibt (SCHEMA-write-slot-antwort). */
+export const WriteSlotAntwortSchema = z.unknown();
+
+/** Die Anfrage an `serializeToolWrite` (SCHEMA-write-slot-anfrage, CR-GC-1254): der Rumpf, der den Schreibplatz bekommt. */
+export const WriteSlotAnfrageSchema = z.object({
+  body: z.function({ input: [], output: z.promise(z.unknown()) }),
+});
+
 /**
  * Die Mitglieder des Vertrags. `harness` ist ein Objekt, kein Griff: der Griff wird an SEINER
  * Grenze geprueft (`HarnessHandle.parse` in `createHarness`, FLOW-harness-handle). Der Host-Shim
@@ -66,9 +86,14 @@ export interface ToolContext extends ToolPort {
  * „the template must stay unbound"); ein Vertrag, der die Mitglieder des Griffs liest, wuerde
  * genau diesen Zugriff ausloesen.
  */
+// Beide Träger sind Instanzen von Klassen oder Schnittstellen: als `object` getypt, sonst verlangt der Typ einen
+// Indexzugriff, den sie nicht haben. Die Prüfung zur Laufzeit bleibt.
+const Griff: z.ZodType<object> = z.looseObject({});
+const Protokoll: z.ZodType<object> = z.looseObject({ record: z.function(), query: z.function() });
+
 const Mitglieder = {
-  harness: z.looseObject({}),
-  auditLog: z.looseObject({ record: z.function(), query: z.function() }),
+  harness: Griff,
+  auditLog: Protokoll,
   graphVersion: z.function(),
   recordAudit: z.function(),
   recordPreview: z.function(),

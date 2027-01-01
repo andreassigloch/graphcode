@@ -47,7 +47,7 @@ describe('TEST-list-elements-filter: Elemente-Scheibe nach Typ und Suche', () =>
     };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    const res = await harness.mutate(SPEC);
+    const res = await harness.mutate({ commands: SPEC });
     expect(res.success, JSON.stringify(res.violations)).toBe(true);
   });
 

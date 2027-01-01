@@ -159,7 +159,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
       { op: 'add-edge', edge: { sourceId: 'TEST-login', targetId: 'REQ-login', edgeType: 'verify', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'MOD-auth', targetId: 'REQ-login', edgeType: 'satisfy', attributes: {} } },
     ];
-    const result = await harness.mutate(spec);
+    const result = await harness.mutate({ commands: spec });
 
     // Ontology-/rule-conform → accepted (tier !== block), nothing rolled back.
     expect(result.success).toBe(true);
@@ -175,9 +175,9 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
 
     // A lone REQ with no verifying TEST → R-01 (error) is NEWLY introduced → the
     // gate must block and persist nothing. The model cannot drift off-ontology.
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-orphan', type: 'REQ', name: 'Orphan requirement', description: 'no verifying test', attributes: {} } },
-    ]);
+    ] });
 
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
@@ -242,10 +242,10 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
 
   // ── STEP 6 — IMPLEMENT A NODE (REQ-code-quality) ─────────────────────────────
   it('6. REQ-code-quality: implementing a node (status → done) goes through the gate and is DURABLE on disk', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       { op: 'update-node', node: { uid: 'MOD-auth', attributes: { status: 'done' } } },
       { op: 'update-node', node: { uid: 'REQ-login', attributes: { status: 'done' } } },
-    ]);
+    ] });
     expect(result.success).toBe(true);
     expect(result.tier).not.toBe('block');
 

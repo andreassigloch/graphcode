@@ -89,14 +89,14 @@ export interface ToolPort {
   /** Read accessor for the applied-batch counter (never a settable field). */
   graphVersion(): number;
   /** Der EINE Schreiber von Version und Audit-Log (kein Audit-Bypass, CR-GC-232). */
-  recordAudit(
-    consumerId: string,
-    result: MutateResult,
-    commands?: MutateCommand[],
-    stamps?: { states?: GateOutcome['states'] },
-  ): Promise<void>;
+  recordAudit(anfrage: {
+    consumerId: string;
+    result: MutateResult;
+    commands?: MutateCommand[];
+    stamps?: { states?: GateOutcome['states'] };
+  }): Promise<void>;
   /** Serialisiert Tool-Schreibpfade (OCC, CR-GC-3xx) — eine Schreibkette, nie zwei. */
-  serializeToolWrite<T>(body: () => Promise<T>): Promise<T>;
+  serializeToolWrite<T>(anfrage: { body: () => Promise<T> }): Promise<T>;
   /**
    * CR-GC-613 — die eigene Arbeitsmenge der Sitzung (jede uid, die ein angewandter Schreibzug seit
    * dem Binden angefasst hat). Die Lesewerkzeuge schneiden darauf und nennen den Umfang; leer

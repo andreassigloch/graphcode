@@ -51,6 +51,10 @@ Zwei weitere Funktionen haben dieselbe Ursache, einen fehlenden oder falschen An
 - `npm run type-check` grün, ohne neues `@ts-expect-error` und ohne neues `as any`.
 - `npm run verify:code` grün.
 
+## Übernommen aus CR-GC-1254 (2027-01-01)
+
+- **Anfrage-Flüsse der Schreibkette:** `graph_mutate` und `graph_test_ingest` nutzen `serializeToolWrite` und `recordAudit`, im Modell stehen dazu nur die Flüsse der anderen Rufer. Die fehlenden Flüsse sind mit Codebeleg ergänzt.
+
 ## Nicht in diesem CR
 
 - Eigene Verträge für die Hinweiskanäle: Entscheidung des Autors vom 2026-11-23 bleibt.

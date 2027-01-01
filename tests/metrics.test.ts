@@ -118,7 +118,7 @@ describe('TEST-graph-metrics: Kennzahlen je MOD, auch ohne Verstoss (CR-GC-326)'
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-metrics-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     tools = bindToolsToHarness(harness);
   });
 
@@ -280,7 +280,7 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-chain-metrics-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    const seeded = await harness.mutate(ZAHLUNG);
+    const seeded = await harness.mutate({ commands: ZAHLUNG });
     expect(seeded.success, JSON.stringify(seeded.violations ?? seeded)).toBe(true);
     tools = bindToolsToHarness(harness);
   });
@@ -320,10 +320,10 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
   });
 
   it('Gegenprobe: Schleife und Ast lassen Rueckkopplungen und Verzweigung umschlagen', async () => {
-    const more = await harness.mutate([
+    const more = await harness.mutate({ commands: [
       ...flow('retry', 'FUNC-betrug', 'FUNC-deckung'),
       ...flow('branch', 'FUNC-buchung', 'FUNC-bestaetigung'),
-    ]);
+    ] });
     expect(more.success).toBe(true);
     // deckung und betrug fallen zu EINEM Schritt zusammen: 6 wird 5.
     expect(await zahlung()).toMatchObject({ measurable: true, feedbackLoops: 1, branching: 2, length: 5 });
@@ -334,7 +334,7 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
     // FCHAIN-storno hat nur FUNC-buchung: gespeist und entleert von Gliedern der ANDEREN Kette,
     // also bewertbar. Ohne den Ausloeser verliert FCHAIN-zahlung ihren einzigen Eingang.
     expect(before).toEqual({ chains: 2, measurable: 2, ratio: 1 });
-    const cut = await harness.mutate([{ op: 'delete-edge', edge: { sourceId: 'ACTOR-kunde', targetId: 'FLOW-in', edgeType: 'io' } }]);
+    const cut = await harness.mutate({ commands: [{ op: 'delete-edge', edge: { sourceId: 'ACTOR-kunde', targetId: 'FLOW-in', edgeType: 'io' } }] });
     expect(cut.success).toBe(true);
 
     const res = await tools.graph_metrics.handler({});
@@ -349,7 +349,7 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-chain-metrics-none-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     const res = await bindToolsToHarness(harness).graph_metrics.handler({});
     expect(res.chains).toEqual([]);
     expect(res.measurability).toEqual({ chains: 0, measurable: 0, ratio: null });
@@ -471,7 +471,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-risk-scope-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    const seeded = await harness.mutate(MODELL);
+    const seeded = await harness.mutate({ commands: MODELL });
     expect(seeded.success, JSON.stringify(seeded.violations ?? seeded)).toBe(true);
     tools = bindToolsToHarness(harness);
   });
@@ -504,7 +504,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-risk-scope-none-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     const res = await bindToolsToHarness(harness).graph_metrics.handler({});
     expect(res.riskCarriers).toEqual({ risks: [], surface: [] });
   });

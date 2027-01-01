@@ -47,7 +47,7 @@ describe('TEST-read-format-param (CR-GC-210): JSON default, Format-E opt-in', ()
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-fmt-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    await harness.mutate(SPEC);
+    await harness.mutate({ commands: SPEC });
   });
 
   afterEach(async () => {

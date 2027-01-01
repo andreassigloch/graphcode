@@ -117,7 +117,7 @@ async function planeRuecknahme(harness: ToolPort['harness'], changeSet: string[]
   if (fremd.length > 0) {
     throw new Error(`graph_test_ingest: changeSet takes uids of this model; unknown: ${fremd.join(', ')}.`);
   }
-  const impacted = await harness.testImpact(changeSet, 4);
+  const impacted = await harness.testImpact({ changeSet, depth: 4 });
   const testUids = [
     ...impacted.nodes.filter((n) => n.type === 'TEST').map((n) => n.uid),
     ...changeSet.filter((id) => bekannt.get(id) === 'TEST'),
@@ -183,7 +183,7 @@ export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestInge
         });
       }
 
-      return serializeToolWrite(async () => {
+      return serializeToolWrite({ body: async () => {
         const nodes = harness.getGraph().nodes;
         // CR-SM-231b / CR-GC-338: das Ergebnis haengt PRO EINTRAG, nicht am Knoten. Ein Lauf,
         // der EINE von zwei Dateien betrifft, faerbt nur diese — „einer rot, einer gruen" ist
@@ -233,10 +233,10 @@ export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestInge
             },
           };
         });
-        const { result, states } = await harness.mutateWithStates(commands);
+        const { result, states } = await harness.mutateWithStates({ commands });
         // Kein Audit-Bypass (CR-GC-232): der Ingest wird geloggt wie jeder gated Write.
         // Das Paar vorher/nachher liefert touchedUids an den Eintrag (CR-GC-1112), wie bei graph_mutate.
-        await recordAudit(input.consumerId, result, commands, { states });
+        await recordAudit({ consumerId: input.consumerId, result, commands, stamps: { states } });
         return GraphTestIngestAnswerSchema.parse({
           applied: result.success ? plan.assignments.length + plan.bindings.length : 0,
           assignments: plan.assignments,
@@ -248,7 +248,7 @@ export function bindGraphTestIngest(ctx: ToolPort): MCPTool<typeof GraphTestInge
           violations: result.violations,
           graphVersion: graphVersion(),
         });
-      });
+      } });
     },
   };
 }

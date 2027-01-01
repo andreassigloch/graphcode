@@ -87,7 +87,7 @@ describe('TEST-nd-im-report: ND-Funde erscheinen im Report-Pfad (CR-GC-442)', ()
   });
 
   it('das Duplikat kommt durchs GATE — ND blockiert keine Mutation (Delta-Semantik unberührt)', async () => {
-    const result = await harness.mutate([
+    const result = await harness.mutate({ commands: [
       {
         op: 'add-node',
         node: {
@@ -98,7 +98,7 @@ describe('TEST-nd-im-report: ND-Funde erscheinen im Report-Pfad (CR-GC-442)', ()
           attributes: { fields: DUP_FIELDS },
         },
       },
-    ]);
+    ] });
 
     expect(result.success).toBe(true);
     expect(result.tier).not.toBe('block');

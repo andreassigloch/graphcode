@@ -118,7 +118,7 @@ describe('TEST-hooks: am echten Gate', () => {
     harness.getHooks().registerHook('pre-commit', () => ({ hookId: 'veto', block: true, message: 'nein' }));
     harness.getHooks().registerHook('post-apply', (d) => void seen.push(d.phase === 'post-apply' ? d.result.tier : null));
 
-    const result = await harness.mutate(validSet);
+    const result = await harness.mutate({ commands: validSet });
 
     expect(result).toMatchObject({ success: false, tier: 'block', mutations: 0 });
     expect(result.violations[0]).toMatchObject({ ruleId: 'pre-commit', message: 'nein' });
@@ -129,7 +129,7 @@ describe('TEST-hooks: am echten Gate', () => {
 
   it('ein hängender Hook blockt am Gate nach dem konfigurierten Timeout; ohne Hook landet derselbe Batch', async () => {
     const id = harness.getHooks().registerHook('pre-commit', () => new Promise<void>(() => { /* hängt */ }));
-    const blocked = await harness.mutate(validSet);
+    const blocked = await harness.mutate({ commands: validSet });
     expect(blocked.success).toBe(false);
     expect(blocked.violations[0]?.message).toBe(`hook ${id} timed out after 100ms`);
 
@@ -140,7 +140,7 @@ describe('TEST-hooks: am echten Gate', () => {
     );
     await ok.initialize();
     try {
-      expect((await ok.mutate(validSet)).success).toBe(true);
+      expect((await ok.mutate({ commands: validSet })).success).toBe(true);
     } finally {
       await ok.close();
     }

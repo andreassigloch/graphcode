@@ -62,7 +62,7 @@ describe('TEST-harness-handle: Zugriffe des Griffs und Uebergabe des Originals',
       { op: 'add-node', node: { uid: `TEST-${n}`, type: 'TEST', name: n, description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: `TEST-${n}`, targetId: `REQ-${n}`, edgeType: 'verify', attributes: {} } },
     ] as unknown as MutateCommand[];
-    const [a, b] = await Promise.all([harness.mutateWithStates(zug('eins')), harness.mutateWithStates(zug('zwei'))]);
+    const [a, b] = await Promise.all([harness.mutateWithStates({ commands: zug('eins') }), harness.mutateWithStates({ commands: zug('zwei') })]);
     expect([a.result.success, b.result.success]).toEqual([true, true]);
     expect(b.states?.before.nodes.map((n) => n.uid)).toContain('REQ-eins');
     expect(harness.getGraph().nodes.map((n) => n.uid)).toEqual(expect.arrayContaining(['REQ-eins', 'REQ-zwei']));

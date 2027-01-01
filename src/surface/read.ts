@@ -552,7 +552,7 @@ export function bindReadTools(ctx: ToolContext) {
       // CR-GC-365 (Weg b): DIE geteilte Traversierung `impactSlice` aus
       // graph-api-core — dieselbe Funktion, die graph-view-edit rendert.
       // Knotengleich zur frueheren Kuzu-Query (Konformanztest im Paket).
-      const slice = await harness.impact(input.id, input.depth);
+      const slice = await harness.impact({ rootId: input.id, depth: input.depth });
       const open = slice.nodes.filter((n) => n.role !== 'blackbox');
       const openIds = new Set(open.map((n) => n.uid));
       const openGraph: Graph = {
@@ -607,7 +607,7 @@ export function bindReadTools(ctx: ToolContext) {
       // callers = incoming dependents; all/traces/tests = full neighbourhood (both),
       // with traces/tests pruned to the relevant edge types afterwards.
       const direction = input.branch === 'callers' ? 'in' : 'both';
-      let subgraph = await harness.subgraph(input.handle, input.depth, direction);
+      let subgraph = await harness.subgraph({ rootId: input.handle, depth: input.depth, direction });
       if (input.branch === 'traces') subgraph = filterByEdgeTypes(subgraph, input.handle, TRACE_EDGE_TYPES);
       else if (input.branch === 'tests') subgraph = filterByEdgeTypes(subgraph, input.handle, TEST_EDGE_TYPES);
       // CR-GC-621: IDENTITAET, nicht die Kontext-Regel. `graph_context` nimmt REQ und SCHEMA aus,

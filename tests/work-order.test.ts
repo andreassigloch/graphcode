@@ -106,10 +106,10 @@ describe('CR-GC-490: der Auftrag erreicht das Mutations-Ergebnis', () => {
     const m = await openMeasured({ graph, systemId: 'wo' });
     try {
       // CR-GC-778: der Auftrag entsteht aus dem Paar, das das Gate herausgibt.
-      const { result, states } = await m.harness.mutateWithStates([
+      const { result, states } = await m.harness.mutateWithStates({ commands: [
         { op: 'delete-edge', edge: { sourceId: 'FUNC-a', targetId: 'MOD-x', edgeType: 'allocate' } },
         { op: 'add-edge', edge: { sourceId: 'FUNC-a', targetId: 'MOD-y', edgeType: 'allocate', attributes: {} } },
-      ]);
+      ] });
       const res = {
         ...result,
         ...zugBericht({ ...states!, policy: m.harness.getMetricPolicy(), probe: false }),

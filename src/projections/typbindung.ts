@@ -14,6 +14,8 @@
  *    einen ACTOR gehören zur Signatur. Offen → der `realRef` am FLOW entscheidet: Er nennt das angesprochene
  *    Symbol, also gehört der FLOW zur Signatur der Funktion, in deren Datei es steht (CR-GC-1253).
  *    Ohne das → die FUNC ist nicht prüfbar.
+ *    Nennt der `realRef` am FLOW ein Symbol im Rumpf der Partner-Funktion, ist es deren Operation und kein Teil
+ *    der Signatur von f, auch in derselben Datei (CR-GC-1254).
  * 2a: Ein Steuerungskanal (`channelRank`) ohne eigenes Symbol am SCHEMA ist keine Signatur (CR-GC-1253).
  * 3. Parameter: je IN-FLOW der Signatur einer, gleiches SCHEMA = ein Parameter, Reihenfolge nach uid.
  *    3a: Je Operation eine Zeile (CR-GC-1253). Die Operation eines FLOW ist das Symbol seines `realRef` in der
@@ -29,12 +31,20 @@
  *    Ebenso eine exportierte Fabrik mit dem Rückgabetyp `MCPTool<…>`: Der Typ des Werkzeugs trägt die Bindung,
  *    die Signatur der Fabrik ist nur sein Einbau (CR-GC-1237).
  *
+ * 8. Ein Symbol, das die Datei nicht selbst exportiert, aber als Methode einer exportierten Klasse oder eines
+ *    exportierten Handle-Typs (`type`, `interface`) trägt, wird über den Träger gebunden:
+ *    `InstanceType<typeof C>['m']` bzw. `T['m']`. Tragen mehrere Träger der Datei den Namen, ist er mehrdeutig
+ *    und wird mit den Fundstellen genannt (CR-GC-1254).
+ * 9. Prozesseinstieg: Hat das Symbol keinen Parameter und die erklärte Rückgabe `void`, gehören die FLOW zu
+ *    ACTOR und externen FUNC nicht zur Signatur (Argumentliste und Ausgabe) (CR-GC-1254).
+ *
  * Rein: Graph, Aufrufe, Abstände und Quelltexte rein (`TypbindungEingabeSchema`), Text der
  * Bindungsdatei und Befunde raus (`TypbindungErgebnisSchema`).
  * Jede Abweichung ist sofort ein Typfehler; eine Ausnahmeliste gibt es nicht (CR-GC-1245).
  *
  * @author andreas@siglochconsulting
  */
+import ts from 'typescript';
 import { z } from 'zod/v4';
 import { OntologyGraph, readFlowSync, readRealRef } from '@sigloch/contracts/se';
 
@@ -105,6 +115,53 @@ const exportiertIn = (text: string, symbol: string): boolean => {
   return new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${sym}\\b|export\\s*\\{[^}]*\\b${sym}\\b`).test(text);
 };
 
+/** Ein exportierter Träger der Datei, der `symbol` als Methode führt (Regel 8). */
+interface Traeger { name: string; klasse: boolean; zeile: number }
+
+function traegerVon(text: string, symbol: string): Traeger[] {
+  const quelle = ts.createSourceFile('quelle.ts', text, ts.ScriptTarget.Latest, true);
+  const treffer: Traeger[] = [];
+  const nimm = (name: string, klasse: boolean, glied: ts.Node): void => {
+    treffer.push({ name, klasse, zeile: quelle.getLineAndCharacterOfPosition(glied.getStart()).line + 1 });
+  };
+  const heisst = (glied: ts.ClassElement | ts.TypeElement): boolean => glied.name !== undefined && ts.isIdentifier(glied.name) && glied.name.text === symbol;
+  const imTyp = (name: string, typ: ts.TypeNode): void => {
+    if (ts.isIntersectionTypeNode(typ)) typ.types.forEach((t) => imTyp(name, t));
+    else if (ts.isTypeLiteralNode(typ)) typ.members.filter((m) => ts.isMethodSignature(m) && heisst(m)).forEach((m) => nimm(name, false, m));
+  };
+  for (const s of quelle.statements) {
+    if (!ts.canHaveModifiers(s) || !ts.getModifiers(s)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+    if (ts.isClassDeclaration(s) && s.name) {
+      for (const m of s.members) {
+        const verdeckt = ts.getCombinedModifierFlags(m) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected);
+        if (ts.isMethodDeclaration(m) && heisst(m) && !verdeckt) nimm(s.name.text, true, m);
+      }
+    } else if (ts.isInterfaceDeclaration(s)) {
+      for (const m of s.members) if (ts.isMethodSignature(m) && heisst(m)) nimm(s.name.text, false, m);
+    } else if (ts.isTypeAliasDeclaration(s)) imTyp(s.name.text, s.type);
+  }
+  return treffer;
+}
+
+/** Steht `innen` im Rumpf der Funktion `aussen` derselben Datei? Dann ist es eine Operation von `aussen`. */
+function imRumpfVon(text: string, aussen: string, innen: string): boolean {
+  const heisst = (n: ts.Node): string | undefined =>
+    (ts.isFunctionDeclaration(n) || ts.isVariableDeclaration(n)) && n.name && ts.isIdentifier(n.name) ? n.name.text : undefined;
+  const sucht = (n: ts.Node, drin: boolean): boolean =>
+    (drin && heisst(n) === innen) || ts.forEachChild(n, (c) => sucht(c, drin || heisst(n) === aussen) || undefined) === true;
+  return sucht(ts.createSourceFile('quelle.ts', text, ts.ScriptTarget.Latest, true), false);
+}
+
+/**
+ * Prozesseinstieg (Regel 9): eine Funktion der Datei ohne Parameter, deren erklärte Rückgabe `void` ist. Was
+ * sie mit einem Akteur tauscht, läuft über Argumentliste und Ausgabe, nicht durch ihre Signatur.
+ */
+function istProzessEinstieg(text: string, symbol: string): boolean {
+  return ts.createSourceFile('quelle.ts', text, ts.ScriptTarget.Latest, true).statements.some(
+    (s) => ts.isFunctionDeclaration(s) && s.name?.text === symbol && s.parameters.length === 0 && /^(void|Promise<void>)$/.test(s.type?.getText() ?? ''),
+  );
+}
+
 export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
   const { graph, rufe, tiefen, quellen, ziel } = TypbindungEingabeSchema.parse(eingabe);
   const aufrufer = aufruferAus(rufe, tiefen);
@@ -148,6 +205,8 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     // Regel 6
     const text = quellen[real.file];
     const istKlasse = text !== undefined && new RegExp(`export\\s+(abstract\\s+)?class\\s+${escape(real.symbol)}\\b`).test(text);
+    // Regel 8: der Träger, über den eine Methode gebunden wird.
+    let traeger: Traeger | null = null;
     if (text !== undefined) {
       const sym = escape(real.symbol);
       const exportiert = exportiertIn(text, real.symbol);
@@ -157,8 +216,17 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
         continue;
       }
       if (!exportiert) {
-        nichtPruefbar(f, new RegExp(`\\b${sym}\\s*:\\s*MCPTool<`).test(text) ? 'MCP-Werkzeug, MCPTool<…> bindet den Typ' : 'nicht exportiert');
-        continue;
+        if (new RegExp(`\\b${sym}\\s*:\\s*MCPTool<`).test(text)) {
+          nichtPruefbar(f, 'MCP-Werkzeug, MCPTool<…> bindet den Typ');
+          continue;
+        }
+        const treffer = traegerVon(text, real.symbol);
+        if (treffer.length !== 1) {
+          const orte = treffer.map((t) => `${t.name}.${real.symbol} (${real.file}:${t.zeile})`).join(', ');
+          nichtPruefbar(f, treffer.length ? `mehrdeutig: ${orte}` : 'nicht exportiert');
+          continue;
+        }
+        traeger = treffer[0];
       }
     }
     // Regel 1 und 2
@@ -168,16 +236,25 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       .filter((t) => t.source === f || t.target === f)
       .map((t) => ({ flow: t.source === f ? t.target : t.source, dir: t.source === f ? ('OUT' as const) : ('IN' as const) }))
       .filter((x) => typeOf(x.flow) === 'FLOW' && istSync(x.flow) && !faehrtMit(x.flow));
+    const einstieg = text !== undefined && istProzessEinstieg(text, real.symbol);
+    const ausserhalb = (p: string): boolean => typeOf(p) === 'ACTOR' || byId.get(p)?.attributes?.['external'] === true;
     const sig: typeof flows = [];
     const offen: string[] = [];
     for (const x of flows) {
       const partner = io.filter((t) => (x.dir === 'IN' ? t.target === x.flow : t.source === x.flow)).map((t) => (x.dir === 'IN' ? t.source : t.target)).filter((p) => p !== f);
       const funcs = partner.filter((p) => typeOf(p) === 'FUNC');
+      if (einstieg && partner.length > 0 && partner.every(ausserhalb)) continue; // Regel 9
       if (funcs.length === 0) {
         if (partner.some((p) => typeOf(p) === 'ACTOR')) sig.push(x);
         else offen.push(`${x.flow} ohne Partner`);
         continue;
       }
+      // Eine Operation im Rumpf des Partners gehört dem Partner, gleich wer nach Kette oder Code ruft.
+      const innen = angesprochen(x.flow);
+      if (text !== undefined && innen !== null && innen.file === real.file && innen.symbol !== real.symbol && funcs.some((p) => {
+        const r = ref(byId.get(p)?.attributes);
+        return r !== null && r.file === innen.file && imRumpfVon(text, r.symbol, innen.symbol);
+      })) continue;
       const rufer = new Set(funcs.map((p) => aufrufer(f, p)));
       if (rufer.size === 1 && rufer.has(f)) continue; // Aufruf von f
       if (![...rufer].some((r) => r === f || r === null)) { sig.push(x); continue; }
@@ -213,6 +290,12 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       return `z.infer<typeof ${alias}>`;
     };
     const fn = `fn_${kennung(f)}`;
+    // Regel 8: Eine Methode hat kein eigenes Importsymbol; ihr Typ steht am Träger.
+    const deklariere = (alias: string, t: Traeger, glied: string): void => {
+      const name = `traeger_${kennung(f)}`;
+      importiere(importPfad(real.file, ziel), t.name, name);
+      zeilen.push(`declare const ${alias}: ${t.klasse ? `InstanceType<typeof ${name}>` : name}['${glied}'];`);
+    };
     befunde.push({ func: f, klasse: 'gebunden' });
     for (const op of operationen) {
       const eigen = op === real.symbol;
@@ -225,7 +308,16 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
       zeilen.push(`// ${f} — ${real.file}#${op}`);
       // Regel 3b
       let wert = fn;
-      if (eigen) importiere(importPfad(real.file, ziel), real.symbol, fn);
+      if (traeger) {
+        if (eigen) deklariere(fn, traeger, op);
+        else if (text !== undefined && exportiertIn(text, op)) {
+          wert = `fn_${name}`;
+          importiere(importPfad(real.file, ziel), op, wert);
+        } else {
+          wert = `op_${name}`;
+          deklariere(wert, traeger, op);
+        }
+      } else if (eigen) importiere(importPfad(real.file, ziel), real.symbol, fn);
       else if (text !== undefined && exportiertIn(text, op)) {
         wert = `fn_${name}`;
         importiere(importPfad(real.file, ziel), op, wert);

@@ -85,21 +85,21 @@ describe('CR-GC-719 Surface-Verträge', () => {
 
   describe('SCHEMA-mutate-result (graphcode als Erzeuger)', () => {
     it('angewandt, geblockt und dryRun: jede Verdict-Variante des Gates erfüllt den Vertrag', async () => {
-      const applied = await harness.mutate(validSet);
+      const applied = await harness.mutate({ commands: validSet });
       expect(applied.success).toBe(true);
       expect(MutateResultSchema.safeParse(applied).success).toBe(true);
 
-      const blocked = await harness.mutate(lonelyReq);
+      const blocked = await harness.mutate({ commands: lonelyReq });
       expect(blocked.success).toBe(false);
       expect(blocked.tier).toBe('block');
       expect(MutateResultSchema.safeParse(blocked).success).toBe(true);
 
-      const preview = await harness.mutate(lonelyReq, { dryRun: true } as never);
+      const preview = await harness.mutate({ commands: lonelyReq, dryRun: true });
       expect(MutateResultSchema.safeParse(preview).success).toBe(true);
     });
 
     it('ein Verdict mit unbekanntem tier, ohne Mutationszahl oder mit fremdem Befund ist keins', async () => {
-      const applied = await harness.mutate(validSet);
+      const applied = await harness.mutate({ commands: validSet });
       expect(MutateResultSchema.safeParse({ ...applied, tier: 'vielleicht' }).success).toBe(false);
       const { mutations: _m, ...ohneZahl } = applied;
       expect(MutateResultSchema.safeParse(ohneZahl).success).toBe(false);

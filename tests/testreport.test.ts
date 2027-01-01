@@ -100,7 +100,7 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
     writeFileSync(join(repoRoot, 'tests/ran.test.ts'), "it('a', () => {});\n");
     writeFileSync(join(repoRoot, 'tests/never.test.ts'), "it('a', () => {});\n");
     writeFileSync(join(repoRoot, 'tests/ran-visual.spec.ts'), "it('a', () => {});\n");
-    expect((await harness.mutate(SEED)).success).toBe(true);
+    expect((await harness.mutate({ commands: SEED })).success).toBe(true);
     tools = bindToolsToHarness(harness);
   });
 
@@ -116,7 +116,7 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
     // grüner Lauf, verschwundene Evidenz, VR-01 dauerhaft `pending`.
     expect(
       (
-        await harness.mutate([
+        await harness.mutate({ commands: [
           {
             op: 'update-node',
             node: {
@@ -130,7 +130,7 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
               },
             },
           },
-        ])
+        ] })
       ).success,
     ).toBe(true);
 

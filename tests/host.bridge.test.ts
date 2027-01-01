@@ -135,7 +135,7 @@ describe('TEST-readonly-bridge: host owns Kuzu and serves a read-only SSE surfac
       { op: 'add-node', node: { uid: 'TEST-hb-01', type: 'TEST', name: 'Host bridge test', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-hb-01', targetId: 'REQ-hb-01', edgeType: 'verify', attributes: {} } },
     ];
-    const result = await bridge.getHarness().mutate(commands);
+    const result = await bridge.getHarness().mutate({ commands });
     expect(result.success).toBe(true);
 
     // Read until exactly one invalidate frame has arrived.

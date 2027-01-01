@@ -55,9 +55,12 @@ export interface HostSocket {
   close(): Promise<void>;
 }
 
+/** Ein Werkzeugregister, soweit der Socket und der Proxy es rufen: je Name ein Handler. */
+const RufbaresRegisterSchema = z.record(z.string(), z.object({ handler: z.function({ input: [z.any()], output: z.promise(z.unknown()) }) }));
+
 /** SCHEMA-host-socket-anfrage: das Werkzeugregister, der Socket-Pfad und der Live-Feed (CR-GC-1253). */
 export const HostSocketAnfrageSchema = z.object({
-  registry: z.record(z.string(), z.object({ handler: z.function({ input: [z.any()], output: z.promise(z.unknown()) }) })),
+  registry: RufbaresRegisterSchema,
   socketPath: z.string().min(1),
   feed: z
     .object({
@@ -194,6 +197,45 @@ export function promoteNurMitAktuellemCode(
   };
 }
 
+/** Die Anfrage an `dispatch` (SCHEMA-proxy-ruf-anfrage, CR-GC-1254): ein Werkzeugruf eines Proxys. */
+export const ProxyRufAnfrageSchema = z.object({
+  tool: z.string(),
+  input: z.unknown(),
+  socketPath: z.string(),
+  /** Neuwahl, wenn der Host nicht mehr antwortet. */
+  promote: z.function({ input: [], output: z.promise(RufbaresRegisterSchema) }).optional(),
+  /** Nach der Neuwahl das eigene Register; der Halter gehört der Proxy-Registry. */
+  lokal: z.object({ register: RufbaresRegisterSchema.nullable() }),
+});
+
+/** Die Antwort von `dispatch` (SCHEMA-proxy-ruf-antwort): was das gerufene Werkzeug zurückgibt. */
+export const ProxyRufAntwortSchema = z.unknown();
+
+/** Die Anfrage an `buildProxyRegistry` (SCHEMA-proxy-bau-anfrage, CR-GC-1254): Socket und Neuwahl. */
+export const ProxyBauAnfrageSchema = z.object({
+  socketPath: z.string(),
+  /** Neuwahl, wenn der Host nicht mehr antwortet. */
+  promote: z.function({ input: [], output: z.promise(RufbaresRegisterSchema) }).optional(),
+});
+
+/** Werkzeug rufen: über den Socket zum Host, nach einer Neuwahl lokal. */
+export async function dispatch({ tool, input, socketPath, promote, lokal }: z.infer<typeof ProxyRufAnfrageSchema>): Promise<unknown> {
+  if (lokal.register) return lokal.register[tool].handler(input);
+  try {
+    // connectWithRetry inside callHost IS the reconnect attempt.
+    return await callHost(socketPath, tool, input);
+  } catch (err) {
+    if (!isDeadSocket(err)) throw err;
+    if (!promote) throw new HostGoneError(socketPath, (err as Error).message);
+    try {
+      lokal.register = await promote(); // re-election: CR-218 stale reclaim makes the lock winnable
+    } catch (electionErr) {
+      throw new HostGoneError(socketPath, `${(err as Error).message}; re-election failed: ${(electionErr as Error).message}`);
+    }
+    return lokal.register[tool].handler(input);
+  }
+}
+
 /**
  * The proxy's tool surface: the SAME registry shape (names, descriptions, Zod
  * input schemas) as the host binds — taken from `bindToolsToHarness` itself so
@@ -206,10 +248,7 @@ export function promoteNurMitAktuellemCode(
  * over the (now reclaimable) store and continue locally. Without `promote`, a
  * dead socket is a clear `HostGoneError`.
  */
-export function buildProxyRegistry(opts: {
-  socketPath: string;
-  promote?: () => Promise<MCPToolRegistry>;
-}): MCPToolRegistry {
+export function buildProxyRegistry(opts: z.infer<typeof ProxyBauAnfrageSchema>): MCPToolRegistry {
   // Der Prototyp macht die Vorlage zu einem Harness (`instanceof`), jeder Zugriff darauf wirft.
   const unboundHarness = new Proxy<GraphCodeHarness>(
     Object.create(GraphCodeHarness.prototype),
@@ -230,32 +269,12 @@ export function buildProxyRegistry(opts: {
   const template = bindToolsToHarness(unboundHarness, unboundLog, { template: true });
 
   // After a successful promotion the proxy IS the host — dispatch goes local.
-  let local: MCPToolRegistry | null = null;
-
-  async function dispatch(tool: string, input: unknown): Promise<unknown> {
-    if (local) return local[tool].handler(input);
-    try {
-      // connectWithRetry inside callHost IS the reconnect attempt.
-      return await callHost(opts.socketPath, tool, input);
-    } catch (err) {
-      if (!isDeadSocket(err)) throw err;
-      if (!opts.promote) throw new HostGoneError(opts.socketPath, (err as Error).message);
-      try {
-        local = await opts.promote(); // re-election: CR-218 stale reclaim makes the lock winnable
-      } catch (electionErr) {
-        throw new HostGoneError(
-          opts.socketPath,
-          `${(err as Error).message}; re-election failed: ${(electionErr as Error).message}`,
-        );
-      }
-      return local[tool].handler(input);
-    }
-  }
+  const lokal: z.infer<typeof ProxyRufAnfrageSchema>['lokal'] = { register: null };
 
   return Object.fromEntries(
     Object.entries(template).map(([name, tool]) => [
       name,
-      { ...tool, handler: (input: unknown) => dispatch(name, input) },
+      { ...tool, handler: (input: unknown) => dispatch({ tool: name, input, socketPath: opts.socketPath, promote: opts.promote, lokal }) },
     ]),
   );
 }

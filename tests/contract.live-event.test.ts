@@ -82,7 +82,7 @@ describe('TEST-live-event-contract: LiveUpdateEvent schema is the single SSE con
         { op: 'add-node', node: { uid: 'TEST-lec-01', type: 'TEST', name: 'Live event contract test', description: '', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'TEST-lec-01', targetId: 'REQ-lec-01', edgeType: 'verify', attributes: {} } },
       ];
-      const res = await harness.mutate(commands);
+      const res = await harness.mutate({ commands });
       expect(res.success).toBe(true);
 
       expect(captured).toHaveLength(1);

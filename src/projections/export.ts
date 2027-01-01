@@ -180,7 +180,7 @@ export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputS
     // nicht gibt. Der Export ist selbst ein Schreibzug: er setzt die Marke zurück.
     async handler(raw) {
       const input = GraphExportInputSchema.parse(raw);
-      return ctx.serializeToolWrite(async () => {
+      return ctx.serializeToolWrite({ body: async () => {
         const graph = harness.getGraph();
         const repoRoot = harness.getRepoRoot();
         const name = input.name ?? harness.getScope().systemId;
@@ -302,7 +302,7 @@ export function bindGraphExport(ctx: ToolPort): MCPTool<typeof GraphExportInputS
           views: written,
           ...(unfedMutations > 0 ? { unfedMutations } : {}),
         });
-      });
+      } });
     },
   };
 }

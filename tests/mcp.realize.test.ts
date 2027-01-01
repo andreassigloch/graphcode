@@ -60,7 +60,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
     writeFileSync(join(repoRoot, 'tests/x.test.ts'), "it('a', () => {});\n");
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    await harness.mutate(SPEC);
+    await harness.mutate({ commands: SPEC });
   });
 
   afterEach(async () => {
@@ -102,9 +102,9 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
   // CR-211: SCHEMA realRef (R-26) auf demselben Weg.
   it('bindet eine SCHEMA-realRef; R-26 schliesst', async () => {
     const tools = bindToolsToHarness(harness);
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'SCHEMA-x', type: 'SCHEMA', name: 'evt', description: '', attributes: {} } },
-    ]);
+    ] });
     const out = await tools.graph_mutate.handler({
       formatE: fe('### SCHEMA', '~ SCHEMA-x', `@realRef ${ref({ file: 'src/se/ontology.ts', symbol: 'EventSchema' })}`),
     });
@@ -124,7 +124,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
     const entwurf = makeHarness(entwurfRoot);
     try {
       await entwurf.initialize();
-      await entwurf.mutate(SPEC.filter((c) => c.op !== 'add-node' || c.node.uid !== 'FN-begonnen'));
+      await entwurf.mutate({ commands: SPEC.filter((c) => c.op !== 'add-node' || c.node.uid !== 'FN-begonnen') });
       const bindingRules = (h: GraphCodeHarness) => h.evaluateRules().filter((v) => ['R-19', 'R-20', 'R-26'].includes(v.ruleId));
       expect(bindingRules(entwurf)).toEqual([]); // Entwurf: nicht gestellt
 
@@ -149,9 +149,9 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
 
   it('mehrere Bindungen in EINEM Batch — ein Audit-Eintrag, alle Verweise geschlossen', async () => {
     const tools = bindToolsToHarness(harness);
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'FN-y', type: 'FUNC', name: 'Do y', description: '', attributes: {} } },
-    ]);
+    ] });
     const vorher = readAuditLines(repoRoot);
     const out = await tools.graph_mutate.handler({
       formatE: fe(

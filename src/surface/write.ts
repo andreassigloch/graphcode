@@ -345,14 +345,14 @@ export async function mutiereAmGate({
   if (!istToolContext(ctx)) throw new Error('[mutiereAmGate] ctx is not a ToolContext');
   const { harness, graphVersion, recordAudit, recordPreview, serializeToolWrite, occReject } = ctx;
   const input = GraphMutateInputSchema.parse(eingabe);
-  const answer = await serializeToolWrite(async () => {
+  const answer = await serializeToolWrite({ body: async () => {
     // CR-GC-943: der genannte Skill muss eine Skill-Datei des Repos sein — sonst waere er wieder ein
     // freies Etikett. Die Ablehnung steht im Log, ohne Skill: der Name ist ja keiner.
     const skill = input.skill === undefined ? undefined : skillNames(harness.getRepoRoot()).get(input.skill);
     if (input.skill !== undefined && skill === undefined) {
       const result = blocked('SKILL', `unbekannter Skill "${input.skill}": kein Skill unter ${COMMANDS_DIR}. Den Namen der Skill-Datei nennen oder das Feld weglassen.`);
       if (input.dryRun) await recordPreview(input.consumerId, result, []);
-      else await recordAudit(input.consumerId, result, []);
+      else await recordAudit({ consumerId: input.consumerId, result, commands: [] });
       return { ...result, graphVersion: graphVersion() };
     }
     // Format-E-Decode VOR dem Gate: ein Parse-Fehler ist ein Block-Verdict,
@@ -371,14 +371,14 @@ export async function mutiereAmGate({
       // ITEM-2026-604: im Probelauf ist er eine PROBE (validate), wie jedes andere dryRun-Verdict —
       // sonst zaehlt eine geblockte Best-of-N-Probe als Schreibversuch.
       if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
-      else await recordAudit(input.consumerId, result, [], { skill });
+      else await recordAudit({ consumerId: input.consumerId, result, commands: [], stamps: { skill } });
       return { ...result, graphVersion: graphVersion() };
     }
     const ergebnisse = gesetzteErgebnisse(harness.getGraph(), commands);
     if (ergebnisse.length > 0) {
       const result = blocked('ERGEBNIS', `graph_mutate setzt kein Ergebnisfeld (result, ranAt, evidence) neu oder anders; das schreibt graph_test_ingest: ${ergebnisse.join('; ')}. Unveraendert mitschicken oder weglassen.`);
       if (input.dryRun) await recordPreview(input.consumerId, result, [], skill);
-      else await recordAudit(input.consumerId, result, [], { skill });
+      else await recordAudit({ consumerId: input.consumerId, result, commands: [], stamps: { skill } });
       return { ...result, graphVersion: graphVersion() };
     }
     const stale = await occReject(input.consumerId, input.baseVersion, commands, skill);
@@ -403,7 +403,7 @@ export async function mutiereAmGate({
     // CR-GC-778: die Berichte zum Zug rechnet diese Schicht aus dem Paar, das das Gate herausgibt.
     // CR-GC-790: `metricsAfter` nur im Probelauf, die geaenderten Zeilen der Kennzahlen danach —
     // im Probelauf der einzige Ort dafuer, nach dem Schreiben zeigt sie `graph_metrics`.
-    const outcome = await harness.mutateWithStates(commands, { dryRun: input.dryRun, modus });
+    const outcome = await harness.mutateWithStates({ commands, dryRun: input.dryRun, modus });
     // Ein geblockter Zug hat kein Paar und bleibt ohne Bericht.
     const bericht = outcome.states ? zugBericht({ ...outcome.states, policy: harness.getMetricPolicy(), probe: input.dryRun }) : {};
     const result = { ...outcome.result, ...bericht };
@@ -429,13 +429,13 @@ export async function mutiereAmGate({
     // graph_suggest gelieferter Template-Edit war.
     // Nachher-Messung einmal, nur bei Anwendung: sie speist respondsTo UND den Bindungsreport.
     const afterAll = result.success ? harness.evaluateRules() : null;
-    await recordAudit(input.consumerId, result, commands, {
+    await recordAudit({ consumerId: input.consumerId, result, commands, stamps: {
       respondsTo: afterAll ? resolvedViolations(respondsBaseline!, afterAll) : [],
       editSource: ctx.classifyEditSource(commands),
       skill,
       // CR-GC-1072: was der Zug berührt hat, aus dem Paar des Gates — der Leser der OCC-Ablehnung rechnet nicht nach.
       states: outcome.states,
-    });
+    } });
     const out = dropSilentAdvisories(input.violations === 'full' ? result : summarizeViolations(result));
     // CR-GC-1169: die offenen Punkte fahren fuer den AGENTEN mit (Gummibandsteuerung) — aufschieben darf er sie,
     // uebergehen nicht. Nichts davon geht ins Eingabefeld. Nur nach Anwendung; bei Ablehnung ist das Urteil der Kanal.
@@ -456,7 +456,7 @@ export async function mutiereAmGate({
       ...(afterAll ? refsReport(respondsBaseline!, afterAll) : {}),
       ...offenePunkte,
     };
-  });
+  } });
   // CR-GC-985: die Antwort quert die Grenze zum Agenten — der Erzeuger prueft sie (RC-04). Zurueck geht das
   // Original, keine geparste Kopie; ein Bruch wirft, statt als gueltige Antwort durchzugehen.
   GraphMutateAnswerSchema.parse(answer);
@@ -500,7 +500,7 @@ export function bindWriteTools(ctx: ToolContext) {
     inputSchema: GraphMergeInputSchema,
     async handler(input) {
       const log = isAbsolute(input.log) ? input.log : join(harness.getRepoRoot(), input.log);
-      return serializeToolWrite(async () => {
+      return serializeToolWrite({ body: async () => {
         // CR-GC-434: respondsTo per replayed batch — the batches are sequential, so
         // each batch's before-state is the previous batch's after-state. editSource
         // stays ABSENT: the batch was authored on the branch, this session cannot
@@ -517,10 +517,10 @@ export function bindWriteTools(ctx: ToolContext) {
             ? undefined
             : async (result: MutateResult, commands: MutateCommand[], states: GateOutcome['states']) => {
                 const after = harness.evaluateRules();
-                await recordAudit(input.consumerId, result, commands, {
+                await recordAudit({ consumerId: input.consumerId, result, commands, stamps: {
                   respondsTo: result.success ? resolvedViolations(mergeBaseline!, after) : [],
                   states,
-                });
+                } });
                 mergeBaseline = after;
               },
         });
@@ -528,7 +528,7 @@ export function bindWriteTools(ctx: ToolContext) {
         // working copy — restore it from the (untouched) disk store.
         if (input.dryRun) await harness.loadGraph();
         return { ...report, graphVersion: graphVersion() };
-      });
+      } });
     },
   };
 
@@ -547,7 +547,7 @@ export function bindWriteTools(ctx: ToolContext) {
     inputSchema: GraphReseedInputSchema,
     async handler(raw) {
       const input = GraphReseedInputSchema.parse(raw);
-      const { nodes, edges } = await harness.reseed(input.path);
+      const { nodes, edges } = await harness.reseed({ relPath: input.path });
       return { reseeded: true as const, nodes, edges };
     },
   };

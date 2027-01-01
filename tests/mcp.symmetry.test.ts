@@ -72,7 +72,7 @@ describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {
     const mcpResult = await registry['graph_mutate'].handler({ formatE: alsFormatE(commands), consumerId: 'test' });
 
     // Path (b): direct harness call
-    const directResult = await harnessB.mutate(commands);
+    const directResult = await harnessB.mutate({ commands });
 
     expect(mcpResult.success).toBe(directResult.success);
     expect(mcpResult.tier).toBe(directResult.tier);
@@ -92,7 +92,7 @@ describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {
 
     const registry = bindToolsToHarness(harnessA);
     const mcpResult = await registry['graph_mutate'].handler({ formatE: alsFormatE(commands), consumerId: 'test' });
-    const directResult = await harnessB.mutate(commands);
+    const directResult = await harnessB.mutate({ commands });
 
     expect(mcpResult.success).toBe(false);
     expect(directResult.success).toBe(false);

@@ -69,7 +69,7 @@ describe('Gate-Ablehnung (CR-GC-1052)', () => {
       { op: 'add-node', node: { uid: 'XX-a', type: 'GIBTS-NICHT', name: 'a', description: 'a', attributes: {} } },
       { op: 'add-node', node: { uid: 'XX-b', type: 'GIBTS-NICHT', name: 'b', description: 'b', attributes: {} } },
     ];
-    const result = await harness.mutate(commands);
+    const result = await harness.mutate({ commands });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
     expect(result.appliedCommands).toBe(0);

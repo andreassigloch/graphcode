@@ -1,11 +1,11 @@
 /**
  * TEST-skill-import-code-nennt-verb (CR-GC-877) — verifies REQ-skill-import-code-nennt-verb:
  * Die Command-Datei von se:import-code weist den Agenten an, das CLI-Verb aufzurufen, das
- * src/cli.ts registriert, und nennt das Werkzeug, mit dem der Import den Stand committet.
+ * src/surface/cli-dispatch.ts registriert, und nennt das Werkzeug, mit dem der Import den Stand committet.
  *
  * Die Werte kommen aus Datei und Code, nicht aus einer Liste im Test:
  * - das Verb steht im Aufruf `npx @sigloch/graphcode <verb>` der Command-Datei;
- * - die Registrierung ist ein `case '<verb>':` in `main` (src/cli.ts);
+ * - die Registrierung ist ein `case '<verb>':` in `main` (src/surface/cli-dispatch.ts);
  * - das Werkzeug ist `graph_export`: `executeImportCode` ruft es über seine Anbindung `bindGraphExport`
  *   (src/surface/import-code-verb.ts), den Namen trägt die Anbindung selbst (src/projections/export.ts).
  */
@@ -35,12 +35,12 @@ export function pruefeSkill(skillText: string, cliQuelle: string, verbQuelle: st
   return { verb, verbImCli, werkzeug, werkzeugInDatei };
 }
 
-const CLI = read('src/cli.ts');
+const CLI = read('src/surface/cli-dispatch.ts');
 const VERB = read('src/surface/import-code-verb.ts');
 const SKILL_PFAD = '.claude/commands/se/import-code.md';
 
 describe('TEST-skill-import-code-nennt-verb: se:import-code nennt das registrierte Verb (CR-GC-877)', () => {
-  it('die Command-Datei ruft das Verb import-code, und src/cli.ts registriert es', () => {
+  it('die Command-Datei ruft das Verb import-code, und src/surface/cli-dispatch.ts registriert es', () => {
     const b = pruefeSkill(read(SKILL_PFAD), CLI, VERB);
     expect(b.verb).toBe('import-code');
     expect(b.verbImCli).toBe(true);

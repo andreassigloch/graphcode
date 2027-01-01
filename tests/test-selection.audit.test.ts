@@ -216,7 +216,7 @@ describe('Parität: Store-Pfad und Snapshot-Pfad sehen dasselbe', () => {
   });
 
   it('harness.testImpact() liefert denselben Knotensatz wie impactedTests() über den geladenen Graphen', async () => {
-    const viaStore = await harness.testImpact(['MOD-1'], 1);
+    const viaStore = await harness.testImpact({ changeSet: ['MOD-1'], depth: 1 });
     const loaded = await harness.getStore().loadGraph(harness.getScope());
     const viaFunction = impactedTests({ graph: loaded, changeSet: ['MOD-1'], depth: 1 });
 

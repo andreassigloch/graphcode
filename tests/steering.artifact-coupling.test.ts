@@ -126,7 +126,7 @@ describe('T-B4 (CR-GC-353): a rule finding and a document gap are the same fact'
     const batch = scriptedActor({ dimension: 'artifact', ruleId, elementIds: [elementId] }, seq);
     expect(batch, `no scripted repair for ${ruleId} — the test would measure nothing`).not.toBeNull();
     legeTestdateien(tmp, batch as MutateCommand[]);
-    const res = await harness.mutate(batch as MutateCommand[]);
+    const res = await harness.mutate({ commands: batch as MutateCommand[] });
     expect(res.success, `gate rejected the repair for ${ruleId}: ${JSON.stringify(res.violations)}`).toBe(true);
   }
 
@@ -253,9 +253,9 @@ describe('T-B4 im Entwurf: das ICD markiert R-26 genau, wo die Regel gestellt is
   });
 
   it('nach der ersten Bindung: das andere SCHEMA ist am Gate offen UND im ICD markiert', async () => {
-    const res = await harness.mutate([
+    const res = await harness.mutate({ commands: [
       { op: 'update-node', node: { uid: 'SCHEMA-a', type: 'SCHEMA', attributes: { realRef: { file: 'src/a.ts', symbol: 'A' } } } },
-    ]);
+    ] });
     expect(res.success).toBe(true);
     expect(r26()).toEqual(['SCHEMA-b']);
     expect(markedUids(icd(), MARKER)).toEqual(['SCHEMA-b']);

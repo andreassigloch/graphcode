@@ -33,9 +33,9 @@ for await (const zeile of rl) {
     process.exit(0);
   }
   if (auftrag === 'hub') {
-    const r = await harness.mutate([
+    const r = await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'MOD-hub', type: 'MOD', name: 'hub', description: '', attributes: {} } },
-    ]);
+    ] });
     sag({ ok: r.success });
     continue;
   }
@@ -43,10 +43,10 @@ for await (const zeile of rl) {
     try {
       for (let i = 0; i < Number(n); i++, seq++) {
         const uid = `MOD-${tag}-${seq}`;
-        const r = await harness.mutate([
+        const r = await harness.mutate({ commands: [
           { op: 'add-node', node: { uid, type: 'MOD', name: uid, description: '', attributes: {} } },
           { op: 'add-edge', edge: { sourceId: 'MOD-hub', targetId: uid, edgeType: 'compose', attributes: {} } },
-        ]);
+        ] });
         if (!r.success) throw new Error('Gate lehnt ab');
       }
       sag({ ok: true });

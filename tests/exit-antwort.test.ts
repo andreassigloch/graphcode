@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { exitIstAntwort } from '../scripts/retro-kpi.mjs';
 
-const cli = readFileSync(join(__dirname, '..', 'src', 'cli.ts'), 'utf8');
+const cli = readFileSync(join(__dirname, '..', 'src', 'surface', 'cli-dispatch.ts'), 'utf8');
 
 describe('TEST-exit-antwort (CR-GC-1110)', () => {
   it('Prämisse: cli.ts beendet status mit 1, wenn der Zustand nicht gesund ist', () => {

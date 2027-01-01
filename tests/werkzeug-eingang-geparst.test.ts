@@ -40,7 +40,7 @@ describe('TEST-werkzeug-eingang-geparst', () => {
       op: 'add-node',
       node: { uid: `MOD-m${i}`, type: 'MOD', name: `m${i}`, description: '', attributes: {} },
     }));
-    const applied = await harness.mutate(commands);
+    const applied = await harness.mutate({ commands });
     expect(applied.success, JSON.stringify(applied.violations.slice(0, 2))).toBe(true);
   });
 

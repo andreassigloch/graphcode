@@ -183,7 +183,7 @@ describe('executeImportCode (CR-GC-298)', () => {
       const harness = await createHarness({ repoRoot, scope: { workspaceId: 'check', systemId: 'check' } });
       await harness.initialize();
       const sysUid = harness.getGraph().nodes.find((n) => n.type === 'SYS')!.uid;
-      await harness.mutate([
+      await harness.mutate({ commands: [
         {
           op: 'update-node',
           node: {
@@ -194,7 +194,7 @@ describe('executeImportCode (CR-GC-298)', () => {
             attributes: { status: 'draft', analysisFreshness: { conops: { graphVersion: 3 } } },
           },
         },
-      ]);
+      ] });
       await harness.close();
 
       await executeImportCode({ repoRoot });
@@ -227,7 +227,7 @@ describe('executeImportCode (CR-GC-298)', () => {
       await harness.initialize();
       const sysUid = harness.getGraph().nodes.find((n) => n.type === 'SYS')!.uid;
       const funcA = harness.getGraph().nodes.find((n) => n.type === 'FUNC' && n.name === 'funcA')!.uid;
-      const setup = await harness.mutate([
+      const setup = await harness.mutate({ commands: [
         { op: 'add-node', node: { uid: 'ACTOR-nutzer', type: 'ACTOR', name: 'Nutzer', description: '', attributes: { status: 'draft' } } },
         { op: 'add-node', node: { uid: 'UC-rechnen', type: 'UC', name: 'Rechnen', description: 'Warum es das System gibt.', attributes: { status: 'draft' } } },
         { op: 'add-node', node: { uid: 'REQ-ergebnis', type: 'REQ', name: 'Ergebnis als Text', description: '', attributes: { status: 'draft', kinds: ['functional'] } } },
@@ -248,7 +248,7 @@ describe('executeImportCode (CR-GC-298)', () => {
         { op: 'add-edge', edge: { sourceId: 'FCHAIN-rechnen', targetId: funcA, edgeType: 'compose', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'ACTOR-nutzer', targetId: 'FLOW-eingabe', edgeType: 'io', attributes: {} } },
         { op: 'add-edge', edge: { sourceId: 'FLOW-eingabe', targetId: funcA, edgeType: 'io', attributes: {} } },
-      ]);
+      ] });
       await harness.close();
       expect(setup.violations.filter((v) => v.severity === 'error')).toEqual([]);
       expect(setup.success).toBe(true);

@@ -54,7 +54,7 @@ describe('TEST-gate-testref-fehlende-datei (CR-GC-1194)', () => {
   });
 
   it('neuer TEST mit testRef auf fehlende Datei: block, nennt TEST und Pfad, nichts angewandt', async () => {
-    const r = await harness.mutate([lege('TEST-x', [ref('tests/fehlt.test.ts')])]);
+    const r = await harness.mutate({ commands: [lege('TEST-x', [ref('tests/fehlt.test.ts')])] });
     expect(r.success).toBe(false);
     expect(r.tier).toBe('block');
     const v = r.violations.find((x) => x.ruleId === 'STRUCT');
@@ -65,38 +65,38 @@ describe('TEST-gate-testref-fehlende-datei (CR-GC-1194)', () => {
   });
 
   it('derselbe Zug als dryRun: gleiches Urteil', async () => {
-    const r = await harness.mutate([lege('TEST-x', [ref('tests/fehlt.test.ts')])], { dryRun: true });
+    const r = await harness.mutate({ commands: [lege('TEST-x', [ref('tests/fehlt.test.ts')])], dryRun: true });
     expect(r.success).toBe(false);
     expect(r.violations.some((x) => x.ruleId === 'STRUCT' && x.message.includes('tests/fehlt.test.ts'))).toBe(true);
   });
 
   it('Alteintrag vorhanden, zweiter neuer Eintrag auf fehlende Datei: block', async () => {
-    expect((await harness.mutate([lege('TEST-x', [ref('tests/da.test.ts')])])).success).toBe(true);
-    const r = await harness.mutate([aendere('TEST-x', [ref('tests/da.test.ts'), ref('tests/fehlt.test.ts')])]);
+    expect((await harness.mutate({ commands: [lege('TEST-x', [ref('tests/da.test.ts')])] })).success).toBe(true);
+    const r = await harness.mutate({ commands: [aendere('TEST-x', [ref('tests/da.test.ts'), ref('tests/fehlt.test.ts')])] });
     expect(r.success).toBe(false);
     expect(r.violations.some((x) => x.ruleId === 'STRUCT' && x.message.includes('tests/fehlt.test.ts'))).toBe(true);
   });
 
   it('ein Verzeichnis statt einer Datei zaehlt als fehlend', async () => {
-    const r = await harness.mutate([lege('TEST-x', [ref('tests')])]);
+    const r = await harness.mutate({ commands: [lege('TEST-x', [ref('tests')])] });
     expect(r.success).toBe(false);
   });
 
   it('Alteintrag auf fehlende Datei + nur Namensaenderung: angewandt, keine Ablehnung', async () => {
     await harness.importGraph(ALT);
-    const r = await harness.mutate([aendere('TEST-alt', [ref('tests/fehlt.test.ts')], 'neuer Name')]);
+    const r = await harness.mutate({ commands: [aendere('TEST-alt', [ref('tests/fehlt.test.ts')], 'neuer Name')] });
     expect(r.success).toBe(true);
     expect(r.violations.some((x) => x.ruleId === 'STRUCT')).toBe(false);
   });
 
   it('Alteintrag + neue vorhandene Datei: angewandt', async () => {
     await harness.importGraph(ALT);
-    const r = await harness.mutate([aendere('TEST-alt', [ref('tests/fehlt.test.ts'), ref('tests/da.test.ts')])]);
+    const r = await harness.mutate({ commands: [aendere('TEST-alt', [ref('tests/fehlt.test.ts'), ref('tests/da.test.ts')])] });
     expect(r.success).toBe(true);
   });
 
   it('tool manuell ist ausgenommen', async () => {
-    const r = await harness.mutate([lege('TEST-m', [{ file: 'docs/protokoll.md', tool: 'manuell' }])]);
+    const r = await harness.mutate({ commands: [lege('TEST-m', [{ file: 'docs/protokoll.md', tool: 'manuell' }])] });
     expect(r.success).toBe(true);
   });
 
@@ -106,7 +106,7 @@ describe('TEST-gate-testref-fehlende-datei (CR-GC-1194)', () => {
     const h = await baue(weg, store);
     rmSync(weg, { recursive: true, force: true }); // das Repo-Verzeichnis verschwindet nach dem Start
     try {
-      const r = await h.mutate([lege('TEST-x', [ref('tests/fehlt.test.ts')])]);
+      const r = await h.mutate({ commands: [lege('TEST-x', [ref('tests/fehlt.test.ts')])] });
       expect(r.success).toBe(true);
       const w = r.violations.find((x) => x.severity === 'warning' && x.message.includes('nicht geprüft'));
       expect(w).toBeDefined();

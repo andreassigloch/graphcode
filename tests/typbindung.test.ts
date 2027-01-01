@@ -162,6 +162,57 @@ describe('typbindungen (CR-GC-1026)', () => {
     expect(grund('Aus')).toBeUndefined();
   });
 
+  // CR-GC-1254: Methoden exportierter Klassen und Handle-Typen werden über ihren Träger gebunden.
+  const mitF = (ersatz: string) => ({ 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', ersatz) });
+  const erzeugeF = (ersatz: string) => typbindungen({ ...basis, quellen: mitF(ersatz), graph: vorlage() });
+  const signatur = 'export const _FUNC_f: (p1: z.infer<typeof Ein_SCHEMA_ein>) => (z.infer<typeof Aus_SCHEMA_aus>) | Promise<z.infer<typeof Aus_SCHEMA_aus>> = fn_FUNC_f;';
+
+  it('bindet die Methode einer exportierten Klasse über den Instanztyp', () => {
+    const { text, befunde } = erzeugeF('export class Lager {\n  async f(a: string) { return a; }\n}');
+    expect(text).toContain("declare const fn_FUNC_f: InstanceType<typeof traeger_FUNC_f>['f'];");
+    expect(text).toContain('Lager as traeger_FUNC_f');
+    expect(zeileVon(text, 'FUNC-f')).toBe(signatur);
+    expect(befunde.find((b) => b.func === 'FUNC-f')?.klasse).toBe('gebunden');
+  });
+
+  it('bindet die Methode eines exportierten Handle-Typs über den Typ', () => {
+    const { text } = erzeugeF('export type Griff = { id: string } & {\n  f(): Promise<void>;\n};');
+    expect(text).toContain("declare const fn_FUNC_f: traeger_FUNC_f['f'];");
+    expect(text).toContain('Griff as traeger_FUNC_f');
+    expect(zeileVon(text, 'FUNC-f')).toBe(signatur);
+  });
+
+  it('nennt einen Methodennamen mit zwei Trägern mehrdeutig, mit beiden Fundstellen; private und fremde zählen nicht', () => {
+    const doppelt = 'export class Lager { f() {} }\nexport interface Griff { f(): void }';
+    expect(erzeugeF(doppelt).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('mehrdeutig: Lager.f (src/code.ts:3), Griff.f (src/code.ts:4)');
+    const verdeckt = 'export class Lager { private f() {} }\ninterface Griff { f(): void }';
+    expect(erzeugeF(verdeckt).befunde.find((b) => b.func === 'FUNC-f')?.grund).toBe('nicht exportiert');
+  });
+
+  // CR-GC-1254: Eine Operation, die im Rumpf des Partners steht, gehört dem Partner, auch in derselben Datei.
+  it('nennt eine innere Operation des Partners als Aufruf von f, nicht als eigene Operation', () => {
+    const graph = vorlage();
+    for (const id of ['FLOW-frage', 'FLOW-antwort']) {
+      (graph.elements.find((x) => x.id === id) as { attributes?: Record<string, unknown> }).attributes = { sync: 'sync', realRef: { file: 'src/code.ts', symbol: 'innen' } };
+    }
+    const innen = { 'src/code.ts': quellen['src/code.ts'].replace('export function helfer() {}', 'export function helfer() {\n  function innen() {}\n  return innen;\n}') };
+    const { text } = typbindungen({ ...basis, quellen: innen, rufe: [richtig[0], { from: 'FUNC-helfer', to: 'FUNC-f' }], graph });
+    expect(zeileVon(text, 'FUNC-f')).toBe(signatur);
+    expect(text).not.toContain('_FUNC_f__innen');
+  });
+
+  // CR-GC-1254: Der Prozesseinstieg (ohne Parameter, ohne Rückgabe) tauscht mit Akteuren über Argumentliste und Ausgabe.
+  it('lässt beim Prozesseinstieg die Flüsse zum Akteur aus der Signatur', () => {
+    const graph = vorlage({ traces: [io('ACTOR-nutzer', 'FLOW-ein'), io('FLOW-aus', 'ACTOR-nutzer')] });
+    const ohneAufrufer = graph.traces.filter((t) => !(t.type === 'io' && (t.source === 'FUNC-aufrufer' || t.target === 'FUNC-aufrufer')));
+    const nurAkteur = { ...graph, traces: ohneAufrufer };
+    const einstieg = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'export async function f(): Promise<void> {}') };
+    expect(zeileVon(typbindungen({ ...basis, quellen: einstieg, graph: nurAkteur }).text, 'FUNC-f')).toBe('export const _FUNC_f: () => (void) | Promise<void> = fn_FUNC_f;');
+    // Mit Parameter ist es kein Einstieg: der Vertrag zum Akteur bleibt gebunden.
+    const mitParameter = { 'src/code.ts': quellen['src/code.ts'].replace('export function f() {}', 'export async function f(a: string): Promise<void> {}') };
+    expect(zeileVon(typbindungen({ ...basis, quellen: mitParameter, graph: nurAkteur }).text, 'FUNC-f')).toBe(signatur);
+  });
+
   it('aufruferAus: der Code entscheidet vor der Kette, die Kette nur, wo der Code schweigt', () => {
     // Kette: Auslöser an aufrufer (Abstand 0), f 1, helfer 2 — aus `ChainRoles.depth` in contracts.
     const tiefen = chainRoles(vorlage()).map((k) => k.depth);

@@ -120,7 +120,7 @@ describe('Live-Feed', () => {
   it('ein Reseed erzeugt genau ein Event reset', async () => {
     const snapshot = 'snapshot.graph.json';
     writeFileSync(join(dir, snapshot), JSON.stringify(toExportedGraph(harness.getGraph())));
-    await harness.reseed(snapshot);
+    await harness.reseed({ relPath: snapshot });
     await expect.poll(() => events().length).toBe(1);
     expect(events()[0].type).toBe('reset');
     expect(LiveUpdateEventSchema.parse(events()[0]).domains).toContain('graph');

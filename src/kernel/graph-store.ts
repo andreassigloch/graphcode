@@ -20,38 +20,86 @@
  */
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { GraphDeltaSchema, type GraphDelta } from '@sigloch/graph-api-core';
-import type { StorageAdapter, Graph, OntologyDescriptor } from '@sigloch/graph-api-core';
-import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { z } from 'zod/v4';
+import { GraphDeltaSchema, GraphEdgeSchema, GraphNodeSchema, GraphSchema, GraphScopeSchema, type GraphDelta } from '@sigloch/graph-api-core';
+import type { StorageAdapter, Graph } from '@sigloch/graph-api-core';
+import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import type { StoreLock } from './store-lock.js';
 import { snapshotPfad, applyReseed, ImportTargetSchema, type ImportTarget } from './harness-import.js';
+import { OntologieBeschreibungSchema } from './schema-fingerprint-contract.js';
 import { schemaFingerprint, readStoredFingerprint, writeStoredFingerprint, resetKuzuStore } from './schema-guard.js';
 import { detectSnapshotDrift, formatSnapshotDriftNotice } from './snapshot-stamp.js';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema, type StoreRebuildNotice } from './store-rebuild-notice.js';
 
 export type { GraphDelta };
 
-export interface GraphStoreOptions {
-  readonly storage: StorageAdapter;
+/** Knoten und Kante, wie sie in den Speicher gehen: gelesen, also immer mit `attributes` (der Default ist dort schon gesetzt). */
+const GespeicherterKnoten = z.object({ ...GraphNodeSchema.shape, attributes: GraphNodeSchema.shape.attributes.unwrap() });
+const GespeicherteKante = z.object({ ...GraphEdgeSchema.shape, attributes: GraphEdgeSchema.shape.attributes.unwrap() });
+
+/**
+ * Der Speicher, den der Harness bekommt. Die Signaturen stehen hier aus, weil der Harness ihn
+ * ohne Cast an Store und Lesewege weitergibt; `satisfies` haelt die Liste an der Schnittstelle fest.
+ */
+const Speicher = {
+  name: z.string(),
+  initialize: z.function({ input: [], output: z.promise(z.void()) }),
+  shutdown: z.function({ input: [], output: z.promise(z.void()) }),
+  loadGraph: z.function({ input: [GraphScopeSchema], output: z.promise(GraphSchema) }),
+  saveNodes: z.function({ input: [z.array(GespeicherterKnoten)], output: z.promise(z.void()) }),
+  deleteNodes: z.function({ input: [z.array(z.string())], output: z.promise(z.void()) }),
+  saveEdges: z.function({ input: [z.array(GespeicherteKante)], output: z.promise(z.void()) }),
+  deleteEdges: z.function({
+    input: [z.array(z.object({ sourceId: z.string(), targetId: z.string(), edgeType: z.string() }))],
+    output: z.promise(z.void()),
+  }),
+  getNode: z.function({ input: [z.string()], output: z.promise(GraphNodeSchema.nullable()) }),
+  getSubgraph: z.function({
+    input: [z.string(), z.number(), z.enum(['out', 'in', 'both']).optional()],
+    output: z.promise(GraphSchema),
+  }),
+  stats: z.function({ input: [], output: z.promise(z.object({ nodeCount: z.number(), edgeCount: z.number() })) }),
+  isHealthy: z.function({ input: [], output: z.promise(z.boolean()) }),
+} satisfies Record<keyof StorageAdapter, z.ZodType>;
+
+/** Der Speicher als Vertrag: Teil der Anfragen an Harness und GraphStore. */
+export const SpeicherSchema = z.object(Speicher);
+
+/** Die Anfrage an den Konstruktor (SCHEMA-graph-store-anfrage, CR-GC-1254). */
+export const GraphStoreAnfrageSchema = z.object({
+  storage: SpeicherSchema,
   /** Store-ownership lock (CR-GC-218 O2): one writer per `.graphcode` store. */
-  readonly lock: StoreLock;
-  readonly scope: HarnessConfig['scope'];
-  readonly repoRoot: string;
+  lock: z.object({
+    acquire: z.function({ input: [], output: z.void() }),
+    release: z.function({ input: [], output: z.void() }),
+    assertHeld: z.function({ input: [], output: z.void() }),
+  }),
+  scope: HarnessConfigSchema.shape.scope,
+  repoRoot: z.string(),
   /**
    * Actual Kuzu store file path the injected adapter opens (CR-GC-249). Present
    * only in production wiring (createHarness); when set, open() runs the
    * schema-drift guard. Absent for tests that inject an adapter on an arbitrary
    * temp path — the guard stays off so it never touches the wrong file.
    */
-  readonly storePath: string | null;
-  readonly descriptor: OntologyDescriptor;
-}
+  storePath: z.string().nullable(),
+  /** Die Ontologie-Beschreibung, deren DDL der Schema-Guard gegen den Store haelt. */
+  descriptor: OntologieBeschreibungSchema,
+});
+
+/** Die Anfrage an `commit` (SCHEMA-commit-anfrage, CR-GC-1254): ohne Delta (dryRun) bleibt die Platte unberührt. */
+export const CommitAnfrageSchema = z.object({ candidate: GraphSchema, delta: GraphDeltaSchema.nullable() });
 
 export class GraphStore {
   /** In-memory working copy; the disk store is the SSOT it mirrors. */
   private graph: Graph = { nodes: [], edges: [] };
 
-  constructor(private readonly opts: GraphStoreOptions) {}
+  private readonly opts: z.infer<typeof GraphStoreAnfrageSchema>;
+
+  constructor(anfrage: z.infer<typeof GraphStoreAnfrageSchema>) {
+    GraphStoreAnfrageSchema.parse(anfrage); // Grenze; weiter geht das Original, parse kopiert ohne Prototyp
+    this.opts = anfrage;
+  }
 
   /** Claim the store, guard its schema, rebuild an unreadable store, load the persisted graph into memory. */
   async open(): Promise<void> {
@@ -148,12 +196,12 @@ export class GraphStore {
    * without one (dryRun, CR-GC-234) it only becomes the working copy, so a sequential
    * replay previews cumulatively — the caller restores the store state via load().
    */
-  async commit(candidate: Graph, delta: GraphDelta | null): Promise<void> {
+  async commit({ candidate, delta }: z.infer<typeof CommitAnfrageSchema>): Promise<void> {
     if (delta) {
       // CR-GC-1042: ein Host ohne Lock schreibt nicht — der Puls merkt den Verlust erst spaeter.
       this.opts.lock.assertHeld();
       // CR-GC-644: der Vertrag wird an der Persistenzgrenze geprueft, nicht beim Erzeuger behauptet.
-      GraphDeltaSchema.parse(delta);
+      CommitAnfrageSchema.shape.delta.parse(delta);
       const { storage } = this.opts;
       // Order: nodes before edges (FK), deletes last.
       if (delta.upsertNodes.length) await storage.saveNodes(delta.upsertNodes);

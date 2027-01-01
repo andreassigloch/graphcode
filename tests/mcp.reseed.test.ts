@@ -63,7 +63,7 @@ describe('TEST-reseed: graph_reseed re-syncs the store to the committed SSOT (CR
     expect(committedEdges).toBeGreaterThan(0);
 
     // A valid gate mutation (REQ + verifying TEST → no R-01) lands in the live store…
-    expect((await harness.mutate(PROBE)).success).toBe(true);
+    expect((await harness.mutate({ commands: PROBE })).success).toBe(true);
     expect(harness.getGraph().nodes.length).toBe(committedNodes + 2);
 
     // …then graph_reseed clears + re-imports the committed SSOT.

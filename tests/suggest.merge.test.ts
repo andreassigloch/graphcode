@@ -107,9 +107,9 @@ describe('CR-GC-444: der gekoppelte Merge geht atomar durchs Gate', () => {
     const rig = await makeRig(MERGE_FIXTURE);
     try {
       expect(schemasOf(rig.harness, 'FLOW-a')).toEqual(['SCHEMA-a']);
-      const res = await rig.harness.mutate([
+      const res = await rig.harness.mutate({ commands: [
         { op: 'merge-nodes', sourceUid: 'FLOW-b', targetUid: 'FLOW-a' },
-      ]);
+      ] });
       expect(res.success).toBe(false);
       expect(
         res.violations.some((v) => v.ruleId === 'R-18' && v.severity === 'error'),
@@ -123,10 +123,10 @@ describe('CR-GC-444: der gekoppelte Merge geht atomar durchs Gate', () => {
   it('der Verbund [merge FLOW, merge SCHEMA] kommt durch; aus dem STORE zurückgelesen bleibt ein FLOW mit einem SCHEMA', async () => {
     const rig = await makeRig(MERGE_FIXTURE);
     try {
-      const res = await rig.harness.mutate([
+      const res = await rig.harness.mutate({ commands: [
         { op: 'merge-nodes', sourceUid: 'FLOW-b', targetUid: 'FLOW-a' },
         { op: 'merge-nodes', sourceUid: 'SCHEMA-b', targetUid: 'SCHEMA-a' },
-      ]);
+      ] });
       expect(
         res.success,
         `Gate wies den Verbund ab: ${res.violations.map((v) => `${v.ruleId}: ${v.message}`).join(' | ')}`,

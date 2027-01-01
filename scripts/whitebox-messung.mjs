@@ -199,7 +199,7 @@ export async function messeJob(job, repo = REPO) {
     const vorhanden = new Set(graph.nodes.map((n) => n.uid));
     const seeds = job.seeds.filter((s) => vorhanden.has(s));
     const impact = new Set(seeds);
-    for (const s of seeds) for (const n of (await m.harness.impact(s, 1)).nodes) impact.add(n.uid);
+    for (const s of seeds) for (const n of (await m.harness.impact({ rootId: s, depth: 1 })).nodes) impact.add(n.uid);
     const context = new Set(seeds);
     for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ id: s, depth: 1 })).formatE)) context.add(u);
     return jobErgebnis(job, { G: graph.nodes.length, impact, context, vorhanden });

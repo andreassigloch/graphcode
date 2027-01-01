@@ -57,7 +57,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
       { op: 'add-edge', edge: { sourceId: 'TEST-lv-01', targetId: 'REQ-lv-01', edgeType: 'verify', attributes: {} } },
     ];
 
-    const result = await harness.mutate(commands);
+    const result = await harness.mutate({ commands });
     expect(result.success).toBe(true);
 
     // Exactly ONE event.
@@ -89,7 +89,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
       { op: 'add-node', node: { uid: 'REQ-blocked', type: 'REQ', name: 'Blocked req', attributes: {} } },
     ];
 
-    const result = await harness.mutate(commands);
+    const result = await harness.mutate({ commands });
     expect(result.success).toBe(false);
     expect(result.tier).toBe('block');
 
@@ -106,18 +106,18 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
     });
 
     // First mutation — valid set.
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-seq-01', type: 'REQ', name: 'Seq req 1', description: '', attributes: {} } },
       { op: 'add-node', node: { uid: 'TEST-seq-01', type: 'TEST', name: 'Seq test 1', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-seq-01', targetId: 'REQ-seq-01', edgeType: 'verify', attributes: {} } },
-    ]);
+    ] });
 
     // Second mutation — another valid set.
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-seq-02', type: 'REQ', name: 'Seq req 2', description: '', attributes: {} } },
       { op: 'add-node', node: { uid: 'TEST-seq-02', type: 'TEST', name: 'Seq test 2', description: '', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'TEST-seq-02', targetId: 'REQ-seq-02', edgeType: 'verify', attributes: {} } },
-    ]);
+    ] });
 
     // Exactly 2 events — one per mutation, no more.
     expect(captured).toHaveLength(2);
@@ -134,9 +134,9 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
     });
 
     // A blocked-by-rule mutation (orphan REQ triggers R-01 error).
-    await harness.mutate([
+    await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'REQ-orphan', type: 'REQ', name: 'Orphan req', description: '', attributes: {} } },
-    ]);
+    ] });
 
     expect(captured).toHaveLength(1);
     // Violations are present (R-01 error) → domains includes 'rules'.

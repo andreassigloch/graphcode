@@ -21,8 +21,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
+import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
-import { ToolContext } from './tool-context-contract.js';
+import { ToolContext, type RecordAuditAnfrageSchema } from './tool-context-contract.js';
 import type { AuditLog, AuditEntry, OperationsLog, Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import type { GateOutcome } from '../kernel/gate.js';
 import { SE_DESCRIPTOR, FileOperationsLog, AuditEntrySchema } from '@sigloch/graph-api-core';
@@ -264,10 +265,14 @@ function versionDesSnapshots(harness: GraphCodeHarness): number {
  * lock). Tests may inject an InMemoryAuditLog (dependency injection, no parallel path).
  */
 export function createToolContext(
-  harness: GraphCodeHarness,
-  auditLog: AuditLog = new FileOperationsLog(harness.getStoreDir()),
+  griff: z.infer<typeof HarnessHandle>,
+  log?: AuditLog,
   opts: { ownerPid?: string | null; template?: boolean } = {},
 ): ToolContext {
+  // Der Vertrag des Griffs nennt die Glieder, nicht ihre Signaturen; die stehen an der Klasse. Keine Laufzeitprüfung:
+  // die Vorlage des Proxys wirft bei jedem Zugriff, und eine zweite Paketkopie ist derselbe Griff.
+  const harness = griff as GraphCodeHarness;
+  const auditLog = log ?? new FileOperationsLog(harness.getStoreDir());
   // Version continuity (CR-GC-232): resume from the durable log's highest version —
   // never reset to 0 per session (CR-233 builds its OCC on this monotonicity).
   // Ein Arbeitsordner ohne Protokoll beginnt beim Trailer des Snapshots, aus dem sein Store befuellt wurde.
@@ -425,12 +430,7 @@ export function createToolContext(
     return codeState ? { codeState } : {};
   }
 
-  async function recordAudit(
-    consumerId: string,
-    result: MutateResult,
-    commands?: MutateCommand[],
-    stamps?: Pick<TrajectoryStamps, 'respondsTo' | 'editSource' | 'skill'> & { states?: GateOutcome['states'] },
-  ): Promise<void> {
+  async function recordAudit({ consumerId, result, commands, stamps }: z.infer<typeof RecordAuditAnfrageSchema>): Promise<void> {
     // CR-GC-524: an accepted batch with 0 mutations changed no state — the version
     // (= "what a reader must re-read") stays where it is.
     if (result.success && result.mutations > 0) _graphVersion += 1;
@@ -527,7 +527,7 @@ export function createToolContext(
   // ---------------------------------------------------------------------------
 
   let toolWriteChain: Promise<unknown> = Promise.resolve();
-  function serializeToolWrite<T>(body: () => Promise<T>): Promise<T> {
+  function serializeToolWrite<T>({ body }: { body: () => Promise<T> }): Promise<T> {
     const result = toolWriteChain.then(body, body);
     toolWriteChain = result.then(
       () => undefined,
@@ -591,7 +591,7 @@ export function createToolContext(
       stale: true,
       staleDelta,
     };
-    await recordAudit(consumerId, result, commands, skill !== undefined ? { skill } : undefined);
+    await recordAudit({ consumerId, result, commands, stamps: skill !== undefined ? { skill } : undefined });
     return { ...result, graphVersion: _graphVersion };
   }
 

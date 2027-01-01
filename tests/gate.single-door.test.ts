@@ -55,7 +55,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
   });
 
   it('1 — a legal mutation lands and survives a reload, attributes intact', async () => {
-    const res = await harness.mutate([
+    const res = await harness.mutate({ commands: [
       {
         op: 'add-node',
         node: {
@@ -78,7 +78,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
       },
       { op: 'add-edge', edge: { sourceId: 'TEST-audit-retention', targetId: 'REQ-audit-retention', edgeType: 'verify', attributes: {} } },
       { op: 'add-edge', edge: { sourceId: 'UC-review', targetId: 'REQ-audit-retention', edgeType: 'compose', attributes: {} } },
-    ]);
+    ] });
 
     expect(res.success).toBe(true);
     expect(res.tier).not.toBe('block');
@@ -102,7 +102,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
   it('2 — the same mutation without its mandatory verify edge is blocked, and the store is unchanged', async () => {
     const before = exportGraphJson({ graph: harness.getGraph() });
 
-    const res = await harness.mutate([
+    const res = await harness.mutate({ commands: [
       {
         op: 'add-node',
         node: {
@@ -114,7 +114,7 @@ describe('T-A1 (CR-GC-341): every write goes through one door, and there is no s
         },
       },
       { op: 'add-edge', edge: { sourceId: 'UC-review', targetId: 'REQ-unverified', edgeType: 'compose', attributes: {} } },
-    ]);
+    ] });
 
     expect(res.success).toBe(false);
     expect(res.tier).toBe('block');

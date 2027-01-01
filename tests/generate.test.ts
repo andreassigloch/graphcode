@@ -921,12 +921,12 @@ describe('graph_generate — MCP-Binding (echter Harness)', () => {
     expect(first.phase).toBe('seed');
     expect(first.prompt).toContain(INTENT);
 
-    const res = await harness.mutate([
+    const res = await harness.mutate({ commands: [
       { op: 'add-node', node: node('SYS-shop', 'SYS', 'shop', INTENT) },
       { op: 'add-node', node: node('ACTOR-kunde', 'ACTOR', 'Kunde') },
       { op: 'add-node', node: node('UC-bestellen', 'UC', 'bestellen', 'Kunde bestellt Ersatzteil und erhält Bestätigung.') },
       { op: 'add-edge', edge: edge('SYS-shop', 'UC-bestellen', 'compose') },
-    ]);
+    ] });
     expect(res.success).toBe(true);
 
     const second = (await tools.graph_generate.handler({ threshold: 0.8 })) as { phase: string; prompt: string };

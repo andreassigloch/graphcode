@@ -83,7 +83,7 @@ export type BranchLog = z.infer<typeof BranchLogSchema>;
 export const ReplayAnfrageSchema = z.object({
   harness: z.object({
     getGraph: z.function({ output: GraphSchema }),
-    mutateWithStates: z.function({ input: [z.any(), z.any()], output: z.promise(GateOutcomeSchema) }),
+    mutateWithStates: z.function({ input: [z.any()], output: z.promise(GateOutcomeSchema) }),
   }),
   zweig: BranchLogSchema,
   dryRun: z.boolean(),
@@ -271,7 +271,7 @@ export async function replayBranchLog({
     // The gate IS the conflict detector: a batch that is illegal on the new base
     // (R-08 dangling, R-18 illegal pair, delta errors) blocks and rolls back.
     // CR-GC-1072: das Paar vorher/nachher geht an den Aufrufer weiter (berührte UIDs im Audit-Eintrag).
-    const { result, states } = await harness.mutateWithStates(batch.commands, { dryRun });
+    const { result, states } = await harness.mutateWithStates({ commands: batch.commands, dryRun });
     if (result.success) {
       report.applied.push(batch);
       await onBatchResult?.(result, batch.commands, states);

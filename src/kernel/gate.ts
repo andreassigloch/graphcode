@@ -142,7 +142,7 @@ export class Gate {
     const schemaViolations: RuleViolation[] = [];
     const parsedCommands: MutateCommand[] = [];
     commands.forEach((cmd, i) => {
-      const parsed = MutateCommandSchema.safeParse(cmd);
+      const parsed = GateAnfrageSchema.shape.commands.element.safeParse(cmd);
       // CR-GC-524: Zod STRIPS unknown keys. `{op:'update-node', node:{uid, realRef}}` — the
       // shape one writes after reading the flattened export — parsed clean, applied nothing,
       // and reported success + graphVersion bump. A field the schema does not know is a
@@ -273,7 +273,7 @@ export class Gate {
     // stops at the verdict: no persist, no drift marker — but the in-memory
     // working copy KEEPS the applied state for cumulative replay preview
     // (the caller restores it via loadGraph()).
-    if (!basis) await this.deps.store.commit(candidate, dryRun ? null : delta);
+    if (!basis) await this.deps.store.commit({ candidate, delta: dryRun ? null : delta });
     const mutations = delta.upsertNodes.length + delta.deleteNodes.length + delta.upsertEdges.length + delta.deleteEdges.length;
     // CR-GC-524: a batch that changed nothing leaves no drift — no marker, no re-export owed.
     if (!dryRun && mutations > 0) {

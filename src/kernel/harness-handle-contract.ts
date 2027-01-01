@@ -21,11 +21,12 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import type { StorageAdapter } from '@sigloch/graph-api-core';
-import { GraphEdgeSchema, GraphNodeSchema, GraphSchema, GraphScopeSchema } from '@sigloch/graph-api-core';
 import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import { LoadedConfigSchema } from './config.js';
 import { HookSystemHandle } from './hooks.js';
+import { SpeicherSchema } from './graph-store.js';
+import { GateAnfrageSchema, GateOutcomeSchema } from './gate.js';
+import { TestImpactAnfrageSchema } from './measure/test-selection.js';
 import type { GraphCodeHarness } from './harness.js';
 
 /**
@@ -63,39 +64,38 @@ const Mitglieder = {
 /** Der Harness-Griff: ein Objekt, dessen Mitglieder Funktionen sind. */
 export const HarnessHandle = z.object(Mitglieder);
 
-/** Knoten und Kante, wie sie in den Speicher gehen: gelesen, also immer mit `attributes` (der Default ist dort schon gesetzt). */
-const GespeicherterKnoten = z.object({ ...GraphNodeSchema.shape, attributes: GraphNodeSchema.shape.attributes.unwrap() });
-const GespeicherteKante = z.object({ ...GraphEdgeSchema.shape, attributes: GraphEdgeSchema.shape.attributes.unwrap() });
+/** Die Leseanfrage an `impact` (SCHEMA-impact-anfrage, CR-GC-1254): Startknoten und Tiefe. */
+export const ImpactAnfrageSchema = z.object({ rootId: z.string(), depth: z.number() });
 
-/**
- * Der Speicher, den der Harness bekommt. Die Signaturen stehen hier aus, weil der Harness ihn
- * ohne Cast an Store und Lesewege weitergibt; `satisfies` haelt die Liste an der Schnittstelle fest.
- */
-const Speicher = {
-  name: z.string(),
-  initialize: z.function({ input: [], output: z.promise(z.void()) }),
-  shutdown: z.function({ input: [], output: z.promise(z.void()) }),
-  loadGraph: z.function({ input: [GraphScopeSchema], output: z.promise(GraphSchema) }),
-  saveNodes: z.function({ input: [z.array(GespeicherterKnoten)], output: z.promise(z.void()) }),
-  deleteNodes: z.function({ input: [z.array(z.string())], output: z.promise(z.void()) }),
-  saveEdges: z.function({ input: [z.array(GespeicherteKante)], output: z.promise(z.void()) }),
-  deleteEdges: z.function({
-    input: [z.array(z.object({ sourceId: z.string(), targetId: z.string(), edgeType: z.string() }))],
-    output: z.promise(z.void()),
-  }),
-  getNode: z.function({ input: [z.string()], output: z.promise(GraphNodeSchema.nullable()) }),
-  getSubgraph: z.function({
-    input: [z.string(), z.number(), z.enum(['out', 'in', 'both']).optional()],
-    output: z.promise(GraphSchema),
-  }),
-  stats: z.function({ input: [], output: z.promise(z.object({ nodeCount: z.number(), edgeCount: z.number() })) }),
-  isHealthy: z.function({ input: [], output: z.promise(z.boolean()) }),
-} satisfies Record<keyof StorageAdapter, z.ZodType>;
+/** Die Leseanfrage an `subgraph` (SCHEMA-subgraph-anfrage, CR-GC-1254): dazu die Richtung. */
+export const SubgraphAnfrageSchema = z.object({ ...ImpactAnfrageSchema.shape, direction: z.enum(['in', 'out', 'both']) });
+
+/** Die Anfrage an `testImpact` (SCHEMA-changeset-tests-anfrage, CR-GC-1254): die Felder der Testauswahl ohne den Graphen. */
+export const ChangesetTestsAnfrageSchema = z.object({
+  changeSet: TestImpactAnfrageSchema.shape.changeSet,
+  depth: TestImpactAnfrageSchema.shape.depth,
+});
+
+/** Der Reseed-Auftrag (SCHEMA-reseed-anfrage, CR-GC-1254): ohne `relPath` der Snapshot des Systems. */
+export const ReseedAnfrageSchema = z.object({ relPath: z.string().optional() });
+
+/** EIN Zug an den Harness (SCHEMA-mutate-anfrage, CR-GC-1254): die Felder der Gate-Anfrage ohne `basis`. */
+export const MutateAnfrageSchema = z.object({
+  commands: GateAnfrageSchema.shape.commands,
+  dryRun: GateAnfrageSchema.shape.dryRun,
+  modus: GateAnfrageSchema.shape.modus,
+});
+
+/** Mehrere Probezuege ueber denselben Stand (`probeMany`): je Batch die Befehle eines Zugs. */
+export const ProbeAnfrageSchema = z.object({ batches: z.array(GateAnfrageSchema.shape.commands) });
+
+/** Die Antwort von `probeMany`: je Probezug sein Ausgang. */
+export const ProbeAntwortSchema = z.array(GateOutcomeSchema);
 
 /** Die Anfrage an den Konstruktor des Harness (SCHEMA-harness-anfrage, CR-GC-1245). */
 export const HarnessAnfrageSchema = z.object({
   config: HarnessConfigSchema,
-  storage: z.object(Speicher),
+  storage: SpeicherSchema,
   /** Ohne Angabe legt der Harness ein leeres Hook-System mit `config.preCommitTimeout` an. */
   hooks: HookSystemHandle.optional(),
   /**
