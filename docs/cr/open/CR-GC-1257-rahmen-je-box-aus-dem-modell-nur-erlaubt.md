@@ -5,7 +5,7 @@ CR-GC-1205, CR-GC-1256 / bok/items/ITEM-2026-2130.json
 
 ---
 
-Schnitt vom 2026-12-31, Bau freigegeben am 2027-01-01. Letzter CR der Reihe, setzt CR-GC-1256 und CR-GC-1258 (Besitzer der gemeinsam genutzten Dateien) voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
+Schnitt vom 2026-12-31, Bau freigegeben am 2027-01-01. Letzter CR der Reihe, setzt CR-GC-1256, CR-GC-1258 (Besitzer der gemeinsam genutzten Dateien) und CR-GC-1259 bis CR-GC-1261 (Grenzen der Boxen vollständig im Modell) voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
 
 ## Befund
 
@@ -45,7 +45,8 @@ Reine Bibliotheken ohne Zugriff nach außen bleiben frei. Innerhalb der Box ist 
 | Fälle | Erwartung |
 |---|---|
 | Datei, Netz, Umgebung (A04 bis A06), geteilter Zustand (A08) | gesperrt durch den Rahmen |
-| zusätzlicher optionaler Parameter (A11), neuer Export oder neue Datei ohne Funktion im Modell (A14, A15) | gesperrt durch eigene Prüfung im Adapter: Schnittstelle der Box gleich Modell |
+| zusätzlicher optionaler Parameter (A11) | gesperrt durch eigene Prüfung im Adapter: Signatur gleich Modell |
+| neuer Export oder neue Datei ohne Funktion im Modell (A14, A15) | gesperrt, sobald Code außerhalb der Box ihn benutzt; ungenutzt oder nur im eigenen Block genutzt: erlaubt. Der Katalog prüft beide Hälften |
 | Aufrufe ohne Fluss (A02, A03, A07), Signatur (A12, A13), Realisierung fehlt (A16) | gesperrt, auch in der CI statt nur im Hook |
 | Vertrag gelockert (A09), Funktion ausgehöhlt (A17) | erkannt wie heute, A17 nur, soweit mit dem Rumpf auch Aufrufe verschwinden |
 | Vertrag um ein Feld erweitert (A10) | als Lücke genannt: Das Modell verweist auf den Vertrag im Code und kennt seine Felder nicht |
@@ -84,10 +85,39 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 | Frage | Festlegung | Begründung |
 |---|---|---|
 | Wie stehen Uhr, Zufall und Dateien, die nur eine Funktion nutzt, im Modell? | Als Erlaubnis in einer Anforderung der Funktion: Sie nennt das Mittel, bei Dateien mit Pfad. Alles Ungenannte ist gesperrt. | Entscheidung des Auftraggebers, 2027-01-01. Verworfen: Uhr, Zufall und Dateizugriff als Parameter übergeben; das ändert sehr viele Signaturen (Zählung in CR-GC-1256: 14 Funktionen mit Uhr, bis zu 58 mit Dateizugriff). Eine einzelne Funktion darf die Zeit weiter als Parameter bekommen. |
+| Muss jeder Export im Modell stehen? | Nein. Ins Modell muss, was die Box verlässt, also außerhalb ihres Funktionsblocks oder Moduls benutzt wird. | Entscheidung des Auftraggebers, 2027-01-01, in Fortführung von „innen frei“ (FAQ `was-ins-modell-code`). Verworfen: jeder Export steht im Modell; das wären 329 statt 99 Stellen und viele innere Helfer. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+### Erste Messung (Stand d5a68a61, Modell 2627): Bau angehalten
+
+Gebaut ist nichts. Der unveränderte Code lässt sich mit Modellzügen dieses CR nicht auf 0 Verstöße bringen. Grobe Messung, Rahmen je Datei.
+
+| Art | Fund |
+|---|---|
+| Aufruf einer fremden Funktion ohne Fluss (RC-13) | 0 |
+| Zugriff nach außen | 416 Stellen, 102 Paare aus Datei und Zugriffsart (Datei 52, Umgebung 16, Uhr 15, Prozessstart 7, Signal 6, Netz 4, Zufall 1, unklar 1). Eine Erlaubnis in einer Anforderung gibt es noch nirgends; 8 Dateien mit Zugriff haben keine Funktion. |
+| Import eines Symbols, das weder Funktion noch Vertrag im Modell ist | 318 Importe, 208 Symbole |
+| Export ohne Funktion oder Vertrag im Modell | 329 (208 Funktionen), dazu nicht eingeordnete Sammel-Reexporte |
+| Funktionen mit mehr als einem Parameter (A11) | 11 von 130 exportierten |
+| Dateien ohne Funktion | 57 von 143, davon 37 mit Wert-Export |
+| Unbekanntes Mittel | 1 Stelle (`import()` mit Variable) |
+
+Die 329 Exporte nach Nutzung:
+
+| Nutzung | Symbole |
+|---|---|
+| quer über Module (nur Konstanten und Fehlerklassen) | 16 |
+| quer über Funktionsblöcke in einem Modul | 42, davon 36 Funktionen |
+| Hilfsdatei ohne Block, mit Nutzer in `src/` | 41 |
+| innerhalb eines Blocks | 78 |
+| ohne Nutzer in `src/` (87 davon von Tests oder Skripten importiert) | 152 |
+
+Mindestens die 99 Symbole an einer Grenze oder ohne Block brauchen je eine Funktion mit Vertrag (samt geänderter Signatur, Anforderung, Test) oder einen Umzug im Code. Das ist Umbau, kein Modellzug.
+
+Entschieden am 2027-01-01 (siehe „Entscheidungen“): Ein Export, den niemand außerhalb der Box nutzt, ist ohne Modelleintrag erlaubt. Die 99 Stellen richten CR-GC-1259 (Kern), CR-GC-1260 (Schleife und Projektionen) und CR-GC-1261 (Oberfläche), danach wird hier weitergebaut.
 
 ---
 
