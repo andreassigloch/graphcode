@@ -20,9 +20,10 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { z } from 'zod/v4';
+import { VIEW_FILENAMES } from '@sigloch/graphcode-client';
 import { mitHarness } from './mit-harness.js';
 import { deriveMemberName } from './mcp-server.js';
-import { exportMarkdown, MarkdownViewSchema, VIEW_FILENAMES } from '../projections/exporter.js';
+import { exportMarkdown, MarkdownViewSchema } from '../projections/exporter.js';
 
 export const RENDER_FORMATS = ['md', 'docx', 'pdf'] as const;
 export type RenderFormat = (typeof RENDER_FORMATS)[number];

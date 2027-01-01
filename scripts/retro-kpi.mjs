@@ -402,7 +402,7 @@ export function sprungListe(states) {
 /** Alle committeten Staende von `repo` mit Commit-Betreff, dazu die Spruenge. */
 export async function verlauf(repo) {
   const { verlaufFuerRepo } = await import(pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'index.js')).href);
-  const h = verlaufFuerRepo(repo, null);
+  const h = verlaufFuerRepo({ repoRoot: repo });
   const betreff = (hash) => execFileSync('git', ['-C', repo, 'log', '-1', '--format=%s', hash], { encoding: 'utf8' }).trim();
   const states = h.states.map((s) => ({ ...s, betreff: betreff(s.hash) }));
   return { states, spruenge: sprungListe(states), skipped: h.skipped, measureMs: h.measureMs, skippedRules: h.skippedRules };

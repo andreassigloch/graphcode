@@ -310,7 +310,7 @@ async function erhebe() {
 
   // T-M3 und die Groessen 3 bis 5: der Verlauf der committeten Staende, gerechnet vom Host-Paket
   // (`verlaufFuerRepo`, wie graph_readiness). Die Wochentabelle liest alle Staende, T-M3 die juengsten 24.
-  const verlauf = dist.verlaufFuerRepo(REPO, null).states;
+  const verlauf = dist.verlaufFuerRepo({ repoRoot: REPO }).states;
   const m3 = urteilT_M3(verlauf.slice(-24));
   zeile('T-M3', 'Fehler bleiben 0; eine erreichte Marke fällt nicht zurück; die Befunde je Stufe ohne Plan fallen oder sind abgenommen (hier geurteilt: Fehler und Marken)', m3.wert, m3.urteil);
   const jung = verlauf.at(-1);

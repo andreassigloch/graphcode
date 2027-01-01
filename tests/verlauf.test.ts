@@ -162,14 +162,14 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
   it('ohne Host gelten die Schwellen des Repos, und ohne Store-Verzeichnis entsteht keines (CR-GC-1239)', () => {
     const repo = repoMitDreiStaenden();
     const mitHost = verlaufAmRepo({ repoRoot: repo, storeDir: null, policy: DEFAULT_METRIC_POLICY, policySource: 'default', window: null });
-    expect(verlaufFuerRepo(repo).states).toEqual(mitHost.states);
+    expect(verlaufFuerRepo({ repoRoot: repo }).states).toEqual(mitHost.states);
     expect(existsSync(join(repo, '.graphcode'))).toBe(false);
 
     // Jede geaenderte Schwelle des Repos verlangt eine neue Messung; dieselbe kommt aus dem Zwischenspeicher.
     mkdirSync(join(repo, '.graphcode'));
     const mitSchwelle = (riskRpn: number) => {
       writeFileSync(join(repo, 'graphcode.config.jsonc'), JSON.stringify({ ...DEFAULT_CONFIG, metricPolicy: { ...DEFAULT_METRIC_POLICY, riskRpn } }));
-      const v = verlaufFuerRepo(repo);
+      const v = verlaufFuerRepo({ repoRoot: repo });
       return [v.policySource, v.measured, v.fromCache];
     };
     expect(mitSchwelle(50)).toEqual(['config', 3, 0]);

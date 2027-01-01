@@ -63,6 +63,9 @@ Reine Bibliotheken ohne Zugriff nach außen bleiben frei. Innerhalb der Box ist 
 - Ein Name im Barrel `src/index.ts` ist veröffentlicht, nicht benutzt; er zählt nicht als Grenze.
 - Verträge und Listen ihrer Glieder sind frei, auch wenn sie keinen Eintrag haben: `MergeConflictSchema`, `Mitglieder` in `harness-handle-contract.ts`.
 - Der Vergleich Aufruf gegen Fluss meldet noch sechs Stellen, jede wird hier eingeordnet oder bekommt ihren Fluss: `host-shim.ts` (GraphCodeHarness, in CR-GC-1261), `harness.ts` (impactedTests), `write.ts` (replayBranchLog), `graph-store.ts` (schemaFingerprint), `mcp-server.ts` und `cli-dispatch.ts` (`instanceof StoreOwnershipError`).
+- Aus CR-GC-1260: `cli-dispatch.ts` fängt `TypbindungNichtPruefbar` per `instanceof`; das ist der Fehlerweg, kein eigener Fluss.
+- Aus CR-GC-1260: `helpForRules` (`src/projections/help.ts`) hat in `src` keinen Aufrufer. Ein unbenutzter Export zählt nicht als Nutzer, sonst stehen `help-content.ts` und `tool-help.ts` als Befund da. Entfernen: CR-GC-1222.
+- Aus CR-GC-1260: Ein Wert aus einem Paket wird direkt vom Paket importiert, nicht über die Datei eines fremden Moduls, die ihn weitergibt.
 
 ## Abnahme
 

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { MetricPolicySchema } from '@sigloch/contracts/se';
 import { loadGraphcodeConfig } from '../kernel/config.js';
-import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
+import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 import { PlattenCache } from './verlauf-cache.js';
 import { rechneVerlauf, verlaufPraefix, type Verlauf, type VerlaufCache } from './verlauf.js';
 import { rufeGit } from './git.js';
@@ -42,8 +42,15 @@ export function verlaufAmRepo(e: VerlaufAmRepoEingabe): Verlauf {
   return v;
 }
 
+/** SCHEMA-verlauf-ohne-host-anfrage: das Repo und die Zahl der jüngsten Stände; ohne Angabe alle (CR-GC-1260). */
+export const VerlaufFuerRepoAnfrageSchema = z.strictObject({
+  repoRoot: RepoPfadSchema,
+  window: z.number().int().min(1).nullable().optional(),
+});
+
 /** Der Verlauf eines Repos ohne Host: Policy aus `graphcode.config.jsonc`, Zwischenspeicher nur, wo `.graphcode/` schon liegt. */
-export function verlaufFuerRepo(repoRoot: RepoPfad, window: number | null = null): Verlauf {
+export function verlaufFuerRepo(anfrage: z.infer<typeof VerlaufFuerRepoAnfrageSchema>): Verlauf {
+  const { repoRoot, window = null } = VerlaufFuerRepoAnfrageSchema.parse(anfrage);
   const { config, source } = loadGraphcodeConfig(repoRoot);
   const storeDir = join(repoRoot, '.graphcode');
   return verlaufAmRepo({ repoRoot, storeDir: existsSync(storeDir) ? storeDir : null, policy: config.metricPolicy, policySource: source, window });

@@ -30677,6 +30677,15 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/typbindung-nicht-pruefbar.test.ts": {
+      "hash": "ad61047dc9f3c667",
+      "liest": [],
+      "laedt": [
+        "src/projections/typbindung.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/typbindung.test.ts": {
       "hash": "22fb93d946918cd7",
       "liest": [
@@ -33728,7 +33737,7 @@
       ]
     },
     "tests/verlauf.test.ts": {
-      "hash": "e80aa5a9674e1db2",
+      "hash": "47b3d9ee92676c11",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -41295,6 +41304,24 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts": {
+      "hash": "df3bdcf153e152fc",
+      "liest": [],
+      "laedt": [
+        "src/projections/typbindung.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts": {
+      "hash": "11d171c27605523f",
+      "liest": [],
+      "laedt": [
+        "src/projections/typbindung.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts": {
       "hash": "de793127e116d67b",
       "liest": [],
@@ -41648,6 +41675,36 @@
         "src/surface/viewer-config-contract.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts": {
+      "hash": "c99b70df248585f1",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/git.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

@@ -116,12 +116,31 @@ Der alte Import entfällt im selben Zug, ohne Re-Export. Verträge und Typen sin
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+**Zählung.** Je Symbol am Code gemessen (Nutzer in `src`, ohne Sammel-Exporte und Typen; Rahmen ist die Funktion mit ihrem Funktionsblock und Modul). Vorher 43 Symbole an einer Grenze, davon 14 ohne Modelleintrag; nachher 42, davon 12 vom Messer gemeldet, alle in der Hilfe-Gruppe (unten) und keine echte Grenze. Echte Fälle vorher 2, nachher 0.
+
+| Symbole | Weg | Codebeleg |
+|---|---|---|
+| `alsBefund` | 2 (gelöscht) | einziger Nutzer `generate.ts`, nicht im Sammel-Export; die Umformung steht jetzt dort |
+| `TypbindungNichtPruefbar` | 6 (eigene Funktion `FUNC-typbindung-nicht-pruefbar`) | geworfen in `typbindung.ts` (Grounding), gefangen in `cli-dispatch.ts` (Bedienung); der Fänger ist der Fehlerweg, kein eigener Fluss |
+| `verlaufFuerRepo` | 4 (Signatur = Anfrage des Vertrags) | zwei Parameter, der Vertrag nannte nur den Pfad; eigener Vertrag `SCHEMA-verlauf-ohne-host-anfrage` |
+| `winner`, `decision`, alle Konstanten und Funktionen aus `generate-klauseln.ts`, `STEUER_FENSTER`, `stepWithMemory`, `extractIntentAnchors`, `isIntentTooThin`, `persistIntentAnchors`, `ANALYSE_TASKS` | 1 | Nutzer nur in `generate-step-core.ts`, `generate.ts`, `generate-klauseln.ts`, `next-step.ts`, `stagnation.ts`, `suggest.ts`, `target-profile.ts`: alle Block Optimierungsgüte |
+| `offeneAusloeser` | 1 | Nutzer `suggest.ts`, `umbau-ausloeser.ts`: beide Block Optimierung |
+| `REQ_EBENEN`, `ebeneLabel`, `stufeLabel`, `byUid`, `cell`, `generatedHeader`, `frameTexts`, alle `render*` aus `graphcode.ts`, `incose.ts`, `rtm.ts`, `srs.ts`, alle Symbole aus `helpers.ts` | 1 | Nutzer nur in `exporter.ts`, `graphcode.ts`, `incose.ts`, `rtm.ts`, `srs.ts`, `helpers.ts`, `aspice.ts`: alle Block Grounding |
+| `verificationReport`, `VERLAUF_SCHEMA` | 1 | Nutzer `testreport.ts`, `verlauf.ts` bzw. `verlauf-cache.ts`, `verlauf.ts`: Block Abfrage |
+| `HELP_CONTENT`, `HELP_VOCAB`, `HELP_PANEL_IDS`, `METRIC_HELP`, `TOOL_HELP` (dazu `helpEntry` und Lokale in `help.ts`) | 1 | Nutzer nur `help.ts`, von dort nur `report-help.ts` (`bindGraphHelp`, Block Abfrage). Der zweite Nutzer `helpForRules` hat in `src` keinen Aufrufer (nur Sammel-Export und `tests/help.test.ts`) |
+
+- **Aufrufe ohne Fluss.** Die im Befund genannten Fälle (`formatEToCommands`, `exportMarke`, Dateien ohne Funktion) sind seit CR-GC-1259 geschlossen bzw. liegen innerhalb eines Blocks; nachgemessen 0 ohne Fluss außer dem Fehlerfänger oben.
+- **`VIEW_FILENAMES`.** Die Konstante gehört `@sigloch/graphcode-client`; `render-verb.ts` holte sie über `exporter.ts` aus einem fremden Modul. Es importiert sie jetzt direkt vom Paket, wie `scaffold-docs.ts`.
+- **`helpForRules` bleibt.** Ungenutzte Exporte entfernt CR-GC-1222. Zählt CR-GC-1257 einen unbenutzten Export als Nutzer, stehen `help-content.ts` und `tool-help.ts` dort als Befund.
+- **Parse in `verlaufFuerRepo`.** Die Anfrage wird an der Grenze geprüft (FAQ `rc04-parse-an-der-grenze`). Neu abgewiesen werden ein leerer Pfad, `window` unter 1 und unbekannte Felder.
+- **Nicht verträglich nach außen.** `verlaufFuerRepo({ repoRoot, window? })` statt `(repoRoot, window)` (Sammel-Export; Nutzer `scripts/messung.mjs`, `scripts/retro-kpi.mjs` angepasst, Nachbar-Repos ohne Fund). `new TypbindungNichtPruefbar({ faelle })` statt `(faelle)` (nicht im Sammel-Export).
+- **Verhalten.** Befunde, Readiness, generate, Metriken, Kontext, Testauswahl und suggest alt gegen neu auf demselben Modellstand gleich bis auf `computedAt`; der Export ließ `docs/views` unverändert; `verlaufFuerRepo` alt gegen neu über 24 Stände gleich.
 
 ---
 

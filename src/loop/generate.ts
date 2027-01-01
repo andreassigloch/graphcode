@@ -26,7 +26,7 @@ import { MetricPolicySchema, RULE_TASKS } from '@sigloch/contracts/se';
 import { steerTerms } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { SitzungsgedaechtnisSchema } from './sitzungsgedaechtnis.js';
-import { UmbauHinweis, alsBefund, hinweisAus } from './umbau-ausloeser.js';
+import { UmbauHinweis, hinweisAus } from './umbau-ausloeser.js';
 import { TargetProfileSchema } from './target-profile.js';
 import { SteerOptimumSchema, type SteerState } from './stagnation.js';
 import { RULE_CLAUSE, SKILL_FOR_STAGE, TASK_OF_ENTRY, TASK_SKILL, analyseSkill } from './generate-klauseln.js';
@@ -147,7 +147,7 @@ export function generationStep(eingabe: GenerationRequest): GenerationStep {
           : core.focusStage
             ? (SKILL_FOR_STAGE[core.focusStage]?.name ?? null)
             : null;
-  const step: GenerationStep = { ...core, skill, steer: steerState(snap.violations), umbau: hinweisAus({ befunde: snap.violations.map(alsBefund), graphVersion, letzterAufruf }) };
+  const step: GenerationStep = { ...core, skill, steer: steerState(snap.violations), umbau: hinweisAus({ befunde: snap.violations.map((v) => ({ ruleId: v.rule_id, elementId: v.element_id })), graphVersion, letzterAufruf }) };
   // CR-GC-983: der Schritt ist die Antwort von graph_generate — der Erzeuger prueft ihn (RC-04).
   GenerationStep.parse(step);
   return step;

@@ -47,12 +47,6 @@ export function offeneAusloeser(befunde: readonly Befund[]): AusloeserBefund[] {
   });
 }
 
-/** Contracts-Befund (`rule_id`/`element_id`) in die Form der Werkzeuge. */
-export const alsBefund = (v: { rule_id: string; element_id: string }): AusloeserBefund => ({
-  ruleId: v.rule_id,
-  elementId: v.element_id,
-});
-
 /**
  * Anfrage von `hinweisAus`: die Befunde des Gates oder des Regellaufs (ohne Element gibt es keinen Zug), der
  * Modellstand und der letzte Aufruf von `graph_suggest` aus dem Sitzungsgedaechtnis (null = keiner bekannt).

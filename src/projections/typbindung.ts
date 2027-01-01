@@ -93,11 +93,28 @@ export const TypbindungErgebnisSchema = z.strictObject({
 });
 export type TypbindungErgebnis = z.infer<typeof TypbindungErgebnisSchema>;
 
+/** SCHEMA-typbindung-nicht-pruefbar-anfrage: je nicht prüfbarer Funktion ein Grund (CR-GC-1260). */
+export const TypbindungNichtPruefbarAnfrageSchema = z.object({
+  faelle: z.array(z.object({ func: z.string(), grund: z.string() })).min(1),
+});
+
+/** SCHEMA-typbindung-nicht-pruefbar: was die Abweisung einer Typbindung trägt. */
+export const TypbindungNichtPruefbarSchema = z.object({
+  name: z.literal('TypbindungNichtPruefbar'),
+  ...TypbindungNichtPruefbarAnfrageSchema.shape,
+  message: z.string(),
+});
+
 /** Nicht prüfbare Blatt-FUNC: Der Generator kann sie nicht gegen das Modell halten (CR-GC-1255). */
 export class TypbindungNichtPruefbar extends Error {
-  constructor(readonly faelle: { func: string; grund: string }[]) {
+  override readonly name = 'TypbindungNichtPruefbar' as const;
+  readonly faelle: { func: string; grund: string }[];
+
+  constructor(anfrage: z.infer<typeof TypbindungNichtPruefbarAnfrageSchema>) {
+    const { faelle } = TypbindungNichtPruefbarAnfrageSchema.parse(anfrage);
     super(faelle.map((f) => `${f.func}: ${f.grund}`).join('\n'));
-    this.name = 'TypbindungNichtPruefbar';
+    this.faelle = faelle;
+    TypbindungNichtPruefbarSchema.parse(this);
   }
 }
 
@@ -464,7 +481,7 @@ export function typbindungen(eingabe: TypbindungEingabe): TypbindungErgebnis {
     }
   }
 
-  if (faelle.length) throw new TypbindungNichtPruefbar(faelle);
+  if (faelle.length) throw new TypbindungNichtPruefbar({ faelle });
   const kopf = [
     '// erzeugt aus dem Modell (graphcode typbindung) — je Blatt-FUNC die Signatur gegen Anfrage- und Antwort-SCHEMA.',
     '// Nicht von Hand ändern, neu erzeugen. Der Typprüfer (npm run type-check) meldet jede Abweichung (CR-GC-1026).',
