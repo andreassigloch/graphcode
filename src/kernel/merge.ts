@@ -24,9 +24,10 @@
  *
  * @author andreas@siglochconsulting
  */
+import type { NachspielZiel } from './harness.js';
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { AuditEntrySchema, type Graph } from '@sigloch/graph-api-core';
+import { AuditEntrySchema, GraphSchema, type Graph } from '@sigloch/graph-api-core';
 import {
   MutateCommandSchema,
   RuleViolationSchema,
@@ -34,8 +35,7 @@ import {
   type MutateResult,
   type RuleViolation,
 } from '@sigloch/contracts/harness';
-import type { GraphCodeHarness } from './harness.js';
-import type { GateOutcome } from './gate.js';
+import { GateOutcomeSchema } from './gate.js';
 import type { AuditEntry } from '@sigloch/graph-api-core';
 
 /** One replayed batch in the report — enough context to resolve it machine-side. */
@@ -75,6 +75,25 @@ export const BranchLogSchema = z.strictObject({
   sinceVersion: z.number().int().nonnegative(),
 });
 export type BranchLog = z.infer<typeof BranchLogSchema>;
+
+/**
+ * SCHEMA-replay-anfrage: die Harness, auf deren Stand nachgespielt wird, der Zweig und die Wahl
+ * Probelauf oder echt (CR-GC-1251). Von der Harness nennt sie, was das Nachspielen braucht.
+ */
+export const ReplayAnfrageSchema = z.object({
+  harness: z.object({
+    getGraph: z.function({ output: GraphSchema }),
+    mutateWithStates: z.function({ input: [z.any(), z.any()], output: z.promise(GateOutcomeSchema) }),
+  }),
+  zweig: BranchLogSchema,
+  dryRun: z.boolean(),
+  onBatchResult: z
+    .function({
+      input: [z.any(), z.any(), z.any()],
+      output: z.promise(z.void()),
+    })
+    .optional(),
+});
 
 /**
  * Read the replayable batches of a branch command log: applied entries with a
@@ -209,19 +228,19 @@ function resurrectionConflicts(graph: Graph, commands: MutateCommand[]): RuleVio
  * audit-log applied/conflicted batches (the MCP tool records them; a dry run
  * records nothing).
  */
-export async function replayBranchLog(
-  harness: GraphCodeHarness,
-  zweig: BranchLog,
-  opts: {
-    dryRun: boolean;
-    onBatchResult?: (result: MutateResult, commands: MutateCommand[], states: GateOutcome['states']) => Promise<void>;
-  },
-): Promise<MergeReport> {
+export async function replayBranchLog({
+  harness: anfrageHarness,
+  zweig,
+  dryRun,
+  onBatchResult,
+}: z.infer<typeof ReplayAnfrageSchema>): Promise<MergeReport> {
+  // Als NachspielZiel gefuehrt, damit die Aufrufe an die Harness als Aufrufe lesbar bleiben (RC-12).
+  const harness: NachspielZiel = anfrageHarness;
   const { log, sinceVersion } = BranchLogSchema.parse(zweig);
   const entries = readBranchLog(log, sinceVersion);
   const report: MergeReport = {
     sinceVersion,
-    dryRun: opts.dryRun,
+    dryRun,
     replayed: entries.length,
     applied: [],
     conflicted: [],
@@ -252,13 +271,13 @@ export async function replayBranchLog(
     // The gate IS the conflict detector: a batch that is illegal on the new base
     // (R-08 dangling, R-18 illegal pair, delta errors) blocks and rolls back.
     // CR-GC-1072: das Paar vorher/nachher geht an den Aufrufer weiter (berührte UIDs im Audit-Eintrag).
-    const { result, states } = await harness.mutateWithStates(batch.commands, { dryRun: opts.dryRun });
+    const { result, states } = await harness.mutateWithStates(batch.commands, { dryRun });
     if (result.success) {
       report.applied.push(batch);
-      await opts.onBatchResult?.(result, batch.commands, states);
+      await onBatchResult?.(result, batch.commands, states);
     } else {
       report.conflicted.push({ ...batch, violations: result.violations });
-      await opts.onBatchResult?.(result, batch.commands, states);
+      await onBatchResult?.(result, batch.commands, states);
     }
   }
 

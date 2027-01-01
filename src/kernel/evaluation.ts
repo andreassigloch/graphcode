@@ -59,7 +59,7 @@ import {
   ND_RULES,
   evaluateNDRules,
 } from '@sigloch/contracts/se';
-import { conformanceEvaluation, toOntologyGraph } from './conformance.js';
+import { conformanceEvaluation, toOntologyGraph, ImportCoverageSchema, CallCoverageSchema } from './conformance.js';
 import { ModeMachineCoverageSchema } from './mode-machines.js';
 import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from './measure/readiness.js';
 
@@ -93,27 +93,6 @@ export const EvaluateAllAnfrageSchema = z.object({
   getLoadedRuleIds: z.function({ input: [], output: z.array(z.string()) }),
 });
 export type EvaluationHarness = z.infer<typeof EvaluateAllAnfrageSchema>;
-
-/** Die Reichweite des Import-Graphen (CR-GC-429 §2): Endpunkte, davon zugeordnete, und die Namen der übrigen. */
-export const ImportCoverageSchema = z.object({
-  endpoints: z.number(),
-  assigned: z.number(),
-  unassigned: z.array(z.string()),
-});
-
-/** Die Reichweite von RC-12 (CR-GC-846), die Fluss-Paare je Grund, und die Aufrufe ohne FLOW (RC-13). */
-export const CallCoverageSchema = z.object({
-  checked: z.number(),
-  unbound: z.number(),
-  outOfScope: z.number(),
-  async: z.number(),
-  syncUnknown: z.number(),
-  anchored: z.number(),
-  /** Aufrufkanten zwischen zwei verankerten FUNCs, zwischen denen kein FLOW steht. */
-  callsWithoutFlowAnchored: z.number(),
-  /** Aufrufkanten aus Code ohne verankerte FUNC direkt in eine verankerte FUNC. */
-  callsWithoutFlowUnanchored: z.number(),
-});
 
 /**
  * Das Ergebnis von `evaluateAll` (CR-GC-1134). `skipped`, `notInGate` und die drei Reichweiten:
@@ -269,7 +248,7 @@ export function evaluateAll(harness: z.infer<typeof EvaluateAllAnfrageSchema>): 
   let conformanceRan = false;
   if (repoRoot && existsSync(repoRoot)) {
     try {
-      const conf = conformanceEvaluation(harness);
+      const conf = conformanceEvaluation({ graph: harness.getGraph(), repoRoot: harness.getRepoRoot() });
       for (const v of conf.violations) findings.push({ ...v, source: 'conformance' });
       importCoverage = conf.importCoverage;
       callCoverage = conf.callCoverage;

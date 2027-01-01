@@ -1485,7 +1485,7 @@
       ]
     },
     "tests/call-edges.test.ts": {
-      "hash": "29140a00fd3ff833",
+      "hash": "db7d15874a8760ef",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -2564,7 +2564,7 @@
       ]
     },
     "tests/conformance.live-test-cases.test.ts": {
-      "hash": "a33ab462bdf57e69",
+      "hash": "5629a65d3e699390",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -2577,7 +2577,7 @@
       ]
     },
     "tests/conformance.test.ts": {
-      "hash": "a7c5974dcf99557e",
+      "hash": "227c3506b6f3017b",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -3200,6 +3200,7 @@
         "tests/vertrag/SCHEMA-fremdaufruf-schritt.vertrag.test.ts",
         "tests/vertrag/SCHEMA-fremdaufruf-tiefe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-function-criticality.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-gate-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-modus.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gate-outcome.vertrag.test.ts",
         "tests/vertrag/SCHEMA-geladene-config.vertrag.test.ts",
@@ -3235,6 +3236,7 @@
         "tests/vertrag/SCHEMA-impact-slice.vertrag.test.ts",
         "tests/vertrag/SCHEMA-impacted-tests.vertrag.test.ts",
         "tests/vertrag/SCHEMA-import-access.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-import-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-import-code-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-import-doc-limits.vertrag.test.ts",
         "tests/vertrag/SCHEMA-import-doc-structure-input.vertrag.test.ts",
@@ -3254,9 +3256,13 @@
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-konformanz-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-konformanz-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kontextgrenze.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lauf-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lebende-sitzungen.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-list-elements-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-list-elements-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-live-test-cases-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-live-test-cases.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts",
@@ -3302,10 +3308,13 @@
         "tests/vertrag/SCHEMA-readiness-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-real-ref.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-summary.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-replay-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-repo-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-repo-status.vertrag.test.ts",
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
@@ -16142,7 +16151,7 @@
       ]
     },
     "tests/mode-machines.test.ts": {
-      "hash": "04f5be8df6c618c2",
+      "hash": "dc8415ac59ce2268",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -33561,6 +33570,20 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-gate-anfrage.vertrag.test.ts": {
+      "hash": "952b2cadab971080",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-gate-modus.vertrag.test.ts": {
       "hash": "ec4ee885b276803a",
       "liest": [],
@@ -34197,6 +34220,19 @@
     },
     "tests/vertrag/SCHEMA-import-access.vertrag.test.ts": {
       "hash": "486232427e47d5a5",
+      "liest": [],
+      "laedt": [
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-import-anfrage.vertrag.test.ts": {
+      "hash": "9ba542a3e479a786",
       "liest": [],
       "laedt": [
         "src/kernel/element-node.ts",
@@ -34919,6 +34955,30 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-konformanz-anfrage.vertrag.test.ts": {
+      "hash": "883ff5eb2d40ce24",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-konformanz-antwort.vertrag.test.ts": {
+      "hash": "5bf7900b2a6da8b2",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-kontextgrenze.vertrag.test.ts": {
       "hash": "4ec2fa29445a1140",
       "liest": [],
@@ -34943,6 +35003,24 @@
       "laedt": [
         "src/surface/gve-session-contract.ts",
         "src/surface/gve-sessions.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-list-elements-anfrage.vertrag.test.ts": {
+      "hash": "816e93ecd49895ca",
+      "liest": [],
+      "laedt": [
+        "src/kernel/element-slice.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-list-elements-antwort.vertrag.test.ts": {
+      "hash": "05a694204704707d",
+      "liest": [],
+      "laedt": [
+        "src/kernel/element-slice.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -35981,6 +36059,34 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts": {
+      "hash": "cf7002c3a31ba0a6",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts": {
+      "hash": "25b94b30c980e5ec",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts": {
       "hash": "3672cd342f2753b6",
       "liest": [],
@@ -36477,6 +36583,21 @@
         "src/surface/tool-context.ts",
         "src/surface/wissensdatei.ts",
         "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-replay-anfrage.vertrag.test.ts": {
+      "hash": "06d18007af376f07",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/merge.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

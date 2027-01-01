@@ -12,22 +12,25 @@
  *
  * @author andreas@siglochconsulting
  */
-import type { StorageAdapter, GraphNode } from '@sigloch/graph-api-core';
-import type { HarnessConfig } from '@sigloch/contracts/harness';
+import { GraphNodeSchema, type GraphNode } from '@sigloch/graph-api-core';
+import { z } from 'zod/v4';
 
-/** Filter einer Scheibe: Knotentyp und/oder Substring über uid, name, description. */
-export interface ElementFilter {
-  type?: string;
-  search?: string;
-}
+/**
+ * SCHEMA-list-elements-anfrage: die Knoten des Standes und der Filter (Knotentyp und/oder Substring über
+ * uid, name, description); gelesen hat die Knoten die Harness (CR-GC-1251).
+ */
+export const ListElementsAnfrageSchema = z.object({
+  nodes: z.array(GraphNodeSchema),
+  filter: z.object({ type: z.string().optional(), search: z.string().optional() }),
+});
+
+/** SCHEMA-list-elements-antwort: die gefilterten Knoten. */
+export const ListElementsAntwortSchema = z.array(GraphNodeSchema);
+
+export type ElementFilter = z.infer<typeof ListElementsAnfrageSchema>['filter'];
 
 /** Knoten aus dem Kuzu-Store, gefiltert (REQ-query-precision: Scheibe, nie Volldump). */
-export async function listElements(
-  storage: StorageAdapter,
-  scope: HarnessConfig['scope'],
-  filter: ElementFilter,
-): Promise<GraphNode[]> {
-  const { nodes } = await storage.loadGraph(scope);
+export async function listElements({ nodes, filter }: z.infer<typeof ListElementsAnfrageSchema>): Promise<GraphNode[]> {
   let result = nodes;
   if (filter.type) result = result.filter((n) => n.type === filter.type);
   if (filter.search) {

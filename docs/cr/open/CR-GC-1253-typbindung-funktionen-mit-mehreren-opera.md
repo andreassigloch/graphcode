@@ -27,7 +27,7 @@ Es sind zwei Fälle: Dieselbe Operation ist mehrfach beschrieben (2), oder die F
 
 - Eine Operation hat im Modell eine Anfrage, auch wenn mehrere sie rufen.
 - Hat eine Funktion mehrere Operationen, prüft die Typbindung jede gegen ihr eigenes Symbol im Code.
-- Die sieben Funktionen sind geprüft.
+- Die sieben Funktionen und die übernommenen sechs sind geprüft.
 
 ## Umfang
 
@@ -51,6 +51,15 @@ Es sind zwei Fälle: Dieselbe Operation ist mehrfach beschrieben (2), oder die F
 - `rules_get_violations` mit `scope: "all"`: 0 Fehler, RC-08, RC-09, RC-12 und RC-13 ohne Befund.
 - `npm run type-check` grün, ohne neues `@ts-expect-error` und ohne neues `as any`.
 - `npm run verify:code` grün.
+
+## Übernommen aus CR-GC-1251 und CR-GC-1252 (2027-01-01)
+
+Beide CR haben ihre Abnahme nur zum Teil erreicht. Der Rest hat dieselbe Ursache, mehrere Operationen an einer Funktion, und gehört zur Abnahme dieses CR:
+
+- **FUNC-graph-store, FUNC-tool-context, FUNC-mutate, FUNC-import:** geprüft. Der Import schreibt den Speicher über dessen Operation `replace`; FLOW-imported-graph bleibt, und die Erlaubnisliste des einen Schreibwegs wird nicht geändert.
+- **FUNC-host-socket:** geprüft. Eingänge sind der weitergeleitete Aufruf und das Register beim Start; die Richtung der Dashboard-Flüsse ist zu belegen.
+- **FUNC-session-shutdown:** geprüft. Seit CR-GC-1251 fehlt der Kette Sitzungsende der Auslöser; er ist am Code zu belegen.
+- **Ketten ohne Auslöser (FC-06):** höchstens 5 statt 12. Die Aufrufe in FUNC-harness werden je Operation modelliert, damit die Glieder dahinter erreichbar sind.
 
 ## Nicht in diesem CR
 

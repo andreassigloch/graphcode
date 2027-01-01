@@ -16,6 +16,7 @@ import { GraphVersionSchema } from '@sigloch/contracts/harness';
 import { readTestRefs } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
 import { replayBranchLog, type MergeReport } from '../kernel/merge.js';
+import type { GateOutcome } from '../kernel/gate.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { computeSteeringDelta, takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { stripViolationContext, groupViolationsByRule, type GroupedViolation } from '../kernel/evaluation.js';
@@ -481,14 +482,16 @@ export function bindWriteTools(ctx: ToolContext) {
         // stays ABSENT: the batch was authored on the branch, this session cannot
         // know whether a template produced it (absence = not recorded, never a guess).
         let mergeBaseline = input.dryRun ? null : harness.evaluateRules();
-        const report = await replayBranchLog(harness, { log, sinceVersion: input.sinceVersion }, {
+        const report = await replayBranchLog({
+          harness,
+          zweig: { log, sinceVersion: input.sinceVersion },
           dryRun: input.dryRun,
           // Real merge: every replayed batch lands in the TARGET's durable log like
           // any gated write (applied → version++, conflicted → logged rejected).
           // A dry run records NOTHING (byte-identical log guarantee).
           onBatchResult: input.dryRun
             ? undefined
-            : async (result, commands, states) => {
+            : async (result: MutateResult, commands: MutateCommand[], states: GateOutcome['states']) => {
                 const after = harness.evaluateRules();
                 await recordAudit(input.consumerId, result, commands, {
                   respondsTo: result.success ? resolvedViolations(mergeBaseline!, after) : [],

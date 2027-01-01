@@ -59,7 +59,7 @@ describe('TEST-lieferant-live-test-cases (CR-GC-1194)', () => {
     });
 
     it('RC-15 meldet passed auf todo-only und auf fehlender Datei, schweigt auf lebender', () => {
-      const v = conformanceEvaluation({ getGraph: () => graph, getRepoRoot: () => root }).violations.filter((x) => x.ruleId === 'RC-15');
+      const v = conformanceEvaluation({ graph, repoRoot: root }).violations.filter((x) => x.ruleId === 'RC-15');
       expect(v.map((x) => x.elementId).sort()).toEqual(['TEST-fehlt', 'TEST-todo']);
     });
   });

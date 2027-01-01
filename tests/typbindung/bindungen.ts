@@ -5,10 +5,12 @@ import { ZugEntwurfAnfrageSchema as ZugEntwurfAnfrageSchema_SCHEMA_zug_entwurf_a
 import { InstallierteContractsAnfrageSchema as InstallierteContractsAnfrageSchema_SCHEMA_installierte_contracts_anfrage, InstallierteContractsAntwortSchema as InstallierteContractsAntwortSchema_SCHEMA_installierte_contracts_antwort, NeuesteAenderungAnfrageSchema as NeuesteAenderungAnfrageSchema_SCHEMA_neueste_aenderung_anfrage, NeuesteAenderungAntwortSchema as NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort, installierteContracts as fn_FUNC_installierte_contracts, neuesteAenderung as fn_FUNC_neueste_aenderung } from '../../src/kernel/build-stamp.js';
 import { AufrufbereichSchema as AufrufbereichSchema_SCHEMA_aufrufbereich, readCallScope as fn_FUNC_aufrufbereich } from '../../src/kernel/call-edges.js';
 import { ConfigError as fn_FUNC_config_error, ConfigErrorAnfrageSchema as ConfigErrorAnfrageSchema_SCHEMA_config_error_anfrage, ConfigErrorSchema as ConfigErrorSchema_SCHEMA_config_error, LoadedConfigSchema as LoadedConfigSchema_SCHEMA_geladene_config, StripJsonCommentsAnfrageSchema as StripJsonCommentsAnfrageSchema_SCHEMA_strip_json_comments_anfrage, StripJsonCommentsAntwortSchema as StripJsonCommentsAntwortSchema_SCHEMA_strip_json_comments_antwort, loadGraphcodeConfig as fn_FUNC_load_config, stripJsonComments as fn_FUNC_strip_json_comments } from '../../src/kernel/config.js';
-import { ExtractCodeFactsAnfrageSchema as ExtractCodeFactsAnfrageSchema_SCHEMA_extract_code_facts_anfrage, LiveTestCasesAnfrageSchema as LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage, LiveTestCasesSchema as LiveTestCasesSchema_SCHEMA_live_test_cases, extractCodeFacts as fn_FUNC_extract_code_facts, liveTestCases as fn_FUNC_live_test_cases, toOntologyGraph as fn_FUNC_to_ontology_graph } from '../../src/kernel/conformance.js';
+import { ExtractCodeFactsAnfrageSchema as ExtractCodeFactsAnfrageSchema_SCHEMA_extract_code_facts_anfrage, KonformanzAnfrageSchema as KonformanzAnfrageSchema_SCHEMA_konformanz_anfrage, KonformanzAntwortSchema as KonformanzAntwortSchema_SCHEMA_konformanz_antwort, LiveTestCasesAnfrageSchema as LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage, LiveTestCasesSchema as LiveTestCasesSchema_SCHEMA_live_test_cases, conformanceEvaluation as fn_FUNC_check_code_conformance, extractCodeFacts as fn_FUNC_extract_code_facts, liveTestCases as fn_FUNC_live_test_cases, toOntologyGraph as fn_FUNC_to_ontology_graph } from '../../src/kernel/conformance.js';
+import { ListElementsAnfrageSchema as ListElementsAnfrageSchema_SCHEMA_list_elements_anfrage, ListElementsAntwortSchema as ListElementsAntwortSchema_SCHEMA_list_elements_antwort, listElements as fn_FUNC_list_elements } from '../../src/kernel/element-slice.js';
 import { EvaluateAllAnfrageSchema as EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage, EvaluationSchema as EvaluationSchema_SCHEMA_evaluation, GroupViolationsByRuleAntwortSchema as GroupViolationsByRuleAntwortSchema_SCHEMA_group_violations_antwort, RuleCatalogsAnfrageSchema as RuleCatalogsAnfrageSchema_SCHEMA_rule_catalogs_anfrage, RuleCatalogsSchema as RuleCatalogsSchema_SCHEMA_rule_catalogs, StripViolationContextAntwortSchema as StripViolationContextAntwortSchema_SCHEMA_strip_violation_context_antwort, evaluateAll as fn_FUNC_evaluate_all, groupViolationsByRule as fn_FUNC_group_violations, readinessOf as fn_FUNC_compute_readiness, ruleCatalogs as fn_FUNC_rule_catalogs, stripViolationContext as fn_FUNC_strip_violation_context } from '../../src/kernel/evaluation.js';
 import { ExportMarkeAnfrageSchema as ExportMarkeAnfrageSchema_SCHEMA_export_marke_anfrage, ExportMarkeSchema as ExportMarkeSchema_SCHEMA_export_marke, clearExportPending as fn_FUNC_export_marker_clear, exportMarke as fn_FUNC_export_marke_lesen, setExportPending as fn_FUNC_export_marker } from '../../src/kernel/export-marker.js';
 import { DecodeAnfrageSchema as DecodeAnfrageSchema_SCHEMA_decode_anfrage, DecodeAntwortSchema as DecodeAntwortSchema_SCHEMA_decode_antwort, formatEToCommands as fn_FUNC_decode } from '../../src/kernel/format-e-commands.js';
+import { RegellaufAnfrageSchema as RegellaufAnfrageSchema_SCHEMA_regellauf_anfrage, RegellaufAntwortSchema as RegellaufAntwortSchema_SCHEMA_regellauf_antwort, gateViolations as fn_FUNC_evaluate_rules } from '../../src/kernel/gate.js';
 import { HarnessAnfrageSchema as HarnessAnfrageSchema_SCHEMA_harness_anfrage, HarnessHandle as HarnessHandle_SCHEMA_harness_handle } from '../../src/kernel/harness-handle-contract.js';
 import { ApplyReseedAnfrageSchema as ApplyReseedAnfrageSchema_SCHEMA_apply_reseed_anfrage, HeldBackTracesAnfrageSchema as HeldBackTracesAnfrageSchema_SCHEMA_held_back_traces_anfrage, ImportResultSchema as ImportResultSchema_SCHEMA_import_result, KantenOhneMusterAnfrageSchema as KantenOhneMusterAnfrageSchema_SCHEMA_kanten_ohne_muster_anfrage, KantenOhneMusterSchema as KantenOhneMusterSchema_SCHEMA_kanten_ohne_muster, OntologyJsonSchema as OntologyJsonSchema_SCHEMA_ontology_json, SeedFromJsonAnfrageSchema as SeedFromJsonAnfrageSchema_SCHEMA_seed_from_json_anfrage, SnapshotPfadAnfrageSchema as SnapshotPfadAnfrageSchema_SCHEMA_snapshot_pfad_anfrage, SnapshotPfadSchema as SnapshotPfadSchema_SCHEMA_snapshot_pfad, SnapshotStandSchema as SnapshotStandSchema_SCHEMA_snapshot_stand, applyReseed as fn_FUNC_apply_reseed, heldBackTraces as fn_FUNC_held_back_traces, kantenOhneMuster as fn_FUNC_kanten_ohne_muster, leseSnapshot as fn_FUNC_snapshot_lesen, seedFromJsonFile as fn_FUNC_seed_from_json, snapshotPfad as fn_FUNC_snapshot_pfad } from '../../src/kernel/harness-import.js';
 import { GraphCodeHarness as fn_FUNC_harness } from '../../src/kernel/harness.js';
@@ -20,6 +22,7 @@ import { CodeLanePlanSchema as CodeLanePlanSchema_SCHEMA_code_lane_plan, TestImp
 import { WorkOrder as WorkOrder_SCHEMA_work_order, WorkOrderSilentSchema as WorkOrderSilentSchema_SCHEMA_work_order_silent, workOrderIsSilent as fn_FUNC_work_order_is_silent } from '../../src/kernel/measure/work-order.js';
 import { ArbeitsmengeAusAuditAnfrageSchema as ArbeitsmengeAusAuditAnfrageSchema_SCHEMA_arbeitsmenge_aus_audit_anfrage, ArbeitsmengeSchema as ArbeitsmengeSchema_SCHEMA_work_set, MitGetragenenReqAnfrageSchema as MitGetragenenReqAnfrageSchema_SCHEMA_mit_getragenen_req_anfrage, SchnittAnfrageSchema as SchnittAnfrageSchema_SCHEMA_schnitt_anfrage, SchnittAntwortSchema as SchnittAntwortSchema_SCHEMA_schnitt_antwort, arbeitsmengeAusAudit as fn_FUNC_arbeitsmenge_ableiten, mitGetragenenReq as fn_FUNC_arbeitsmenge_erweitern, schneide as fn_FUNC_arbeitsmenge_schneiden } from '../../src/kernel/measure/working-set.js';
 import { BerichtFehlt as BerichtFehlt_SCHEMA_bericht_fehlt, ZugAnfrage as ZugAnfrage_SCHEMA_zug_anfrage, ZugBericht as ZugBericht_SCHEMA_zug_bericht, zugBericht as fn_FUNC_zug_bericht } from '../../src/kernel/measure/zug-bericht.js';
+import { MergeReportSchema as MergeReportSchema_SCHEMA_branch_merge_report, ReplayAnfrageSchema as ReplayAnfrageSchema_SCHEMA_replay_anfrage, replayBranchLog as fn_FUNC_merge_nodes } from '../../src/kernel/merge.js';
 import { ExtractModeMachinesAnfrageSchema as ExtractModeMachinesAnfrageSchema_SCHEMA_extract_mode_machines_anfrage, ModeMachineExtractionSchema as ModeMachineExtractionSchema_SCHEMA_mode_machine_extraction, ModeMachineOfAnfrageSchema as ModeMachineOfAnfrageSchema_SCHEMA_mode_machine_of_anfrage, ModeMachineOfAntwortSchema as ModeMachineOfAntwortSchema_SCHEMA_mode_machine_of_antwort, extractModeMachines as fn_FUNC_extract_mode_machines, modeMachineOf as fn_FUNC_mode_machine_of } from '../../src/kernel/mode-machines.js';
 import { PaketStandAnfrageSchema as PaketStandAnfrageSchema_SCHEMA_paketstand_anfrage, PaketStandSchema as PaketStandSchema_SCHEMA_paketstand, paketStand as fn_FUNC_paketstand } from '../../src/kernel/package-version.js';
 import { RepoPfadSchema as RepoPfadSchema_SCHEMA_repo_pfad } from '../../src/kernel/repo-pfad-contract.js';
@@ -64,8 +67,8 @@ import { JobScheibeAnfrageSchema as JobScheibeAnfrageSchema_SCHEMA_job_scheibe_a
 import { RenderAnfrageSchema as RenderAnfrageSchema_SCHEMA_render_anfrage, RenderSummarySchema as RenderSummarySchema_SCHEMA_render_summary, executeRender as fn_FUNC_render_verb } from '../../src/surface/render-verb.js';
 import { RewindAnfrageSchema as RewindAnfrageSchema_SCHEMA_rewind_anfrage, RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, executeRewind as fn_FUNC_rewind } from '../../src/surface/rewind.js';
 import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, ScaffoldAnfrageSchema as ScaffoldAnfrageSchema_SCHEMA_scaffold_anfrage, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
-import { SessionLifecycle as fn_FUNC_session_shutdown, SessionLifecycleAnfrageSchema as SessionLifecycleAnfrageSchema_SCHEMA_session_lifecycle_anfrage, SessionLifecycleHandle as SessionLifecycleHandle_SCHEMA_session_lifecycle } from '../../src/surface/session-lifecycle.js';
 import { HostAlterAnfrageSchema as HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage, HostAlterSchema as HostAlterSchema_SCHEMA_host_alter, RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status, judgeBootDrift as fn_FUNC_host_alter } from '../../src/surface/status.js';
+import { ImportSysmlOptionenSchema as ImportSysmlOptionenSchema_SCHEMA_import_sysml_optionen, ImportSysmlSummarySchema as ImportSysmlSummarySchema_SCHEMA_import_sysml_summary, RenderSysmlOptionenSchema as RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen, RenderSysmlSummarySchema as RenderSysmlSummarySchema_SCHEMA_render_sysml_summary, executeImportSysml as fn_FUNC_import_sysml_verb, executeRenderSysml as fn_FUNC_render_sysml_verb } from '../../src/surface/sysml-verbs.js';
 import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
 import { VertragstestVerbAnfrageSchema as VertragstestVerbAnfrageSchema_SCHEMA_vertragstest_verb_anfrage, executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
@@ -88,7 +91,7 @@ export const _FUNC_audit_trail: (p1: z.infer<typeof AuditTrailAnfrageSchema_SCHE
 // FUNC-aufrufbereich — src/kernel/call-edges.ts#readCallScope
 export const _FUNC_aufrufbereich: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof AufrufbereichSchema_SCHEMA_aufrufbereich>) | Promise<z.infer<typeof AufrufbereichSchema_SCHEMA_aufrufbereich>> = fn_FUNC_aufrufbereich;
 // FUNC-authoring-guide: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-auto-export: nicht prüfbar — mehrere Operationen: SCHEMA-aufruf-ohne-daten, SCHEMA-harness-handle, SCHEMA-mutate-result
+// FUNC-auto-export: nicht prüfbar — Richtung offen: FLOW-gate-verdict
 // FUNC-auto-export-cancel: nicht prüfbar — nicht exportiert
 // FUNC-auto-export-flush: nicht prüfbar — nicht exportiert
 // FUNC-befund-einordnen — src/kernel/measure/focus-set.ts#befundEinordnen
@@ -98,8 +101,9 @@ export const _FUNC_bind_tools: (p1: z.infer<typeof HarnessHandle_SCHEMA_harness_
 // FUNC-broadcast-diff: nicht prüfbar — nicht exportiert
 // FUNC-chain-metrics — packages/contracts/src/se/chain-metrics.ts#chainMetrics
 export const _FUNC_chain_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) => (z.infer<typeof ChainMetrics_SCHEMA_chain_metrics>) | Promise<z.infer<typeof ChainMetrics_SCHEMA_chain_metrics>> = fn_FUNC_chain_metrics;
-// FUNC-check-code-conformance: nicht prüfbar — Richtung offen: FLOW-conformance-findings, FLOW-graph-state
-// FUNC-claim-store-lock: nicht prüfbar — mehrere Operationen: SCHEMA-harness-handle, SCHEMA-lock-owner
+// FUNC-check-code-conformance — src/kernel/conformance.ts#conformanceEvaluation
+export const _FUNC_check_code_conformance: (p1: z.infer<typeof KonformanzAnfrageSchema_SCHEMA_konformanz_anfrage>) => (z.infer<typeof KonformanzAntwortSchema_SCHEMA_konformanz_antwort>) | Promise<z.infer<typeof KonformanzAntwortSchema_SCHEMA_konformanz_antwort>> = fn_FUNC_check_code_conformance;
+// FUNC-claim-store-lock: nicht prüfbar — Richtung offen: FLOW-lock-release
 // FUNC-cli-dispatch: nicht prüfbar — nicht exportiert
 // FUNC-code-urteil — src/projections/kongruenz.ts#codeVerdict
 export const _FUNC_code_urteil: (p1: z.infer<typeof CodeUrteilAnfrageSchema_SCHEMA_code_urteil_anfrage>) => (z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>) | Promise<z.infer<typeof CodeVerdictSchema_SCHEMA_code_urteil>> = fn_FUNC_code_urteil;
@@ -138,7 +142,8 @@ export const _FUNC_erzeuge_typbindung: (p1: z.infer<typeof TypbindungEingabeSche
 export const _FUNC_erzeuge_vertragstests: (p1: z.infer<typeof VertragstestAnfrageSchema_SCHEMA_vertragstest_anfrage>) => (z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>) | Promise<z.infer<typeof VertragstestBerichtSchema_SCHEMA_vertragstest_bericht>> = fn_FUNC_erzeuge_vertragstests;
 // FUNC-evaluate-all — src/kernel/evaluation.ts#evaluateAll
 export const _FUNC_evaluate_all: (p1: z.infer<typeof EvaluateAllAnfrageSchema_SCHEMA_evaluate_all_anfrage>) => (z.infer<typeof EvaluationSchema_SCHEMA_evaluation>) | Promise<z.infer<typeof EvaluationSchema_SCHEMA_evaluation>> = fn_FUNC_evaluate_all;
-// FUNC-evaluate-rules: nicht prüfbar — Richtung offen: FLOW-graph-state-eval
+// FUNC-evaluate-rules — src/kernel/gate.ts#gateViolations
+export const _FUNC_evaluate_rules: (p1: z.infer<typeof RegellaufAnfrageSchema_SCHEMA_regellauf_anfrage>) => (z.infer<typeof RegellaufAntwortSchema_SCHEMA_regellauf_antwort>) | Promise<z.infer<typeof RegellaufAntwortSchema_SCHEMA_regellauf_antwort>> = fn_FUNC_evaluate_rules;
 // FUNC-export-markdown — src/projections/exporter.ts#exportMarkdown
 export const _FUNC_export_markdown: (p1: z.infer<typeof ExportMarkdownAnfrageSchema_SCHEMA_export_markdown_anfrage>) => (z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>) | Promise<z.infer<typeof MarkdownTextSchema_SCHEMA_markdown_text>> = fn_FUNC_export_markdown;
 // FUNC-export-marke-lesen — src/kernel/export-marker.ts#exportMarke
@@ -172,7 +177,7 @@ export const _FUNC_graph_json_serialisieren: (p1: z.infer<typeof ExportGraphJson
 // FUNC-graph-mutate-tool: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mutate-command, SCHEMA-mutate-input
 // FUNC-graph-readiness: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-graph-reseed-tool: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
-// FUNC-graph-store: nicht prüfbar — Richtung offen: FLOW-graph-state, FLOW-graph-state-eval, FLOW-imported-graph, FLOW-store-query
+// FUNC-graph-store: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-graph-suggest: nicht prüfbar — MCP-Werkzeug, MCPTool<…> bindet den Typ
 // FUNC-grenze-nur-mit-schema — src/kernel/measure/constraints.ts#grenzeNurMitSchema
 export const _FUNC_grenze_nur_mit_schema: (p1: z.infer<typeof GrenzeNurMitSchemaAnfrageSchema_SCHEMA_grenze_nur_mit_schema_anfrage>) => (z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>) | Promise<z.infer<typeof GrenzBefund_SCHEMA_grenz_befund>> = fn_FUNC_grenze_nur_mit_schema;
@@ -181,7 +186,7 @@ export const _FUNC_group_violations: (p1: z.infer<typeof RuleViolationsSchema_SC
 // FUNC-guardrails-content: nicht prüfbar — SCHEMA ohne realRef: FLOW-guardrails-text
 // FUNC-gve-sessions — src/surface/gve-sessions.ts#liveSessions
 export const _FUNC_gve_sessions: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof LebendeSitzungenSchema_SCHEMA_lebende_sitzungen>) | Promise<z.infer<typeof LebendeSitzungenSchema_SCHEMA_lebende_sitzungen>> = fn_FUNC_gve_sessions;
-// FUNC-gve-supervise: nicht prüfbar — mehrere Operationen: SCHEMA-aufruf-ohne-daten, SCHEMA-repo-pfad
+// FUNC-gve-supervise: nicht prüfbar — Richtung offen: FLOW-gve-stop
 // FUNC-harness — src/kernel/harness.ts#GraphCodeHarness
 export const _FUNC_harness: new (p1: z.infer<typeof HarnessAnfrageSchema_SCHEMA_harness_anfrage>) => (z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) = fn_FUNC_harness;
 // FUNC-harness-cli — src/surface/scaffold.ts#scaffold
@@ -194,11 +199,12 @@ export const _FUNC_hook_system: new (p1: z.infer<typeof HookSystemAnfrageSchema_
 // FUNC-host-alter — src/surface/status.ts#judgeBootDrift
 export const _FUNC_host_alter: (p1: z.infer<typeof HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage>) => (z.infer<typeof HostAlterSchema_SCHEMA_host_alter>) | Promise<z.infer<typeof HostAlterSchema_SCHEMA_host_alter>> = fn_FUNC_host_alter;
 // FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mcp-tool-registry
-// FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-dashboard-generate-call, FLOW-dashboard-metrics-call, FLOW-dashboard-readiness-call, FLOW-generate-answer, FLOW-metrics-answer, FLOW-readiness-report, FLOW-service-verb-aufruf
+// FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-dashboard-generate-call, FLOW-dashboard-metrics-call, FLOW-dashboard-readiness-call, FLOW-generate-answer, FLOW-metrics-answer, FLOW-readiness-report, FLOW-service-verb-aufruf, FLOW-socket-close
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb — src/surface/import-code-verb.ts#executeImportCode
 export const _FUNC_import_code_verb: (p1: z.infer<typeof ImportCodeAnfrageSchema_SCHEMA_import_code_anfrage>) => (z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>) | Promise<z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>> = fn_FUNC_import_code_verb;
-// FUNC-import-sysml-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
+// FUNC-import-sysml-verb — src/surface/sysml-verbs.ts#executeImportSysml
+export const _FUNC_import_sysml_verb: (p1: z.infer<typeof ImportSysmlOptionenSchema_SCHEMA_import_sysml_optionen>) => (z.infer<typeof ImportSysmlSummarySchema_SCHEMA_import_sysml_summary>) | Promise<z.infer<typeof ImportSysmlSummarySchema_SCHEMA_import_sysml_summary>> = fn_FUNC_import_sysml_verb;
 // FUNC-init-verb — src/surface/init-verb.ts#executeInit
 export const _FUNC_init_verb: (p1: z.infer<typeof InitAnfrageSchema_SCHEMA_init_anfrage>) => (z.infer<typeof InitReportSchema_SCHEMA_init_report>) | Promise<z.infer<typeof InitReportSchema_SCHEMA_init_report>> = fn_FUNC_init_verb;
 // FUNC-installierte-contracts — src/kernel/build-stamp.ts#installierteContracts
@@ -213,14 +219,16 @@ export const _FUNC_kanten_ohne_muster: (p1: z.infer<typeof KantenOhneMusterAnfra
 export const _FUNC_lauf_urteil: (p1: z.infer<typeof VitestLaufSchema_SCHEMA_vitest_lauf>) => (z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>) | Promise<z.infer<typeof LaufUrteilSchema_SCHEMA_lauf_urteil>> = fn_FUNC_lauf_urteil;
 // FUNC-lese-vitest-bericht — src/projections/verification-report.ts#leseVitestBericht
 export const _FUNC_lese_vitest_bericht: (p1: z.infer<typeof VitestBerichtTextSchema_SCHEMA_vitest_bericht_text>) => (z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>) | Promise<z.infer<typeof VitestDateienSchema_SCHEMA_vitest_dateien>> = fn_FUNC_lese_vitest_bericht;
-// FUNC-list-elements: nicht prüfbar — Richtung offen: FLOW-store-query
+// FUNC-list-elements — src/kernel/element-slice.ts#listElements
+export const _FUNC_list_elements: (p1: z.infer<typeof ListElementsAnfrageSchema_SCHEMA_list_elements_anfrage>) => (z.infer<typeof ListElementsAntwortSchema_SCHEMA_list_elements_antwort>) | Promise<z.infer<typeof ListElementsAntwortSchema_SCHEMA_list_elements_antwort>> = fn_FUNC_list_elements;
 // FUNC-live-test-cases — src/kernel/conformance.ts#liveTestCases
 export const _FUNC_live_test_cases: (p1: z.infer<typeof LiveTestCasesAnfrageSchema_SCHEMA_live_test_cases_anfrage>) => (z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>) | Promise<z.infer<typeof LiveTestCasesSchema_SCHEMA_live_test_cases>> = fn_FUNC_live_test_cases;
 // FUNC-load-config — src/kernel/config.ts#loadGraphcodeConfig
 export const _FUNC_load_config: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof LoadedConfigSchema_SCHEMA_geladene_config>) | Promise<z.infer<typeof LoadedConfigSchema_SCHEMA_geladene_config>> = fn_FUNC_load_config;
 // FUNC-measure-test-schlupf — src/projections/test-schlupf.ts#schlupfVon
 export const _FUNC_measure_test_schlupf: (p1: z.infer<typeof SchlupfAnfrageSchema_SCHEMA_schlupf_anfrage>) => (z.infer<typeof SchlupfAntwortSchema_SCHEMA_schlupf_antwort>) | Promise<z.infer<typeof SchlupfAntwortSchema_SCHEMA_schlupf_antwort>> = fn_FUNC_measure_test_schlupf;
-// FUNC-merge-nodes: nicht prüfbar — Richtung offen: FLOW-audit-record
+// FUNC-merge-nodes — src/kernel/merge.ts#replayBranchLog
+export const _FUNC_merge_nodes: (p1: z.infer<typeof ReplayAnfrageSchema_SCHEMA_replay_anfrage>) => (z.infer<typeof MergeReportSchema_SCHEMA_branch_merge_report>) | Promise<z.infer<typeof MergeReportSchema_SCHEMA_branch_merge_report>> = fn_FUNC_merge_nodes;
 // FUNC-messaufbau — src/surface/measured.ts#openMeasured
 export const _FUNC_messaufbau: (p1: z.infer<typeof OpenMeasuredOptionsSchema_SCHEMA_messaufbau_anfrage>) => (z.infer<typeof MeasuredSchema_SCHEMA_messaufbau>) | Promise<z.infer<typeof MeasuredSchema_SCHEMA_messaufbau>> = fn_FUNC_messaufbau;
 // FUNC-mit-harness — src/surface/mit-harness.ts#mitHarness
@@ -243,7 +251,8 @@ export const _FUNC_plan_code_lane: (p1: z.infer<typeof CodeLaneAnfrageSchema_SCH
 // FUNC-precommit-hooks — src/kernel/hooks.ts#runPreCommitHooks
 export const _FUNC_precommit_hooks: (p1: z.infer<typeof PreCommitAnfrageSchema_SCHEMA_precommit_anfrage>) => (z.infer<typeof HookErgebnisseSchema_SCHEMA_hook_result>) | Promise<z.infer<typeof HookErgebnisseSchema_SCHEMA_hook_result>> = fn_FUNC_precommit_hooks;
 // FUNC-read-tools: nicht prüfbar — mehrere Operationen: SCHEMA-context-input, SCHEMA-elements-input, SCHEMA-expand-input, SCHEMA-get-edges-input, SCHEMA-get-node-input, SCHEMA-impact-input, SCHEMA-tool-context
-// FUNC-render-sysml-verb: nicht prüfbar — Richtung offen: FLOW-graph-state
+// FUNC-render-sysml-verb — src/surface/sysml-verbs.ts#executeRenderSysml
+export const _FUNC_render_sysml_verb: (p1: z.infer<typeof RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen>) => (z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>) | Promise<z.infer<typeof RenderSysmlSummarySchema_SCHEMA_render_sysml_summary>> = fn_FUNC_render_sysml_verb;
 // FUNC-render-verb — src/surface/render-verb.ts#executeRender
 export const _FUNC_render_verb: (p1: z.infer<typeof RenderAnfrageSchema_SCHEMA_render_anfrage>) => (z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>) | Promise<z.infer<typeof RenderSummarySchema_SCHEMA_render_summary>> = fn_FUNC_render_verb;
 // FUNC-reseed: nicht prüfbar — nicht exportiert
@@ -266,8 +275,7 @@ export const _FUNC_serve_sse: new (p1: z.infer<typeof ServeSseAnfrageSchema_SCHE
 // FUNC-serve-stdio — src/surface/mcp-server.ts#serveStdio
 export const _FUNC_serve_stdio: (p1: z.infer<typeof ServeStdioAnfrageSchema_SCHEMA_serve_stdio_anfrage>) => (void) | Promise<void> = fn_FUNC_serve_stdio;
 // FUNC-service-verbs: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
-// FUNC-session-shutdown — src/surface/session-lifecycle.ts#SessionLifecycle
-export const _FUNC_session_shutdown: new (p1: z.infer<typeof SessionLifecycleAnfrageSchema_SCHEMA_session_lifecycle_anfrage>) => (z.infer<typeof SessionLifecycleHandle_SCHEMA_session_lifecycle>) = fn_FUNC_session_shutdown;
+// FUNC-session-shutdown: nicht prüfbar — Richtung offen: FLOW-export-flush, FLOW-gve-stop, FLOW-lock-release, FLOW-socket-close
 // FUNC-sicht-ablage — src/projections/sicht-ablage.ts#sichtAblage
 export const _FUNC_sicht_ablage: (p1: z.infer<typeof SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage>) => (z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>) | Promise<z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>> = fn_FUNC_sicht_ablage;
 // FUNC-sicht-ausschnitt — packages/graph-api-core/src/sicht-ausschnitt.ts#sichtAusschnitt
@@ -306,7 +314,7 @@ export const _FUNC_testauswahl_pruefen: (p1: z.infer<typeof TestauswahlAnfrageSc
 export const _FUNC_testergebnis: (p1: z.infer<typeof TestErgebnisAnfrageSchema_SCHEMA_testergebnis_anfrage>) => (z.infer<typeof TestErgebnisSchema_SCHEMA_testergebnis>) | Promise<z.infer<typeof TestErgebnisSchema_SCHEMA_testergebnis>> = fn_FUNC_testergebnis;
 // FUNC-to-ontology-graph — src/kernel/conformance.ts#toOntologyGraph
 export const _FUNC_to_ontology_graph: (p1: z.infer<typeof GraphSchema_SCHEMA_store_graph>) => (z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>) | Promise<z.infer<typeof OntologyGraph_SCHEMA_ontology_graph>> = fn_FUNC_to_ontology_graph;
-// FUNC-tool-context: nicht prüfbar — Richtung offen: FLOW-audit-record
+// FUNC-tool-context: nicht prüfbar — mehrere Operationen: SCHEMA-audit-record, SCHEMA-export-answer, SCHEMA-harness-handle, SCHEMA-mutate-command
 // FUNC-typbindung-verb — src/surface/typbindung-verb.ts#executeTypbindung
 export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema_SCHEMA_typbindung_optionen>) => (z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>) | Promise<z.infer<typeof TypbindungErgebnisSchema_SCHEMA_typbindung_ergebnis>> = fn_FUNC_typbindung_verb;
 // FUNC-type-of-deleted — src/surface/emit.ts#typeOfDeleted

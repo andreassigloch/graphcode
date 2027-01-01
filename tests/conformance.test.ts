@@ -66,7 +66,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
     // REGEL, nicht nach Schwere (CR-GC-640): seit CR-SM-353 sind alle RC-Regeln `warning`, und
     // der fruehere Filter `severity === 'error'` war damit leer — er haette jede kaputte Bindung
     // durchgewinkt. RC-04/05 sind Indikatoren und werden separat geprueft (CR-211/212).
-    const v = conformanceEvaluation(harness).violations;
+    const v = conformanceEvaluation({ graph: harness.getGraph(), repoRoot: harness.getRepoRoot() }).violations;
     expect(v.filter((x) => ['RC-01', 'RC-02', 'RC-03'].includes(x.ruleId))).toEqual([]);
     // CR-GC-640 / CR-SM-358: RC-08 war 5 (AuditStats, GraphDelta, OntologyJson, RejectedTrace,
     // SteeringSnapshot an TS-Typen gebunden). CR-GC-644 hat sie zu Zod-Schemas gemacht — jeder
@@ -122,14 +122,14 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
       ),
       edges: g.edges,
     };
-    const violations = conformanceEvaluation({ getGraph: () => broken, getRepoRoot: () => REPO_ROOT }).violations;
+    const violations = conformanceEvaluation({ graph: broken, repoRoot: REPO_ROOT }).violations;
     expect(
       violations.some((v) => v.ruleId === 'RC-06' && v.elementId === target.uid && /@sigloch\/se-optimizer/.test(v.message)),
     ).toBe(true);
   });
 
   it('das committete Selbstmodell ist RC-06-sauber — jede externe Bindung nennt ein Paket, das es gibt', () => {
-    const rc06 = conformanceEvaluation(harness).violations.filter((v) => v.ruleId === 'RC-06');
+    const rc06 = conformanceEvaluation({ graph: harness.getGraph(), repoRoot: harness.getRepoRoot() }).violations.filter((v) => v.ruleId === 'RC-06');
     // Die Null ist der REPARIERTE Zustand: vor CR-SM-262 trug `SCHEMA-metric-vector` eine
     // Bindung an `packages/se-optimizer/`, ein Paket, das CR-SM-248 aufgeloest hat.
     expect(rc06.map((v) => `${v.elementId}: ${v.message}`)).toEqual([]);
@@ -154,7 +154,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
       ),
       edges: g.edges,
     };
-    const violations = conformanceEvaluation({ getGraph: () => broken, getRepoRoot: () => REPO_ROOT }).violations;
+    const violations = conformanceEvaluation({ graph: broken, repoRoot: REPO_ROOT }).violations;
     expect(
       violations.some((v) => v.ruleId === 'RC-01' && v.elementId === 'FUNC-mutate' && /not declared/.test(v.message)),
     ).toBe(true);
@@ -213,7 +213,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
       ],
       edges: [],
     };
-    expect(conformanceEvaluation({ getGraph: () => graph, getRepoRoot: () => dir }).violations).toEqual([]);
+    expect(conformanceEvaluation({ graph, repoRoot: dir }).violations).toEqual([]);
     // Renamed case → RC-02.
     const renamed = {
       ...graph,
@@ -221,7 +221,7 @@ describe('TEST-code-conformance: realRef/testRefs resolve as RC readiness rules 
         n.uid === 'TEST-u' ? { ...n, attributes: { testRefs: [{ file: 'src/util.test.mjs', case: 'renamed', tool: 'vitest' }] } } : n,
       ),
     };
-    const v = conformanceEvaluation({ getGraph: () => renamed, getRepoRoot: () => dir }).violations;
+    const v = conformanceEvaluation({ graph: renamed, repoRoot: dir }).violations;
     expect(v).toHaveLength(1);
     expect(v[0].ruleId).toBe('RC-02');
   });
@@ -264,11 +264,11 @@ describe('TEST-schema-conformance: realRef resolves + is parsed at its interface
   });
 
   it('bound schema, imported+parsed at the interface → RC-clean', () => {
-    expect(conformanceEvaluation({ getGraph: () => wiredGraph('EventSchema'), getRepoRoot: () => dir }).violations).toEqual([]);
+    expect(conformanceEvaluation({ graph: wiredGraph('EventSchema'), repoRoot: dir }).violations).toEqual([]);
   });
 
   it('realRef symbol not a declared export → RC-03 error', () => {
-    const v = conformanceEvaluation({ getGraph: () => wiredGraph('GoneSchema'), getRepoRoot: () => dir }).violations;
+    const v = conformanceEvaluation({ graph: wiredGraph('GoneSchema'), repoRoot: dir }).violations;
     expect(v.some((x) => x.ruleId === 'RC-03' && x.elementId === 'SCHEMA-a')).toBe(true);
   });
 
@@ -278,7 +278,7 @@ describe('TEST-schema-conformance: realRef resolves + is parsed at its interface
       join(dir, 'src', 'handler.ts'),
       "import { EventSchema } from './schema.js';\nexport function handle(raw: unknown) { void EventSchema; return raw; }\n",
     );
-    const v = conformanceEvaluation({ getGraph: () => wiredGraph('EventSchema'), getRepoRoot: () => dir }).violations;
+    const v = conformanceEvaluation({ graph: wiredGraph('EventSchema'), repoRoot: dir }).violations;
     expect(v.some((x) => x.ruleId === 'RC-04' && x.elementId === 'SCHEMA-a' && x.severity === 'warning')).toBe(true);
     expect(v.some((x) => x.ruleId === 'RC-03')).toBe(false); // resolution still fine
   });
@@ -342,7 +342,7 @@ describe('TEST-contract-door: zodSymbols, fileScope, RC-08 und RC-09 end-to-end 
   });
 
   it('RC-09: bootstrap.ts parst den Vertrag, das Modell kennt es nicht als Uebersetzer', () => {
-    const v = conformanceEvaluation({ getGraph: () => graph('EventSchema'), getRepoRoot: () => dir }).violations;
+    const v = conformanceEvaluation({ graph: graph('EventSchema'), repoRoot: dir }).violations;
     const rc09 = v.filter((x) => x.ruleId === 'RC-09');
     expect(rc09).toHaveLength(1);
     expect(rc09[0].elementId).toBe('SCHEMA-a');
@@ -351,7 +351,7 @@ describe('TEST-contract-door: zodSymbols, fileScope, RC-08 und RC-09 end-to-end 
   });
 
   it('RC-08: ein an den Typ gebundenes SCHEMA meldet sich, und nur mit RC-08', () => {
-    const v = conformanceEvaluation({ getGraph: () => graph('Event'), getRepoRoot: () => dir }).violations;
+    const v = conformanceEvaluation({ graph: graph('Event'), repoRoot: dir }).violations;
     expect(v.filter((x) => x.ruleId === 'RC-08').map((x) => x.elementId)).toEqual(['SCHEMA-a']);
     expect(v.some((x) => x.ruleId === 'RC-04' || x.ruleId === 'RC-09')).toBe(false);
   });
@@ -398,7 +398,7 @@ describe('TEST-import-drift: extractImportEdges + importCoverage (CR-212)', () =
   });
 
   it('importCoverage counts the endpoints, and an import alone is no finding (CR-GC-1226)', () => {
-    const ev = conformanceEvaluation({ getGraph: driftGraph, getRepoRoot: () => dir });
+    const ev = conformanceEvaluation({ graph: driftGraph(), repoRoot: dir });
     expect(ev.importCoverage.endpoints).toBeGreaterThan(0);
     expect(ev.violations.filter((x) => x.message.includes('src/b/y.ts'))).toEqual([]);
   });
@@ -456,7 +456,7 @@ describe('TEST-import-drift-monorepo: workspace packages are scanned and resolve
   });
 
   it('the cross-package import counts in importCoverage (was blind: 0 endpoints)', () => {
-    const { importCoverage } = conformanceEvaluation({ getGraph: monoGraph, getRepoRoot: () => dir });
+    const { importCoverage } = conformanceEvaluation({ graph: monoGraph(), repoRoot: dir });
     expect(importCoverage.endpoints).toBe(3);
   });
 });
@@ -522,7 +522,7 @@ describe('TEST-code-conformance: testFiles und Ausnahmeliste speisen RC-14 (CR-G
     edges: [],
   });
   const rc14 = () =>
-    conformanceEvaluation({ getGraph: () => graph(), getRepoRoot: () => dir } as never).violations.filter((v) => v.ruleId === 'RC-14');
+    conformanceEvaluation({ graph: graph(), repoRoot: dir } as never).violations.filter((v) => v.ruleId === 'RC-14');
 
   it('testFiles lists test files of tests/ and the source roots, not plain sources', () => {
     expect(facts().testFiles).toEqual(['src/x.spec.ts', 'tests/a.test.ts', 'tests/b.test.ts']);

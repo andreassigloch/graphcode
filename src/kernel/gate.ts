@@ -17,12 +17,12 @@ import { join } from 'node:path';
 import { readTestRefs } from '@sigloch/contracts/se';
 import { GraphSchema, type Graph, type GraphNode, type OntologyDescriptor, type RuleViolation as CoreRuleViolation, type DefaultRuleEngine } from '@sigloch/graph-api-core';
 import { z } from 'zod';
-import { MutateCommandSchema, MutateResultSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
+import { MutateCommandSchema, MutateResultSchema, RuleViolationsSchema, RuleViolationSchema, type MutateCommand, type MutateResult, type RuleViolation } from '@sigloch/contracts/harness';
 import { runPreCommitHooks, type HookSystem } from './hooks.js';
 import type { GraphStore } from './graph-store.js';
 import { entwurfAus } from './apply-commands.js';
 import { setExportPending } from './export-marker.js';
-import { blocktAmGate, type GateModus } from './gate-modus.js';
+import { blocktAmGate, GateModusSchema } from './gate-modus.js';
 
 export interface GateDeps {
   readonly store: GraphStore;
@@ -51,11 +51,51 @@ export const GateOutcomeSchema = z.object({
 export type GateOutcome = z.infer<typeof GateOutcomeSchema>;
 
 /**
+ * SCHEMA-regellauf-anfrage: die Regel-Engine und der Stand, den sie beurteilen soll (CR-GC-1251).
+ * Die Engine ist ein Griff; genannt ist, was der Lauf von ihr braucht.
+ */
+export const RegellaufAnfrageSchema = z.object({
+  engine: z.object({
+    evaluate: z.function({
+      input: [z.any()],
+      output: z.array(
+        z.object({
+          ruleId: z.string(),
+          ruleName: z.string(),
+          severity: z.enum(['error', 'warning', 'info']),
+          message: z.string(),
+          elementId: z.string().optional(),
+          fixHint: z.string().optional(),
+          context: z.unknown().optional(),
+        }),
+      ),
+    }),
+  }),
+  graph: GraphSchema,
+});
+
+/** SCHEMA-regellauf-antwort: die Befunde eines Regellaufs in der Form der Harness. */
+export const RegellaufAntwortSchema = z.array(RuleViolationSchema);
+
+/**
+ * SCHEMA-gate-anfrage: EIN Zug an das Gate (CR-GC-1251). `basis` gesetzt (CR-GC-1044) = Probezug gegen
+ * diesen Stand: Stand und Regelbasis kommen von dort, die Arbeitskopie bleibt unberührt — es gibt nichts
+ * wiederherzustellen. Dasselbe Urteil wie ohne `basis`; nur die Regelbasis wird nicht je Zug neu
+ * gerechnet. Setzt `dryRun` voraus.
+ */
+export const GateAnfrageSchema = z.object({
+  commands: z.array(MutateCommandSchema),
+  dryRun: z.boolean().optional(),
+  basis: z.object({ snapshot: GraphSchema, baselineKeys: z.object({ has: z.function({ input: [z.string()], output: z.boolean() }) }) }).nullable().optional(),
+  modus: GateModusSchema.optional(),
+});
+
+/**
  * Der Gate-Katalog auf einem Graphen — maps graph-api-core RuleViolation to the contracts harness
  * RuleViolation. Eine Funktion fuer das Gate und fuer den Verlauf ueber alte Staende (CR-GC-946):
  * ein Stand wird mit derselben Abbildung beurteilt wie der Live-Stand.
  */
-export function gateViolations(engine: DefaultRuleEngine, graph: Graph): RuleViolation[] {
+export function gateViolations({ engine, graph }: z.infer<typeof RegellaufAnfrageSchema>): RuleViolation[] {
   return engine.evaluate(graph).map((v: CoreRuleViolation) => ({
     ruleId: v.ruleId,
     severity: v.severity,
@@ -75,7 +115,7 @@ export function gateViolations(engine: DefaultRuleEngine, graph: Graph): RuleVio
  */
 export interface Basis {
   readonly snapshot: Graph;
-  readonly baselineKeys: ReadonlySet<string>;
+  readonly baselineKeys: Pick<Set<string>, 'has'>;
 }
 
 export class Gate {
@@ -92,12 +132,7 @@ export class Gate {
    * heraus — das Paar, aus dem ein Aufrufer berichten kann (`measure/zug-bericht.ts`). Ein
    * geblockter Zug hat kein Paar: der Kandidat ist verworfen, es gibt nichts zu berichten.
    */
-  /**
-   * `basis` gesetzt (CR-GC-1044) = Probezug gegen diesen Stand: Stand und Regelbasis kommen von dort,
-   * die Arbeitskopie bleibt unberührt — es gibt nichts wiederherzustellen. Dasselbe Urteil wie ohne
-   * `basis`; nur die Regelbasis wird nicht je Zug neu gerechnet. Setzt `dryRun` voraus.
-   */
-  async apply(commands: MutateCommand[], dryRun = false, basis: Basis | null = null, modus: GateModus = 'normal'): Promise<GateOutcome> {
+  async apply({ commands, dryRun = false, basis = null, modus = 'normal' }: z.infer<typeof GateAnfrageSchema>): Promise<GateOutcome> {
     if (basis && !dryRun) throw new Error('Gate.apply: eine Basis gilt nur für einen Probezug (dryRun)');
     // Step 0 — shape validation (CR-GC-239). MCP transports hand commands over as
     // plain JSON; a shape typo (`op:"add_node"`, flat fields) must never pass the
@@ -328,7 +363,7 @@ export class Gate {
 
   /** Run the gate catalog against `graph`. */
   private evaluate(graph: Graph): RuleViolation[] {
-    return gateViolations(this.deps.engine, graph);
+    return gateViolations({ engine: this.deps.engine, graph });
   }
 }
 

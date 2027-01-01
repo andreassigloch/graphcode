@@ -35,7 +35,7 @@ import ts from 'typescript';
 import { z } from 'zod/v4';
 import { SRC_EXTS, sourceLayout, resolveImport, type SourceLayout } from './source-roots.js';
 import { extractCallFacts } from './call-edges.js';
-import { extractModeMachines, type ModeMachineCoverage } from './mode-machines.js';
+import { extractModeMachines, ModeMachineCoverageSchema, type ModeMachineCoverage } from './mode-machines.js';
 import {
   readRealRef,
   readTestRefs,
@@ -52,7 +52,7 @@ import {
   type ImportEdge,
   type OntologyGraph,
 } from '@sigloch/contracts/se';
-import type { RuleViolation } from '@sigloch/contracts/harness';
+import { RuleViolationsSchema, type RuleViolation } from '@sigloch/contracts/harness';
 import { GraphSchema, type Graph } from '@sigloch/graph-api-core';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
@@ -563,6 +563,38 @@ export interface ConformanceHarness {
   getRepoRoot(): string;
 }
 
+/** Die Reichweite des Import-Graphen (CR-GC-429 §2): Endpunkte, davon zugeordnete, und die Namen der übrigen. */
+export const ImportCoverageSchema = z.object({
+  endpoints: z.number(),
+  assigned: z.number(),
+  unassigned: z.array(z.string()),
+});
+
+/** Die Reichweite von RC-12 (CR-GC-846), die Fluss-Paare je Grund, und die Aufrufe ohne FLOW (RC-13). */
+export const CallCoverageSchema = z.object({
+  checked: z.number(),
+  unbound: z.number(),
+  outOfScope: z.number(),
+  async: z.number(),
+  syncUnknown: z.number(),
+  anchored: z.number(),
+  /** Aufrufkanten zwischen zwei verankerten FUNCs, zwischen denen kein FLOW steht. */
+  callsWithoutFlowAnchored: z.number(),
+  /** Aufrufkanten aus Code ohne verankerte FUNC direkt in eine verankerte FUNC. */
+  callsWithoutFlowUnanchored: z.number(),
+});
+
+/** SCHEMA-konformanz-anfrage: der Stand, der gegen den Code geprueft wird, und das Repo dazu (CR-GC-1251). */
+export const KonformanzAnfrageSchema = z.object({ graph: GraphSchema, repoRoot: z.string().min(1) });
+
+/** SCHEMA-konformanz-antwort: Befunde und Abdeckungen einer Erhebung. */
+export const KonformanzAntwortSchema = z.object({
+  violations: RuleViolationsSchema,
+  importCoverage: ImportCoverageSchema,
+  callCoverage: CallCoverageSchema,
+  modeCoverage: ModeMachineCoverageSchema,
+});
+
 /** Das Ergebnis EINER Konformanz-Erhebung: Befunde + die Abdeckungs-MESSUNG. */
 export interface ConformanceEvaluation {
   violations: RuleViolation[];
@@ -582,11 +614,8 @@ export interface ConformanceEvaluation {
 /**
  * DIE Konformanz-Erhebung: Regeln + Abdeckung aus EINEM (graph, facts)-Paar.
  */
-export function conformanceEvaluation(
-  harness: Pick<ConformanceHarness, 'getGraph' | 'getRepoRoot'>,
-): ConformanceEvaluation {
-  const graph = harness.getGraph();
-  const { facts, modeCoverage } = collectFacts(graph, harness.getRepoRoot());
+export function conformanceEvaluation({ graph, repoRoot }: z.infer<typeof KonformanzAnfrageSchema>): ConformanceEvaluation {
+  const { facts, modeCoverage } = collectFacts(graph, repoRoot);
   const onto = toOntologyGraph(graph);
   return {
     violations: evaluateConformanceRules(onto, facts).map((v) => ({

@@ -155,7 +155,7 @@ const GRAPH = {
 };
 
 describe('call-edges: RC-12 und RC-13 urteilen über die gelieferten Kanten (CR-GC-846)', () => {
-  const auswertung = () => conformanceEvaluation({ getGraph: () => GRAPH, getRepoRoot: () => repo });
+  const auswertung = () => conformanceEvaluation({ graph: GRAPH, repoRoot: repo });
   const befunde = (rule: string) =>
     auswertung().violations.filter((v) => v.ruleId === rule).map((v) => v.elementId).sort();
 

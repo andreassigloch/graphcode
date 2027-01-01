@@ -36,7 +36,7 @@ const MA = new Set(['MA-01', 'MA-02', 'MA-03', 'MA-04']);
 let dir: string;
 const write = (rel: string, text: string) => writeFileSync(join(dir, rel), text);
 const evaluate = (g: ReturnType<typeof graph>) => {
-  const ev = conformanceEvaluation({ getGraph: () => g, getRepoRoot: () => dir });
+  const ev = conformanceEvaluation({ graph: g, repoRoot: dir });
   return { ma: ev.violations.filter((v) => MA.has(v.ruleId)), coverage: ev.modeCoverage };
 };
 

@@ -144,7 +144,7 @@ interface Katalog {
 /** Eine Harness-Attrappe: nur der Graph-Teil — ohne Repo-Wurzel, damit die RC-Regeln nicht laufen. */
 function attrappe(graph: Graph, k: Katalog): EvaluationHarness {
   return {
-    evaluateRules: () => gateViolations(k.engine, graph),
+    evaluateRules: () => gateViolations({ engine: k.engine, graph }),
     getGraph: () => graph,
     getRepoRoot: () => '',
     getLoadedRuleIds: () => k.ids,

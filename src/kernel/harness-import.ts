@@ -127,7 +127,7 @@ export interface ImportTarget {
 export const ImportTargetSchema = z.strictObject({
   repoRoot: z.string().min(1),
   systemId: z.string().min(1),
-  replace: z.function({ output: z.promise(z.void()) }),
+  replace: z.function({ input: [z.any()], output: z.promise(z.void()) }),
   clear: z.function({ output: z.promise(z.void()) }),
 } satisfies Record<keyof ImportTarget, z.ZodType>);
 
@@ -177,21 +177,28 @@ export function ensureSystemNode(nodes: GraphNode[], systemId: string): GraphNod
   ];
 }
 
+/** SCHEMA-import-anfrage: das Ziel und der gelesene Bestand; geprueft wird er im Import (CR-GC-1251). */
+export const ImportAnfrageSchema = z.object({
+  target: ImportTargetSchema,
+  ontology: OntologyJsonSchema,
+  opts: ImportOptionenSchema.optional(),
+});
+
 /**
  * Import a materialized OntologyGraph (elements/traces) into the store, making
  * the DB the runtime SSOT (REQ-graph-is-ssot / REQ-import-se-ontology).
  * elements → GraphNode (uid=id, type, name, description, attributes=rest),
  * traces   → GraphEdge (sourceId=source, targetId=target, edgeType=type).
  */
-export async function importOntologyGraph(
-  target: ImportTarget,
-  input: unknown,
-  opts?: ImportOptionen,
-): Promise<ImportResult> {
+export async function importOntologyGraph({
+  target,
+  ontology,
+  opts,
+}: z.infer<typeof ImportAnfrageSchema>): Promise<ImportResult> {
   // CR-GC-302: the SYS anchor is ensured HERE, on the one choke point every bulk path
   // funnels through (seedFromJsonFile → importOntologyGraph, applyReseed →
   // seedFromJsonFile), so there is no second place to forget it.
-  const abgebildet = leseSnapshot(input).graph;
+  const abgebildet = leseSnapshot(ontology).graph;
   const nodes: GraphNode[] = ensureSystemNode(abgebildet.nodes, target.systemId);
   const traces: GraphEdge[] = abgebildet.edges;
 
@@ -305,7 +312,7 @@ export async function seedFromJsonFile({
 }: z.infer<typeof SeedFromJsonAnfrageSchema>): Promise<ImportResult> {
   const abs = join(target.repoRoot, relPath);
   const raw = await readFile(abs, 'utf8');
-  const result = await importOntologyGraph(target, JSON.parse(raw), opts);
+  const result = await importOntologyGraph({ target, ontology: JSON.parse(raw), opts });
   // CR-GC-931: der Store stammt jetzt aus dieser Datei — Stempel, damit der naechste Start eine
   // spaetere Aenderung der Datei (pull, checkout) erkennt. Nur fuer den Snapshot des Systems.
   if (relPath === snapshotPfad({ repoRoot: target.repoRoot, systemId: target.systemId })) writeSnapshotStamp({ repoRoot: target.repoRoot, snapshotRel: relPath });

@@ -72,7 +72,7 @@ if (touched.length === 0) {
 
 const snapshot = snapshotPfad({ repoRoot });
 const graph = leseSnapshot(JSON.parse(git(['show', `:${snapshot}`], repoRoot))).graph;
-const ev = conformanceEvaluation({ getGraph: () => graph, getRepoRoot: () => repoRoot });
+const ev = conformanceEvaluation({ graph, repoRoot });
 const byId = new Map(graph.nodes.map((n) => [n.uid, n]));
 const refOf = (uid) => byId.get(uid)?.attributes?.realRef;
 const siteOf = (uid) => {

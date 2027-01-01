@@ -61,7 +61,7 @@ import { GraphStore } from './graph-store.js';
 import { Gate, gateViolations, type GateOutcome } from './gate.js';
 import type { GateModus } from './gate-modus.js';
 
-export class GraphCodeHarness {
+export class GraphCodeHarness implements NachspielZiel {
   private readonly config: HarnessConfig;
   private readonly storage: StorageAdapter;
   private readonly hooks: HookSystem;
@@ -277,7 +277,8 @@ export class GraphCodeHarness {
    * soll: eine Implementierung, ein bequemer Einstieg, kein zweiter Pfad.
    */
   async listElements(filter: ElementFilter): Promise<GraphNode[]> {
-    return listElements(this.storage, this.config.scope, filter);
+    const { nodes } = await this.storage.loadGraph(this.config.scope);
+    return listElements({ nodes, filter });
   }
 
   async testImpact(changeSet: string[], depth: number): Promise<Graph> {
@@ -324,7 +325,7 @@ export class GraphCodeHarness {
    * Aufrufer, der den Stand davor selbst vorher liest, saehe einen fremden Zug dazwischen.
    */
   async mutateWithStates(commands: MutateCommand[], opts?: { dryRun?: boolean; modus?: GateModus }): Promise<GateOutcome> {
-    return this.serializeWrite(() => this.gate.apply(commands, opts?.dryRun ?? false, null, opts?.modus ?? 'normal'));
+    return this.serializeWrite(() => this.gate.apply({ commands, dryRun: opts?.dryRun, modus: opts?.modus }));
   }
 
   /**
@@ -336,7 +337,7 @@ export class GraphCodeHarness {
     return this.serializeWrite(async () => {
       const basis = this.gate.basis();
       const out: GateOutcome[] = [];
-      for (const commands of batches) out.push(await this.gate.apply(commands, true, basis));
+      for (const commands of batches) out.push(await this.gate.apply({ commands, dryRun: true, basis }));
       return out;
     });
   }
@@ -346,7 +347,7 @@ export class GraphCodeHarness {
    * Maps graph-api-core RuleViolation → contracts harness RuleViolation.
    */
   evaluateRules(): RuleViolation[] {
-    return gateViolations(this.engine, this.store.current());
+    return gateViolations({ engine: this.engine, graph: this.store.current() });
   }
 
   /**
@@ -359,7 +360,7 @@ export class GraphCodeHarness {
     ontology: OntologyJson,
     opts?: { rejectUnverifiedReqs?: boolean },
   ): Promise<ImportResult> {
-    return importOntologyGraph(this.store.importTarget(), ontology, opts);
+    return importOntologyGraph({ target: this.store.importTarget(), ontology, opts });
   }
 
   /** Load + import the materialized graph JSON from `<repoRoot>/docs/graph/`. */
@@ -391,3 +392,9 @@ export class GraphCodeHarness {
 
   // -- internals ------------------------------------------------------------
 }
+/** Was das Nachspielen eines Zweigs von der Harness aufruft (src/kernel/merge.ts). */
+export interface NachspielZiel {
+  getGraph(): Graph;
+  mutateWithStates(commands: MutateCommand[], opts?: { dryRun?: boolean; modus?: GateModus }): Promise<GateOutcome>;
+}
+

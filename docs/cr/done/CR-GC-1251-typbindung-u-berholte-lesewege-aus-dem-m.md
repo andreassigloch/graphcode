@@ -60,12 +60,21 @@ Seit CR-GC-1238 ist FUNC-harness der eine Zugang zum Modell. Die Kanten aus der 
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Abnahme nur zum Teil erreicht.** Sechs der zehn Funktionen sind neu geprüft (104 auf 109 gebunden). FUNC-import bleibt offen. FUNC-mutate bleibt offen („Richtung offen“ am Gate-Ergebnis), FUNC-graph-store und FUNC-tool-context bieten mehrere Operationen an und brauchen CR-GC-1253. FUNC-session-shutdown ist neu nicht prüfbar: Seiner Kette Sitzungsende fehlt seit dem Wegfall des Export-Lesewegs ein Auslöser.
+- **Der Fluss „Importierter Graph“ bleibt** (abweichend von der Tabelle): Der Import schreibt den Speicher wirklich, über den ihm gereichten Zugang (`target.replace`); die Zählung sieht diesen Aufruf nicht. Ohne den Fluss zeigte das Modell den Schreibweg nicht mehr, den der Constraint „Ein Schreibweg“ bewacht. Folge: FUNC-import bleibt nicht prüfbar. Ihn zu entfernen verlangt, den Eintrag in der Erlaubnisliste des Constraints zu streichen.
+- **Rest geht an CR-GC-1253** (Abschnitt „Übernommen“): die vier offenen Funktionen, FUNC-session-shutdown und der Anstieg der Ketten ohne Auslöser. Ursache ist dieselbe: mehrere Operationen an einer Funktion.
+- **Nachspielen eines Zweigs** nennt in `NachspielZiel` die zwei Aufrufe, die es von der Harness braucht. Mit dem bloßen Vertragstyp wäre der Aufruf im Modell nicht belegbar gewesen (RC-12).
+- **Log des Zweigs** ist ein eigener asynchroner Fluss von FUNC-tool-context (schreibt das Protokoll) zu FUNC-merge-nodes (liest die Datei), weil er später gelesen als geschrieben wird.
+- **Hooks abweichend vom Umfang:** kein eigener Hook-Fluss von FUNC-hook-system. Der Aufruf läuft über einen Rückruf, den die Prüfung nicht nachweisen kann (RC-12). Die Kanten des Gate-Ergebnisses zu FUNC-auto-export und FUNC-emit-update-event bleiben.
+- **Neue Kette Commit-Prüfung:** Die Prüfung beim Commit hat einen eigenen Auslöser; ohne die Kette gingen vier Typbindungen verloren.
+- **Warnung „kein Auslöser“** steigt von 5 auf 12 Ketten: Anfragen in die Harness werden nicht modelliert, weil das ihre Typbindung aufhöbe. RC-04 steigt von 93 auf 103 (die neuen Verträge werden nirgends geparst, wie die übrigen der Typbindung).
+- **Schnittstellen:** Interne Funktionen nehmen ihre Anfrage als ein Objekt (`listElements`, `gateViolations`, `importOntologyGraph`, `replayBranchLog`, `conformanceEvaluation`, `Gate.apply`). Die öffentlichen Methoden der Harness sind unverändert.
 
 ---
 
