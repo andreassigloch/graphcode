@@ -199,15 +199,28 @@ export function wertZusage(zeile) {
   return `Blackbox ${b.gebunden}/${b.total}, Schnittstelle ${s.gebunden}/${s.total} (${zeile.cr})`;
 }
 
+/** So viele Änderungen fasst die Dauer zusammen: genug, dass ein einzelner großer Umbau sie nicht bestimmt. */
+const DAUER_AENDERUNGEN = 50;
+
 /**
- * Nr 9 — Dauer: Rechenzeit der Auswahl gegen den Volllauf, juengste Zeile der Spur CODE mit `dauer`. Eine Zeile der
- * Spur VOLL waehlt alles: Auswahl und Volllauf waeren dieselbe Zahl. `null`, wenn keine Zeile passt.
+ * Nr 9 — Dauer: Rechenzeit der Auswahl gegen den Volllauf, summiert über die jüngsten Änderungen (CR-GC-1262). Zeilen
+ * mit gleichem Commit, gleicher Spur und gleicher Auswahl sind eine Änderung mit mehreren CRs und zählen einmal. Zeilen
+ * bis CR-GC-1262 buchten die Spur KEINE als vollen Lauf und fallen heraus. `null`, wenn keine Zeile der Spur CODE passt:
+ * VOLL wählt alles, Auswahl und Volllauf wären dieselbe Zahl.
  */
 export function wertDauer(zeilen) {
-  const z = [...zeilen].reverse().find((x) => x.dauer && x.spur === 'CODE');
-  if (!z) return null;
+  const jeAenderung = new Map();
+  for (const z of zeilen) {
+    if (!z.dauer || (z.spur === 'KEINE' && z.ausgewaehlt === z.gesamt)) continue;
+    jeAenderung.set(`${z.code} ${z.spur} ${z.ausgewaehlt} ${z.dauer.auswahlMs}`, z);
+  }
+  const alle = [...jeAenderung.values()].slice(-DAUER_AENDERUNGEN);
+  const code = alle.filter((z) => z.spur === 'CODE');
+  if (code.length === 0) return null;
+  const summe = (zs, feld) => zs.reduce((a, z) => a + z.dauer[feld], 0);
   const s = (ms) => `${Math.round(ms / 1000)} s`;
-  return `Auswahl ${s(z.dauer.auswahlMs)} gegen Volllauf ${s(z.dauer.vollMs)}, Rechenzeit (${z.cr})`;
+  const pct = (zs) => `${Math.round((100 * summe(zs, 'auswahlMs')) / summe(zs, 'vollMs'))} %`;
+  return `Spur CODE: ${pct(code)} der Rechenzeit des Volllaufs (${s(summe(code, 'auswahlMs'))} von ${s(summe(code, 'vollMs'))}, ${code.length} Änderungen); alle Spuren: ${pct(alle)} (${alle.length} Änderungen)`;
 }
 
 /**

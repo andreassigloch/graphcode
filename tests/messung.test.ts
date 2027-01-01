@@ -202,10 +202,18 @@ describe('stand.md (CR-GC-948): Vorwert, seit wann, Wochentabelle', () => {
     expect(z.extra).toEqual({ datum: '2026-11-02', stempel: 'commit bbb' });
   });
 
-  it('Nr 9: eine Zeile der Spur VOLL gibt keine Dauer, denn Auswahl und Volllauf waeren dieselbe Zahl', () => {
-    const z = (cr: string, spur: string, a: number, v: number) => ({ cr, spur, dauer: { auswahlMs: a, vollMs: v } });
-    expect(wertDauer([z('CR-1', 'CODE', 100000, 300000), z('CR-2', 'VOLL', 300000, 300000)])).toBe('Auswahl 100 s gegen Volllauf 300 s, Rechenzeit (CR-1)');
-    expect(wertDauer([z('CR-2', 'VOLL', 300000, 300000)])).toBeNull();
+  it('Nr 9: die Dauer summiert die letzten Änderungen, eine Änderung mit mehreren CRs zählt einmal (CR-GC-1262)', () => {
+    const z = (cr: string, code: string, spur: string, a: number, v: number, ausgewaehlt = 5) =>
+      ({ cr, code, spur, ausgewaehlt, gesamt: 10, dauer: { auswahlMs: a, vollMs: v } });
+    const code = [z('CR-1', 'aaa', 'CODE', 50000, 100000), z('CR-2', 'bbb', 'CODE', 100000, 100000), z('CR-3', 'bbb', 'CODE', 100000, 100000)];
+    // Zwei Änderungen: 150 s von 200 s. Die jüngste Zeile allein sagte 100 %, je CR gezählt wären es 83 %.
+    expect(wertDauer(code)).toBe('Spur CODE: 75 % der Rechenzeit des Volllaufs (150 s von 200 s, 2 Änderungen); alle Spuren: 75 % (2 Änderungen)');
+    // VOLL kostet alles und zählt nur in „alle Spuren"; KEINE kostet den Modellsatz.
+    expect(wertDauer([...code, z('CR-4', 'ccc', 'VOLL', 100000, 100000, 10), z('CR-5', 'ddd', 'KEINE', 30000, 100000)]))
+      .toBe('Spur CODE: 75 % der Rechenzeit des Volllaufs (150 s von 200 s, 2 Änderungen); alle Spuren: 70 % (4 Änderungen)');
+    // Zeilen bis CR-GC-1262 buchten KEINE als vollen Lauf: sie sagen nichts und fallen heraus.
+    expect(wertDauer([...code, z('CR-6', 'eee', 'KEINE', 100000, 100000, 10)])).toContain('alle Spuren: 75 % (2 Änderungen)');
+    expect(wertDauer([z('CR-4', 'ccc', 'VOLL', 100000, 100000, 10)])).toBeNull();
   });
 
   it('Nr 13: Testauswahl nennt beide Verhältnisse mit Zähler und Nenner, und rechnet nur, was `reichweite` liefert', () => {

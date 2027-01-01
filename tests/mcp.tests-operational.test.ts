@@ -15,7 +15,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -41,7 +41,8 @@ describe('TEST-graph-tests-operational: graph_tests operational on the committed
   let harness: GraphCodeHarness;
   let registry: ReturnType<typeof bindToolsToHarness>;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
+    // Die Fälle lesen nur: einmal laden statt je Fall, das Laden kostet rund 5 s (CR-GC-1262).
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-tests-operational-'));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     // lockDir = temp store dir, not repoRoot/.graphcode (a live dev server owns that, CR-GC-218).
@@ -51,7 +52,7 @@ describe('TEST-graph-tests-operational: graph_tests operational on the committed
     registry = bindToolsToHarness(harness);
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
     await harness.close();
     rmSync(tmp, { recursive: true, force: true });
   });

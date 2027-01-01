@@ -12,15 +12,11 @@
  * that for the 6D metric vector) -- neither of which is
  * bounded to "the affected subgraph".
  *
- * Two data points, with DIFFERENT jobs (CR-GC-400):
- *
- *   ① the live SSOT at whatever size it has today -- REPORTS ONLY, no
- *      threshold. Its size is by definition moving; every node anyone adds
- *      makes it slower without the engine changing. A wall-clock bound here
- *      measures model growth and blames the engine for it.
- *   ② a FIXED-SIZE input (FIXED_NODES, built from the real graph's shape but
- *      cut to an exact node count) -- this one asserts, normalised to
- *      ms/node. Same input every run, so a regression is the engine's.
+ * Measured on a FIXED-SIZE input (FIXED_NODES, built from a frozen copy of the
+ * real graph, cut to an exact node count), normalised to ms/node (CR-GC-400).
+ * Same input every run, so a regression is the engine's. The live SSOT is not
+ * measured here: its size moves with every node anyone adds, so the number had
+ * no threshold, and at 3049 nodes it cost 61 s per run (CR-GC-1262).
  *
  * @author andreas@siglochconsulting
  */
@@ -90,11 +86,6 @@ interface RawGraph {
   traces: any[];
 }
 
-function loadRealGraph(): RawGraph {
-  const raw = readFileSync(join(process.cwd(), 'docs/graph/graphcode.graph.json'), 'utf8');
-  return JSON.parse(raw);
-}
-
 /**
  * Build a graph of EXACTLY `targetNodes` nodes from the real graph's shape:
  * repeat disambiguated copies until the count is reached, cut at the target,
@@ -121,23 +112,17 @@ function buildFixedSizeGraph(base: RawGraph, targetNodes: number): RawGraph {
   return { elements: kept, traces: traces.filter((t) => ids.has(t.source) && ids.has(t.target)) };
 }
 
-// Loaded once at collection time so the test titles can name the size that is
-// actually measured instead of a count inherited from an older model state.
-const REAL_GRAPH = loadRealGraph();
-
 /**
  * CR-GC-665: the base of the ASSERTING measurements is frozen, not the live SSOT. The promise above —
  * "same input every run, so a regression is the engine's" — held only for the node COUNT: the copies
  * were cut from the live model, so every model commit changed which elements sat in the cut copy and
  * which rules fired. Measured: ONE edge-less CR node (CR-GC-657) moved the 500→2000 growth factor from
  * under 3 to 3.4–3.6, with identical engine code (bisection over 18 model commits). The fixture is the
- * SSOT at 3fe69fd, the last state the full suite passed on; the live model is still measured in ①,
- * report-only. Refresh the fixture only together with a deliberate re-baseline of the thresholds.
+ * SSOT at 3fe69fd, the last state the full suite passed on. Refresh the fixture only together with a deliberate re-baseline of the thresholds.
  */
 const BASIS_GRAPH: RawGraph = JSON.parse(
   readFileSync(join(process.cwd(), 'tests/fixtures/perf-basis.graph.json'), 'utf8'),
 );
-const FIXED_GRAPH = buildFixedSizeGraph(BASIS_GRAPH, FIXED_NODES);
 
 async function measureRound(harness: GraphCodeHarness, impactRootId: string) {
   // ① read -- graph_impact's own engine call
@@ -200,31 +185,15 @@ describe('SPIKE-GC-advisory-roundtrip-latency', () => {
     if (tmp) rmSync(tmp, { recursive: true, force: true });
   });
 
-  it(`live SSOT (${REAL_GRAPH.elements.length} nodes / ${REAL_GRAPH.traces.length} edges): 5 rounds, REPORT ONLY`, async () => {
-    tmp = mkdtempSync(join(tmpdir(), 'graphcode-spike-'));
-    const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
-    harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
-    await harness.initialize();
-    await harness.importGraph(REAL_GRAPH as any);
-
-    const rounds: Awaited<ReturnType<typeof measureRound>>[] = [];
-    for (let i = 0; i < 5; i++) rounds.push(await measureRound(harness, 'FUNC-mutate'));
-
-    // No threshold, by design: this input grows with the model, so any bound
-    // here would be a bound on model growth. The 60s test timeout is the hang
-    // guard; the number itself belongs in the log, not in an assertion.
-    report(`live-size, ${REAL_GRAPH.elements.length} nodes`, rounds, REAL_GRAPH.elements.length);
-  }, 60_000);
-
   /** Ein Messpunkt fester Groesse: eigener Store, messen, aufraeumen. */
-  async function measureAt(nodes: number, label: string): Promise<number> {
+  async function measureAt(nodes: number, label: string, runden = 3): Promise<number> {
     tmp = mkdtempSync(join(tmpdir(), `graphcode-spike-${nodes}-`));
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(buildFixedSizeGraph(BASIS_GRAPH, nodes) as any);
     const rounds: Awaited<ReturnType<typeof measureRound>>[] = [];
-    for (let i = 0; i < 3; i++) rounds.push(await measureRound(harness, 'FUNC-mutate'));
+    for (let i = 0; i < runden; i++) rounds.push(await measureRound(harness, 'FUNC-mutate'));
     const total = report(label, rounds, nodes);
     await harness.close();
     rmSync(tmp, { recursive: true, force: true });
@@ -233,6 +202,9 @@ describe('SPIKE-GC-advisory-roundtrip-latency', () => {
   }
 
   it(`Skalierung ${SMALL_NODES} -> ${FIXED_NODES} Knoten: feste Eingaenge, Maschine kuerzt sich raus`, async () => {
+    // Aufwaermen, Wert verworfen (CR-GC-1262): die Schranke ist an einem warmen Prozess geeicht, weil bis
+    // dahin ein Messpunkt am lebenden Modell davor lief. Kalt misst derselbe Code Faktor 2,9-3,2 statt 2,7-2,9.
+    await measureAt(FIXED_NODES, `warmup, ${FIXED_NODES} nodes`, 1);
     const small = await measureAt(SMALL_NODES, `calibration, ${SMALL_NODES} nodes`);
     const big = await measureAt(FIXED_NODES, `fixed, ${FIXED_NODES} nodes`);
     const growth = big / small;

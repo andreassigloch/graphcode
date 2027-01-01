@@ -9,7 +9,7 @@
  * Real disk Kuzu (temp dir per test, never :memory:).
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, copyFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -24,9 +24,8 @@ import {
 } from '../src/kernel/schema-guard.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema } from '../src/kernel/store-rebuild-notice.js';
-import { MODELL_KOPIE } from './helpers/modell-kopie.js';
+import { schreibeKleinenSnapshot } from './helpers/kleiner-snapshot.js';
 
-const SSOT = MODELL_KOPIE;
 
 function makeConfig(repoRoot: string, systemId = 'graphcode'): HarnessConfig {
   return {
@@ -127,9 +126,8 @@ describe('harness schema-drift guard (CR-GC-249 integration)', () => {
     tmp = mkdtempSync(join(tmpdir(), 'gc-guard-'));
     kuzuPath = join(tmp, '.graphcode', 'kuzu');
     markerDir = dirname(kuzuPath);
-    mkdirSync(join(tmp, 'docs', 'graph'), { recursive: true });
     mkdirSync(markerDir, { recursive: true });
-    copyFileSync(SSOT, join(tmp, 'docs', 'graph', 'graphcode.graph.json'));
+    schreibeKleinenSnapshot(join(tmp, 'docs', 'graph', 'graphcode.graph.json'));
   });
 
   afterEach(() => {
@@ -184,7 +182,7 @@ describe('harness schema-drift guard (CR-GC-249 integration)', () => {
       // CR-GC-831: der Neuaufbau meldet sich — alter und neuer Fingerabdruck, Quelle.
       expect(err).toContain(`schema changed (0123456789abcdef -> ${schemaFingerprint(SE_DESCRIPTOR)})`);
       expect(err).toContain('store rebuilt from docs/graph/graphcode.graph.json');
-      // Reseeded from the committed SSOT → the store is now the full graph.
+      // Reseeded from the committed SSOT → the store carries its nodes again.
       expect(h2.getGraph().nodes.length).toBeGreaterThan(0);
       // Marker rewritten to the current schema fingerprint.
       expect(readStoredFingerprint(markerDir)).toBe(schemaFingerprint(SE_DESCRIPTOR));
@@ -198,7 +196,7 @@ describe('harness schema-drift guard (CR-GC-249 integration)', () => {
     // every repo not named "graphcode" `existsSync` was false, staleSchema stayed
     // false, and the auto-recovery built for exactly this case never ran.
     rmSync(join(tmp, 'docs', 'graph', 'graphcode.graph.json'));
-    copyFileSync(SSOT, join(tmp, 'docs', 'graph', 'fremd-anlage.graph.json'));
+    schreibeKleinenSnapshot(join(tmp, 'docs', 'graph', 'fremd-anlage.graph.json'));
 
     const h1 = newHarness('fremd-anlage');
     await h1.initialize();

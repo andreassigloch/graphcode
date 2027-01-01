@@ -70,20 +70,23 @@ export function zeilenAusLauf({ ciRun, at, code, nachricht, erfolg, berichte, oh
     const auswahl = selectForChange(files, ctx);
     const spur = plan.lane;
     const gewaehlt = spur === 'CODE' ? plan.files : ctx.allTests;
+    // Kosten der Spur: KEINE (nur Modell oder Doku geändert) fährt den Modellsatz über `verify:model`, nicht die volle
+    // Suite (CR-GC-1262). Für den Schlupf bleibt KEINE ohne Aussage, sie ist kein Beleg (SchlupfZeileSchema.spur).
+    const gefahren = spur === 'KEINE' ? modelTests.filter((t) => ctx.allTests.includes(t)) : gewaehlt;
     const { schlupf, schlupfNurGraph } = schlupfVon({ rot: urteil.rot, auswahl: gewaehlt, ausGraph: auswahl.graphOnly });
     return SchlupfZeileSchema.parse({
       cr,
       at,
       code,
       spur,
-      ausgewaehlt: spur === 'CODE' ? plan.files.length : urteil.gesamt,
+      ausgewaehlt: spur === 'VOLL' ? urteil.gesamt : gefahren.length,
       ausGraph: auswahl.graphOnly.length,
       gesamt: urteil.gesamt,
       rot: urteil.rot,
       schlupf,
       schlupfNurGraph,
       zusage,
-      dauer: dauerVon({ bericht, auswahl: gewaehlt, relativ }),
+      dauer: dauerVon({ bericht, auswahl: gefahren, relativ }),
       ...(grenzmenge ? { grenzmenge } : {}),
       ciRun,
     });

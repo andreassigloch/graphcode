@@ -15,7 +15,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -108,6 +108,18 @@ const SEED: MutateCommand[] = [
     edge(`FLOW-out${i}`, 'relation', `SCHEMA-out${i}`),
   ]),
 ];
+
+/**
+ * Das eigene Modell, EINMAL geladen für die drei Fälle, die es nur lesen (CR-GC-1262): je Aufbau kostet
+ * es rund 5 s. `openMeasured` legt Store und Lock in ein Wegwerf-Verzeichnis (CR-GC-496).
+ */
+let eigenes: Awaited<ReturnType<typeof openMeasured>>;
+beforeAll(async () => {
+  eigenes = await openMeasured({ graph: MODELL_KOPIE, repoRoot: join(__dirname, '..'), systemId: 'graphcode' });
+}, 120_000);
+afterAll(async () => {
+  await eigenes?.close();
+});
 
 describe('TEST-graph-metrics: Kennzahlen je MOD, auch ohne Verstoss (CR-GC-326)', () => {
   let repoRoot: string;
@@ -368,42 +380,34 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
  */
 describe('graph_metrics auf dem eigenen Modell (CR-GC-767)', () => {
   it('zeigt jede FCHAIN der SSOT mit Quote — je Kette gleich dem direkten Aufruf, das Merkmal am Fluss kommt an', async () => {
-    // Das Repo wird nur GELESEN: `openMeasured` legt Store und Lock in ein Wegwerf-Verzeichnis (CR-GC-496).
-    const repo = join(__dirname, '..');
-    const ssot = MODELL_KOPIE;
-    const datei = JSON.parse(readFileSync(ssot, 'utf8')) as { elements: Array<{ type: string; sync?: unknown }> };
+    const datei = JSON.parse(readFileSync(MODELL_KOPIE, 'utf8')) as { elements: Array<{ type: string; sync?: unknown }> };
     expect(
       datei.elements.some((e) => e.type === 'FLOW' && e.sync !== undefined),
       'Praemisse: die SSOT traegt das Merkmal an mindestens einem Fluss',
     ).toBe(true);
 
-    const measured = await openMeasured({ graph: ssot, repoRoot: repo, systemId: 'graphcode' });
-    try {
-      const direkt = chainMetrics(toOntologyGraph(measured.harness.getGraph()));
-      expect(direkt.measurability.chains, 'Praemisse: das eigene Modell traegt Ketten').toBeGreaterThan(0);
+    const direkt = chainMetrics(toOntologyGraph(eigenes.harness.getGraph()));
+    expect(direkt.measurability.chains, 'Praemisse: das eigene Modell traegt Ketten').toBeGreaterThan(0);
 
-      const res = await bindToolsToHarness(measured.harness).graph_metrics.handler({});
-      const nachId = <T extends { chainId: string }>(xs: T[]): T[] => [...xs].sort((a, b) => a.chainId.localeCompare(b.chainId));
-      expect(nachId(res.chains)).toEqual(nachId(direkt.chains));
-      expect(res.measurability).toEqual(direkt.measurability);
-      expect(res.measurability.chains).toBe(datei.elements.filter((e) => e.type === 'FCHAIN').length);
+    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    const nachId = <T extends { chainId: string }>(xs: T[]): T[] => [...xs].sort((a, b) => a.chainId.localeCompare(b.chainId));
+    expect(nachId(res.chains)).toEqual(nachId(direkt.chains));
+    expect(res.measurability).toEqual(direkt.measurability);
+    expect(res.measurability.chains).toBe(datei.elements.filter((e) => e.type === 'FCHAIN').length);
 
-      // Das Merkmal kommt am Werkzeug an: dieselbe Rechnung ohne `sync` (die rohe Lesart aus CR-GC-783)
-      // nennt andere Antwortwege. Der Beleg haengt nicht am Modellstand — bis CR-GC-823 hing er an einer
-      // Kette mit Glied, und deren Antwortweg lief ueber eine Kante, die es im Code nicht gibt.
-      const ohneMerkmal = toOntologyGraph(measured.harness.getGraph());
-      ohneMerkmal.elements = ohneMerkmal.elements.map((e) => {
-        if (e.type !== 'FLOW' || e.attributes === undefined) return e;
-        const { sync: _sync, ...rest } = e.attributes as Record<string, unknown>;
-        return { ...e, attributes: rest };
-      });
-      const weg = (cs: ReturnType<typeof chainMetrics>['chains']) =>
-        nachId(cs).map((c) => ({ id: c.chainId, ...(c.measurable ? { path: c.answerPath, blocked: c.answerPathBlockedBy } : {}) }));
-      expect(weg(res.chains as ReturnType<typeof chainMetrics>['chains']), 'die Antwortwege haengen nicht am Merkmal sync')
-        .not.toEqual(weg(chainMetrics(ohneMerkmal).chains));
-    } finally {
-      await measured.close();
-    }
+    // Das Merkmal kommt am Werkzeug an: dieselbe Rechnung ohne `sync` (die rohe Lesart aus CR-GC-783)
+    // nennt andere Antwortwege. Der Beleg haengt nicht am Modellstand — bis CR-GC-823 hing er an einer
+    // Kette mit Glied, und deren Antwortweg lief ueber eine Kante, die es im Code nicht gibt.
+    const ohneMerkmal = toOntologyGraph(eigenes.harness.getGraph());
+    ohneMerkmal.elements = ohneMerkmal.elements.map((e) => {
+      if (e.type !== 'FLOW' || e.attributes === undefined) return e;
+      const { sync: _sync, ...rest } = e.attributes as Record<string, unknown>;
+      return { ...e, attributes: rest };
+    });
+    const weg = (cs: ReturnType<typeof chainMetrics>['chains']) =>
+      nachId(cs).map((c) => ({ id: c.chainId, ...(c.measurable ? { path: c.answerPath, blocked: c.answerPathBlockedBy } : {}) }));
+    expect(weg(res.chains as ReturnType<typeof chainMetrics>['chains']), 'die Antwortwege haengen nicht am Merkmal sync')
+      .not.toEqual(weg(chainMetrics(ohneMerkmal).chains));
   });
 });
 
@@ -563,34 +567,20 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
  */
 describe('graph_metrics — die Antwort als Vertrag (CR-GC-821)', () => {
   it('besteht das Schema auf dem eigenen Modell und verliert beim Parsen keinen Block', async () => {
-    const repo = join(__dirname, '..');
-    const ssot = MODELL_KOPIE;
-    const measured = await openMeasured({ graph: ssot, repoRoot: repo, systemId: 'graphcode' });
-    try {
-      const ontology = toOntologyGraph(measured.harness.getGraph());
-      const res = await bindToolsToHarness(measured.harness).graph_metrics.handler({});
-      expect(GraphMetricsAnswerSchema.safeParse(res).success).toBe(true);
-      expect(res.modules).toEqual(moduleMetrics(ontology));
-      expect(res.functions).toEqual(functionCriticality(ontology));
-      expect(res.riskCarriers).toEqual(riskCarriers(ontology));
-    } finally {
-      await measured.close();
-    }
+    const ontology = toOntologyGraph(eigenes.harness.getGraph());
+    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    expect(GraphMetricsAnswerSchema.safeParse(res).success).toBe(true);
+    expect(res.modules).toEqual(moduleMetrics(ontology));
+    expect(res.functions).toEqual(functionCriticality(ontology));
+    expect(res.riskCarriers).toEqual(riskCarriers(ontology));
   });
 
   it('lehnt eine Antwort ohne Pflichtblock ab', async () => {
-    const repo = join(__dirname, '..');
-    const ssot = MODELL_KOPIE;
-    const measured = await openMeasured({ graph: ssot, repoRoot: repo, systemId: 'graphcode' });
-    try {
-      const res = await bindToolsToHarness(measured.harness).graph_metrics.handler({});
-      const { modules: _weg, ...ohneModule } = res;
-      const verdict = GraphMetricsAnswerSchema.safeParse(ohneModule);
-      expect(verdict.success).toBe(false);
-      expect(verdict.error?.issues.map((i) => i.path.join('.'))).toContain('modules');
-      expect(GraphMetricsAnswerSchema.safeParse({ ...res, policySource: 'erfunden' }).success).toBe(false);
-    } finally {
-      await measured.close();
-    }
+    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    const { modules: _weg, ...ohneModule } = res;
+    const verdict = GraphMetricsAnswerSchema.safeParse(ohneModule);
+    expect(verdict.success).toBe(false);
+    expect(verdict.error?.issues.map((i) => i.path.join('.'))).toContain('modules');
+    expect(GraphMetricsAnswerSchema.safeParse({ ...res, policySource: 'erfunden' }).success).toBe(false);
   });
 });

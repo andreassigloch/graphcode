@@ -94,8 +94,8 @@ Jede Größe hat genau eine dieser Quellen.
 ### 9 · Dauer Auswahl gegen Volllauf
 
 - **Frage:** Spart der Graph Testzeit?
-- **Definition:** Laufzeit je Testdatei, summiert, für die Dateien der Auswahl und für alle. Parallele Dateien addieren sich: die Summe ist Rechenzeit, nicht Wanduhrzeit.
-- **Rechenstelle:** `dauerVon` in `src/projections/test-schlupf.ts`.
+- **Definition:** Laufzeit je Testdatei, summiert, für die Dateien der Auswahl und für alle. Parallele Dateien addieren sich: die Summe ist Rechenzeit, nicht Wanduhrzeit. Der Wert fasst die jüngsten 50 Änderungen zusammen; eine Änderung mit mehreren CRs zählt einmal. Die Spur KEINE (nur Modell oder Doku) kostet den Modellsatz.
+- **Rechenstelle:** `dauerVon` in `src/projections/test-schlupf.ts`, zusammengefasst von `wertDauer` in `scripts/messung-stand.mjs`.
 - **Wer handelt:** Der Autor, zusammen mit Größe 6.
 - **Verlauf:** Zeile je CR (Feld `dauer`).
 

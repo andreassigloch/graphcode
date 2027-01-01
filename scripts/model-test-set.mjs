@@ -93,9 +93,6 @@ export const AUSNAHMEN = {
     'CR-GC-1034: liest README.md nur als Inhalt des Pakets (`npm pack`); welcher Text darin steht, macht ihn nicht rot. ' +
     'Er baut dist/ neu (`npm run build`) und nimmt es parallel laufenden Tests unter den Fuessen weg ' +
     '(gemessen: whitebox-messung „Failed to load url dist/index.js"). Publish-Pruefung, faehrt die volle Suite.',
-  'tests/perf.advisory-roundtrip.spike.test.ts':
-    'Perf-Spike. Liest die SSOT nur noch für einen Datenpunkt, der seit CR-GC-400 NICHT mehr assertiert; die ' +
-    'Assertion hängt an einem modellunabhängigen Eingang fester Größe. Kostet allein 45 s, mehr als die übrige Spur.',
 };
 
 /** Die Menge, die `verify:model` fährt: gemessene Leser ohne Ausnahmen. */

@@ -18,7 +18,7 @@
  *
  * One integration block seeds the real SSOT on disk Kuzu (no mocks, no :memory:).
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { join } from 'node:path';
 import { ALL_RULE_DEFS, Mark, MARK_STAGE } from '@sigloch/contracts/se';
 import type { RuleViolation } from '@sigloch/contracts/harness';
@@ -106,7 +106,8 @@ describe('TEST-readiness-model (C-int): scores the live SSOT, never BQ', () => {
   let measured: Measured;
   let harness: GraphCodeHarness;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
+    // Die Fälle lesen nur: einmal laden statt je Fall, das Laden kostet rund 5 s (CR-GC-1262).
     // CR-GC-492: Wurzel ECHT (Config + realRef-Aufloesung), Store im Wegwerf-Verzeichnis
     // (CR-GC-218 — der Live-Store gehoert einem laufenden Dev-Server). Der Handaufbau davor
     // fiel still auf DEFAULT_CONFIG statt auf graphcode.config.jsonc; heute zahlengleich,
@@ -120,7 +121,7 @@ describe('TEST-readiness-model (C-int): scores the live SSOT, never BQ', () => {
     harness = measured.harness;
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
     await measured.close();
   });
 

@@ -9,7 +9,7 @@
  *   (c) graph_expand with depth+1 returns a larger (or equal) subgraph;
  *   (d) the slice serialises as valid Format-E text.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -35,7 +35,8 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
   let tmp: string;
   let harness: GraphCodeHarness;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
+    // Die Fälle lesen nur: einmal laden statt je Fall, das Laden kostet rund 5 s (CR-GC-1262).
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-impact-'));
     const kuzuPath = join(tmp, 'kuzu');
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: kuzuPath });
@@ -46,7 +47,7 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
     await harness.seedFromJson();
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
     await harness.close();
     rmSync(tmp, { recursive: true, force: true });
   });
@@ -136,17 +137,6 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
     // And must be a subset of the full graph (count derived live, not hardcoded)
     expect(total).toBeLessThan(harness.getGraph().nodes.length);
     expect(total).toBeGreaterThan(0);
-  });
-
-  it('rules_get_violations (scope all) returns an array of violations (read-only, no mutation)', async () => {
-    const registry = bindToolsToHarness(harness);
-    const before = harness.getGraph().nodes.length;
-
-    const { violations } = await registry['rules_get_violations'].handler({ scope: 'all' });
-
-    expect(Array.isArray(violations)).toBe(true);
-    // Evaluate must not mutate the graph
-    expect(harness.getGraph().nodes.length).toBe(before);
   });
 });
 
@@ -277,5 +267,17 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
     expect(present.has('REQ-DEP')).toBe(true);
     // still excludes the unrelated component
     expect(present.has('REQ-B')).toBe(false);
+  });
+
+  it('rules_get_violations (scope all) returns an array of violations (read-only, no mutation)', async () => {
+    // Am kleinen Graphen: der Gegenstand ist, dass der Aufruf liest und nicht schreibt, nicht das lebende Modell.
+    const registry = bindToolsToHarness(harness);
+    const before = harness.getGraph().nodes.length;
+
+    const { violations } = await registry['rules_get_violations'].handler({ scope: 'all' });
+
+    expect(violations.length).toBeGreaterThan(0);
+    // Evaluate must not mutate the graph
+    expect(harness.getGraph().nodes.length).toBe(before);
   });
 });

@@ -9,7 +9,7 @@
  * Echte Dateien, echter Kuzu-Store im Temp-Verzeichnis je Test, nie das .graphcode des Repos.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, copyFileSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -18,9 +18,8 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { setExportPending } from '../src/kernel/export-marker.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
-import { MODELL_KOPIE } from './helpers/modell-kopie.js';
+import { schreibeKleinenSnapshot } from './helpers/kleiner-snapshot.js';
 
-const SSOT = MODELL_KOPIE;
 const STAMP_REL = '.graphcode/snapshot.sha256';
 const NOTICE = 'snapshot is newer than the store';
 
@@ -59,8 +58,7 @@ describe('TEST-snapshot-drift: Start meldet einen neueren Snapshot (CR-GC-931)',
     kuzuPath = join(tmp, '.graphcode', 'kuzu');
     snapshot = join(tmp, 'docs', 'graph', 'graphcode.graph.json');
     mkdirSync(dirname(kuzuPath), { recursive: true });
-    mkdirSync(dirname(snapshot), { recursive: true });
-    copyFileSync(SSOT, snapshot);
+    schreibeKleinenSnapshot(snapshot);
   });
 
   afterEach(() => {

@@ -13,9 +13,9 @@
  *   (4) violationsByRule keys are a subset of family rule-IDs.
  *
  * Uses real disk Kuzu (temp dir), seeds the full SSOT graph, no mocks,
- * no :memory:. Temp dir is cleaned up in afterEach.
+ * no :memory:. Temp dir is cleaned up in afterAll.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -40,7 +40,8 @@ describe('TEST-dashboard-ontology-sync: readiness is family-measured, not BQ-mea
   let measured: Measured;
   let harness: GraphCodeHarness;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
+    // Die Fälle lesen nur: einmal laden statt je Fall, das Laden kostet rund 5 s (CR-GC-1262).
     // CR-GC-492: Wurzel ECHT (Config + realRef-Aufloesung), Store im Wegwerf-Verzeichnis
     // (CR-GC-218). Der Handaufbau davor fiel still auf DEFAULT_CONFIG statt auf
     // graphcode.config.jsonc — heute zahlengleich, invertierend sobald ein Budget wandert.
@@ -53,7 +54,7 @@ describe('TEST-dashboard-ontology-sync: readiness is family-measured, not BQ-mea
     harness = measured.harness;
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
     await harness.close();
     await measured.close();
   });

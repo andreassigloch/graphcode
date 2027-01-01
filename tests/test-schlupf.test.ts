@@ -324,6 +324,18 @@ describe('CR-GC-1047: Schlupf aus CI-Läufen', () => {
     expect(r.zeilen[0].ausgewaehlt).toBe(Number(n[1]));
   }, 60_000);
 
+  it('CR-GC-1262: eine reine Doku-Änderung bucht die Dauer des Modellsatzes, nicht des vollen Laufs', () => {
+    const modell = 'tests/messung.test.ts';
+    const r = zeilenAusLauf({
+      ciRun: 4713, at: '2027-01-01T10:00:00Z', code: 'abcd1234', nachricht: 'docs: x (CR-GC-1262)', erfolg: true, berichte: [bericht],
+      dateienJeCr: () => ['docs/konzept.md'], ctx, zusage: ZUSAGE, modelTests: [modell],
+    });
+    if (!r.beleg) throw new Error(r.grund);
+    const einzeln = dauerVon({ bericht, auswahl: [modell], relativ: (f) => f.slice(f.indexOf('/tests/') + 1) });
+    expect(einzeln.auswahlMs).toBeLessThan(einzeln.vollMs);
+    expect(r.zeilen[0]).toMatchObject({ spur: 'KEINE', ausgewaehlt: 1, gesamt: 3, schlupf: [], dauer: einzeln });
+  });
+
   it('CR-GC-1127: Lauf ohne Testbericht ergibt je CR eine Zeile der Spur KEINE mit Grund', () => {
     const r = zeilenAusLauf({
       ciRun: 4712, at: '2026-12-05T10:00:00Z', code: 'abcd1234', nachricht: 'fix: a (CR-GC-1041)\n\nfeat: b (CR-GC-1042)', erfolg: false,

@@ -72,7 +72,7 @@ export function urteilT_H2({ fehlt, unbekannt }) {
 }
 
 /** T-E8: Median und Groesse aus der Konsolenzeile EINES Messpunkts des Perf-Spikes (Label, z. B.
- *  `live-size`); ohne Zeile kein Wert. Der Spike druckt drei Punkte — die erste Fundstelle zu nehmen
+ *  `fixed`); ohne Zeile kein Wert. Der Spike druckt mehrere Punkte — die erste Fundstelle zu nehmen
  *  hiesse, die Reihenfolge der Tests zu messen. */
 export function medianAusLog(text, label) {
   const m = text.match(new RegExp(`\\[SPIKE ${label}, (\\d+) nodes\\] median total=([\\d.]+)ms`));

@@ -10,7 +10,7 @@
  * den die Probe im CR zeigt: ein ueberschriebener Kopf und eine gekuerzte Datei.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, copyFileSync, openSync, writeSync, closeSync, statSync, truncateSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, openSync, writeSync, closeSync, statSync, truncateSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
@@ -18,9 +18,8 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { readStoredFingerprint, schemaFingerprint } from '../src/kernel/schema-guard.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
-import { MODELL_KOPIE } from './helpers/modell-kopie.js';
+import { schreibeKleinenSnapshot } from './helpers/kleiner-snapshot.js';
 
-const SSOT = MODELL_KOPIE;
 const SNAPSHOT_REL = 'docs/graph/graphcode.graph.json';
 
 function makeConfig(repoRoot: string): HarnessConfig {
@@ -73,9 +72,8 @@ describe('TEST-store-recovery: beschaedigter Store beim Oeffnen (CR-GC-796)', ()
     tmp = mkdtempSync(join(tmpdir(), 'gc-recovery-'));
     kuzuPath = join(tmp, '.graphcode', 'kuzu');
     markerDir = dirname(kuzuPath);
-    mkdirSync(join(tmp, 'docs', 'graph'), { recursive: true });
     mkdirSync(markerDir, { recursive: true });
-    copyFileSync(SSOT, join(tmp, 'docs', 'graph', 'graphcode.graph.json'));
+    schreibeKleinenSnapshot(join(tmp, 'docs', 'graph', 'graphcode.graph.json'));
   });
 
   afterEach(() => {
