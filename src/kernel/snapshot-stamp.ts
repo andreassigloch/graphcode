@@ -23,6 +23,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'zod/v4';
 import { exportMarke, EXPORT_PENDING_REL } from './export-marker.js';
+import { modellDatei } from './modell-datei.js';
 
 /** Stempel-Pfad relativ zum Repo-Wurzelverzeichnis (gitignoriert ueber `.graphcode/`). */
 export const SNAPSHOT_STAMP_REL = '.graphcode/snapshot.sha256';
@@ -32,8 +33,8 @@ export const SnapshotStampSchema = z.string().regex(/^[0-9a-f]{64}$/);
 
 export type SnapshotDrift = 'in-sync' | 'unknown' | 'snapshot-newer' | 'export-conflict';
 
-function hashFile(abs: string): string {
-  return createHash('sha256').update(readFileSync(abs)).digest('hex');
+function hashText(text: string): string {
+  return createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
 /** Anfrage von `writeSnapshotStamp`: Repo-Wurzel und Snapshot-Pfad relativ dazu. */
@@ -43,7 +44,10 @@ export const WriteSnapshotStampAnfrageSchema = z.object({ repoRoot: z.string(), 
 export function writeSnapshotStamp({ repoRoot, snapshotRel }: z.infer<typeof WriteSnapshotStampAnfrageSchema>): void {
   const stamp = join(repoRoot, SNAPSHOT_STAMP_REL);
   mkdirSync(dirname(stamp), { recursive: true });
-  writeFileSync(stamp, `${hashFile(join(repoRoot, snapshotRel))}\n`, 'utf8');
+  const abs = join(repoRoot, snapshotRel);
+  const text = modellDatei.text(abs);
+  if (text === null) throw new Error(`writeSnapshotStamp: ${abs} fehlt`);
+  writeFileSync(stamp, `${hashText(text)}\n`, 'utf8');
 }
 
 /** Der gespeicherte Stempel, oder `null`, wenn er fehlt oder formfremd ist (dann: unbekannt). */
@@ -64,8 +68,9 @@ function readSnapshotStamp(repoRoot: string): string | null {
 export function detectSnapshotDrift(repoRoot: string, snapshotRel: string): SnapshotDrift {
   const abs = join(repoRoot, snapshotRel);
   const stamp = readSnapshotStamp(repoRoot);
-  if (stamp === null || !existsSync(abs)) return 'unknown';
-  if (hashFile(abs) === stamp) return 'in-sync';
+  const text = stamp === null ? null : modellDatei.text(abs);
+  if (stamp === null || text === null) return 'unknown';
+  if (hashText(text) === stamp) return 'in-sync';
   return exportMarke({ repoRoot }).liegt ? 'export-conflict' : 'snapshot-newer';
 }
 

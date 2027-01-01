@@ -4,7 +4,7 @@
 
 ---
 
-Restarbeit aus CR-GC-1256, ITEM-2026-2130. Reihenfolge: vor CR-GC-1257, denn der abgeleitete Rahmen einer Box braucht den Besitzer jeder gemeinsam genutzten Datei. Nur geschnitten, Bau nicht freigegeben.
+Restarbeit aus CR-GC-1256, ITEM-2026-2130. Reihenfolge: vor CR-GC-1257, denn der abgeleitete Rahmen einer Box braucht den Besitzer jeder gemeinsam genutzten Datei. Bau freigegeben am 2027-01-01.
 
 ## Befund
 
@@ -50,14 +50,39 @@ Geteilter veränderlicher Zustand gehört einer eigenen Funktion mit Vertrag, au
 
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+### Besitzer je Datei (am Code geprüft)
+
+| Datei | Besitzende Funktion | Wie die anderen zugreifen |
+|---|---|---|
+| `.graphcode/owner.lock` | claim-store-lock | Statusabfrage und Upgrade fragen die Sperre (`StoreLock.besitzer`, `StoreLock.vorhanden`) |
+| `.graphcode/sessions/` | gve-sessions | gve-supervise meldet Sitzungen an und ab |
+| `docs/views/dashboard.url` | viewer-adresse (neu); geschrieben vom Viewer, einem fremden Programm | gve-supervise und collect-status fragen die Adresse |
+| Modellschnappschuss `docs/graph` und Sichten | modelldatei (neu) | Export schreibt darüber; Start, Typbindung, Vertragstest, Testauswahl und Seed lesen darüber |
+| `.mcp.json` | harness-cli | collect-status fragt den Eintrag ab |
+| `graphcode.config.jsonc` | config-datei (neu) | Laden der Config, Nachziehen, Wissensdatei und Messaufbau gehen darüber |
+| `.claude/settings.json` | harness-cli | niemand sonst |
+| Audit-Protokoll | bestehender Audit-Port (angelegt in tool-context) | Audit-Abfragen gehen über den Port |
+| Trajektorie `.graphcode/trajectory.jsonl` | emit-trajectory | niemand sonst |
+
+Berichtigung zur Tabelle im Befund: config-nachziehen greift nicht auf `.claude/settings.json` zu.
+
+### Benannte Ausnahmen
+
+- Modellschnappschuss: Wo nur das Vorhandensein oder der Dateiname gebraucht wird (Store, Suche nach dem Schnappschuss), wird nicht über den Besitzer gelesen; kein Inhalt, kein Format.
+- Historische Stände (rewind, sicht-ablage, stand-verlauf) kommen aus git-Commits, nicht aus der Datei.
+- Audit-Protokoll: Der Merge liest das Protokoll eines anderen Arbeitsbaums direkt; der Port gilt nur für das eigene.
+- Trajektorie: Das Upgrade verschiebt die Datei vom alten an den neuen Ort; das ist Pflege der Ablage, kein Lesen des Inhalts.
+
+### Weitere Festlegungen
+
+- Modelldatei und Config-Datei sind je ein kleines Zugriffsobjekt mit Lesen und Schreiben: So bindet die Typbindung beide Operationen an je einen Vertrag. Neu sind dafür nur die drei Funktionen modelldatei, config-datei und viewer-adresse.
+- Das atomare Schreiben (Zwischendatei, dann Umbenennen) ist unverändert in den Besitzer der Modelldatei gewandert. Die Config wird wie bisher direkt geschrieben.
+- Im Modell entfallen die Funktion sperrbesitzer (gehört zu claim-store-lock), der Vertrag des Sitzungseintrags und der Vertrag der alten Schreib-Anfrage, jeweils samt Vertragstest, weil kein Fluss sie mehr trägt.
+- Inkompatible Exporte: `writeFileAtomic` gibt es nicht mehr (jetzt `modellDatei.schreibe({ pfad, text })`). `registerSession`, `unregisterSession` und `rememberViewer` nehmen ein Objekt `{ repoRoot, pid }`.
 
 ---
 

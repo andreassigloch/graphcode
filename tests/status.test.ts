@@ -157,7 +157,7 @@ describe('TEST-status', () => {
   // „läuft nicht" wuerde zum Neustart raten und den offenen Tab toeten.
   it('meldet "antwortet nicht" mit pid, wenn die Probe schweigt, der Viewer-Prozess aber lebt', async () => {
     writeUrl('http://localhost:4318/');
-    rememberViewer(repo, 4711);
+    rememberViewer({ repoRoot: repo, pid: 4711 });
     const s = await collectStatus(repo, { fetchImpl: unreachable, pidAlive: (pid) => pid === 4711 });
     expect(s.dashboard).toEqual({ state: 'unresponsive', url: 'http://localhost:4318/', pid: 4711 });
     expect(formatStatus(s)).toMatch(/antwortet nicht.*pid 4711 lebt/);
@@ -165,7 +165,7 @@ describe('TEST-status', () => {
 
   it('meldet "läuft nicht", wenn die Probe schweigt und der vermerkte Viewer tot ist', async () => {
     writeUrl('http://localhost:4318/');
-    rememberViewer(repo, 4711);
+    rememberViewer({ repoRoot: repo, pid: 4711 });
     const s = await collectStatus(repo, { fetchImpl: unreachable, pidAlive: () => false });
     expect(s.dashboard).toEqual({ state: 'not-running' });
   });

@@ -5,7 +5,7 @@ CR-GC-1205, CR-GC-1256 / bok/items/ITEM-2026-2130.json
 
 ---
 
-Schnitt vom 2026-12-31, nur geschnitten, Bau nicht freigegeben. Letzter CR der Reihe, setzt CR-GC-1256 und CR-GC-1258 (Besitzer der gemeinsam genutzten Dateien) voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
+Schnitt vom 2026-12-31, Bau freigegeben am 2027-01-01. Letzter CR der Reihe, setzt CR-GC-1256 und CR-GC-1258 (Besitzer der gemeinsam genutzten Dateien) voraus. Konzept: `bok/docs/konzept/blackboxx.md` §4 Punkt 2, 3 und 8.
 
 ## Befund
 
@@ -36,7 +36,7 @@ Der Prüfweg ist heute an TypeScript gebunden. Eine Box in einer anderen Sprache
 
 Reine Bibliotheken ohne Zugriff nach außen bleiben frei. Innerhalb der Box ist alles frei, auch neue private Helfer.
 
-**2. Drei Formen vor dem Bau klären:** Uhr, Zufall und Dateien, die nur eine Funktion nutzt. Nach FAQ sind sie kein Akteur, und als Parameter passen sie nicht ohne Weiteres. Grundlage ist die Zählung aus CR-GC-1256. Trägt die FAQ keine Antwort, gehen zwei Varianten mit Empfehlung an den Auftraggeber. Braucht die Antwort eine Änderung an contracts oder Regeltext, wird der Wortlaut vorher freigegeben.
+**2. Drei Formen vor dem Bau klären:** Uhr, Zufall und Dateien, die nur eine Funktion nutzt. Nach FAQ sind sie kein Akteur, und als Parameter passen sie nicht ohne Weiteres. Grundlage ist die Zählung aus CR-GC-1256. Entschieden am 2027-01-01, siehe „Entscheidungen“: Erlaubnis in der Anforderung. Braucht die Antwort eine Änderung an contracts oder Regeltext, wird der Wortlaut vorher freigegeben.
 
 **3. Adaptervertrag.** Rein: Rahmen und Quellcode der Box. Raus: je Verstoß Stelle, benutztes Mittel und fehlender Fluss, dazu die Liste dessen, was dieser Adapter nicht prüfen kann. Welcher Sprachaufruf zu welcher Zugriffsklasse gehört, steht nur im Adapter. Unbekannte Mittel gelten als gesperrt, nicht als frei.
 
@@ -83,6 +83,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie stehen Uhr, Zufall und Dateien, die nur eine Funktion nutzt, im Modell? | Als Erlaubnis in einer Anforderung der Funktion: Sie nennt das Mittel, bei Dateien mit Pfad. Alles Ungenannte ist gesperrt. | Entscheidung des Auftraggebers, 2027-01-01. Verworfen: Uhr, Zufall und Dateizugriff als Parameter übergeben; das ändert sehr viele Signaturen (Zählung in CR-GC-1256: 14 Funktionen mit Uhr, bis zu 58 mit Dateizugriff). Eine einzelne Funktion darf die Zeit weiter als Parameter bekommen. |
 
 ## Im Bau entschieden
 

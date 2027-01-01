@@ -17,8 +17,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { readFile } from 'node:fs/promises';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { z } from 'zod/v4';
 import { GraphSchema } from '@sigloch/graph-api-core';
@@ -28,6 +27,7 @@ import type { ElementType, ReqKind, TraceType } from '@sigloch/contracts/se';
 import { elementToNode } from './element-node.js';
 import { clearExportPending } from './export-marker.js';
 import { writeSnapshotStamp } from './snapshot-stamp.js';
+import { modellDatei } from './modell-datei.js';
 
 /** SCHEMA-snapshot-pfad-anfrage: das Repo und, wenn bekannt, die systemId, mit der der Export schreibt. */
 export const SnapshotPfadAnfrageSchema = z.strictObject({
@@ -297,8 +297,9 @@ export function kantenOhneMuster(anfrage: z.infer<typeof KantenOhneMusterAnfrage
  */
 export function heldBackTraces({ repoRoot, systemId, live }: z.infer<typeof HeldBackTracesAnfrageSchema>): RejectedTrace[] {
   const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId }));
-  if (!existsSync(abs)) return [];
-  const committed = leseSnapshot(JSON.parse(readFileSync(abs, 'utf8'))).graph;
+  const text = modellDatei.text(abs);
+  if (text === null) return [];
+  const committed = leseSnapshot(JSON.parse(text)).graph;
   const kantenSchluessel = (source: string, type: string, target: string): string => `${source}>${type}>${target}`;
   const liveKeys = new Set(live.edges.map((e) => kantenSchluessel(e.sourceId, e.edgeType, e.targetId)));
   return kantenOhneMuster({ graph: committed }).filter((t) => !liveKeys.has(kantenSchluessel(t.source, t.type, t.target)));
@@ -311,7 +312,9 @@ export async function seedFromJsonFile({
   opts,
 }: z.infer<typeof SeedFromJsonAnfrageSchema>): Promise<ImportResult> {
   const abs = join(target.repoRoot, relPath);
-  const raw = await readFile(abs, 'utf8');
+  const raw = modellDatei.text(abs);
+  // Der Code ENOENT bleibt: `graphcode reseed` und der Start unterscheiden daran die fehlende Datei.
+  if (raw === null) throw Object.assign(new Error(`ENOENT: no such file or directory, open '${abs}'`), { code: 'ENOENT' });
   const result = await importOntologyGraph({ target, ontology: JSON.parse(raw), opts });
   // CR-GC-931: der Store stammt jetzt aus dieser Datei — Stempel, damit der naechste Start eine
   // spaetere Aenderung der Datei (pull, checkout) erkennt. Nur fuer den Snapshot des Systems.

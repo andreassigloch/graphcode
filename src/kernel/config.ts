@@ -24,9 +24,11 @@
  * @author andreas@siglochconsulting
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod/v4';
+import { RepoPfadSchema } from './repo-pfad-contract.js';
+import { DateiTextSchema } from './datei.js';
 import { MetricPolicySchema, DEFAULT_METRIC_POLICY, type MetricPolicy } from '@sigloch/contracts/se';
 
 /** Dateiname im `repoRoot` — eine Stelle, kein Suchpfad. */
@@ -184,6 +186,29 @@ export class ConfigError extends Error {
   }
 }
 
+/** Anfrage von `configDatei.schreibe`: die Repo-Wurzel und der neue Inhalt der Config-Datei. */
+export const SchreibeConfigAnfrageSchema = z.object({ repoRoot: RepoPfadSchema, text: z.string() });
+
+/** Der eine Zugang zu `graphcode.config.jsonc` (CR-GC-1258). */
+export class ConfigDatei {
+  /** Der Text, `null` ohne Datei. Ein anderer Lesefehler geht an den Aufrufer. */
+  lese(repoRoot: z.infer<typeof RepoPfadSchema>): z.infer<typeof DateiTextSchema> {
+    try {
+      return DateiTextSchema.parse(readFileSync(join(repoRoot, CONFIG_FILENAME), 'utf8'));
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw err;
+    }
+  }
+
+  schreibe(anfrage: z.infer<typeof SchreibeConfigAnfrageSchema>): void {
+    const { repoRoot, text } = SchreibeConfigAnfrageSchema.parse(anfrage);
+    writeFileSync(join(repoRoot, CONFIG_FILENAME), text);
+  }
+}
+
+export const configDatei = new ConfigDatei();
+
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
  * Fehlt in der Datei `metricPolicy`, `focusThreshold` oder `contextLimitTokens`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage` (CR-GC-1081) oder `importDoc` (CR-GC-910), scheitert das Laden mit Pfad und Feld;
@@ -193,15 +218,13 @@ export class ConfigError extends Error {
 export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
   const path = join(repoRoot, CONFIG_FILENAME);
 
-  let raw: string;
+  let raw: string | null;
   try {
-    raw = readFileSync(path, 'utf8');
+    raw = configDatei.lese(repoRoot);
   } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
-      return geprueft({ config: DEFAULT_CONFIG, source: 'default', path });
-    }
     throw new ConfigError({ path, message: `not readable — ${(err as Error).message}` });
   }
+  if (raw === null) return geprueft({ config: DEFAULT_CONFIG, source: 'default', path });
 
   let parsed: unknown;
   try {

@@ -10,8 +10,8 @@
  * @author andreas@siglochconsulting
  */
 
-import { join, dirname, resolve, relative, isAbsolute, basename } from 'node:path';
-import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, unlinkSync } from 'node:fs';
+import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
+import { mkdirSync } from 'node:fs';
 import { z } from 'zod/v4';
 import { exportGraphJson, exportMarkdown, MarkdownViewSchema, MARKDOWN_VIEWS, VIEW_FILENAMES } from './exporter.js';
 import { clearExportPending } from '../kernel/export-marker.js';
@@ -22,6 +22,7 @@ import { snapshotPfad, heldBackTraces } from '../kernel/harness-import.js';
 import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 import type { AuditEntry } from '@sigloch/graph-api-core';
 import type { MutateCommand } from '@sigloch/contracts/harness';
+import { modellDatei } from '../kernel/modell-datei.js';
 
 /**
  * Die Antwort von graph_export (SCHEMA-export-answer). Der Handler parst sie beim Erzeugen (RC-04).
@@ -103,31 +104,6 @@ export function assertInRepo(repoRoot: string, rel: string): string {
   return abs;
 }
 
-/**
- * Schreiben, das ein paralleler LESER nie halbfertig sieht (CR-GC-323).
- *
- * `writeFileSync` truncated erst und schreibt dann — wer die Datei in diesem Fenster
- * liest, bekommt eine abgeschnittene JSON (400 KB Graph, ein Leser pro Datei-Watcher).
- * Bei manuellem Export war das Fenster selten genug, um nie aufzufallen; mit dem
- * Auto-Export nach jeder Mutation nicht mehr. Temp-Datei im SELBEN Verzeichnis (rename
- * ist nur innerhalb eines Dateisystems atomar) + `renameSync` — der Leser sieht
- * entweder den alten oder den neuen Inhalt, nie einen dritten.
- */
-export function writeFileAtomic(abs: string, content: string): void {
-  const tmp = join(dirname(abs), `.${basename(abs)}.tmp-${process.pid}`);
-  try {
-    writeFileSync(tmp, content);
-    renameSync(tmp, abs);
-  } catch (err) {
-    try {
-      unlinkSync(tmp);
-    } catch {
-      /* schon weg */
-    }
-    throw err;
-  }
-}
-
 export const GraphExportInputSchema = z.object({
   name: z
     .string()
@@ -204,8 +180,9 @@ export function bindGraphExport(ctx: ToolPort) {
             `graph_export refused: live graph has 0 elements — refusing to overwrite ${jsonRel} with an empty graph.`,
           );
         }
-        if (!input.force && existsSync(jsonAbs)) {
-          const committed = JSON.parse(readFileSync(jsonAbs, 'utf8')) as {
+        const committedText = input.force ? null : modellDatei.text(jsonAbs);
+        if (committedText !== null) {
+          const committed = JSON.parse(committedText) as {
             elements?: Array<{ id: string }>;
             traces?: Array<{ source: string; target: string; type: string }>;
           };
@@ -261,7 +238,7 @@ export function bindGraphExport(ctx: ToolPort) {
         // Round-Trip-Kontrakt (exporter.test.ts) + den Startup-Drift-Vergleich.
         const jsonWithVersion =
           JSON.stringify({ ...JSON.parse(json), graphVersion: ctx.graphVersion() }, null, 2) + '\n';
-        writeFileAtomic(jsonAbs, jsonWithVersion);
+        modellDatei.schreibe({ pfad: jsonAbs, text: jsonWithVersion });
         // CR-GC-931: Datei und Store sind jetzt gleich — Stempel fuer den Vergleich beim naechsten Start.
         if (name === harness.getScope().systemId) writeSnapshotStamp({ repoRoot, snapshotRel: jsonRel });
 
@@ -270,8 +247,7 @@ export function bindGraphExport(ctx: ToolPort) {
           const md = exportMarkdown({ graph, view: v, config: harness.getGraphcodeConfig().config, name });
           const rel = join('docs', 'views', VIEW_FILENAMES[v]);
           const abs = assertInRepo(repoRoot, rel);
-          mkdirSync(dirname(abs), { recursive: true });
-          writeFileAtomic(abs, md);
+          modellDatei.schreibe({ pfad: abs, text: md });
           return { view: v, path: rel, bytes: Buffer.byteLength(md) };
         });
 

@@ -37,14 +37,15 @@ import { hostname } from 'node:os';
 import { deriveMemberName } from './mcp-server.js';
 import { paketStand } from '../kernel/package-version.js';
 import { PACKAGE_NAME, HOST_ENTRY } from './scaffold-templates.js';
-import { readLockOwner } from '../kernel/store-lock.js';
+import { StoreLock } from '../kernel/store-lock.js';
 import { LockOwner } from '../kernel/lock-owner-contract.js';
 import { neuesteAenderung, installierteContracts, bootStempel } from '../kernel/build-stamp.js';
 // Das Probe-Budget gehoert dem Viewer-Modul: Bericht und Starter muessen sich ueber
 // „laeuft ein Viewer" einig sein, sonst startet der eine, was der andere schon sieht.
 import { PROBE_TIMEOUT_MS } from './gve.js';
+import { leseMcpEintrag } from './scaffold.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
-import { isAlive, rememberedViewerPid } from './gve-sessions.js';
+import { isAlive, rememberedViewerPid, viewerAdresse } from './gve-sessions.js';
 import { ViewerAnfrageSchema, ViewerKonfigurationSchema } from './viewer-config-contract.js';
 
 
@@ -143,8 +144,8 @@ function physicalPath(p: string): string {
  */
 export function readHostStatus(repoRoot: string, deps: StatusDeps = {}): HostStatus {
   const lockPath = join(repoRoot, '.graphcode', 'owner.lock');
-  if (!existsSync(lockPath)) return { state: 'none' };
-  const owner = readLockOwner(lockPath);
+  if (!StoreLock.vorhanden(lockPath)) return { state: 'none' };
+  const owner = StoreLock.besitzer(lockPath);
   // Unlesbar oder nicht vertragskonform = kein Owner, den man benennen könnte.
   if (!owner) return { state: 'stale' };
   const base = { pid: owner.pid, hostname: owner.hostname, startedAt: owner.startedAt, version: owner.version, boot: owner.boot };
@@ -158,9 +159,7 @@ export function readHostStatus(repoRoot: string, deps: StatusDeps = {}): HostSta
 
 /** Dashboard-Zustand: Adresse aus `docs/views/dashboard.url`, Wahrheit aus `api/config`. */
 async function readDashboardStatus(repoRoot: string, deps: StatusDeps): Promise<DashboardStatus> {
-  const urlFile = join(repoRoot, 'docs', 'views', 'dashboard.url');
-  if (!existsSync(urlFile)) return { state: 'not-running' };
-  const url = readFileSync(urlFile, 'utf8').trim();
+  const url = viewerAdresse(repoRoot);
   if (!url) return { state: 'not-running' };
   try {
     const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
@@ -216,22 +215,13 @@ export function readRepoInstallVersion(repoRoot: string): string | undefined {
  * dieser Bericht nicht urteilt. `undefined` = kein graphcode-Eintrag.
  */
 export function readHostStart(repoRoot: string): 'repo' | 'npx' | 'foreign' | undefined {
-  const cfgPath = join(repoRoot, '.mcp.json');
-  if (!existsSync(cfgPath)) return undefined;
-  try {
-    const cfg = JSON.parse(readFileSync(cfgPath, 'utf8')) as {
-      mcpServers?: Record<string, { command?: unknown; args?: unknown }>;
-    };
-    const entry = cfg.mcpServers?.graphcode;
-    if (!entry) return undefined;
-    const args = Array.isArray(entry.args) ? (entry.args as unknown[]) : [];
-    if (entry.command === 'node' && args[0] === HOST_ENTRY) return 'repo';
-    const namesGraphcode = args.some((a) => typeof a === 'string' && (a === PACKAGE_NAME || a.startsWith(`${PACKAGE_NAME}@`)));
-    if (entry.command === 'npx' && namesGraphcode) return 'npx';
-    return 'foreign';
-  } catch {
-    return undefined;
-  }
+  const entry = leseMcpEintrag(repoRoot);
+  if (!entry) return undefined;
+  const { command, args } = entry;
+  if (command === 'node' && args[0] === HOST_ENTRY) return 'repo';
+  const namesGraphcode = args.some((a) => typeof a === 'string' && (a === PACKAGE_NAME || a.startsWith(`${PACKAGE_NAME}@`)));
+  if (command === 'npx' && namesGraphcode) return 'npx';
+  return 'foreign';
 }
 
 /** Vergleicht `1.10.0` > `1.9.0` numerisch je Stelle; Vorabkennung entscheidet zuletzt. */

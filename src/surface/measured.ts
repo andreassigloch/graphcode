@@ -25,14 +25,14 @@
  * @author andreas@siglochconsulting
  */
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod/v4';
 import { GraphSchema } from '@sigloch/graph-api-core';
 import { META_MODEL_VERSION, MetricPolicySchema, ONTOLOGY_VERSION, RULES_VERSION, type MetricPolicy } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, DEFAULT_CONFIG } from '../kernel/config.js';
+import { CONFIG_FILENAME, DEFAULT_CONFIG, configDatei } from '../kernel/config.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { createHarness } from './create-harness.js';
 import { HarnessHandle } from '../kernel/harness-handle-contract.js';
@@ -188,6 +188,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
   const sourceRepo =
     opts.configFrom ?? opts.repoRoot ?? (opts.graph !== undefined ? repoOfGraph(opts.graph) : repoRoot);
   const sourceConfig = join(sourceRepo, CONFIG_FILENAME);
+  const sourceConfigText = opts.config ? null : configDatei.lese(sourceRepo);
   let policySource: PolicyProvenance;
   if (opts.config) {
     // Eine Inline-Policy in ein FREMDES Repo zu schreiben wäre ein Schreibzugriff auf ein
@@ -201,11 +202,11 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
       frameTextLanguage: DEFAULT_CONFIG.frameTextLanguage,
       importDoc: DEFAULT_CONFIG.importDoc,
     };
-    writeFileSync(join(repoRoot, CONFIG_FILENAME), JSON.stringify(merged));
+    configDatei.schreibe({ repoRoot, text: JSON.stringify(merged) });
     policySource = { source: 'inline', from: null };
-  } else if (existsSync(sourceConfig)) {
+  } else if (sourceConfigText !== null) {
     // Kopieren nur ins Wegwerf-Repo; ist die Wurzel echt, liest `createHarness` sie ohnehin dort.
-    if (repoRoot === storeRoot) copyFileSync(sourceConfig, join(repoRoot, CONFIG_FILENAME));
+    if (repoRoot === storeRoot) configDatei.schreibe({ repoRoot, text: sourceConfigText });
     policySource = { source: 'file', from: sourceConfig };
   } else {
     policySource = { source: 'default', from: null };

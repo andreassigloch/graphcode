@@ -18,11 +18,10 @@
  * @author andreas@siglochconsulting
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, stripJsonComments } from '../kernel/config.js';
+import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, configDatei, stripJsonComments } from '../kernel/config.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 
 /** Pflichtfelder der obersten Ebene, die `upgrade` mit dem Startwert nachträgt, mit dem CR, der sie einführte. */
@@ -64,8 +63,8 @@ export const PolicyNachziehenAntwortSchema = z.array(z.string());
  */
 export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof PolicyNachziehenAnfrageSchema>): z.infer<typeof PolicyNachziehenAntwortSchema> {
   const path = join(repoRoot, CONFIG_FILENAME);
-  if (!existsSync(path)) return [];
-  const raw = readFileSync(path, 'utf8');
+  const raw = configDatei.lese(repoRoot);
+  if (raw === null) return [];
 
   let parsed: { metricPolicy?: Record<string, unknown> };
   try {
@@ -112,6 +111,6 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
     const felder = pruefung.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new ConfigError({ path, message: `auch nach dem Eintragen schemawidrig, nichts geschrieben — ${felder}` });
   }
-  writeFileSync(path, neu);
+  configDatei.schreibe({ repoRoot, text: neu });
   return fehlend;
 }

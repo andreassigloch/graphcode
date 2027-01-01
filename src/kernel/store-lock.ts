@@ -40,6 +40,14 @@ const HEARTBEAT_MS = 30_000;
  */
 const STALE_HEARTBEAT_MS = 90_000;
 
+/** Die Antwort von `lockVorhanden`: liegt die Sperrdatei (CR-GC-1258). */
+export const LockVorhandenSchema = z.boolean();
+
+/** Liegt die Sperrdatei, gleich ob sie einen Besitzer nennt (CR-GC-1258). */
+export function lockVorhanden(lockPath: z.infer<typeof SperrbesitzerAnfrageSchema>): z.infer<typeof LockVorhandenSchema> {
+  return LockVorhandenSchema.parse(existsSync(lockPath));
+}
+
 /** Die Anfrage an `readLockOwner`: der Pfad der Sperrdatei (CR-GC-1236). */
 export const SperrbesitzerAnfrageSchema = z.string().min(1);
 export type SperrbesitzerAnfrage = z.infer<typeof SperrbesitzerAnfrageSchema>;
@@ -216,6 +224,16 @@ export class StoreLock {
     if (!this.pulse) return;
     clearInterval(this.pulse);
     this.pulse = null;
+  }
+
+  /** Der Zugang zum Besitzer der Sperrdatei (CR-GC-1258). */
+  static besitzer(lockPath: SperrbesitzerAnfrage): Sperrbesitzer {
+    return readLockOwner(lockPath);
+  }
+
+  /** Liegt die Sperrdatei (CR-GC-1258). */
+  static vorhanden(lockPath: SperrbesitzerAnfrage): z.infer<typeof LockVorhandenSchema> {
+    return lockVorhanden(lockPath);
   }
 
   private readOwner(): LockOwner | null {

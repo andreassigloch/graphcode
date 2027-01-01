@@ -40,6 +40,7 @@ import { paketStand } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
 import { isAlive } from './gve-sessions.js';
+import { StoreLock } from '../kernel/store-lock.js';
 import { ProgrammAufrufSchema, ProgrammErgebnisSchema } from './programm-lauf-contract.js';
 
 /**
@@ -206,7 +207,7 @@ async function stopHost(repoRoot: string, deps: UpgradeDeps, steps: string[]): P
   const lockPath = join(repoRoot, '.graphcode', 'owner.lock');
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   for (let waited = 0; waited < HOST_STOP_TIMEOUT_MS; waited += HOST_STOP_POLL_MS) {
-    if (!existsSync(lockPath)) {
+    if (!StoreLock.vorhanden(lockPath)) {
       steps.push(`Host: pid ${host.pid} beendet — startet mit der nächsten Agent-Session neu`);
       return true;
     }

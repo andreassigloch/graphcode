@@ -78,6 +78,7 @@ import { claudeMdEntfernen, claudeMdSichern } from './claude-md.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { KNOWLEDGE_HOOK, knowledgePathOf, knowledgePathOfSettings, resolveKnowledgePath } from './wissensdatei.js';
 import { CONFIG_FILENAME, loadGraphcodeConfig } from '../kernel/config.js';
+import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 
 
 /** `CliCommand` — the actions of this installer; the `action` field of `InstallResult` (SCHEMA-install-result). The verbs of the CLI are `CliVerbSchema` (SCHEMA-cli-command). */
@@ -102,6 +103,22 @@ export type InstallResult = z.infer<typeof InstallResultSchema>;
 /** Read a scaffolded file if present — used to carry user edits across update. */
 function readIfExists(abs: string): string | null {
   return existsSync(abs) ? readFileSync(abs, 'utf8') : null;
+}
+
+/** Die Antwort von `leseMcpEintrag`: der graphcode-Eintrag aus `.mcp.json`, `null` ohne lesbaren Eintrag. */
+export const McpEintragSchema = z.object({ command: z.unknown().optional(), args: z.array(z.unknown()) }).nullable();
+
+/** Der eine Lesezugriff auf den graphcode-Eintrag in `.mcp.json` (CR-GC-1258); fehlend oder kaputt: `null`. */
+export function leseMcpEintrag(repoRoot: z.infer<typeof RepoPfadSchema>): z.infer<typeof McpEintragSchema> {
+  try {
+    const text = readIfExists(join(repoRoot, MCP_CONFIG));
+    if (text === null) return null;
+    const entry = (JSON.parse(text) as { mcpServers?: Record<string, { command?: unknown; args?: unknown }> }).mcpServers?.graphcode;
+    if (!entry) return null;
+    return McpEintragSchema.parse({ command: entry.command, args: Array.isArray(entry.args) ? entry.args : [] });
+  } catch {
+    return null;
+  }
 }
 
 

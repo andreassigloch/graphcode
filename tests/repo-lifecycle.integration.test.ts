@@ -53,7 +53,7 @@ describe('TEST-repo-lifecycle: eine beendete Sitzung hinterlässt nichts', () =>
   it('(a) der Aufbau nimmt den Lock und trägt die Sitzung ein — ein zweiter Owner scheitert laut', async () => {
     const harness = openHarness();
     await harness.initialize();
-    registerSession(repo, process.pid);
+    registerSession({ repoRoot: repo, pid: process.pid });
 
     expect(existsSync(join(repo, '.graphcode', 'owner.lock'))).toBe(true);
     expect(liveSessions(repo)).toContain(process.pid);
@@ -63,13 +63,13 @@ describe('TEST-repo-lifecycle: eine beendete Sitzung hinterlässt nichts', () =>
     await expect(openHarness().initialize()).rejects.toBeInstanceOf(StoreOwnershipError);
 
     await harness.close();
-    unregisterSession(repo, process.pid);
+    unregisterSession({ repoRoot: repo, pid: process.pid });
   });
 
   it('(b) der Abbau läuft rückwärts über EINEN Pfad — der Store-Lock zuletzt', async () => {
     const harness = openHarness();
     await harness.initialize();
-    registerSession(repo, process.pid);
+    registerSession({ repoRoot: repo, pid: process.pid });
 
     const order: string[] = [];
     const lifecycle = new SessionLifecycle();
@@ -85,7 +85,7 @@ describe('TEST-repo-lifecycle: eine beendete Sitzung hinterlässt nichts', () =>
       name: 'session entry',
       close: () => {
         order.push('session entry');
-        unregisterSession(repo, process.pid);
+        unregisterSession({ repoRoot: repo, pid: process.pid });
       },
     });
 
@@ -100,11 +100,11 @@ describe('TEST-repo-lifecycle: eine beendete Sitzung hinterlässt nichts', () =>
   it('(c) nach dem Sitzungsende ist der Lock frei und kein Sitzungseintrag übrig', async () => {
     const first = openHarness();
     await first.initialize();
-    registerSession(repo, process.pid);
+    registerSession({ repoRoot: repo, pid: process.pid });
 
     const lifecycle = new SessionLifecycle();
     lifecycle.add({ name: 'store lock', close: () => first.close() });
-    lifecycle.add({ name: 'session entry', close: () => unregisterSession(repo, process.pid) });
+    lifecycle.add({ name: 'session entry', close: () => unregisterSession({ repoRoot: repo, pid: process.pid }) });
     await lifecycle.shutdown('test');
 
     expect(liveSessions(repo)).toEqual([]);

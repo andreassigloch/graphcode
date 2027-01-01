@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { hostname } from 'node:os';
 import { z } from 'zod/v4';
-import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
+import { RepoPfadSchema, type RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { SessionEntrySchema, type SessionEntry } from './gve-session-contract.js';
 
 /** Wo die Sessions eines Repos stehen — neben Store und Lock, also gitignored. */
@@ -59,8 +59,12 @@ export function isAlive(pid: number): boolean {
 // Der Eintrags-Vertrag wohnt seit CR-GC-416 in `./gve-session-contract.ts` —
 // er quert eine Prozessgrenze und gehoert deshalb keiner der beiden Seiten.
 
+/** Anfrage an `registerSession`, `unregisterSession` und `rememberViewer`: ein Prozess in einem Repo. */
+export const ProzessImRepoAnfrageSchema = z.object({ repoRoot: RepoPfadSchema, pid: z.number().int() });
+
 /** Diese Session braucht ein Dashboard. Idempotent. */
-export function registerSession(repoRoot: string, pid: number = process.pid): void {
+export function registerSession({ repoRoot, pid }: z.infer<typeof ProzessImRepoAnfrageSchema>): void {
+  ProzessImRepoAnfrageSchema.parse({ repoRoot, pid });
   const dir = sessionsDir(repoRoot);
   mkdirSync(dir, { recursive: true });
   const entry: SessionEntry = { pid, hostname: hostname(), startedAt: new Date().toISOString() };
@@ -68,7 +72,8 @@ export function registerSession(repoRoot: string, pid: number = process.pid): vo
 }
 
 /** Diese Session ist fertig. Idempotent. */
-export function unregisterSession(repoRoot: string, pid: number = process.pid): void {
+export function unregisterSession({ repoRoot, pid }: z.infer<typeof ProzessImRepoAnfrageSchema>): void {
+  ProzessImRepoAnfrageSchema.parse({ repoRoot, pid });
   rmSync(join(sessionsDir(repoRoot), `${pid}`), { force: true });
 }
 
@@ -140,7 +145,8 @@ export function reserveSpawn(repoRoot: string, now: number = Date.now()): boolea
 }
 
 /** Merkt sich den gestarteten Viewer, damit spaeter JEDE Session ihn beenden kann. */
-export function rememberViewer(repoRoot: string, pid: number): void {
+export function rememberViewer({ repoRoot, pid }: z.infer<typeof ProzessImRepoAnfrageSchema>): void {
+  ProzessImRepoAnfrageSchema.parse({ repoRoot, pid });
   mkdirSync(join(repoRoot, '.graphcode'), { recursive: true });
   writeFileSync(viewerPidFile(repoRoot), JSON.stringify({ pid, startedAt: new Date().toISOString() }));
 }
@@ -162,4 +168,16 @@ export function rememberedViewerPid(repoRoot: RepoPfad): VermerkterViewer {
 /** Vergisst den Viewer (er ist beendet oder gehoert uns nicht). */
 export function forgetViewer(repoRoot: string): void {
   rmSync(viewerPidFile(repoRoot), { force: true });
+}
+
+/** Die Antwort von `viewerAdresse`: die vermerkte Adresse, `null` ohne Datei. */
+export const ViewerAdresseSchema = z.string().nullable();
+
+/**
+ * Der eine Lesezugriff auf `docs/views/dashboard.url` (CR-GC-1258). Die Datei schreibt der Viewer,
+ * ein fremdes Programm; ein Lesefehler geht an den Aufrufer.
+ */
+export function viewerAdresse(repoRoot: z.infer<typeof RepoPfadSchema>): z.infer<typeof ViewerAdresseSchema> {
+  const urlFile = join(repoRoot, 'docs', 'views', 'dashboard.url');
+  return ViewerAdresseSchema.parse(existsSync(urlFile) ? readFileSync(urlFile, 'utf8').trim() : null);
 }

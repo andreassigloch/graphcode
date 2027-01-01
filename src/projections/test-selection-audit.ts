@@ -27,6 +27,7 @@ import { GraphSchema, type Graph, type GraphNode } from '@sigloch/graph-api-core
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '../kernel/measure/test-selection.js';
 import { rufeGit } from './git.js';
+import { modellDatei } from '../kernel/modell-datei.js';
 
 /** Änderungen hieran wirken auf JEDEN Test — sie können nie selektiv laufen. */
 const FULL_RUN_TRIGGERS = [/^package(-lock)?\.json$/, /^tsconfig/, /^vitest\.config\./];
@@ -524,7 +525,9 @@ function headFiles(repoRoot: string): Set<string> {
 }
 
 export function buildContext(repoRoot: string, snapshotRel = snapshotPfad({ repoRoot })): AuditContext {
-  const graph = leseSnapshot(JSON.parse(readFileSync(join(repoRoot, snapshotRel), 'utf8'))).graph;
+  const text = modellDatei.text(join(repoRoot, snapshotRel));
+  if (text === null) throw new Error(`kein Snapshot: ${join(repoRoot, snapshotRel)}`);
+  const graph = leseSnapshot(JSON.parse(text)).graph;
   const allSources = walk(join(repoRoot, 'src'), isSourceFile).map((p) => relative(repoRoot, p));
   const allTests = walk(join(repoRoot, 'tests'), isTestFile).map((p) => relative(repoRoot, p));
   const head = headFiles(repoRoot);

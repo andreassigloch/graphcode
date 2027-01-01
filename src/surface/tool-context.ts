@@ -17,7 +17,7 @@
 
 import { z } from 'zod';
 import { join } from 'node:path';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
@@ -42,6 +42,7 @@ import { ArbeitsmengeSchema, arbeitsmengeAusAudit, type Arbeitsmenge } from '../
 // The per-repo workspace dir is named ONCE (scaffold-templates); the feed lands in
 // graphcode's own workspace, not the predecessor's `.aimprove/` (CR-GC-330).
 import { GRAPHCODE_DIR } from '../kernel/workspace.js';
+import { modellDatei } from '../kernel/modell-datei.js';
 
 /**
  * Truncation policy for `AuditEntry.intent` (CR-GC-354). The CONTRACT says the prompt is
@@ -269,7 +270,8 @@ export type { ToolContext };
 function versionDesSnapshots(harness: GraphCodeHarness): number {
   const repoRoot = harness.getRepoRoot();
   const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId: harness.getScope().systemId }));
-  return existsSync(abs) ? leseSnapshot(JSON.parse(readFileSync(abs, 'utf8'))).graphVersion : 0;
+  const text = modellDatei.text(abs);
+  return text === null ? 0 : leseSnapshot(JSON.parse(text)).graphVersion;
 }
 
 /**

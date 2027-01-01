@@ -13,7 +13,7 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, realpathSync } from 'node:fs';
+import { closeSync, mkdirSync, openSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -26,6 +26,7 @@ import {
   registerSession,
   reserveSpawn,
   unregisterSession,
+  viewerAdresse,
 } from './gve-sessions.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 import { AufrufOhneDatenSchema } from './aufruf-ohne-daten-contract.js';
@@ -128,9 +129,8 @@ async function probeViewer(
   repoRoot: string,
   deps: StartGveDeps,
 ): Promise<{ url: string; servedBy: string | null } | null> {
-  const urlFile = join(repoRoot, 'docs', 'views', 'dashboard.url');
-  if (!existsSync(urlFile)) return null;
-  const url = readFileSync(urlFile, 'utf8').trim();
+  const url = viewerAdresse(repoRoot);
+  if (url === null) return null;
   try {
     const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
@@ -191,7 +191,7 @@ function spawnViewer(repoRoot: string, deps: StartGveDeps): ChildProcess | null 
       `[graphcode] WARN: gve failed to start (${err.message}) — set GRAPHCODE_GVE_BIN or silence with GRAPHCODE_NO_GVE=1\n`,
     );
   });
-  if (child.pid !== undefined) rememberViewer(repoRoot, child.pid);
+  if (child.pid !== undefined) rememberViewer({ repoRoot, pid: child.pid });
   return child;
 }
 
@@ -309,7 +309,7 @@ export async function attachGve(repoRoot: string, deps: AttachDeps = {}): Promis
   if (gveDisabled(env)) return null;
   const now = deps.now ?? Date.now;
   const pid = deps.pid ?? process.pid;
-  registerSession(repoRoot, pid);
+  registerSession({ repoRoot, pid });
 
   let stopped = false;
   let attempts = 0;
@@ -369,7 +369,7 @@ export async function attachGve(repoRoot: string, deps: AttachDeps = {}): Promis
       if (stopped) return;
       stopped = true;
       clearInterval(timer as NodeJS.Timeout);
-      unregisterSession(repoRoot, pid);
+      unregisterSession({ repoRoot, pid });
       stopViewerIfLastSession(repoRoot, deps.killImpl ?? killProcessGroup);
     },
   };

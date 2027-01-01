@@ -53,9 +53,9 @@ describe('judgeBootDrift liest die Platte selbst', () => {
 describe('rememberedViewerPid', () => {
   it('gibt die vermerkte PID zurück und null bei fehlendem oder unbrauchbarem Vermerk', () => {
     expect(rememberedViewerPid(dir)).toBeNull();
-    rememberViewer(dir, 4711);
+    rememberViewer({ repoRoot: dir, pid: 4711 });
     expect(rememberedViewerPid(dir)).toBe(4711);
-    rememberViewer(dir, 0);
+    rememberViewer({ repoRoot: dir, pid: 0 });
     expect(rememberedViewerPid(dir)).toBeNull();
   });
 });

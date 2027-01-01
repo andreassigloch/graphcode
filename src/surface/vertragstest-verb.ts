@@ -16,10 +16,11 @@
  * @author andreas@siglochconsulting
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod/v4';
 import { snapshotPfad } from '../kernel/harness-import.js';
+import { modellDatei } from '../kernel/modell-datei.js';
 import {
   VertragstestBerichtSchema,
   VertragstestSatzSchema,
@@ -59,7 +60,7 @@ export function vertragstestSatz(repoRoot: string, ids: readonly string[]): Vert
   } catch (err) {
     throw new VertragstestAufrufFehler(err instanceof Error ? err.message : String(err));
   }
-  const elements = (JSON.parse(readFileSync(pfad, 'utf8')) as { elements: SnapshotElement[] }).elements;
+  const elements = (JSON.parse(modellDatei.text(pfad)!) as { elements: SnapshotElement[] }).elements;
   const satz = elements
     .filter((e) => e.type === 'SCHEMA' && e.realRef?.file && (e.realRef.symbol || e.realRef.file.endsWith('.md')))
     .filter((e) => (ids.length > 0 ? ids.includes(e.id) : paketVon(e) !== undefined || existsSync(join(repoRoot, e.realRef?.file as string))))

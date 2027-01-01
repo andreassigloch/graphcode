@@ -18,6 +18,7 @@ import { chainRoles, funcCalls, readRealRef } from '@sigloch/contracts/se';
 import { extractCodeFacts, toOntologyGraph } from '../kernel/conformance.js';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
 import { typbindungen, type TypbindungErgebnis } from '../projections/typbindung.js';
+import { modellDatei } from '../kernel/modell-datei.js';
 
 /** Ziel ohne `--ziel`, relativ zum Repo. */
 export const TYPBINDUNG_ZIEL = 'tests/typbindung/bindungen.ts';
@@ -45,7 +46,7 @@ export function erzeugeTypbindung(repoRoot: string, ziel = TYPBINDUNG_ZIEL): Typ
   } catch (err) {
     throw new TypbindungAufrufFehler(err instanceof Error ? err.message : String(err));
   }
-  const graph = leseSnapshot(JSON.parse(readFileSync(pfad, 'utf8'))).graph;
+  const graph = leseSnapshot(JSON.parse(modellDatei.text(pfad)!)).graph;
   const onto = toOntologyGraph(graph);
   const facts = extractCodeFacts({ graph, repoRoot });
 

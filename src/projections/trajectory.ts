@@ -182,6 +182,9 @@ export async function materializeTrajectory({ log, outDir }: z.infer<typeof Emit
 // Der gemessene Rest-Verlust (CR-GC-449) — Lücke zählen statt Lücke behaupten.
 // ---------------------------------------------------------------------------
 
+/** Die Antwort von `countUnfedMutations`: wie viele Modelländerungen dem Lern-Feed fehlen (CR-GC-1258). */
+export const UnfedMutationsSchema = z.number().int().min(0);
+
 /**
  * Wie viele ANGEWENDETE Gate-Mutationen dieses Repos der Repo-Feed nicht kennt.
  *
@@ -199,11 +202,11 @@ export async function materializeTrajectory({ log, outDir }: z.infer<typeof Emit
  * sah. `0`, wenn keine Marke liegt (nichts steht aus) oder sie vertragslos alt ist
  * (dann ist ihr Rückstand unbekannt — geraten wird nicht, die CR-GC-354-Asymmetrie).
  */
-export function countUnfedMutations(repoRoot: string): number {
+export function countUnfedMutations(repoRoot: string): z.infer<typeof UnfedMutationsSchema> {
   const pending = exportMarke({ repoRoot }).rueckstand;
-  if (!pending) return 0;
+  if (!pending) return UnfedMutationsSchema.parse(0);
   const file = join(repoRoot, GRAPHCODE_DIR, TRAJECTORY_FILE);
-  if (!existsSync(file)) return pending.versionsBehind;
+  if (!existsSync(file)) return UnfedMutationsSchema.parse(pending.versionsBehind);
   let fed = 0;
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     if (!line) continue;
@@ -218,5 +221,5 @@ export function countUnfedMutations(repoRoot: string): number {
     if (rec.operation !== 'mutate' || rec.applied !== true) continue;
     if (typeof rec.ts === 'string' && rec.ts >= pending.since) fed += 1;
   }
-  return Math.max(0, pending.versionsBehind - fed);
+  return UnfedMutationsSchema.parse(Math.max(0, pending.versionsBehind - fed));
 }

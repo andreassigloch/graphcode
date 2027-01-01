@@ -40,7 +40,7 @@ describe('TEST-host-ende-sichtbar', () => {
     if (viewer !== null) killProcessGroup(viewer);
     if (host?.exitCode === null) host.kill('SIGKILL');
     if (repo) {
-      unregisterSession(repo, process.pid);
+      unregisterSession({ repoRoot: repo, pid: process.pid });
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -67,7 +67,7 @@ describe('TEST-host-ende-sichtbar', () => {
     const viewer = rememberedViewerPid(repo)!;
 
     // Diese Sitzung braucht den Viewer noch: der Host darf ihn beim Abbau nicht beenden.
-    registerSession(repo, process.pid);
+    registerSession({ repoRoot: repo, pid: process.pid });
 
     host.kill('SIGTERM');
     expect(await bis(() => host!.exitCode !== null, 5_000), 'der Host endet').toBe(true);

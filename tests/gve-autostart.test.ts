@@ -172,7 +172,7 @@ describe('TEST-gve-autostart', () => {
   it('a silent probe while the remembered viewer LIVES is busy, not gone — no spawn, no kill', async () => {
     mkdirSync(join(repo, 'docs', 'views'), { recursive: true });
     writeFileSync(join(repo, 'docs', 'views', 'dashboard.url'), 'http://localhost:43354/\n');
-    rememberViewer(repo, 4711);
+    rememberViewer({ repoRoot: repo, pid: 4711 });
     const killed: number[] = [];
     const result = await ensureViewer(repo, {
       env: {},
@@ -191,7 +191,7 @@ describe('TEST-gve-autostart', () => {
   });
 
   it('a silent probe with a DEAD remembered viewer starts a fresh one', async () => {
-    rememberViewer(repo, 4711);
+    rememberViewer({ repoRoot: repo, pid: 4711 });
     const result = await ensureViewer(repo, {
       env: {},
       spawnImpl: fakeSpawn(calls),
