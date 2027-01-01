@@ -75,6 +75,14 @@ export const ABNEHMBAR: ReadonlySet<string> = new Set([
   ...Object.keys(ABNEHMBAR_BEGRUENDET),
 ]);
 
+/** SCHEMA-abnehmbare-regeln: was abgenommen werden darf und welche davon einzeln begründet sind. */
+export const AbnehmbareRegelnSchema = z.object({ regeln: z.array(z.string()), begruendet: z.array(z.string()) });
+
+/** Die Menge hinter `ABNEHMBAR`, für die Nutzer außerhalb dieses Funktionsblocks (CR-GC-1259). */
+export function abnehmbareRegeln(): z.infer<typeof AbnehmbareRegelnSchema> {
+  return AbnehmbareRegelnSchema.parse({ regeln: [...ABNEHMBAR], begruendet: Object.keys(ABNEHMBAR_BEGRUENDET) });
+}
+
 const GATE_RULES = new Set((SE_DESCRIPTOR.rules ?? []).map((r) => r.id));
 /** CR-GC-287: vom Gate nie ausgewertet, von der Steuerung bewusst im Kern gezeigt. */
 const STEERING_ONLY_KERN: ReadonlySet<string> = new Set(['ND-01', 'ND-02']);

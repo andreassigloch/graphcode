@@ -293,7 +293,7 @@ export function judgeBootDrift(anfrage: HostAlterAnfrage): HostAlter {
 
 /** Ist der Code dieses Prozesses (Stempel beim Laden) aelter als der Build auf der Platte? Grund oder `null`. */
 export function eigenerCodeVeraltet(): HostAlter {
-  return judgeBootDrift({ boot: bootStempel });
+  return judgeBootDrift({ boot: bootStempel() });
 }
 
 /** Die EINE Aktion, wenn der Host mit altem Code laeuft. Der Reconnect ersetzt den Prozess. */

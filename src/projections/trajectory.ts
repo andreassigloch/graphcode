@@ -24,11 +24,13 @@ import { AuditEntrySchema } from '@sigloch/graph-api-core';
 import { projectTrajectory, TrajectorySchema } from '@sigloch/learning-core';
 // Der Feed-Dateiname steht einmal (scaffold-templates) — dieselbe Konstante, die
 // `graphcode remove` beim Aufräumen der Alt-Kopie liest (CR-GC-331).
-import { TRAJECTORY_FILE, GRAPHCODE_DIR } from '../kernel/workspace.js';
 import { exportMarke } from '../kernel/export-marker.js';
 import { readCallScope } from '../kernel/call-edges.js';
 import type { RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { rufeGit } from './git.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { verzeichnis: GRAPHCODE_DIR, feed: TRAJECTORY_FILE } = arbeitsbereich();
 
 // ---------------------------------------------------------------------------
 // Trajectory stamps (CR-GC-434) — the trigger of a mutation, on the record.

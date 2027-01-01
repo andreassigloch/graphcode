@@ -32,13 +32,16 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod/v4';
 import { GraphSchema } from '@sigloch/graph-api-core';
 import { META_MODEL_VERSION, MetricPolicySchema, ONTOLOGY_VERSION, RULES_VERSION, type MetricPolicy } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, DEFAULT_CONFIG, configDatei } from '../kernel/config.js';
+import { startwerte, ConfigDatei } from '../kernel/config.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
 import { createHarness } from './create-harness.js';
 import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { MCPToolRegistrySchema, type MCPToolRegistry } from '../kernel/tool-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 import { rufeGit } from '../projections/git.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { config: CONFIG_FILENAME } = arbeitsbereich();
 
 /**
  * Woher die Urteilsschwellen dieses Laufs kommen — nie zu erraten, immer im Ergebnis.
@@ -188,7 +191,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
   const sourceRepo =
     opts.configFrom ?? opts.repoRoot ?? (opts.graph !== undefined ? repoOfGraph(opts.graph) : repoRoot);
   const sourceConfig = join(sourceRepo, CONFIG_FILENAME);
-  const sourceConfigText = opts.config ? null : configDatei.lese(sourceRepo);
+  const sourceConfigText = opts.config ? null : new ConfigDatei().lese(sourceRepo);
   let policySource: PolicyProvenance;
   if (opts.config) {
     // Eine Inline-Policy in ein FREMDES Repo zu schreiben wäre ein Schreibzugriff auf ein
@@ -197,16 +200,16 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
       throw new Error('openMeasured: `config` und `repoRoot` schliessen sich aus — die Policy des echten Repos gilt, oder es ist keins.');
     }
     const merged = {
-      metricPolicy: { ...DEFAULT_CONFIG.metricPolicy, ...opts.config.metricPolicy },
-      focusThreshold: opts.config.focusThreshold ?? DEFAULT_CONFIG.focusThreshold,
-      frameTextLanguage: DEFAULT_CONFIG.frameTextLanguage,
-      importDoc: DEFAULT_CONFIG.importDoc,
+      metricPolicy: { ...startwerte().metricPolicy, ...opts.config.metricPolicy },
+      focusThreshold: opts.config.focusThreshold ?? startwerte().focusThreshold,
+      frameTextLanguage: startwerte().frameTextLanguage,
+      importDoc: startwerte().importDoc,
     };
-    configDatei.schreibe({ repoRoot, text: JSON.stringify(merged) });
+    new ConfigDatei().schreibe({ repoRoot, text: JSON.stringify(merged) });
     policySource = { source: 'inline', from: null };
   } else if (sourceConfigText !== null) {
     // Kopieren nur ins Wegwerf-Repo; ist die Wurzel echt, liest `createHarness` sie ohnehin dort.
-    if (repoRoot === storeRoot) configDatei.schreibe({ repoRoot, text: sourceConfigText });
+    if (repoRoot === storeRoot) new ConfigDatei().schreibe({ repoRoot, text: sourceConfigText });
     policySource = { source: 'file', from: sourceConfig };
   } else {
     policySource = { source: 'default', from: null };

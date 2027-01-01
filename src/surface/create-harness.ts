@@ -19,8 +19,10 @@ import { GraphCodeHarness } from '../kernel/harness.js';
 import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { loadGraphcodeConfig } from '../kernel/config.js';
 import { HookSystem, HookSystemHandle } from '../kernel/hooks.js';
-import { KUZU_DIR } from '../kernel/workspace.js';
 import { registerEmitters } from './emit.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { kuzu: KUZU_DIR } = arbeitsbereich();
 
 /**
  * Wire a harness over a disk-backed Kuzu store at `<repoRoot>/.graphcode/kuzu`.

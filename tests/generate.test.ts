@@ -22,7 +22,7 @@ import { generationStep } from '../src/loop/generate.js';
 import { handoffPrompt, STAGE_FOCUS_TYPES, GENERATION_TEMPLATE, RULE_CLAUSE, SKILL_FOR_STAGE } from '../src/loop/generate-klauseln.js';
 import { SEED_STAGES } from '../src/loop/generate-step-core.js';
 import { ElementType } from '@sigloch/contracts/se';
-import { computeMarks } from '../src/kernel/measure/readiness.js';
+import { computeMarks } from '@sigloch/graphcode-client';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 

@@ -14,7 +14,7 @@
  */
 import { z } from 'zod/v4';
 import { ELEMENT_ATTRIBUTES, ReqKind, ACCEPTED_FINDINGS_ATTRIBUTE, isValidTrace, toElementUid, type ElementType } from '@sigloch/contracts/se';
-import { ABNEHMBAR } from '../loop/decisions.js';
+import { abnehmbareRegeln } from '../kernel/measure/focus-set.js';
 
 /** Ein Attribut, wie ein Autor es schreiben muss — Schluessel, erlaubte Werte, Schreibform. */
 export const AttributeHintSchema = z.object({
@@ -51,7 +51,7 @@ export function attributesFor(type: string): AttributeHint[] {
   const abnahme: AttributeHint = {
     key: ACCEPTED_FINDINGS_ATTRIBUTE.key,
     type: ACCEPTED_FINDINGS_ATTRIBUTE.type,
-    enumValues: [...ABNEHMBAR],
+    enumValues: abnehmbareRegeln().regeln,
     description: ACCEPTED_FINDINGS_ATTRIBUTE.description + ' Abnehmbar sind nur die Regeln in enumValues (die Analysen und zwei begruendete Ausnahmen); Architekturregeln nicht.',
     syntax: '@acceptedFindings [{"ruleId":"FM-03","reason":"Nachweis erst mit dem ersten Testlauf"}]',
   };

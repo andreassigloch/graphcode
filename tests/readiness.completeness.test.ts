@@ -18,7 +18,7 @@ import { describe, it, expect } from 'vitest';
 import { ALL_RULE_DEFS, DEFAULT_METRIC_POLICY, Mark } from '@sigloch/contracts/se';
 import type { Graph } from '@sigloch/graph-api-core';
 import type { RuleViolation } from '@sigloch/contracts/harness';
-import { computeReadiness, summarizeReadiness, type ReadinessMark } from '../src/kernel/measure/readiness.js';
+import { computeReadiness, summarizeReadiness, type ReadinessMark } from '@sigloch/graphcode-client';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 
 const node = (uid: string, type: string, attributes: Record<string, unknown> = {}): Graph['nodes'][number] =>

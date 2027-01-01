@@ -61,7 +61,7 @@ import {
 } from '@sigloch/contracts/se';
 import { conformanceEvaluation, toOntologyGraph, ImportCoverageSchema, CallCoverageSchema } from './conformance.js';
 import { ModeMachineCoverageSchema } from './mode-machines.js';
-import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from './measure/readiness.js';
+import { computeReadiness, ReadinessReportSchema, type ReadinessReport } from '@sigloch/graphcode-client';
 
 type CGraph = Pick<Graph, 'nodes' | 'edges'>;
 
@@ -79,6 +79,19 @@ export type Finding = z.infer<typeof FindingSchema>;
  * „nichts" heißt.
  */
 export const SKIPPED_RULE_PREFIX = 'rule:';
+
+/** SCHEMA-ausgelassene-regeln-anfrage: die `skipped`-Einträge einer Auswertung. */
+export const AusgelasseneRegelnAnfrageSchema = z.object({ skipped: z.array(z.string()) });
+/** SCHEMA-ausgelassene-regeln-antwort: die Regel-Ids darunter, in derselben Reihenfolge. */
+export const AusgelasseneRegelnAntwortSchema = z.array(z.string());
+
+/** Die Regeln, die eine Auswertung ausgelassen hat, ohne die Markierung, unter der `skipped` sie führt. */
+export function ausgelasseneRegeln(anfrage: z.infer<typeof AusgelasseneRegelnAnfrageSchema>): z.infer<typeof AusgelasseneRegelnAntwortSchema> {
+  const { skipped } = AusgelasseneRegelnAnfrageSchema.parse(anfrage);
+  return AusgelasseneRegelnAntwortSchema.parse(
+    skipped.filter((s) => s.startsWith(SKIPPED_RULE_PREFIX)).map((s) => s.slice(SKIPPED_RULE_PREFIX.length)),
+  );
+}
 
 /**
  * Die Harness-Fläche, die eine Auswertung braucht: die Konformanz-Quelle plus

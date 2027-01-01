@@ -22,8 +22,9 @@ export interface Decision {
 
 // CR-GC-598: die abnehmbare Klasse lebt im Kernel (focus-set.ts), weil Schritt, Probe und Bericht
 // sie teilen; hier nur der Text dazu.
-import { ABNEHMBAR, ABNEHMBAR_BEGRUENDET } from '../kernel/measure/focus-set.js';
-export { ABNEHMBAR };
+import { abnehmbareRegeln } from '../kernel/measure/focus-set.js';
+
+const ABNAHME = abnehmbareRegeln();
 
 export const DECISIONS = {
   /** CR-GC-577: die Probe gilt Alternativen, nie einem einzelnen Batch. */
@@ -77,8 +78,8 @@ export const DECISIONS = {
     text:
       'Einen Fund, der im Modell nicht erfuellbar ist, legst du als benannte Abweichung ab: ' +
       '`acceptedFindings: [{ruleId, reason}]` am betroffenen Element (graphweite Regeln am SYS), der Grund ist Pflicht. ' +
-      'Abnehmbar sind nur die Analysen ' + [...ABNEHMBAR].filter((id) => !(id in ABNEHMBAR_BEGRUENDET)).sort().join(', ') +
-      ' (das Artefakt ist im schlanken Umfang nicht noetig), dazu ' + Object.keys(ABNEHMBAR_BEGRUENDET).join(' und ') +
+      'Abnehmbar sind nur die Analysen ' + ABNAHME.regeln.filter((id) => !ABNAHME.begruendet.includes(id)).sort().join(', ') +
+      ' (das Artefakt ist im schlanken Umfang nicht noetig), dazu ' + ABNAHME.begruendet.join(' und ') +
       '. Architekturregeln sind nicht abnehmbar — eine Abnahme daran zaehlt nicht, der Fund bleibt: bauen.',
     forbidden: [/acceptedFindings[^.]{0,80}(jede|alle|beliebige) Regel/i],
     source: 'CR-GC-594, CR-GC-748',

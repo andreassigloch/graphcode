@@ -17,12 +17,14 @@ import { exportGraphJson, exportMarkdown, MarkdownViewSchema, MARKDOWN_VIEWS, VI
 import { clearExportPending } from '../kernel/export-marker.js';
 import { writeSnapshotStamp } from '../kernel/snapshot-stamp.js';
 import { countUnfedMutations } from './trajectory.js';
-import { TRAJECTORY_FILE } from '../kernel/workspace.js';
 import { snapshotPfad, heldBackTraces } from '../kernel/harness-import.js';
 import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 import type { AuditEntry } from '@sigloch/graph-api-core';
 import type { MutateCommand } from '@sigloch/contracts/harness';
-import { modellDatei } from '../kernel/modell-datei.js';
+import { ModellDatei } from '../kernel/modell-datei.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { feed: TRAJECTORY_FILE } = arbeitsbereich();
 
 /**
  * Die Antwort von graph_export (SCHEMA-export-answer). Der Handler parst sie beim Erzeugen (RC-04).
@@ -180,7 +182,7 @@ export function bindGraphExport(ctx: ToolPort) {
             `graph_export refused: live graph has 0 elements — refusing to overwrite ${jsonRel} with an empty graph.`,
           );
         }
-        const committedText = input.force ? null : modellDatei.text(jsonAbs);
+        const committedText = input.force ? null : new ModellDatei().text(jsonAbs);
         if (committedText !== null) {
           const committed = JSON.parse(committedText) as {
             elements?: Array<{ id: string }>;
@@ -238,7 +240,7 @@ export function bindGraphExport(ctx: ToolPort) {
         // Round-Trip-Kontrakt (exporter.test.ts) + den Startup-Drift-Vergleich.
         const jsonWithVersion =
           JSON.stringify({ ...JSON.parse(json), graphVersion: ctx.graphVersion() }, null, 2) + '\n';
-        modellDatei.schreibe({ pfad: jsonAbs, text: jsonWithVersion });
+        new ModellDatei().schreibe({ pfad: jsonAbs, text: jsonWithVersion });
         // CR-GC-931: Datei und Store sind jetzt gleich — Stempel fuer den Vergleich beim naechsten Start.
         if (name === harness.getScope().systemId) writeSnapshotStamp({ repoRoot, snapshotRel: jsonRel });
 
@@ -247,7 +249,7 @@ export function bindGraphExport(ctx: ToolPort) {
           const md = exportMarkdown({ graph, view: v, config: harness.getGraphcodeConfig().config, name });
           const rel = join('docs', 'views', VIEW_FILENAMES[v]);
           const abs = assertInRepo(repoRoot, rel);
-          modellDatei.schreibe({ pfad: abs, text: md });
+          new ModellDatei().schreibe({ pfad: abs, text: md });
           return { view: v, path: rel, bytes: Buffer.byteLength(md) };
         });
 

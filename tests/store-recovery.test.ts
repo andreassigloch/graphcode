@@ -16,7 +16,8 @@ import { join, dirname } from 'node:path';
 import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { readStoredFingerprint, schemaFingerprint } from '../src/kernel/schema-guard.js';
+import { readStoredFingerprint } from '../src/kernel/graph-store.js';
+import { schemaFingerprint } from '../src/kernel/schema-guard.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { schreibeKleinenSnapshot } from './helpers/kleiner-snapshot.js';
 

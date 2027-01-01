@@ -42,12 +42,12 @@ export type { MarkdownView } from './projections/exporter.js';
 
 
 // Readiness scorer (CR-GC-107) — family compliance from contracts V3_RULES (L2), no foreign BQ rules.
-export { scoreReadiness, computeReadiness, getFamilyRuleIds } from './kernel/measure/readiness.js';
-export type { ReadinessReport } from './kernel/measure/readiness.js';
+export { scoreReadiness, computeReadiness, getFamilyRuleIds } from '@sigloch/graphcode-client';
+export type { ReadinessReport } from '@sigloch/graphcode-client';
 // CR-GC-748: die Marken SRR/PDR/CDR/TRR/Bau (graphcode-client 2, CR-SM-395) — durchgereicht, damit ein
 // Konsument von `ReadinessReport.marks` Rechnung und Anzeigetext nicht selbst schreibt.
-export { computeMarks, MARK_LABELS } from './kernel/measure/readiness.js';
-export type { ReadinessMark } from './kernel/measure/readiness.js';
+export { computeMarks, MARK_LABELS } from '@sigloch/graphcode-client';
+export type { ReadinessMark } from '@sigloch/graphcode-client';
 
 // CR-GC-946: der Verlauf der Marken und Befunde je Stufe ueber die committeten Staende — fuer Skripte (retro-kpi).
 export { verlaufFuerRepo } from './projections/verlauf-repo.js';

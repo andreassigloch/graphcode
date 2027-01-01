@@ -27,7 +27,7 @@ import type { ElementType, ReqKind, TraceType } from '@sigloch/contracts/se';
 import { elementToNode } from './element-node.js';
 import { clearExportPending } from './export-marker.js';
 import { writeSnapshotStamp } from './snapshot-stamp.js';
-import { modellDatei } from './modell-datei.js';
+import { ModellDatei } from './modell-datei.js';
 
 /** SCHEMA-snapshot-pfad-anfrage: das Repo und, wenn bekannt, die systemId, mit der der Export schreibt. */
 export const SnapshotPfadAnfrageSchema = z.strictObject({
@@ -297,7 +297,7 @@ export function kantenOhneMuster(anfrage: z.infer<typeof KantenOhneMusterAnfrage
  */
 export function heldBackTraces({ repoRoot, systemId, live }: z.infer<typeof HeldBackTracesAnfrageSchema>): RejectedTrace[] {
   const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId }));
-  const text = modellDatei.text(abs);
+  const text = new ModellDatei().text(abs);
   if (text === null) return [];
   const committed = leseSnapshot(JSON.parse(text)).graph;
   const kantenSchluessel = (source: string, type: string, target: string): string => `${source}>${type}>${target}`;
@@ -312,7 +312,7 @@ export async function seedFromJsonFile({
   opts,
 }: z.infer<typeof SeedFromJsonAnfrageSchema>): Promise<ImportResult> {
   const abs = join(target.repoRoot, relPath);
-  const raw = modellDatei.text(abs);
+  const raw = new ModellDatei().text(abs);
   // Der Code ENOENT bleibt: `graphcode reseed` und der Start unterscheiden daran die fehlende Datei.
   if (raw === null) throw Object.assign(new Error(`ENOENT: no such file or directory, open '${abs}'`), { code: 'ENOENT' });
   const result = await importOntologyGraph({ target, ontology: JSON.parse(raw), opts });

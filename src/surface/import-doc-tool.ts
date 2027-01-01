@@ -18,7 +18,10 @@ import { z } from 'zod/v4';
 import { handleMcpStructure, pdfToText, pdftotextAvailable } from '@sigloch/graphify';
 import { ElementType } from '@sigloch/contracts/se';
 import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
-import { CONFIG_FILENAME, type ImportDocLimits } from '../kernel/config.js';
+import { type ImportDocLimits } from '../kernel/config.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { config: CONFIG_FILENAME } = arbeitsbereich();
 
 /** Dokumenttyp → Typ-Vorschlag für jeden Gliederungsknoten (Tabelle des Skills `se:import-doc`). */
 const TYP_VORSCHLAG = {

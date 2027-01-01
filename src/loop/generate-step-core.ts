@@ -8,7 +8,7 @@
 import { ALL_RULE_DEFS, STAGE_SETS, TASK_ENTRY, acceptedRuleIds, type MetricPolicy, type RuleTask } from '@sigloch/contracts/se';
 import { STEER_RULES } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
-import { ABNEHMBAR, befundEinordnen, focusViolations as fokusmenge } from '../kernel/measure/focus-set.js';
+import { abnehmbareRegeln, befundEinordnen, focusViolations as fokusmenge } from '../kernel/measure/focus-set.js';
 import { isIntentTooThin, intentCoverage, type LoadedTargetProfile } from './target-profile.js';
 import { winner } from './channel-rank.js';
 import type { SteerOptimum } from './stagnation.js';
@@ -379,7 +379,7 @@ export function stepCore(
   // sagt der Prompt, warum der Fund trotzdem hier steht — sonst dreht der Agent eine Schleife.
   const ignorierteAbnahme =
     windowRuleOf(focusViolations) !== undefined &&
-    !ABNEHMBAR.has(windowRuleOf(focusViolations)!) &&
+    !abnehmbareRegeln().regeln.includes(windowRuleOf(focusViolations)!) &&
     focusViolations.some((v) => acceptedRuleIds(elementById.get(v.element_id) ?? sysEl ?? {}).has(v.rule_id));
   const fensterRegel = windowRuleOf(focusViolations);
   const abnahmeHinweis = ignorierteAbnahme
@@ -400,7 +400,7 @@ export function stepCore(
         (fensterRegel !== undefined && task === 'kern' && !(fensterRegel in RULE_CLAUSE) && analyseSkill(fensterRegel) !== undefined
           ? `${fensterRegel} gehört zu einer Analyse: lade den Skill ${analyseSkill(fensterRegel)} und behebe den Fund nach seinen Schritten. `
           : '') +
-        (fensterRegel !== undefined && ABNEHMBAR.has(fensterRegel)
+        (fensterRegel !== undefined && abnehmbareRegeln().regeln.includes(fensterRegel)
           ? `${fensterRegel} ist abnehmbar: ist der Fund im Modell nicht erfüllbar, lege ihn als acceptedFindings [{ruleId, reason}] mit Grund ab. `
           : '');
   const funde = focusViolations

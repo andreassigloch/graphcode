@@ -22,15 +22,16 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod/v4';
 import { paketStand } from './package-version.js';
 
-/** Was ein Prozess über seinen eigenen Build weiss. */
-export interface BuildStamp {
+/** SCHEMA-boot-stempel: was ein Prozess über seinen eigenen Build weiss. */
+export const BootStempelSchema = z.object({
   /** Das Verzeichnis, aus dem der laufende Code geladen wurde (`…/dist`, im Dev-Baum `…/src`). */
-  codeRoot: string;
+  codeRoot: z.string().min(1),
   /** Neueste `mtimeMs` darunter. `0` heisst: nicht lesbar — dann wird nicht geurteilt. */
-  codeMtimeMs: number;
+  codeMtimeMs: z.number(),
   /** Die installierte `@sigloch/contracts`-Version, oder `undefined`, wenn sie nicht auffindbar ist. */
-  contracts?: string;
-}
+  contracts: z.string().optional(),
+});
+export type BuildStamp = z.infer<typeof BootStempelSchema>;
 
 /**
  * Die Code-Wurzel des laufenden Prozesses: das Kind der Paketwurzel `wurzel`, auf dessen Pfad diese
@@ -125,10 +126,13 @@ export function installierteContracts(paketWurzel: InstallierteContractsAnfrage 
  * Lock, `status` meldete `Version OK`. Das Modul wird beim Start des Prozesses geladen
  * (statische Importkette von `cli.ts`), der Stempel gehört also zum Code, den er ausführt.
  */
-export const bootStempel: BuildStamp = (() => {
+const BOOT: BuildStamp = (() => {
   const codeRoot = codeRootDir(paketStand().wurzel);
   return { codeRoot, codeMtimeMs: neuesteAenderung(codeRoot), contracts: installierteContracts() };
 })();
 
-/** Wann der Prozess gestartet ist (ISO) — Prozessstart, nicht der Moment einer Lock-Übernahme. */
-export const bootStartedAt: string = new Date(Date.now() - process.uptime() * 1000).toISOString();
+/** Der Build-Stand, mit dem dieser Prozess gestartet ist — beim Laden des Moduls genommen. */
+export function bootStempel(): BuildStamp {
+  BootStempelSchema.parse(BOOT);
+  return BOOT;
+}

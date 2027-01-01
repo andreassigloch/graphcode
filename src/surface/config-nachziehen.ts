@@ -21,8 +21,11 @@
 import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { DEFAULT_METRIC_POLICY } from '@sigloch/contracts/se';
-import { CONFIG_FILENAME, ConfigError, DEFAULT_CONFIG, GraphcodeConfigSchema, configDatei, stripJsonComments } from '../kernel/config.js';
+import { ConfigError, startwerte, GraphcodeConfigSchema, ConfigDatei, stripJsonComments } from '../kernel/config.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { config: CONFIG_FILENAME } = arbeitsbereich();
 
 /** Pflichtfelder der obersten Ebene, die `upgrade` mit dem Startwert nachträgt, mit dem CR, der sie einführte. */
 const OBERSTE_PFLICHTFELDER = { frameTextLanguage: 'CR-GC-1095', importDoc: 'CR-GC-910' } as const;
@@ -63,7 +66,7 @@ export const PolicyNachziehenAntwortSchema = z.array(z.string());
  */
 export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof PolicyNachziehenAnfrageSchema>): z.infer<typeof PolicyNachziehenAntwortSchema> {
   const path = join(repoRoot, CONFIG_FILENAME);
-  const raw = configDatei.lese(repoRoot);
+  const raw = new ConfigDatei().lese(repoRoot);
   if (raw === null) return [];
 
   let parsed: { metricPolicy?: Record<string, unknown> };
@@ -102,7 +105,7 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
     const ende = ersteKlammerEnde(raw);
     if (ende < 0) throw new ConfigError({ path, message: 'oeffnende `{` der Datei nicht gefunden — nichts eingetragen' });
     const zeilen = fehlendeFelder.map(
-      (k) => `\n  // ${k}: Startwert, von graphcode upgrade eingetragen (${OBERSTE_PFLICHTFELDER[k]}).\n  "${k}": ${JSON.stringify(DEFAULT_CONFIG[k])},\n`,
+      (k) => `\n  // ${k}: Startwert, von graphcode upgrade eingetragen (${OBERSTE_PFLICHTFELDER[k]}).\n  "${k}": ${JSON.stringify(startwerte()[k])},\n`,
     );
     neu = neu.slice(0, ende) + zeilen.join('') + neu.slice(ende);
   }
@@ -111,6 +114,6 @@ export function policyNachziehen({ repoRoot, options = {} }: z.infer<typeof Poli
     const felder = pruefung.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new ConfigError({ path, message: `auch nach dem Eintragen schemawidrig, nichts geschrieben — ${felder}` });
   }
-  configDatei.schreibe({ repoRoot, text: neu });
+  new ConfigDatei().schreibe({ repoRoot, text: neu });
   return fehlend;
 }

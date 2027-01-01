@@ -18,7 +18,7 @@
  *
  * @author andreas@siglochconsulting
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'zod/v4';
 import { GraphDeltaSchema, GraphEdgeSchema, GraphNodeSchema, GraphSchema, GraphScopeSchema, type GraphDelta } from '@sigloch/graph-api-core';
@@ -26,12 +26,50 @@ import type { StorageAdapter, Graph } from '@sigloch/graph-api-core';
 import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import type { StoreLock } from './store-lock.js';
 import { snapshotPfad, applyReseed, ImportTargetSchema, type ImportTarget } from './harness-import.js';
-import { OntologieBeschreibungSchema } from './schema-fingerprint-contract.js';
-import { schemaFingerprint, readStoredFingerprint, writeStoredFingerprint, resetKuzuStore } from './schema-guard.js';
+import { OntologieBeschreibungSchema, SchemaFingerprintSchema } from './schema-fingerprint-contract.js';
+import { schemaFingerprint } from './schema-guard.js';
 import { detectSnapshotDrift, formatSnapshotDriftNotice } from './snapshot-stamp.js';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema, type StoreRebuildNotice } from './store-rebuild-notice.js';
 
 export type { GraphDelta };
+
+/** Marker file (next to the Kuzu store) holding the schema fingerprint. */
+export const SCHEMA_FINGERPRINT_BASENAME = 'ontology.schema';
+
+/**
+ * Read the stored schema fingerprint, or null if the marker is absent, unreadable
+ * or malformed.
+ *
+ * CR-GC-421: malformed counts as absent. This marker decides whether the store is
+ * DELETED and reseeded; a truncated or half-written file used to compare simply as
+ * "different", so a broken byte wiped the store. A missing marker explicitly does
+ * not do that (it is adopted at the current fingerprint) — a malformed one must
+ * behave the same.
+ */
+export function readStoredFingerprint(storeDir: string): string | null {
+  const p = join(storeDir, SCHEMA_FINGERPRINT_BASENAME);
+  if (!existsSync(p)) return null;
+  try {
+    return SchemaFingerprintSchema.parse(readFileSync(p, 'utf8').trim());
+  } catch {
+    return null;
+  }
+}
+
+/** Stamp the store with the current schema fingerprint. */
+export function writeStoredFingerprint(storeDir: string, fingerprint: string): void {
+  writeFileSync(join(storeDir, SCHEMA_FINGERPRINT_BASENAME), `${fingerprint}\n`, 'utf8');
+}
+
+/**
+ * Delete the Kuzu store file (+ its WAL sidecar) so the next `init` regenerates the
+ * DDL from the current descriptor. The committed graph JSON is the SSOT the caller
+ * reseeds from afterwards — this discards only the derived store, never source data.
+ */
+export function resetKuzuStore(storePath: string): void {
+  rmSync(storePath, { force: true });
+  rmSync(`${storePath}.wal`, { force: true });
+}
 
 /** Knoten und Kante, wie sie in den Speicher gehen: gelesen, also immer mit `attributes` (der Default ist dort schon gesetzt). */
 const GespeicherterKnoten = z.object({ ...GraphNodeSchema.shape, attributes: GraphNodeSchema.shape.attributes.unwrap() });

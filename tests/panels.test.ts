@@ -19,7 +19,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { Mark } from '@sigloch/contracts/se';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
-import { scoreReadiness } from '../src/kernel/measure/readiness.js';
+import { scoreReadiness } from '@sigloch/graphcode-client';
 import {
   readinessPanel,
   recommendationsPanel,

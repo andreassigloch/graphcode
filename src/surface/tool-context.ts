@@ -41,8 +41,10 @@ import {
 import { ArbeitsmengeSchema, arbeitsmengeAusAudit, type Arbeitsmenge } from '../kernel/measure/working-set.js';
 // The per-repo workspace dir is named ONCE (scaffold-templates); the feed lands in
 // graphcode's own workspace, not the predecessor's `.aimprove/` (CR-GC-330).
-import { GRAPHCODE_DIR } from '../kernel/workspace.js';
-import { modellDatei } from '../kernel/modell-datei.js';
+import { ModellDatei } from '../kernel/modell-datei.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { verzeichnis: GRAPHCODE_DIR } = arbeitsbereich();
 
 /**
  * Truncation policy for `AuditEntry.intent` (CR-GC-354). The CONTRACT says the prompt is
@@ -270,7 +272,7 @@ export type { ToolContext };
 function versionDesSnapshots(harness: GraphCodeHarness): number {
   const repoRoot = harness.getRepoRoot();
   const abs = join(repoRoot, snapshotPfad({ repoRoot, systemId: harness.getScope().systemId }));
-  const text = modellDatei.text(abs);
+  const text = new ModellDatei().text(abs);
   return text === null ? 0 : leseSnapshot(JSON.parse(text)).graphVersion;
 }
 

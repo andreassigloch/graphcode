@@ -21,7 +21,7 @@ import { chainMetrics, RULES_VERSION, SteerSpace, type MetricPolicy } from '@sig
 import { countByStage } from '@sigloch/graphcode-client';
 import { createHash } from 'node:crypto';
 import { gateViolations } from '../kernel/gate.js';
-import { evaluateAll, readinessOf, SKIPPED_RULE_PREFIX, type EvaluationHarness } from '../kernel/evaluation.js';
+import { evaluateAll, readinessOf, ausgelasseneRegeln, type EvaluationHarness } from '../kernel/evaluation.js';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { toOntologyGraph } from '../kernel/conformance.js';
 import { verificationReport } from './verification-report.js';
@@ -222,9 +222,9 @@ export function rechneVerlauf(eingabe: VerlaufEingabe): Verlauf {
     }
   }
   // Welche Regeln der Verlauf nicht auswertet — aus derselben Funktion, auf einem leeren Graphen.
-  const skippedRules = evaluateAll(attrappe({ nodes: [], edges: [] } as unknown as Graph, katalog)).skipped
-    .filter((s) => s.startsWith(SKIPPED_RULE_PREFIX))
-    .map((s) => s.slice(SKIPPED_RULE_PREFIX.length));
+  const skippedRules = ausgelasseneRegeln({
+    skipped: evaluateAll(attrappe({ nodes: [], edges: [] } as unknown as Graph, katalog)).skipped,
+  });
   return VerlaufSchema.parse({
     window,
     rulesVersion: RULES_VERSION,

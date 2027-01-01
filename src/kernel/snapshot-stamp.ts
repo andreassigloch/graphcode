@@ -22,8 +22,11 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'zod/v4';
-import { exportMarke, EXPORT_PENDING_REL } from './export-marker.js';
-import { modellDatei } from './modell-datei.js';
+import { exportMarke } from './export-marker.js';
+import { ModellDatei } from './modell-datei.js';
+import { arbeitsbereich } from './workspace.js';
+
+const { exportPending: EXPORT_PENDING_REL } = arbeitsbereich();
 
 /** Stempel-Pfad relativ zum Repo-Wurzelverzeichnis (gitignoriert ueber `.graphcode/`). */
 export const SNAPSHOT_STAMP_REL = '.graphcode/snapshot.sha256';
@@ -45,7 +48,7 @@ export function writeSnapshotStamp({ repoRoot, snapshotRel }: z.infer<typeof Wri
   const stamp = join(repoRoot, SNAPSHOT_STAMP_REL);
   mkdirSync(dirname(stamp), { recursive: true });
   const abs = join(repoRoot, snapshotRel);
-  const text = modellDatei.text(abs);
+  const text = new ModellDatei().text(abs);
   if (text === null) throw new Error(`writeSnapshotStamp: ${abs} fehlt`);
   writeFileSync(stamp, `${hashText(text)}\n`, 'utf8');
 }
@@ -68,7 +71,7 @@ function readSnapshotStamp(repoRoot: string): string | null {
 export function detectSnapshotDrift(repoRoot: string, snapshotRel: string): SnapshotDrift {
   const abs = join(repoRoot, snapshotRel);
   const stamp = readSnapshotStamp(repoRoot);
-  const text = stamp === null ? null : modellDatei.text(abs);
+  const text = stamp === null ? null : new ModellDatei().text(abs);
   if (stamp === null || text === null) return 'unknown';
   if (hashText(text) === stamp) return 'in-sync';
   return exportMarke({ repoRoot }).liegt ? 'export-conflict' : 'snapshot-newer';

@@ -326,7 +326,7 @@ describe('TEST-store-lock (CR-GC-420): der Lock ist ein Vertrag, kein Cast', () 
       const root = codeRootDir(paketStand().wurzel);
       // `src` im Dev-Baum, `dist` im veroeffentlichten Paket — nie die Paketwurzel selbst.
       expect(['src', 'dist']).toContain(root.split('/').pop());
-      expect(bootStempel.codeRoot).toBe(root);
+      expect(bootStempel().codeRoot).toBe(root);
     });
   });
 });

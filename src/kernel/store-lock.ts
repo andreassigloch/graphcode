@@ -24,7 +24,7 @@ import { hostname } from 'node:os';
 import { z } from 'zod/v4';
 import { LockOwner } from './lock-owner-contract.js';
 import { paketStand } from './package-version.js';
-import { bootStempel, bootStartedAt } from './build-stamp.js';
+import { bootStempel } from './build-stamp.js';
 
 /** Grace period after which an UNPARSEABLE lockfile is treated as stale (a mid-write window is sub-second). */
 const STALE_CORRUPT_MS = 5000;
@@ -72,12 +72,25 @@ export function readLockOwner(lockPath: SperrbesitzerAnfrage): Sperrbesitzer {
   }
 }
 
+/** SCHEMA-store-ownership-error: was die Abweisung eines zweiten Schreibers trägt (CR-GC-1259). */
+export const StoreOwnershipErrorSchema = z.object({
+  name: z.literal('StoreOwnershipError'),
+  owner: LockOwner,
+  lockPath: z.string().min(1),
+  message: z.string(),
+});
+
+/** SCHEMA-store-ownership-error-anfrage: wer den Store hält und wo der Lock liegt. */
+export const StoreOwnershipErrorAnfrageSchema = z.object({ owner: LockOwner, lockPath: z.string().min(1) });
+
 /** Thrown when the store is already owned by a live process (a second writer is refused). */
 export class StoreOwnershipError extends Error {
-  constructor(
-    readonly owner: LockOwner,
-    readonly lockPath: string,
-  ) {
+  override readonly name = 'StoreOwnershipError' as const;
+  readonly owner: LockOwner;
+  readonly lockPath: string;
+
+  constructor(anfrage: z.infer<typeof StoreOwnershipErrorAnfrageSchema>) {
+    const { owner, lockPath } = StoreOwnershipErrorAnfrageSchema.parse(anfrage);
     super(
       `graphcode: this store is already owned by pid ${owner.pid} on ${owner.hostname} ` +
         `(since ${owner.startedAt}) — exactly one writer per store (REQ-single-kuzu-owner). ` +
@@ -85,7 +98,9 @@ export class StoreOwnershipError extends Error {
         `\`gcw <branch>\` or \`git worktree add ../<dir> <branch>\`. ` +
         `If you are certain no other graphcode is running, delete ${lockPath}.`,
     );
-    this.name = 'StoreOwnershipError';
+    this.owner = owner;
+    this.lockPath = lockPath;
+    StoreOwnershipErrorSchema.parse(this);
   }
 }
 
@@ -100,6 +115,9 @@ export class StoreLockLostError extends Error {
     this.name = 'StoreLockLostError';
   }
 }
+
+/** Wann dieser Prozess gestartet ist — beim Laden des Moduls genommen, ändert sich nicht mehr. */
+const PROZESSSTART: string = new Date(Date.now() - process.uptime() * 1000).toISOString();
 
 /** SCHEMA-store-lock-anfrage: die Lock-Datei und wer erfährt, dass der Lock entzogen wurde (CR-GC-1253). */
 export const StoreLockAnfrageSchema = z.object({
@@ -126,11 +144,11 @@ export class StoreLock {
     this.me = {
       pid: process.pid,
       hostname: hostname(),
-      startedAt: bootStartedAt,
+      startedAt: PROZESSSTART,
       version: paketStand().version,
       // CR-GC-620/1041: beim Laden des Moduls genommen, nicht bei der Lock-Uebernahme. Ein
       // befoerderter Proxy fuehrt den Code seines Starts aus, nicht den der Platte.
-      boot: bootStempel,
+      boot: bootStempel(),
     };
   }
 
@@ -150,7 +168,7 @@ export class StoreLock {
       } catch (err) {
         if ((err as NodeJS.ErrnoException).code !== 'EEXIST') throw err;
         if (this.reclaimIfStale()) continue; // stale → removed, retry
-        throw new StoreOwnershipError(this.readOwner() ?? this.me, this.lockPath);
+        throw new StoreOwnershipError({ owner: this.readOwner() ?? this.me, lockPath: this.lockPath });
       }
     }
     throw new Error(`StoreLock: failed to acquire ${this.lockPath} after reclaiming a stale lock.`);

@@ -26,7 +26,7 @@ import {
   TRACE_PATTERNS,
   TraceType,
 } from '@sigloch/contracts/se';
-import { MARK_LABELS } from '../kernel/measure/readiness.js';
+import { MARK_LABELS } from '@sigloch/graphcode-client';
 import { ARTIFACT_CATALOG } from './panels.js';
 import { HELP_CONTENT, HELP_VOCAB, HELP_PANEL_IDS, METRIC_HELP } from './help-content.js';
 import { TOOL_HELP } from './tool-help.js';

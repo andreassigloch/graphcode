@@ -77,12 +77,44 @@ Der alte Import entfällt im selben Zug, ohne Re-Export. Verträge und Typen sin
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+Zählung je Symbol am Code (Aufrufstellen in `src`). Die Nummer in „Weg" ist die Möglichkeit aus „Umfang". Nach dem Bau: 0 Symbole über eine Grenze ohne Modelleintrag, 0 gemeinsam genutzte Dateien ohne Besitzer, außer den beiden unten genannten Verträgen bzw. Typlisten.
+
+| Symbol | Weg | Ergebnis, Codebeleg |
+|---|---|---|
+| `build-stamp.ts#bootStempel`, `bootStartedAt` | 4 | Funktion `bootStempel` (`FUNC-boot-stempel`), liest `store-lock.ts`, `surface/status.ts`. `bootStartedAt` ist lokale Konstante in `store-lock.ts`. |
+| `config.ts#DEFAULT_CONFIG` | 5 | Funktion `startwerte` für Leser außerhalb (`harness`, `config-nachziehen`, `measured`, `scaffold-templates`, `scaffold-docs`). Das Barrel reicht `DEFAULT_CONFIG` weiter (öffentliche Fläche, kein Nutzer). |
+| `config.ts#CONFIG_FILENAME` | 5 | Leser fragen `arbeitsbereich()`. |
+| `config.ts#configDatei`, `modell-datei.ts#modellDatei` | 3 | Instanz entfällt, Nutzer bilden `new ConfigDatei()` bzw. `new ModellDatei()` und rufen die vorhandene Methode. |
+| `config.ts#GeltendeConfigSchema` | 1 | Vertrag, frei. |
+| `element-node.ts#elementToNode` | 1 | Einziger Nutzer `harness-import.ts`, selber Block. |
+| `evaluation.ts#SKIPPED_RULE_PREFIX` | 4 | Funktion `ausgelasseneRegeln` (`projections/verlauf.ts`); die Konstante bleibt im Block. |
+| `export-marker.ts#EXPORT_PENDING_REL` | 5 | Leser fragen `arbeitsbereich()`. |
+| `focus-set.ts#ABNEHMBAR`, `ABNEHMBAR_BEGRUENDET` | 4 | Funktion `abnehmbareRegeln` (`loop/decisions.ts`, `generate-step-core.ts`, `authoring-example.ts`). |
+| `test-selection.ts#MANUELL` | 4 | Funktion `manuellWerkzeug` (`report.ts`, `test-selection-audit.ts`). |
+| `schema-guard.ts#readStoredFingerprint`, `writeStoredFingerprint`, `resetKuzuStore` | 2 | Umzug nach `graph-store.ts`, dem einzigen Nutzer. |
+| `store-lock.ts#StoreOwnershipError` | 6 | `FUNC-store-ownership-error` mit Anfrage- und Antwortvertrag. |
+| `workspace.ts#GRAPHCODE_DIR`, `KUZU_DIR`, `TRAJECTORY_FILE` | 5 | Funktion `arbeitsbereich` (`FUNC-arbeitsbereich`), Fluss je Leser. `KUZU_DIR` bleibt für das Barrel. Damit hat `workspace.ts` einen Besitzer. |
+| `measure/readiness.ts` (8 Namen weitergereicht) | 2 | Datei gelöscht, Nutzer importieren aus `@sigloch/graphcode-client`. Das Barrel behält dieselben Namen. |
+| `snapshot-stamp.ts` → `exportMarke` | 1 | Liegt im selben Block; Fluss im Modell. |
+| `measure/fit-advisory.ts` → `toOntologyGraph` | 1 | Funktion ist modelliert (`FUNC-to-ontology-graph`), die Datei läuft im Block des Aufrufers. |
+| `harness-handle-contract.ts#Mitglieder` | 1 | Liste der Vertragsglieder, Teil des Vertrags `HarnessHandle`. |
+| `merge.ts#MergeConflictSchema` | 1 | Vertrag, frei. |
+
+Weitere Festlegungen:
+
+- Eine Durchreichung im Barrel `src/index.ts` ist Veröffentlichung, keine Nutzung. Sonst wäre jeder öffentliche Name eine Grenze.
+- `FLOW-arbeitsbereich` und die neuen Antwortflüsse tragen `realRef`: Die Leser rufen beim Laden des Moduls, der Aufrufgraph sieht das nicht, und die Typbindung braucht die Richtung.
+- `export-marker.ts` fragt den Pfad der Marke in `markerPath` selbst ab, damit der Aufruf im Code steht. `tests/engpass-ein-leser.test.ts` erkennt beide Schreibweisen.
+- Neueste Änderung und installierte contracts haben je einen eigenen Antwortfluss an den Boot-Stempel (beim Start), neben dem an `host-alter`.
+- Die Abweisung geht im Modell von `store-ownership-error` an `claim-store-lock`, den Erzeuger. Dass `serve-stdio` und `cli-dispatch` sie fangen, ist der Fehlerweg seiner Antwort und kein eigener Fluss.
+- R-31 (kein Eingang) bleibt an `arbeitsbereich`, `startwerte`, `abnehmbareRegeln`, `manuellWerkzeug` stehen: reine Auskünfte ohne übergebene Daten, kein erfundener Fluss (FAQ `r31-warnung-bleibt`). MT-04 meldet dadurch zusätzlich als Hinweis an zwei Funktionsblöcken.
+- Nicht verträglich nach außen: `StoreOwnershipError` nimmt jetzt `{ owner, lockPath }` statt zweier Argumente. Im Nachbar-Repo `graph-view-edit` nutzt ein Test `createHarness`, `exportMarkdown`, `DEFAULT_CONFIG`; diese bleiben.
 
 ---
 

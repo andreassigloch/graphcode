@@ -26,7 +26,7 @@ import {
   SteerSpace,
 } from '@sigloch/contracts/se';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
-import { summarizeReadiness, ReadinessReportSchema } from '../kernel/measure/readiness.js';
+import { summarizeReadiness, ReadinessReportSchema } from '@sigloch/graphcode-client';
 import {
   evaluateAll,
   readinessOf,
@@ -41,7 +41,7 @@ import { befundEinordnen } from '../kernel/measure/focus-set.js';
 import { toOntologyGraph, CallCoverageSchema, ImportCoverageSchema } from '../kernel/conformance.js';
 import { ModeMachineCoverageSchema } from '../kernel/mode-machines.js';
 import { loadTargetProfile, intentCoverage, AnchorCoverageSchema } from '../loop/target-profile.js';
-import { MANUELL, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
+import { manuellWerkzeug, TestSelectionSchema, type TestSelection } from '../kernel/measure/test-selection.js';
 import type { MCPTool, ToolPort } from '../kernel/tool-contract.js';
 import { heldBackTraces, RejectedTraceSchema } from '../kernel/harness-import.js';
 import { schneide, UmfangSchema } from '../kernel/measure/working-set.js';
@@ -448,7 +448,7 @@ export function bindGraphTests(ctx: ToolPort) {
         const fehlend: string[] = [];
         for (const ref of read.value) {
           // CR-GC-964: eine Testbeschreibung von Hand ist kein Testcode — nie in den Befehl.
-          if (ref.tool === MANUELL) manuell.push({ id: node.uid, name: node.name, file: ref.file });
+          if (ref.tool === manuellWerkzeug()) manuell.push({ id: node.uid, name: node.name, file: ref.file });
           // CR-GC-1190: vitest laesst eine fehlende Datei still weg — der Lauf waere gruen, weil er
           // weniger gesehen hat. Die Spur nennt sie selbst und nimmt sie nicht in den Befehl.
           else if (!existsSync(join(harness.getRepoRoot(), ref.file))) fehlend.push(ref.file);

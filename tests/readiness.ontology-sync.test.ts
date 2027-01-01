@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { GraphCodeHarness } from '../src/kernel/harness.js';
 import { openMeasured, type Measured } from '../src/surface/measured.js';
-import { scoreReadiness, getFamilyRuleIds } from '../src/kernel/measure/readiness.js';
+import { scoreReadiness, getFamilyRuleIds } from '@sigloch/graphcode-client';
 import { MODELL_KOPIE } from './helpers/modell-kopie.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 

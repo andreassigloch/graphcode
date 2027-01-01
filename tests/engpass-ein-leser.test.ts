@@ -107,7 +107,7 @@ const ENGPAESSE: Array<{ name: string; muster: RegExp; erlaubt: string[]; warum:
   },
   {
     name: 'Drift-Marke EXPORT_PENDING',
-    muster: /join\([^)]*EXPORT_PENDING_REL/,
+    muster: /join\([^)]*(EXPORT_PENDING_REL|\bexportPending\b)/,
     erlaubt: ['src/kernel/export-marker.ts'],
     nurSrc: true,
     warum:

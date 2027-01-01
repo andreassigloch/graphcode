@@ -31,7 +31,7 @@ import { z } from 'zod/v4';
 import { STEER_RULES } from '@sigloch/se-engine';
 import { takeSteeringSnapshot } from '../kernel/measure/steering-snapshot.js';
 import { befundEinordnen } from '../kernel/measure/focus-set.js';
-import { computeMarks } from '../kernel/measure/readiness.js';
+import { computeMarks } from '@sigloch/graphcode-client';
 import { SEED_RULE } from './generate-step-core.js';
 import { generationStep } from './generate.js';
 import { loadTargetProfile } from './target-profile.js';

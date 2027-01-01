@@ -37,7 +37,7 @@ import { ALL_RULE_DEFS, Mark, MARK_STAGE } from '@sigloch/contracts/se';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { generationStep } from '../src/loop/generate.js';
 import { STAGE_FOCUS_TYPES, RULE_CLAUSE } from '../src/loop/generate-klauseln.js';
-import { computeMarks } from '../src/kernel/measure/readiness.js';
+import { computeMarks } from '@sigloch/graphcode-client';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import { ARCH_FIXTURE, makeSteeringConfig, parseFocusKey, scriptedActor, legeTestdateien } from './fixtures/steering-graphs.js';
 import type { MutateCommand, RuleViolation } from '@sigloch/contracts/harness';

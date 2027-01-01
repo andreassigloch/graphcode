@@ -39,5 +39,3 @@ export class ModellDatei {
     }
   }
 }
-
-export const modellDatei = new ModellDatei();

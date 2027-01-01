@@ -77,6 +77,13 @@ export interface TestImpactResult extends Graph {
  */
 export const MANUELL = 'manuell';
 
+/** SCHEMA-manuell-werkzeug: der Werkzeugname, unter dem eine Testbindung von Hand fällig ist (CR-GC-964). */
+export const ManuellWerkzeugSchema = z.literal(MANUELL);
+
+export function manuellWerkzeug(): z.infer<typeof ManuellWerkzeugSchema> {
+  return ManuellWerkzeugSchema.parse(MANUELL);
+}
+
 /**
  * SCHEMA-test-selection — the contract of the `graph_tests` answer
  * (FLOW-test-selection): the minimal selective run command, the resolved TESTs

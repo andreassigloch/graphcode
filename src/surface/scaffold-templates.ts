@@ -18,7 +18,7 @@ import { z } from 'zod';
 import { join, sep } from 'node:path';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { paketStand } from '../kernel/package-version.js';
-import { DEFAULT_CONFIG } from '../kernel/config.js';
+import { startwerte } from '../kernel/config.js';
 import { KNOWLEDGE_HOOK, withKnowledgeHooks, withKnowledgeInstruction } from './wissensdatei.js';
 
 /** The distribution package a member repo depends on. */
@@ -337,7 +337,7 @@ function withContextLimit(hooks: Record<string, unknown>, limit: number): Record
 export function mergedSettingsContent(
   existingRaw: string | null,
   knowledgePath: string | null = null,
-  contextLimit: number = DEFAULT_CONFIG.contextLimitTokens,
+  contextLimit: number = startwerte().contextLimitTokens,
 ): string {
   const existing: SettingsShape = existingRaw ? (JSON.parse(existingRaw) as SettingsShape) : {};
   const hooks = existing.hooks && typeof existing.hooks === 'object' ? existing.hooks : {};

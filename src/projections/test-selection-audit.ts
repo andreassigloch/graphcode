@@ -25,9 +25,9 @@ import { join, dirname, normalize, relative } from 'node:path';
 import { z } from 'zod';
 import { GraphSchema, type Graph, type GraphNode } from '@sigloch/graph-api-core';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
-import { impactedTests, CodeLanePlanSchema, MANUELL, type CodeLanePlan } from '../kernel/measure/test-selection.js';
+import { impactedTests, CodeLanePlanSchema, manuellWerkzeug, type CodeLanePlan } from '../kernel/measure/test-selection.js';
 import { rufeGit } from './git.js';
-import { modellDatei } from '../kernel/modell-datei.js';
+import { ModellDatei } from '../kernel/modell-datei.js';
 
 /** Änderungen hieran wirken auf JEDEN Test — sie können nie selektiv laufen. */
 const FULL_RUN_TRIGGERS = [/^package(-lock)?\.json$/, /^tsconfig/, /^vitest\.config\./];
@@ -128,7 +128,7 @@ export function testFilesOf(
       continue;
     }
     for (const ref of refs) {
-      if (ref?.tool === MANUELL) manuell.add(uid);
+      if (ref?.tool === manuellWerkzeug()) manuell.add(uid);
       // CR-GC-1190: eine gebundene, aber fehlende Datei faehrt keine Spur — vitest liesse sie still weg.
       else if (ref?.file && dateiVorhanden && !dateiVorhanden(ref.file)) fehlend.push({ test: uid, file: ref.file });
       else if (ref?.file) files.add(ref.file);
@@ -384,7 +384,7 @@ export function planCodeLane({ changedFiles, ctx, modelTests = [] }: z.infer<typ
   for (const uid of selection.manuell) {
     lines.push(
       `[verify:code]   von Hand faellig: ${uid} "${byUid.get(uid)?.name ?? uid}" — Testbeschreibung, diese Spur ` +
-        `faehrt sie NICHT; das Ergebnis kommt ueber graph_test_ingest mit tool "${MANUELL}".`,
+        `faehrt sie NICHT; das Ergebnis kommt ueber graph_test_ingest mit tool "${manuellWerkzeug()}".`,
     );
   }
   lines.push('[verify:code] Die volle Suite bleibt der Riegel vor Publish und in CI.');
@@ -525,7 +525,7 @@ function headFiles(repoRoot: string): Set<string> {
 }
 
 export function buildContext(repoRoot: string, snapshotRel = snapshotPfad({ repoRoot })): AuditContext {
-  const text = modellDatei.text(join(repoRoot, snapshotRel));
+  const text = new ModellDatei().text(join(repoRoot, snapshotRel));
   if (text === null) throw new Error(`kein Snapshot: ${join(repoRoot, snapshotRel)}`);
   const graph = leseSnapshot(JSON.parse(text)).graph;
   const allSources = walk(join(repoRoot, 'src'), isSourceFile).map((p) => relative(repoRoot, p));

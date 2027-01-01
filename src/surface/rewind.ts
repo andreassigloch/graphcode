@@ -30,8 +30,11 @@ import { dirname, join } from 'node:path';
 import { createHarness } from './create-harness.js';
 import { deriveMemberName } from './mcp-server.js';
 import { snapshotPfad } from '../kernel/harness-import.js';
-import { exportMarke, EXPORT_PENDING_REL } from '../kernel/export-marker.js';
+import { exportMarke } from '../kernel/export-marker.js';
 import { rufeGit } from '../projections/git.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { exportPending: EXPORT_PENDING_REL } = arbeitsbereich();
 
 export const RewindSummarySchema = z.object({
   /** The git ref that was recalled, verbatim as given. */

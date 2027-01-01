@@ -17,6 +17,7 @@
  * @author andreas@siglochconsulting
  */
 import { z } from 'zod/v4';
+import { BootStempelSchema } from './build-stamp.js';
 
 /**
  * Die Identität, die im Lockfile steht, damit nur der wahre Owner ihn freigibt.
@@ -53,16 +54,7 @@ export const LockOwner = z.object({
    * jeden Lock eines aelteren Builds als verwaist gemeldet — die schlimmere Luege als die,
    * die dieses Feld beseitigt.
    */
-  boot: z
-    .object({
-      /** Das Verzeichnis, aus dem der Owner geladen hat (`…/dist`). */
-      codeRoot: z.string().min(1),
-      /** Neueste `mtimeMs` darunter, zum Zeitpunkt des Boots. */
-      codeMtimeMs: z.number(),
-      /** Die beim Boot installierte `@sigloch/contracts`-Version. */
-      contracts: z.string().optional(),
-    })
-    .optional(),
+  boot: BootStempelSchema.optional(),
 });
 
 /** Ein Lock-Owner, aus seinem Vertrag abgeleitet. */

@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { ALL_RULE_DEFS, Mark } from '@sigloch/contracts/se';
-import { MARK_LABELS } from '../src/kernel/measure/readiness.js';
+import { MARK_LABELS } from '@sigloch/graphcode-client';
 import { helpEntry, helpForRules, RULES_WITHOUT_MARK } from '../src/projections/help.js';
 import { TOOL_HELP } from '../src/projections/tool-help.js';
 

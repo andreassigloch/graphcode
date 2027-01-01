@@ -8,7 +8,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { VIEW_FILENAMES } from '@sigloch/graphcode-client';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
-import { MARK_LABELS } from '../src/kernel/measure/readiness.js';
+import { MARK_LABELS } from '@sigloch/graphcode-client';
 import { ARTIFACT_CATALOG } from '../src/projections/panels.js';
 import { HELP_CONTENT, HELP_VOCAB, HELP_PANEL_IDS, HELP_ELEMENT_STATES, METRIC_HELP } from '../src/projections/help-content.js';
 import { helpEntry } from '../src/projections/help.js';

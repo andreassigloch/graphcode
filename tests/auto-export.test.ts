@@ -25,7 +25,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness, type ToolRegistry } from '../src/surface/mcp-tools.js';
 import { registerAutoExport } from '../src/projections/auto-export.js';
-import { modellDatei } from '../src/kernel/modell-datei.js';
+import { ModellDatei } from '../src/kernel/modell-datei.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { alsFormatE, alsEingabe } from './helpers/format-e.js';
 
@@ -264,14 +264,14 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     expect(exported.unfedMutations).toBeUndefined();
   });
 
-  it('modellDatei.schreibe ersetzt die Datei per rename (nie in-place truncate) und lässt keine Temp-Datei zurück', () => {
+  it('new ModellDatei().schreibe ersetzt die Datei per rename (nie in-place truncate) und lässt keine Temp-Datei zurück', () => {
     const dir = join(tmp, 'atomic');
     mkdirSync(dir, { recursive: true });
     const target = join(dir, 'x.json');
     writeFileSync(target, 'alt');
     const before = statSync(target).ino;
 
-    modellDatei.schreibe({ pfad: target, text: 'neu' });
+    new ModellDatei().schreibe({ pfad: target, text: 'neu' });
 
     expect(readFileSync(target, 'utf8')).toBe('neu');
     // Anderer Inode = die Datei wurde ERSETZT, nicht an Ort und Stelle abgeschnitten:

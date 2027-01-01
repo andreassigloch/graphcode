@@ -19,7 +19,10 @@
 
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { CONFIG_FILENAME, ConfigError, configDatei, stripJsonComments } from '../kernel/config.js';
+import { ConfigError, ConfigDatei, stripJsonComments } from '../kernel/config.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { config: CONFIG_FILENAME } = arbeitsbereich();
 
 export const KNOWLEDGE_HOOK = 'inject-knowledge.sh';
 /** Ereignisse, unter denen der Hook steht: nur die Hauptsitzung (CR-GC-1203). */
@@ -32,7 +35,7 @@ type Entry = { matcher?: string; hooks?: { type: string; command: string }[] };
 /** Der Pfad aus `knowledgeFile` wie in der Config geschrieben; `null` ohne Schluessel oder Config. */
 export function knowledgePathOf(repoRoot: string): string | null {
   const path = join(repoRoot, CONFIG_FILENAME);
-  const text = configDatei.lese(repoRoot);
+  const text = new ConfigDatei().lese(repoRoot);
   if (text === null) return null;
   let parsed: { knowledgeFile?: unknown };
   try {

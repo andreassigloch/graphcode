@@ -58,6 +58,12 @@ Reine Bibliotheken ohne Zugriff nach außen bleiben frei. Innerhalb der Box ist 
 
 **Alter Pfad:** `tests/import-boundaries.test.ts` prüft die Richtung zwischen Schichten. Sagt der Rahmen dasselbe, entfällt der überlappende Teil; zwei Listen für dieselbe Grenze bleiben nicht.
 
+## Aus dem Bau der Grenzen (CR-GC-1259)
+
+- Ein Name im Barrel `src/index.ts` ist veröffentlicht, nicht benutzt; er zählt nicht als Grenze.
+- Verträge und Listen ihrer Glieder sind frei, auch wenn sie keinen Eintrag haben: `MergeConflictSchema`, `Mitglieder` in `harness-handle-contract.ts`.
+- Der Vergleich Aufruf gegen Fluss meldet noch sechs Stellen, jede wird hier eingeordnet oder bekommt ihren Fluss: `host-shim.ts` (GraphCodeHarness, in CR-GC-1261), `harness.ts` (impactedTests), `write.ts` (replayBranchLog), `graph-store.ts` (schemaFingerprint), `mcp-server.ts` und `cli-dispatch.ts` (`instanceof StoreOwnershipError`).
+
 ## Abnahme
 
 - Der Katalog läuft für den TypeScript-Adapter, je Fall mit dem Urteil der Tabelle. Jeder gesperrte Fall ist einmal rot gesehen.

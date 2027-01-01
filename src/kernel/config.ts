@@ -29,10 +29,11 @@ import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { RepoPfadSchema } from './repo-pfad-contract.js';
 import { DateiTextSchema } from './datei.js';
+import { arbeitsbereich } from './workspace.js';
 import { MetricPolicySchema, DEFAULT_METRIC_POLICY, type MetricPolicy } from '@sigloch/contracts/se';
 
 /** Dateiname im `repoRoot` — eine Stelle, kein Suchpfad. */
-export const CONFIG_FILENAME = 'graphcode.config.jsonc';
+export const CONFIG_FILENAME = arbeitsbereich().config;
 
 /**
  * „Ist diese Dimension zu schwach?" — EINE Zahl für Fokuswahl und `ready`-Flag.
@@ -176,6 +177,15 @@ export const ConfigErrorAnfrageSchema = z.object({
 });
 export type ConfigErrorAnfrage = z.infer<typeof ConfigErrorAnfrageSchema>;
 
+/**
+ * Die Startwerte, die ohne Datei oder ohne Feld gelten (CR-GC-1259): der Weg über die Blockgrenze statt
+ * der Konstante `DEFAULT_CONFIG`.
+ */
+export function startwerte(): GraphcodeConfig {
+  GeltendeConfigSchema.parse(DEFAULT_CONFIG);
+  return DEFAULT_CONFIG;
+}
+
 /** Fehler beim Laden der Config — trägt Pfad und Feld, damit der Start nicht rät. */
 export class ConfigError extends Error {
   override readonly name = 'ConfigError' as const;
@@ -186,7 +196,7 @@ export class ConfigError extends Error {
   }
 }
 
-/** Anfrage von `configDatei.schreibe`: die Repo-Wurzel und der neue Inhalt der Config-Datei. */
+/** Anfrage von `new ConfigDatei().schreibe`: die Repo-Wurzel und der neue Inhalt der Config-Datei. */
 export const SchreibeConfigAnfrageSchema = z.object({ repoRoot: RepoPfadSchema, text: z.string() });
 
 /** Der eine Zugang zu `graphcode.config.jsonc` (CR-GC-1258). */
@@ -207,8 +217,6 @@ export class ConfigDatei {
   }
 }
 
-export const configDatei = new ConfigDatei();
-
 /**
  * Config des Repos laden. Fehlt die Datei → `DEFAULT_CONFIG` mit `source: 'default'`.
  * Fehlt in der Datei `metricPolicy`, `focusThreshold` oder `contextLimitTokens`, gilt dafür der Wert aus `DEFAULT_CONFIG`; fehlt `frameTextLanguage` (CR-GC-1081) oder `importDoc` (CR-GC-910), scheitert das Laden mit Pfad und Feld;
@@ -220,7 +228,7 @@ export function loadGraphcodeConfig(repoRoot: string): LoadedConfig {
 
   let raw: string | null;
   try {
-    raw = configDatei.lese(repoRoot);
+    raw = new ConfigDatei().lese(repoRoot);
   } catch (err) {
     throw new ConfigError({ path, message: `not readable — ${(err as Error).message}` });
   }

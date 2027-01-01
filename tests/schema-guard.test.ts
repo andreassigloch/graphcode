@@ -18,10 +18,8 @@ import type { OntologyDescriptor } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import {
   schemaFingerprint,
-  readStoredFingerprint,
-  writeStoredFingerprint,
-  SCHEMA_FINGERPRINT_BASENAME,
 } from '../src/kernel/schema-guard.js';
+import { readStoredFingerprint, writeStoredFingerprint, SCHEMA_FINGERPRINT_BASENAME } from '../src/kernel/graph-store.js';
 import type { HarnessConfig } from '@sigloch/contracts/harness';
 import { formatStoreRebuildNotice, StoreRebuildNoticeSchema } from '../src/kernel/store-rebuild-notice.js';
 import { schreibeKleinenSnapshot } from './helpers/kleiner-snapshot.js';

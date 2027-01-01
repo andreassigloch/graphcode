@@ -31,7 +31,7 @@ import {
   getFamilyRuleIds,
   GRAPHCODE_INCOSE_SCOPE,
   MARK_LABELS,
-} from '../src/kernel/measure/readiness.js';
+} from '@sigloch/graphcode-client';
 
 const REPO_ROOT = join(__dirname, '..');
 

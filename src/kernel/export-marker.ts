@@ -22,12 +22,14 @@ import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node
 import { join, dirname } from 'node:path';
 import { z } from 'zod/v4';
 import { ExportPending } from './export-pending-contract.js';
+import { arbeitsbereich } from './workspace.js';
 
 /** Marker path relative to a repo root (gitignored via `.graphcode/`). */
-export const EXPORT_PENDING_REL = '.graphcode/EXPORT_PENDING';
+export const EXPORT_PENDING_REL = arbeitsbereich().exportPending;
 
 function markerPath(repoRoot: string): string {
-  return join(repoRoot, EXPORT_PENDING_REL);
+  const { exportPending } = arbeitsbereich();
+  return join(repoRoot, exportPending);
 }
 
 /** SCHEMA-export-marke-anfrage: das Repo, dessen Marke gelesen wird. */

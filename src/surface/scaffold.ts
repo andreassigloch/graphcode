@@ -47,7 +47,6 @@ import {
   rmSync,
 } from 'node:fs';
 import { z } from 'zod/v4';
-import { KUZU_DIR, GRAPHCODE_DIR, TRAJECTORY_FILE } from '../kernel/workspace.js';
 import {
   PACKAGE_NAME,
   PACKAGE_RANGE,
@@ -77,8 +76,11 @@ import { gitignoreSichern } from './gitignore.js';
 import { claudeMdEntfernen, claudeMdSichern } from './claude-md.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { KNOWLEDGE_HOOK, knowledgePathOf, knowledgePathOfSettings, resolveKnowledgePath } from './wissensdatei.js';
-import { CONFIG_FILENAME, loadGraphcodeConfig } from '../kernel/config.js';
+import { loadGraphcodeConfig } from '../kernel/config.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
+import { arbeitsbereich } from '../kernel/workspace.js';
+
+const { verzeichnis: GRAPHCODE_DIR, kuzu: KUZU_DIR, feed: TRAJECTORY_FILE, config: CONFIG_FILENAME } = arbeitsbereich();
 
 
 /** `CliCommand` — the actions of this installer; the `action` field of `InstallResult` (SCHEMA-install-result). The verbs of the CLI are `CliVerbSchema` (SCHEMA-cli-command). */

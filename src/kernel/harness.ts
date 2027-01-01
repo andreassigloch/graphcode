@@ -53,7 +53,7 @@ import {
   type SubgraphAnfrageSchema,
 } from './harness-handle-contract.js';
 import { impactedTests, TestImpactResultSchema } from './measure/test-selection.js';
-import { CONFIG_FILENAME, DEFAULT_CONFIG, type LoadedConfig } from './config.js';
+import { startwerte, type LoadedConfig } from './config.js';
 import {
   snapshotPfad,
   importOntologyGraph,
@@ -66,6 +66,9 @@ import { StoreLock } from './store-lock.js';
 import { listElements, type ElementFilter } from './element-slice.js';
 import { GraphStore } from './graph-store.js';
 import { Gate, gateViolations, type GateOutcome } from './gate.js';
+import { arbeitsbereich } from './workspace.js';
+
+const { config: CONFIG_FILENAME } = arbeitsbereich();
 
 export class GraphCodeHarness implements NachspielZiel {
   private readonly config: HarnessConfig;
@@ -99,7 +102,7 @@ export class GraphCodeHarness implements NachspielZiel {
     // CR-GC-329: the descriptor is BUILT with the policy; a constant with the threshold
     // baked in would judge next to the configured value instead of with it.
     this.graphcodeConfig = graphcodeConfig
-      ?? { config: DEFAULT_CONFIG, source: 'default', path: join(this.config.repoRoot, CONFIG_FILENAME) };
+      ?? { config: startwerte(), source: 'default', path: join(this.config.repoRoot, CONFIG_FILENAME) };
     this.metricPolicy = this.graphcodeConfig.config.metricPolicy;
     this.descriptor = createSeDescriptor(this.metricPolicy);
     this.engine = new DefaultRuleEngine(this.descriptor.version);

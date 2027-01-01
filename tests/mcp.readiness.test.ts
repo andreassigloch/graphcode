@@ -20,7 +20,7 @@ import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { countByStage } from '@sigloch/graphcode-client';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
-import { getFamilyRuleIds, MARK_LABELS } from '../src/kernel/measure/readiness.js';
+import { getFamilyRuleIds, MARK_LABELS } from '@sigloch/graphcode-client';
 import { ALL_RULE_DEFS, Mark, STAGE_SETS } from '@sigloch/contracts/se';
 import { takeSteeringSnapshot } from '../src/kernel/measure/steering-snapshot.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';

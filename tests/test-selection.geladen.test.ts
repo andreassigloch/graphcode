@@ -4,7 +4,7 @@
  *
  * Die fünf Fälle des CR, gegen das echte Repo und die echte Messung (`scripts/model-test-set.json`):
  *   ITEM-565   Änderung an einer Datei, die ein Test nur über eine andere lädt (kein direkter Import)
- *   ITEM-759   kernel/measure/readiness.ts → tests/generate.test.ts (transitiv über den Snapshot)
+ *   ITEM-759   kernel/measure/steering-snapshot.ts → tests/generate.test.ts (transitiv über den Snapshot)
  *   ITEM-1184  Fixture unter beispielgraphen/ → alle Leser der Fixture
  *   ITEM-1309  Skill-Text unter .claude/commands/ → die Tests, die ihn lesen
  *   ITEM-1310  scripts/retro-kpi.mjs → tests/retro-kpi.test.ts, nicht "0 Quelldatei(en)"
@@ -49,11 +49,11 @@ describe('TEST-selection-measured-loads: die fünf Fälle des CR', () => {
     expect(auswahl.files).toContain('tests/generate.test.ts');
   });
 
-  it('ITEM-759: kernel/measure/readiness.ts wählt tests/generate.test.ts', () => {
-    // generate.test.ts importiert readiness.ts heute direkt; jeder Test mit dem Import-Text muss gewählt sein.
-    const importeure = ctx.allTests.filter((t) => t !== SELF && /from '[^']*measure\/readiness\.js'/.test(text(t)));
+  it('ITEM-759: kernel/measure/steering-snapshot.ts wählt tests/generate.test.ts', () => {
+    // generate.test.ts importiert steering-snapshot.ts direkt; jeder Test mit dem Import-Text muss gewählt sein.
+    const importeure = ctx.allTests.filter((t) => t !== SELF && /from '[^']*measure\/steering-snapshot\.js'/.test(text(t)));
     expect(importeure).toContain('tests/generate.test.ts');
-    const auswahl = selectForChange(['src/kernel/measure/readiness.ts'], ctx);
+    const auswahl = selectForChange(['src/kernel/measure/steering-snapshot.ts'], ctx);
     expect(auswahl.complete, auswahl.reason).toBe(true);
     for (const t of importeure) expect(auswahl.files).toContain(t);
   });
