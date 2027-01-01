@@ -34,7 +34,7 @@ import { OPENCODE_CONTEXT_NOTE, PACKAGE_NAME } from './scaffold-templates.js';
 // CR-GC-538: die Bestandsquelle. Dieselbe Funktion, die `graphcode skills sync` fährt —
 // im Trockenlauf, damit `--check` nichts schreibt.
 import { packageRepoKind } from './scaffold.js';
-import { syncSkills, type SkillSyncResult } from './skill-sync.js';
+import { syncSkills } from './skill-sync.js';
 import { policyNachziehen } from './config-nachziehen.js';
 import { paketStand } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
@@ -59,17 +59,18 @@ export class UpgradeError extends Error {
   }
 }
 
-export interface UpgradeOptions {
-  repoRoot: string;
+/** Anfrage von `executeUpgrade` (SCHEMA-upgrade-anfrage, CR-GC-1252). */
+export const UpgradeAnfrageSchema = z.strictObject({
+  repoRoot: z.string().min(1),
   /** Nur berichten, nichts ändern. */
-  check?: boolean;
+  check: z.boolean().optional(),
   /** Den laufenden Host NICHT beenden (er fährt dann weiter auf altem Code). */
-  keepHost?: boolean;
+  keepHost: z.boolean().optional(),
   /** Auch das global installierte Paket ziehen — sonst fasst dieser Befehl nur das Repo an. */
-  global?: boolean;
+  global: z.boolean().optional(),
   /** Zielversion explizit; überspringt die Registry-Abfrage (offline benutzbar). */
-  to?: string;
-}
+  to: z.string().optional(),
+});
 
 export interface UpgradeDeps {
   /** Kommando-Ausführung; injizierbar, damit ein Test weder npm noch Netz braucht. */
@@ -79,11 +80,6 @@ export interface UpgradeDeps {
   hostnameImpl?: () => string;
   cliVersion?: string;
   sleep?: (ms: number) => Promise<void>;
-  /**
-   * CR-GC-538: der Bestands-Trockenlauf; injizierbar, damit ein Test den Fehlbestand
-   * stellen kann, ohne die ausgelieferten Skills des laufenden Pakets zu verändern.
-   */
-  syncSkillsImpl?: (repoRoot: string, options: { dry?: boolean }) => SkillSyncResult;
 }
 
 /** `UpgradeReport` (SCHEMA-upgrade-report, FLOW-install-result-upgrade, CR-GC-959) — der Bericht von `graphcode upgrade`. */
@@ -225,8 +221,8 @@ function geprueft(report: UpgradeReport): UpgradeReport {
   return report;
 }
 
-export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {}): Promise<UpgradeReport> {
-  const { repoRoot } = opts;
+export async function executeUpgrade(opts: z.infer<typeof UpgradeAnfrageSchema>, deps: UpgradeDeps = {}): Promise<UpgradeReport> {
+  const { repoRoot } = UpgradeAnfrageSchema.parse(opts);
   const run = deps.run ?? defaultRun;
   const pidAlive = deps.pidAlive ?? isAlive;
   if (!existsSync(join(repoRoot, 'package.json'))) {
@@ -258,8 +254,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
   // werden also auch im Ernstfall erhoben — `drift` ist eine Aussage über das Vorher.
   // CR-GC-887: das graphcode-Repo ist die Quelle der Skills, ihm fehlt nie einer.
   const packageRepo = packageRepoKind(repoRoot);
-  const syncImpl = deps.syncSkillsImpl ?? syncSkills;
-  const bestand = packageRepo === 'self' ? undefined : syncImpl(repoRoot, { dry: true });
+  const bestand = packageRepo === 'self' ? undefined : syncSkills({ repoRoot, dry: true });
   const missingSkills = bestand?.added ?? [];
   const staleSkills = bestand?.removed ?? [];
   const missingPolicy = policyNachziehen({ repoRoot, options: { dry: true } });
@@ -294,7 +289,7 @@ export async function executeUpgrade(opts: UpgradeOptions, deps: UpgradeDeps = {
       report.steps.push(`Config: ${missingPolicy.join(', ')} eingetragen`);
     }
     if (packageRepo === 'upstream') {
-      const synced = syncImpl(repoRoot, {});
+      const synced = syncSkills({ repoRoot });
       report.steps.push(`Paket-Repo: keine Installation; Skills ${synced.added.length} neu, ${synced.updated.length} aktualisiert, ${synced.removed.length} entfernt`);
     } else {
       report.steps.push('Paket-Repo: keine Installation, keine Artefakte — hier liegt die Quelle');

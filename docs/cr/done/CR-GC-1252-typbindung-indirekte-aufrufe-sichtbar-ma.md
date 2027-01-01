@@ -56,7 +56,13 @@ Gemessen am 2026-12-31 auf `10ec2547` mit `node dist/cli.js typbindung`: Bei sec
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- **Entschieden: FUNC-host-socket geht an CR-GC-1253** (Abnahme Punkt 1 ist hier für fünf der sechs erfüllt). Der Socket hat mehrere Eingänge mit verschiedenen Verträgen (weitergeleiteter Aufruf, Register beim Start), und die Richtung der Dashboard-Flüsse ist in der Dashboard-Kette offen. Beides verlangt, Flüsse je Code-Symbol zu gruppieren (Thema von CR-GC-1253) oder die Dashboard-Kette umzuschneiden.
+- **Dashboard-Kette unverändert:** Socket und Werkzeuge stehen bereits darin.
+- **Ergebnis des Dienstverbs geht im Modell an den Auftraggeber**, nicht an den Einsprung: das Verb gibt es als JSON aus (gedruckt in `src/cli.ts`). Ein Fluss an den Einsprung hätte in der Kette den Dashboard-Eingang zum Auslöser gemacht und die Aufrufrichtung Verb → Socket umgedreht.
+- **Vertrag des Dienstverb-Ergebnisses** ist „ein Objekt mit Feldern“; die Felder gehören dem jeweiligen Werkzeug.
+- **Antwort am Socket:** der Host prüft die Erfolgsantwort jetzt selbst gegen den Vertrag der Client-Bibliothek; ein Verstoß geht als Fehlerantwort an den Client.
+- **Aufrufform geändert:** `syncSkills` und `executeServiceVerb` nehmen ein Anfrage-Objekt. Kein öffentlicher Export des Pakets ist betroffen.
+- **`tests/upgrade.test.ts`** gleicht echt ab (nur im temporären Ordner). Ein Fall mit nachgebautem Abgleich war danach doppelt und ist in den Nachbarfall aufgegangen.
 
 ---
 

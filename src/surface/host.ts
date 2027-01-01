@@ -3,7 +3,7 @@
  *
  * The bridge exposes a strictly READ/live-view HTTP surface over the single
  * disk Kuzu store of a repo (REQ-single-kuzu-owner). WHO owns that store is
- * decided in `kernel/own-kuzu.ts` (FUNC-own-kuzu-host, CR-GC-447) — not here;
+ * decided in `own-kuzu.ts` (FUNC-own-kuzu-host, CR-GC-447) — not here;
  * this file is the transport above it. Two modes (CR-GC-237): OWN — `graphcode
  * host` wins the election and owns the harness itself; ATTACH — the elected MCP
  * host injects ITS harness, so live viewer and agent sessions coexist (the
@@ -55,8 +55,7 @@ import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { SE_FORMAT_E_CODEC } from '@sigloch/graph-api-core';
 import { buildJobSlice } from './read.js';
 import { GraphCodeHarness } from '../kernel/harness.js';
-import { ownKuzu } from '../kernel/own-kuzu.js';
-import { createHarness } from './create-harness.js';
+import { ownKuzu } from './own-kuzu.js';
 import { deriveMemberName } from './mcp-server.js';
 import type { LiveUpdateEvent } from './emit.js';
 import { HealthPayloadSchema, type HealthPayload } from './health.js';
@@ -175,13 +174,12 @@ export class HostBridge {
   async start(): Promise<number> {
     if (this.server) throw new Error('[HostBridge] already started');
 
-    // WER den Store besitzt, entscheidet der kernel (`ownKuzu`, CR-GC-447) —
+    // WER den Store besitzt, entscheidet `ownKuzu` (own-kuzu.ts, CR-GC-447) —
     // OWN öffnet genau einen, ATTACH übernimmt den bereits gewählten. Die Bridge
     // stellt nur den Scope (repo-abgeleitete Member-Identität, wie serveStdio)
     // und ihre SSE-Senke.
     const member = deriveMemberName(this.opts.repoRoot);
     const owned = await ownKuzu({
-      oeffneHarness: createHarness,
       repoRoot: this.opts.repoRoot,
       scope: this.opts.scope ?? { workspaceId: member, systemId: member },
       ...(this.attached ? { harness: this.attached } : {}),

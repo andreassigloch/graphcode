@@ -54,6 +54,7 @@ import { VertragstestAnfrageSchema as VertragstestAnfrageSchema_SCHEMA_vertragst
 import { AuditTrailAnfrageSchema as AuditTrailAnfrageSchema_SCHEMA_audit_trail_anfrage, AuditTrailAntwortSchema as AuditTrailAntwortSchema_SCHEMA_audit_trail_antwort, projectAuditEntries as fn_FUNC_audit_trail } from '../../src/surface/audit.js';
 import { CliVerbSchema as CliVerbSchema_SCHEMA_cli_command } from '../../src/surface/cli-args.js';
 import { PolicyNachziehenAnfrageSchema as PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage, PolicyNachziehenAntwortSchema as PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort, policyNachziehen as fn_FUNC_config_nachziehen } from '../../src/surface/config-nachziehen.js';
+import { createHarness as fn_FUNC_create_harness } from '../../src/surface/create-harness.js';
 import { TypeOfDeletedAnfrageSchema as TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage, TypeOfDeletedAntwortSchema as TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort, typeOfDeleted as fn_FUNC_type_of_deleted } from '../../src/surface/emit.js';
 import { LebendeSitzungenSchema as LebendeSitzungenSchema_SCHEMA_lebende_sitzungen, VermerkterViewerSchema as VermerkterViewerSchema_SCHEMA_vermerkter_viewer, liveSessions as fn_FUNC_gve_sessions, rememberedViewerPid as fn_FUNC_vermerkter_viewer } from '../../src/surface/gve-sessions.js';
 import { HostBridge as fn_FUNC_serve_sse, ServeSseAnfrageSchema as ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage, ServeSseAntwortSchema as ServeSseAntwortSchema_SCHEMA_serve_sse_antwort } from '../../src/surface/host.js';
@@ -63,16 +64,20 @@ import { McpServerSchema as McpServerSchema_SCHEMA_mcp_server, MitgliedsnameSche
 import { bindToolsToHarness as fn_FUNC_bind_tools } from '../../src/surface/mcp-tools.js';
 import { MeasuredSchema as MeasuredSchema_SCHEMA_messaufbau, OpenMeasuredOptionsSchema as OpenMeasuredOptionsSchema_SCHEMA_messaufbau_anfrage, openMeasured as fn_FUNC_messaufbau } from '../../src/surface/measured.js';
 import { MitHarnessAnfrageSchema as MitHarnessAnfrageSchema_SCHEMA_mit_harness_anfrage, mitHarness as fn_FUNC_mit_harness } from '../../src/surface/mit-harness.js';
+import { OwnKuzuAntwortSchema as OwnKuzuAntwortSchema_SCHEMA_own_kuzu_antwort, OwnKuzuOptionsSchema as OwnKuzuOptionsSchema_SCHEMA_own_kuzu_options, ownKuzu as fn_FUNC_own_kuzu_host } from '../../src/surface/own-kuzu.js';
 import { JobScheibeAnfrageSchema as JobScheibeAnfrageSchema_SCHEMA_job_scheibe_anfrage, JobScheibeSchema as JobScheibeSchema_SCHEMA_job_scheibe, buildJobSlice as fn_FUNC_job_scheibe } from '../../src/surface/read.js';
 import { RenderAnfrageSchema as RenderAnfrageSchema_SCHEMA_render_anfrage, RenderSummarySchema as RenderSummarySchema_SCHEMA_render_summary, executeRender as fn_FUNC_render_verb } from '../../src/surface/render-verb.js';
 import { RewindAnfrageSchema as RewindAnfrageSchema_SCHEMA_rewind_anfrage, RewindSummarySchema as RewindSummarySchema_SCHEMA_rewind_summary, executeRewind as fn_FUNC_rewind } from '../../src/surface/rewind.js';
 import { InstallResultSchema as InstallResultSchema_SCHEMA_install_result, ScaffoldAnfrageSchema as ScaffoldAnfrageSchema_SCHEMA_scaffold_anfrage, scaffold as fn_FUNC_harness_cli } from '../../src/surface/scaffold.js';
+import { ServiceVerbAnfrageSchema as ServiceVerbAnfrageSchema_SCHEMA_service_verb_anfrage, ServiceVerbAntwortSchema as ServiceVerbAntwortSchema_SCHEMA_service_verb_antwort, executeServiceVerb as fn_FUNC_service_verbs } from '../../src/surface/service-verbs.js';
+import { SkillSyncResultSchema as SkillSyncResultSchema_SCHEMA_skill_sync_result, SyncSkillsAnfrageSchema as SyncSkillsAnfrageSchema_SCHEMA_sync_skills_anfrage, syncSkills as fn_FUNC_sync_skills } from '../../src/surface/skill-sync.js';
 import { HostAlterAnfrageSchema as HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage, HostAlterSchema as HostAlterSchema_SCHEMA_host_alter, RepoStatusSchema as RepoStatusSchema_SCHEMA_repo_status, collectStatus as fn_FUNC_collect_status, judgeBootDrift as fn_FUNC_host_alter } from '../../src/surface/status.js';
 import { ImportSysmlOptionenSchema as ImportSysmlOptionenSchema_SCHEMA_import_sysml_optionen, ImportSysmlSummarySchema as ImportSysmlSummarySchema_SCHEMA_import_sysml_summary, RenderSysmlOptionenSchema as RenderSysmlOptionenSchema_SCHEMA_render_sysml_optionen, RenderSysmlSummarySchema as RenderSysmlSummarySchema_SCHEMA_render_sysml_summary, executeImportSysml as fn_FUNC_import_sysml_verb, executeRenderSysml as fn_FUNC_render_sysml_verb } from '../../src/surface/sysml-verbs.js';
 import { FremdaufrufSchrittSchema as FremdaufrufSchrittSchema_SCHEMA_fremdaufruf_schritt, FremdaufrufTiefeSchema as FremdaufrufTiefeSchema_SCHEMA_fremdaufruf_tiefe, fremdaufruf as fn_FUNC_fremdaufruf } from '../../src/surface/tool-context.js';
 import { TypbindungOptionenSchema as TypbindungOptionenSchema_SCHEMA_typbindung_optionen, executeTypbindung as fn_FUNC_typbindung_verb } from '../../src/surface/typbindung-verb.js';
+import { UpgradeAnfrageSchema as UpgradeAnfrageSchema_SCHEMA_upgrade_anfrage, UpgradeReportSchema as UpgradeReportSchema_SCHEMA_upgrade_report, executeUpgrade as fn_FUNC_upgrade } from '../../src/surface/upgrade.js';
 import { VertragstestVerbAnfrageSchema as VertragstestVerbAnfrageSchema_SCHEMA_vertragstest_verb_anfrage, executeVertragstest as fn_FUNC_vertragstest_verb } from '../../src/surface/vertragstest-verb.js';
-import { RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
+import { HarnessConfigSchema as HarnessConfigSchema_SCHEMA_harness_config, RuleViolationsSchema as RuleViolationsSchema_SCHEMA_regelbefunde } from '@sigloch/contracts/harness';
 import { ChainMetrics as ChainMetrics_SCHEMA_chain_metrics, CodeFactsSchema as CodeFactsSchema_SCHEMA_code_facts, FunctionCriticalityList as FunctionCriticalityList_SCHEMA_function_criticality, ModuleMetricsList as ModuleMetricsList_SCHEMA_module_metrics, OntologyGraph as OntologyGraph_SCHEMA_ontology_graph, chainMetrics as fn_FUNC_chain_metrics, functionCriticality as fn_FUNC_function_criticality, moduleMetrics as fn_FUNC_module_metrics } from '@sigloch/contracts/se';
 import { GraphSchema as GraphSchema_SCHEMA_store_graph, SichtAufgeloestSchema as SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest, SichtAusschnitteSchema as SichtAusschnitteSchema_SCHEMA_sicht_ausschnitt, SichtBefundSchema as SichtBefundSchema_SCHEMA_sicht_befund, SichtBildSchema as SichtBildSchema_SCHEMA_sicht_bild, SichtRueckmeldungSchema as SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung, sichtAusschnitt as fn_FUNC_sicht_ausschnitt, sichtUnterschied as fn_FUNC_sicht_unterschied } from '@sigloch/graph-api-core';
 import { ReadinessMarksSchema as ReadinessMarksSchema_SCHEMA_completeness, ReadinessReportSchema as ReadinessReportSchema_SCHEMA_readiness_report, computeMarks as fn_FUNC_score_completeness } from '@sigloch/graphcode-client';
@@ -121,7 +126,8 @@ export const _FUNC_config_error: new (p1: z.infer<typeof ConfigErrorAnfrageSchem
 export const _FUNC_config_nachziehen: (p1: z.infer<typeof PolicyNachziehenAnfrageSchema_SCHEMA_policy_nachziehen_anfrage>) => (z.infer<typeof PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort>) | Promise<z.infer<typeof PolicyNachziehenAntwortSchema_SCHEMA_policy_nachziehen_antwort>> = fn_FUNC_config_nachziehen;
 // FUNC-cr-groups — src/loop/se-plan.ts#crGroups
 export const _FUNC_cr_groups: (p1: z.infer<typeof CrGroupsAnfrageSchema_SCHEMA_cr_groups_anfrage>) => (z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>) | Promise<z.infer<typeof CrGroupsSchema_SCHEMA_cr_groups>> = fn_FUNC_cr_groups;
-// FUNC-create-harness: nicht prüfbar — Richtung offen: FLOW-harness-handle, FLOW-harness-request-own-kuzu
+// FUNC-create-harness — src/surface/create-harness.ts#createHarness
+export const _FUNC_create_harness: (p1: z.infer<typeof HarnessConfigSchema_SCHEMA_harness_config>) => (z.infer<typeof HarnessHandle_SCHEMA_harness_handle>) | Promise<z.infer<typeof HarnessHandle_SCHEMA_harness_handle>> = fn_FUNC_create_harness;
 // FUNC-dauer-von — src/projections/test-schlupf.ts#dauerVon
 export const _FUNC_dauer_von: (p1: z.infer<typeof DauerAnfrageSchema_SCHEMA_dauer_anfrage>) => (z.infer<typeof DauerSchema_SCHEMA_dauer>) | Promise<z.infer<typeof DauerSchema_SCHEMA_dauer>> = fn_FUNC_dauer_von;
 // FUNC-decode — src/kernel/format-e-commands.ts#formatEToCommands
@@ -199,7 +205,7 @@ export const _FUNC_hook_system: new (p1: z.infer<typeof HookSystemAnfrageSchema_
 // FUNC-host-alter — src/surface/status.ts#judgeBootDrift
 export const _FUNC_host_alter: (p1: z.infer<typeof HostAlterAnfrageSchema_SCHEMA_host_alter_anfrage>) => (z.infer<typeof HostAlterSchema_SCHEMA_host_alter>) | Promise<z.infer<typeof HostAlterSchema_SCHEMA_host_alter>> = fn_FUNC_host_alter;
 // FUNC-host-proxy: nicht prüfbar — mehrere Operationen: SCHEMA-format-e, SCHEMA-mcp-tool-registry
-// FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-dashboard-generate-call, FLOW-dashboard-metrics-call, FLOW-dashboard-readiness-call, FLOW-generate-answer, FLOW-metrics-answer, FLOW-readiness-report, FLOW-service-verb-aufruf, FLOW-socket-close
+// FUNC-host-socket: nicht prüfbar — Richtung offen: FLOW-dashboard-generate-call, FLOW-dashboard-metrics-call, FLOW-dashboard-readiness-call, FLOW-generate-answer, FLOW-metrics-answer, FLOW-readiness-report, FLOW-socket-close
 // FUNC-import: nicht prüfbar — Richtung offen: FLOW-imported-graph
 // FUNC-import-code-verb — src/surface/import-code-verb.ts#executeImportCode
 export const _FUNC_import_code_verb: (p1: z.infer<typeof ImportCodeAnfrageSchema_SCHEMA_import_code_anfrage>) => (z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>) | Promise<z.infer<typeof ImportCodeSummarySchema_SCHEMA_import_summary>> = fn_FUNC_import_code_verb;
@@ -243,7 +249,8 @@ export const _FUNC_module_metrics: (p1: z.infer<typeof OntologyGraph_SCHEMA_onto
 // FUNC-neueste-aenderung — src/kernel/build-stamp.ts#neuesteAenderung
 export const _FUNC_neueste_aenderung: (p1: z.infer<typeof NeuesteAenderungAnfrageSchema_SCHEMA_neueste_aenderung_anfrage>) => (z.infer<typeof NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort>) | Promise<z.infer<typeof NeuesteAenderungAntwortSchema_SCHEMA_neueste_aenderung_antwort>> = fn_FUNC_neueste_aenderung;
 // FUNC-open-store: nicht prüfbar — nicht exportiert
-// FUNC-own-kuzu-host: nicht prüfbar — Richtung offen: FLOW-harness-handle, FLOW-harness-request-own-kuzu
+// FUNC-own-kuzu-host — src/surface/own-kuzu.ts#ownKuzu
+export const _FUNC_own_kuzu_host: (p1: z.infer<typeof OwnKuzuOptionsSchema_SCHEMA_own_kuzu_options>) => (z.infer<typeof OwnKuzuAntwortSchema_SCHEMA_own_kuzu_antwort>) | Promise<z.infer<typeof OwnKuzuAntwortSchema_SCHEMA_own_kuzu_antwort>> = fn_FUNC_own_kuzu_host;
 // FUNC-paketstand — src/kernel/package-version.ts#paketStand
 export const _FUNC_paketstand: (p1: z.infer<typeof PaketStandAnfrageSchema_SCHEMA_paketstand_anfrage>) => (z.infer<typeof PaketStandSchema_SCHEMA_paketstand>) | Promise<z.infer<typeof PaketStandSchema_SCHEMA_paketstand>> = fn_FUNC_paketstand;
 // FUNC-plan-code-lane — src/projections/test-selection-audit.ts#planCodeLane
@@ -274,7 +281,8 @@ export const _FUNC_select_tests: (p1: z.infer<typeof TestImpactAnfrageSchema_SCH
 export const _FUNC_serve_sse: new (p1: z.infer<typeof ServeSseAnfrageSchema_SCHEMA_serve_sse_anfrage>) => (z.infer<typeof ServeSseAntwortSchema_SCHEMA_serve_sse_antwort>) = fn_FUNC_serve_sse;
 // FUNC-serve-stdio — src/surface/mcp-server.ts#serveStdio
 export const _FUNC_serve_stdio: (p1: z.infer<typeof ServeStdioAnfrageSchema_SCHEMA_serve_stdio_anfrage>) => (void) | Promise<void> = fn_FUNC_serve_stdio;
-// FUNC-service-verbs: nicht prüfbar — Richtung offen: FLOW-service-verb-aufruf
+// FUNC-service-verbs — src/surface/service-verbs.ts#executeServiceVerb
+export const _FUNC_service_verbs: (p1: z.infer<typeof ServiceVerbAnfrageSchema_SCHEMA_service_verb_anfrage>) => (z.infer<typeof ServiceVerbAntwortSchema_SCHEMA_service_verb_antwort>) | Promise<z.infer<typeof ServiceVerbAntwortSchema_SCHEMA_service_verb_antwort>> = fn_FUNC_service_verbs;
 // FUNC-session-shutdown: nicht prüfbar — Richtung offen: FLOW-export-flush, FLOW-gve-stop, FLOW-lock-release, FLOW-socket-close
 // FUNC-sicht-ablage — src/projections/sicht-ablage.ts#sichtAblage
 export const _FUNC_sicht_ablage: (p1: z.infer<typeof SichtAblageAnfrageSchema_SCHEMA_sicht_ablage_anfrage>) => (z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>) | Promise<z.infer<typeof SichtAufgeloestSchema_SCHEMA_sicht_aufgeloest> | z.infer<typeof SichtRueckmeldungSchema_SCHEMA_sicht_rueckmeldung>> = fn_FUNC_sicht_ablage;
@@ -301,7 +309,8 @@ export const _FUNC_stand_verlauf: (p1: z.infer<typeof VerlaufAmRepoEingabeSchema
 export const _FUNC_strip_json_comments: (p1: z.infer<typeof StripJsonCommentsAnfrageSchema_SCHEMA_strip_json_comments_anfrage>) => (z.infer<typeof StripJsonCommentsAntwortSchema_SCHEMA_strip_json_comments_antwort>) | Promise<z.infer<typeof StripJsonCommentsAntwortSchema_SCHEMA_strip_json_comments_antwort>> = fn_FUNC_strip_json_comments;
 // FUNC-strip-violation-context — src/kernel/evaluation.ts#stripViolationContext
 export const _FUNC_strip_violation_context: (p1: z.infer<typeof RuleViolationsSchema_SCHEMA_regelbefunde>) => (z.infer<typeof StripViolationContextAntwortSchema_SCHEMA_strip_violation_context_antwort>) | Promise<z.infer<typeof StripViolationContextAntwortSchema_SCHEMA_strip_violation_context_antwort>> = fn_FUNC_strip_violation_context;
-// FUNC-sync-skills: nicht prüfbar — Richtung offen: FLOW-skill-sync-result-upgrade
+// FUNC-sync-skills — src/surface/skill-sync.ts#syncSkills
+export const _FUNC_sync_skills: (p1: z.infer<typeof SyncSkillsAnfrageSchema_SCHEMA_sync_skills_anfrage>) => (z.infer<typeof SkillSyncResultSchema_SCHEMA_skill_sync_result>) | Promise<z.infer<typeof SkillSyncResultSchema_SCHEMA_skill_sync_result>> = fn_FUNC_sync_skills;
 // FUNC-take-steering-snapshot — src/kernel/measure/steering-snapshot.ts#takeSteeringSnapshot
 export const _FUNC_take_steering_snapshot: (p1: z.infer<typeof TakeSteeringSnapshotAnfrageSchema_SCHEMA_take_steering_snapshot_anfrage>) => (z.infer<typeof SteeringSnapshotSchema_SCHEMA_steering_snapshot>) | Promise<z.infer<typeof SteeringSnapshotSchema_SCHEMA_steering_snapshot>> = fn_FUNC_take_steering_snapshot;
 // FUNC-target-profile-load — src/loop/target-profile.ts#loadTargetProfile
@@ -321,7 +330,8 @@ export const _FUNC_typbindung_verb: (p1: z.infer<typeof TypbindungOptionenSchema
 export const _FUNC_type_of_deleted: (p1: z.infer<typeof TypeOfDeletedAnfrageSchema_SCHEMA_type_of_deleted_anfrage>) => (z.infer<typeof TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort>) | Promise<z.infer<typeof TypeOfDeletedAntwortSchema_SCHEMA_type_of_deleted_antwort>> = fn_FUNC_type_of_deleted;
 // FUNC-umbau-hinweis-ableiten — src/loop/umbau-ausloeser.ts#hinweisAus
 export const _FUNC_umbau_hinweis_ableiten: (p1: z.infer<typeof HinweisAusAnfrageSchema_SCHEMA_hinweis_aus_anfrage>) => (z.infer<typeof HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort>) | Promise<z.infer<typeof HinweisAusAntwortSchema_SCHEMA_hinweis_aus_antwort>> = fn_FUNC_umbau_hinweis_ableiten;
-// FUNC-upgrade: nicht prüfbar — Richtung offen: FLOW-skill-sync-result-upgrade
+// FUNC-upgrade — src/surface/upgrade.ts#executeUpgrade
+export const _FUNC_upgrade: (p1: z.infer<typeof UpgradeAnfrageSchema_SCHEMA_upgrade_anfrage>) => (z.infer<typeof UpgradeReportSchema_SCHEMA_upgrade_report>) | Promise<z.infer<typeof UpgradeReportSchema_SCHEMA_upgrade_report>> = fn_FUNC_upgrade;
 // FUNC-verlauf-ohne-host — src/projections/verlauf-repo.ts#verlaufFuerRepo
 export const _FUNC_verlauf_ohne_host: (p1: z.infer<typeof RepoPfadSchema_SCHEMA_repo_pfad>) => (z.infer<typeof VerlaufSchema_SCHEMA_verlauf>) | Promise<z.infer<typeof VerlaufSchema_SCHEMA_verlauf>> = fn_FUNC_verlauf_ohne_host;
 // FUNC-vermerkter-viewer — src/surface/gve-sessions.ts#rememberedViewerPid

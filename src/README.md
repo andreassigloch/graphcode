@@ -29,7 +29,7 @@ The viewer `@sigloch/graph-view-edit` is a neighbour system, modelled only as `A
 | `cli/`, `viewer/`, the MCP-verb half of `tools/`, `hooks/emit.ts` | `surface/` |
 
 Two files were **split by responsibility**, not moved (CR-GC-447):
-`viewer/host.ts` → `kernel/own-kuzu.ts` (who owns the one store) + `surface/host.ts` (the
+`viewer/host.ts` → `surface/own-kuzu.ts` (who owns the one store) + `surface/host.ts` (the
 read-only HTTP/SSE transport above it); `hooks/emit.ts` → `surface/emit.ts` (the live-update
 event) + `projections/trajectory.ts` (the learning feed as a projection of the OpLog).
 

@@ -781,7 +781,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
 
   it('an up-to-date repo yields all unchanged (REQ no-drift no-op)', async () => {
     await scaffold({ action: 'init', repoRoot: repo });
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     expect(() => SkillSyncResultSchema.parse(res)).not.toThrow();
     expect(res.added).toEqual([]);
     expect(res.updated).toEqual([]);
@@ -798,7 +798,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
     // Simulate a stale copy: truncate to a frontmatter with a LOWER version: 0.
     writeFileSync(victimAbs, '---\nname: stale\nversion: 0\ndescription: stale\n---\nold body\n', 'utf8');
 
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     // The stale skill is reported updated; the rest are unchanged.
     expect(res.updated).toEqual([join(COMMANDS_DIR, victim)]);
     expect(res.added).toEqual([]);
@@ -809,7 +809,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
 
   it('a missing copy is added (sync also bootstraps a fresh .claude/commands)', () => {
     // No init: the target has no .claude/commands at all.
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     expect(res.added.sort()).toEqual(SYNC_TARGETS);
     expect(res.updated).toEqual([]);
     expect(res.unchanged).toEqual([]);
@@ -828,7 +828,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
     const rel = opencodePath('se-fmea.md');
     const frisch = readFileSync(join(repo, rel), 'utf8');
     writeFileSync(join(repo, rel), '---\nname: se-fmea\nversion: 0\ndescription: "alt"\n---\nalt\n', 'utf8');
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     expect(res.updated).toEqual([rel]);
     expect(readFileSync(join(repo, rel), 'utf8')).toBe(frisch);
   });
@@ -851,19 +851,19 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   it('sync entfernt se-Kopien, die das Paket nicht mehr kennt; eigene Befehle bleiben (CR-GC-879)', async () => {
     await scaffold({ action: 'init', repoRoot: repo });
     const reste = legeRestAn();
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     expect(res.removed.sort()).toEqual([...reste].sort());
     for (const rel of reste) expect(existsSync(join(repo, rel)), rel).toBe(false);
     expect(existsSync(join(repo, COMMANDS_DIR, 'se-view')), 'geleerter Namensraum bleibt nicht stehen').toBe(false);
     expect(existsSync(join(repo, COMMANDS_DIR, 'se')), 'se/ traegt noch ausgelieferte Skills').toBe(true);
     expect(readFileSync(join(repo, COMMANDS_DIR, 'deploy.md'), 'utf8')).toBe('eigen\n');
-    expect(syncSkills(repo).removed, 'zweiter Lauf findet nichts mehr').toEqual([]);
+    expect(syncSkills({ repoRoot: repo }).removed, 'zweiter Lauf findet nichts mehr').toEqual([]);
   });
 
   it('der Trockenlauf meldet die Reste und loescht keinen (CR-GC-879)', async () => {
     await scaffold({ action: 'init', repoRoot: repo });
     const reste = legeRestAn();
-    expect(syncSkills(repo, { dry: true }).removed.sort()).toEqual([...reste].sort());
+    expect(syncSkills({ repoRoot: repo, dry: true }).removed.sort()).toEqual([...reste].sort());
     for (const rel of reste) expect(existsSync(join(repo, rel)), rel).toBe(true);
   });
 
@@ -887,7 +887,7 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
     const eigenHoeher = readFileSync(join(repo, hoeher), 'utf8').replace(/^version:\s*\d+/m, `version: ${version(hoeher) + 1}`) + '\neigene Zeile\n';
     writeFileSync(join(repo, gleich), eigenGleich, 'utf8');
     writeFileSync(join(repo, hoeher), eigenHoeher, 'utf8');
-    const res = syncSkills(repo);
+    const res = syncSkills({ repoRoot: repo });
     expect(res.updated).toEqual([]);
     expect(res.unchanged).toEqual(expect.arrayContaining([gleich, hoeher]));
     expect(readFileSync(join(repo, gleich), 'utf8')).toBe(eigenGleich);
@@ -895,9 +895,9 @@ describe('TEST-skills-sync: graphcode skills sync (CR-GC-208 anti-drift)', () =>
   });
 
   it('sync is idempotent — a second run after the first is all unchanged', () => {
-    const first = syncSkills(repo); // bootstraps (all added)
+    const first = syncSkills({ repoRoot: repo }); // bootstraps (all added)
     expect(first.added.length).toBe(SYNC_TARGETS.length);
-    const second = syncSkills(repo);
+    const second = syncSkills({ repoRoot: repo });
     expect(second.added).toEqual([]);
     expect(second.updated).toEqual([]);
     expect(second.unchanged.length).toBe(SYNC_TARGETS.length);

@@ -30,6 +30,7 @@ import {
   SUBSCRIBE_TOOL,
   callHost,
   ShimRequestSchema,
+  ShimResponseSchema,
   type ShimRequest,
   type ShimResponse,
 } from '@sigloch/graphcode-client';
@@ -97,7 +98,9 @@ export function startHostSocket(registry: MCPToolRegistry, socketPath: string, f
       try {
         // Die Eingangspruefung macht das Register selbst (CR-GC-866).
         const result = await tool.handler(req.input ?? {});
-        response = { id, ok: true, result };
+        const antwort: ShimResponse = { id, ok: true, result };
+        ShimResponseSchema.parse(antwort); // Erzeuger parst an der Grenze (CR-GC-1252); gesendet wird das Original
+        response = antwort;
       } finally {
         fremdaufruf('ende');
       }

@@ -18,6 +18,19 @@ import { callHost, HOST_SOCK_BASENAME } from '@sigloch/graphcode-client';
 export const ServiceVerbSchema = z.enum(['merge', 'reseed', 'audit-trail', 'audit-stats']);
 export type ServiceVerb = z.infer<typeof ServiceVerbSchema>;
 
+/** Anfrage von `executeServiceVerb` (SCHEMA-service-verb-anfrage, CR-GC-1252): Repo, Verb und die Eingabe als JSON-Text. */
+export const ServiceVerbAnfrageSchema = z.strictObject({
+  repoRoot: z.string().min(1),
+  verb: ServiceVerbSchema,
+  input: z.string().optional(),
+});
+
+/**
+ * Antwort von `executeServiceVerb` (SCHEMA-service-verb-antwort, CR-GC-1252): das Ergebnisobjekt des
+ * gerufenen Werkzeugs. Die Felder je Werkzeug gehoeren dem Werkzeug; das Verb gibt sie als JSON aus.
+ */
+export const ServiceVerbAntwortSchema = z.record(z.string(), z.unknown());
+
 /** Welches Werkzeug im Register ein Verb ruft. */
 export const SERVICE_VERB_TOOL: Readonly<Record<ServiceVerb, string>> = {
   merge: 'graph_merge',
@@ -48,7 +61,8 @@ function keinHost(repoRoot: string): ServiceVerbError {
  * Ruft das Werkzeug des Verbs am Host des Repos. `input` ist die Eingabe des Werkzeugs als JSON-Text
  * (fehlt sie: `{}`); das Eingabeschema des Werkzeugs prueft sie im Register des Hosts.
  */
-export async function executeServiceVerb(opts: { repoRoot: string; verb: ServiceVerb; input?: string }): Promise<unknown> {
+export async function executeServiceVerb(anfrage: z.infer<typeof ServiceVerbAnfrageSchema>): Promise<z.infer<typeof ServiceVerbAntwortSchema>> {
+  const opts = ServiceVerbAnfrageSchema.parse(anfrage);
   let input: unknown;
   try {
     input = JSON.parse(opts.input ?? '{}');
@@ -58,7 +72,7 @@ export async function executeServiceVerb(opts: { repoRoot: string; verb: Service
   const socketPath = join(opts.repoRoot, '.graphcode', HOST_SOCK_BASENAME);
   if (!existsSync(socketPath)) throw keinHost(opts.repoRoot);
   try {
-    return await callHost(socketPath, SERVICE_VERB_TOOL[opts.verb], input);
+    return ServiceVerbAntwortSchema.parse(await callHost(socketPath, SERVICE_VERB_TOOL[opts.verb], input));
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
     if (code === 'ENOENT' || code === 'ECONNREFUSED') throw keinHost(opts.repoRoot);

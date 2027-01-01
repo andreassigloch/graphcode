@@ -12,8 +12,10 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createConnection } from 'node:net';
 import { join } from 'node:path';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
+import { ShimResponseSchema } from '@sigloch/graphcode-client';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { KuzuAdapter } from './helpers/store.js';
 import { alsFormatE } from './helpers/format-e.js';
@@ -137,6 +139,25 @@ describe('TEST-service-verbs (CR-GC-1058): merge, reseed, audit-trail, audit-sta
     expect(host.getGraph().nodes.some((n) => n.uid === 'REQ-lost')).toBe(false);
 
     await expect(executeServiceVerb({ repoRoot: repo, verb: 'reseed', input: '{"path":5}' })).rejects.toThrow();
+  });
+
+  it('die Antwort am Socket erfuellt ihren Vertrag, im Erfolg und im Fehler (CR-GC-1252)', async () => {
+    const roh = (zeile: string): Promise<unknown> =>
+      new Promise((resolve, reject) => {
+        const socket = createConnection(join(repo, '.graphcode', HOST_SOCK_BASENAME), () => socket.write(zeile + '\n'));
+        let puffer = '';
+        socket.on('data', (c: Buffer) => {
+          puffer += c.toString('utf8');
+          if (!puffer.includes('\n')) return;
+          socket.end();
+          resolve(JSON.parse(puffer.slice(0, puffer.indexOf('\n'))));
+        });
+        socket.on('error', reject);
+      });
+    const gut = ShimResponseSchema.parse(await roh(JSON.stringify({ id: 1, tool: 'audit_stats', args: {} })));
+    expect(gut).toMatchObject({ id: 1, ok: true });
+    const schlecht = ShimResponseSchema.parse(await roh(JSON.stringify({ id: 2, tool: 'gibt_es_nicht', args: {} })));
+    expect(schlecht).toMatchObject({ id: 2, ok: false });
   });
 
   it('Eingabe, die kein JSON ist: ServiceVerbError, nichts am Host geschehen', async () => {

@@ -37,6 +37,12 @@ export const SkillSyncResultSchema = z.object({
 });
 export type SkillSyncResult = z.infer<typeof SkillSyncResultSchema>;
 
+/** Anfrage von `syncSkills` (SCHEMA-sync-skills-anfrage, CR-GC-1252): Repo-Wurzel; `dry` schreibt nichts. */
+export const SyncSkillsAnfrageSchema = z.strictObject({
+  repoRoot: z.string().min(1),
+  dry: z.boolean().optional(),
+});
+
 /**
  * Copy the package's shipped SE skills into the target repo's `.claude/commands/`
  * (CR-GC-277 — als registrierbare Commands: `/se:generate`, `/se-plan`, …).
@@ -110,15 +116,15 @@ export function removeStaleSkills(repoRoot: string, dry: boolean): string[] {
  * version LOWER than the target is never written back (the package is the source of truth, but
  * we don't downgrade a member who is somehow ahead — report `unchanged`).
  *
- * CR-GC-538: `options.dry` klassifiziert, ohne zu schreiben — dieselbe Einteilung, nur ohne
+ * CR-GC-538: `dry` klassifiziert, ohne zu schreiben — dieselbe Einteilung, nur ohne
  * Wirkung. Das ist der BESTAND, den `upgrade --check` gegen die Versionsgleichheit hält:
  * `added.length > 0` heisst "ein Artefakt fehlt", und das kann eine reine Versionsprüfung
  * prinzipiell nicht sehen, wenn das Paket ein Symlink auf einen Arbeitsbaum ist. Kein
  * zweiter Pfad: eine Funktion, ein Schalter — sonst liefe der Trockenlauf gegen eine andere
  * Einteilung als der Ernstfall und der Bericht wäre wertlos.
  */
-export function syncSkills(repoRoot: string, options: { dry?: boolean } = {}): SkillSyncResult {
-  const dry = options.dry === true;
+export function syncSkills(anfrage: z.infer<typeof SyncSkillsAnfrageSchema>): SkillSyncResult {
+  const { repoRoot, dry = false } = SyncSkillsAnfrageSchema.parse(anfrage);
   const res: SkillSyncResult = { repoRoot, added: [], updated: [], unchanged: [], removed: [] };
   const srcDir = packagedSkillsDir();
   const files = shippedSkillFiles();

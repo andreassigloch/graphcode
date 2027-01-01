@@ -400,7 +400,7 @@ async function main(): Promise<void> {
         process.stderr.write(`graphcode skills: unknown subcommand "${sub ?? ''}"\n\n${USAGE}`);
         process.exit(1);
       }
-      const result = syncSkills(process.cwd());
+      const result = syncSkills({ repoRoot: process.cwd() });
       // stdout stays reserved for the MCP transport — report on stderr.
       process.stderr.write(`graphcode skills sync: ${JSON.stringify(result, null, 2)}\n`);
       process.exit(0);
