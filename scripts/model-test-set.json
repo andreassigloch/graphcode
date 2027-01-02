@@ -4623,7 +4623,7 @@
       ]
     },
     "tests/cr-messung.test.ts": {
-      "hash": "ae3d2de15ae40641",
+      "hash": "355fc060c479732b",
       "liest": [],
       "laedt": [
         "scripts/cr-messung.mjs",
@@ -9676,7 +9676,7 @@
       ]
     },
     "tests/host-shim.test.ts": {
-      "hash": "7b6000eca29d1aae",
+      "hash": "e31264df925a0d29",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12397,7 +12397,7 @@
       ]
     },
     "tests/mcp.context.test.ts": {
-      "hash": "9f38fc8636582eb4",
+      "hash": "22336a5ebd7577a5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12993,7 +12993,7 @@
       ]
     },
     "tests/mcp.impact.test.ts": {
-      "hash": "92fb27d4a31a4c94",
+      "hash": "81687fe58991ada5",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -14034,7 +14034,7 @@
       ]
     },
     "tests/mcp.occ.test.ts": {
-      "hash": "a0e4d65e78184d31",
+      "hash": "7801ca19249c5566",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14144,7 +14144,7 @@
       ]
     },
     "tests/mcp.read-format.test.ts": {
-      "hash": "f942437af65e2da2",
+      "hash": "e3d90bffeee5611b",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14720,7 +14720,7 @@
       ]
     },
     "tests/mcp.stdio-server.test.ts": {
-      "hash": "da93e4ca460aad25",
+      "hash": "4d2b74b956c8a346",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15075,7 +15075,7 @@
       ]
     },
     "tests/mcp.tests-deduction.test.ts": {
-      "hash": "8bdbfa51b1804037",
+      "hash": "029dc81a9678dbef",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -17455,7 +17455,7 @@
       ]
     },
     "tests/mvp-e2e.test.ts": {
-      "hash": "0f769e4516788767",
+      "hash": "db0bc458895f8082",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -19897,7 +19897,7 @@
       ]
     },
     "tests/read-tools.scope.test.ts": {
-      "hash": "6cac8ea84159ad9e",
+      "hash": "335e63f9e7259fee",
       "liest": [],
       "laedt": [
         "beispielgraphen/sigllm-v98.graph.json",
@@ -20003,6 +20003,140 @@
         "src/surface/write.ts",
         "tests/helpers/antwort.ts",
         "tests/helpers/format-e.ts",
+        "tests/helpers/store.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/read-tools.uid.test.ts": {
+      "hash": "eca52a1983e0a804",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
         "tests/helpers/store.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -22104,7 +22238,7 @@
       ]
     },
     "tests/retro-kpi.test.ts": {
-      "hash": "6087e604c7e5a592",
+      "hash": "925eef4e02dcb702",
       "liest": [],
       "laedt": [
         "scripts/retro-kpi.mjs",
@@ -25782,7 +25916,7 @@
       ]
     },
     "tests/smoke.create-harness.test.ts": {
-      "hash": "9c5dac9ab92fbdd8",
+      "hash": "2358ab993fa20381",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -36484,7 +36618,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-context-input.vertrag.test.ts": {
-      "hash": "7069849e4c2006ea",
+      "hash": "7429767f32187b7c",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -36786,7 +36920,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-expand-input.vertrag.test.ts": {
-      "hash": "1cc9652ed3df0083",
+      "hash": "b89ec10f30b3e0a4",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",
@@ -38486,7 +38620,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-impact-input.vertrag.test.ts": {
-      "hash": "dcafe9a330bf5db9",
+      "hash": "dfa2b7f50fe7308f",
       "liest": [],
       "laedt": [
         "src/kernel/call-edges.ts",

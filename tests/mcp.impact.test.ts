@@ -55,7 +55,7 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
   it('(a) graph_impact returns a slice containing the root node', async () => {
     const registry = bindToolsToHarness({ harness });
     const { rootId, nodeCount, formatE } = await registry['graph_impact'].handler({
-      id: 'MOD-kernel',
+      uid: 'MOD-kernel',
       depth: 1,
     });
 
@@ -71,7 +71,7 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
 
     const registry = bindToolsToHarness({ harness });
     const { nodeCount, edgeCount } = await registry['graph_impact'].handler({
-      id: 'MOD-kernel',
+      uid: 'MOD-kernel',
       depth: 1,
     });
 
@@ -83,8 +83,8 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
 
   it('(c) graph_impact depth=2 returns >= nodes than depth=1', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { nodeCount: nc1 } = await registry['graph_impact'].handler({ id: 'MOD-kernel', depth: 1 });
-    const { nodeCount: nc2 } = await registry['graph_impact'].handler({ id: 'MOD-kernel', depth: 2 });
+    const { nodeCount: nc1 } = await registry['graph_impact'].handler({ uid: 'MOD-kernel', depth: 1 });
+    const { nodeCount: nc2 } = await registry['graph_impact'].handler({ uid: 'MOD-kernel', depth: 2 });
 
     // Deeper traversal must not shrink the subgraph
     expect(nc2).toBeGreaterThanOrEqual(nc1);
@@ -92,7 +92,7 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
 
   it('(d) Format-E slice is valid non-empty text', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_impact'].handler({ id: 'MOD-kernel', depth: 1 });
+    const { formatE } = await registry['graph_impact'].handler({ uid: 'MOD-kernel', depth: 1 });
 
     expect(typeof formatE).toBe('string');
     expect(formatE.length).toBeGreaterThan(0);
@@ -105,14 +105,14 @@ describe('TEST-impact-subgraph: graph_impact precision (R6/R12)', () => {
 
     // Depth 1 expansion
     const { nodeCount: nc1 } = await registry['graph_expand'].handler({
-      handle: 'MOD-kernel',
+      uid: 'MOD-kernel',
       branch: 'all',
       depth: 1,
     });
 
     // Depth 2 expansion — must be >= depth 1
     const { nodeCount: nc2, formatE } = await registry['graph_expand'].handler({
-      handle: 'MOD-kernel',
+      uid: 'MOD-kernel',
       branch: 'all',
       depth: 2,
     });
@@ -199,7 +199,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('graph_impact(REQ-A) opens EXACTLY the dependent set {REQ-A, TEST-A, MOD-A} (incoming) — roles from the slice', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { rootId, nodeCount, roles, formatE } = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
+    const { rootId, nodeCount, roles, formatE } = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 1 });
 
     expect(rootId).toBe('REQ-A');
     // Exact set + direction: root + its incoming dependents only, plus the
@@ -218,7 +218,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('graph_impact materializes the depth+1 frontier as blackbox: identity + contract, NO description (§8)', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
+    const { formatE } = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 1 });
 
     // Identity line present in the Blackbox section …
     expect(formatE).toContain('## Blackbox');
@@ -229,7 +229,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('a deeper slice (same function) opens the former ring as whitebox', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { roles, formatE } = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 2 });
+    const { roles, formatE } = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 2 });
 
     expect(roles['FUNC-FAR']).toBe('whitebox');
     expect(formatE).toContain('ring secret'); // description now open
@@ -237,13 +237,13 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('graph_impact(REQ-A) EXCLUDES the pure outgoing dependency (REQ-DEP)', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
+    const { formatE } = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 1 });
     expect(uidsFromFormatE(formatE).has('REQ-DEP')).toBe(false);
   });
 
   it('graph_impact(REQ-A) EXCLUDES the unrelated component (REQ-B, TEST-B)', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
+    const { formatE } = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 1 });
     const present = uidsFromFormatE(formatE);
     expect(present.has('REQ-B')).toBe(false);
     expect(present.has('TEST-B')).toBe(false);
@@ -251,7 +251,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('graph_expand(REQ-A, branch=callers) = incoming dependents only (matches impact direction)', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_expand'].handler({ handle: 'REQ-A', branch: 'callers', depth: 1 });
+    const { formatE } = await registry['graph_expand'].handler({ uid: 'REQ-A', branch: 'callers', depth: 1 });
     const present = uidsFromFormatE(formatE);
     expect(present).toEqual(new Set(['REQ-A', 'TEST-A', 'MOD-A']));
     expect(present.has('REQ-DEP')).toBe(false);
@@ -259,7 +259,7 @@ describe('TEST-impact-subgraph: graph_impact direction = dependents/incoming (CR
 
   it('graph_expand(REQ-A, branch=all) includes BOTH dependents and the outgoing dependency', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_expand'].handler({ handle: 'REQ-A', branch: 'all', depth: 1 });
+    const { formatE } = await registry['graph_expand'].handler({ uid: 'REQ-A', branch: 'all', depth: 1 });
     const present = uidsFromFormatE(formatE);
     // both-direction: dependents (in) + dependency (out)
     expect(present.has('TEST-A')).toBe(true);

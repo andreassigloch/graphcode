@@ -24,7 +24,7 @@ If unscoped, ask for it — do not guess. If the user names a `MOD` or a compone
 ### Step 2 — Structure Analysis → **the chain profile**
 
 Walk the graph's `compose` hierarchy for the scoped target: `SYS → UC → FCHAIN → FUNC` and `MOD → MOD`. Query the live structure over MCP — do NOT invent elements, analyze what exists:
-  - `graph_impact` `{ "id": "<scoped-target-uid>", "depth": 2 }` for the blast-radius slice around the target (Format-E),
+  - `graph_impact` `{ "uid": "<scoped-target-uid>", "depth": 2 }` for the blast-radius slice around the target (Format-E),
   - `graph_elements` `{ "type": "FCHAIN" }` (and `"UC"` / `"FUNC"` / `"MOD"`) to enumerate the in-scope nodes,
   - `graph_get_edges` `{ "uid": "<FCHAIN-uid>", "edgeType": "compose" }` for the chain's member FUNCs,
   - `graph_get_edges` `{ "edgeType": "io" }` for the FLOW wiring; deepen a single branch on demand with `graph_expand`.

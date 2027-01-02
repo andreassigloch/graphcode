@@ -40,7 +40,7 @@ describe('TEST-cr-messung: nach jedem CR-Abschluss eine Zeile Werkzeugnutzung (C
     writeFileSync(
       join(protokolle, 'sitzung-a.jsonl'),
       satz({ message: { role: 'user', content: 'CR-GC-900 umsetzen' } }) +
-        nutzung('mcp__graphcode__graph_impact', { id: 'FUNC-alt' }) +
+        nutzung('mcp__graphcode__graph_impact', { uid: 'FUNC-alt' }) +
         nutzung('Bash', { command: 'grep -rn alt src' }) +
         nutzung('Bash', { command: 'npm test' }) +
         satz({ message: { role: 'user', content: [{ type: 'tool_result', content: 'R docs/cr/open/CR-GC-900-etwas.md -> docs/cr/done/CR-GC-900-etwas.md' }] } }),

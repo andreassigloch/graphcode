@@ -82,8 +82,8 @@ describe('TEST-occ (CR-GC-233): graphVersion on reads, baseVersion check on writ
     const els = (await tools.graph_elements.handler({ limit: 100, format: 'json' })) as { graphVersion: number };
     const node = (await tools.graph_get_node.handler({ uid: 'REQ-occ-a' })) as { graphVersion: number; node: unknown };
     const edges = (await tools.graph_get_edges.handler({ direction: 'both', format: 'json' })) as { graphVersion: number };
-    const impact = (await tools.graph_impact.handler({ id: 'REQ-occ-a', depth: 1 })) as { graphVersion: number };
-    const ctx = (await tools.graph_context.handler({ id: 'REQ-occ-a', depth: 1 })) as { graphVersion: number };
+    const impact = (await tools.graph_impact.handler({ uid: 'REQ-occ-a', depth: 1 })) as { graphVersion: number };
+    const ctx = (await tools.graph_context.handler({ uid: 'REQ-occ-a', depth: 1 })) as { graphVersion: number };
     const readiness = (await tools.graph_readiness.handler({ detail: false })) as { graphVersion: number };
     for (const r of [els, node, edges, impact, ctx, readiness]) expect(r.graphVersion).toBe(1);
     expect(node.node).not.toBeNull();

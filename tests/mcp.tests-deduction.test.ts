@@ -110,7 +110,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
 
   it('(c) wrap proof: the directed resolver prunes within graph_impact’s blast radius — no second traversal (CR-GC-204)', async () => {
     const registry = bindToolsToHarness({ harness });
-    const impact = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
+    const impact = await registry['graph_impact'].handler({ uid: 'REQ-A', depth: 1 });
     const res = await registry['graph_tests'].handler({ changeSet: ['REQ-A'], depth: 1 });
 
     // For a REQ changeset the directed walk degenerates to verify-dependents: a

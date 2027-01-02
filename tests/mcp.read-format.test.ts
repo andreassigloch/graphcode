@@ -121,8 +121,8 @@ describe('CR-GC-748: kein Aktualitäts-Banner im Read-Ergebnis (graph_context + 
     const seeded = (await tools.graph_mutate.handler({ formatE: alsFormatE(STAMPED_SPEC, harness)})) as { success: boolean };
     expect(seeded.success).toBe(true);
 
-    const vorherCtx = (await tools.graph_context.handler({ id: 'REQ-reset', depth: 1 })) as { formatE: string };
-    const vorherImp = (await tools.graph_impact.handler({ id: 'REQ-reset', depth: 1 })) as { formatE: string };
+    const vorherCtx = (await tools.graph_context.handler({ uid: 'REQ-reset', depth: 1 })) as { formatE: string };
+    const vorherImp = (await tools.graph_impact.handler({ uid: 'REQ-reset', depth: 1 })) as { formatE: string };
     expect(vorherCtx.formatE.startsWith('## Nodes')).toBe(true);
     expect(vorherImp.formatE.startsWith('## Nodes')).toBe(true);
 
@@ -132,8 +132,8 @@ describe('CR-GC-748: kein Aktualitäts-Banner im Read-Ergebnis (graph_context + 
     })) as { success: boolean; graphVersion?: number };
     expect(bump.success).toBe(true);
 
-    const nachherCtx = (await tools.graph_context.handler({ id: 'REQ-reset', depth: 1 })) as { formatE: string };
-    const nachherImp = (await tools.graph_impact.handler({ id: 'REQ-reset', depth: 1 })) as { formatE: string };
+    const nachherCtx = (await tools.graph_context.handler({ uid: 'REQ-reset', depth: 1 })) as { formatE: string };
+    const nachherImp = (await tools.graph_impact.handler({ uid: 'REQ-reset', depth: 1 })) as { formatE: string };
     expect(nachherCtx.formatE).toBe(vorherCtx.formatE);
     expect(nachherImp.formatE).toBe(vorherImp.formatE);
     expect(nachherCtx.formatE).not.toContain('STALE-ANALYSIS');

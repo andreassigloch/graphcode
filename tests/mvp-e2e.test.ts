@@ -197,7 +197,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
     const fullNodeCount = harness.getGraph().nodes.length; // SYS/REQ/TEST/MOD acme + REQ-login/TEST-login/MOD-auth = 7
 
     const { rootId, nodeCount, edgeCount, formatE } = await registry['graph_impact'].handler({
-      id: 'REQ-login',
+      uid: 'REQ-login',
       depth: 1,
     });
     expect(rootId).toBe('REQ-login');
@@ -226,7 +226,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
   // ── STEP 5 — IMPACT-BASED SELECTIVE TESTING (UC-efficient-testing) ───────────
   it('5. UC-efficient-testing: the impact slice of the changed REQ identifies the verifying TEST to run', async () => {
     const registry = bindToolsToHarness({ harness });
-    const { formatE } = await registry['graph_impact'].handler({ id: 'REQ-login', depth: 1 });
+    const { formatE } = await registry['graph_impact'].handler({ uid: 'REQ-login', depth: 1 });
 
     // The dependency graph selects the test set: TEST-login is the test to run for REQ-login.
     // (And NOT the unrelated cold-start test — no full-suite re-run.)

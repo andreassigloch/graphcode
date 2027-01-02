@@ -139,7 +139,7 @@ author-logged, blocked on new violations.
 
 1. **Specify** — `graph_mutate` adds requirements, tests, modules and their connections. A REQ with
    no verifying TEST is **rejected** — drift cannot land.
-2. **Know, not grep** — `graph_impact(id)` returns the exact blast radius as a bounded slice, never a
+2. **Know, not grep** — `graph_impact(uid)` returns the exact blast radius as a bounded slice, never a
    full dump. `graph_expand` deepens one branch on demand.
 3. **Implement** — `graph_mutate` updates the node as code lands; the change persists to disk.
 4. **Export** — `graph_export` writes the commit-able model: `docs/graph/<name>.graph.json` (the

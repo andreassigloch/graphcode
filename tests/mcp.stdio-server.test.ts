@@ -133,7 +133,7 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
   it('graph_impact returns a bounded slice, not the full graph (REQ-single-transport / query-precision)', async () => {
     await client.callTool({ name: 'graph_mutate', arguments: { formatE: alsFormatE(VALID_SET), consumerId: 'mcp-it' } });
     const impact = payload<{ nodeCount: number; rootId: string; formatE: string }>(
-      await client.callTool({ name: 'graph_impact', arguments: { id: 'REQ-srv-001', depth: 1 } }),
+      await client.callTool({ name: 'graph_impact', arguments: { uid: 'REQ-srv-001', depth: 1 } }),
     );
     expect(impact.rootId).toBe('REQ-srv-001');
     expect(impact.nodeCount).toBeGreaterThan(0);

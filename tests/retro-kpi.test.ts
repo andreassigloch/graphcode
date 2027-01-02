@@ -84,7 +84,7 @@ describe('TEST-retro-kpi: KPI 1 wird aus dem Sitzungsprotokoll gezaehlt (CR-GC-6
     nutzung('Bash', { command: 'grep -rn alt src' }),                 // VOR dem Fenster
     nutzer('bitte CR-GC-900 umsetzen'),                                 // Fensterbeginn
     nutzung('Bash', { command: 'grep -rn foo src' }),                   // Suche
-    nutzung('mcp__graphcode__graph_impact', { id: 'FUNC-x' }),          // Graph, lesend
+    nutzung('mcp__graphcode__graph_impact', { uid: 'FUNC-x' }),          // Graph, lesend
     nutzung('Bash', { command: 'cat docs/graph/graphcode.graph.json' }),// Doc-Read (Ausgabe, nicht Modell)
     nutzung('Read', { file_path: '/repo/docs/views/rtm.md' }),          // Doc-Read
     nutzung('Read', { file_path: '/repo/src/surface/read.ts' }),        // KEIN Doc-Read: Quelltext

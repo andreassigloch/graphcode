@@ -128,8 +128,8 @@ describe('CR-GC-613: nach einem Schreibzug schneiden die Werkzeuge', () => {
   }, 120_000);
 
   it('graph_context traegt die Prosa des Ankers, seiner REQ und seiner SCHEMA — sonst Kanten', async () => {
-    const tief = await tools.graph_context.handler({ id: ANKER, depth: 2 });
-    const flach = await tools.graph_context.handler({ id: ANKER, depth: 1 });
+    const tief = await tools.graph_context.handler({ uid: ANKER, depth: 2 });
+    const flach = await tools.graph_context.handler({ uid: ANKER, depth: 1 });
     // Die STRUKTUR bleibt vollstaendig: der tiefere Schnitt hat mehr Knoten.
     expect(tief.nodeCount).toBeGreaterThan(flach.nodeCount);
     // Gekuerzt wird mit EINEM Zeichen plus EINER Legende, nicht mit einem Satz je Knoten.
@@ -145,8 +145,8 @@ describe('CR-GC-613: nach einem Schreibzug schneiden die Werkzeuge', () => {
   }, 120_000);
 
   it('CR-GC-624: Ring 2 steht als Rand da — vollstaendig, aber nicht geoeffnet', async () => {
-    const tief = await tools.graph_context.handler({ id: ANKER, depth: 2 });
-    const flach = await tools.graph_context.handler({ id: ANKER, depth: 1 });
+    const tief = await tools.graph_context.handler({ uid: ANKER, depth: 2 });
+    const flach = await tools.graph_context.handler({ uid: ANKER, depth: 1 });
     // Der Rand existiert genau dort, wo es einen zweiten Ring gibt.
     expect(tief.formatE).toContain('## Rand (Ring 2');
     expect(flach.formatE, 'bei depth 1 gibt es keinen Ring 2 — und damit keinen Rand').not.toContain('## Rand');
@@ -161,7 +161,7 @@ describe('CR-GC-613: nach einem Schreibzug schneiden die Werkzeuge', () => {
     // Der Rand traegt Richtung und Kantentyp, nicht nur eine Namensliste.
     expect(randBlock).toMatch(/[A-Z]+-[\w-]+ [a-z]+> [A-Z]/);
     // Deterministisch — zwei Laeufe, gleiche Bytes.
-    expect((await tools.graph_context.handler({ id: ANKER, depth: 2 })).formatE).toBe(tief.formatE);
+    expect((await tools.graph_context.handler({ uid: ANKER, depth: 2 })).formatE).toBe(tief.formatE);
   }, 120_000);
 
   it('die Akzeptanzzahlen — und die eine, die NICHT erreichbar ist', () => {
@@ -225,7 +225,7 @@ describe('CR-GC-621: die Liste antwortet mit Identitaet, der Zweig kuerzt wie de
   }, 120_000);
 
   it('graph_expand antwortet mit Identitaet — gleiche Marke, gleiche Legende', async () => {
-    const e = await tools.graph_expand.handler({ handle: ANKER, branch: 'all', depth: 2 });
+    const e = await tools.graph_expand.handler({ uid: ANKER, branch: 'all', depth: 2 });
     // Die Struktur bleibt vollstaendig: die Zahlen zaehlen die GANZE Nachbarschaft.
     expect(e.nodeCount).toBeGreaterThan(5);
     expect(e.edgeCount).toBeGreaterThan(5);

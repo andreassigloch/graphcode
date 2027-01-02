@@ -75,26 +75,37 @@ export const GraphGetEdgesInputSchema = z.object({
   format: ReadFormatSchema,
 });
 
-export const GraphImpactInputSchema = z.object({
-  id: z.string().describe('Root node uid to compute blast-radius from'),
-  depth: z.number().int().nonnegative().default(1).describe('Traversal depth; 1 = direct neighbors'),
-});
+/**
+ * CR-GC-1272 — die Kennung eines Knotens heißt in jedem Lesewerkzeug `uid`. Streng auch ohne MCP-Grenze:
+ * ein anderer Name wird mit dieser Meldung abgelehnt, nie stillschweigend verworfen oder angenommen.
+ */
+const KNOTEN_ANFRAGE = {
+  error: (befund: { code?: string; keys?: unknown }) =>
+    befund.code === 'unrecognized_keys'
+      ? `Unbekanntes Argument: ${(befund.keys as string[]).join(', ')}. Die Kennung eines Knotens heißt \`uid\`.`
+      : undefined,
+};
 
-export const GraphExpandInputSchema = z.object({
-  handle: z.string().describe('Node uid returned by a previous graph_impact or graph_expand call'),
+export const GraphImpactInputSchema = z.strictObject({
+  uid: z.string().describe('Root node uid to compute blast-radius from'),
+  depth: z.number().int().nonnegative().default(1).describe('Traversal depth; 1 = direct neighbors'),
+}, KNOTEN_ANFRAGE);
+
+export const GraphExpandInputSchema = z.strictObject({
+  uid: z.string().describe('Node uid returned by a previous graph_impact or graph_expand call'),
   branch: z.enum(['callers', 'traces', 'tests', 'all']).default('all'),
   depth: z.number().int().positive().default(2).describe('Depth for this expansion (usually prior_depth + 1)'),
-});
+}, KNOTEN_ANFRAGE);
 
-export const GraphContextInputSchema = z.object({
-  id: z.string().describe('Realization node uid (e.g. a FUNC) to build the definition-of-done context-pack for'),
+export const GraphContextInputSchema = z.strictObject({
+  uid: z.string().describe('Realization node uid (e.g. a FUNC) to build the definition-of-done context-pack for'),
   depth: z
     .number()
     .int()
     .positive()
     .default(1)
     .describe('Spec-closure ring radius; 1 = direct satisfy/io/allocate neighbours + verify back-edge'),
-});
+}, KNOTEN_ANFRAGE);
 
 // Branch → edge-type filter for graph_expand. trace/test branches keep the full
 // Kuzu neighbourhood but prune to the relevant edge types (and the nodes those
@@ -588,7 +599,7 @@ export function bindReadTools(ctx: ToolContext) {
       // CR-GC-365 (Weg b): DIE geteilte Traversierung `impactSlice` aus
       // graph-api-core — dieselbe Funktion, die graph-view-edit rendert.
       // Knotengleich zur frueheren Kuzu-Query (Konformanztest im Paket).
-      const slice = await harness.impact({ rootId: input.id, depth: input.depth });
+      const slice = await harness.impact({ rootId: input.uid, depth: input.depth });
       const open = slice.nodes.filter((n) => n.role !== 'blackbox');
       const openIds = new Set(open.map((n) => n.uid));
       const openGraph: Graph = {
@@ -617,7 +628,7 @@ export function bindReadTools(ctx: ToolContext) {
           ring.map((n) => line(n.uid, n.type, n.name)).join('\n');
       }
       const antwort = {
-        rootId: input.id,
+        rootId: input.uid,
         nodeCount: slice.nodes.length,
         edgeCount: slice.edges.length,
         roles: Object.fromEntries(slice.nodes.map((n) => [n.uid, n.role])),
@@ -633,31 +644,31 @@ export function bindReadTools(ctx: ToolContext) {
     name: 'graph_expand',
     description:
       'Progressively deepen one branch on demand via Kuzu Cypher re-traversal (FUNC-graph-expand / R13). ' +
-      'Pass the node uid as `handle`, the branch (callers=incoming dependents, traces, tests, all=both ' +
+      'Pass the node uid as `uid`, the branch (callers=incoming dependents, traces, tests, all=both ' +
       'directions), and the new depth. No originals store — recomputed from the live Kuzu store. ' +
-      'Prose is carried by the handle, its REQ and its SCHEMA (CR-GC-613/621); graph_get_node for the rest.',
+      'Prose is carried by that node, its REQ and its SCHEMA (CR-GC-613/621); graph_get_node for the rest.',
     inputSchema: GraphExpandInputSchema,
     async handler(raw) {
       const input = GraphExpandInputSchema.parse(raw);
       // callers = incoming dependents; all/traces/tests = full neighbourhood (both),
       // with traces/tests pruned to the relevant edge types afterwards.
       const direction = input.branch === 'callers' ? 'in' : 'both';
-      let subgraph = await harness.subgraph({ rootId: input.handle, depth: input.depth, direction });
-      if (input.branch === 'traces') subgraph = filterByEdgeTypes(subgraph, input.handle, TRACE_EDGE_TYPES);
-      else if (input.branch === 'tests') subgraph = filterByEdgeTypes(subgraph, input.handle, TEST_EDGE_TYPES);
+      let subgraph = await harness.subgraph({ rootId: input.uid, depth: input.depth, direction });
+      if (input.branch === 'traces') subgraph = filterByEdgeTypes(subgraph, input.uid, TRACE_EDGE_TYPES);
+      else if (input.branch === 'tests') subgraph = filterByEdgeTypes(subgraph, input.uid, TEST_EDGE_TYPES);
       // CR-GC-621: IDENTITAET, nicht die Kontext-Regel. `graph_context` nimmt REQ und SCHEMA aus,
       // weil man aus ihrem Wortlaut den Anker BAUT; `graph_expand` vertieft einen Blast-Radius (R13)
       // und beantwortet, WAS dranhaengt — geoeffnet wird danach, mit `graph_context`/`graph_get_node`.
       // Gemessen am sigllm-Golden (Anker FUNC-execute-agent-run-persist-state, depth 2): die
       // Kontext-Regel spart hier 12 % (5.735 → 5.038), die Identitaet 50 % (→ 2.852). Zwei Regeln,
       // zwei Fragen — keine dritte. Die Knoten- und Kantenzahlen bleiben die der GANZEN Nachbarschaft.
-      const gekuerzt = { ...subgraph, nodes: nurIdentitaet(subgraph.nodes, input.handle) };
+      const gekuerzt = { ...subgraph, nodes: nurIdentitaet(subgraph.nodes, input.uid) };
       const legende = gekuerzt.nodes.some((n) => n.description === AUSSENRING_MARKE)
         ? `${KUERZUNGS_LEGENDE}\n`
         : '';
       const formatE = legende + SE_FORMAT_E_CODEC.serialize(gekuerzt, { omitProvenance: true }); // CR-GC-373: Agenten-Sicht
       const antwort = {
-        handle: input.handle,
+        handle: input.uid,
         nodeCount: subgraph.nodes.length,
         edgeCount: subgraph.edges.length,
         formatE,
@@ -683,22 +694,22 @@ export function bindReadTools(ctx: ToolContext) {
     async handler(raw) {
       const input = GraphContextInputSchema.parse(raw);
       const graph = harness.getGraph();
-      const { slice, missingRefs } = buildContextSlice(graph, input.id, input.depth);
+      const { slice, missingRefs } = buildContextSlice(graph, input.uid, input.depth);
       // CR-GC-624: der Innenring ist die Scheibe EINE Stufe flacher — bei `depth: 1` ist das die
       // ganze Scheibe, der Rand bleibt leer und die Antwort byte-gleich zu vorher.
       const innenIds = new Set(
-        (input.depth > 1 ? buildContextSlice(graph, input.id, input.depth - 1).slice : slice).nodes.map((n) => n.uid),
+        (input.depth > 1 ? buildContextSlice(graph, input.uid, input.depth - 1).slice : slice).nodes.map((n) => n.uid),
       );
       const { innen, rand } = schneideRand(slice, innenIds);
       // CR-GC-373: Agenten-Sicht.
-      const gekuerzt = kuerzeAussenring(innen, input.id);
+      const gekuerzt = kuerzeAussenring(innen, input.uid);
       const legende = gekuerzt.nodes.some((n) => n.description === '…') ? `${KUERZUNGS_LEGENDE}\n` : '';
       const formatE =
         legende +
         SE_FORMAT_E_CODEC.serialize(gekuerzt, { omitProvenance: true }) +
         (rand ? `\n\n${RAND_UEBERSCHRIFT}\n${rand}` : '');
       const antwort = {
-        rootId: input.id,
+        rootId: input.uid,
         nodeCount: slice.nodes.length,
         edgeCount: slice.edges.length,
         missingRefs,

@@ -311,7 +311,7 @@ export async function messeJob(job, repo = REPO) {
       if (n.role !== 'blackbox') offen.add(n.uid);
     }
     const context = new Set(seeds);
-    for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ id: s, depth: 1 })).formatE)) context.add(u);
+    for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ uid: s, depth: 1 })).formatE)) context.add(u);
     const ergebnis = jobErgebnis(job, { G: graph.nodes.length, impact, context, vorhanden });
     const draussen = job.geaendert.filter((u) => !job.seeds.includes(u));
     const vereint = (basis, dazu) => new Set([...basis, ...dazu]);
