@@ -2136,6 +2136,24 @@
       "commitRef": "7140499"
     },
     {
+      "id": "CR-GC-1274",
+      "type": "CR",
+      "name": "Geänderte Vorgaben einer Box brauchen eine Meldung im CR",
+      "description": "docs/cr/open/CR-GC-1274-gea-nderte-vorgaben-einer-box-brauchen-e.md"
+    },
+    {
+      "id": "CR-GC-1275",
+      "type": "CR",
+      "name": "Testauswahl: fehlende Messung nie still grün, auch wenn nur Tests geändert sind",
+      "description": "docs/cr/open/CR-GC-1275-testauswahl-fehlende-messung-nie-still-g.md"
+    },
+    {
+      "id": "CR-GC-1276",
+      "type": "CR",
+      "name": "20 Testfälle ohne Bindung: binden, schreiben oder als offen ausweisen",
+      "description": "docs/cr/open/CR-GC-1276-20-testfa-lle-ohne-bindung-binden-schrei.md"
+    },
+    {
       "id": "CR-GC-128",
       "type": "CR",
       "name": "Repo-abgeleiteter Member-Name + README-Setup",
@@ -40821,6 +40839,131 @@
       "type": "relation"
     },
     {
+      "source": "CR-GC-1274",
+      "target": "FUNC-rahmen-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1274",
+      "target": "REQ-rahmen-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1275",
+      "target": "FUNC-testauswahl-pruefen",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1275",
+      "target": "REQ-auswahl-folgt-ladung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-abstraction",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-agent-loop-executes-skill",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-benchmark-harness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-cache-layering",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-code-quality",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-docs-taxonomy",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-gate-survives-rule-failure",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-interface-change-escalation",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-interface-change-names-dependents",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-loop-convergence-monitor",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-loop-round-log",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-measurement-vector-contract-tested",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-post-capture",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-responsiveness",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-risk-client-holds-stale-tool-list",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-risk-skill-instructs-rejected-move",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-stage-names-enumerated",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-steering-delta-in-answer-tested",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-steering-promise-one-owner",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-target-state",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1276",
+      "target": "REQ-versioned-cache",
+      "type": "relation"
+    },
+    {
       "source": "CR-GC-128",
       "target": "FUNC-serve-stdio",
       "type": "relation"
@@ -76091,5 +76234,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2679
+  "graphVersion": 2683
 }
