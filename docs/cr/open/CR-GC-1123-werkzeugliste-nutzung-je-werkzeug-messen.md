@@ -40,6 +40,7 @@ mit kürzerer Beschreibung noch richtig wählt und aufruft.
    nicht mehr aus der Liste erfährt und wo er es stattdessen liest (`graph_help`, `graph_authoring_guide`).
    Erste Kandidaten aus der Messung oben: die Beschreibungen von `graph_test_report` und
    `graph_get_edges`, zusammen geschätzt 700 Zeichen.
+   Dazu `graph_generate` (1 914 Zeichen, kein Aufruf seit mehreren Wochen laut Werkzeugbericht in aise-bok).
 4. **Werkzeuge mit Ersatz benennen.** `graph_expand` gegen `graph_get_edges` (ITEM-2026-1822): Nutzung
    und Ersatz aus Schritt 1 belegen.
 5. **Wirkung prüfen.** Für jede vorgeschlagene Kürzung ein Vergleich vorher und nachher: wählt der
@@ -72,6 +73,7 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Bleibt `graph_generate`, obwohl es lange niemand aufrief? | Ja, mit kürzerer Beschreibung (Autor, 2027-01-02) | Der Skill se:generate braucht es für den Kaltstart eines Modells; die lange Beschreibung kostet jede Sitzung Platz |
 
 ## Im Bau entschieden
 
