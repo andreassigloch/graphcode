@@ -2113,6 +2113,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1263",
+      "type": "CR",
+      "name": "Spike: welche Änderung an Testfall oder Anforderung fällt heute auf",
+      "description": "docs/cr/done/CR-GC-1263-spike-welche-a-nderung-an-testfall-oder-.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-127",
       "type": "CR",
       "name": "graph_export als MCP-Tool — Agent-Loop ueber MCP geschlossen",
@@ -76067,5 +76074,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2673
+  "graphVersion": 2675
 }
