@@ -1,8 +1,8 @@
 // TEST-vertragstest-paket-export — dasselbe Symbol in mehreren Exports eines Pakets (CR-GC-1223).
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { erzeugeVertragstests } from '../src/projections/vertragstest.js';
@@ -28,6 +28,9 @@ describe('erzeugeVertragstests: dasselbe Symbol in mehreren Exports (CR-GC-1223)
 
   beforeAll(() => {
     repo = mkdtempSync(join(tmpdir(), 'gc-vertragstest-export-'));
+    // Wie jedes Zielrepo hat es ein Zod: der Erzeuger rechnet den Hash damit (CR-GC-1273).
+    mkdirSync(join(repo, 'node_modules'));
+    symlinkSync(resolve('node_modules/zod'), join(repo, 'node_modules/zod'));
   });
   afterAll(() => rmSync(repo, { recursive: true, force: true }));
 

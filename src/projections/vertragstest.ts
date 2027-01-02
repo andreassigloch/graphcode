@@ -26,7 +26,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, posix, relative } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, join, posix, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { AusdruckFehler, liesAusdruck, type Ausdruck } from './vertrag-ausdruck.js';
@@ -828,6 +829,9 @@ export function testVonHand(v: { id: string; file: string }, punkte: readonly st
 
 type CodeVertrag = Extract<VertragstestSatz[number], { symbol: string }>;
 
+/** Was der Erzeuger vom Zod des Ziel-Repos braucht. */
+type ZielZod = Pick<typeof z, 'toJSONSchema'>;
+
 /** Liest ein Teilschema ueber den Weg von der Wurzel; dient dem Enum-Fall (CR-GC-987). */
 const ENUM_HELFER = [
   `interface Z { _zod: { def: Record<string, unknown> } }`,
@@ -857,10 +861,11 @@ function quelltext(v: unknown, erwartung: boolean): string {
 /**
  * Hash der Form eines Schemas (CR-GC-1066): sha256 ueber `z.toJSONSchema`. Wertelisten (enum, literal, Varianten)
  * gehoeren zur Form. Was JSON-Schema nicht darstellt (Funktionen), steht als `{}` in der Form (`unrepresentable: 'any'`).
- * Der erzeugte Test rechnet mit demselben Ausdruck; beide muessen identisch bleiben.
+ * Der erzeugte Test rechnet mit demselben Ausdruck; beide muessen identisch bleiben. `zod` ist deshalb das
+ * des Ziel-Repos (`zielZod`): zwischen zwei Zod-Versionen unterscheidet sich die JSON-Form (CR-GC-1273).
  */
-export function inhaltHash(schema: unknown): string {
-  return createHash('sha256').update(JSON.stringify(z.toJSONSchema(schema as z.ZodType, { unrepresentable: 'any' }))).digest('hex');
+export function inhaltHash(schema: unknown, zod: ZielZod): string {
+  return createHash('sha256').update(JSON.stringify(zod.toJSONSchema(schema as z.ZodType, { unrepresentable: 'any' }))).digest('hex');
 }
 
 /** Der Text der vitest-Datei fuer ein SCHEMA; `hash` ist `inhaltHash` des Schemas beim Erzeugen. */
@@ -905,6 +910,26 @@ const exportZiel = (v: unknown): string | undefined => {
   const z = o?.default ?? o?.import;
   return typeof z === 'string' ? z : undefined;
 };
+
+/**
+ * Das `z`, das der erzeugte Test mit `import { z } from 'zod'` laedt: vom Ort des Ziel-Repos aufgeloest.
+ * Kein Rueckgriff auf das Zod von graphcode; ohne passendes Zod bricht der Aufruf ab (CR-GC-1273).
+ */
+async function zielZod(root: string): Promise<ZielZod> {
+  let manifest: string;
+  try {
+    manifest = createRequire(join(root, 'package.json')).resolve('zod/package.json');
+  } catch {
+    throw new Error(`kein Zod im Zielrepo ${root}: der erzeugte Vertragstest laedt 'zod' von dort. Installiere zod 4 im Zielrepo.`);
+  }
+  const pj = JSON.parse(readFileSync(manifest, 'utf8')) as { version: string; exports?: Record<string, unknown> };
+  const einstieg = exportZiel(pj.exports?.['.']);
+  const zod = einstieg ? ((await laden(join(dirname(manifest), einstieg))).z as Partial<ZielZod> | undefined) : undefined;
+  if (typeof zod?.toJSONSchema !== 'function') {
+    throw new Error(`Zod ${pj.version} im Zielrepo (${dirname(manifest)}) hat kein z.toJSONSchema: der erzeugte Vertragstest braucht zod 4.`);
+  }
+  return zod as ZielZod;
+}
 
 /**
  * Der Paket-Spezifikator eines external-SCHEMA. Aus `packages/<name>/src/<pfad>.ts` wird `dist/<pfad>.js`;
@@ -956,10 +981,13 @@ async function loeseAuf(
 /**
  * Schreibt je SCHEMA `<id>.vertrag.test.ts` nach `zielDir`, fuer eine Vertragsdatei den Test von Hand
  * `<id>.vertrag.md` (CR-GC-965). Ein Paket-SCHEMA wird aus `<root>/node_modules` geladen (CR-GC-981).
- * Ein Fehler je SCHEMA bricht den Lauf nicht ab; er steht im Bericht.
+ * Ein Fehler je SCHEMA bricht den Lauf nicht ab; er steht im Bericht. Fehlt das Zod des Ziel-Repos,
+ * bricht der Lauf ab, bevor eine Datei entsteht.
  */
 export async function erzeugeVertragstests({ satz, root, zielDir }: z.infer<typeof VertragstestAnfrageSchema>): Promise<VertragstestBericht> {
   VertragstestSatzSchema.parse(satz);
+  // Ein Satz nur aus Vertragsdateien (`.md`) rechnet keinen Hash und braucht kein Zod.
+  const zod = satz.some((e) => 'symbol' in e) ? await zielZod(root) : undefined;
   mkdirSync(zielDir, { recursive: true });
   const bericht: VertragstestBericht = [];
   for (const e of satz) {
@@ -983,7 +1011,7 @@ export async function erzeugeVertragstests({ satz, root, zielDir }: z.infer<type
       const datei = join(zielDir, `${e.id}.vertrag.test.ts`);
       const imp = relative(zielDir, join(root, e.file)).replace(/\.ts$/, '.js');
       const importPfad = aufgeloest ? aufgeloest.spezifikator : imp.startsWith('.') ? imp : './' + imp;
-      writeFileSync(datei, testDatei(e, importPfad, aufgenommen, inhaltHash(S)));
+      writeFileSync(datei, testDatei(e, importPfad, aufgenommen, inhaltHash(S, zod as ZielZod)));
       bericht.push({ schema: e.id, datei: relative(root, datei), faelle: aufgenommen.length, verworfen, begrenzt });
     } catch (err) {
       bericht.push({ schema: e.id, fehler: err instanceof Error ? err.message : String(err) });

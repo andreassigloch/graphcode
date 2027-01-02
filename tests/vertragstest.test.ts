@@ -236,12 +236,12 @@ describe('erzeugeFaelle: Wertregeln (CR-GC-987)', () => {
       { weg: [['options', 1], ['shape', 'art']], liste: ['b'], feld: 'values' },
     ]);
     expect(namen(f)).toEqual(expect.arrayContaining(['Variante 1: lehnt ab: art außerhalb des Enums']));
-    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', f, inhaltHash(U));
+    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', f, inhaltHash(U, z));
     expect(text).toContain('_zod.def.values');
   });
   it('die erzeugte Datei bestätigt die Werteliste und lässt sich gegen ein um einen Wert erweitertes Enum rot sehen', async () => {
     const E = z.strictObject({ art: z.enum(['a', 'b']) });
-    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', erzeugeFaelle(E).aufgenommen, inhaltHash(E));
+    const text = testDatei({ id: 'SCHEMA-x', file: 'x.ts', symbol: 'S' }, './x.js', erzeugeFaelle(E).aufgenommen, inhaltHash(E, z));
     expect(text).toContain(`.toEqual(["a","b"])`);
     expect(text).toContain(`"shape","art"`);
   });
@@ -293,7 +293,7 @@ describe('testVonHand', () => {
 describe('testDatei', () => {
   it('schreibt einen vitest-Rumpf je Fall mit dem Kopf des Verbs', () => {
     const { aufgenommen } = erzeugeFaelle(S);
-    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', aufgenommen, inhaltHash(S));
+    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', aufgenommen, inhaltHash(S, z));
     expect(t.split('\n')[0]).toContain('erzeugt aus dem Modell (graphcode vertragstest) — SCHEMA-x → src/x.ts#S');
     expect(t).toContain("import { S as S } from '../src/x.js';");
     expect(t.match(/ {2}it\(/g)).toHaveLength(aufgenommen.length + 1); // + „Inhalt unverändert“ (CR-GC-1066)
@@ -469,7 +469,7 @@ describe('erzeugeFaelle: Wurzel ohne Objekt (CR-GC-989)', () => {
   });
   it('z.void als Wurzel erzeugt eine Testdatei, die undefined parst', () => {
     const { aufgenommen } = erzeugeFaelle(z.void());
-    const text = testDatei({ id: 'SCHEMA-void', file: 'src/x.ts', symbol: 'VoidSchema' }, '../../src/x.js', aufgenommen, inhaltHash(z.void()));
+    const text = testDatei({ id: 'SCHEMA-void', file: 'src/x.ts', symbol: 'VoidSchema' }, '../../src/x.js', aufgenommen, inhaltHash(z.void(), z));
     expect(text).toContain('S.parse(undefined)');
     expect(text).toContain('toBe(false)');
   });
@@ -507,14 +507,14 @@ describe('erzeugeFaelle: Funktionen und offene Objekte (CR-GC-990)', () => {
     expect(n).toContain('lehnt ab: unbekanntes Zusatzfeld');
   });
   it('die Datei schreibt die Funktion als `fn` und erwartet `expect.any(Function)` statt der Parse-Kopie', () => {
-    const t = testDatei({ id: 'SCHEMA-f', file: 'src/f.ts', symbol: 'S' }, '../../src/f.js', aufgenommen, inhaltHash(F));
+    const t = testDatei({ id: 'SCHEMA-f', file: 'src/f.ts', symbol: 'S' }, '../../src/f.js', aufgenommen, inhaltHash(F, z));
     expect(t).toContain('const fn = ');
     expect(t).toContain('S.parse({"aufruf":fn,"name":"beispiel"})).toEqual({"aufruf":expect.any(Function),"name":"beispiel"})');
     expect(t).toContain('S.safeParse({"aufruf":"__falsch__","name":"beispiel"}).success');
     expect(t).not.toContain('undefined');
   });
   it('eine Datei ohne Funktion bekommt kein `fn`', () => {
-    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', erzeugeFaelle(S).aufgenommen, inhaltHash(S));
+    const t = testDatei({ id: 'SCHEMA-x', file: 'src/x.ts', symbol: 'S' }, '../src/x.js', erzeugeFaelle(S).aufgenommen, inhaltHash(S, z));
     expect(t).not.toContain('const fn');
   });
   it('eine Klasseninstanz mit Methoden am Prototyp erfüllt das Objekt mit Funktionsfeldern', () => {

@@ -44901,7 +44901,7 @@
       ]
     },
     "tests/vertragstest-paket-export.test.ts": {
-      "hash": "a9ecfd14992da353",
+      "hash": "6eccfa25245bdcb4",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -44911,13 +44911,39 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertragstest.test.ts": {
-      "hash": "97d8f47c496962ae",
+    "tests/vertragstest-ziel-zod.test.ts": {
+      "hash": "e8d0d4ffe2696095",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
-        "src/kernel/measure/test-selection.ts",
-        "src/projections/test-selection-audit.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/vertrag-ausdruck.ts",
+        "src/projections/vertragstest.ts",
+        "src/surface/vertragstest-verb.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertragstest.test.ts": {
+      "hash": "37b0b00fd55e3375",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/workspace.ts",
         "src/projections/vertrag-ausdruck.ts",
         "src/projections/vertragstest.ts",
         "src/surface/vertragstest-verb.ts",

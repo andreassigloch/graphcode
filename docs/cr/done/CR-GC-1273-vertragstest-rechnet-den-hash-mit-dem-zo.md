@@ -19,8 +19,10 @@ Der Erzeuger rechnet mit dem Zod, das auch der erzeugte Test lädt.
 
 ## Abnahme
 
-- [ ] `graphcode vertragstest SCHEMA-werkzeugbericht` im Link-Modus aus aise-bok erzeugt einen Test, der sofort grün ist (heute rot).
-- [ ] Die Vertragstests von graphcode bleiben unverändert.
+- [x] `graphcode vertragstest SCHEMA-werkzeugbericht` im Link-Modus aus aise-bok erzeugt einen Test, der sofort grün ist (heute rot).
+      Belegt an einer Kopie von aise-bok (Zod 4.6.7), graphcode aus dem Arbeitsordner (Zod 4.4.3): alter Stand 1 rot („Inhalt unverändert“), neuer Stand 138 von 138 grün.
+- [x] Die Vertragstests von graphcode bleiben unverändert.
+      Belegt an 21 neu erzeugten Dateien unter `tests/vertrag/`: kein Unterschied.
 
 ## Nicht in diesem CR
 
@@ -32,12 +34,17 @@ Der Erzeuger rechnet mit dem Zod, das auch der erzeugte Test lädt.
 
 _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
 
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- Aufgelöst wird von der Wurzel des Zielrepos, nicht vom Ordner der Testdatei (`--ziel`): Der CR nennt das Zielrepo.
+- Geladen wird der ESM-Einstieg (`exports['.'].import`), also dieselbe Modulinstanz, die das Schema lädt; `require` hätte den CJS-Build geladen.
+- Fehlt das Zod oder kennt es `z.toJSONSchema` nicht (Zod 3), bricht der ganze Aufruf ab, bevor eine Datei entsteht. Ein Satz nur aus Vertragsdateien (`.md`) braucht kein Zod.
+- `inhaltHash` verlangt das Zod als Parameter ohne Vorgabewert, damit kein stiller Rückgriff auf das eigene möglich bleibt.
+- Im Test steht eine Nachbildung mit abweichendem `toJSONSchema` für die zweite Zod-Version: Eine echte liegt nicht in den Abhängigkeiten von graphcode.
+- Die übrigen Werte im erzeugten Test (Beispiele, Ausgaben, Wertelisten) kommen schon aus dem Zod des Schemas selbst (`_zod.def`, `safeParse`); `toJSONSchema` war die einzige Stelle mit dem Zod von graphcode.
+- `tests/vertragstest-paket-export.test.ts`: Das Wegwerf-Repo bekommt ein Zod, wie jedes Zielrepo eines hat.
 
 ---
 
