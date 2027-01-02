@@ -25,6 +25,19 @@ describe('kongruenz: Bindungsquote und Code-Urteil', () => {
     expect(binding(graph)).toEqual({ leafFuncs: 3, bound: 2, pct: 67 });
   });
 
+  it('eine FUNC mit `external: true` zaehlt nicht mit — ihr Code liegt nicht im Repo (wie R-20)', () => {
+    const graph = {
+      elements: [
+        { id: 'FUNC-a', type: 'FUNC', realRef: { file: 'src/a.ts' } },
+        { id: 'FUNC-fremd', type: 'FUNC', external: true },
+        { id: 'FUNC-fremd-attribut', type: 'FUNC', attributes: { external: true } },
+        { id: 'FUNC-offen', type: 'FUNC', external: false },
+      ],
+      traces: [],
+    };
+    expect(binding(graph)).toEqual({ leafFuncs: 2, bound: 1, pct: 50 });
+  });
+
   it('das Code-Urteil ist dreiwertig und nennt IMMER seine Reichweite', () => {
     const graph = { elements: [{ id: 'FUNC-a', type: 'FUNC', realRef: { file: 'src/a.ts' } }], traces: [] };
     const reichweite = { endpoints: 10, assigned: 9 };

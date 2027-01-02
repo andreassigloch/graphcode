@@ -45,7 +45,10 @@ export type Bindung = z.infer<typeof BindungSchema>;
 export type CodeVerdict = z.infer<typeof CodeVerdictSchema>;
 export type CodeUrteil = CodeVerdict['verdict'];
 
-/** Bindungsquote der BLATT-FUNC: ein Elter ohne realRef ist keine Luecke, seine Kinder tragen die Bindung. */
+/**
+ * Bindungsquote der BLATT-FUNC: ein Elter ohne realRef ist keine Luecke, seine Kinder tragen die Bindung.
+ * Eine FUNC mit `external: true` zaehlt nicht mit: ihr Code liegt nicht im Repo, dieselbe Ausnahme wie in R-20.
+ */
 export function binding(graph: KongruenzGraph): Bindung {
   const at = (e: KongruenzElement, k: string): unknown => (e as unknown as Record<string, unknown>)[k] ?? e.attributes?.[k];
   const kinder = new Map<string, string[]>();
@@ -56,7 +59,7 @@ export function binding(graph: KongruenzGraph): Bindung {
   }
   const typeOf = new Map(graph.elements.map((e) => [e.id, e.type]));
   const funcs = graph.elements.filter((e) => e.type === 'FUNC');
-  const leaves = funcs.filter((f) => !(kinder.get(f.id) ?? []).some((c) => typeOf.get(c) === 'FUNC'));
+  const leaves = funcs.filter((f) => at(f, 'external') !== true && !(kinder.get(f.id) ?? []).some((c) => typeOf.get(c) === 'FUNC'));
   const bound = leaves.filter((f) => at(f, 'realRef') != null);
   return { leafFuncs: leaves.length, bound: bound.length, pct: leaves.length ? Math.round((100 * bound.length) / leaves.length) : null };
 }
