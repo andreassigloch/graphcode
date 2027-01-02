@@ -24270,7 +24270,7 @@
       ]
     },
     "tests/skill-bau-lauf-vor-uebergabe.test.ts": {
-      "hash": "3d1b6f9613305826",
+      "hash": "422dbf565d141c85",
       "liest": [
         "CLAUDE.md"
       ],
@@ -24306,10 +24306,38 @@
         ".claude/commands/se/top-level.md",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/workspace.ts",
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/wissensdatei.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/skill-bau-marken-vor-einhaengen.test.ts": {
+      "hash": "1e5381554192166a",
+      "liest": [],
+      "laedt": [
+        ".claude/commands/se-bau.md",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

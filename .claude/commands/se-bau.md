@@ -1,7 +1,7 @@
 ---
 name: se-bau
-version: 26
-description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, prüft die Fehlerzahl, schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, schreibt das Modell seines CR selbst (erst dryRun, dann echt), setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke, nennt jede Annahme und schreibt den vollen Bericht in eine Datei (höchstens 10 Zeilen Meldung). Fester Teil jedes Bauauftrags an einen Agenten.
+version: 27
+description: Bau eines CR in zwei Rollen — Koordinator (Sitzung eines Strangs) startet je CR einen Agenten, prüft vor dem Einhängen Fehlerzahl, Marken und Kettenbewertbarkeit, schließt jeden CR beim Einhängen mit einem Commit; Umsetzer (Agent) baut aus dem Ausschnitt graph_context, schreibt das Modell seines CR selbst (erst dryRun, dann echt), setzt Werte nach Werteklasse, hält das Vertragspaket ein, stoppt bei jeder Lücke, nennt jede Annahme und schreibt den vollen Bericht in eine Datei (höchstens 10 Zeilen Meldung). Fester Teil jedes Bauauftrags an einen Agenten.
 ---
 
 # se-bau — der Umsetzer nimmt nichts an, der Koordinator schließt beim Einhängen
@@ -34,6 +34,12 @@ Die Sitzung des Strangs koordiniert und baut nichts selbst; sie schreibt keinen 
    Stoppe und melde nur, wenn `graphcode merge` einen Zug als `conflicted` ablehnt: Zwei Stränge haben dieselbe Stelle des
    Modells unvereinbar geändert. Jeden anderen Konflikt löst du wie in jedem Repo. Ohne Konflikt in `docs/graph/` genügt
    `npx graphcode reseed`. Du hängst nur ein, wenn die Fehlerzahl von `rules_get_violations` nicht über der des Hauptzweigs liegt.
+   Marken und Ketten vergleichst du im Arbeitsordner, sobald der aufgesetzte Snapshot committet ist, mit `graph_readiness({ verlauf: 10 })`:
+   Der letzte Eintrag in `verlauf.states` ist der CR, der Hauptzweig der Eintrag, dessen `hash`
+   `git log -1 --format=%H <Hauptzweig> -- 'docs/graph/*.graph.json'` nennt (`<Hauptzweig>`: der Zweig in der ersten Zeile von `git worktree list`).
+   Vergleiche `marks` und `chains` (`measurable` von `total`). Fällt eine Marke oder der Anteil bewertbarer Ketten, nennt der CR
+   unter „Im Bau entschieden“ Regel, Element und Grund: je gefallener Marke aus `marks[].holding` von `graph_readiness({ detail: true })`
+   (die Antwort ist groß, lies nur diese Liste), je Kette mit `measurable: false` die `reasons` aus `graph_metrics`. Gesperrt wird dadurch nichts.
    Nach dem Einhängen ziehst du den Store im Hauptordner mit `reseed` nach.
 4. **Beim Einhängen schließen, am Abend ausrollen:** Vor dem Einhängen rufst du im Arbeitsordner `npx cr close`.
    `cr close` stellt bereit und committet nicht; danach folgt ein Commit je CR mit Code, Test, Modell, CR-Datei und der CR-Nummer

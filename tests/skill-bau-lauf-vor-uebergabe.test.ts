@@ -18,8 +18,8 @@ const umsetzer = bau.split(/^## /m).find((t) => /^Umsetzer/.test(t)) ?? '';
 const claude = readFileSync(join(wurzel, 'CLAUDE.md'), 'utf8');
 
 describe('se-bau und die Vorlagen: ein Lauf vor der Übergabe (CR-GC-1202)', () => {
-  it('se-bau Version 26', () => {
-    expect(bau).toMatch(/^version: 26$/m);
+  it('se-bau Version 27', () => {
+    expect(bau).toMatch(/^version: 27$/m);
   });
   it('CR-GC-1204 — Koordinator: der Auftrag nennt die passenden Einträge der Wissensdatei', () => {
     const koordinator = bau.split(/^## /m).find((t) => /^Koordinator/.test(t)) ?? '';
