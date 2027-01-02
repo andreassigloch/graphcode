@@ -2203,7 +2203,8 @@
       "id": "CR-GC-1276",
       "type": "CR",
       "name": "20 Testfälle ohne Bindung: binden, schreiben oder als offen ausweisen",
-      "description": "docs/cr/open/CR-GC-1276-20-testfa-lle-ohne-bindung-binden-schrei.md"
+      "description": "docs/cr/done/CR-GC-1276-20-testfa-lle-ohne-bindung-binden-schrei.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-128",
@@ -24248,7 +24249,13 @@
       "type": "TEST",
       "name": "Abnahme Abstraktion",
       "description": "Konzept: FUNC- und MOD-View zeigen je Ebene Blackboxen mit Schnittstellen, keine Ebene reisst die Breitenregeln, eine Funktion ist ohne das Innenleben ihrer Nachbarn verstehbar. Nachweis am Selbstmodell und an einem zweiten Repo.",
-      "concept": true
+      "concept": true,
+      "testRefs": [
+        {
+          "file": "tests/manuell/abstraction.md",
+          "tool": "manuell"
+        }
+      ]
     },
     {
       "id": "TEST-advisory-roundtrip-latency",
@@ -24308,7 +24315,13 @@
       "id": "TEST-agent-loop-executes-skill",
       "type": "TEST",
       "name": "Ablaufsteuerung fuehrt Anleitung aus (Messlauf)",
-      "description": "Messlauf: die Ablaufsteuerung bekommt einen Auftrag, ruft den Skill auf und fuehrt ihn aus; geprueft wird am Audit, dass jede Aenderung ueber graph_mutate lief und die gerufenen Werkzeuge in der Anleitung stehen. Realisierungsunabhaengig: dieselbe Pruefung fuer LLM- und Code-Schleife."
+      "description": "Messlauf: die Ablaufsteuerung bekommt einen Auftrag, ruft den Skill auf und fuehrt ihn aus; geprueft wird am Audit, dass jede Aenderung ueber graph_mutate lief und die gerufenen Werkzeuge in der Anleitung stehen. Realisierungsunabhaengig: dieselbe Pruefung fuer LLM- und Code-Schleife.",
+      "testRefs": [
+        {
+          "file": "tests/manuell/agent-loop-executes-skill.md",
+          "tool": "manuell"
+        }
+      ]
     },
     {
       "id": "TEST-antwort-help-get-node-am-handler",
@@ -24419,7 +24432,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24679,14 +24692,23 @@
       "id": "TEST-capture",
       "type": "TEST",
       "name": "Interaktive-Erfassung-Test",
-      "description": "Agent-Kandidaten laufen im suggest-Tier durchs Gate (kein auto-apply). (FCHAIN-capture)",
+      "description": "Werkzeug graph_mutate am echten Store: ein aus Text gebildeter Kandidat als Format-E landet, ein regelverletzender wird vom Gate geblockt und landet nicht.",
       "status": "open",
       "created_at": "2026-06-16T00:00:00.000Z",
       "method": "test",
       "concept": true,
       "level": "integration",
       "tool": "vitest",
-      "constraint": "suggest-tier"
+      "constraint": "suggest-tier",
+      "testRefs": [
+        {
+          "file": "tests/capture.post-capture.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:59:51.165Z"
+        }
+      ]
     },
     {
       "id": "TEST-claude-md-cr-knoten",
@@ -24699,7 +24721,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24730,7 +24752,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24746,7 +24768,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24859,7 +24881,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -24873,7 +24895,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24881,14 +24903,23 @@
       "id": "TEST-code-quality",
       "type": "TEST",
       "name": "Code-Quality-Gate-Test",
-      "description": "Regelverletzende Änderung wird vom Gate geblockt; konformer Graph bleibt driftfrei.",
+      "description": "Derselbe regelverletzende Zug, als Werkzeugaufruf eines Agenten und direkt am Gate, wird mit demselben Befund geblockt und hinterlaesst nichts.",
       "status": "open",
       "created_at": "2026-06-16T00:00:00.000Z",
       "method": "test",
       "concept": true,
       "level": "acceptance",
       "tool": "harness + benchmark",
-      "constraint": "Disk-Kuzu, V3_RULES; vs classic"
+      "constraint": "Disk-Kuzu, V3_RULES; vs classic",
+      "testRefs": [
+        {
+          "file": "tests/gate.code-quality.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:59:51.165Z"
+        }
+      ]
     },
     {
       "id": "TEST-codec-validation",
@@ -24918,7 +24949,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24933,7 +24964,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -24978,7 +25009,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25034,7 +25065,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25071,7 +25102,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25203,7 +25234,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25244,7 +25275,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25259,7 +25290,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25289,7 +25320,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25385,7 +25416,16 @@
       "id": "TEST-gate-survives-rule-failure",
       "type": "TEST",
       "name": "Gate nach Regelfehler weiter bereit",
-      "description": "Eine werfende Regel fuehrt zur Ablehnung mit Grund. Der Store ist unveraendert und der naechste Zug geht durch."
+      "description": "Eine werfende Regel fuehrt zur Ablehnung mit Grund. Der Store ist unveraendert und der naechste Zug geht durch.",
+      "testRefs": [
+        {
+          "file": "tests/gate.rule-failure.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:59:51.165Z"
+        }
+      ]
     },
     {
       "id": "TEST-gate-testref-fehlende-datei",
@@ -25543,7 +25583,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25561,7 +25601,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25576,7 +25616,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25622,7 +25662,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25844,7 +25884,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25896,7 +25936,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -25926,7 +25966,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -26018,7 +26058,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -26189,7 +26229,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -26571,7 +26611,16 @@
       "id": "TEST-measurement-vector-contract",
       "type": "TEST",
       "name": "Vertragstest des Messvektors",
-      "description": "Prueft, dass jedes Feld des Messvektors, das die Schleife liest, im gebundenen Vertrag steht und von der Messung so geliefert wird."
+      "description": "Prueft, dass jedes Feld des Messvektors, das die Schleife liest, im gebundenen Vertrag steht und von der Messung so geliefert wird.",
+      "testRefs": [
+        {
+          "file": "tests/steering.messvektor-vertrag.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:59:51.165Z"
+        }
+      ]
     },
     {
       "id": "TEST-member-name",
@@ -26640,7 +26689,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -26672,7 +26721,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27016,7 +27065,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27031,7 +27080,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27046,7 +27095,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27087,7 +27136,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -27137,7 +27186,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27203,7 +27252,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27339,7 +27388,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27396,7 +27445,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27431,7 +27480,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -27453,7 +27502,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27516,7 +27565,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27621,7 +27670,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27636,7 +27685,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -27759,7 +27808,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28254,7 +28303,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28276,14 +28325,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28375,7 +28424,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28469,7 +28518,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28578,7 +28627,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -28706,7 +28755,16 @@
       "id": "TEST-skill-moves-are-legal",
       "type": "TEST",
       "name": "Skills weisen nur zulaessige Zuege an",
-      "description": "Prueft, dass kein Skilltext einen Zug anweist, den die Grammatik nicht zulaesst."
+      "description": "Prueft, dass keine Anweisungszeile in Format-E eines Skilltexts eine Kante anlegt, die die Grammatik nicht zulaesst. Anweisungen in Fliesstext erfasst er nicht.",
+      "testRefs": [
+        {
+          "file": "tests/skills.moves-legal.test.ts",
+          "tool": "vitest",
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:59:51.165Z"
+        }
+      ]
     },
     {
       "id": "TEST-skill-nennt-parameter",
@@ -28765,7 +28823,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29224,7 +29282,7 @@
           "file": "tests/sicht-systemtest-je-anwendungsfall.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29305,7 +29363,13 @@
       "type": "TEST",
       "name": "Abnahme Zielbild",
       "description": "Konzept: moneyflow und sirail werden allein ueber Regeln und Steuerung strukturiert; der Autor nimmt FUNC- und MOD-View ab; die Vertraege je Modulrand sind ohne Aussageverlust nicht weiter reduzierbar.",
-      "concept": true
+      "concept": true,
+      "testRefs": [
+        {
+          "file": "tests/manuell/target-state.md",
+          "tool": "manuell"
+        }
+      ]
     },
     {
       "id": "TEST-task-analysen",
@@ -29355,7 +29419,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29388,7 +29452,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29473,7 +29537,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29495,21 +29559,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29532,7 +29596,7 @@
       "id": "TEST-token-efficiency",
       "type": "TEST",
       "name": "Token-Budget-Test",
-      "description": "graph_impact-Kontext ist messbar kleiner als ein Volltext-/grep-Dump desselben Scopes (Token-Count-Assertion).",
+      "description": "Vergleichslauf aus REQ-benchmark-harness: dieselbe Aufgabenfolge mit und ohne graphcode, gemessen werden Token, Erfolg und Qualitaet je Aufgabe, Modus und Sprachmodell.",
       "status": "open",
       "created_at": "2026-06-16T00:00:00.000Z",
       "method": "test",
@@ -29605,7 +29669,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29732,7 +29796,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -29747,7 +29811,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -35357,7 +35421,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T09:48:50.540Z"
+          "ranAt": "2027-01-02T09:59:51.165Z"
         }
       ]
     },
@@ -70376,18 +70440,6 @@
     },
     {
       "source": "TEST-capture",
-      "target": "REQ-interactive-capture-suggest",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-16T00:00:00.000Z"
-    },
-    {
-      "source": "TEST-capture",
-      "target": "REQ-no-extraction",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-capture",
       "target": "REQ-post-capture",
       "type": "verify"
     },
@@ -70538,31 +70590,7 @@
     },
     {
       "source": "TEST-code-quality",
-      "target": "REQ-code-governed-quality",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-16T00:00:00.000Z"
-    },
-    {
-      "source": "TEST-code-quality",
       "target": "REQ-code-quality",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-code-quality",
-      "target": "REQ-frame-binding",
-      "type": "verify"
-    },
-    {
-      "source": "TEST-code-quality",
-      "target": "REQ-quality-metric",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-16T00:00:00.000Z"
-    },
-    {
-      "source": "TEST-code-quality",
-      "target": "REQ-structure-driven",
       "type": "verify"
     },
     {
@@ -73472,18 +73500,6 @@
       "created_at": "2026-06-16T00:00:00.000Z"
     },
     {
-      "source": "TEST-token-efficiency",
-      "target": "REQ-precise-context",
-      "type": "verify",
-      "weight": 1,
-      "created_at": "2026-06-16T00:00:00.000Z"
-    },
-    {
-      "source": "TEST-token-efficiency",
-      "target": "REQ-token-efficiency",
-      "type": "verify"
-    },
-    {
       "source": "TEST-tool-context",
       "target": "SCHEMA-tool-context",
       "type": "verify"
@@ -76279,5 +76295,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2725
+  "graphVersion": 2728
 }
