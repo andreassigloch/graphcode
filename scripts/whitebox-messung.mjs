@@ -20,7 +20,9 @@
  * gegen das heutige Modell gedriftet war (MOD-host-bridge, FUNC-render-* gibt es nicht mehr); hierher als S1-Messung
  * mit CR-GC-741. Die Executor-Arme des Spikes sind gefallen (CR-GC-740). Whitebox = `graph_impact` seit CR-GC-1126.
  *
- * Aufruf: node scripts/whitebox-messung.mjs [--json] [--n=10]   ·   aus `npm run messung` (Zeile T-E2)
+ * Aufruf: node scripts/whitebox-messung.mjs [--json] [--n=10] [--bis=<rev>] [--wege]   ·   aus `npm run messung` (Zeile T-E2)
+ * `--bis` misst die Jobs bis zu diesem Commit. `--wege` nennt je verfehltem Knoten den kürzesten Weg vom Umfang und die
+ * Ursache und rechnet Varianten der Reichweite durch, am Stand vor dem Commit und am Schnittstand des CR (CR-GC-1269).
  * @author andreas@siglochconsulting
  */
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -108,15 +110,86 @@ export function jobAusCommit(crId, vorher, nachher, commit) {
 }
 
 /**
+ * Rein: je Ziel der kürzeste Weg vom Umfang, in beiden Kantenrichtungen, und die Ursache, aus der es außerhalb der
+ * Reichweite liegt. CR- und MS-Knoten tragen keinen Weg (wie in `impactSlice`). Bei gleicher Länge gewinnt der Weg mit
+ * eingehender Kante: `ausgehende Kante` heißt, dass kein eingehender Weg dieser Länge da ist. `in Reichweite` kann nur
+ * an einem anderen Stand vorkommen als dem, an dem das Ziel verfehlt wurde.
+ *
+ * @param {{ nodes: { uid: string, type: string }[], edges: { sourceId: string, targetId: string, edgeType: string }[] }} graph
+ */
+export function ursachen(graph, seeds, ziele) {
+  const typ = new Map(graph.nodes.map((n) => [n.uid, n.type]));
+  const trägt = (uid) => typ.has(uid) && !VERWALTUNG.has(typ.get(uid));
+  const nachbarn = new Map();
+  const merke = (von, schritt) => nachbarn.set(von, [...(nachbarn.get(von) ?? []), schritt]);
+  const kanten = graph.edges.filter((e) => trägt(e.sourceId) && trägt(e.targetId));
+  for (const e of kanten) merke(e.targetId, { nach: e.sourceId, kante: e.edgeType, aus: false });
+  for (const e of kanten) merke(e.sourceId, { nach: e.targetId, kante: e.edgeType, aus: true });
+  const herkunft = new Map(seeds.filter(trägt).map((s) => [s, null]));
+  for (let front = [...herkunft.keys()]; front.length; ) {
+    const weiter = [];
+    for (const von of front) for (const schritt of nachbarn.get(von) ?? []) {
+      if (herkunft.has(schritt.nach)) continue;
+      herkunft.set(schritt.nach, { ...schritt, von });
+      weiter.push(schritt.nach);
+    }
+    front = weiter;
+  }
+  return ziele.map((uid) => {
+    if (!typ.has(uid)) return { uid, typ: null, ursache: 'nach dem Schnitt neu angelegt', muster: null, weg: null };
+    if (!herkunft.has(uid)) return { uid, typ: typ.get(uid), ursache: 'kein Weg', muster: null, weg: null };
+    const schritte = [];
+    for (let s = herkunft.get(uid); s; s = herkunft.get(s.von)) schritte.unshift(s);
+    const pfeil = (s) => (s.aus ? `-${s.kante}->` : `<-${s.kante}-`);
+    const kette = (name) => [name(schritte[0]?.von ?? uid), ...schritte.map((s) => `${pfeil(s)} ${name(s.nach)}`)].join(' ');
+    const inReichweite = schritte.length <= 2 && schritte.every((s) => !s.aus);
+    const ursache = inReichweite ? 'in Reichweite' : schritte.length === 1 ? 'ausgehende Kante' : 'Tiefe über 1';
+    return { uid, typ: typ.get(uid), ursache, muster: kette((u) => typ.get(u)), weg: kette((u) => u) };
+  });
+}
+
+/**
+ * Rein: was eine Variante der Reichweite zusätzlich mitliefern würde (nur Vorschlag, `impactSlice` bleibt). `ausgang`: die
+ * Ausgangsflüsse der Umfangsfunktionen und ihre Schemas. `ausgangUndSchemas`: dazu die Schemas aller Flüsse in W.
+ * `alleGeoeffneten`: die Ausgangsflüsse jeder Funktion in W und die Schemas aller Flüsse in W.
+ * `vertragDesUmfangs`: die Flüsse beider Richtungen samt Schemas, die an den Umfangsfunktionen hängen (bei einem Modul
+ * an den zugeordneten Funktionen), und die Schemas der Umfangsflüsse. W geht dort nicht ein.
+ */
+export function varianten(graph, seeds, w) {
+  const typ = new Map(graph.nodes.map((n) => [n.uid, n.type]));
+  const ziele = (quellen, kante, zielTyp) =>
+    graph.edges.filter((e) => e.edgeType === kante && quellen.has(e.sourceId) && typ.get(e.targetId) === zielTyp).map((e) => e.targetId);
+  const mitSchemas = (fluesse, auch = []) => new Set([...fluesse, ...ziele(new Set([...fluesse, ...auch]), 'relation', 'SCHEMA')]);
+  const flussInW = [...w].filter((u) => typ.get(u) === 'FLOW');
+  const ausgang = ziele(new Set(seeds), 'io', 'FLOW');
+  const umfang = new Set(seeds);
+  const funktionen = new Set([...seeds, ...graph.edges.filter((e) => e.edgeType === 'allocate' && umfang.has(e.targetId)).map((e) => e.sourceId)]);
+  const eingang = graph.edges.filter((e) => e.edgeType === 'io' && funktionen.has(e.targetId) && typ.get(e.sourceId) === 'FLOW').map((e) => e.sourceId);
+  return {
+    vertragDesUmfangs: mitSchemas([...ziele(funktionen, 'io', 'FLOW'), ...eingang], seeds.filter((s) => typ.get(s) === 'FLOW')),
+    ausgang: mitSchemas(ausgang),
+    ausgangUndSchemas: mitSchemas(ausgang, flussInW),
+    alleGeoeffneten: mitSchemas(ziele(w, 'io', 'FLOW'), flussInW),
+  };
+}
+
+/** Der Graph am Schnittstand: der Commit, der die CR-Datei angelegt hat. `null`, wenn die Historie keinen nennt. */
+export function schnittStand(repo, crId) {
+  const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const commit = git('log', '--diff-filter=A', '--no-renames', '--format=%H', '--', `docs/cr/open/${crId}-*`).trim().split('\n').pop();
+  return commit ? { commit, graph: JSON.parse(git('show', `${commit}:${SSOT}`)) } : null;
+}
+
+/**
  * Die Jobs aus der Historie: die jüngsten `n` Commits an der SSOT, deren Nachricht einen CR des heutigen Modells in
  * Klammern nennt und die mindestens einen Seed und einen geänderten oder angehängten vorhandenen Knoten haben. CR-GC-844: vorher las
  * das Skript `commitRef` am CR-Knoten. Den schreibt seit BOK-CR-060 niemand mehr, die Jobs liefen aus dem Fenster.
  */
-export function jobsAusHistorie(repo = REPO, { n = 10, tiefe = 120 } = {}) {
+export function jobsAusHistorie(repo = REPO, { n = 10, tiefe = 120, bis = 'HEAD' } = {}) {
   const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   const heute = JSON.parse(readFileSync(join(repo, SSOT), 'utf8'));
   const crs = new Set(heute.elements.filter((e) => e.type === 'CR').map((e) => e.id));
-  const zeilen = git('log', `-n${tiefe}`, '--format=%H %s', '--', SSOT).trim().split('\n').filter(Boolean);
+  const zeilen = git('log', `-n${tiefe}`, '--format=%H %s', bis, '--', SSOT).trim().split('\n').filter(Boolean);
   const jobs = [];
   for (const zeile of zeilen) {
     if (jobs.length >= n) break;
@@ -185,6 +258,39 @@ export function urteil(ergebnisse) {
   };
 }
 
+/** Die Ausgabe von `--wege`: je Job Ursachen und Varianten, am Stand vor dem Commit und am Schnittstand. */
+async function wegeBericht(repo, optionen) {
+  const staende = { 'vor dem Commit': [], 'am Schnittstand': [] };
+  for (const job of jobsAusHistorie(repo, optionen)) {
+    const schnitt = schnittStand(repo, job.name);
+    staende['vor dem Commit'].push(await messeJob(job, repo));
+    if (schnitt) staende['am Schnittstand'].push({ ...(await messeJob({ ...job, fixture: { ...job.fixture, graph: schnitt.graph } }, repo)), schnitt: schnitt.commit });
+    else console.log(`${job.name}: kein Schnittstand in der Historie`);
+  }
+  const summe = (liste, wert) => liste.reduce((s, x) => s + wert(x), 0);
+  const zähle = (liste, schluessel) => Object.entries(Object.groupBy(liste, schluessel)).map(([k, v]) => [v.length, k]).sort((a, b) => b[0] - a[0]);
+  for (const [stand, jobs] of Object.entries(staende)) {
+    console.log(`\n=== Stand ${stand}`);
+    for (const e of jobs) {
+      const g = e.geaendert;
+      console.log(`\n${e.job}${e.schnitt ? ` @ ${e.schnitt.slice(0, 7)}` : ''}: G=${e.G} |W|=${e.W} (${e.wZuG}) getroffen ${g.ausserhalbInW}/${g.ausserhalb}, graph_context ${g.ausserhalbInC}, beide ${g.ausserhalbInV}`);
+      for (const u of e.ursachen) console.log(`  ${u.uid} [${u.ursache}] ${u.weg ?? ''}`);
+    }
+    const alle = jobs.flatMap((e) => e.ursachen);
+    console.log(`\nGetroffen: graph_impact ${summe(jobs, (e) => e.geaendert.ausserhalbInW)}, graph_context ${summe(jobs, (e) => e.geaendert.ausserhalbInC)}, beide ${summe(jobs, (e) => e.geaendert.ausserhalbInV)} von ${summe(jobs, (e) => e.geaendert.ausserhalb)}; verfehlt ${alle.length}`);
+    console.log('Ursachen:'); for (const [anzahl, k] of zähle(alle, (u) => u.ursache)) console.log(`  ${anzahl} ${k}`);
+    console.log('Typ und Ursache:'); for (const [anzahl, k] of zähle(alle, (u) => `${u.typ ?? 'neu'} · ${u.ursache}`)) console.log(`  ${anzahl} ${k}`);
+    console.log('Wegmuster:'); for (const [anzahl, k] of zähle(alle, (u) => u.muster ?? u.ursache)) console.log(`  ${anzahl} ${k}`);
+    console.log('Varianten (getroffen; |W|/|G| je Job; Jobs über 0,05; Jobs bestanden):');
+    const namen = ['heute', ...Object.keys(jobs[0]?.varianten ?? {})];
+    for (const name of namen) {
+      const v = jobs.map((e) => (name === 'heute' ? { W: e.W, wZuG: e.wZuG, ausserhalbInW: e.geaendert.ausserhalbInW } : e.varianten[name]));
+      const bestanden = v.filter((x, i) => x.ausserhalbInW === jobs[i].geaendert.ausserhalb && x.wZuG <= W_ZU_G_MAX).length;
+      console.log(`  ${name}: ${summe(v, (x) => x.ausserhalbInW)}/${summe(jobs, (e) => e.geaendert.ausserhalb)}; ${jobs.map((e, i) => `${e.job.slice(6)}=${v[i].ausserhalbInW}/${e.geaendert.ausserhalb}@${v[i].wZuG}`).join(' ')}; über 0,05: ${v.filter((x) => x.wZuG > W_ZU_G_MAX).length}; bestanden ${bestanden}`);
+    }
+  }
+}
+
 /** Einen Job messen — Wegwerf-Store aus der Fixture (Pfad oder Graph), reale Werkzeuge, nichts nachgebaut. */
 export async function messeJob(job, repo = REPO) {
   const { openMeasured } = await import(join(repo, 'dist', 'index.js'));
@@ -199,25 +305,46 @@ export async function messeJob(job, repo = REPO) {
     const vorhanden = new Set(graph.nodes.map((n) => n.uid));
     const seeds = job.seeds.filter((s) => vorhanden.has(s));
     const impact = new Set(seeds);
-    for (const s of seeds) for (const n of (await m.harness.impact({ rootId: s, depth: 1 })).nodes) impact.add(n.uid);
+    const offen = new Set(seeds); // ohne den Blackbox-Rand bei Tiefe 2
+    for (const s of seeds) for (const n of (await m.harness.impact({ rootId: s, depth: 1 })).nodes) {
+      impact.add(n.uid);
+      if (n.role !== 'blackbox') offen.add(n.uid);
+    }
     const context = new Set(seeds);
     for (const s of seeds) for (const u of uidsAus(codec, (await m.tools.graph_context.handler({ id: s, depth: 1 })).formatE)) context.add(u);
-    return jobErgebnis(job, { G: graph.nodes.length, impact, context, vorhanden });
+    const ergebnis = jobErgebnis(job, { G: graph.nodes.length, impact, context, vorhanden });
+    const draussen = job.geaendert.filter((u) => !job.seeds.includes(u));
+    const vereint = (basis, dazu) => new Set([...basis, ...dazu]);
+    const mengen = {
+      ...Object.fromEntries(Object.entries(varianten(graph, seeds, impact)).map(([name, dazu]) => [name, vereint(impact, dazu)])),
+      ohneRand: offen,
+      ohneRandAusgangUndSchemas: vereint(offen, varianten(graph, seeds, offen).ausgangUndSchemas),
+      ohneRandVertragDesUmfangs: vereint(offen, varianten(graph, seeds, offen).vertragDesUmfangs),
+    };
+    const mit = Object.entries(mengen).map(([name, w]) => {
+      return [name, { W: w.size, wZuG: +(w.size / graph.nodes.length).toFixed(3), ausserhalbInW: draussen.filter((u) => w.has(u)).length }];
+    });
+    return { ...ergebnis, ursachen: ursachen(graph, seeds, ergebnis.geaendert.fehltInW), varianten: Object.fromEntries(mit) };
   } finally {
     await m.close();
     if (tmp) rmSync(tmp, { recursive: true, force: true });
   }
 }
 
-export async function whiteboxMessung(repo = REPO, { n = 10 } = {}) {
+export async function whiteboxMessung(repo = REPO, { n = 10, bis } = {}) {
   const ergebnisse = [];
-  for (const job of [KALIBRIERUNG, ...jobsAusHistorie(repo, { n })]) ergebnisse.push(await messeJob(job, repo));
+  for (const job of [KALIBRIERUNG, ...jobsAusHistorie(repo, { n, bis })]) ergebnisse.push(await messeJob(job, repo));
   return { ergebnisse, ...urteil(ergebnisse) };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('whitebox-messung.mjs')) {
   const n = Number(process.argv.find((a) => a.startsWith('--n='))?.slice(4) ?? 10);
-  const r = await whiteboxMessung(REPO, { n });
+  const bis = process.argv.find((a) => a.startsWith('--bis='))?.slice(6);
+  if (process.argv.includes('--wege')) {
+    await wegeBericht(REPO, { n, bis });
+    process.exit(0);
+  }
+  const r = await whiteboxMessung(REPO, { n, bis });
   if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 1));
   else {
     for (const e of r.ergebnisse) {

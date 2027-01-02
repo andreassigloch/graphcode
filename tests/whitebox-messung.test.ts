@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { aenderungen, jobAusCommit, jobErgebnis, urteil, jobsAusHistorie, messeJob, KALIBRIERUNG, W_ZU_G_MAX } from '../scripts/whitebox-messung.mjs';
+import { aenderungen, jobAusCommit, jobErgebnis, urteil, jobsAusHistorie, messeJob, ursachen, varianten, KALIBRIERUNG, W_ZU_G_MAX } from '../scripts/whitebox-messung.mjs';
 
 const el = (id: string, type: string, extra: object = {}) => ({ id, type, name: id, description: '', ...extra });
 const ref = (extra: object = {}) => ({ file: 'tests/t.test.ts', tool: 'vitest', level: 'unit', result: 'passed', ranAt: '2026-12-01T00:00:00.000Z', ...extra });
@@ -124,6 +124,51 @@ describe('whitebox-messung: Job aus einem CR-Commit', () => {
     expect(u.wert).toContain('Kalibrierung J1');
     expect(urteil([ok, nein]).urteil).toBe('nicht bestanden');
     expect(urteil([ok, { ...nein, fehlt: ['FUNC-x'] }]).urteil).toBe('nicht erhoben');
+  });
+});
+
+/**
+ * CR-GC-1269 — je verfehltem Knoten die Ursache: der kürzeste Weg vom Umfang mit Kantenart und Richtung.
+ */
+describe('whitebox-messung: Ursache je verfehltem Knoten', () => {
+  const knoten = (uid: string, type: string) => ({ uid, type });
+  const kante = (sourceId: string, edgeType: string, targetId: string) => ({ sourceId, targetId, edgeType });
+  const graph = {
+    nodes: [
+      knoten('FUNC-s', 'FUNC'), knoten('FLOW-aus', 'FLOW'), knoten('SCHEMA-aus', 'SCHEMA'), knoten('FLOW-ein', 'FLOW'), knoten('SCHEMA-ein', 'SCHEMA'),
+      knoten('FUNC-w', 'FUNC'), knoten('FLOW-w', 'FLOW'), knoten('REQ-fern', 'REQ'), knoten('CR-x', 'CR'), knoten('FUNC-ueber-cr', 'FUNC'),
+    ],
+    edges: [
+      kante('FUNC-s', 'io', 'FLOW-aus'), kante('FLOW-aus', 'relation', 'SCHEMA-aus'),
+      kante('FLOW-ein', 'io', 'FUNC-s'), kante('FLOW-ein', 'relation', 'SCHEMA-ein'),
+      kante('FUNC-w', 'compose', 'FUNC-s'), kante('FUNC-w', 'io', 'FLOW-w'),
+      kante('CR-x', 'relation', 'FUNC-s'), kante('CR-x', 'relation', 'FUNC-ueber-cr'),
+    ],
+  };
+
+  it('Ursache: ausgehende Kante, Tiefe über 1, nach dem Schnitt neu angelegt oder kein Weg; CR-Knoten tragen keinen Weg', () => {
+    const u = ursachen(graph, ['FUNC-s'], ['FLOW-aus', 'SCHEMA-aus', 'SCHEMA-ein', 'FUNC-neu', 'REQ-fern', 'FUNC-ueber-cr', 'FUNC-w']);
+    expect(u.map((x: { uid: string; ursache: string }) => [x.uid, x.ursache])).toEqual([
+      ['FLOW-aus', 'ausgehende Kante'], ['SCHEMA-aus', 'Tiefe über 1'], ['SCHEMA-ein', 'Tiefe über 1'],
+      ['FUNC-neu', 'nach dem Schnitt neu angelegt'], ['REQ-fern', 'kein Weg'], ['FUNC-ueber-cr', 'kein Weg'], ['FUNC-w', 'in Reichweite'],
+    ]);
+    expect(u[0].muster).toBe('FUNC -io-> FLOW');
+    expect(u[1].muster).toBe('FUNC -io-> FLOW -relation-> SCHEMA');
+    expect(u[2].muster).toBe('FUNC <-io- FLOW -relation-> SCHEMA');
+    expect(u[1].weg).toBe('FUNC-s -io-> FLOW-aus -relation-> SCHEMA-aus');
+  });
+
+  it('Varianten: die Ausgangsflüsse der Umfangsfunktionen mit ihren Schemas, nicht die der Nachbarn', () => {
+    const v = varianten(graph, ['FUNC-s'], new Set(['FUNC-s', 'FLOW-ein', 'FUNC-w']));
+    expect([...v.ausgang].sort()).toEqual(['FLOW-aus', 'SCHEMA-aus']);
+    expect([...v.ausgangUndSchemas].sort()).toEqual(['FLOW-aus', 'SCHEMA-aus', 'SCHEMA-ein']);
+    expect([...v.alleGeoeffneten].sort()).toEqual(['FLOW-aus', 'FLOW-w', 'SCHEMA-aus', 'SCHEMA-ein']);
+    // Vertrag des Umfangs: Flüsse beider Richtungen mit Schema; bei einem Modul die zugeordneten Funktionen
+    const mitModul = { nodes: [...graph.nodes, knoten('MOD-m', 'MOD')], edges: [...graph.edges, kante('FUNC-s', 'allocate', 'MOD-m')] };
+    for (const umfang of ['FUNC-s', 'MOD-m']) {
+      expect([...varianten(mitModul, [umfang], new Set([umfang])).vertragDesUmfangs].sort()).toEqual(['FLOW-aus', 'FLOW-ein', 'SCHEMA-aus', 'SCHEMA-ein']);
+    }
+    expect([...varianten(graph, ['FLOW-ein'], new Set()).vertragDesUmfangs]).toEqual(['SCHEMA-ein']);
   });
 });
 
