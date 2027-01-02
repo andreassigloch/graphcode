@@ -97,6 +97,45 @@ export function urteilT_O1({ posOk, negOk, chains, measurable, graphen, nullKenn
   };
 }
 
+/** Haltende Befunde einer Marke, gezaehlt je Regel: „R-19 x20, R-26 x2". */
+function halterText(holding) {
+  const zahl = new Map();
+  for (const h of holding) zahl.set(h.ruleId, (zahl.get(h.ruleId) ?? 0) + 1);
+  return [...zahl].map(([id, n]) => `${id} x${n}`).join(', ');
+}
+
+/**
+ * T-V4 (CR-GC-1264): die vier Bedingungen aus docs/messung/testdefinitionen.md, und nur sie. Andere
+ * RC-Befunde (RC-04) stehen ueber `why` im Wert, entscheiden aber nicht. Verglichen wird die Zahl der
+ * gebundenen Funktionen, nicht der gerundete Prozentwert; eine leere Pflichtmenge besteht nicht, sie
+ * heisst: kein Modell gelesen. `marken` braucht die Halter, also `graph_readiness({detail: true})`.
+ */
+export function urteilT_V4({ marken, verdict: v, schema, feste }) {
+  const bau = marken.find((m) => m.id === 'Bau');
+  if (!bau) throw new Error('messung T-V4: graph_readiness nennt keine Marke Bau');
+  const rc13 = v.rcViolations['RC-13'] ?? 0;
+  const { bound, leafFuncs } = v.binding;
+  const ok = bau.reached && v.verdict !== 'nicht pruefbar' && rc13 === 0
+    && leafFuncs > 0 && bound === leafFuncs
+    && schema.pflicht > 0 && schema.da === schema.pflicht;
+  return {
+    wert: [
+      bau.reached ? 'Marke Bau erreicht' : `Marke Bau offen (${halterText(bau.holding)})`,
+      `Bindung ${bound}/${leafFuncs}`,
+      rc13 === 0 ? 'RC-13 ohne Befund' : `RC-13 x${rc13}`,
+      `Grenzmenge SCHEMA ${schema.da}/${schema.pflicht}`,
+      `Urteil ${v.verdict}${v.why ? ` (${v.why})` : ''}`,
+      `${feste} feste Werte nicht gezählt`,
+    ].join('; '),
+    urteil: ok ? 'bestanden' : 'nicht bestanden',
+  };
+}
+
+/** T-V2: seit CR-GC-1175 eine Messung ohne Ziel (Autor, 24.12.2026); gezaehlt wird ab 5 SCHEMA. */
+export function zeileT_V2({ bwUeber, wb }) {
+  return { kriterium: 'BW-02 ab 5 SCHEMA am Rand (keine Schwelle)', wert: `BW-02 ${bwUeber[5]} bei ${wb} Whiteboxes`, urteil: 'ohne Schwelle' };
+}
+
 /** Die Stufen, in denen die Befunde des Plans stehen — sie wachsen mit der Arbeit am Modell und zaehlen nicht ins Urteil. */
 const PLAN = 'Plan';
 
@@ -228,8 +267,8 @@ async function erhebe() {
   const zeilen = [];
   const zeile = (id, kriterium, wert, urteil, extra = {}) => zeilen.push({ id, nr: NR[id] ?? '—', kriterium, wert, urteil, datum, stempel, ...extra });
   try {
-    // T-V4: Kongruenz + Bindung aus der Readiness, Grenzmenge aus dem Skript — alle drei Teile.
-    const r = await dist.bindToolsToHarness({ harness: m.harness }).graph_readiness.handler({});
+    // T-V4: Marke Bau, RC-13 und Bindung aus der Readiness, Grenzmenge aus dem Skript.
+    const r = await dist.bindToolsToHarness({ harness: m.harness }).graph_readiness.handler({ detail: true });
     const g = m.graph();
     const v = dist.codeVerdict({
       readiness: r,
@@ -239,17 +278,16 @@ async function erhebe() {
       },
     });
     const { schema, feste } = messeGrenzmenge(REPO);
-    zeile('T-V4', 'Urteil `kongruent`, Bindungsquote 100 %, Verträge an der Modulgrenze 100 % modelliert',
-      `${v.verdict}, Bindung ${v.binding.bound}/${v.binding.leafFuncs} (${v.binding.pct} %), Grenzmenge SCHEMA ${schema.da}/${schema.pflicht}, ${feste.length} feste Werte nicht gezählt`,
-      v.verdict === 'kongruent' && v.binding.pct === 100 && schema.da === schema.pflicht ? 'bestanden' : 'nicht bestanden');
+    const v4 = urteilT_V4({ marken: r.marks, verdict: v, schema, feste: feste.length });
+    zeile('T-V4', 'Marke Bau erreicht, Bindungsquote 100 %, kein Befund von RC-13, Verträge an der Modulgrenze 100 % modelliert', v4.wert, v4.urteil);
   } finally {
     await m.close();
   }
 
   // T-V2: der Live-Graph von graphcode.
   const rb = randbreiten().find((z) => z.name === 'graphcode (live)');
-  zeile('T-V2', '0 Befunde über Schwelle (BW-02: > 5 SCHEMA)', `BW-02 ${rb.bwUeber[5]} bei ${rb.wb} Whiteboxes`,
-    rb.bwUeber[5] === 0 ? 'bestanden' : 'nicht bestanden');
+  const v2 = zeileT_V2(rb);
+  zeile('T-V2', v2.kriterium, v2.wert, v2.urteil);
 
   // T-H2: Matrix gegen den Katalog, aus dem sie generiert wird.
   // Die Sichten stehen nicht in git (CR-GC-1099) und kein graph_export schreibt die Matrix: erst erzeugen, dann lesen.

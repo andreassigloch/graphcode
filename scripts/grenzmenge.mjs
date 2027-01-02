@@ -16,6 +16,7 @@
 // Read-only: liest den committeten Snapshot und die Quellen, schreibt nichts.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
+import { snapshotPfad } from '../dist/kernel/harness-import.js';
 import { liesDeklarationen, falteSchema } from './grenzmenge-deklaration.mjs';
 
 const IMPORT = /import\s+(type\s+)?\{([^}]*)\}\s+from\s+'([^']+)'/g;
@@ -30,13 +31,16 @@ const RANG = ['zod', 'abgeleitet', 'typ'];
  * @param {string} [REPO]
  */
 export function messeGrenzmenge(REPO = process.cwd()) {
-const MEMBER = REPO.replace(/\/+$/, '').split('/').pop();
 // Greenfield: noch kein Snapshot, noch kein src/. Das ist ein ZUSTAND, kein Fehler — die
 // Null-Zeile eines neuen Projekts muss gezogen werden koennen, sonst hat „start -> ende"
 // keinen Start (CR-GC-548). `leer` sagt es der Zeile, statt eine Null zu erfinden.
-const snapshotPfad = join(REPO, `docs/graph/${MEMBER}.graph.json`);
-const graph = existsSync(snapshotPfad)
-  ? JSON.parse(readFileSync(snapshotPfad, 'utf8'))
+// Welche Datei das Modell ist, sagt `snapshotPfad`: in einem Arbeitsordner mit anderem Namen (Nachtlauf, Strang)
+// heisst sie nicht wie der Ordner (CR-GC-1264).
+const graphDir = join(REPO, 'docs', 'graph');
+const ohneModell = !existsSync(graphDir) || !readdirSync(graphDir).some((f) => f.endsWith('.graph.json'));
+const modell = ohneModell ? null : snapshotPfad({ repoRoot: REPO });
+const graph = modell !== null
+  ? JSON.parse(readFileSync(join(REPO, modell), 'utf8'))
   : { graphVersion: 0, elements: [], traces: [] };
 const quellDir = join(REPO, 'src');
 
@@ -243,18 +247,18 @@ const schema = {
   // Dieselbe Lehre wie `importCoverage` (CR-SM-268): eine Zahl ohne ihre Reichweite luegt.
   const mitMod = dateien.filter((f) => modOf(f) !== undefined).length;
   const arten = new Map([...grenze.keys()].map((k) => [k, artVonKey(k)]));
-  return { MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, schema, fmt,
+  return { modell, graph, direkt, pfade, dateien, innen, grenze, blind, schema, fmt,
     feste: [...feste].sort(), nichtZugeordnet: [...nichtZugeordnet].sort(), sichten, arten,
     aufloesung: dateien.length === 0 ? 0 : mitMod / dateien.length,
     mitMod,
-    leer: !existsSync(snapshotPfad) || dateien.length === 0 };
+    leer: ohneModell || dateien.length === 0 };
 }
 
 const fmt = (n, d) => (d === 0 ? '—' : `${((100 * n) / d).toFixed(1)} %`);
 
 /** Der Bericht — nur beim direkten Aufruf. */
-function bericht({ MEMBER, graph, direkt, pfade, dateien, innen, grenze, blind, schema, aufloesung, mitMod, feste, nichtZugeordnet, sichten, arten }) {
-console.log(`# Grenzmenge — ${MEMBER} (graphVersion ${graph.graphVersion})\n`);
+function bericht({ modell, graph, direkt, pfade, dateien, innen, grenze, blind, schema, aufloesung, mitMod, feste, nichtZugeordnet, sichten, arten }) {
+console.log(`# Grenzmenge — ${modell ?? 'kein Modell'} (graphVersion ${graph.graphVersion})\n`);
 console.log(`Datei→MOD: ${direkt.size} Dateien direkt gebunden, ${pfade.length} MOD mit \`path\`.`);
 console.log(`${dateien.length} Quelldateien unter \`src/\`, ${innen} modul-INTERNE Import-Bindungen ` +
   `(die gehen niemanden an) und ${grenze.size + feste.length} grenzüberschreitende Symbole ` +

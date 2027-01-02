@@ -5,7 +5,7 @@
  * Echtes Wegwerf-Repo auf der Platte (zwei MOD mit `path`), echte Dateien, keine Mocks.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, basename, join } from 'node:path';
 import { messeGrenzmenge } from '../scripts/grenzmenge.mjs';
@@ -141,5 +141,26 @@ describe('Punkt 5: die Art kommt aus der Deklaration, nicht aus dem ersten Buchs
     }));
     expect(gm.schema.pflicht).toBe(0);
     expect(gm.nichtZugeordnet).toEqual(['src/a/r.ts#Fremd']);
+  });
+});
+
+describe('CR-GC-1264: der Snapshot haengt nicht am Namen des Ordners', () => {
+  it('misst im Arbeitsordner mit anderem Namen dasselbe wie im Ordner mit dem Namen des Modells', () => {
+    const dateien = {
+      'src/a/v.ts': "import { z } from 'zod';\nexport const FormSchema = z.object({ a: z.string() });\n",
+      'src/b/n.ts': "import { FormSchema } from '../a/v.js';\nexport const t = FormSchema;\n",
+    };
+    const gebunden: Bindung[] = [{ id: 'SCHEMA-form', type: 'SCHEMA', file: 'src/a/v.ts', symbol: 'FormSchema' }];
+    const wurzel = repo(dateien, gebunden);
+    const soll = messeGrenzmenge(wurzel).schema;
+    expect(soll).toMatchObject({ pflicht: 1, da: 1 });
+    renameSync(join(wurzel, `docs/graph/${basename(wurzel)}.graph.json`), join(wurzel, 'docs/graph/anderer-name.graph.json'));
+    expect(messeGrenzmenge(wurzel).schema).toMatchObject({ pflicht: soll.pflicht, da: soll.da });
+  });
+
+  it('ohne Modelldatei bleibt es der Zustand leer, kein Fehler (CR-GC-548)', () => {
+    const wurzel = repo({});
+    rmSync(join(wurzel, 'docs/graph'), { recursive: true, force: true });
+    expect(messeGrenzmenge(wurzel).leer).toBe(true);
   });
 });

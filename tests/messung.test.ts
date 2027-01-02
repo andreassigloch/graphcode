@@ -10,7 +10,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { S1, WEITERE, ZEILEN, regelMatrixAktuell, urteilT_H2, urteilT_O1, urteilT_M3, renderStand, medianAusLog } from '../scripts/messung.mjs';
+import { S1, WEITERE, ZEILEN, regelMatrixAktuell, urteilT_H2, urteilT_O1, urteilT_M3, urteilT_V4, zeileT_V2, renderStand, medianAusLog } from '../scripts/messung.mjs';
 import { leseDefinitionen, mitDefinition, mitVorwert, parseStand, alsStand, kalenderwoche, wochenTabelle, crsMitLoeschung, wertLoeschung, zeileLoeschung, wertDauer, wertTestauswahl } from '../scripts/messung-stand.mjs';
 
 const zeile = (id: string) => ({ id, nr: '—', titel: `Titel ${id}`, frage: `Frage ${id}?`, kriterium: 'k', wert: '1', urteil: 'bestanden', datum: '2026-09-27', seit: '2026-09-27', vorwert: null as string | null, stempel: 's' });
@@ -265,5 +265,39 @@ describe('Stempel vor dem Anhaengen (CR-GC-1153)', () => {
     expect(erhebe.indexOf('sammleEin();')).toBeGreaterThan(erhebe.indexOf('dist.openMeasured('));
     // Der Aufrufer haengt nicht vorher an.
     expect(aufruf).not.toContain('sammleEin();');
+  });
+});
+
+describe('T-V4 und T-V2 urteilen wie die Testdefinitionen (CR-GC-1264)', () => {
+  const gut = {
+    marken: [{ id: 'PDR', reached: false, holding: [{ ruleId: 'R-31' }] }, { id: 'Bau', reached: true, holding: [] }],
+    verdict: { verdict: 'gedriftet', binding: { leafFuncs: 10, bound: 10, pct: 100 }, rcViolations: { 'RC-04': 3 } },
+    schema: { da: 5, pflicht: 5 },
+    feste: 2,
+  };
+
+  it('T-V4 besteht mit Marke Bau, voller Bindung, ohne RC-13 und mit voller Grenzmenge, auch bei anderen RC-Befunden', () => {
+    expect(urteilT_V4(gut).urteil).toBe('bestanden');
+  });
+
+  it.each([
+    ['Marke Bau offen', { marken: [{ id: 'Bau', reached: false, holding: [{ ruleId: 'R-19' }, { ruleId: 'R-19' }, { ruleId: 'R-26' }] }] }, 'Marke Bau offen (R-19 x2, R-26 x1)'],
+    ['ein RC-13-Befund', { verdict: { ...gut.verdict, rcViolations: { 'RC-13': 1 } } }, 'RC-13 x1'],
+    ['RC-Regeln nicht gelaufen', { verdict: { ...gut.verdict, verdict: 'nicht pruefbar' } }, 'nicht pruefbar'],
+    ['Bindung auf 100 % gerundet', { verdict: { ...gut.verdict, binding: { leafFuncs: 300, bound: 299, pct: 100 } } }, '299/300'],
+    ['Grenzmenge mit Luecke', { schema: { da: 4, pflicht: 5 } }, '4/5'],
+    ['Grenzmenge ohne Vertrag (Modell nicht gelesen)', { schema: { da: 0, pflicht: 0 } }, '0/0'],
+  ])('T-V4 besteht nicht: %s', (_name, abweichung, imWert) => {
+    const r = urteilT_V4({ ...gut, ...abweichung });
+    expect(r.urteil).toBe('nicht bestanden');
+    expect(r.wert).toContain(imWert);
+  });
+
+  it('T-V2 steht ohne Schwelle da, auch bei Befunden (Autor 24.12.2026, CR-GC-1175)', () => {
+    const r = zeileT_V2({ bwUeber: { 5: 15 }, wb: 18 });
+    expect(r.urteil).toBe('ohne Schwelle');
+    expect(r.wert).toBe('BW-02 15 bei 18 Whiteboxes');
+    expect(r.kriterium).toContain('ab 5 SCHEMA');
+    expect(r.kriterium).toContain('keine Schwelle');
   });
 });
