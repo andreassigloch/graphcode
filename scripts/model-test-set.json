@@ -8340,7 +8340,7 @@
       ]
     },
     "tests/grenzmenge.test.ts": {
-      "hash": "9fc7f40eed47e643",
+      "hash": "0526df76c483f3e3",
       "liest": [],
       "laedt": [
         "scripts/grenzmenge-deklaration.mjs",
@@ -11131,7 +11131,7 @@
       ]
     },
     "tests/kongruenz.test.ts": {
-      "hash": "fae83db4ef7f541b",
+      "hash": "3f8b1380ea9215bb",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15876,7 +15876,7 @@
       ]
     },
     "tests/messung.test.ts": {
-      "hash": "03e0d45912131c59",
+      "hash": "02587a8c9f6f1808",
       "liest": [
         "docs/messung/kennzahlen.md",
         "docs/messung/testdefinitionen.md"
