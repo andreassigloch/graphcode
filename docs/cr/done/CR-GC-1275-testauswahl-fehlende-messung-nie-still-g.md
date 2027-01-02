@@ -41,10 +41,14 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| keine | keine | Der CR wendet die bestehende Rückfallregel auf einen weiteren Fall an. |
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+- Auslöser ist eine geänderte oder gelöschte Quell- oder Testdatei, sobald eine nicht mitgewählte Testdatei ohne Messung ist. Grund: Der Umfang nennt nur Testdateien als neuen Fall; Dokumente, Modellstand und Messdatei lösen allein nichts aus.
+- Den Fall nennt `REQ-selective-code-lane`, nicht `REQ-auswahl-folgt-ladung`. Grund: Dort stehen die Rückfälle auf die volle Suite, und ihr Test trägt den neuen Testfall; `REQ-auswahl-folgt-ladung` sagt nur, welche Tests gewählt werden. So steht die Regel an einer Stelle.
+- Eine neue, noch ungemessene Testdatei bleibt wie bisher: Sie läuft selbst, und die Auswahl nimmt den Vollständigkeitstest der Messung mit, dessen Meldung die Datei nennt. Grund: Die Meldung ist schon eindeutig.
+- Der Nachweis „rot" für T08 ist über die Auswahl plus den einen roten Test geführt: Die Messung brach an `tests/conformance.test.ts` ab; mit Korrektur wählt `verify:code` die volle Suite (enthält den Test), ohne Korrektur 11 Testdateien ohne ihn. Die volle Suite wurde dafür nicht gefahren.
 
 ---
 

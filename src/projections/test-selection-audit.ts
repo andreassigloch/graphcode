@@ -292,7 +292,9 @@ export function selectForChange(changedFiles: string[], ctx: AuditContext, opts:
   // Auswahl, also ist der Volllauf hier die einzige ehrliche Antwort.
   const emptyDespiteSources = sources.length > 0 && selected.size === 0;
   const bound = sources.length - unresolvedFiles.filter((f) => sources.includes(f)).length;
-  const ungemessen = sources.length > 0 && unmeasured.length > 0;
+  // Auch eine geaenderte oder geloeschte Testdatei zaehlt (CR-GC-1275): die Messung bricht am roten Test ab
+  // und laesst seinen Eintrag weg. Reine Dokumentaenderungen loesen nichts aus.
+  const ungemessen = (sources.length > 0 || changedFiles.some(isTestFile)) && unmeasured.length > 0;
   const complete =
     trigger === undefined &&
     !emptyDespiteSources &&

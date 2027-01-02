@@ -2195,7 +2195,8 @@
       "id": "CR-GC-1275",
       "type": "CR",
       "name": "Testauswahl: fehlende Messung nie still grün, auch wenn nur Tests geändert sind",
-      "description": "docs/cr/open/CR-GC-1275-testauswahl-fehlende-messung-nie-still-g.md"
+      "description": "docs/cr/done/CR-GC-1275-testauswahl-fehlende-messung-nie-still-g.md",
+      "status": "done"
     },
     {
       "id": "CR-GC-1276",
@@ -18585,7 +18586,7 @@
       "id": "REQ-selective-code-lane",
       "type": "REQ",
       "name": "Abgeleitete Code-Testspur mit ehrlicher Reichweite",
-      "description": "Die lokale Testspur einer Code-Aenderung wird aus dem Modell und der Lademessung abgeleitet statt als volle Suite gefahren. Sie faellt auf die volle Suite zurueck, sobald eine geaenderte Quelldatei weder einen Knoten noch einen gemessenen Leser hat, ein Volllauf-Ausloeser im Diff liegt oder die Auswahl leer bliebe, und sie nennt in jeder Ausgabe die Bindungsquote des Changesets sowie jeden betroffenen TEST ohne Laufadresse. (CR-GC-1040)",
+      "description": "Die lokale Testspur einer Code-Aenderung wird aus dem Modell und der Lademessung abgeleitet statt als volle Suite gefahren. Sie faellt auf die volle Suite zurueck, sobald eine geaenderte Quelldatei weder einen Knoten noch einen gemessenen Leser hat, ein Volllauf-Ausloeser im Diff liegt, die Auswahl leer bliebe oder eine Quell- oder Testdatei geaendert oder geloescht ist und eine nicht mitgewaehlte Testdatei ohne Messung ist (reine Dokumentaenderungen ausgenommen), und sie nennt in jeder Ausgabe die Bindungsquote des Changesets sowie jeden betroffenen TEST ohne Laufadresse. (CR-GC-1040, CR-GC-1275)",
       "kinds": [
         "functional"
       ]
@@ -24392,7 +24393,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24408,7 +24409,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24688,7 +24689,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24719,7 +24720,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24735,7 +24736,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24842,7 +24843,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -24856,7 +24857,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24899,7 +24900,9 @@
         {
           "file": "tests/commit-pruefung.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24912,7 +24915,9 @@
         {
           "file": "tests/commit-pruefung-vertrag.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -24955,7 +24960,9 @@
         {
           "file": "tests/constraint-ein-schreibweg.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25011,7 +25018,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25048,7 +25055,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25160,7 +25167,7 @@
           "tool": "vitest",
           "level": "e2e",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25180,7 +25187,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25221,7 +25228,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25236,7 +25243,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25266,7 +25273,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25520,7 +25527,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25538,7 +25545,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25553,7 +25560,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25599,7 +25606,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25821,7 +25828,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25873,7 +25880,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25903,7 +25910,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -25995,7 +26002,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26010,7 +26017,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26166,7 +26173,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/channel-rank.test.ts",
@@ -26230,7 +26237,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26258,7 +26265,9 @@
         {
           "file": "tests/aenderungsmeldung.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26441,7 +26450,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26615,7 +26624,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26647,7 +26656,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26712,7 +26721,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -26989,7 +26998,9 @@
         {
           "file": "tests/hooks.pre-commit-lockpruefung.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27002,7 +27013,9 @@
         {
           "file": "tests/hooks.pre-commit-spurwahl.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27015,7 +27028,9 @@
         {
           "file": "tests/hooks.pre-commit-typpruefung.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27056,7 +27071,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/systemmodell-in-bildern.katalog.test.ts",
@@ -27106,7 +27121,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27172,7 +27187,7 @@
           "tool": "vitest",
           "level": "acceptance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27308,7 +27323,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27365,7 +27380,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27400,7 +27415,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/mcp.mutate-klammer-zeilenende.test.ts",
@@ -27422,7 +27437,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27485,7 +27500,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27590,7 +27605,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27603,7 +27618,9 @@
         {
           "file": "tests/test-selection.audit.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27651,7 +27668,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -27726,7 +27743,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28221,7 +28238,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28243,14 +28260,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28342,7 +28359,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28436,7 +28453,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28529,7 +28546,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -28716,7 +28733,7 @@
           "tool": "vitest",
           "level": "conformance",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29175,7 +29192,7 @@
           "file": "tests/sicht-systemtest-je-anwendungsfall.test.ts",
           "tool": "vitest",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29306,7 +29323,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29337,7 +29354,9 @@
         {
           "file": "tests/test-schlupf.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29354,7 +29373,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29422,7 +29441,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29444,21 +29463,21 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/policy-herkunft.test.ts",
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29554,7 +29573,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T08:48:45.693Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29666,7 +29685,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29679,7 +29698,9 @@
         {
           "file": "tests/verify-code-plan.test.ts",
           "tool": "vitest",
-          "level": "integration"
+          "level": "integration",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -29692,7 +29713,9 @@
         {
           "file": "tests/verify-model.completeness.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -30237,7 +30260,9 @@
         {
           "file": "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -30250,7 +30275,9 @@
         {
           "file": "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -30472,7 +30499,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -30487,7 +30514,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -31150,7 +31177,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T00:33:51.335Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -31165,7 +31192,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T00:33:51.335Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -31761,7 +31788,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -32282,7 +32309,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34036,7 +34063,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34079,7 +34106,9 @@
         {
           "file": "tests/vertrag/SCHEMA-snapshot-stand.vertrag.test.ts",
           "tool": "vitest",
-          "level": "unit"
+          "level": "unit",
+          "result": "passed",
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34380,7 +34409,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34481,7 +34510,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34496,7 +34525,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -34664,7 +34693,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -35234,7 +35263,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-01T23:12:22.923Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -35296,7 +35325,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T09:34:18.877Z"
         }
       ]
     },
@@ -40810,6 +40839,11 @@
     {
       "source": "CR-GC-1275",
       "target": "REQ-auswahl-folgt-ladung",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1275",
+      "target": "REQ-selective-code-lane",
       "type": "relation"
     },
     {
@@ -76188,5 +76222,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2718
+  "graphVersion": 2721
 }

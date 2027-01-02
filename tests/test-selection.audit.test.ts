@@ -500,6 +500,23 @@ describe('CODE-Spur: die Auswahl, ihre Reichweite und ihr Fallback (CR-GC-541)',
     expect(result.files).toEqual(['tests/alpha.test.ts', 'tests/beta.test.ts']);
   });
 
+  it('eine geaenderte oder geloeschte Testdatei faellt bei fehlender Messung auf die volle Spur, Doku allein nicht (CR-GC-1275)', () => {
+    // CR-GC-1263 T08: die Messung brach am roten Test ab, sein Eintrag fehlte; im Diff lag nur die
+    // geloeschte Testdatei, keine Quelldatei. Die Auswahl liess den roten Test still weg.
+    const allTests = ['tests/alpha.test.ts', 'tests/rot.test.ts'];
+    const local: AuditContext = { ...ctx, allTests, loadedByTest: { 'tests/alpha.test.ts': [] }, listingChange: () => false };
+
+    for (const changed of ['tests/geloescht.test.ts', 'tests/alpha.test.ts']) {
+      const plan = planCodeLane({ changedFiles: [changed], ctx: local });
+      expect(plan.lane, changed).toBe('VOLL');
+      expect(plan.files, changed).toEqual(allTests);
+      expect(plan.reason, changed).toBe('full run: 1 Testdatei(en) ungemessen (npm run verify:model:messen)');
+    }
+    expect(planCodeLane({ changedFiles: ['docs/cr/open/x.md', 'README.md'], ctx: local }).lane).toBe('KEINE');
+    // Die ungemessene Datei laeuft selbst mit: dann fehlt nichts, kein Volllauf.
+    expect(planCodeLane({ changedFiles: ['tests/rot.test.ts'], ctx: local })).toMatchObject({ lane: 'CODE', files: ['tests/rot.test.ts'] });
+  });
+
   it('Code und Modell im selben Diff: die CODE-Spur nimmt den Modell-Testsatz dazu (CR-GC-720)', () => {
     // CR-GC-719: Quelle + docs/graph im Diff, CODE waehlte 4 Dateien — drei Tests des Modell-Satzes
     // wurden im Volllauf rot und lagen ausserhalb der Auswahl (Schlupf).
