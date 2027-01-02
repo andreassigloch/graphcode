@@ -169,9 +169,9 @@ export function rahmenAbleiten({ graph }: z.infer<typeof RahmenAnfrageSchema>): 
  * Code aussieht, baut je Adapter sein Test. `durch` nennt, welche Prüfung sperrt.
  */
 export const KatalogFallSchema = z.strictObject({
-  fall: z.string().regex(/^A\d{2}$/),
+  fall: z.string().regex(/^[AT]\d{2}$/),
   abweichung: z.string(),
   urteil: z.enum(['gesperrt', 'erlaubt', 'luecke', 'vertragstest']),
-  durch: z.enum(['zugriff', 'nutzung', 'signatur', 'abgleich']).optional(),
+  durch: z.enum(['zugriff', 'nutzung', 'signatur', 'abgleich', 'vorgaben']).optional(),
 });
 export type KatalogFall = z.infer<typeof KatalogFallSchema>;

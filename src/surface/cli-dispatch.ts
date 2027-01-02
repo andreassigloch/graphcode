@@ -49,6 +49,7 @@ import { executeVertragstest, VertragstestAufrufFehler } from './vertragstest-ve
 import { executeTypbindung, TypbindungAufrufFehler } from './typbindung-verb.js';
 import { TypbindungNichtPruefbar } from '../projections/typbindung.js';
 import { executeRahmen } from './rahmen-verb.js';
+import { vorgabenAmRepo } from './vorgaben-verb.js';
 import { executeServiceVerb, ServiceVerbError, ServiceVerbSchema } from './service-verbs.js';
 
 const USAGE = `graphcode — governed graph substrate (MCP-stdio)
@@ -88,7 +89,12 @@ Usage:
                     npm run type-check meldet jede Abweichung.
                     Exit 2: Aufruf.
   graphcode rahmen  prüft den Code gegen den Rahmen aus dem Modell (CR-GC-1257):
-                    nutzt er etwas, was das Modell nicht erlaubt, Exit 1
+                    nutzt er etwas, was das Modell nicht erlaubt, Exit 1.
+                    Dazu: eine geänderte Vorgabe ohne Zeile unter „Geänderte
+                    Vorgaben" im CR, Exit 1. Verglichen wird der Arbeitsbaum mit
+                    HEAD, mit --vorgaben index das Vorgemerkte, mit
+                    --seit <rev> --ab-datei <pfad> jeder Commit seit <rev>.
+                    --nur-vorgaben lässt die Prüfung des Codes weg.
   graphcode merge|reseed|audit-trail|audit-stats [<json>]
                     Service-Operationen (CR-GC-1058): rufen den Handler des
                     laufenden Hosts. <json> = die Eingabe des Werkzeugs
@@ -292,7 +298,25 @@ export async function main(): Promise<void> {
       }
       case 'rahmen': {
         // Der Code darf nur, was das Modell ihm erlaubt (CR-GC-1257). Läuft im pre-commit und in der CI.
-        const { verstoesse, abgleich, ungeprueft, geteilt } = executeRahmen({ repoRoot: process.cwd() });
+        const repoRoot = process.cwd();
+        const wert = (flag: string): string | undefined => {
+          const i = process.argv.indexOf(flag);
+          return i < 0 ? undefined : process.argv[i + 1];
+        };
+        // CR-GC-1274: dazu die geänderten Vorgaben — im Hook am Vorgemerkten, in der CI je Commit seit `--seit`.
+        const seit = wert('--seit');
+        const stand = seit !== undefined ? 'commits' : wert('--vorgaben') === 'index' ? 'index' : 'arbeitsbaum';
+        const abDatei = wert('--ab-datei');
+        const vorgaben = vorgabenAmRepo({ repoRoot, stand, ...(seit === undefined ? {} : { seit }), ...(abDatei === undefined ? {} : { abDatei }) });
+        const vorgabenZeilen = [
+          ...(vorgaben.nichtVerglichen === undefined ? [] : [`Vorgaben nicht verglichen: ${vorgaben.nichtVerglichen}`]),
+          ...vorgaben.befunde.map((b) => `${b.commit ? `${b.commit.slice(0, 8)} ` : ''}vorgabe ${b.stelle} — ${b.text}`),
+        ];
+        if (process.argv.includes('--nur-vorgaben')) {
+          vorgabenZeilen.push(`graphcode rahmen: ${vorgaben.befunde.length} offene Meldungen zu Vorgaben`);
+          await berichteUndBeende(`${vorgabenZeilen.join('\n')}\n`, vorgaben.befunde.length > 0 ? 1 : 0);
+        }
+        const { verstoesse, abgleich, ungeprueft, geteilt } = executeRahmen({ repoRoot });
         // Je Art eine Zeile mit ihren Dateien; die Verstöße stehen am Ende, damit sie im Hook sichtbar bleiben.
         const arten = new Map<string, string[]>();
         for (const u of ungeprueft) arten.set(u.was, [...(arten.get(u.was) ?? []), u.datei]);
@@ -303,11 +327,13 @@ export async function main(): Promise<void> {
         for (const v of verstoesse)
           zeilen.push(`${v.art} ${v.datei}:${v.zeile} ${v.mittel} — fehlt: ${v.fehlt}${v.funcs.length ? ` (${v.funcs.join(', ')})` : ''}`);
         for (const a of abgleich) zeilen.push(`${a.regel} ${a.element} — ${a.text}`);
+        zeilen.push(...vorgabenZeilen);
+        const anzahl = verstoesse.length + abgleich.length + vorgaben.befunde.length;
         zeilen.push(
-          `graphcode rahmen: ${verstoesse.length + abgleich.length} Verstöße; nicht prüfbar ${ungeprueft.length} Stellen, ` +
+          `graphcode rahmen: ${anzahl} Verstöße; nicht prüfbar ${ungeprueft.length} Stellen, ` +
             `${geteilt.length} Dateien mit mehreren Boxen`,
         );
-        await berichteUndBeende(`${zeilen.join('\n')}\n`, verstoesse.length + abgleich.length > 0 ? 1 : 0);
+        await berichteUndBeende(`${zeilen.join('\n')}\n`, anzahl > 0 ? 1 : 0);
       }
       case 'rewind': {
         // Recall (CR-GC-311): Graph-Stand eines Commits herstellen. Der Working-Tree

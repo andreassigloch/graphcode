@@ -68,19 +68,17 @@ const ctx = buildContext(repoRoot);
 const result = planCodeLane({ changedFiles: files, ctx, modelTests: MODEL_TESTS });
 for (const line of result.lines) console.error(line);
 
-if (result.command === null) {
-  console.error(`[verify:code] -> nichts zu fahren.`);
-  process.exit(0);
-}
-console.error(`[verify:code] -> ${result.command}`);
-if (plan) process.exit(0);
+console.error(result.command === null ? `[verify:code] -> nichts zu fahren.` : `[verify:code] -> ${result.command}`);
 
 // CR-GC-1257: bei jeder Änderung an Quellen oder Modell prüft `graphcode rahmen` den Code gegen den Rahmen
-// aus dem Modell, vor dem Testlauf.
-if (files.some((f) => f.startsWith('src/') || f.startsWith('docs/graph/'))) {
-  const rahmen = spawnSync('node', ['dist/cli.js', 'rahmen'], { stdio: 'inherit', cwd: repoRoot });
+// aus dem Modell, vor dem Testlauf. CR-GC-1274: eine Änderung nur an Tests oder CRs prüft die Vorgaben allein.
+const betrifft = (ordner) => files.some((f) => ordner.some((o) => f.startsWith(o)));
+const rahmenArgumente = betrifft(['src/', 'docs/graph/']) ? [] : betrifft(['tests/', 'docs/cr/']) ? ['--nur-vorgaben'] : null;
+if (!plan && rahmenArgumente !== null) {
+  const rahmen = spawnSync('node', ['dist/cli.js', 'rahmen', ...rahmenArgumente], { stdio: 'inherit', cwd: repoRoot });
   if (rahmen.status !== 0) process.exit(1);
 }
+if (plan || result.command === null) process.exit(0);
 
 // Seriell: die Parallelität der Modell-Spur ist dort per Test bewiesen (kein Test der
 // Menge öffnet den Repo-Store). Für eine BELIEBIGE Auswahl gilt dieser Beweis nicht —

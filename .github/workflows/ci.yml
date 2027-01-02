@@ -54,6 +54,13 @@ jobs:
       - name: Rahmen aus dem Modell
         run: node dist/cli.js rahmen
 
+      # CR-GC-1274: geänderte Vorgaben brauchen eine Meldung, in jedem Commit des Pushs. Fehlt der Stand davor
+      # (Force-Push), ist der Schritt rot. Ein Commit, der die Prüfung noch nicht kennt, zählt nicht.
+      - name: Geänderte Vorgaben je Commit
+        env:
+          SEIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node dist/cli.js rahmen --nur-vorgaben --seit "$SEIT" --ab-datei src/projections/vorgaben.ts
+
       - name: Test (half ${{ matrix.shard }} of 2)
         run: npx vitest run --shard=${{ matrix.shard }}/2 --reporter=default --reporter=json --outputFile.json=${{ runner.temp }}/vitest-report.json
 

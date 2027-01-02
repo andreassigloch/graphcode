@@ -18831,7 +18831,7 @@
       ]
     },
     "tests/rahmen-katalog.test.ts": {
-      "hash": "549e1535d67e79bc",
+      "hash": "e250095e4df874b8",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -18847,10 +18847,15 @@
         "src/kernel/snapshot-stamp.ts",
         "src/kernel/source-roots.ts",
         "src/kernel/workspace.ts",
+        "src/projections/adapter-ts-gestalt.ts",
         "src/projections/adapter-ts.ts",
+        "src/projections/git.ts",
         "src/projections/rahmen.ts",
+        "src/projections/vorgaben.ts",
         "src/surface/rahmen-verb.ts",
+        "src/surface/vorgaben-verb.ts",
         "tests/fixtures/rahmen-katalog.json",
+        "tests/fixtures/vorgaben-repo.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -44642,6 +44647,74 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-vorgaben-anfrage.vertrag.test.ts": {
+      "hash": "9952ba46606dd463",
+      "liest": [],
+      "laedt": [
+        "src/projections/adapter-ts-gestalt.ts",
+        "src/projections/vorgaben.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-vorgaben-bericht.vertrag.test.ts": {
+      "hash": "20d401359d65b375",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/adapter-ts-gestalt.ts",
+        "src/projections/git.ts",
+        "src/projections/vorgaben.ts",
+        "src/surface/vorgaben-verb.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-vorgaben-ergebnis.vertrag.test.ts": {
+      "hash": "d168889d2e46b35d",
+      "liest": [],
+      "laedt": [
+        "src/projections/adapter-ts-gestalt.ts",
+        "src/projections/vorgaben.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-vorgaben-lauf-anfrage.vertrag.test.ts": {
+      "hash": "35670da8da0988cc",
+      "liest": [],
+      "laedt": [
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/adapter-ts-gestalt.ts",
+        "src/projections/git.ts",
+        "src/projections/vorgaben.ts",
+        "src/surface/vorgaben-verb.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-wandler-anfrage.vertrag.test.ts": {
       "hash": "9b8f9e262091f894",
       "liest": [],
@@ -45339,6 +45412,34 @@
       "laedt": [
         "src/projections/test-schlupf.ts",
         "src/projections/verification-report.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vorgaben-verb.test.ts": {
+      "hash": "927c4785d4e24307",
+      "liest": [],
+      "laedt": [
+        ".github/workflows/ci.yml",
+        "scripts/githooks/pre-commit",
+        "scripts/model-test-set.trace.cjs",
+        "src/kernel/call-edges.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/adapter-ts-gestalt.ts",
+        "src/projections/git.ts",
+        "src/projections/vorgaben.ts",
+        "src/surface/vorgaben-verb.ts",
+        "tests/fixtures/vorgaben-repo.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]

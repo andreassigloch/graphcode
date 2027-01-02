@@ -92,9 +92,13 @@ fi
 
 # (2b') CR-GC-1257 — der Code gegen den Rahmen aus dem Modell, über alle Quellen. Auch bei einem reinen
 #       Modell-Commit: ein entfernter Fluss macht einen Zugriff unerlaubt. Nur im Repo dieses Hooks.
-if [ "$(cd "$gc_root" 2>/dev/null && pwd -P)" = "$(pwd -P)" ] \
-   && git diff --cached --name-only --no-renames | grep -Eq '^(src|docs/graph)/'; then
-  node "$gc_root/dist/cli.js" rahmen
+#       CR-GC-1274 — dazu die geänderten Vorgaben am Vorgemerkten; bei nur Tests oder CRs sie allein.
+if [ "$(cd "$gc_root" 2>/dev/null && pwd -P)" = "$(pwd -P)" ]; then
+  if git diff --cached --name-only --no-renames | grep -Eq '^(src|docs/graph)/'; then
+    node "$gc_root/dist/cli.js" rahmen --vorgaben index
+  elif git diff --cached --name-only --no-renames | grep -Eq '^(tests|docs/cr)/'; then
+    node "$gc_root/dist/cli.js" rahmen --vorgaben index --nur-vorgaben
+  fi
 fi
 
 # (2c) CR-GC-1197 — Lock-Datei und Typen. Beides sah bisher erst die CI (master war seit dem 22.12. rot, bei

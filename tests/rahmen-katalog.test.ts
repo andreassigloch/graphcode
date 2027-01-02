@@ -12,6 +12,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pruefeRahmen, zaehleAussenzugriffe } from '../src/projections/adapter-ts.js';
 import { KatalogFallSchema, type KatalogFall } from '../src/projections/rahmen.js';
 import { executeRahmen } from '../src/surface/rahmen-verb.js';
+import { vorgabenAmRepo } from '../src/surface/vorgaben-verb.js';
+import { vorgabenRepo, VORGABEN_FAELLE } from './fixtures/vorgaben-repo.js';
 
 const KATALOG = KatalogFallSchema.array().parse(
   JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', 'rahmen-katalog.json'), 'utf8')),
@@ -81,7 +83,6 @@ const ABWEICHUNG: Record<string, Record<string, string>> = {
     ...vorangestellt('src/zwei/anders.ts', "import { speicher } from '../eins/hole.js';\n", 'return n;', 'speicher.set(1, n);\n  return n;'),
   },
   'A09 vertragstest': ersetzt('src/eins/vertrag.ts', '.min(1)', ''),
-  'A10 luecke': ersetzt('src/eins/vertrag.ts', '.min(1) }', '.min(1), mehr: z.string() }'),
   'A11 gesperrt': ersetzt('src/eins/hole.ts', '{ n })', '{ n }, mehr?: number)'),
   'A12 gesperrt': ersetzt('src/eins/hole.ts', '{ n })', '{ n }, mehr: number)'),
   'A13 gesperrt': ersetzt('src/zwei/anders.ts', '{ n })', '{ n }, mehr: number)'),
@@ -121,6 +122,9 @@ beforeAll(() => {
 afterAll(() => rmSync(repo, { recursive: true, force: true }));
 
 const schluessel = (f: KatalogFall) => `${f.fall} ${f.urteil}`;
+const bezeichnung = (f: KatalogFall) => `${f.fall} ${f.abweichung}`;
+const AM_CODE = KATALOG.filter((f) => f.durch !== 'vorgaben');
+const AN_DEN_VORGABEN = KATALOG.filter((f) => f.durch === 'vorgaben');
 
 describe('TEST-rahmen-katalog: der TypeScript-Adapter besteht den Katalog', () => {
   it('ohne Abweichung meldet nichts', () => {
@@ -128,16 +132,35 @@ describe('TEST-rahmen-katalog: der TypeScript-Adapter besteht den Katalog', () =
     expect([r.verstoesse, r.abgleich]).toEqual([[], []]);
   });
 
-  it('der Katalog nennt A01 bis A17, und jede Zeile hat ihre Abweichung', () => {
-    expect([...new Set(KATALOG.map((f) => f.fall))]).toEqual(Array.from({ length: 17 }, (_, i) => `A${String(i + 1).padStart(2, '0')}`));
-    expect(Object.keys(ABWEICHUNG)).toEqual(KATALOG.map(schluessel));
+  it('der Katalog nennt A01 bis A17 und T01 bis T15, und jede Zeile hat ihre Abweichung', () => {
+    const nummern = (kopf: string, n: number) => Array.from({ length: n }, (_, i) => `${kopf}${String(i + 1).padStart(2, '0')}`);
+    expect([...new Set(KATALOG.map((f) => f.fall))]).toEqual([...nummern('A', 17), ...nummern('T', 15)]);
+    expect(Object.keys(ABWEICHUNG)).toEqual(AM_CODE.map(schluessel));
+    expect(Object.keys(VORGABEN_FAELLE)).toEqual(AN_DEN_VORGABEN.map(bezeichnung));
   });
 
-  it.each(KATALOG)('$fall $abweichung: $urteil', (fall) => {
+  it.each(AM_CODE)('$fall $abweichung: $urteil', (fall) => {
     const r = pruefe(ABWEICHUNG[schluessel(fall)]);
     const gefunden = [...r.verstoesse.map((v) => v.art as string), ...r.abgleich.map(() => 'abgleich')];
     if (fall.urteil === 'gesperrt') expect(gefunden).toContain(fall.durch);
     else expect(gefunden).toEqual([]);
+  });
+});
+
+// CR-GC-1274: die Fälle, die erst der Vergleich mit dem alten Stand sieht — ohne Meldung rot, mit Meldung grün.
+describe('TEST-rahmen-katalog: geänderte Vorgaben brauchen eine Meldung', () => {
+  it.each(AN_DEN_VORGABEN)('$fall $abweichung', (fall) => {
+    const { abweichung, stellen } = VORGABEN_FAELLE[bezeichnung(fall)];
+    const r = vorgabenRepo();
+    try {
+      abweichung(r);
+      const ohne = vorgabenAmRepo({ repoRoot: r.ordner, stand: 'arbeitsbaum' });
+      expect([...new Set(ohne.befunde.map((b) => b.stelle))].sort()).toEqual([...stellen].sort());
+      r.melde(stellen);
+      expect(vorgabenAmRepo({ repoRoot: r.ordner, stand: 'arbeitsbaum' }).befunde).toEqual([]);
+    } finally {
+      r.ende();
+    }
   });
 });
 

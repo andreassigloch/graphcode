@@ -17,7 +17,7 @@ Eine pauschale Sperre trägt nicht. Ausgezählt an den letzten 60 Commits mit CR
 
 Wer die Vorgabe einer Box ändert, sagt es: Die Änderung steht mit Grund im CR. Sonst halten Commit-Hook, `verify:code` und CI an und nennen Stelle und Grund.
 
-Geschnitten nach Variante A. Variante B wäre: Code und Vorgabe dürfen nie im selben Commit stehen, die Vorgabe ändert nur der Architekt. Sie braucht die Rollenteilung aus CR-GC-1219. Der Auftraggeber entscheidet mit der Baufreigabe.
+Geschnitten nach Variante A. Variante B wäre: Code und Vorgabe dürfen nie im selben Commit stehen, die Vorgabe ändert nur der Architekt. Sie braucht die Rollenteilung aus CR-GC-1219. Der Auftraggeber hat mit der Baufreigabe am 2.1.2027 Variante A entschieden.
 
 ## Umfang
 
@@ -56,10 +56,31 @@ _(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ
 
 | Frage | Festlegung | Begründung |
 |---|---|---|
+| Wie wird eine Änderung an der Vorgabe einer Box behandelt? | Meldepflicht (Variante A, Auftraggeber, 2.1.2027): sie steht mit Grund im CR, sonst halten Hook, `verify:code` und CI an. | Eine Sperre trägt nicht, Umbauten ändern Vorgaben regelmäßig. Die Rollentrennung (Variante B) hängt an CR-GC-1219. |
 
 ## Im Bau entschieden
 
 _(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+
+- **Welcher CR gilt:** die CR-Dateien, die derselbe Commit ändert oder verschiebt; es zählen nur neu hinzugefügte Zeilen. Der Hook kennt die Commit-Nachricht nicht, und so gilt in Hook und CI dieselbe Regel.
+- **Stände:** Hook = Vorgemerktes gegen HEAD, `verify:code` = Arbeitsbaum gegen HEAD, CI = jeder Commit seit dem Stand vor dem Push gegen seinen ersten Vorgänger. Ein Merge-Commit wird gegen den ersten Vorgänger geprüft, ohne Befund für überzählige Zeilen.
+- **Altbestand in der CI:** Ein Commit, der die Vergleichsdatei `src/projections/vorgaben.ts` weder selbst noch im Vorgänger kennt, stammt aus der Zeit davor und wird übergangen. Keine Ausnahmeliste.
+- **Fehlender Stand** (erster Push eines Zweigs, Force-Push, flacher Checkout) ist ein Fehler.
+- **Testfälle** werden am eigenen Titel erkannt, Erwartungen am Syntaxbaum verglichen. Ein erzeugter Vertragstest zählt unter seinem SCHEMA, eine Zeile reicht für beide.
+- **Nicht erfasst:** neue Zugriffsangaben an Akteuren, neue `[erlaubt …]` in einer neuen Anforderung, Aufweichung über Hilfsfunktionen, Testdaten, ein `return` vor der Erwartung oder importierte Teile eines Vertrags.
+
+## Nachrechnung und Laufzeit
+
+An den 25 Code-Änderungen (Dateien unter `src/` oder `scripts/githooks/`, Stand `9ac98b8f`): 21 hätten eine Meldung gebraucht, zusammen 224 Zeilen. Je Commit im Mittel (Median) 4 Zeilen, vier Commits über 15 (18, 18, 34, 64). Laufzeit der Prüfung der Vorgaben am eigenen Stand: rund 1 s (`rahmen --nur-vorgaben`, drei Läufe, 0,97 bis 1,01 s); das ganze Verb im Hook rund 11 s.
+
+## Kontrollen
+
+Nachgefahren in einer Kopie des Repos an der Box `FUNC-rahmen-ableiten`: K0 (nur eine Kommentarzeile im Test) und K2 (neuer Testfall in derselben Datei) bleiben ohne Meldung grün. K1 (falscher Code, Vorgabe unberührt) ist in `verify:code` rot mit 30 Verstößen, wie in CR-GC-1263. Den Testlauf der Box allein hat K1 nicht einzeln gefahren.
+
+## Geänderte Vorgaben
+
+- tests/rahmen-katalog.test.ts › `der Katalog nennt A01 bis A17, und jede Zeile hat ihre Abweichung`: heißt jetzt mit T01 bis T15, der Katalog ist um die Fälle zu geänderten Vorgaben gewachsen.
+- tests/rahmen-katalog.test.ts › `$fall $abweichung: $urteil`: die Tabelle läuft nur noch über die Abweichungen am Code; A10 und T01 bis T15 haben eine eigene Tabelle mit derselben Erwartung je Urteil.
 
 ---
 
