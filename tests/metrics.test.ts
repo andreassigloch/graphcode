@@ -131,7 +131,7 @@ describe('TEST-graph-metrics: Kennzahlen je MOD, auch ohne Verstoss (CR-GC-326)'
     harness = makeHarness(repoRoot);
     await harness.initialize();
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -167,7 +167,7 @@ describe('TEST-graph-metrics: Kennzahlen je MOD, auch ohne Verstoss (CR-GC-326)'
     await harness.close();
     harness = makeHarness(repoRoot, { ...DEFAULT_METRIC_POLICY, instability: 0.7 });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
 
     const { modules } = await tools.graph_metrics.handler({});
     const loud = modules.find((m) => m.moduleId === 'MOD-loud')!;
@@ -294,7 +294,7 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
     await harness.initialize();
     const seeded = await harness.mutate({ commands: ZAHLUNG });
     expect(seeded.success, JSON.stringify(seeded.violations ?? seeded)).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
   afterEach(async () => {
     await harness.close();
@@ -362,7 +362,7 @@ describe('graph_metrics — Kettenkennzahlen und Bewertbarkeit (CR-GC-767)', () 
     harness = makeHarness(repoRoot);
     await harness.initialize();
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    const res = await bindToolsToHarness(harness).graph_metrics.handler({});
+    const res = await bindToolsToHarness({ harness }).graph_metrics.handler({});
     expect(res.chains).toEqual([]);
     expect(res.measurability).toEqual({ chains: 0, measurable: 0, ratio: null });
   });
@@ -389,7 +389,7 @@ describe('graph_metrics auf dem eigenen Modell (CR-GC-767)', () => {
     const direkt = chainMetrics(toOntologyGraph(eigenes.harness.getGraph()));
     expect(direkt.measurability.chains, 'Praemisse: das eigene Modell traegt Ketten').toBeGreaterThan(0);
 
-    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    const res = await bindToolsToHarness({ harness: eigenes.harness }).graph_metrics.handler({});
     const nachId = <T extends { chainId: string }>(xs: T[]): T[] => [...xs].sort((a, b) => a.chainId.localeCompare(b.chainId));
     expect(nachId(res.chains)).toEqual(nachId(direkt.chains));
     expect(res.measurability).toEqual(direkt.measurability);
@@ -477,7 +477,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
     await harness.initialize();
     const seeded = await harness.mutate({ commands: MODELL });
     expect(seeded.success, JSON.stringify(seeded.violations ?? seeded)).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
   afterEach(async () => {
     await harness.close();
@@ -509,7 +509,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
     harness = makeHarness(repoRoot);
     await harness.initialize();
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    const res = await bindToolsToHarness(harness).graph_metrics.handler({});
+    const res = await bindToolsToHarness({ harness }).graph_metrics.handler({});
     expect(res.riskCarriers).toEqual({ risks: [], surface: [] });
   });
 
@@ -568,7 +568,7 @@ describe('graph_metrics — Risikotraeger und Betrachtungsumfang (CR-GC-787)', (
 describe('graph_metrics — die Antwort als Vertrag (CR-GC-821)', () => {
   it('besteht das Schema auf dem eigenen Modell und verliert beim Parsen keinen Block', async () => {
     const ontology = toOntologyGraph(eigenes.harness.getGraph());
-    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    const res = await bindToolsToHarness({ harness: eigenes.harness }).graph_metrics.handler({});
     expect(GraphMetricsAnswerSchema.safeParse(res).success).toBe(true);
     expect(res.modules).toEqual(moduleMetrics(ontology));
     expect(res.functions).toEqual(functionCriticality(ontology));
@@ -576,7 +576,7 @@ describe('graph_metrics — die Antwort als Vertrag (CR-GC-821)', () => {
   });
 
   it('lehnt eine Antwort ohne Pflichtblock ab', async () => {
-    const res = await bindToolsToHarness(eigenes.harness).graph_metrics.handler({});
+    const res = await bindToolsToHarness({ harness: eigenes.harness }).graph_metrics.handler({});
     const { modules: _weg, ...ohneModule } = res;
     const verdict = GraphMetricsAnswerSchema.safeParse(ohneModule);
     expect(verdict.success).toBe(false);

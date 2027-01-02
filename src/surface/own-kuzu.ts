@@ -64,7 +64,7 @@ export async function ownKuzu(
     // Sperre noch Event-Senke an — die stand zu SEINER createHarness-Zeit fest.
     return geprueft({ harness: gewaehlt, owns: false });
   }
-  const harness = await createHarness({ repoRoot, scope }, onUpdateEvent ? { onUpdateEvent } : {});
+  const harness = await createHarness({ repoRoot, scope, ...onUpdateEvent ? { onUpdateEvent } : {} });
   await harness.initialize();
   return geprueft({ harness, owns: true });
 }

@@ -104,7 +104,7 @@ describe('TEST-test-result-withdrawn-on-change: Ruecknahme bei Aenderung (CR-GC-
     writeFileSync(join(repoRoot, 'tests/a.test.ts'), "it('a', () => {});\n");
     writeFileSync(join(repoRoot, 'tests/b.test.ts'), "it('a', () => {});\n");
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     await tools.graph_test_ingest.handler({ ingest: { art: 'results', results: BEIDE_GRUEN }, consumerId: 'runner' });
   });
 

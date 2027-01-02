@@ -31,8 +31,7 @@ describe('smoke: createHarness production path', () => {
     copyFileSync(REAL_GRAPH, join(repoRoot, 'docs/graph/graphcode.graph.json'));
     events.length = 0;
     harness = await createHarness(
-      { repoRoot, scope: { workspaceId: 'gc', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000 },
-      { onUpdateEvent: (e) => events.push(e) },
+      { repoRoot, scope: { workspaceId: 'gc', systemId: 'graphcode' }, consumerType: 'system', preCommitTimeout: 5000, onUpdateEvent: (e) => events.push(e) }
     );
     await harness.initialize();
   });
@@ -51,7 +50,7 @@ describe('smoke: createHarness production path', () => {
 
     // Dogfood the one Apply-Gate via the SHIPPED write path (the MCP tool layer,
     // where the operations log + learning-feed projection are produced — CR-252).
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const res = await tools.graph_mutate.handler({
       formatE: alsFormatE([{ op: 'update-node', node: { uid: 'MS-2-coding-vv', attributes: { status: 'reviewed' } } }], harness),
       consumerId: 'smoke',

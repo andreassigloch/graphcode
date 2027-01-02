@@ -67,7 +67,7 @@ describe('TEST-audit-rules-passed (CR-GC-314): the positive half is recorded', (
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

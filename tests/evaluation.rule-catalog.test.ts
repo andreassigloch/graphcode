@@ -123,7 +123,7 @@ describe('TEST-rule-catalog-gap: die ungeladenen Regeln werden benannt (CR-GC-42
       ],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     port = {
       evaluateRules: () => harness.evaluateRules(),
       getGraph: () => harness.getGraph(),

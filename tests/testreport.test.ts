@@ -101,7 +101,7 @@ describe('TEST-testreport: Ergebnisse zurueck in den Graphen (CR-GC-327)', () =>
     writeFileSync(join(repoRoot, 'tests/never.test.ts'), "it('a', () => {});\n");
     writeFileSync(join(repoRoot, 'tests/ran-visual.spec.ts'), "it('a', () => {});\n");
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

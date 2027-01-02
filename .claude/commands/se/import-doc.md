@@ -1,6 +1,6 @@
 ---
 name: se:import-doc
-version: 5
+version: 6
 description: Dokument (PDF/Markdown/Text) zweistufig in den Graph importieren (»Struktur vor KI«) — Skelett zeigen, Typ-Entscheidungen im Chat, LLM-Extract durchs Apply-Gate; Merge (adds-only), nie Reseed
 ---
 
@@ -128,7 +128,7 @@ const harness = await gc.createHarness({ repoRoot, scope: { workspaceId: member,
 await harness.initialize();
 try {
   if (harness.getGraph().nodes.length === 0) { try { await harness.seedFromJson(); } catch { /* Erstlauf */ } }
-  const registry = gc.bindToolsToHarness(harness);
+  const registry = gc.bindToolsToHarness({ harness });
   const transport = async (commands: unknown[]) => {
     // Leerer Store: der Batch braucht den SYS-Anker (R-18) — wie import-code ensureSys, nie Overwrite.
     // Anders als import-code kann der Doc-Pfad selbst ein SYS extrahieren (z.B. "Wallbox-Ladestation")

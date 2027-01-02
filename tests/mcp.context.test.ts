@@ -86,7 +86,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
   }
 
   it('returns EXACTLY the upstream spec-closure of FN-1', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { rootId, formatE } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
 
     expect(rootId).toBe('FN-1');
@@ -96,7 +96,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
   });
 
   it('EXCLUDES the downstream containers MS-1 and FN-0 (the impact/context discriminator)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { formatE } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     expect(uidsFromFormatE(formatE).has('MS-1')).toBe(false);
     expect(uidsFromFormatE(formatE).has('FN-0')).toBe(false);
@@ -108,7 +108,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
   });
 
   it('EXCLUDES the unrelated component (REQ-2, TST-2)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { formatE } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     const present = uidsFromFormatE(formatE);
     expect(present.has('REQ-2')).toBe(false);
@@ -116,20 +116,20 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
   });
 
   it('flags FN-1 in missingRefs — FUNC has no realRef/referenceImpl to implement from', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { missingRefs } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     expect(missingRefs).toContain('FN-1');
   });
 
   it('serialises as valid non-empty Format-E containing the root', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { formatE } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     expect(formatE).toContain('FN-1');
     expect(formatE).toContain('## Nodes');
   });
 
   it('throws on an unknown node id (no silent empty slice)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     await expect(registry['graph_context'].handler({ id: 'NOPE', depth: 1 })).rejects.toThrow(/not found/);
   });
 
@@ -138,7 +138,7 @@ describe('TEST-graph-context: upstream spec-closure (CR-GC-213)', () => {
    * dieselbe wie vor dem CR, und jeder Knoten der Scheibe steht als Format-E-Knoten da.
    */
   it('depth 1 hat keinen Rand — jeder Knoten steht als Knoten da (CR-GC-624)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { formatE, nodeCount } = await registry['graph_context'].handler({ id: 'FN-1', depth: 1 });
     expect(formatE).not.toContain('## Rand');
     const knotenZeilen = [...formatE.matchAll(/^\+ ([\w-]+)\|/gm)].map((m) => m[1]);
@@ -178,7 +178,7 @@ describe('TEST-graph-context: missingRefs is empty when the FUNC carries a realR
   });
 
   it('missingRefs is empty', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { missingRefs } = await registry['graph_context'].handler({ id: 'FN-R', depth: 1 });
     expect(missingRefs).toEqual([]);
   });

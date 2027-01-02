@@ -85,7 +85,7 @@ describe('TEST-graph-time-travel: per-commit snapshot freshness + recall (CR-GC-
   });
 
   it('mutate sets the drift marker, export clears it, and reseeding an older snapshot recalls that exact state', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect(exportMarke({ repoRoot: tmp }).liegt).toBe(false); // clean after seed
 
     // (1) A gate mutation makes the live model lead the snapshot → marker set.

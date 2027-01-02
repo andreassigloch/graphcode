@@ -43,7 +43,7 @@ describe('CR-GC-1053: abgenommene Befunde getrennt in der Antwort', () => {
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
   afterEach(async () => {
     await harness.close();

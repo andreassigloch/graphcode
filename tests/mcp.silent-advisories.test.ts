@@ -45,7 +45,7 @@ beforeEach(async () => {
   mkdirSync(join(repoRoot, '.graphcode'), { recursive: true });
   harness = await createHarness({ repoRoot, scope: { workspaceId: 'w', systemId: 's' } });
   await harness.initialize();
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 });
 afterEach(async () => {
   await harness.close();

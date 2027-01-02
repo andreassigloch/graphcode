@@ -46,9 +46,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
 
   it('emits exactly one event with domains including graph and readiness for a successful mutation', async () => {
     const captured: LiveUpdateEvent[] = [];
-    registerEmitters(harness.getHooks(), {
-      onEvent: (e) => captured.push(e),
-    });
+    registerEmitters({ hooks: harness.getHooks(), onEvent: (e) => captured.push(e) });
 
     // A valid mutation (REQ + TEST + verify satisfies R-01).
     const commands: MutateCommand[] = [
@@ -78,9 +76,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
 
   it('emits exactly one event even when mutation is blocked by pre-commit hook', async () => {
     const captured: LiveUpdateEvent[] = [];
-    registerEmitters(harness.getHooks(), {
-      onEvent: (e) => captured.push(e),
-    });
+    registerEmitters({ hooks: harness.getHooks(), onEvent: (e) => captured.push(e) });
 
     // Register a blocking pre-commit hook.
     harness.getHooks().registerHook('pre-commit', () => ({ hookId: 'blocker', block: true, message: 'intentional block' }));
@@ -101,9 +97,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
 
   it('emits exactly one event per mutation across two sequential mutations', async () => {
     const captured: LiveUpdateEvent[] = [];
-    registerEmitters(harness.getHooks(), {
-      onEvent: (e) => captured.push(e),
-    });
+    registerEmitters({ hooks: harness.getHooks(), onEvent: (e) => captured.push(e) });
 
     // First mutation — valid set.
     await harness.mutate({ commands: [
@@ -129,9 +123,7 @@ describe('TEST-live-view: every mutation emits exactly ONE live-update event', (
 
   it('includes rules domain when violation is present', async () => {
     const captured: LiveUpdateEvent[] = [];
-    registerEmitters(harness.getHooks(), {
-      onEvent: (e) => captured.push(e),
-    });
+    registerEmitters({ hooks: harness.getHooks(), onEvent: (e) => captured.push(e) });
 
     // A blocked-by-rule mutation (orphan REQ triggers R-01 error).
     await harness.mutate({ commands: [

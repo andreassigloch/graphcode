@@ -50,7 +50,7 @@ describe('graph_suggest (CR-GC-273): Fund + Richtung, Template-Edit mit dryRun-V
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

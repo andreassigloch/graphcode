@@ -67,8 +67,8 @@ describe('TEST-merge (CR-GC-234): graph_merge replays a branch log through the g
     branch = makeHarness(tmpB);
     await target.initialize();
     await branch.initialize();
-    targetTools = bindToolsToHarness(target);
-    branchTools = bindToolsToHarness(branch);
+    targetTools = bindToolsToHarness({ harness: target });
+    branchTools = bindToolsToHarness({ harness: branch });
     branchLog = join(tmpB, '.graphcode', 'audit.jsonl');
 
     // Shared history: the same base batch lands on both sides (version 1 each).

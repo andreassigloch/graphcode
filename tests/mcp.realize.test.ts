@@ -69,11 +69,11 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
   });
 
   it('graph_realize ist nicht mehr auf der Oberflaeche (CR-GC-685B)', () => {
-    expect(bindToolsToHarness(harness)).not.toHaveProperty('graph_realize');
+    expect(bindToolsToHarness({ harness })).not.toHaveProperty('graph_realize');
   });
 
   it('`~ FN-x @realRef` setzt die realRef durchs Gate; das Ergebnis traegt das Delta der Verweise', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const out = await tools.graph_mutate.handler({
       formatE: fe('### FUNC', '~ FN-x', `@realRef ${ref({ file: 'src/x.ts', symbol: 'doX' })}`),
     });
@@ -85,7 +85,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
   });
 
   it('`@testRefs` an einer TEST schliesst R-19 im selben Batch', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const out = await tools.graph_mutate.handler({
       formatE: fe(
         '### FUNC', '~ FN-x', `@realRef ${ref({ file: 'src/x.ts', symbol: 'doX' })}`,
@@ -101,7 +101,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
 
   // CR-211: SCHEMA realRef (R-26) auf demselben Weg.
   it('bindet eine SCHEMA-realRef; R-26 schliesst', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'SCHEMA-x', type: 'SCHEMA', name: 'evt', description: '', attributes: {} } },
     ] });
@@ -128,7 +128,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
       const bindingRules = (h: GraphCodeHarness) => h.evaluateRules().filter((v) => ['R-19', 'R-20', 'R-26'].includes(v.ruleId));
       expect(bindingRules(entwurf)).toEqual([]); // Entwurf: nicht gestellt
 
-      const out = await bindToolsToHarness(entwurf).graph_mutate.handler({
+      const out = await bindToolsToHarness({ harness: entwurf }).graph_mutate.handler({
         formatE: fe('### FUNC', '~ FN-x', `@realRef ${ref({ file: 'src/x.ts', symbol: 'doX' })}`),
       });
       expect(out.success).toBe(true);
@@ -141,14 +141,14 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
   });
 
   it('ein Batch, der keine Bindung beruehrt, traegt kein refs-Feld (Schweigen kostet null Zeichen)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const out = await tools.graph_mutate.handler({ formatE: fe('### FUNC', '~ FN-x|Tut x') });
     expect(out.success).toBe(true);
     expect(out).not.toHaveProperty('refs');
   });
 
   it('mehrere Bindungen in EINEM Batch — ein Audit-Eintrag, alle Verweise geschlossen', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await harness.mutate({ commands: [
       { op: 'add-node', node: { uid: 'FN-y', type: 'FUNC', name: 'Do y', description: '', attributes: {} } },
     ] });
@@ -169,7 +169,7 @@ describe('TEST-graph-realize (CR-GC-685): Binden per Format-E, Bindungsreport im
   });
 
   it('ein unbekannter Knoten lehnt den GANZEN Batch ab — keine Teilanwendung, kein Phantom-Knoten', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const out = await tools.graph_mutate.handler({
       formatE: fe(
         '### FUNC',

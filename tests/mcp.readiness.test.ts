@@ -80,7 +80,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
   });
 
   it('returns the ReadinessReport shape for a clean gated member (no error finding, no compliance percentage)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const applied = await harness.mutate({ commands: CLEAN_MEMBER });
     expect(applied.success).toBe(true);
 
@@ -101,7 +101,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
   });
 
   it('is family-measured (R-/RD-), never BQ-: an R-02 warning drives violationsByRule', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
     // The orphan FUNC is a WARNING (R-02), so the gate accepts it (no NEW error-violation).
     expect((await harness.mutate({ commands: ORPHAN_FUNC })).success).toBe(true);
@@ -133,7 +133,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
     const stufe = (ruleId: string) => ALL_RULE_DEFS.find((r) => r.id === ruleId)?.stage;
 
     it('Entwurf: fuenf Marken in Reihenfolge, je erreicht oder offen — und kein Gate-Feld daneben', async () => {
-      const tools = bindToolsToHarness(harness);
+      const tools = bindToolsToHarness({ harness });
       expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
 
       const report = await tools.graph_readiness.handler({ detail: true });
@@ -152,7 +152,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
     });
 
     it('mit einer Bindung sind die Bindungsregeln faellig — die Funktion ohne Code haelt Bau', async () => {
-      const tools = bindToolsToHarness(harness);
+      const tools = bindToolsToHarness({ harness });
       expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
       expect((await harness.mutate({ commands: ORPHAN_FUNC })).success).toBe(true);
       const bound = await tools.graph_mutate.handler({
@@ -170,7 +170,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
 
   // CR-GC-203 item 2 — graph_readiness summary mode keeps the result within the MCP limit.
   it('summary is the default (drops raw violations + what holds each mark, keeps verdicts + counts); detail:true restores them', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
     expect((await harness.mutate({ commands: ORPHAN_FUNC })).success).toBe(true);
 
@@ -200,7 +200,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
   // -------------------------------------------------------------------------
 
   it('stages (CR-GC-757/758): every stage of the catalogue in order, a plain count of the report\'s findings each, in summary and detail', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
     expect((await harness.mutate({ commands: ORPHAN_FUNC })).success).toBe(true);
 
@@ -238,7 +238,7 @@ describe('TEST-mcp-readiness: graph_readiness scores family readiness over the b
   // CR-GC-758/766: EIN Befundstrom. Der Bericht zaehlt seine Stufen in den Befunden der Marken, und der
   // Schritt zaehlt dieselbe Regelmenge — bis CR-GC-766 zaehlte er die Textregeln (BQ) mit, die Anzeige nicht.
   it('the stages of the report count the same findings as the marks, and graph_generate counts the same (CR-GC-766)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect((await harness.mutate({ commands: CLEAN_MEMBER })).success).toBe(true);
     expect((await harness.mutate({ commands: ORPHAN_FUNC })).success).toBe(true);
 

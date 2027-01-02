@@ -23,7 +23,7 @@ async function registeredTools(): Promise<string[]> {
   const dir = mkdtempSync(join(tmpdir(), 'gc-638-'));
   const h = await createHarness({ repoRoot: dir, scope: { workspaceId: 'v', systemId: 'v' } });
   await h.initialize();
-  const names = Object.keys(bindToolsToHarness(h));
+  const names = Object.keys(bindToolsToHarness({ harness: h }));
   await h.close();
   rmSync(dir, { recursive: true, force: true });
   return names;

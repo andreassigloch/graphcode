@@ -65,7 +65,7 @@ describe('TEST-path-containment: no graph-driven write escapes repoRoot (CR-GC-2
     mkdirSync(repoRoot, { recursive: true });
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
   });
 

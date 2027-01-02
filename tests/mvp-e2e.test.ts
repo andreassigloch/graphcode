@@ -131,7 +131,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
     expect(harness.getGraph().nodes).toHaveLength(0); // genuinely empty cold start
 
     // CR-GC-840: der Kaltstart faehrt den einen Schreibweg, graph_mutate — kein eigenes bootstrap().
-    const result = await bindToolsToHarness(harness)['graph_mutate'].handler({ formatE: MEMBER_FORMAT_E, consumerId: 'mvp-e2e' });
+    const result = await bindToolsToHarness({ harness })['graph_mutate'].handler({ formatE: MEMBER_FORMAT_E, consumerId: 'mvp-e2e' });
 
     // Gate verdict: clean apply (no NEWLY-introduced error against the empty baseline).
     expect(result.success).toBe(true);
@@ -193,7 +193,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
 
   // ── STEP 4 — KNOW-NOT-GREP via graph_impact (REQ-reduced-llm)
   it('4. REQ-reduced-llm: graph_impact returns EXACTLY the dependent set (precise slice, not a grep dump)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const fullNodeCount = harness.getGraph().nodes.length; // SYS/REQ/TEST/MOD acme + REQ-login/TEST-login/MOD-auth = 7
 
     const { rootId, nodeCount, edgeCount, formatE } = await registry['graph_impact'].handler({
@@ -225,7 +225,7 @@ describe('TEST-mvp-e2e: MVP-1 loop (bootstrap → spec → impact → implement 
 
   // ── STEP 5 — IMPACT-BASED SELECTIVE TESTING (UC-efficient-testing) ───────────
   it('5. UC-efficient-testing: the impact slice of the changed REQ identifies the verifying TEST to run', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const { formatE } = await registry['graph_impact'].handler({ id: 'REQ-login', depth: 1 });
 
     // The dependency graph selects the test set: TEST-login is the test to run for REQ-login.

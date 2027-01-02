@@ -65,7 +65,7 @@ describe('TEST-skills-mcp: every SE skill is MCP-driven, off the retired localho
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     // The canonical MCP tool-name set IS the live registry — not a hardcoded list.
-    toolNames = Object.keys(bindToolsToHarness(harness));
+    toolNames = Object.keys(bindToolsToHarness({ harness }));
   });
 
   afterAll(async () => {

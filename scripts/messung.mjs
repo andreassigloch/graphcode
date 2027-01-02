@@ -229,7 +229,7 @@ async function erhebe() {
   const zeile = (id, kriterium, wert, urteil, extra = {}) => zeilen.push({ id, nr: NR[id] ?? '—', kriterium, wert, urteil, datum, stempel, ...extra });
   try {
     // T-V4: Kongruenz + Bindung aus der Readiness, Grenzmenge aus dem Skript — alle drei Teile.
-    const r = await dist.bindToolsToHarness(m.harness).graph_readiness.handler({});
+    const r = await dist.bindToolsToHarness({ harness: m.harness }).graph_readiness.handler({});
     const g = m.graph();
     const v = dist.codeVerdict({
       readiness: r,

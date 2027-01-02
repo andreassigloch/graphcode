@@ -41,7 +41,7 @@ describe('TEST-mutate-klammer-zeilenende: Parameterklammer am Zeilenende bleibt 
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-klammer-'));
     harness = new GraphCodeHarness({ config: config(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

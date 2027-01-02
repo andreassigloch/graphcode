@@ -41,7 +41,7 @@ beforeAll(async () => {
   };
   harness = new GraphCodeHarness({ config: cfg, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, '.graphcode/kuzu') }) });
   await harness.initialize();
-  registry = bindToolsToHarness(harness) as unknown as Record<string, MCPTool>;
+  registry = bindToolsToHarness({ harness }) as unknown as Record<string, MCPTool>;
 });
 
 afterAll(async () => {

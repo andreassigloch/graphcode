@@ -246,7 +246,7 @@ describe('Parität: Store-Pfad und Snapshot-Pfad sehen dasselbe', () => {
   });
 
   it('FLOW-test-selection: die graph_tests-Antwort erfüllt SCHEMA-test-selection', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const answer = await registry['graph_tests'].handler({ changeSet: ['MOD-1'], depth: 1 });
 
     // Dass der Handler selbst parst, erzwingt RC-04 am Modell (SCHEMA-test-selection

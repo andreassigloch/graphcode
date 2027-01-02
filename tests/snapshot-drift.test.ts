@@ -155,7 +155,7 @@ describe('TEST-snapshot-drift: Start meldet einen neueren Snapshot (CR-GC-931)',
     const h = newHarness();
     await h.initialize();
     try {
-      await bindToolsToHarness(h).graph_export.handler({});
+      await bindToolsToHarness({ harness: h }).graph_export.handler({});
     } finally {
       await h.close();
     }

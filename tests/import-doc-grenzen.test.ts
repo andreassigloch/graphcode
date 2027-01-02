@@ -103,7 +103,7 @@ describe('CR-GC-1122: graph_import_doc_structure', () => {
         { config: { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'agent', preCommitTimeout: 5000 }, storage, graphcodeConfig: { config: { ...DEFAULT_CONFIG, importDoc: { maxTextChars: FIXTURE.length, maxPdfBytes: 1 } }, source: 'config', path: join(tmp, CONFIG_FILENAME) } }
       );
       await harness.initialize();
-      tools = bindToolsToHarness(harness);
+      tools = bindToolsToHarness({ harness });
     });
     afterEach(async () => {
       await harness.close();

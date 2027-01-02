@@ -56,7 +56,7 @@ describe('TEST-host-shim (CR-GC-235): host election + thin socket proxy', () => 
     host = makeHarness(tmp);
     promoted = null;
     await host.initialize(); // the winner of the election
-    hostTools = bindToolsToHarness(host);
+    hostTools = bindToolsToHarness({ harness: host });
     socketPath = join(tmp, '.graphcode', HOST_SOCK_BASENAME);
     hostSock = await startHostSocket({ registry: hostTools, socketPath });
   });
@@ -135,7 +135,7 @@ describe('TEST-host-shim (CR-GC-235): host election + thin socket proxy', () => 
       promote: async () => {
         promoted = makeHarness(tmp);
         await promoted.initialize(); // wins the election: the dead host's lock was released/reclaimable
-        return bindToolsToHarness(promoted);
+        return bindToolsToHarness({ harness: promoted });
       },
     });
 

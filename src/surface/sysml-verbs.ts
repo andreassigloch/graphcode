@@ -181,7 +181,7 @@ export async function executeImportSysml(optionen: ImportSysmlOptionen): Promise
       knoten: kommandos.filter((k) => k.op === 'add-node').length,
       kanten: kommandos.filter((k) => k.op === 'add-edge').length,
     };
-    const ctx = createToolContext(harness);
+    const ctx = createToolContext({ harness });
     const exportWerkzeug = bindGraphExport(ctx); // vor dem Batch: ab hier zählen die eigenen Löschungen (CR-GC-296)
     const vorher = ctx.graphVersion();
     let gate: ImportSysmlSummary['gate'] = null;

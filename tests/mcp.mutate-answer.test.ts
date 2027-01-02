@@ -45,7 +45,7 @@ describe('TEST-mutate-answer: jede Antwort von graph_mutate erfüllt ihren Vertr
     harness = new GraphCodeHarness({ config: config(tmp), storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
     await harness.initialize();
     await harness.importGraph({ elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }], traces: [] });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

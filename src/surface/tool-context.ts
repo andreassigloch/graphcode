@@ -21,10 +21,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import type { GraphCodeHarness } from '../kernel/harness.js';
-import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { leseSnapshot, snapshotPfad } from '../kernel/harness-import.js';
-import { ToolContext, type RecordAuditAnfrageSchema } from './tool-context-contract.js';
-import type { AuditLog, AuditEntry, OperationsLog, Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
+import { ToolContext, type CreateToolContextAnfrageSchema, type RecordAuditAnfrageSchema } from './tool-context-contract.js';
+import type { AuditEntry, OperationsLog, Graph, GraphNode, GraphEdge } from '@sigloch/graph-api-core';
 import type { GateOutcome } from '../kernel/gate.js';
 import { SE_DESCRIPTOR, FileOperationsLog, AuditEntrySchema } from '@sigloch/graph-api-core';
 // CR-GC-314 REQ-A02: the rule-set version comes from the LOADED package, never from
@@ -283,11 +282,8 @@ function versionDesSnapshots(harness: GraphCodeHarness): number {
  * BESIDE the store it describes (per store, never per repo — same rule as the O2
  * lock). Tests may inject an InMemoryAuditLog (dependency injection, no parallel path).
  */
-export function createToolContext(
-  griff: z.infer<typeof HarnessHandle>,
-  log?: AuditLog,
-  opts: { ownerPid?: string | null; template?: boolean } = {},
-): ToolContext {
+export function createToolContext(anfrage: z.infer<typeof CreateToolContextAnfrageSchema>): ToolContext {
+  const { harness: griff, auditLog: log, ...opts } = anfrage;
   // Der Vertrag des Griffs nennt die Glieder, nicht ihre Signaturen; die stehen an der Klasse. Keine Laufzeitprüfung:
   // die Vorlage des Proxys wirft bei jedem Zugriff, und eine zweite Paketkopie ist derselbe Griff.
   const harness = griff as GraphCodeHarness;

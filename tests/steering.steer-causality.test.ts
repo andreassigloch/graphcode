@@ -82,7 +82,7 @@ async function makeRig(config?: Record<string, unknown>): Promise<Rig> {
   const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage, graphcodeConfig: loadGraphcodeConfig(tmp) });
   await harness.initialize();
   await harness.importGraph(ARCH_FIXTURE);
-  return { tmp, harness, tools: bindToolsToHarness(harness) };
+  return { tmp, harness, tools: bindToolsToHarness({ harness }) };
 }
 
 /**

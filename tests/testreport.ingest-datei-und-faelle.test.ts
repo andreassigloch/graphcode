@@ -59,7 +59,7 @@ describe('TEST-ingest-datei-und-faelle (CR-GC-1194)', () => {
     const config: HarnessConfig = { repoRoot: root, scope: { workspaceId: 'ws', systemId: 'svc' }, consumerType: 'agent', preCommitTimeout: 5000 };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     const ref = (file: string, extra: Record<string, unknown> = {}) => ({ file, tool: 'vitest', ...extra });
     const seed = await harness.mutate({ commands: [
       test('TEST-todo', [ref(TODO)]),

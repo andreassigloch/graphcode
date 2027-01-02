@@ -41,9 +41,9 @@ describe('Live-Feed', () => {
     dir = mkdtempSync(join(tmpdir(), 'live-feed-'));
     frames.length = 0;
     let publish: (e: LiveUpdateEvent) => void = () => {};
-    harness = await createHarness({ repoRoot: dir, scope: { workspaceId: 'live', systemId: 'live' } }, { onUpdateEvent: (e) => publish(e) });
+    harness = await createHarness({ repoRoot: dir, scope: { workspaceId: 'live', systemId: 'live' }, onUpdateEvent: (e) => publish(e) });
     await harness.initialize();
-    const registry = bindToolsToHarness(harness, new InMemoryAuditLog());
+    const registry = bindToolsToHarness({ harness, auditLog: new InMemoryAuditLog() });
     feed = new LiveFeed({ graph: () => harness.getGraph(), version: () => harness.getHooks().currentVersion() });
     publish = (e) => feed.publish(e);
     socketPath = join(dir, 'host.sock');

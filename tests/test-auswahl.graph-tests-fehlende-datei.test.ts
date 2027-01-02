@@ -59,7 +59,7 @@ describe('TEST-graph-tests-fehlende-datei: graph_tests', () => {
   });
 
   it('nennt die fehlende Datei in unresolved mit Pfad und nimmt sie nicht in den Befehl', async () => {
-    const sel = await bindToolsToHarness(harness)['graph_tests'].handler({ changeSet: ['REQ-x'], depth: 1 });
+    const sel = await bindToolsToHarness({ harness })['graph_tests'].handler({ changeSet: ['REQ-x'], depth: 1 });
 
     const fehlt = sel.unresolved.filter((u: { id: string }) => u.id === 'TEST-fehlt');
     expect(fehlt).toHaveLength(1);
@@ -71,7 +71,7 @@ describe('TEST-graph-tests-fehlende-datei: graph_tests', () => {
   });
 
   it('Gegenfall: eine vorhandene Datei und eine Testbeschreibung von Hand loesen nichts aus', async () => {
-    const sel = await bindToolsToHarness(harness)['graph_tests'].handler({ changeSet: ['REQ-x'], depth: 1 });
+    const sel = await bindToolsToHarness({ harness })['graph_tests'].handler({ changeSet: ['REQ-x'], depth: 1 });
 
     expect(sel.unresolved.map((u: { id: string }) => u.id)).not.toContain('TEST-da');
     expect(sel.unresolved.map((u: { id: string }) => u.id)).not.toContain('TEST-hand');

@@ -35,7 +35,7 @@ export async function startHost(): Promise<WerkzeugHost> {
     repo,
     commit,
     harness,
-    registry: bindToolsToHarness(harness),
+    registry: bindToolsToHarness({ harness }),
     async schliessen() {
       await harness.close();
       rmSync(store, { recursive: true, force: true });

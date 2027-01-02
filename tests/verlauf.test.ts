@@ -102,7 +102,7 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
     await harness.initialize();
     try {
       await harness.importGraph(STAENDE[2] as never);
-      const live = (await bindToolsToHarness(harness).graph_readiness.handler({ detail: false })) as unknown as {
+      const live = (await bindToolsToHarness({ harness }).graph_readiness.handler({ detail: false })) as unknown as {
         marks: { id: string; reached: boolean }[];
         stages: { name: string; findings: number }[];
         steer: { worst: number; mean: number; score: number; measured: number; terms: { ruleId: string }[] };
@@ -186,7 +186,7 @@ describe('TEST-verlauf: Marken und Befunde je Stufe je committetem Stand (CR-GC-
     );
     await harness.initialize();
     try {
-      const t = bindToolsToHarness(harness).graph_readiness;
+      const t = bindToolsToHarness({ harness }).graph_readiness;
       const ohne = (await t.handler({ detail: false })) as { verlauf?: unknown };
       expect(ohne.verlauf).toBeUndefined();
       const mit = (await t.handler({ detail: false, verlauf: 2 })) as { verlauf?: { states: unknown[]; window: number } };

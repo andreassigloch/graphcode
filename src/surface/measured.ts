@@ -215,12 +215,10 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
     policySource = { source: 'default', from: null };
   }
 
-  const harness = await createHarness({
-    repoRoot,
+  const harness = await createHarness({ repoRoot,
     scope: { workspaceId: opts.workspaceId ?? 'measured', systemId: opts.systemId },
     consumerType: 'system',
-    preCommitTimeout: 5000,
-  }, { storeRoot });
+    preCommitTimeout: 5000, storeRoot });
   await harness.initialize();
   // `importGraph` statt `seedFromJson`: der Graph wird GELESEN, nie in ein fremdes Repo kopiert.
   if (ontology !== null) await harness.importGraph(ontology as Parameters<typeof harness.importGraph>[0]);
@@ -242,7 +240,7 @@ export async function openMeasured(opts: OpenMeasuredOptions): Promise<Measured>
 
   const aufbau: Measured = {
     harness,
-    tools: bindToolsToHarness(harness),
+    tools: bindToolsToHarness({ harness }),
     graph: () => harness.getGraph(),
     policy: harness.getMetricPolicy(),
     provenance,

@@ -43,7 +43,7 @@ describe('TEST-readiness-altbestand (CR-GC-786)', () => {
     };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     await harness.importGraph({
       elements: [
         { id: 'SYS-alt', type: 'SYS', name: 'Altsystem', description: 'Ein System mit Altbestand.' },

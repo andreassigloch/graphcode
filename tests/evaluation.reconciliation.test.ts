@@ -58,7 +58,7 @@ describe('TEST-evaluation-reconciliation: eine Auswertungsfläche (CR-GC-398)', 
       workspaceId: 'test-ws',
     });
     harness = measured.harness;
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   }, 120_000);
 
   afterAll(async () => {

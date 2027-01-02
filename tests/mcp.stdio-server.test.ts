@@ -2,7 +2,7 @@
  * TEST-mcp-stdio-server (CR-GC-111) — the registry, served over the real MCP
  * protocol, end-to-end.
  *
- * Boots `buildMcpServer(harness)` and an MCP `Client` over a linked in-memory
+ * Boots `buildMcpServer({ harness })` and an MCP `Client` over a linked in-memory
  * transport pair (the SDK's canonical protocol harness). The HARNESS is real:
  * disk Kuzu on a temp dir, no mocks of our code — only the wire is in-process.
  *
@@ -23,7 +23,7 @@ import { KuzuAdapter } from './helpers/store.js';
 import { SE_DESCRIPTOR } from '@sigloch/graph-api-core';
 import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { buildMcpServer } from '../src/surface/mcp-server.js';
-import { CLI_ONLY_TOOLS } from '../src/surface/service-verbs.js';
+import { cliWerkzeuge } from '../src/surface/service-verbs.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import type { HarnessConfig, MutateCommand } from '@sigloch/contracts/harness';
 import { alsFormatE } from './helpers/format-e.js';
@@ -65,7 +65,7 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
     await srvHarness.initialize();
     await twinHarness.initialize();
 
-    const server = buildMcpServer(srvHarness);
+    const server = buildMcpServer({ harness: srvHarness });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     client = new Client({ name: 'test-client', version: '0.0.0' });
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
@@ -86,7 +86,7 @@ describe('TEST-mcp-stdio-server: registry served over the MCP protocol', () => {
     // surface must equal bindToolsToHarness() exactly (REQ-mcp-tool-registry). A new
     // tool extends both sides; no magic count to bump (CR-GC-205 Item 2).
     // CR-GC-1058: ausser den vier Service-Operationen, die CLI-Verben sind und im Register bleiben.
-    const registryNames = Object.keys(bindToolsToHarness(twinHarness)).filter((n) => !CLI_ONLY_TOOLS.has(n)).sort();
+    const registryNames = Object.keys(bindToolsToHarness({ harness: twinHarness })).filter((n) => !cliWerkzeuge().includes(n)).sort();
     expect(names).toEqual(registryNames);
     expect(names.length).toBeGreaterThan(0);
     // Schemas are advertised, not empty — the agent KNOWS the inputs.

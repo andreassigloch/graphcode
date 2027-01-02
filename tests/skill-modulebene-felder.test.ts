@@ -33,7 +33,7 @@ beforeAll(async () => {
   const repo = join(__dirname, '..');
   const measured = await openMeasured({ graph: MODELL_KOPIE, repoRoot: repo, systemId: 'graphcode' });
   try {
-    werkzeuge = Object.keys(bindToolsToHarness(measured.harness));
+    werkzeuge = Object.keys(bindToolsToHarness({ harness: measured.harness }));
   } finally {
     await measured.close();
   }

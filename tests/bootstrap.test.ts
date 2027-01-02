@@ -53,7 +53,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
   let kuzuPath: string;
   let harness: GraphCodeHarness;
   const mutate = (formatE: string) =>
-    bindToolsToHarness(harness)['graph_mutate'].handler({ formatE, consumerId: 'kaltstart' });
+    bindToolsToHarness({ harness })['graph_mutate'].handler({ formatE, consumerId: 'kaltstart' });
 
   beforeEach(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'graphcode-bootstrap-'));
@@ -123,7 +123,7 @@ describe('TEST-bootstrap: new-member fill THROUGH graph_mutate', () => {
     const result = await mutate(KALTSTART);
     expect(result.success).toBe(true);
 
-    const { entries } = await bindToolsToHarness(harness)['audit_trail'].handler({ limit: 10 });
+    const { entries } = await bindToolsToHarness({ harness })['audit_trail'].handler({ limit: 10 });
     expect(entries.some((e) => e.operation === 'mutate' && e.consumerId === 'kaltstart')).toBe(true);
   });
 

@@ -70,7 +70,7 @@ describe('Aufruf ohne Daten (SCHEMA-aufruf-ohne-daten)', () => {
   it('stop() ohne Argument meldet ab; mit Argument wirft es und meldet nicht ab', async () => {
     const repo = mkdtempSync(join(tmpdir(), 'flow-vertraege-'));
     try {
-      const handle = await attachGve(repo, { env: { GRAPHCODE_NO_GVE: '' , VITEST: '' , CI: '' }, resolveGve: () => { throw new Error('kein Viewer'); }, setIntervalImpl: (() => ({ unref: () => undefined })) as unknown as typeof setInterval });
+      const handle = await attachGve({ repoRoot: repo, env: { GRAPHCODE_NO_GVE: '' , VITEST: '' , CI: '' }, resolveGve: () => { throw new Error('kein Viewer'); }, setIntervalImpl: (() => ({ unref: () => undefined })) as unknown as typeof setInterval });
       expect(handle).not.toBeNull();
       expect(() => (handle as unknown as { stop: (d: unknown) => void }).stop('daten')).toThrow(ZodError);
       expect(() => handle!.stop()).not.toThrow();

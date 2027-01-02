@@ -41,7 +41,7 @@ describe('TEST-graph-authoring-guide (CR-GC-231): legal edges from the meta-mode
   });
 
   it('UC → legal outgoing/incoming edges derived from TRACE_PATTERNS', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const guide = await tools.graph_authoring_guide.handler({ type: 'UC' });
 
     expect(guide.type).toBe('UC');
@@ -65,14 +65,14 @@ describe('TEST-graph-authoring-guide (CR-GC-231): legal edges from the meta-mode
   });
 
   it('is read-only — the call mutates nothing', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const before = harness.getGraph().nodes.length;
     await tools.graph_authoring_guide.handler({ type: 'REQ' });
     expect(harness.getGraph().nodes.length).toBe(before);
   });
 
   it('unknown type → a clear error listing the valid types', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await expect(tools.graph_authoring_guide.handler({ type: 'WIDGET' })).rejects.toThrow(/unknown element type/i);
   });
 });
@@ -93,7 +93,7 @@ describe('CR-GC-622: der zweite Aufruf desselben Typs ist kurz, nicht anders', (
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-622-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

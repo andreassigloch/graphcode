@@ -51,12 +51,12 @@ describe('TEST-werkzeug-eingang-geparst', () => {
 
   it('ein direkter Aufruf bekommt die Defaults des Schemas', async () => {
     expect(harness.getGraph().nodes.length).toBeGreaterThan(100);
-    const res = (await bindToolsToHarness(harness).graph_elements.handler({})) as { nodes: unknown[]; total: number };
+    const res = (await bindToolsToHarness({ harness }).graph_elements.handler({})) as { nodes: unknown[]; total: number };
     expect(res.total).toBe(harness.getGraph().nodes.length);
     expect(res.nodes.length, 'Default limit 100 aus GraphElementsInputSchema').toBe(100);
   });
 
   it('ein direkter Aufruf mit ungültiger Eingabe scheitert an der Prüfung, nicht im Werkzeug', async () => {
-    await expect(bindToolsToHarness(harness).graph_elements.handler({ limit: -1 })).rejects.toThrow(/limit|too_small|greater than/i);
+    await expect(bindToolsToHarness({ harness }).graph_elements.handler({ limit: -1 })).rejects.toThrow(/limit|too_small|greater than/i);
   });
 });

@@ -26,7 +26,7 @@ export { bindRegistryToMcpServer, buildMcpServer, serveStdio } from './surface/m
 // a hook — no parallel write path.
 export { registerEmitters, computeDomains, makeUpdateEventHook, ResponseCache } from './surface/emit.js';
 export { materializeTrajectory } from './projections/trajectory.js';
-export type { UpdateDomain, LiveUpdateEvent, RegisterEmittersOptions } from './surface/emit.js';
+export type { UpdateDomain, LiveUpdateEvent } from './surface/emit.js';
 
 // Graph→Markdown/JSON re-exporter (CR-GC-113, MOD-docs) — the single SSOT sync
 // path: render the live in-memory graph back into commit-able docs.

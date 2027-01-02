@@ -86,7 +86,7 @@ describe('TEST-kontextgrenze-scaffold: ein Wert, zwei Stellen (CR-GC-1192)', () 
     config(170_000);
     await scaffold({ action: 'init', repoRoot: repo });
     expect(readFileSync(join(repo, 'opencode.json'), 'utf8')).not.toMatch(/170000|compaction|autoCompact/);
-    const text = formatInit(await executeInit({ repoRoot: repo }, { run: () => ({ status: 0, stdout: '', stderr: '' }), onPath: () => false }));
+    const text = formatInit(await executeInit({ repoRoot: repo, run: () => ({ status: 0, stdout: '', stderr: '' }), onPath: () => false }));
     expect(OPENCODE_CONTEXT_NOTE).toMatch(/OpenCode/);
     expect(OPENCODE_CONTEXT_NOTE.split('\n')).toHaveLength(1);
     expect(text).toContain(OPENCODE_CONTEXT_NOTE);

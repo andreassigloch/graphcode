@@ -79,14 +79,52 @@ Der alte Import entfällt im selben Zug, ohne Re-Export. Verträge und Typen sin
 
 ## Entscheidungen
 
-_(nur Festlegungen, die ueber diesen CR hinaus gelten. Wendet der CR nur die FAQ an oder baut er einmalig um: „keine".)_
-
-| Frage | Festlegung | Begründung |
-|---|---|---|
+keine
 
 ## Im Bau entschieden
 
-_(was der Agent im Bau selbst entschieden hat, statt zu fragen, je Punkt mit Grund. Gilt nur fuer diesen CR; Allgemeines steht in „Entscheidungen".)_
+### Zählung je Symbol
+
+Möglichkeiten 1 bis 6 wie unter „Umfang“.
+
+| Symbol | Weg | Ergebnis und Beleg |
+|---|---|---|
+| `PACKAGE_NAME`, `HOST_ENTRY`, `GUARDRAILS_FILE`, `KNOWLEDGE_HOOK`, `withKnowledgeHooks`, `withKnowledgeInstruction` | 1 | Nutzer nur in Gerüst, Anlegen, Upgrade und Status, alle im Block Bedienung |
+| `compareVersions`, `formatStatus`, `statusIsHealthy`, `readHostStatus`, `readRepoInstallVersion` | 1 | Nutzer `upgrade.ts` und `cli-dispatch.ts`, gleicher Block |
+| `bindAuditTools`, `bindWriteTools` | 4 | Werkzeug-Bereitstellung als Fluss an das Register, getragen von `audit_stats` und `graph_merge`, Vertrag „Werkzeug“ |
+| `bindImportDocTools` | 4 | wie oben, getragen von der Funktion des Dokumentimports |
+| `serveHost` | 3 | steht an den vorhandenen Flüssen zum Start des Hosts |
+| `registerEmitters` | 3 | Operation von „Änderungsereignis melden“; der unbenutzte Rückgabewert entfällt |
+| `isAlive` | 3 und 4 | zwei gleiche Proben (Sperre, Viewer-Sitzungen) zu einer Funktion „is-alive“ im Kern zusammengelegt |
+| `PROBE_TIMEOUT_MS` | 3 und 4 | die doppelte Viewer-Probe ist eine Funktion „viewer-probe“; die Frist bleibt darin |
+| `eigenerCodeVeraltet` | 2 | gelöscht, der Host-Start nutzt die Alters-Prüfung |
+| `CLI_ONLY_TOOLS` | 5 | Liste kommt über `cliWerkzeuge()` aus den Dienstverben |
+| `RewindError` | 6 | eigene Funktion mit Anforderung, Test und Vertrag |
+| `GraphCodeHarness` in `host-shim.ts` | 1 | nur `instanceof`-Vergleich über den Prototyp, kein Aufruf |
+| `loadGraphcodeConfig` in `mcp-server.ts` | 2 | ungenutzter Import entfernt |
+| `paketStand`, `bootStempel` | 1 | vorhandene Flüsse decken die Nutzung |
+| Fehlerklassen beim Auffangen (`cli-dispatch.ts`, `mcp-server.ts`) | 6 | Fehlerweg; der Fluss der Fehlerfunktion geht an ihren Erzeuger |
+
+Alle zehn Funktionen mit mehr als einem Parameter nehmen jetzt genau ihre Anfrage.
+
+### Eigene Festlegungen
+
+- `isAlive`: eine Nummer, die keine positive Ganzzahl ist, gilt als lebend (Verhalten der Sperre). Die Viewer-Sitzungen meldeten für eine unlesbare Nummer bisher „beendet“.
+- Die Werkzeug-Bereitstellung hat keinen Anfrage-Fluss: Der Vertrag des Werkzeug-Kontexts kennt den Harness nur als Objekt, eine Bindung bräuchte einen Cast. Im Modell steht, was die Box verlässt (die Werkzeuge).
+- Zwei ungetypte Aufrufer von `bindToolsToHarness` fand erst die Abnahme: `scripts/messung.mjs` und die Anleitung im Skill `se:import-doc` (jetzt Version 6). Beide nutzen die neue Form.
+- Der Vertrag „Harness-Konfiguration“ hatte keinen Fluss mehr und ist mit seinem Vertragstest entfernt; die Anfrage von `createHarness` enthält dieselben Felder.
+
+### Nicht verträgliche Exporte
+
+| Export | vorher | nachher | Bekannte Aufrufer |
+|---|---|---|---|
+| `bindToolsToHarness` (Paket, `./mcp`) | `(harness, auditLog?, opts?)` | `({harness, auditLog?, template?})` | bok `scripts/aise/test-items.mjs`, `test-cr-close.mjs`; graph-view-edit `tests/edit-mode.test.mjs`, `tests/e2e/genesis-one-node.spec.mjs`, `tests/helpers/repo-host.mjs`; sigloch-modules `packages/cr/tests/hilfe.ts` |
+| `buildMcpServer` | `(harness, auditLog?)` | `({harness, auditLog?})` | keine außerhalb |
+| `createHarness` mit zweitem Argument | `(config, opts)` | `({...config, ...opts})` | ein Argument bleibt gültig |
+| `registerEmitters` | `(hooks, opts)`, gibt eine Hook-Kennung zurück | `({hooks, onEvent?})`, ohne Rückgabe | keine außerhalb |
+| Typ `RegisterEmittersOptions` | exportiert | entfällt | keine außerhalb |
+
+Intern ebenso geändert: `createToolContext`, `attachGve`, `collectStatus`, `executeImportCode`, `executeRewind`, `executeInit`, `executeUpgrade`, `CLI_ONLY_TOOLS`.
 
 ---
 

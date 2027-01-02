@@ -87,7 +87,7 @@ describe('TEST-skill-reports-measured-values: lesende Skills lesen und schreiben
     };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    registry = Object.keys(bindToolsToHarness(harness));
+    registry = Object.keys(bindToolsToHarness({ harness }));
   });
 
   afterAll(async () => {

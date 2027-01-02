@@ -45,7 +45,7 @@ describe('TEST-mutate-ergebnisfelder (CR-GC-1194)', () => {
     const config: HarnessConfig = { repoRoot: root, scope: { workspaceId: 'ws', systemId: 'svc' }, consumerType: 'agent', preCommitTimeout: 5000 };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     // Der Bestand: ein TEST mit Ergebnis — das Gate selbst nimmt es an (Ingest, Replay, Reseed laufen so).
     const seed = await harness.mutate({ commands: [{ op: 'add-node', node: { uid: 'TEST-x', type: 'TEST', name: 't', description: '', attributes: { testRefs: [mitErgebnis] } } }] });
     expect(seed.success).toBe(true);

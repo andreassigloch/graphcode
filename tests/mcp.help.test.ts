@@ -52,14 +52,14 @@ describe('TEST-help-tool (CR-GC-229): graph_help over MCP', () => {
   });
 
   it('is registered in the MCP tool registry', () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     expect(tools.graph_help).toBeDefined();
     expect(tools.graph_help.name).toBe('graph_help');
   });
 
   // CR-GC-847: die Betriebsart ohne token doppelte rules_get_violations und widersprach ihm.
   it('no argument → rejected, pointing at rules_get_violations (CR-GC-847)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     // Das strenge Schema ist genau das, was die MCP-Grenze vor dem Handler parst (mcp-server.ts).
     const ohne = strengesSchema(tools.graph_help).safeParse({});
     expect(ohne.success, 'token ist Pflicht im Eingabeschema').toBe(false);
@@ -68,7 +68,7 @@ describe('TEST-help-tool (CR-GC-229): graph_help over MCP', () => {
   });
 
   it('with a token → the HelpEntry, all three layers', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const entry = (await tools.graph_help.handler({ token: 'CDR' })) as { kind: string; title: string; plain: string; se: string; prompt?: string };
     expect(entry.kind).toBe('mark'); // CR-GC-748: Marke statt Gate
     expect(entry.title).toMatch(/Critical Design Review/);
@@ -78,7 +78,7 @@ describe('TEST-help-tool (CR-GC-229): graph_help over MCP', () => {
   });
 
   it('unknown token → a clean error, not a crash', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await expect(tools.graph_help.handler({ token: 'NOPE-999' })).rejects.toThrow(/unknown token/i);
   });
 });

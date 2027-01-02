@@ -71,7 +71,7 @@ beforeEach(async () => {
   copyFileSync(SKILL, join(repoRoot, '.claude', 'commands', 'se', 'import-doc.md'));
   harness = await createHarness({ repoRoot, scope: { workspaceId: 'w', systemId: 's' } });
   await harness.initialize();
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 });
 afterEach(async () => {
   await harness.close();

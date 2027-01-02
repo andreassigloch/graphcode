@@ -47,7 +47,7 @@ describe('operations-log integration (CR-207): registry uses the durable store l
     // Session 1: three gated writes via graph_mutate, the last one a `~ uid @realRef` binding.
     const h1 = makeHarness(repoRoot);
     await h1.initialize();
-    const t1 = bindToolsToHarness(h1);
+    const t1 = bindToolsToHarness({ harness: h1 });
     await t1.graph_mutate.handler({ formatE: alsFormatE(SPEC), consumerId: 'session-1' });
     await t1.graph_mutate.handler({
       formatE: alsFormatE([{ op: 'add-node', node: { uid: 'FN-a', type: 'FUNC', name: 'f', description: '', attributes: {} } }]),
@@ -67,7 +67,7 @@ describe('operations-log integration (CR-207): registry uses the durable store l
     // Session 2 (same repoRoot): durable continuity — no reset to 0.
     const h2 = makeHarness(repoRoot);
     await h2.initialize();
-    const t2 = bindToolsToHarness(h2);
+    const t2 = bindToolsToHarness({ harness: h2 });
     const s2 = (await t2.audit_stats.handler({})) as AuditStats;
     expect(s2.window.entries).toBe(3); // audit_trail reads across sessions
     expect(s2.graphVersion).toBe(3); // version resumed, not 0

@@ -34,7 +34,7 @@ describe('TEST-init-verb (CR-GC-900)', () => {
   afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
   it('scaffoldet, traegt die Abhaengigkeit ein und installiert sie im Repo', async () => {
-    const report = await executeInit({ repoRoot: repo }, { run: runner(), onPath: nurClaude });
+    const report = await executeInit({ repoRoot: repo, run: runner(), onPath: nurClaude });
     expect(existsSync(join(repo, '.mcp.json'))).toBe(true);
     expect(existsSync(join(repo, 'package.json'))).toBe(true);
     expect(calls).toEqual(['npm install @repo']);
@@ -43,7 +43,7 @@ describe('TEST-init-verb (CR-GC-900)', () => {
   });
 
   it('nennt nach erfolgreicher Installation die vier naechsten Schritte', async () => {
-    const text = formatInit(await executeInit({ repoRoot: repo }, { run: runner(), onPath: nurClaude }));
+    const text = formatInit(await executeInit({ repoRoot: repo, run: runner(), onPath: nurClaude }));
     expect(text).toContain('Installed @sigloch/graphcode (`npm install`)');
     expect(text).toContain('.graphcode/` to .gitignore');
     expect(text).toContain('Reload your agent host');
@@ -53,7 +53,7 @@ describe('TEST-init-verb (CR-GC-900)', () => {
   });
 
   it('fehlgeschlagene Installation: Meldung nennt den Befehl, Dateien bleiben stehen', async () => {
-    const report = await executeInit({ repoRoot: repo }, { run: runner(true), onPath: nurClaude });
+    const report = await executeInit({ repoRoot: repo, run: runner(true), onPath: nurClaude });
     const text = formatInit(report);
     expect(report.installOk).toBe(false);
     expect(text).toContain('Install failed: `npm install`');
@@ -67,18 +67,18 @@ describe('TEST-init-verb (CR-GC-900)', () => {
     writeFileSync(join(repo, 'yarn.lock'), '');
     expect(packageManager(repo)).toBe('yarn');
     writeFileSync(join(repo, 'pnpm-lock.yaml'), '');
-    await executeInit({ repoRoot: repo }, { run: runner(), onPath: nurClaude });
+    await executeInit({ repoRoot: repo, run: runner(), onPath: nurClaude });
     expect(calls).toEqual(['pnpm install @repo']);
   });
 
   it('nennt das gefundene Agent-Programm und traegt es im Bericht (CR-GC-902)', async () => {
-    const report = await executeInit({ repoRoot: repo }, { run: runner(), onPath: nurClaude });
+    const report = await executeInit({ repoRoot: repo, run: runner(), onPath: nurClaude });
     expect(report.agentHosts).toEqual(['claude']);
     expect(formatInit(report)).toContain('Reload your agent host (found: Claude Code)');
   });
 
   it('ohne Agent-Programm: Hinweis mit beiden Installationsbefehlen, Dateien trotzdem (CR-GC-902)', async () => {
-    const report = await executeInit({ repoRoot: repo }, { run: runner(), onPath: keins });
+    const report = await executeInit({ repoRoot: repo, run: runner(), onPath: keins });
     const text = formatInit(report);
     expect(report.agentHosts).toEqual([]);
     expect(report.installOk).toBe(true);
@@ -106,7 +106,7 @@ describe('init liest PATH (CR-GC-1256)', () => {
     const vorher = process.env.PATH;
     process.env.PATH = bin;
     try {
-      const report = await executeInit({ repoRoot: repo }, { run: () => ({ status: 0, stdout: '', stderr: '' }) });
+      const report = await executeInit({ repoRoot: repo, run: () => ({ status: 0, stdout: '', stderr: '' }) });
       expect(report.agentHosts).toEqual(['opencode']);
     } finally {
       process.env.PATH = vorher;

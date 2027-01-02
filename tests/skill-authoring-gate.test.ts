@@ -76,7 +76,7 @@ describe('TEST-skill-authors-through-gate: Autoren-Skills liegen auf dem Apply-G
     };
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
-    registry = Object.keys(bindToolsToHarness(harness));
+    registry = Object.keys(bindToolsToHarness({ harness }));
   });
 
   afterAll(async () => {

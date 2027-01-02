@@ -14,7 +14,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport, getDefaultEnvironment } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { isAlive } from '../../src/surface/gve-sessions.js';
+import { isAlive } from '../../src/kernel/store-lock.js';
 import { SYSTEM, aufraeumen, committeModell, neuesRepo, type Modell } from './sicht-repo.js';
 
 const CLI = join(__dirname, '..', '..', 'dist', 'cli.js');

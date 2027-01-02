@@ -2,7 +2,7 @@
  * service-verbs.ts — die vier Service-Operationen als CLI-Verben (CR-GC-1058).
  *
  * `graph_merge`, `graph_reseed`, `audit_trail` und `audit_stats` stehen nicht in der MCP-Liste,
- * die ein Agent sieht (`CLI_ONLY_TOOLS`, gelesen von `bindRegistryToMcpServer`). Ihre Handler
+ * die ein Agent sieht (`cliWerkzeuge`, gelesen von `bindRegistryToMcpServer`). Ihre Handler
  * bleiben im Werkzeug-Register — genau einer je Operation. Das Verb ruft diesen Handler ueber den
  * Host-Socket des laufenden Hosts: kein zweiter Store-Zugriff, kein zweiter Schreibweg, und die
  * Audit-Spur schreibt der Host. Laeuft kein Host, endet das Verb mit einer Meldung.
@@ -39,8 +39,13 @@ export const SERVICE_VERB_TOOL: Readonly<Record<ServiceVerb, string>> = {
   'audit-stats': 'audit_stats',
 };
 
-/** Werkzeuge, die im Register stehen, aber nicht in `tools/list`. */
-export const CLI_ONLY_TOOLS: ReadonlySet<string> = new Set(Object.values(SERVICE_VERB_TOOL));
+/** Werkzeuge, die im Register stehen, aber nicht in `tools/list` (SCHEMA-cli-werkzeuge, CR-GC-1261). */
+export const CliWerkzeugeSchema = z.array(z.string()).readonly();
+
+/** Die Namen dieser Werkzeuge: je eines je Service-Verb. */
+export function cliWerkzeuge(): z.infer<typeof CliWerkzeugeSchema> {
+  return Object.values(SERVICE_VERB_TOOL);
+}
 
 /** Eine Meldung fuer den Aufrufer des Verbs: falsche Eingabe oder kein Host. */
 export class ServiceVerbError extends Error {

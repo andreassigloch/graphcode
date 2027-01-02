@@ -87,7 +87,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
   });
 
   it('(a) resolves the impacted TEST uniquely via its testRefs', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const res = await registry['graph_tests'].handler({ changeSet: ['REQ-A'], depth: 1 });
 
     const resolvedIds = res.tests.map((t: { id: string }) => t.id);
@@ -99,7 +99,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
   });
 
   it('(b) the run command lists ONLY affected files and excludes the unrelated component', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const res = await registry['graph_tests'].handler({ changeSet: ['REQ-A'], depth: 1 });
 
     expect(res.command).toBe('vitest run tests/feature-a.test.ts');
@@ -109,7 +109,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
   });
 
   it('(c) wrap proof: the directed resolver prunes within graph_impact’s blast radius — no second traversal (CR-GC-204)', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const impact = await registry['graph_impact'].handler({ id: 'REQ-A', depth: 1 });
     const res = await registry['graph_tests'].handler({ changeSet: ['REQ-A'], depth: 1 });
 
@@ -124,7 +124,7 @@ describe('TEST-test-runnable-binding: graph_tests deduces a minimal selective te
   });
 
   it('(d) a TEST without testRefs is reported under unresolved, never silently dropped', async () => {
-    const registry = bindToolsToHarness(harness);
+    const registry = bindToolsToHarness({ harness });
     const res = await registry['graph_tests'].handler({ changeSet: ['REQ-A'], depth: 1 });
 
     const unresolvedIds = res.unresolved.map((u: { id: string }) => u.id);

@@ -297,7 +297,7 @@ export function buildCommands(decisions, graph, { acceptHeuristic = false } = {}
 }
 
 /**
- * Anwenden ueber den Tool-Layer: `registry` ist `bindToolsToHarness(harness)`. EIN graph_mutate-
+ * Anwenden ueber den Tool-Layer: `registry` ist `bindToolsToHarness({ harness })`. EIN graph_mutate-
  * Batch (Deletes und Adds zusammen), danach graph_export — der kanonische Sync-Pfad.
  */
 export async function applyDecisions(registry, harness, decisions, { acceptHeuristic = false, dryRun = false } = {}) {
@@ -358,7 +358,7 @@ async function main(argv) {
     await harness.initialize();
     try {
       if (harness.getGraph().nodes.length === 0) await harness.seedFromJson();
-      const registry = bindToolsToHarness(harness);
+      const registry = bindToolsToHarness({ harness });
       const res = await applyDecisions(registry, harness, decisions, {
         acceptHeuristic: argv.includes('--accept-heuristic'),
         dryRun: argv.includes('--dry-run'),

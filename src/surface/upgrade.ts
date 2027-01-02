@@ -39,8 +39,7 @@ import { policyNachziehen } from './config-nachziehen.js';
 import { paketStand } from '../kernel/package-version.js';
 import { readHostStatus, readRepoInstallVersion, compareVersions } from './status.js';
 // „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
-import { isAlive } from './gve-sessions.js';
-import { StoreLock } from '../kernel/store-lock.js';
+import { StoreLock, isAlive } from '../kernel/store-lock.js';
 import { ProgrammAufrufSchema, ProgrammErgebnisSchema } from './programm-lauf-contract.js';
 
 /**
@@ -72,6 +71,13 @@ export const UpgradeAnfrageSchema = z.strictObject({
   global: z.boolean().optional(),
   /** Zielversion explizit; überspringt die Registry-Abfrage (offline benutzbar). */
   to: z.string().optional(),
+  /** Programmlauf, Prozesse, Rechnername, eigene Version, Pause: injizierbar für Tests. */
+  run: z.function({ input: [z.any(), z.any(), z.any()], output: z.any() }).optional(),
+  pidAlive: z.function({ input: [z.number()], output: z.boolean() }).optional(),
+  killPid: z.function({ input: [z.number()], output: z.void() }).optional(),
+  hostnameImpl: z.function({ input: [], output: z.string() }).optional(),
+  cliVersion: z.string().optional(),
+  sleep: z.function({ input: [z.any()], output: z.any() }).optional(),
 });
 
 export interface UpgradeDeps {
@@ -224,8 +230,9 @@ function geprueft(report: UpgradeReport): UpgradeReport {
   return report;
 }
 
-export async function executeUpgrade(opts: z.infer<typeof UpgradeAnfrageSchema>, deps: UpgradeDeps = {}): Promise<UpgradeReport> {
+export async function executeUpgrade(opts: z.infer<typeof UpgradeAnfrageSchema>): Promise<UpgradeReport> {
   const { repoRoot } = UpgradeAnfrageSchema.parse(opts);
+  const deps: UpgradeDeps = opts;
   const run = deps.run ?? defaultRun;
   const pidAlive = deps.pidAlive ?? isAlive;
   if (!existsSync(join(repoRoot, 'package.json'))) {

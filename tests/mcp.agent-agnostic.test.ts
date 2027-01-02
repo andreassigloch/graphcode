@@ -50,7 +50,7 @@ function makeHarness(tmp: string): GraphCodeHarness {
 
 /** Connect one fresh MCP Client (an "agent") to a fresh server bound to `harness`. */
 async function connectAgent(agentName: string, harness: GraphCodeHarness): Promise<Client> {
-  const server = buildMcpServer(harness);
+  const server = buildMcpServer({ harness });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: agentName, version: '0.0.0' });
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
@@ -201,7 +201,7 @@ describe('TEST-agent-agnostic: identical surface + gate for any MCP client (CR-G
   it('(c) the write texts point at the right tool: graph_merge = branch replay, formatE leads with its sections', async () => {
     const tools = (await claudeCode.listTools()).tools;
     // graph_merge steht nicht mehr in tools/list (CR-GC-1058); sein Text steht im Register, das der Host dem Verb liefert.
-    const merge = bindToolsToHarness(harness).graph_merge;
+    const merge = bindToolsToHarness({ harness }).graph_merge;
     // graph_merge replays a branch's command log — it is NOT the node merge.
     expect(merge.description).toMatch(/replay/i);
     expect(merge.description).toContain('sinceVersion');

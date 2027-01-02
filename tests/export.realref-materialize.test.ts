@@ -66,7 +66,7 @@ describe('TEST-realref-materialize: graph_export legt fuer eine SCHEMA-Bindung a
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

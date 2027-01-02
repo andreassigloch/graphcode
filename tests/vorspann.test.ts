@@ -31,7 +31,7 @@ async function werkzeuge(): Promise<{ name: string; description: string }[]> {
   const dir = mkdtempSync(join(tmpdir(), 'gc-612-'));
   const h = await createHarness({ repoRoot: dir, scope: { workspaceId: 'v', systemId: 'v' } });
   await h.initialize();
-  const liste = Object.values(bindToolsToHarness(h)).map((t) => ({ name: t.name, description: t.description }));
+  const liste = Object.values(bindToolsToHarness({ harness: h })).map((t) => ({ name: t.name, description: t.description }));
   await h.close();
   rmSync(dir, { recursive: true, force: true });
   return liste;

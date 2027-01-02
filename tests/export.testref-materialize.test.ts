@@ -79,7 +79,7 @@ describe('TEST-testref-materialize: graph_export legt fuer eine Bindung auf eine
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -175,7 +175,7 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
     expect(bindungsBefunde()).toEqual([]);
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
 
-    const res = await bindToolsToHarness(harness)['graph_export'].handler({ force: false });
+    const res = await bindToolsToHarness({ harness })['graph_export'].handler({ force: false });
 
     expect(res).not.toHaveProperty('stubs');
     expect(existsSync(join(tmp, 'tests'))).toBe(false);
@@ -196,7 +196,7 @@ describe('TEST-testref-materialize (d): ein Export im Entwurf beginnt die Realis
     expect(bauEroeffnet()).toBe(true);
     expect(schemaBefunde()).toEqual(['SCHEMA-e']);
 
-    const res = await bindToolsToHarness(harness)['graph_export'].handler({ force: false });
+    const res = await bindToolsToHarness({ harness })['graph_export'].handler({ force: false });
     expect(res).not.toHaveProperty('stubs');
     expect(readFileSync(join(tmp, 'tests', 'e.test.ts'), 'utf8')).toBe('// von Hand\n');
     expect(gebunden()).toEqual(['TEST-e']);

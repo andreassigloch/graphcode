@@ -45,7 +45,7 @@ beforeAll(async () => {
   harness = new GraphCodeHarness({ config: cfg, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), lockDir: tmp });
   await harness.initialize();
   await harness.seedFromJson();
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 
   // Der Spezifikationslauf: die Sitzung hat JEDEN Knoten angefasst.
   const golden = JSON.parse(readFileSync(GOLDEN, 'utf8')) as { elements: { id: string }[] };

@@ -83,6 +83,28 @@ export const StoreOwnershipErrorSchema = z.object({
 /** SCHEMA-store-ownership-error-anfrage: wer den Store hält und wo der Lock liegt. */
 export const StoreOwnershipErrorAnfrageSchema = z.object({ owner: LockOwner, lockPath: z.string().min(1) });
 
+/** Die Anfrage an `isAlive` (SCHEMA-is-alive-anfrage, CR-GC-1261): die Prozessnummer. */
+export const IsAliveAnfrageSchema = z.number();
+/** Lebt der Prozess? (SCHEMA-is-alive-antwort) */
+export const IsAliveAntwortSchema = z.boolean();
+
+/**
+ * Die eine Lebensprobe fuer Lock-Owner, Viewer-Sitzungen, `status` und `upgrade`. EPERM heisst: der
+ * Prozess lebt, gehoert aber einem anderen Nutzer.
+ */
+export function isAlive(pid: z.infer<typeof IsAliveAnfrageSchema>): z.infer<typeof IsAliveAntwortSchema> {
+  // Zweite Verteidigungslinie hinter dem Vertrag (CR-GC-420): eine nicht-numerische PID darf NIE als
+  // „nachweislich weg" gelten. `process.kill(undefined, 0)` wirft TypeError, nicht EPERM — ein `false`
+  // an dieser Stelle löscht den Lock eines möglicherweise lebenden Owners.
+  if (!Number.isInteger(pid) || pid <= 0) return true;
+  try {
+    process.kill(pid, 0);
+    return true; // signal delivered → alive
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === 'EPERM'; // exists but not ours → alive
+  }
+}
+
 /** Thrown when the store is already owned by a live process (a second writer is refused). */
 export class StoreOwnershipError extends Error {
   override readonly name = 'StoreOwnershipError' as const;
@@ -282,25 +304,11 @@ export class StoreLock {
     // Cross-host: cannot verify liveness → never reclaim (safest: refuse).
     if (owner.hostname !== this.me.hostname) return false;
     // Same host: reclaim only if the owning process is provably gone.
-    if (!this.pidAlive(owner.pid)) {
+    if (!isAlive(owner.pid)) {
       rmSync(this.lockPath, { force: true });
       return true;
     }
     return false;
-  }
-
-  private pidAlive(pid: number): boolean {
-    // Zweite Verteidigungslinie hinter dem Vertrag (CR-GC-420): eine nicht-numerische
-    // PID darf NIE als „nachweislich weg" gelten. `process.kill(undefined, 0)` wirft
-    // TypeError (ERR_INVALID_ARG_TYPE), nicht EPERM — ein `false` an dieser Stelle
-    // löscht den Lock eines möglicherweise lebenden Owners.
-    if (!Number.isInteger(pid) || pid <= 0) return true;
-    try {
-      process.kill(pid, 0);
-      return true; // signal delivered → alive
-    } catch (err) {
-      return (err as NodeJS.ErrnoException).code === 'EPERM'; // exists but not ours → alive
-    }
   }
 
   private lockAgeMs(): number | null {

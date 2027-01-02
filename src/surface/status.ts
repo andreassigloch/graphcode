@@ -37,16 +37,14 @@ import { hostname } from 'node:os';
 import { deriveMemberName } from './mcp-server.js';
 import { paketStand } from '../kernel/package-version.js';
 import { PACKAGE_NAME, HOST_ENTRY } from './scaffold-templates.js';
-import { StoreLock } from '../kernel/store-lock.js';
+import { StoreLock, isAlive } from '../kernel/store-lock.js';
 import { LockOwner } from '../kernel/lock-owner-contract.js';
-import { neuesteAenderung, installierteContracts, bootStempel } from '../kernel/build-stamp.js';
+import { neuesteAenderung, installierteContracts } from '../kernel/build-stamp.js';
 // Das Probe-Budget gehoert dem Viewer-Modul: Bericht und Starter muessen sich ueber
 // „laeuft ein Viewer" einig sein, sonst startet der eine, was der andere schon sieht.
-import { PROBE_TIMEOUT_MS } from './gve.js';
+import { viewerProbe } from './gve.js';
 import { leseMcpEintrag } from './scaffold.js';
-// „Lebt diese PID" hat EINEN Besitzer (CR-GC-452) — die lokale Kopie ist geloescht.
-import { isAlive, rememberedViewerPid, viewerAdresse } from './gve-sessions.js';
-import { ViewerAnfrageSchema, ViewerKonfigurationSchema } from './viewer-config-contract.js';
+import { rememberedViewerPid, viewerAdresse } from './gve-sessions.js';
 
 
 export const HostStatusSchema = z.object({
@@ -109,19 +107,23 @@ export const RepoStatusSchema = z.object({
 });
 export type RepoStatus = z.infer<typeof RepoStatusSchema>;
 
-interface StatusDeps {
-  fetchImpl?: typeof fetch;
+const StatusDepsSchema = z.object({
+  fetchImpl: z.function({ input: [z.any(), z.any()], output: z.any() }).optional(),
   /** Liveness-Probe des Lock-Owners; injizierbar, weil `process.kill` im Test nicht steuerbar ist. */
-  pidAlive?: (pid: number) => boolean;
-  hostnameImpl?: () => string;
+  pidAlive: z.function({ input: [z.number()], output: z.boolean() }).optional(),
+  hostnameImpl: z.function({ input: [], output: z.string() }).optional(),
   /** Die eigene Version; injizierbar, damit ein Test nicht gegen die echte package.json driftet. */
-  cliVersion?: string;
+  cliVersion: z.string().optional(),
   /**
    * Der JETZIGE Stand des Code-Verzeichnisses, aus dem der HOST gebootet hat (CR-GC-620).
    * Injizierbar, weil ein Test keine Datei anfassen muss, um eine mtime zu setzen.
    */
-  plattenStand?: (codeRoot: string) => PlattenStand;
-}
+  plattenStand: z.function({ input: [z.any()], output: z.any() }).optional(),
+});
+type StatusDeps = z.infer<typeof StatusDepsSchema>;
+
+/** Die Anfrage an `collectStatus` (SCHEMA-collect-status-anfrage, CR-GC-1261). */
+export const CollectStatusAnfrageSchema = z.object({ repoRoot: z.string(), ...StatusDepsSchema.shape });
 
 /**
  * Ein Pfad in seiner physischen Form — die einzige Form, in der zwei Prozesse
@@ -161,28 +163,21 @@ export function readHostStatus(repoRoot: string, deps: StatusDeps = {}): HostSta
 async function readDashboardStatus(repoRoot: string, deps: StatusDeps): Promise<DashboardStatus> {
   const url = viewerAdresse(repoRoot);
   if (!url) return { state: 'not-running' };
-  try {
-    const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
-      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
-    });
-    const roh: unknown = res.ok ? await res.json() : {};
-    if (roh === null) throw new TypeError('api/config antwortet mit null'); // wie keine Antwort
-    const served = ViewerKonfigurationSchema.safeParse(roh).data?.repoRoot;
-    if (typeof served === 'string' && physicalPath(served) === physicalPath(repoRoot)) {
-      return { state: 'running', url };
-    }
+  const antwort = await viewerProbe({ url, fetchImpl: deps.fetchImpl });
+  if (antwort) {
+    const served = antwort.servedBy;
+    if (served !== null && physicalPath(served) === physicalPath(repoRoot)) return { state: 'running', url };
     // Antwortet, ist aber nicht meiner. Ein Viewer ohne `repoRoot` ist zu alt für das
     // Feld: nicht identifizierbar — eigener Zustand, weil die nächste Aktion eine andere
     // ist (Viewer erneuern statt Adresse ignorieren).
-    if (typeof served !== 'string') return { state: 'unidentified', url };
+    if (served === null) return { state: 'unidentified', url };
     return { state: 'foreign', url, servedRepo: served };
-  } catch {
-    // Stumm heisst nicht weg (CR-GC-912): lebt der vermerkte Viewer, ist er beschaeftigt.
-    // Sonst ist die Datei aus einer hart gekillten Instanz (kein Shutdown, keine Aufräumung).
-    const pid = rememberedViewerPid(repoRoot);
-    if (pid !== null && (deps.pidAlive ?? isAlive)(pid)) return { state: 'unresponsive', url, pid };
-    return { state: 'not-running' };
   }
+  // Stumm heisst nicht weg (CR-GC-912): lebt der vermerkte Viewer, ist er beschaeftigt.
+  // Sonst ist die Datei aus einer hart gekillten Instanz (kein Shutdown, keine Aufräumung).
+  const pid = rememberedViewerPid(repoRoot);
+  if (pid !== null && (deps.pidAlive ?? isAlive)(pid)) return { state: 'unresponsive', url, pid };
+  return { state: 'not-running' };
 }
 
 /**
@@ -291,11 +286,6 @@ export function judgeBootDrift(anfrage: HostAlterAnfrage): HostAlter {
   return HostAlterSchema.parse(grund);
 }
 
-/** Ist der Code dieses Prozesses (Stempel beim Laden) aelter als der Build auf der Platte? Grund oder `null`. */
-export function eigenerCodeVeraltet(): HostAlter {
-  return judgeBootDrift({ boot: bootStempel() });
-}
-
 /** Die EINE Aktion, wenn der Host mit altem Code laeuft. Der Reconnect ersetzt den Prozess. */
 const RECONNECT = 'MCP-Server neu verbinden (/mcp → reconnect), sonst Agent-Session neu starten';
 
@@ -367,7 +357,8 @@ function judgeVersions(repoRoot: string, host: HostStatus, deps: StatusDeps): Ve
 }
 
 /** Erhebt den Zustand des Repos. Read-only, ohne Store-Zugriff (nimmt keinen Lock). */
-export async function collectStatus(repoRoot: string, deps: StatusDeps = {}): Promise<RepoStatus> {
+export async function collectStatus(anfrage: z.infer<typeof CollectStatusAnfrageSchema>): Promise<RepoStatus> {
+  const { repoRoot, ...deps } = anfrage;
   const host = readHostStatus(repoRoot, deps);
   const status: RepoStatus = {
     repoRoot,

@@ -89,14 +89,14 @@ describe('TEST-gve-supervision', () => {
   afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
   it('startet den Viewer, wenn keiner dieses Repo bedient', async () => {
-    const handle = await attachGve(repo, deps());
+    const handle = await attachGve({ repoRoot: repo, ...deps() });
     expect(handle).not.toBeNull();
     expect(spawned).toEqual([4242]);
     expect(rememberedViewerPid(repo)).toBe(4242);
   });
 
   it('startet ihn neu, wenn er unbemerkt stirbt — auch ohne Eltern-Kind-Band', async () => {
-    await attachGve(repo, deps());
+    await attachGve({ repoRoot: repo, ...deps() });
     viewerCameUp();
     await poll();
     expect(spawned).toHaveLength(1); // bedient: kein zweiter Start
@@ -111,7 +111,7 @@ describe('TEST-gve-supervision', () => {
   it('ein lebender, stummer Viewer wird weder beendet noch ersetzt', async () => {
     const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
     try {
-      await attachGve(repo, deps());
+      await attachGve({ repoRoot: repo, ...deps() });
       viewerCameUp();
       alive.add(4242);
       await poll();
@@ -136,7 +136,7 @@ describe('TEST-gve-supervision', () => {
   });
 
   it('gibt nach drei Startversuchen auf, statt endlos zu starten', async () => {
-    await attachGve(repo, deps()); // Versuch 1
+    await attachGve({ repoRoot: repo, ...deps() }); // Versuch 1
     await poll(); // 2
     await poll(); // 3
     expect(spawned).toHaveLength(3);
@@ -146,7 +146,7 @@ describe('TEST-gve-supervision', () => {
   });
 
   it('setzt das Budget zurueck, wenn ein Viewer lange genug bediente', async () => {
-    await attachGve(repo, deps());
+    await attachGve({ repoRoot: repo, ...deps() });
     await poll();
     await poll();
     expect(spawned).toHaveLength(3); // Budget aufgebraucht
@@ -159,14 +159,14 @@ describe('TEST-gve-supervision', () => {
   });
 
   it('zwei Sessions starten EINEN Viewer, nicht zwei (Spawn-Reservierung)', async () => {
-    await attachGve(repo, deps(process.pid));
-    await attachGve(repo, deps(process.ppid));
+    await attachGve({ repoRoot: repo, ...deps(process.pid) });
+    await attachGve({ repoRoot: repo, ...deps(process.ppid) });
     expect(spawned).toHaveLength(1);
   });
 
   it('das Ende EINER Session laesst den Viewer stehen, solange eine zweite lebt', async () => {
-    const a = await attachGve(repo, deps(process.pid));
-    const b = await attachGve(repo, deps(process.ppid));
+    const a = await attachGve({ repoRoot: repo, ...deps(process.pid) });
+    const b = await attachGve({ repoRoot: repo, ...deps(process.ppid) });
     expect(liveSessions(repo)).toHaveLength(2);
     a!.stop();
     expect(killed).toEqual([]); // <- der CR: das Dashboard ueberlebt das erste Fenster
@@ -179,7 +179,7 @@ describe('TEST-gve-supervision', () => {
 
   it('beendet nur, was graphcode selbst gestartet hat (Hand-Start bleibt stehen)', async () => {
     viewerCameUp(); // jemand hat `gve --repo .` von Hand gestartet
-    const handle = await attachGve(repo, deps());
+    const handle = await attachGve({ repoRoot: repo, ...deps() });
     expect(spawned).toEqual([]);
     handle!.stop();
     expect(killed).toEqual([]);
@@ -189,10 +189,10 @@ describe('TEST-gve-supervision', () => {
     // Ein Host, den das OS erschlagen hat: sein Session-Eintrag bleibt liegen, sein
     // Viewer laeuft weiter. Bisher fand ihn niemand mehr — jetzt zaehlt der Eintrag
     // nicht mehr mit, und die naechste Session, die geht, macht das Licht aus.
-    const dead = await attachGve(repo, deps(0x7ffffffe)); // PID, die es nicht gibt
+    const dead = await attachGve({ repoRoot: repo, ...deps(0x7ffffffe) }); // PID, die es nicht gibt
     void dead;
     expect(spawned).toEqual([4242]);
-    const live = await attachGve(repo, deps(process.pid));
+    const live = await attachGve({ repoRoot: repo, ...deps(process.pid) });
     expect(liveSessions(repo)).toEqual([process.pid]);
     live!.stop();
     expect(killed).toEqual([4242]);
@@ -203,7 +203,7 @@ describe('TEST-gve-supervision', () => {
   // `hostname` galt als "anderer Rechner", zaehlte nicht mit und blieb liegen — und
   // die letzte lebende Sitzung machte das Licht aus, obwohl noch eine da war.
   it('verwirft einen formfremden Sitzungseintrag, statt ihn als fremden Rechner zu lesen', async () => {
-    await attachGve(repo, deps(process.pid));
+    await attachGve({ repoRoot: repo, ...deps(process.pid) });
     const bogus = join(repo, '.graphcode', 'sessions', '999999');
     writeFileSync(bogus, JSON.stringify({ pid: 999999, startedAt: '2026-08-25T00:00:00.000Z' })); // kein hostname
 
@@ -212,7 +212,7 @@ describe('TEST-gve-supervision', () => {
   });
 
   it('liefert keinen Handle und traegt keine Session ein, wenn GVE abgeschaltet ist', async () => {
-    const handle = await attachGve(repo, { ...deps(), env: { GRAPHCODE_NO_GVE: '1' } });
+    const handle = await attachGve({ repoRoot: repo, ...deps(), env: { GRAPHCODE_NO_GVE: '1' } });
     expect(handle).toBeNull();
     expect(spawned).toEqual([]);
     expect(existsSync(join(repo, '.graphcode', 'sessions'))).toBe(false);

@@ -70,13 +70,11 @@ describe('TEST-status', () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-19T09:12:03.000Z', version: '0.16.0',
       boot: { codeRoot: '/p/dist', codeMtimeMs: 1_000, contracts: '10.10.0' } });
     writeUrl('http://localhost:4318/');
-    const s = await collectStatus(repo, {
-      fetchImpl: probe({ repoRoot: repo }),
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }),
       pidAlive: () => true,
       hostnameImpl: () => 'this-box',
       cliVersion: '0.16.0',
-      plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }),
-    });
+      plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }) });
     expect(s.host).toMatchObject({ state: 'running', pid: 4242 });
     expect(s.dashboard).toEqual({ state: 'running', url: 'http://localhost:4318/' });
     expect(probed).toEqual(['http://localhost:4318/api/config']);
@@ -101,7 +99,7 @@ describe('TEST-status', () => {
       return { ok: true, json: async () => ({ repoRoot: repo }) };
     }) as unknown as typeof fetch;
 
-    const s = await collectStatus(repo, { fetchImpl: slowOnDashboard });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: slowOnDashboard });
 
     expect(s.dashboard).toEqual({ state: 'running', url: 'http://localhost:4318/' });
     expect(probed).toEqual(['http://localhost:4318/api/config']);
@@ -109,7 +107,7 @@ describe('TEST-status', () => {
 
   it('meldet fremdes Repo statt einer falschen Adresse, wenn die Instanz ein anderes bedient', async () => {
     writeUrl('http://localhost:4317/');
-    const s = await collectStatus(repo, { fetchImpl: probe({ repoRoot: '/Users/x/dev/anderes-repo' }) });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: '/Users/x/dev/anderes-repo' }) });
     expect(s.dashboard).toEqual({
       state: 'foreign',
       url: 'http://localhost:4317/',
@@ -121,7 +119,7 @@ describe('TEST-status', () => {
 
   it('meldet einen Viewer ohne repoRoot-Feld (zu alt) als unbekannt, nicht als meinen', async () => {
     writeUrl('http://localhost:4317/');
-    const s = await collectStatus(repo, { fetchImpl: probe({ repoRoot: undefined }) });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: undefined }) });
     expect(s.dashboard).toEqual({ state: 'unidentified', url: 'http://localhost:4317/' });
     expect(statusIsHealthy(s)).toBe(false);
     expect(formatStatus(s)).toContain('Viewer veraltet');
@@ -129,7 +127,7 @@ describe('TEST-status', () => {
 
   it('meldet einen Fehlerstatus der Probe als unbekannt', async () => {
     writeUrl('http://localhost:4317/');
-    const s = await collectStatus(repo, { fetchImpl: probe({ ok: false, repoRoot: repo }) });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ ok: false, repoRoot: repo }) });
     expect(s.dashboard.state).toBe('unidentified');
   });
 
@@ -139,7 +137,7 @@ describe('TEST-status', () => {
     symlinkSync(repo, link);
     try {
       writeUrl('http://localhost:4318/');
-      const s = await collectStatus(link, { fetchImpl: probe({ repoRoot: repo }) });
+      const s = await collectStatus({ repoRoot: link, fetchImpl: probe({ repoRoot: repo }) });
       expect(s.dashboard.state).toBe('running');
     } finally {
       rmSync(link, { force: true });
@@ -148,7 +146,7 @@ describe('TEST-status', () => {
 
   it('meldet "läuft nicht" bei stale dashboard.url — nie die tote URL', async () => {
     writeUrl('http://localhost:4318/');
-    const s = await collectStatus(repo, { fetchImpl: unreachable });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable });
     expect(s.dashboard).toEqual({ state: 'not-running' });
     expect(formatStatus(s)).not.toContain('4318');
   });
@@ -158,7 +156,7 @@ describe('TEST-status', () => {
   it('meldet "antwortet nicht" mit pid, wenn die Probe schweigt, der Viewer-Prozess aber lebt', async () => {
     writeUrl('http://localhost:4318/');
     rememberViewer({ repoRoot: repo, pid: 4711 });
-    const s = await collectStatus(repo, { fetchImpl: unreachable, pidAlive: (pid) => pid === 4711 });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, pidAlive: (pid) => pid === 4711 });
     expect(s.dashboard).toEqual({ state: 'unresponsive', url: 'http://localhost:4318/', pid: 4711 });
     expect(formatStatus(s)).toMatch(/antwortet nicht.*pid 4711 lebt/);
   });
@@ -166,46 +164,42 @@ describe('TEST-status', () => {
   it('meldet "läuft nicht", wenn die Probe schweigt und der vermerkte Viewer tot ist', async () => {
     writeUrl('http://localhost:4318/');
     rememberViewer({ repoRoot: repo, pid: 4711 });
-    const s = await collectStatus(repo, { fetchImpl: unreachable, pidAlive: () => false });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, pidAlive: () => false });
     expect(s.dashboard).toEqual({ state: 'not-running' });
   });
 
   it('meldet "läuft nicht" ohne dashboard.url und ohne Probe', async () => {
-    const s = await collectStatus(repo, { fetchImpl: probe({ repoRoot: repo }) });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }) });
     expect(s.dashboard.state).toBe('not-running');
     expect(probed).toEqual([]);
   });
 
   it('erkennt einen verwaisten Lock als toten Host', async () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-19T09:12:03.000Z' });
-    const s = await collectStatus(repo, {
-      fetchImpl: probe({ repoRoot: repo }),
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }),
       pidAlive: () => false,
-      hostnameImpl: () => 'this-box',
-    });
+      hostnameImpl: () => 'this-box' });
     expect(s.host.state).toBe('stale');
     expect(formatStatus(s)).toMatch(/verwaist; graphcode mcp/);
   });
 
   it('erklärt einen Lock von einem anderen Rechner nicht für tot', async () => {
     writeLock({ pid: 4242, hostname: 'other-box', startedAt: '2026-08-19T09:12:03.000Z' });
-    const s = await collectStatus(repo, {
-      fetchImpl: unreachable,
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable,
       pidAlive: () => false,
-      hostnameImpl: () => 'this-box',
-    });
+      hostnameImpl: () => 'this-box' });
     expect(s.host.state).toBe('running');
   });
 
   it('nennt ohne Lock den ausführbaren Befehl als einzige nächste Aktion', async () => {
-    const s = await collectStatus(repo, { fetchImpl: unreachable });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable });
     expect(s.host).toEqual({ state: 'none' });
     expect(formatStatus(s)).toContain('→ graphcode mcp');
   });
 
   it('nennt den Member-Namen aus der package.json des Repos', async () => {
     writeFileSync(join(repo, 'package.json'), JSON.stringify({ name: '@acme/auth-service' }));
-    const s = await collectStatus(repo, { fetchImpl: unreachable });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable });
     expect(s.member).toBe('auth-service');
     expect(formatStatus(s)).toContain('auth-service');
   });
@@ -214,21 +208,19 @@ describe('TEST-status', () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z', version: '0.16.0',
       boot: { codeRoot: '/p/dist', codeMtimeMs: 1_000, contracts: '10.10.0' } });
     writeRepoInstall('0.16.0');
-    const s = await collectStatus(repo, {
-      fetchImpl: unreachable,
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable,
       pidAlive: () => true,
       hostnameImpl: () => 'this-box',
       cliVersion: '0.16.0',
       // CR-GC-620: gleiche Nummern REICHEN nicht mehr fuer gruen — der Stand muss dazupassen.
-      plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }),
-    });
+      plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }) });
     expect(s.version).toEqual({ cli: '0.16.0', host: '0.16.0', repo: '0.16.0', state: 'ok' });
     expect(formatStatus(s)).toContain('CLI 0.16.0 · Host 0.16.0 · Repo 0.16.0');
   });
 
   it('nennt den alten Repo-Install — das ist der Build, den die Agent-Session bootet', async () => {
     writeRepoInstall('0.13.2');
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.16.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.16.0' });
     expect(s.version.state).toBe('drift');
     expect(s.version.action).toBe('graphcode upgrade');
     expect(formatStatus(s)).toContain('Repo 0.13.2');
@@ -238,24 +230,20 @@ describe('TEST-status', () => {
   it('nennt einen Host, der auf altem Code weiterläuft — Neustart statt Installation', async () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z', version: '0.13.2' });
     writeRepoInstall('0.16.0');
-    const s = await collectStatus(repo, {
-      fetchImpl: unreachable,
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable,
       pidAlive: () => true,
       hostnameImpl: () => 'this-box',
-      cliVersion: '0.16.0',
-    });
+      cliVersion: '0.16.0' });
     expect(s.version.state).toBe('drift');
     expect(s.version.action).toBe('graphcode upgrade');
   });
 
   it('behandelt einen Lock ohne Versions-Stempel als unbekannt, nicht als gleich', async () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z' });
-    const s = await collectStatus(repo, {
-      fetchImpl: unreachable,
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable,
       pidAlive: () => true,
       hostnameImpl: () => 'this-box',
-      cliVersion: '0.16.0',
-    });
+      cliVersion: '0.16.0' });
     expect(s.version.state).toBe('host-unknown');
     expect(formatStatus(s)).toContain('graphcode upgrade');
   });
@@ -263,12 +251,10 @@ describe('TEST-status', () => {
   it('zieht die bekannte Drift dem fehlenden Host-Stempel vor — der Repo-Install ist die Ursache', async () => {
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z' });
     writeRepoInstall('0.13.2');
-    const s = await collectStatus(repo, {
-      fetchImpl: unreachable,
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable,
       pidAlive: () => true,
       hostnameImpl: () => 'this-box',
-      cliVersion: '0.16.0',
-    });
+      cliVersion: '0.16.0' });
     expect(s.version.state).toBe('drift');
     expect(s.version.action).toBe('graphcode upgrade');
   });
@@ -276,7 +262,7 @@ describe('TEST-status', () => {
   it('erkennt die Repo-Startzeile und urteilt nur über Install, Host und CLI (CR-GC-529)', async () => {
     writeMcpConfig('node', [HOST_ENTRY, 'mcp']);
     writeRepoInstall('0.17.0');
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.17.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.17.0' });
     expect(s.version).toMatchObject({ start: 'repo', repo: '0.17.0', state: 'ok' });
     expect(formatStatus(s)).not.toContain('Pin');
   });
@@ -285,7 +271,7 @@ describe('TEST-status', () => {
     writeRepoInstall('0.17.0');
     for (const spec of ['@sigloch/graphcode@0.17.0', '@sigloch/graphcode@latest', '@sigloch/graphcode']) {
       writeMcpConfig('npx', ['-y', spec, 'mcp']);
-      const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.17.0' });
+      const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.17.0' });
       expect(s.version).toMatchObject({ start: 'npx', state: 'drift', action: 'graphcode upgrade' });
       expect(formatStatus(s)).toContain('Start npx');
     }
@@ -293,33 +279,33 @@ describe('TEST-status', () => {
 
   it('meldet eine Repo-Startzeile ohne Install als Drift — der Host bricht beim Start ab', async () => {
     writeMcpConfig('node', [HOST_ENTRY, 'mcp']);
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.17.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.17.0' });
     expect(s.version).toMatchObject({ start: 'repo', state: 'drift', action: 'npm install' });
   });
 
   it('fällt über eine fremde Startzeile kein Urteil (graphcodes eigenes Repo startet node dist/cli.js)', async () => {
     writeMcpConfig('node', ['dist/cli.js', 'mcp']);
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.17.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.17.0' });
     expect(s.version.start).toBeUndefined();
     expect(s.version.state).toBe('ok');
   });
 
   it('meldet ohne Repo-Install und ohne Host nur die eigene Version', async () => {
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.16.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.16.0' });
     expect(s.version).toEqual({ cli: '0.16.0', host: undefined, repo: undefined, state: 'ok' });
     expect(formatStatus(s)).toContain('Version     OK             CLI 0.16.0');
   });
 
   it('vergleicht Versionen numerisch, nicht als Text (0.9.0 < 0.10.0)', async () => {
     writeRepoInstall('0.9.0');
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.10.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.10.0' });
     expect(s.version.state).toBe('drift');
     expect(s.version.action).toBe('graphcode upgrade');
   });
 
   it('empfiehlt das globale Update, wenn der Repo-Install der neuere Build ist', async () => {
     writeRepoInstall('0.16.0');
-    const s = await collectStatus(repo, { fetchImpl: unreachable, cliVersion: '0.15.0' });
+    const s = await collectStatus({ repoRoot: repo, fetchImpl: unreachable, cliVersion: '0.15.0' });
     expect(s.version.action).toBe('graphcode upgrade --global');
   });
 
@@ -353,11 +339,9 @@ describe('TEST-status', () => {
       writeUrl('http://localhost:4318/');
       writeRepoInstall('0.24.0');
       writeMcpConfig('node', [HOST_ENTRY, 'mcp']);
-      const s = await collectStatus(repo, {
-        fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
+      const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
         hostnameImpl: () => 'this-box', cliVersion: '0.24.0',
-        plattenStand: () => ({ codeMtimeMs: 2_000, contracts: '10.10.0' }),
-      });
+        plattenStand: () => ({ codeMtimeMs: 2_000, contracts: '10.10.0' }) });
       // Alle drei Zahlen sind gleich — genau der Fall, den die alte Fassung gruen meldete.
       expect(s.version.state).toBe('drift');
       expect(s.version.action).toMatch(/reconnect/);
@@ -370,11 +354,9 @@ describe('TEST-status', () => {
       writeUrl('http://localhost:4318/');
       writeRepoInstall('0.24.0');
       writeMcpConfig('node', [HOST_ENTRY, 'mcp']);
-      const s = await collectStatus(repo, {
-        fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
+      const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
         hostnameImpl: () => 'this-box', cliVersion: '0.24.0',
-        plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }),
-      });
+        plattenStand: () => ({ codeMtimeMs: 1_000, contracts: '10.10.0' }) });
       // Ohne diese Zusage waere die Erkennung nur lauter, nicht richtiger.
       expect(s.version.state).toBe('ok');
       expect(statusIsHealthy(s)).toBe(true);
@@ -386,10 +368,8 @@ describe('TEST-status', () => {
       writeUrl('http://localhost:4318/');
       writeRepoInstall('0.24.0');
       writeMcpConfig('node', [HOST_ENTRY, 'mcp']);
-      const s = await collectStatus(repo, {
-        fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
-        hostnameImpl: () => 'this-box', cliVersion: '0.24.0',
-      });
+      const s = await collectStatus({ repoRoot: repo, fetchImpl: probe({ repoRoot: repo }), pidAlive: () => true,
+        hostnameImpl: () => 'this-box', cliVersion: '0.24.0' });
       expect(s.host.state).toBe('running');
       expect(s.version.state).toBe('host-unknown');
       expect(s.version.action).toMatch(/reconnect/);

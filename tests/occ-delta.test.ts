@@ -56,7 +56,7 @@ describe('TEST-occ-delta (CR-GC-1072): OCC-Ablehnung mit vollständigem Delta', 
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-occd-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -130,7 +130,7 @@ describe('TEST-occ-delta (CR-GC-1072): OCC-Ablehnung mit vollständigem Delta', 
     writeFileSync(logPath, alt);
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
 
     const stale = await send([req('b'), test('b'), verify('b', 'b')], 0);
     expect(stale.success).toBe(false);

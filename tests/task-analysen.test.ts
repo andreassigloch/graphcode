@@ -73,7 +73,7 @@ describe('CR-GC-724: Analyse-Tasks', () => {
       preCommitTimeout: 5000,
     });
     await harness.initialize();
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
     const kern = await mutate(KERN);
     expect(kern.success, JSON.stringify(kern.violations)).toBe(true);
   });

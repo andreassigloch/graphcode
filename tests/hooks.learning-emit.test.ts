@@ -70,7 +70,7 @@ describe('TEST-learning-emit: trajectory.jsonl is a projection of the operations
   });
 
   it('projects exactly one feed line per operations-log entry, schema-valid', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
 
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('01'), harness), consumerId: 'agent-a' });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('02'), harness), consumerId: 'agent-a' });
@@ -97,7 +97,7 @@ describe('TEST-learning-emit: trajectory.jsonl is a projection of the operations
   });
 
   it('records a blocked mutation as rejected with violation counts', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     // An orphan REQ triggers R-01 error → blocked/rejected.
     await tools.graph_mutate.handler({
       formatE: alsFormatE([{ op: 'add-node', node: { uid: 'REQ-orphan', type: 'REQ', name: 'o', description: '', attributes: {} } }], harness),
@@ -112,7 +112,7 @@ describe('TEST-learning-emit: trajectory.jsonl is a projection of the operations
   });
 
   it('feed equals the projection of the durable log across a session restart', async () => {
-    const t1 = bindToolsToHarness(harness);
+    const t1 = bindToolsToHarness({ harness });
     await t1.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('ao1'), harness), consumerId: 'session-1' });
     expect(readTrajectory(repoRoot)).toHaveLength(1);
     await harness.close();
@@ -121,7 +121,7 @@ describe('TEST-learning-emit: trajectory.jsonl is a projection of the operations
     // the FULL log, so both entries surface — nothing is lost by the rewrite.
     const harness2 = makeHarness(repoRoot);
     await harness2.initialize();
-    const t2 = bindToolsToHarness(harness2);
+    const t2 = bindToolsToHarness({ harness: harness2 });
     await t2.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('ao2'), harness), consumerId: 'session-2' });
 
     const lines = readTrajectory(repoRoot);

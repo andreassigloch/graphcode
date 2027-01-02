@@ -56,7 +56,7 @@ describe('TEST-read-format-param (CR-GC-210): JSON default, Format-E opt-in', ()
   });
 
   it('graph_elements: default = JSON; format:formatE = parseable, round-trip-stable Format-E', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
 
     // Default (no format) → JSON, unchanged contract (no breaking change for existing skills).
     const json = (await tools.graph_elements.handler({ limit: 100 })) as { nodes: Array<{ uid: string }>; total: number };
@@ -72,7 +72,7 @@ describe('TEST-read-format-param (CR-GC-210): JSON default, Format-E opt-in', ()
   });
 
   it('graph_get_edges: default = JSON; format:formatE = parseable Format-E (edges + endpoint nodes)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
 
     const json = (await tools.graph_get_edges.handler({})) as { edges: Array<{ edgeType: string }>; total: number };
     expect(Array.isArray(json.edges)).toBe(true);
@@ -116,7 +116,7 @@ describe('CR-GC-748: kein Aktualitäts-Banner im Read-Ergebnis (graph_context + 
   });
 
   it('ein Stempel hinter dem Graph-Stand ändert das Leseergebnis nicht', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     // Tool-Layer-Write: zählt den graphVersion-Zähler auf 1 — der Stamp (v1) liegt am Stand.
     const seeded = (await tools.graph_mutate.handler({ formatE: alsFormatE(STAMPED_SPEC, harness)})) as { success: boolean };
     expect(seeded.success).toBe(true);

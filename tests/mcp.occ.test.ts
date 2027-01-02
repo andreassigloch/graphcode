@@ -57,7 +57,7 @@ describe('TEST-occ (CR-GC-233): graphVersion on reads, baseVersion check on writ
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-occ-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -197,7 +197,7 @@ describe('TEST-occ (CR-GC-233): graphVersion on reads, baseVersion check on writ
     // "Next session": new harness + registry over the SAME store + log.
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     const read = (await tools.graph_elements.handler({ limit: 1, format: 'json' })) as { graphVersion: number };
     expect(read.graphVersion).toBe(1); // resumed, not reset
 

@@ -124,7 +124,7 @@ describe('CR-GC-483/861: die Profildatei rankt nicht und traegt keine Zielmarke'
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     await harness.importGraph(FIXTURE);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     mkdirSync(join(tmp, '.graphcode'), { recursive: true });
     writeFileSync(join(tmp, TARGET_PROFILE_REL), JSON.stringify({ intentAnchors: ANKER }));
   });

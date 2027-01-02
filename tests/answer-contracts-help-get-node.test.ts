@@ -68,7 +68,7 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
   });
 
   it('graph_help: jede Art von Token liefert eine Antwort, die das Schema besteht', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     for (const token of ['R-04', 'CDR', 'readiness', 'fmea', 'depends-on', 'coherence', 'REQ', 'satisfy', 'graph_readiness']) {
       const antwort = await tools.graph_help.handler({ token });
       expect(GraphHelpAnswerSchema.safeParse(antwort).success, token).toBe(true);
@@ -86,7 +86,7 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
   });
 
   it('graph_get_node: Treffer und Nicht-Treffer bestehen das Schema', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const treffer = await tools.graph_get_node.handler({ uid: 'SYS-x' });
     expect(GraphGetNodeAnswerSchema.safeParse(treffer).success).toBe(true);
     expect((treffer as { node: { uid: string } }).node.uid).toBe('SYS-x');
@@ -97,7 +97,7 @@ describe('CR-GC-1054: Antwortverträge graph_help und graph_get_node', () => {
   });
 
   it('graph_get_node am SCHEMA mit ModeTable: Automat und MA-Befunde (CR-GC-1091)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const antwort = await tools.graph_get_node.handler({ uid: 'SCHEMA-lamp-modus' });
     expect(GraphGetNodeAnswerSchema.safeParse(antwort).success).toBe(true);
     const m = (antwort as { modeMachine: { modes: string[]; table: { start: string }; findings: { ruleId: string; message: string }[] } }).modeMachine;

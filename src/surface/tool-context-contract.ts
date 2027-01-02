@@ -23,6 +23,20 @@ import { GateOutcomeSchema, type GateOutcome } from '../kernel/gate.js';
 import type { ToolPort } from '../kernel/tool-contract.js';
 import { TrajectoryStampsSchema, type EditSource, type TrajectoryStamps } from '../projections/trajectory.js';
 import type { AuditOrigin } from './tool-context.js';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
+
+/** Das Operations-Log, das ein Aufrufer hereinreicht (SCHEMA-audit-log, CR-GC-1261): schreiben und abfragen. */
+export const AuditLogSchema = z.object({ record: z.function({ input: [z.any()], output: z.any() }), query: z.function({ input: [z.any()], output: z.any() }) });
+
+/** Die Anfrage an `createToolContext` (SCHEMA-create-tool-context-anfrage, CR-GC-1261). */
+export const CreateToolContextAnfrageSchema = z.object({
+  harness: HarnessHandle,
+  /** Vorgabe: das dauerhafte Log neben dem Store. */
+  auditLog: AuditLogSchema.optional(),
+  ownerPid: z.string().nullable().optional(),
+  /** Vorlage des Proxys: kein Glied des Griffs wird gelesen. */
+  template: z.boolean().optional(),
+});
 
 /** Everything a tool group needs; the state behind it exists once per bound registry. */
 export interface ToolContext extends ToolPort {

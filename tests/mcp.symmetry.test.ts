@@ -3,7 +3,7 @@
  *
  * Seeds two independent harnesses on separate temp disk paths.
  * Runs the SAME command set:
- *   (a) through  bindToolsToHarness(harness).graph_mutate.handler(...)
+ *   (a) through  bindToolsToHarness({ harness }).graph_mutate.handler(...)
  *   (b) through  harness2.mutate(...)
  * Asserts identical success, tier, and violation ruleIds — proving the MCP handler
  * is a thin delegate with no extra logic.
@@ -68,7 +68,7 @@ describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {
     ];
 
     // Path (a): MCP handler
-    const registry = bindToolsToHarness(harnessA);
+    const registry = bindToolsToHarness({ harness: harnessA });
     const mcpResult = await registry['graph_mutate'].handler({ formatE: alsFormatE(commands), consumerId: 'test' });
 
     // Path (b): direct harness call
@@ -90,7 +90,7 @@ describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {
       { op: 'add-node', node: { uid: 'REQ-orphan', type: 'REQ', name: 'Orphan req', description: 'no test', attributes: {} } },
     ];
 
-    const registry = bindToolsToHarness(harnessA);
+    const registry = bindToolsToHarness({ harness: harnessA });
     const mcpResult = await registry['graph_mutate'].handler({ formatE: alsFormatE(commands), consumerId: 'test' });
     const directResult = await harnessB.mutate({ commands });
 
@@ -121,7 +121,7 @@ describe('TEST-mcp-symmetry: MCP graph_mutate == harness.mutate()', () => {
       { op: 'add-edge', edge: { sourceId: 'TEST-audit', targetId: 'REQ-audit', edgeType: 'verify', attributes: {} } },
     ];
 
-    const registry = bindToolsToHarness(harnessA);
+    const registry = bindToolsToHarness({ harness: harnessA });
     await registry['graph_mutate'].handler({ formatE: alsFormatE(commands), consumerId: 'ci-bot' });
 
     const { entries } = await registry['audit_trail'].handler({ limit: 10 });

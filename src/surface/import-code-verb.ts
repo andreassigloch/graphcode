@@ -112,6 +112,8 @@ export const ImportCodeAnfrageSchema = z.strictObject({
   dir: z.string().optional(),
   /** Test-Injektion — Produktion liest per discoverTsFiles vom Disk. */
   files: z.array(z.object({ path: z.string(), content: z.string() })).optional(),
+  /** Wohin die Fortschrittszeilen gehen. */
+  trace: z.function({ input: [z.string()], output: z.void() }).optional(),
 });
 
 /**
@@ -120,10 +122,8 @@ export const ImportCodeAnfrageSchema = z.strictObject({
  * Caller), Backup → Reseed-Batch durchs Gate → graph_export. Der Store-Lock
  * wird IMMER freigegeben.
  */
-export async function executeImportCode(
-  anfrage: z.infer<typeof ImportCodeAnfrageSchema>,
-  { trace = () => {} }: { trace?: (line: string) => void } = {},
-): Promise<ImportCodeSummary> {
+export async function executeImportCode(anfrage: z.infer<typeof ImportCodeAnfrageSchema>): Promise<ImportCodeSummary> {
+  const trace = anfrage.trace ?? (() => {});
   const { repoRoot, dir, files: vorgegeben } = ImportCodeAnfrageSchema.parse(anfrage);
   const scanDir = dir ? resolve(repoRoot, dir) : repoRoot;
   const files = vorgegeben ?? discoverTsFiles(scanDir);
@@ -153,7 +153,7 @@ export async function executeImportCode(
     //    entfernen (Store weicht von Memory ab). Wiederkehrende uids werden
     //    upsertet, die Topologie spiegelt trotzdem exakt die Extraktion;
     //    Gate-Bindings (codeRef) auf unveraenderten Funktionen ueberleben.
-    const ctx = createToolContext(harness);
+    const ctx = createToolContext({ harness });
     const exportWerkzeug = bindGraphExport(ctx); // vor dem Batch: ab hier zählen die eigenen Löschungen (CR-GC-296)
     const transport = reseedTransport(prev, ctx, member);
 

@@ -896,7 +896,7 @@ describe('graph_generate — MCP-Binding (echter Harness)', () => {
     const storage = new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') });
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

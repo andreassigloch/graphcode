@@ -72,9 +72,7 @@ describe('TEST-live-event-contract: LiveUpdateEvent schema is the single SSE con
 
     it('a real mutation emits an event that round-trips through LiveUpdateEventSchema', async () => {
       const captured: LiveUpdateEvent[] = [];
-      registerEmitters(harness.getHooks(), {
-        onEvent: (e) => captured.push(e),
-      });
+      registerEmitters({ hooks: harness.getHooks(), onEvent: (e) => captured.push(e) });
 
       // A valid mutation (REQ + verifying TEST satisfies R-01).
       const commands: MutateCommand[] = [

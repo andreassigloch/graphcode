@@ -53,7 +53,7 @@ describe('TEST-readiness-steer: graph_readiness liefert den Steuerungsraum (CR-G
       systemId: 'graphcode',
       workspaceId: 'test-ws',
     });
-    tools = bindToolsToHarness(measured.harness);
+    tools = bindToolsToHarness({ harness: measured.harness });
     steer = ((await tools.graph_readiness.handler({ detail: false })) as { steer: SteerSpaceOut }).steer;
   }, 300000);
 
@@ -126,7 +126,7 @@ describe('TEST-readiness-steer: ohne messbare Blackbox ist measured 0, nicht stu
       elements: [{ id: 'SYS-leer', type: 'SYS', name: 'Leer', description: 'Ein System ohne Module.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   }, 300000);
 
   afterAll(async () => {

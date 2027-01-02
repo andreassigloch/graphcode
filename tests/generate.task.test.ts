@@ -139,7 +139,7 @@ describe('CR-GC-601: die Sitzung bleibt im Task', () => {
     mkdirSync(join(repoRoot, '.graphcode'), { recursive: true });
     harness = await createHarness({ repoRoot, scope: { workspaceId: 'w', systemId: 's' } });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler({
       formatE: alsFormatE([
         knoten('SYS-s', 'SYS', 'S', 'Ein System fuer Bestellungen.'),

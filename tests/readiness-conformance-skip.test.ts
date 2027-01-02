@@ -162,7 +162,7 @@ describe('CR-GC-489: ausgewertet heisst nicht ausgelassen', () => {
    * von „RC-02 gefahren, blockiert nur nicht" nicht unterscheiden.
    */
   it('CR-GC-519: auf allen drei Flaechen ist skipped ∩ gefeuert leer', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const evaluate = await tools.rules_get_violations.handler({ scope: 'all', detail: 'summary' });
     const flat = await tools.rules_get_violations.handler({ detail: 'summary' });
     const readiness = await tools.graph_readiness.handler({ detail: true });
@@ -178,7 +178,7 @@ describe('CR-GC-489: ausgewertet heisst nicht ausgelassen', () => {
   });
 
   it('CR-GC-519: rules_get_violations scope all und session fuehren notInGate — dieselbe Menge wie graph_readiness', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const evaluate = await tools.rules_get_violations.handler({ scope: 'all' });
     const flat = await tools.rules_get_violations.handler({});
     const readiness = await tools.graph_readiness.handler({ detail: false });

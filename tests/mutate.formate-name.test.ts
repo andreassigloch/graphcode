@@ -118,7 +118,7 @@ describe('TEST-formate-name: der stille name=uid-Fallback wird laut (CR-GC-321)'
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(SEED);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -374,7 +374,7 @@ describe('CR-GC-536: der Zeilenumbruch erzeugt keinen Phantom-Knoten mehr (ITEM-
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(SEED);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

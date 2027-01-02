@@ -94,7 +94,7 @@ describe('TEST-auto-export: der Export folgt der Mutation (CR-GC-323)', () => {
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(fixture);
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
     exports = 0;
     const real = registry['graph_export'];
     counted = {

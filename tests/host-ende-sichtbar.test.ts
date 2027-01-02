@@ -16,7 +16,8 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { registerSession, unregisterSession, rememberedViewerPid, isAlive } from '../src/surface/gve-sessions.js';
+import { registerSession, unregisterSession, rememberedViewerPid } from '../src/surface/gve-sessions.js';
+import { isAlive } from '../src/kernel/store-lock.js';
 import { killProcessGroup } from '../src/surface/gve.js';
 
 const cli = join(__dirname, '..', 'dist', 'cli.js');

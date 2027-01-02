@@ -78,7 +78,7 @@ describe('TEST-nd-im-report: ND-Funde erscheinen im Report-Pfad (CR-GC-442)', ()
       ],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   }, 120_000);
 
   afterAll(async () => {

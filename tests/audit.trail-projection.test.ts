@@ -98,7 +98,7 @@ describe('TEST-audit-trail-projection (CR-GC-319)', () => {
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

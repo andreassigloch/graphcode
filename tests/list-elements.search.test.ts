@@ -75,7 +75,7 @@ describe('TEST-list-elements-filter: Elemente-Scheibe nach Typ und Suche', () =>
   });
 
   it('graph_elements reicht search an die Scheibe: total zaehlt nur die Treffer', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const antwort = mitFeld(await tools.graph_elements.handler({ search: 'zebra', limit: 100, format: 'json' }), 'nodes');
     expect(antwort.total).toBe(4);
     expect(antwort.nodes.map((n: { uid: string }) => n.uid)).not.toContain('MOD-ohne');

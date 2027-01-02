@@ -266,7 +266,7 @@ export function buildProxyRegistry(opts: z.infer<typeof ProxyBauAnfrageSchema>):
       throw new Error('proxy registry: audit log accessed at bind time');
     },
   };
-  const template = bindToolsToHarness(unboundHarness, unboundLog, { template: true });
+  const template = bindToolsToHarness({ harness: unboundHarness, auditLog: unboundLog, template: true });
 
   // After a successful promotion the proxy IS the host — dispatch goes local.
   const lokal: z.infer<typeof ProxyRufAnfrageSchema>['lokal'] = { register: null };

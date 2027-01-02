@@ -154,7 +154,7 @@ describe('TEST-mutate-violation-grouping: am Gate (CR-GC-570)', () => {
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

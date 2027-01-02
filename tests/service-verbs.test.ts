@@ -23,7 +23,7 @@ import { GraphCodeHarness } from '../src/kernel/harness.js';
 import { bindToolsToHarness } from '../src/surface/mcp-tools.js';
 import { startHostSocket, HOST_SOCK_BASENAME, type HostSocket } from '../src/surface/host-shim.js';
 import { exportGraphJson } from '../src/projections/exporter.js';
-import { executeServiceVerb, ServiceVerbError, CLI_ONLY_TOOLS } from '../src/surface/service-verbs.js';
+import { executeServiceVerb, ServiceVerbError, cliWerkzeuge } from '../src/surface/service-verbs.js';
 import type { MCPToolRegistry } from '../src/kernel/tool-contract.js';
 
 /** Startet den Einstieg asynchron (der Host laeuft in diesem Prozess) und liefert Exit-Code und beide Ausgaben. */
@@ -75,8 +75,8 @@ describe('TEST-service-verbs (CR-GC-1058): merge, reseed, audit-trail, audit-sta
     branch = makeHarness(branchRepo);
     await host.initialize();
     await branch.initialize();
-    tools = bindToolsToHarness(host);
-    const branchTools = bindToolsToHarness(branch);
+    tools = bindToolsToHarness({ harness: host });
+    const branchTools = bindToolsToHarness({ harness: branch });
     await tools.graph_mutate.handler({ formatE: alsFormatE(reqSet('base')), consumerId: 'shared', baseVersion: 0 });
     await branchTools.graph_mutate.handler({ formatE: alsFormatE(reqSet('base')), consumerId: 'shared', baseVersion: 0 });
     await branchTools.graph_mutate.handler({ formatE: alsFormatE(reqSet('b1')), consumerId: 'agent-b', baseVersion: 1 });
@@ -92,8 +92,8 @@ describe('TEST-service-verbs (CR-GC-1058): merge, reseed, audit-trail, audit-sta
   });
 
   it('die vier Werkzeuge stehen im Register, ein Handler je Operation', () => {
-    expect([...CLI_ONLY_TOOLS].sort()).toEqual(['audit_stats', 'audit_trail', 'graph_merge', 'graph_reseed']);
-    for (const name of CLI_ONLY_TOOLS) expect(typeof tools[name].handler).toBe('function');
+    expect([...cliWerkzeuge()].sort()).toEqual(['audit_stats', 'audit_trail', 'graph_merge', 'graph_reseed']);
+    for (const name of cliWerkzeuge()) expect(typeof tools[name].handler).toBe('function');
   });
 
   it('merge: spielt das Zweigprotokoll ein; der Host schreibt den Audit-Eintrag (audit.jsonl + audit-trail)', async () => {

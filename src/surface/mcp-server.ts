@@ -19,11 +19,11 @@ import { basename, join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z, type ZodObject, type ZodRawShape, type ZodType } from 'zod/v4';
-import type { AuditLog, Graph } from '@sigloch/graph-api-core';
+import type { Graph } from '@sigloch/graph-api-core';
 import { HarnessConfigSchema } from '@sigloch/contracts/harness';
 import { createHarness } from './create-harness.js';
 import type { GraphCodeHarness } from '../kernel/harness.js';
-import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { bindToolsToHarness } from './mcp-tools.js';
 import type { MCPTool, MCPToolRegistry } from '../kernel/tool-contract.js';
 import { registerAutoExport, type AutoExportHandle } from '../projections/auto-export.js';
@@ -32,13 +32,14 @@ import { SessionLifecycle } from './session-lifecycle.js';
 import { attachGve } from './gve.js';
 import { RepoPfadSchema, type RepoPfad } from '../kernel/repo-pfad-contract.js';
 import { startHostSocket, buildProxyRegistry, promoteNurMitAktuellemCode, HOST_SOCK_BASENAME, type HostSocket } from './host-shim.js';
-import { eigenerCodeVeraltet } from './status.js';
+import { bootStempel } from '../kernel/build-stamp.js';
+import { judgeBootDrift } from './status.js';
+import { AuditLogSchema } from './tool-context-contract.js';
 import { HostBridge } from './host.js';
 import { LiveFeed } from './live-feed.js';
-import { loadGraphcodeConfig } from '../kernel/config.js';
 import type { LiveUpdateEvent } from './emit.js';
 import { paketStand } from '../kernel/package-version.js';
-import { CLI_ONLY_TOOLS } from './service-verbs.js';
+import { cliWerkzeuge } from './service-verbs.js';
 
 // Identity advertised to MCP clients during the initialize handshake.
 const SERVER_NAME = 'graphcode';
@@ -100,9 +101,10 @@ export function strengesSchema(tool: Pick<MCPTool, 'inputSchema'>): ZodType {
 
 export function bindRegistryToMcpServer(registry: MCPToolRegistry): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
+  const nurCli = cliWerkzeuge();
   for (const tool of Object.values(registry)) {
     // CR-GC-1058: die Service-Operationen bleiben im Register (Host-Socket, Verben), aber nicht in tools/list.
-    if (CLI_ONLY_TOOLS.has(tool.name)) continue;
+    if (nurCli.includes(tool.name)) continue;
     server.registerTool(
       tool.name,
       { description: tool.description, inputSchema: strengesSchema(tool) },
@@ -119,9 +121,12 @@ export function bindRegistryToMcpServer(registry: MCPToolRegistry): McpServer {
 /** Was der Einbetter am Server braucht (SCHEMA-mcp-server, CR-GC-1245): an den Transport haengen und schliessen. */
 export const McpServerSchema = z.object({ connect: z.function(), close: z.function() });
 
+/** Die Anfrage an `buildMcpServer` (SCHEMA-build-mcp-server-anfrage, CR-GC-1261). */
+export const BuildMcpServerAnfrageSchema = z.object({ harness: HarnessHandle, auditLog: AuditLogSchema.optional() });
+
 /** Bind a harness's tools to a fresh `McpServer`. */
-export function buildMcpServer(harness: z.infer<typeof HarnessHandle>, auditLog?: AuditLog): McpServer {
-  const server = bindRegistryToMcpServer(bindToolsToHarness(harness, auditLog));
+export function buildMcpServer({ harness, auditLog }: z.infer<typeof BuildMcpServerAnfrageSchema>): McpServer {
+  const server = bindRegistryToMcpServer(bindToolsToHarness({ harness, auditLog }));
   McpServerSchema.parse(server); // zurueck geht das Original
   return server;
 }
@@ -171,7 +176,7 @@ async function bootHost(
   // des Exports — deshalb der flush() beim Shutdown weiter unten. Die JSON wird oben nur
   // noch fuer den EINEN Fall gelesen, in dem sie die Quelle ist: ein frischer Clone ohne
   // Store (seed-on-empty).
-  const registry = bindToolsToHarness(harness);
+  const registry = bindToolsToHarness({ harness });
   // Der Export folgt der Mutation (CR-GC-323) — entprellt + single-flight. NUR hier, im
   // gewählten Host: er allein besitzt den Store und schreibt. Ein Proxy oder eine
   // Test-Registry bindet dieselben Tools, darf davon aber nichts ins Repo schreiben.
@@ -235,9 +240,7 @@ export async function serveStdio(anfrage: z.infer<typeof ServeStdioAnfrageSchema
     let bridge: HostBridge | null = null;
     let feed: LiveFeed | null = null;
     const harness = await createHarness(
-      { repoRoot, scope },
-      {
-        onUpdateEvent: (event: LiveUpdateEvent) => {
+      { repoRoot, scope, onUpdateEvent: (event: LiveUpdateEvent) => {
           bridge?.broadcast(event);
           feed?.publish(event);
         },
@@ -246,8 +249,7 @@ export async function serveStdio(anfrage: z.infer<typeof ServeStdioAnfrageSchema
         onLockLost: () => {
           process.stderr.write('[graphcode] host: store lock taken over by another host — ending this session\n');
           lifecycle.end('store lock lost');
-        },
-      },
+        } }
     );
     await harness.initialize(); // the O2 lock IS the election (CR-GC-218)
     // CR-GC-329: einmalige Notiz, WELCHE Schwellen gelten. Fehlt die Config, wird das
@@ -288,7 +290,7 @@ export async function serveStdio(anfrage: z.infer<typeof ServeStdioAnfrageSchema
     const socketPath = join(repoRoot, '.graphcode', HOST_SOCK_BASENAME);
     registry = buildProxyRegistry({
       socketPath,
-      promote: promoteNurMitAktuellemCode(electAndBoot, () => eigenerCodeVeraltet()),
+      promote: promoteNurMitAktuellemCode(electAndBoot, () => judgeBootDrift({ boot: bootStempel() })),
     });
     process.stderr.write(
       `[graphcode] client: store owned by pid ${err.owner.pid} — proxying stdio to ${socketPath}\n`,
@@ -298,7 +300,7 @@ export async function serveStdio(anfrage: z.infer<typeof ServeStdioAnfrageSchema
   // in BEIDEN Zweigen — sonst nimmt das Fenster, das zufaellig als erstes startete, beim
   // Schliessen allen anderen Sessions den Viewer mit. Zuletzt registriert heisst zuerst
   // abgeraeumt: der Viewer geht vor dem Store-Lock, wie eh und je.
-  const gve = await attachGve(repoRoot);
+  const gve = await attachGve({ repoRoot });
   if (gve) lifecycle.add({ name: 'gve dashboard', close: () => gve.stop() });
   const server = bindRegistryToMcpServer(registry);
   await server.connect(new StdioServerTransport());

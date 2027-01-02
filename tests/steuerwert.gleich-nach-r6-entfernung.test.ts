@@ -39,7 +39,7 @@ async function messe(): Promise<string[]> {
   try {
     await harness.initialize();
     await harness.importGraph(JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/perf-basis.graph.json'), 'utf8')));
-    const res = (await bindToolsToHarness(harness).graph_suggest.handler({ k: 5 })) as GraphSuggestResult;
+    const res = (await bindToolsToHarness({ harness }).graph_suggest.handler({ k: 5 })) as GraphSuggestResult;
     return res.suggestions.map((s) => `${s.ruleId}|${s.elementId}|${s.verdict?.steer ? JSON.stringify(s.verdict.steer) : '-'}`);
   } finally {
     await harness.close();

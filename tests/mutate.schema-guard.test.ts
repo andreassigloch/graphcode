@@ -53,7 +53,7 @@ describe('TEST-mutate-schema-guard (CR-GC-239)', () => {
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-guard-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -176,7 +176,7 @@ describe('TEST-mutate-schema-guard: element contract (CR-GC-646, R-08 since CR-G
     repoRoot = mkdtempSync(join(tmpdir(), 'graphcode-guard-el-'));
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     await harness.mutate({ commands: VALID });
   });
 

@@ -168,8 +168,7 @@ export async function main(): Promise<void> {
       const dir = process.argv[3];
       try {
         const summary = await executeImportCode(
-          { repoRoot: process.cwd(), dir },
-          { trace: (line) => process.stderr.write(line + '\n') },
+          { repoRoot: process.cwd(), dir, trace: (line) => process.stderr.write(line + '\n') }
         );
         await berichteUndBeende(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`, summary.status === 'failed' ? 1 : 0);
       } catch (err) {
@@ -306,8 +305,7 @@ export async function main(): Promise<void> {
       }
       try {
         const summary = await executeRewind(
-          { repoRoot: process.cwd(), ref, force: process.argv.includes('--force'), snapshot },
-          { trace: (line) => process.stderr.write(line + '\n') },
+          { repoRoot: process.cwd(), ref, force: process.argv.includes('--force'), snapshot, trace: (line) => process.stderr.write(line + '\n') }
         );
         process.stderr.write(`graphcode rewind: ${JSON.stringify(summary, null, 2)}\n`);
         process.exit(0);
@@ -348,7 +346,7 @@ export async function main(): Promise<void> {
       }
     }
     case 'status': {
-      const status = await collectStatus(process.cwd());
+      const status = await collectStatus({ repoRoot: process.cwd() });
       // Einziges Verb, das auf stdout schreibt: hier läuft kein JSON-RPC-Transport,
       // und die Adresse soll kopier- und pipebar sein (`graphcode status | grep`).
       process.stdout.write(formatStatus(status));

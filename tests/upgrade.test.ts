@@ -89,7 +89,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       paket('@sigloch/graphcode');
       fehlenLassen();
       writeLock({ pid: 4711, version: '0.1.0', hostname: 'this-box', startedAt: 'x' });
-      const report = await executeUpgrade({ repoRoot: repo }, { ...releasingHost(), run: runner(), cliVersion: '0.17.0' });
+      const report = await executeUpgrade({ repoRoot: repo, ...releasingHost(), run: runner(), cliVersion: '0.17.0' });
       expect(calls.filter((c) => c.includes('install') || c.includes('cli.js'))).toEqual([]);
       expect(report.missingSkills).toEqual([]);
       expect(existsSync(join(repo, SKILL))).toBe(false);
@@ -100,7 +100,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     it('im graphcode-Repo meldet --check kein Artefakt als fehlend', async () => {
       paket('@sigloch/graphcode');
       fehlenLassen();
-      const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+      const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
       expect(report.missingSkills).toEqual([]);
       expect(report.drift).toBe(false);
     });
@@ -108,7 +108,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     it('graphify (graphcode haengt daran): keine Installation, Skills per Sync', async () => {
       paket('@sigloch/graphify');
       fehlenLassen();
-      const report = await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
+      const report = await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
       expect(calls.filter((c) => c.includes('install') || c.includes('cli.js'))).toEqual([]);
       expect(report.missingSkills).toEqual([SKILL]);
       expect(existsSync(join(repo, SKILL))).toBe(true);
@@ -126,7 +126,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     it.each(['@sigloch/graphify', '@sigloch/graphcode'])('%s: upgrade traegt frameTextLanguage nach, die Datei laedt', async (name) => {
       paket(name);
       const path = alteConfig();
-      const report = await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
+      const report = await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
       expect(readFileSync(path, 'utf8')).toContain('"frameTextLanguage": "de"');
       expect(loadGraphcodeConfig(repo).config.frameTextLanguage).toBe('de');
       expect(readFileSync(path, 'utf8')).toContain('"importDoc"');
@@ -139,7 +139,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       paket('@sigloch/graphify');
       const path = alteConfig();
       const vorher = readFileSync(path, 'utf8');
-      const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+      const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
       expect(report.missingPolicy).toEqual(['frameTextLanguage', 'importDoc']);
       expect(report.drift).toBe(true);
       expect(readFileSync(path, 'utf8')).toBe(vorher);
@@ -148,14 +148,14 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     it('graph-view-edit traegt graphcode als devDependency: normales Upgrade, Klasse bleibt', async () => {
       paket('@sigloch/graph-view-edit', { devDependencies: { '@sigloch/graphcode': '^0.16.0' } });
       writeRepoInstall('0.16.0');
-      await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
+      await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
       expect(calls).toContain('npm install --save-dev @sigloch/graphcode@0.17.0');
     });
   });
 
   it('installiert erst, lässt dann den NEUEN Build die Artefakte schreiben', async () => {
     writeRepoInstall('0.13.2');
-    const report = await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
+    const report = await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.17.0', sleep: async () => {} });
     expect(calls).toEqual([
       'npm view @sigloch/graphcode version',
       'npm outdated --json --long=false',
@@ -168,7 +168,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
 
   it('ruft im Übergang das alte Refresh-Verb, wenn das Ziel `--refresh-only` noch nicht kennt', async () => {
     writeRepoInstall('0.13.2');
-    await executeUpgrade({ repoRoot: repo, to: '0.16.0' }, { run: runner(), cliVersion: '0.16.0', sleep: async () => {} });
+    await executeUpgrade({ repoRoot: repo, to: '0.16.0', run: runner(), cliVersion: '0.16.0', sleep: async () => {} });
     expect(calls).toEqual([
       'npm outdated --json --long=false',
       'npm install @sigloch/graphcode@0.16.0',
@@ -179,7 +179,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
   it('beendet den Host, der auf altem Code weiterläuft', async () => {
     writeRepoInstall('0.13.2');
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z', version: '0.13.2' });
-    const report = await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.17.0', ...releasingHost() });
+    const report = await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.17.0', ...releasingHost() });
     expect(report.hostStopped).toBe(true);
     expect(existsSync(join(repo, '.graphcode', 'owner.lock'))).toBe(false);
     expect(report.steps.join('\n')).toContain('pid 4242 beendet');
@@ -189,8 +189,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     writeRepoInstall('0.13.2');
     writeLock({ pid: 4242, hostname: 'this-box', startedAt: '2026-08-20T09:00:00.000Z', version: '0.13.2' });
     const report = await executeUpgrade(
-      { repoRoot: repo, keepHost: true },
-      { run: runner(), cliVersion: '0.17.0', ...releasingHost() },
+      { repoRoot: repo, keepHost: true, run: runner(), cliVersion: '0.17.0', ...releasingHost() }
     );
     expect(report.hostStopped).toBe(false);
     expect(existsSync(join(repo, '.graphcode', 'owner.lock'))).toBe(true);
@@ -199,19 +198,19 @@ describe('TEST-upgrade (CR-GC-377)', () => {
 
   it('fasst das globale Paket nur mit --global an', async () => {
     writeRepoInstall('0.17.0');
-    const plain = await executeUpgrade({ repoRoot: repo }, { run: runner(), cliVersion: '0.13.2', sleep: async () => {} });
+    const plain = await executeUpgrade({ repoRoot: repo, run: runner(), cliVersion: '0.13.2', sleep: async () => {} });
     expect(calls.some((c) => c.includes('-g'))).toBe(false);
     expect(plain.steps.join('\n')).toContain('--global');
 
     calls = [];
-    await executeUpgrade({ repoRoot: repo, global: true }, { run: runner(), cliVersion: '0.13.2', sleep: async () => {} });
+    await executeUpgrade({ repoRoot: repo, global: true, run: runner(), cliVersion: '0.13.2', sleep: async () => {} });
     expect(calls).toContain('npm install -g @sigloch/graphcode@0.17.0');
   });
 
   it('downgradet nicht, wenn die Registry hinter dem Installierten liegt', async () => {
     writeRepoInstall('0.16.0');
     await expect(
-      executeUpgrade({ repoRoot: repo }, { run: runner({ viewVersion: '0.15.0' }), cliVersion: '0.16.0' }),
+      executeUpgrade({ repoRoot: repo, run: runner({ viewVersion: '0.15.0' }), cliVersion: '0.16.0' }),
     ).rejects.toThrow(/Downgrade/);
     // Die Bestandserhebung (CR-GC-538) laeuft VOR dem Downgrade-Riegel, ist aber read-only:
     // installiert wurde nichts, und genau das haelt diese Liste fest.
@@ -221,15 +220,14 @@ describe('TEST-upgrade (CR-GC-377)', () => {
   it('erzwingt dieselbe ältere Version mit --to', async () => {
     writeRepoInstall('0.16.0');
     const report = await executeUpgrade(
-      { repoRoot: repo, to: '0.15.0' },
-      { run: runner(), cliVersion: '0.16.0', sleep: async () => {} },
+      { repoRoot: repo, to: '0.15.0', run: runner(), cliVersion: '0.16.0', sleep: async () => {} }
     );
     expect(report.repoAfter).toBe('0.15.0');
   });
 
   it('--check ändert nichts und meldet die Drift per Exit-Signal', async () => {
     writeRepoInstall('0.13.2');
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
     expect(calls).toEqual(['npm view @sigloch/graphcode version', 'npm outdated --json --long=false']);
     expect(report.drift).toBe(true);
     expect(formatUpgrade(report, true)).toContain('→ veraltet');
@@ -237,20 +235,20 @@ describe('TEST-upgrade (CR-GC-377)', () => {
 
   it('meldet einen aktuellen Stand als aktuell', async () => {
     writeRepoInstall('0.17.0');
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
     expect(report.drift).toBe(false);
     expect(formatUpgrade(report, true)).toContain('→ aktuell');
   });
 
   it('bricht ohne Registry laut ab und nennt den Offline-Weg', async () => {
     const dead: UpgradeDeps['run'] = () => ({ status: 1, stdout: '', stderr: 'ENOTFOUND registry.npmjs.org' });
-    await expect(executeUpgrade({ repoRoot: repo }, { run: dead, cliVersion: '0.17.0' })).rejects.toThrow(/--to <version>/);
+    await expect(executeUpgrade({ repoRoot: repo, run: dead, cliVersion: '0.17.0' })).rejects.toThrow(/--to <version>/);
   });
 
   it('schreibt keine Artefakte, wenn die Installation fehlschlägt', async () => {
     writeRepoInstall('0.13.2');
     await expect(
-      executeUpgrade({ repoRoot: repo }, { run: runner({ failInstall: true }), cliVersion: '0.17.0' }),
+      executeUpgrade({ repoRoot: repo, run: runner({ failInstall: true }), cliVersion: '0.17.0' }),
     ).rejects.toThrow(UpgradeError);
     expect(calls.some((c) => c.includes('cli.js'))).toBe(false);
   });
@@ -258,13 +256,13 @@ describe('TEST-upgrade (CR-GC-377)', () => {
   it('verschweigt einen fehlgeschlagenen Artefakt-Refresh nicht', async () => {
     writeRepoInstall('0.13.2');
     await expect(
-      executeUpgrade({ repoRoot: repo }, { run: runner({ failRefresh: true }), cliVersion: '0.17.0' }),
+      executeUpgrade({ repoRoot: repo, run: runner({ failRefresh: true }), cliVersion: '0.17.0' }),
     ).rejects.toThrow(/Artefakte sind es nicht/);
   });
 
   it('verlangt ein initialisiertes Repo statt still nichts zu tun', async () => {
     rmSync(join(repo, 'package.json'));
-    await expect(executeUpgrade({ repoRoot: repo }, { run: runner() })).rejects.toThrow(/graphcode init/);
+    await expect(executeUpgrade({ repoRoot: repo, run: runner() })).rejects.toThrow(/graphcode init/);
   });
 
   // -------------------------------------------------------------------------
@@ -295,7 +293,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     writeRepoInstall('0.17.0');
     const fehlt = '.claude/commands/se/optimize.md';
     rmSync(join(repo, fehlt));
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
 
     // Alle drei Versionen gleich — die alte Quelle allein saehe hier nichts.
     expect(report.cli).toBe(report.repoAfter);
@@ -312,7 +310,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     const rest = '.claude/commands/se-view/arch.md';
     mkdirSync(join(repo, '.claude', 'commands', 'se-view'), { recursive: true });
     writeFileSync(join(repo, rest), '---\nname: alt\nversion: 3\ndescription: alt\n---\nalt\n', 'utf8');
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
     expect(report.staleSkills).toEqual([rest]);
     expect(report.drift).toBe(true);
     expect(formatUpgrade(report, true)).toContain(`1 veraltet: ${rest}`);
@@ -325,7 +323,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     const pfad = join(repo, CONFIG_FILENAME);
     writeFileSync(pfad, JSON.stringify({ metricPolicy: alt, focusThreshold: 0.8, frameTextLanguage: 'de', importDoc: { maxTextChars: 100, maxPdfBytes: 100 } }));
     const vorher = readFileSync(pfad, 'utf8');
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
     expect(report.drift, 'ohne das Feld startet der Host nicht').toBe(true);
     expect(report.missingPolicy).toEqual(['metricPolicy.needNameTerms']);
     expect(formatUpgrade(report, true)).toContain('Config ohne metricPolicy.needNameTerms');
@@ -337,7 +335,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
     rmSync(join(repo, '.claude'), { recursive: true });
     rmSync(join(repo, '.opencode'), { recursive: true });
     // Der Abgleich muss klassifizieren, ohne zu wirken.
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: runner(), cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: runner(), cliVersion: '0.17.0' });
 
     expect(report.missingSkills.length, 'ein leeres Repo hat keinen einzigen Skill').toBeGreaterThan(0);
     expect(existsSync(join(repo, '.claude')), '--check hat geschrieben').toBe(false);
@@ -346,14 +344,11 @@ describe('TEST-upgrade (CR-GC-377)', () => {
   it('ein Zug, der nur ein anderes @sigloch-Paket bewegt, ist ebenfalls Drift', async () => {
     writeRepoInstall('0.17.0');
     const report = await executeUpgrade(
-      { repoRoot: repo, check: true },
-      {
-        run: runnerMitOutdated({
+      { repoRoot: repo, check: true, run: runnerMitOutdated({
           '@sigloch/contracts': { current: '10.5.0', wanted: '10.6.0' },
           'links-fremd': { current: '1.0.0', wanted: '2.0.0' }, // nicht unsere Familie
         }),
-        cliVersion: '0.17.0',
-      },
+        cliVersion: '0.17.0' }
     );
 
     expect(report.drift).toBe(true);
@@ -364,8 +359,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
   it('kein Fehlalarm: vollstaendiges Repo, Familie im Range → aktuell', async () => {
     writeRepoInstall('0.17.0');
     const report = await executeUpgrade(
-      { repoRoot: repo, check: true },
-      { run: runnerMitOutdated({ '@sigloch/contracts': { current: '10.6.0', wanted: '10.6.0' } }), cliVersion: '0.17.0' },
+      { repoRoot: repo, check: true, run: runnerMitOutdated({ '@sigloch/contracts': { current: '10.6.0', wanted: '10.6.0' } }), cliVersion: '0.17.0' }
     );
 
     expect(report.drift).toBe(false);
@@ -380,7 +374,7 @@ describe('TEST-upgrade (CR-GC-377)', () => {
       if (args[0] === 'outdated') return { status: 1, stdout: 'npm ERR! irgendwas', stderr: '' };
       return runner()!(cmd, args, cwd);
     };
-    const report = await executeUpgrade({ repoRoot: repo, check: true }, { run: kaputt, cliVersion: '0.17.0' });
+    const report = await executeUpgrade({ repoRoot: repo, check: true, run: kaputt, cliVersion: '0.17.0' });
 
     expect(report.depsChecked).toBe(false);
     expect(formatUpgrade(report, true)).toContain('NICHT GEPRÜFT');

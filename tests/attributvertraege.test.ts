@@ -57,7 +57,7 @@ beforeEach(async () => {
   // CR-GC-1190: graph_tests nimmt nur eine vorhandene Datei in den Befehl.
   mkdirSync(join(tmp, 'tests'), { recursive: true });
   writeFileSync(join(tmp, 'tests/attributvertraege.test.ts'), '// vorhanden\n');
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 });
 
 afterEach(async () => {

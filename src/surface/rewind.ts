@@ -50,6 +50,11 @@ export const RewindSummarySchema = z.object({
 });
 export type RewindSummary = z.infer<typeof RewindSummarySchema>;
 
+/** Was dem Konstruktor von `RewindError` uebergeben wird: die Meldung (SCHEMA-rewind-error-anfrage, CR-GC-1261). */
+export const RewindErrorAnfrageSchema = z.string();
+/** Was die Abweisung eines Rueckrufs traegt (SCHEMA-rewind-error). */
+export const RewindErrorSchema = z.object({ name: z.string(), message: z.string() });
+
 /** Raised for every expected failure — the CLI renders these without a stack. */
 export class RewindError extends Error {
   constructor(message: string) {
@@ -109,6 +114,8 @@ export const RewindAnfrageSchema = z.strictObject({
    * (CR-GC-374) — one derivation, not two.
    */
   snapshot: z.string().optional(),
+  /** Wohin die Fortschrittszeilen gehen. */
+  trace: z.function({ input: [z.string()], output: z.void() }).optional(),
 });
 
 /**
@@ -118,10 +125,8 @@ export const RewindAnfrageSchema = z.strictObject({
  * staged in the gitignored `.graphcode/` workspace, reseeded, and removed again. On
  * any failure the store is left untouched.
  */
-export async function executeRewind(
-  anfrage: z.infer<typeof RewindAnfrageSchema>,
-  { trace = () => {} }: { trace?: (line: string) => void } = {},
-): Promise<RewindSummary> {
+export async function executeRewind(anfrage: z.infer<typeof RewindAnfrageSchema>): Promise<RewindSummary> {
+  const trace = anfrage.trace ?? (() => {});
   const { repoRoot, ref, force = false, snapshot: vorgegeben } = RewindAnfrageSchema.parse(anfrage);
   const member = deriveMemberName(repoRoot);
   const snapshot = vorgegeben ?? snapshotPfad({ repoRoot: repoRoot, systemId: member });

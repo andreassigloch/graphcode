@@ -123,7 +123,7 @@ describe('TEST-mutate-violations: summary is the default (CR-GC-309)', () => {
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -198,7 +198,7 @@ describe('TEST-mutate-violations: the payload actually shrinks (CR-GC-309)', () 
     harness = new GraphCodeHarness({ config: makeConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(bulkyFixture());
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {
@@ -261,7 +261,7 @@ describe('TEST-mutate-violations: the second dryRun pass is already redundant (C
       elements: [{ id: 'SYS-x', type: 'SYS', name: 'x', description: 'Ein System.' }],
       traces: [],
     });
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

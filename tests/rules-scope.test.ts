@@ -43,7 +43,7 @@ beforeAll(async () => {
   harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }) });
   await harness.initialize();
   await harness.importGraph(FIXTURE);
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 }, 60_000);
 
 afterAll(async () => {

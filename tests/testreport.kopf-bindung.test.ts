@@ -83,7 +83,7 @@ describe('TEST-testref-kopf-bindung: graph_test_ingest bindet ueber den Kopf (CR
     mkdirSync(join(repoRoot, 'tests'), { recursive: true });
     writeFileSync(join(repoRoot, 'tests/alt.test.ts'), "it('a', () => {});\n");
     expect((await harness.mutate({ commands: SEED })).success).toBe(true);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

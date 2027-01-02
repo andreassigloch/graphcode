@@ -96,7 +96,7 @@ describe('CR-GC-449: the learning feed is anchored to the log it projects', () =
   });
 
   it('a temp-store session does not overwrite the repo feed with its own foreign log', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('01'), harness), consumerId: 'agent-a' });
 
     // Der Repo-Feed gehört dem Repo-Store. Diese Harness schreibt in einen anderen
@@ -106,7 +106,7 @@ describe('CR-GC-449: the learning feed is anchored to the log it projects', () =
   });
 
   it('materializes the feed beside the log it projects — projection identity by construction', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('02'), harness), consumerId: 'agent-a' });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('03'), harness), consumerId: 'agent-a' });
 
@@ -118,7 +118,7 @@ describe('CR-GC-449: the learning feed is anchored to the log it projects', () =
   });
 
   it('counts applied gate mutations the repo feed never saw (machine-visible gap)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('04'), harness), consumerId: 'agent-a' });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('05'), harness), consumerId: 'agent-a' });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('06'), harness), consumerId: 'agent-a' });
@@ -139,7 +139,7 @@ describe('CR-GC-449: the learning feed is anchored to the log it projects', () =
     // Der Normalfall: Store == repoRoot/.graphcode, Log und Feed sind die des Repos.
     harness = makeHarness(repoRoot, join(repoRoot, '.graphcode'));
     await harness.initialize();
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('07'), harness), consumerId: 'agent-a' });
     await tools.graph_mutate.handler({ formatE: alsFormatE(verifiedReq('08'), harness), consumerId: 'agent-a' });
 

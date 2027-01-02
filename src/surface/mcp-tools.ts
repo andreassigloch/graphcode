@@ -21,17 +21,18 @@
  * chain that keeps OCC-check + gate + audit-record atomic. This file adds no behaviour —
  * it creates that context and merges the four groups.
  *
- * Usage: const registry = bindToolsToHarness(harness, auditLog);
+ * Usage: const registry = bindToolsToHarness({ harness, auditLog });
  *        // Then hand the registry to your MCP stdio server (out of scope here).
  *
  * @author andreas@siglochconsulting
  */
 
-import type { z } from 'zod/v4';
+import { z } from 'zod/v4';
 import type { AuditLog } from '@sigloch/graph-api-core';
+import { AuditLogSchema } from './tool-context-contract.js';
+import { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { MCPToolRegistrySchema, type CallableRegistry, type MCPToolRegistry } from '../kernel/tool-contract.js';
 import { GraphCodeHarness } from '../kernel/harness.js';
-import type { HarnessHandle } from '../kernel/harness-handle-contract.js';
 import { createToolContext, type ToolContext } from './tool-context.js';
 import { bindReadTools } from './read.js';
 import { bindWriteTools } from './write.js';
@@ -164,7 +165,7 @@ export function bindToolsWithContext(
 ) {
   // Exactly one context per registry — the whole reason the groups take `ctx`
   // instead of `(harness, auditLog)` (CR-GC-256 Decision §1).
-  const ctx = createToolContext(harness, auditLog, opts);
+  const ctx = createToolContext({ harness, auditLog, ...opts });
 
   // CR-GC-434: one wrapping point for consultedTools/template-edit capture —
   // the groups stay unchanged, the registry surface (names/schemas) is identical.
@@ -199,17 +200,22 @@ export function bindToolsWithContext(
   return { ctx, registry };
 }
 
+/** Die Anfrage an `bindToolsToHarness` (SCHEMA-bind-tools-anfrage, CR-GC-1261). */
+export const BindToolsAnfrageSchema = z.object({
+  harness: HarnessHandle,
+  /** Operations-Log; Vorgabe: die Datei neben dem Store. Tests reichen eins im Speicher herein. */
+  auditLog: AuditLogSchema.optional(),
+  /** Vorlage des Proxys: bindet die Werkzeuge, ohne ein Glied des Griffs zu lesen. */
+  template: z.boolean().optional(),
+});
+
 /**
  * Der Griff ist die Oberflaeche aus `HarnessHandle` (CR-GC-1245); dass dahinter der echte Harness steht,
  * prueft `instanceof`. Kein `parse`: der Host-Shim bindet eine Vorlage, deren Mitglieder niemand lesen darf.
  */
-export function bindToolsToHarness(
-  harness: z.infer<typeof HarnessHandle>,
-  auditLog?: AuditLog,
-  opts?: { template?: boolean },
-): ToolRegistry {
+export function bindToolsToHarness({ harness, auditLog, template }: z.infer<typeof BindToolsAnfrageSchema>): ToolRegistry {
   if (!(harness instanceof GraphCodeHarness)) throw new Error('[bindToolsToHarness] harness is not a GraphCodeHarness');
-  return bindToolsWithContext(harness, auditLog, opts).registry;
+  return bindToolsWithContext(harness, auditLog, { template }).registry;
 }
 
 

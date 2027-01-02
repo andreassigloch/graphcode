@@ -12,22 +12,13 @@
  *
  * @author andreas@siglochconsulting
  */
+import { isAlive } from '../kernel/store-lock.js';
 import { z } from 'zod/v4';
 import { closeSync, mkdirSync, openSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { spawn, type ChildProcess } from 'node:child_process';
-import {
-  forgetViewer,
-  isAlive,
-  liveSessions,
-  rememberViewer,
-  rememberedViewerPid,
-  registerSession,
-  reserveSpawn,
-  unregisterSession,
-  viewerAdresse,
-} from './gve-sessions.js';
+import { forgetViewer, liveSessions, rememberViewer, rememberedViewerPid, registerSession, reserveSpawn, unregisterSession, viewerAdresse } from './gve-sessions.js';
 import { RepoPfadSchema } from '../kernel/repo-pfad-contract.js';
 import { AufrufOhneDatenSchema } from './aufruf-ohne-daten-contract.js';
 import { ViewerAnfrageSchema, ViewerKonfigurationSchema } from './viewer-config-contract.js';
@@ -66,26 +57,27 @@ function resolveGveEntry(): string {
   return createRequire(import.meta.url).resolve('@sigloch/graph-view-edit/bin/gve.mjs');
 }
 
-export interface StartGveDeps {
-  spawnImpl?: typeof spawn;
-  fetchImpl?: typeof fetch;
-  env?: NodeJS.ProcessEnv;
-  resolveGve?: () => string;
-  now?: () => number;
+const StartGveDepsSchema = z.object({
+  spawnImpl: z.function({ input: [z.any(), z.any(), z.any()], output: z.any() }).optional(),
+  fetchImpl: z.function({ input: [z.any(), z.any()], output: z.any() }).optional(),
+  env: z.record(z.string(), z.string().optional()).optional(),
+  resolveGve: z.function({ input: [], output: z.string() }).optional(),
+  now: z.function({ input: [], output: z.number() }).optional(),
   /**
    * Darf dieser Durchlauf einen Viewer STARTEN, oder nur nachsehen? Der Poll dreht das
    * ab, wenn sein Startbudget aufgebraucht ist — nachsehen bleibt richtig (jemand kann
    * von Hand einen gestartet haben), ein vierter Startversuch nicht. Default: ja.
    */
-  allowSpawn?: boolean;
+  allowSpawn: z.boolean().optional(),
   /** Wie ein Viewer beendet wird; injizierbar, damit Tests keine echte PID abschiessen. */
-  killImpl?: (pid: number) => void;
+  killImpl: z.function({ input: [z.number()], output: z.void() }).optional(),
   /** Lebt dieser Prozess? Injizierbar, weil eine Test-PID auf dem Rechner zufaellig leben kann. */
-  pidAlive?: (pid: number) => boolean;
-}
+  pidAlive: z.function({ input: [z.number()], output: z.boolean() }).optional(),
+});
+export type StartGveDeps = z.infer<typeof StartGveDepsSchema>;
 
 /**
- * Budget der Identitaetsprobe — EINE Quelle fuer beide Frager (`ensureViewer` hier,
+ * Budget der Identitaetsprobe; beide Frager teilen sie ueber `viewerProbe` (`ensureViewer` hier,
  * `graphcode status`). Zwei Kopien derselben Zahl waeren ein Parallelpfad: der Starter
  * duerfte einen Viewer fuer abwesend halten, den der Bericht noch sieht (oder umgekehrt),
  * und genau diese Uneinigkeit erzeugt die Waisen.
@@ -94,7 +86,7 @@ export interface StartGveDeps {
  * (gemessen 0,5 ms). Gegen `api/dashboard` war dasselbe Budget zu knapp; die Antwort war
  * damals aber nicht ein groesseres Budget, sondern der guenstigere Endpunkt.
  */
-export const PROBE_TIMEOUT_MS = 750;
+const PROBE_TIMEOUT_MS = 750;
 
 /** GVE ist der DEFAULT einer graphcode-Session; abschaltbar per Env, nie unter einem Runner. */
 function gveDisabled(env: NodeJS.ProcessEnv): boolean {
@@ -131,14 +123,28 @@ async function probeViewer(
 ): Promise<{ url: string; servedBy: string | null } | null> {
   const url = viewerAdresse(repoRoot);
   if (url === null) return null;
+  const antwort = await viewerProbe({ url, fetchImpl: deps.fetchImpl });
+  return antwort && { url, servedBy: antwort.servedBy };
+}
+
+/** Die Anfrage an `viewerProbe` (SCHEMA-viewer-probe-anfrage, CR-GC-1261). */
+export const ViewerProbeAnfrageSchema = z.object({ url: z.string(), fetchImpl: z.function({ input: [z.any(), z.any()], output: z.any() }).optional() });
+/** Wen der Viewer bedient (SCHEMA-viewer-probe-antwort); `null` = keine Antwort. */
+export const ViewerProbeAntwortSchema = z.object({ servedBy: z.string().nullable() }).nullable();
+
+/** Die eine Identitaetsprobe an `api/config`, fuer den Starter und fuer `graphcode status`. */
+export async function viewerProbe({
+  url,
+  fetchImpl,
+}: z.infer<typeof ViewerProbeAnfrageSchema>): Promise<z.infer<typeof ViewerProbeAntwortSchema>> {
   try {
-    const res = await (deps.fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
+    const res = await (fetchImpl ?? fetch)(ViewerAnfrageSchema.parse(new URL('api/config', url).href), {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
     const roh: unknown = res.ok ? await res.json() : {};
     if (roh === null) throw new TypeError('api/config antwortet mit null'); // wie keine Antwort
     const served = ViewerKonfigurationSchema.safeParse(roh).data?.repoRoot;
-    return { url, servedBy: typeof served === 'string' ? served : null };
+    return { servedBy: typeof served === 'string' ? served : null };
   } catch {
     return null; // Stale file from a crashed instance — no viewer answering.
   }
@@ -267,11 +273,16 @@ export interface GveHandle {
   stop(): void;
 }
 
-export interface AttachDeps extends StartGveDeps {
-  setIntervalImpl?: typeof setInterval;
-  /** Wer sich als Session eintraegt — injizierbar, damit ein Test zwei Sessions spielen kann. */
-  pid?: number;
-}
+const AttachDepsSchema = z.object({
+  ...StartGveDepsSchema.shape,
+  setIntervalImpl: z.function({ input: [z.any(), z.any()], output: z.any() }).optional(),
+  /** Die eigene Sitzung; injizierbar, damit ein Test zwei Sitzungen stellen kann. */
+  pid: z.number().optional(),
+});
+export type AttachDeps = z.infer<typeof AttachDepsSchema>;
+
+/** Die Anfrage an `attachGve` (SCHEMA-attach-gve-anfrage, CR-GC-1261). */
+export const AttachGveAnfrageSchema = z.object({ repoRoot: z.string(), ...AttachDepsSchema.shape });
 
 /**
  * Beendet den Viewer, wenn keine Session dieses Repos mehr lebt.
@@ -304,7 +315,8 @@ function stopViewerIfLastSession(repoRoot: string, kill: (pid: number) => void):
  * Ein Viewer, der lange genug lief, setzt es ebenfalls zurueck — sonst wuerde eine
  * Woche alte Session an drei ueber Tage verteilten Abstuerzen verhungern.
  */
-export async function attachGve(repoRoot: string, deps: AttachDeps = {}): Promise<GveHandle | null> {
+export async function attachGve(anfrage: z.infer<typeof AttachGveAnfrageSchema>): Promise<GveHandle | null> {
+  const { repoRoot, ...deps } = anfrage;
   const env = deps.env ?? process.env;
   if (gveDisabled(env)) return null;
   const now = deps.now ?? Date.now;

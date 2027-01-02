@@ -82,7 +82,7 @@ async function makeRig(fixture: FixtureGraph): Promise<Rig> {
   const harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
   await harness.initialize();
   await harness.importGraph(fixture);
-  return { tmp, harness, tools: bindToolsToHarness(harness) };
+  return { tmp, harness, tools: bindToolsToHarness({ harness }) };
 }
 
 async function dropRig(rig: Rig): Promise<void> {

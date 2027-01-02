@@ -62,7 +62,7 @@ describe('CR-GC-719 Surface-Verträge', () => {
 
   describe('SCHEMA-audit-stats', () => {
     it('die ECHTE audit_stats-Antwort nach einem angewandten und einem geblockten Batch erfüllt den Vertrag', async () => {
-      const tools = bindToolsToHarness(harness);
+      const tools = bindToolsToHarness({ harness });
       await tools.graph_mutate.handler({ formatE: alsFormatE(validSet, harness), consumerId: 'a' });
       await tools.graph_mutate.handler({ formatE: alsFormatE(lonelyReq, harness), consumerId: 'a' });
 

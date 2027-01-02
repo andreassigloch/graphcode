@@ -66,7 +66,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
   });
 
   it('refuses to overwrite a populated SSOT with an empty live graph', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     // Seed a committed file via a first valid export, then point an empty graph at it.
     await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
     await tools.graph_export.handler({ force: false });
@@ -75,12 +75,12 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
     rmSync(join(repoRoot, '.graphcode'), { recursive: true, force: true });
     harness = makeHarness(repoRoot);
     await harness.initialize();
-    const emptyTools = bindToolsToHarness(harness);
+    const emptyTools = bindToolsToHarness({ harness });
     await expect(emptyTools.graph_export.handler({ force: false })).rejects.toThrow(/0 elements/);
   });
 
   it('refuses when the write would drop an element present in the committed file', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
     await tools.graph_export.handler({ force: false });
 
@@ -103,7 +103,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
   });
 
   it('force:true overrides the guard for an intentional deletion', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
     await tools.graph_export.handler({ force: false });
 
@@ -128,7 +128,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
     const mergeMod = { op: 'merge-nodes', sourceUid: 'MOD-reset', targetUid: 'MOD-reset2' };
 
     it('merge→export without force: the audited merge-nodes deletion is self-accounted, no force needed', async () => {
-      const tools = bindToolsToHarness(harness);
+      const tools = bindToolsToHarness({ harness });
       expect((await tools.graph_mutate.handler({ formatE: alsFormatE(SPEC, harness)})).success).toBe(true);
       await tools.graph_export.handler({ force: false }); // baseline commit: MOD-reset present
 
@@ -150,7 +150,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
     });
 
     it('a foreign drop (no audited own-process deletion) is still refused without force', async () => {
-      const tools = bindToolsToHarness(harness);
+      const tools = bindToolsToHarness({ harness });
       expect((await tools.graph_mutate.handler({ formatE: alsFormatE(SPEC, harness)})).success).toBe(true);
       await tools.graph_export.handler({ force: false });
 
@@ -174,7 +174,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
       // audited merge-nodes at some point, but not by THIS process instance — the
       // durable audit log survives, but processStartVersion (captured at THIS
       // bindGraphExport call) is now past it, so it must not count as self-provenance.
-      const priorTools = bindToolsToHarness(harness);
+      const priorTools = bindToolsToHarness({ harness });
       expect((await priorTools.graph_mutate.handler({ formatE: alsFormatE(SPEC, harness)})).success).toBe(true);
       await priorTools.graph_export.handler({ force: false }); // baseline commit
       expect((await priorTools.graph_mutate.handler({ formatE: alsFormatE([addMod2], harness)})).success).toBe(true);
@@ -184,7 +184,7 @@ describe('TEST-mcp-export-guard: graph_export refuses to clobber the committed S
 
       // A NEW registry (fresh bindGraphExport call, fresh processStartVersion) on
       // the SAME harness/audit log — the prior process's merge is no longer "own".
-      const freshTools = bindToolsToHarness(harness);
+      const freshTools = bindToolsToHarness({ harness });
       await expect(freshTools.graph_export.handler({})).rejects.toThrow(/would delete .*MOD-reset\b/s);
     });
   });

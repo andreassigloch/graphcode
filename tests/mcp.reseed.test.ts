@@ -67,7 +67,7 @@ describe('TEST-reseed: graph_reseed re-syncs the store to the committed SSOT (CR
     expect(harness.getGraph().nodes.length).toBe(committedNodes + 2);
 
     // …then graph_reseed clears + re-imports the committed SSOT.
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const res = await tools.graph_reseed.handler({});
 
     expect(res.reseeded).toBe(true);

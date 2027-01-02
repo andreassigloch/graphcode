@@ -118,7 +118,7 @@ describe('TEST-migrate-req-kinds: Anwendung ueber den Tool-Layer (CR-GC-669)', (
     harness = await createHarness({ repoRoot, scope: { workspaceId: 'gc669', systemId: 'gc669' } });
     await harness.initialize();
     await harness.seedFromJson(join('docs', 'graph', 'vorher.json'));
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
   });
 
   afterAll(async () => {

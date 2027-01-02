@@ -60,7 +60,7 @@ describe('TEST-audit-skill-und-feuerbild (CR-GC-943)', () => {
     };
     harness = new GraphCodeHarness({ config, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(repoRoot, 'kuzu') }) });
     await harness.initialize();
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterEach(async () => {

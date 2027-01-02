@@ -41,7 +41,7 @@ describe('CR-GC-431: graph_suggest ranks the edit it delivers, not a generic pro
     try {
       await harness.initialize();
       await harness.importGraph(DIVERGENCE_FIXTURE);
-      const res = (await bindToolsToHarness(harness).graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
+      const res = (await bindToolsToHarness({ harness }).graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
 
       // Without an applicable suggestion the assertions below are vacuous.
       const applicable = res.suggestions.filter((s) => s.applicable);

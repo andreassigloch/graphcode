@@ -265,7 +265,7 @@ describe('TEST-skill-rule-ids (e): Empfehlungen passen zu Regeln und Skills (CR-
     const harness = await createHarness({ repoRoot, scope: { workspaceId: 'w', systemId: 's' } });
     await harness.initialize();
     try {
-      const registry = new Set(Object.keys(bindToolsToHarness(harness)));
+      const registry = new Set(Object.keys(bindToolsToHarness({ harness })));
       expect(registry.has('graph_mutate')).toBe(true);
       const texte = [
         ...Object.values(RULE_HELP).flatMap((e) => [e.plain, e.se, e.prompt ?? '']),

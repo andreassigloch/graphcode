@@ -28,7 +28,7 @@
       ]
     },
     "tests/answer-contracts-help-get-node.test.ts": {
-      "hash": "ebc7e7a5fb93aa0e",
+      "hash": "e92a31314ec21488",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -312,7 +312,7 @@
       ]
     },
     "tests/attributvertraege.test.ts": {
-      "hash": "8e5b4bb03733d8cb",
+      "hash": "cc01175651981e91",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -713,7 +713,7 @@
       ]
     },
     "tests/audit.rules-passed.test.ts": {
-      "hash": "02c83907638c7bb2",
+      "hash": "58aa720554312808",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -823,7 +823,7 @@
       ]
     },
     "tests/audit.skill-und-feuerbild.test.ts": {
-      "hash": "05fdd7dd524a1b3a",
+      "hash": "be4b5bfc17dc14ef",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -1044,7 +1044,7 @@
       ]
     },
     "tests/audit.trail-projection.test.ts": {
-      "hash": "9d4a1e9c3b0d5ab4",
+      "hash": "e8003a53978370d1",
       "liest": [],
       "laedt": [
         ".graphcode/audit.jsonl",
@@ -1168,7 +1168,7 @@
       ]
     },
     "tests/aussenzugriffe.test.ts": {
-      "hash": "2bf490c6ef0e034b",
+      "hash": "782b5b3713b982fb",
       "liest": [],
       "laedt": [
         "scripts/aussenzugriffe.mjs",
@@ -1326,7 +1326,7 @@
       ]
     },
     "tests/auto-export.shutdown-flush.test.ts": {
-      "hash": "46e146cfca223961",
+      "hash": "a2a0202e0fc7f609",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -1438,7 +1438,7 @@
       ]
     },
     "tests/auto-export.test.ts": {
-      "hash": "65708b75dbe6d711",
+      "hash": "e8df0a3e7cdf3286",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -1588,7 +1588,7 @@
       ]
     },
     "tests/bootstrap.test.ts": {
-      "hash": "16501fb0b6c5c7da",
+      "hash": "a609a62ad1abef76",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -1779,7 +1779,7 @@
       ]
     },
     "tests/claims.conformance.test.ts": {
-      "hash": "de214d1b2e7d2416",
+      "hash": "6316a8701ca84227",
       "liest": [
         "README.md",
         "docs/articles/00-intro.md",
@@ -2246,7 +2246,7 @@
       ]
     },
     "tests/claude-md.toolsearch.test.ts": {
-      "hash": "801f21bcdea490bb",
+      "hash": "158ebde297233bda",
       "liest": [
         "CLAUDE.md"
       ],
@@ -2698,7 +2698,7 @@
       ]
     },
     "tests/config.test.ts": {
-      "hash": "891ac6425ebe7154",
+      "hash": "901d8b8c2a309978",
       "liest": [],
       "laedt": [
         "graphcode.config.jsonc",
@@ -3172,6 +3172,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -3249,6 +3250,7 @@
         "tests/repo-lifecycle.integration.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -3407,6 +3409,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/uid-schreibweise.test.ts",
@@ -3425,6 +3428,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -3443,17 +3447,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -3462,6 +3470,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -3530,7 +3540,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -3568,6 +3577,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -3643,6 +3654,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -3654,6 +3666,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -3731,6 +3745,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -3741,6 +3757,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -3750,6 +3767,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -3769,6 +3788,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -4314,7 +4334,6 @@
         "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
@@ -4452,7 +4471,7 @@
       ]
     },
     "tests/contract.live-event.test.ts": {
-      "hash": "f39569a50b5bc7d6",
+      "hash": "e1f90ef9cca57e9f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -4461,6 +4480,7 @@
         "src/kernel/apply-commands.ts",
         "src/kernel/build-stamp.ts",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/element-slice.ts",
         "src/kernel/export-marker.ts",
@@ -4475,12 +4495,15 @@
         "src/kernel/lock-owner-contract.ts",
         "src/kernel/measure/",
         "src/kernel/measure/test-selection.ts",
+        "src/kernel/modell-datei.ts",
         "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
         "src/kernel/snapshot-stamp.ts",
         "src/kernel/store-lock.ts",
         "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/workspace.ts",
         "src/loop/",
         "src/projections/",
         "src/surface/",
@@ -4529,7 +4552,7 @@
       ]
     },
     "tests/contracts.surface.test.ts": {
-      "hash": "aba6670f66d86d7b",
+      "hash": "bf8af21cb420ee68",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -5220,6 +5243,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -5301,6 +5325,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -5459,6 +5484,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/typbindung/bindungen.ts",
@@ -5479,6 +5505,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -5497,17 +5524,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -5516,6 +5547,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -5584,7 +5617,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -5622,6 +5654,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -5697,6 +5731,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -5708,6 +5743,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -5785,6 +5822,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -5795,6 +5834,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -5804,6 +5844,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -5823,6 +5865,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -5839,7 +5882,7 @@
       ]
     },
     "tests/evaluation.near-duplicate.test.ts": {
-      "hash": "686cd000517086c6",
+      "hash": "7a3595434b46b215",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -5948,7 +5991,7 @@
       ]
     },
     "tests/evaluation.reconciliation.test.ts": {
-      "hash": "5937487f86d9b652",
+      "hash": "38efdccb5c79ce2d",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -6480,7 +6523,6 @@
         "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
@@ -6598,7 +6640,7 @@
       ]
     },
     "tests/evaluation.rule-catalog.test.ts": {
-      "hash": "e1fbdd540cebe95d",
+      "hash": "7bc1e73a6e066e07",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -6768,7 +6810,7 @@
       ]
     },
     "tests/export.realref-materialize.test.ts": {
-      "hash": "884cbccfbc636ec8",
+      "hash": "18db28d4f4514f04",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -6877,7 +6919,7 @@
       ]
     },
     "tests/export.testref-materialize.test.ts": {
-      "hash": "081aac2ca7bd59b2",
+      "hash": "e315652241025fab",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7055,7 +7097,7 @@
       ]
     },
     "tests/flow-vertraege.test.ts": {
-      "hash": "9660a1ab75b33715",
+      "hash": "fabdb67de7a8f910",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7188,7 +7230,7 @@
       ]
     },
     "tests/focus-set.test.ts": {
-      "hash": "6b2e3e866cf116a0",
+      "hash": "25986ec155057ca5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7364,7 +7406,7 @@
       ]
     },
     "tests/gate.modelfree.test.ts": {
-      "hash": "8ea25e7692cc4f73",
+      "hash": "e9445d005533e636",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -7668,7 +7710,7 @@
       ]
     },
     "tests/generate.task.test.ts": {
-      "hash": "0e8be5864b0c1439",
+      "hash": "57d8586e99d174eb",
       "liest": [],
       "laedt": [
         "beispielgraphen/sigllm-v98.graph.json",
@@ -7806,7 +7848,7 @@
       ]
     },
     "tests/generate.test.ts": {
-      "hash": "bd7388dd0a006f87",
+      "hash": "237d4540515bf3e3",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -8164,7 +8206,7 @@
       ]
     },
     "tests/graph-timetravel.test.ts": {
-      "hash": "b789a2a3bc35c742",
+      "hash": "418a404513558d82",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -8473,15 +8515,26 @@
       ]
     },
     "tests/gve-supervision.test.ts": {
-      "hash": "9f35333a54d8c3fd",
+      "hash": "e9fcda7ead1db7cd",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
         "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "src/surface/gve-session-contract.ts",
         "src/surface/gve-sessions.ts",
         "src/surface/gve.ts",
+        "src/surface/viewer-config-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -8604,7 +8657,7 @@
       ]
     },
     "tests/harness.import-rejected-traces.test.ts": {
-      "hash": "f5ab32e95e7348fe",
+      "hash": "01000302610c1c0e",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -9150,7 +9203,7 @@
       ]
     },
     "tests/hooks.learning-emit.test.ts": {
-      "hash": "a2eb8ac376baf1b5",
+      "hash": "5dc44a85bfad83bd",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -9260,7 +9313,7 @@
       ]
     },
     "tests/hooks.live-view.test.ts": {
-      "hash": "b4e758c290f7677b",
+      "hash": "6ef578851b91a524",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -9269,6 +9322,7 @@
         "src/kernel/apply-commands.ts",
         "src/kernel/build-stamp.ts",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/element-slice.ts",
         "src/kernel/export-marker.ts",
@@ -9283,12 +9337,15 @@
         "src/kernel/lock-owner-contract.ts",
         "src/kernel/measure/",
         "src/kernel/measure/test-selection.ts",
+        "src/kernel/modell-datei.ts",
         "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
         "src/kernel/snapshot-stamp.ts",
         "src/kernel/store-lock.ts",
         "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/workspace.ts",
         "src/loop/",
         "src/projections/",
         "src/surface/",
@@ -9466,11 +9523,21 @@
       ]
     },
     "tests/host-ende-sichtbar.test.ts": {
-      "hash": "d7d04188ec7b4854",
+      "hash": "17eef450bb931cd8",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
         "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
         "src/surface/aufruf-ohne-daten-contract.ts",
         "src/surface/gve-session-contract.ts",
         "src/surface/gve-sessions.ts",
@@ -9481,7 +9548,7 @@
       ]
     },
     "tests/host-shim.test.ts": {
-      "hash": "44a51ff04db13963",
+      "hash": "7b6000eca29d1aae",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -9592,7 +9659,7 @@
       ]
     },
     "tests/host.bridge-attach.test.ts": {
-      "hash": "1cde4fc01270443c",
+      "hash": "466a3aeff941b25c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -10432,7 +10499,7 @@
       ]
     },
     "tests/import-doc-grenzen.test.ts": {
-      "hash": "5cb8238a9d4339ee",
+      "hash": "ddc2338674abf0e3",
       "liest": [
         "tests/fixtures/import-doc/lastenheft.md"
       ],
@@ -10543,7 +10610,7 @@
       ]
     },
     "tests/import-doc-tool.test.ts": {
-      "hash": "b86b0f22c9da65e0",
+      "hash": "b3045342669601b1",
       "liest": [
         "tests/fixtures/import-doc/lastenheft.md"
       ],
@@ -10929,7 +10996,7 @@
       ]
     },
     "tests/init-verb.test.ts": {
-      "hash": "f743c4e574d02d0c",
+      "hash": "d12e9d67651c0cd1",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -10974,6 +11041,7 @@
         ".claude/settings.json",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/package-version.ts",
         "src/kernel/repo-pfad-contract.ts",
         "src/kernel/workspace.ts",
@@ -11014,6 +11082,25 @@
       "laedt": [
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/is-alive.test.ts": {
+      "hash": "ba866b8017c09404",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -11486,7 +11573,7 @@
       ]
     },
     "tests/kontextgrenze.scaffold.test.ts": {
-      "hash": "cffda1accf7df638",
+      "hash": "ac6da842746be0e8",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -11531,6 +11618,7 @@
         ".claude/settings.json",
         "scripts/model-test-set.trace.cjs",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/package-version.ts",
         "src/kernel/repo-pfad-contract.ts",
         "src/kernel/workspace.ts",
@@ -11539,6 +11627,7 @@
         "src/surface/config-nachziehen.ts",
         "src/surface/gitignore.ts",
         "src/surface/init-verb.ts",
+        "src/surface/programm-lauf-contract.ts",
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
@@ -11549,7 +11638,7 @@
       ]
     },
     "tests/list-elements.search.test.ts": {
-      "hash": "b19e9290cf0dd648",
+      "hash": "1363d37532a0448f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -11659,7 +11748,7 @@
       ]
     },
     "tests/live-feed.test.ts": {
-      "hash": "e332740adb8eded9",
+      "hash": "c15f70003cb29b9e",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -11803,7 +11892,7 @@
       ]
     },
     "tests/mcp.agent-agnostic.test.ts": {
-      "hash": "5928c6a68d1dafa7",
+      "hash": "ad64d49116e25b10",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -11938,7 +12027,7 @@
       ]
     },
     "tests/mcp.authoring-guide.test.ts": {
-      "hash": "ac04e157435c26ba",
+      "hash": "929e61ba49a1dd34",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12180,7 +12269,7 @@
       ]
     },
     "tests/mcp.context.test.ts": {
-      "hash": "303c74c48bb5abf6",
+      "hash": "9f38fc8636582eb4",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12289,7 +12378,7 @@
       ]
     },
     "tests/mcp.export-guard.test.ts": {
-      "hash": "69073b84e37c09d9",
+      "hash": "fb8a12dac6de513a",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12399,7 +12488,7 @@
       ]
     },
     "tests/mcp.export.test.ts": {
-      "hash": "380c3c104b766679",
+      "hash": "62832c1cb37591b7",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12642,7 +12731,7 @@
       ]
     },
     "tests/mcp.help.test.ts": {
-      "hash": "94f651791fed9d48",
+      "hash": "55c20f04790e01e6",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -12776,7 +12865,7 @@
       ]
     },
     "tests/mcp.impact.test.ts": {
-      "hash": "285df1feca54658d",
+      "hash": "92fb27d4a31a4c94",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -13021,7 +13110,7 @@
       ]
     },
     "tests/mcp.merge.test.ts": {
-      "hash": "d715d416ff5d90a0",
+      "hash": "8f9d7c25a75b071c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13131,7 +13220,7 @@
       ]
     },
     "tests/mcp.mutate-answer.test.ts": {
-      "hash": "b51e1f1c843f9aef",
+      "hash": "a23cea68265505fb",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13240,7 +13329,7 @@
       ]
     },
     "tests/mcp.mutate-input.test.ts": {
-      "hash": "7f314aa35c9ddc7a",
+      "hash": "9d56065a983b832c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13350,7 +13439,7 @@
       ]
     },
     "tests/mcp.mutate-klammer-zeilenende.test.ts": {
-      "hash": "3e47b7bac3b1cf3a",
+      "hash": "296e92d38a006858",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13459,7 +13548,7 @@
       ]
     },
     "tests/mcp.mutate-next-step.test.ts": {
-      "hash": "aed13be290f62f61",
+      "hash": "76abbac97b5bfa25",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13597,7 +13686,7 @@
       ]
     },
     "tests/mcp.mutate-violation-grouping.test.ts": {
-      "hash": "a4c65cc60c4a4676",
+      "hash": "01dfeffc2970f785",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13707,7 +13796,7 @@
       ]
     },
     "tests/mcp.mutate-violations.test.ts": {
-      "hash": "74d5986e3d68b831",
+      "hash": "7ff9a1f45162b4f5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13817,7 +13906,7 @@
       ]
     },
     "tests/mcp.occ.test.ts": {
-      "hash": "5ea965b233f417e1",
+      "hash": "a0e4d65e78184d31",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -13927,7 +14016,7 @@
       ]
     },
     "tests/mcp.read-format.test.ts": {
-      "hash": "19ac38ba7e7148a6",
+      "hash": "f942437af65e2da2",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14037,7 +14126,7 @@
       ]
     },
     "tests/mcp.readiness.test.ts": {
-      "hash": "e8a7f5db73494a6a",
+      "hash": "416497870baf35ae",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14146,7 +14235,7 @@
       ]
     },
     "tests/mcp.realize.test.ts": {
-      "hash": "a389c0177da625c6",
+      "hash": "68d456bf3807b4cc",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14255,7 +14344,7 @@
       ]
     },
     "tests/mcp.reseed.test.ts": {
-      "hash": "849e9890c85608f1",
+      "hash": "d6b4b439dca4e1cc",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -14366,7 +14455,7 @@
       ]
     },
     "tests/mcp.silent-advisories.test.ts": {
-      "hash": "2452c2a8853128ce",
+      "hash": "b302cc7a162c039d",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14503,7 +14592,7 @@
       ]
     },
     "tests/mcp.stdio-server.test.ts": {
-      "hash": "db4812f623bb5d4e",
+      "hash": "da93e4ca460aad25",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14638,7 +14727,7 @@
       ]
     },
     "tests/mcp.suggest.test.ts": {
-      "hash": "99687afef365800b",
+      "hash": "239423ec0974a13c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14747,7 +14836,7 @@
       ]
     },
     "tests/mcp.symmetry.test.ts": {
-      "hash": "827905025b9e9ac6",
+      "hash": "0136531d30ebf2cf",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14858,7 +14947,7 @@
       ]
     },
     "tests/mcp.tests-deduction.test.ts": {
-      "hash": "b1dc847dd6c3c883",
+      "hash": "8bdbfa51b1804037",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -14967,7 +15056,7 @@
       ]
     },
     "tests/mcp.tests-operational.test.ts": {
-      "hash": "7569f248dcf91797",
+      "hash": "3bf240d3b5933e4e",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -15199,6 +15288,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -15275,6 +15365,7 @@
         "tests/repo-lifecycle.integration.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -15431,6 +15522,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/uid-schreibweise.test.ts",
         "tests/umbau-ausloeser.test.ts",
@@ -15447,6 +15539,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -15465,17 +15558,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -15484,6 +15581,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -15552,7 +15651,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -15590,6 +15688,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -15665,6 +15765,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -15676,6 +15777,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -15753,6 +15856,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -15763,6 +15868,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -15772,6 +15878,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -15791,6 +15899,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -15806,7 +15915,7 @@
       ]
     },
     "tests/mcp.violation-context.test.ts": {
-      "hash": "1f78ef90b7033be4",
+      "hash": "147c94d8b99b4e11",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -15929,7 +16038,7 @@
       ]
     },
     "tests/metrics.test.ts": {
-      "hash": "27191522c359bd53",
+      "hash": "7ab524c946195199",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -16047,7 +16156,7 @@
       ]
     },
     "tests/migrate-req-kinds.test.ts": {
-      "hash": "c926aadc86593f44",
+      "hash": "cc93bf76a04ecfe8",
       "liest": [],
       "laedt": [
         "scripts/migrate-req-kinds.mjs",
@@ -16315,7 +16424,7 @@
       ]
     },
     "tests/mutate-violations-leser.test.ts": {
-      "hash": "8d8c2b46581578e6",
+      "hash": "eae68fbfb8796dfe",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -16508,7 +16617,7 @@
       ]
     },
     "tests/mutate.edge-only-batch.test.ts": {
-      "hash": "e0906b22815e5fef",
+      "hash": "681c54d0718f687f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -16618,7 +16727,7 @@
       ]
     },
     "tests/mutate.ergebnisfelder-gesperrt.test.ts": {
-      "hash": "7bef577c09707bfb",
+      "hash": "96f26f4a2d5c27e5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -16728,7 +16837,7 @@
       ]
     },
     "tests/mutate.formate-binding.test.ts": {
-      "hash": "d39b593e7209e016",
+      "hash": "e5d89389706a6c2f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -16837,7 +16946,7 @@
       ]
     },
     "tests/mutate.formate-name.test.ts": {
-      "hash": "2aae905e569b16a8",
+      "hash": "336c059af5dbe3cc",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -16947,7 +17056,7 @@
       ]
     },
     "tests/mutate.formate-ops.test.ts": {
-      "hash": "10c74ce512f45251",
+      "hash": "fa22d7846f9b0026",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -17109,7 +17218,7 @@
       ]
     },
     "tests/mutate.schema-guard.test.ts": {
-      "hash": "a2e3b90d1fc99a91",
+      "hash": "b44752aa7bb0f0a3",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -17219,7 +17328,7 @@
       ]
     },
     "tests/mvp-e2e.test.ts": {
-      "hash": "939a39f5a0fd62e1",
+      "hash": "0f769e4516788767",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -17809,7 +17918,7 @@
       ]
     },
     "tests/occ-delta.test.ts": {
-      "hash": "5a6739dd93c6607f",
+      "hash": "87a5e2f535fcb3d5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -17981,7 +18090,7 @@
       ]
     },
     "tests/operations-log.integration.test.ts": {
-      "hash": "576912262b52a487",
+      "hash": "b29cc79157b6b135",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -18656,7 +18765,7 @@
       ]
     },
     "tests/read-tools.scope.test.ts": {
-      "hash": "f050aba802283d2a",
+      "hash": "6cac8ea84159ad9e",
       "liest": [],
       "laedt": [
         "beispielgraphen/sigllm-v98.graph.json",
@@ -18768,7 +18877,7 @@
       ]
     },
     "tests/readiness-conformance-skip.test.ts": {
-      "hash": "16141e8fad45f9ab",
+      "hash": "3d11e97e5285e1f2",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -19300,7 +19409,6 @@
         "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
@@ -19418,7 +19526,7 @@
       ]
     },
     "tests/readiness.altbestand.test.ts": {
-      "hash": "e49d196dea904229",
+      "hash": "e0917b1bf2a7f234",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -19786,7 +19894,7 @@
       ]
     },
     "tests/readiness.steer.test.ts": {
-      "hash": "46a834201c7a95ff",
+      "hash": "0c2c76b5e8d97d17",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -20318,7 +20426,6 @@
         "tests/vertrag/SCHEMA-grenz-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-group-violations-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
         "tests/vertrag/SCHEMA-help-answer.vertrag.test.ts",
@@ -20752,7 +20859,7 @@
       ]
     },
     "tests/repository-style.spike.test.ts": {
-      "hash": "314b668d463ac3cc",
+      "hash": "6ee603c2bfd5a677",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -20900,6 +21007,140 @@
         "scripts/verify-code.mjs",
         "scripts/verify-model.mjs",
         "scripts/whitebox-messung.mjs",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/rewind-error.test.ts": {
+      "hash": "21bd3620a5fac32e",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/rewind.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -21186,7 +21427,7 @@
       ]
     },
     "tests/rules-abgenommen-getrennt.test.ts": {
-      "hash": "78b96c44af94214f",
+      "hash": "b4aa2cf7056b0e6f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -21295,7 +21536,7 @@
       ]
     },
     "tests/rules-scope.test.ts": {
-      "hash": "49a18c008d8b4861",
+      "hash": "a4c89682517dbe94",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -21448,7 +21689,7 @@
       ]
     },
     "tests/schema-parse-at-interface.test.ts": {
-      "hash": "116ea6f259b46839",
+      "hash": "a373b34df4c8aeb3",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -21612,7 +21853,7 @@
       ]
     },
     "tests/security.path-containment.test.ts": {
-      "hash": "de8cca9b7e8c778c",
+      "hash": "5ef381310272b20a",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -21747,7 +21988,7 @@
       ]
     },
     "tests/service-verbs.test.ts": {
-      "hash": "e28cabd3159df24f",
+      "hash": "2e06e1e94869cb2e",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -22321,21 +22562,33 @@
       ]
     },
     "tests/sicht-systemtest-aenderung.test.ts": {
-      "hash": "240439e8f44281ab",
+      "hash": "e5f947e436b1a966",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
         "src/kernel/harness-import.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
         "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/git.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
-        "src/surface/gve-session-contract.ts",
-        "src/surface/gve-sessions.ts",
+        "src/surface/",
         "tests/helpers/sicht-befund.ts",
         "tests/helpers/sicht-host.ts",
         "tests/helpers/sicht-repo.ts",
@@ -22344,21 +22597,33 @@
       ]
     },
     "tests/sicht-systemtest-aufrufen.test.ts": {
-      "hash": "bc8d5d79f44f5ad9",
+      "hash": "23ef7119f5b0145a",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
         "src/kernel/harness-import.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
         "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/git.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
-        "src/surface/gve-session-contract.ts",
-        "src/surface/gve-sessions.ts",
+        "src/surface/",
         "tests/helpers/sicht-befund.ts",
         "tests/helpers/sicht-host.ts",
         "tests/helpers/sicht-nachfrage.ts",
@@ -22378,21 +22643,33 @@
       ]
     },
     "tests/sicht-systemtest-luecke.test.ts": {
-      "hash": "c4beed9f13b45e2a",
+      "hash": "e6558e21b71db144",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
         "src/kernel/harness-import.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
         "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/git.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
-        "src/surface/gve-session-contract.ts",
-        "src/surface/gve-sessions.ts",
+        "src/surface/",
         "tests/helpers/sicht-befund.ts",
         "tests/helpers/sicht-host.ts",
         "tests/helpers/sicht-repo.ts",
@@ -22401,21 +22678,33 @@
       ]
     },
     "tests/sicht-systemtest-nachfragen.test.ts": {
-      "hash": "69ba5641c8cac2b1",
+      "hash": "7653c5a907115f55",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
         "src/kernel/harness-import.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
         "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/git.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
-        "src/surface/gve-session-contract.ts",
-        "src/surface/gve-sessions.ts",
+        "src/surface/",
         "tests/helpers/sicht-befund.ts",
         "tests/helpers/sicht-host.ts",
         "tests/helpers/sicht-nachfrage.ts",
@@ -22425,21 +22714,33 @@
       ]
     },
     "tests/sicht-systemtest-zusammenhang.test.ts": {
-      "hash": "5f423de059f44cd7",
+      "hash": "ac4b6d75a6f1c17f",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
         "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/export-marker.ts",
         "src/kernel/export-pending-contract.ts",
         "src/kernel/format-e-commands.ts",
         "src/kernel/harness-import.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
         "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/projections/git.ts",
         "src/projections/sicht-ablage-contract.ts",
         "src/projections/sicht-ablage.ts",
-        "src/surface/gve-session-contract.ts",
-        "src/surface/gve-sessions.ts",
+        "src/surface/",
         "tests/helpers/sicht-befund.ts",
         "tests/helpers/sicht-host.ts",
         "tests/helpers/sicht-repo.ts",
@@ -22949,7 +23250,7 @@
       ]
     },
     "tests/skill-authoring-gate.test.ts": {
-      "hash": "8bc8d795f1eb2873",
+      "hash": "dd872aca13eb5592",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -23444,7 +23745,7 @@
       ]
     },
     "tests/skill-modulebene-felder.test.ts": {
-      "hash": "5396ef0e908ea2fc",
+      "hash": "2554e1c16450ec29",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -23765,7 +24066,7 @@
       ]
     },
     "tests/skill-report-measured.test.ts": {
-      "hash": "11bbfdafe420182c",
+      "hash": "c232818dea10b4a2",
       "liest": [
         "docs/graph/graphcode.graph.json"
       ],
@@ -23881,7 +24182,7 @@
       ]
     },
     "tests/skill-rule-ids.test.ts": {
-      "hash": "c15739ddcd1095b2",
+      "hash": "eb2a2d2014911b52",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -24146,7 +24447,7 @@
       ]
     },
     "tests/skills.mcp-conformance.test.ts": {
-      "hash": "a3b112c31d658916",
+      "hash": "104f6127174a5ea7",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -24284,7 +24585,7 @@
       ]
     },
     "tests/smoke.create-harness.test.ts": {
-      "hash": "245a29970d2bfe97",
+      "hash": "9c5dac9ab92fbdd8",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -24423,7 +24724,7 @@
       ]
     },
     "tests/snapshot-drift.test.ts": {
-      "hash": "2a97c37f26c6e836",
+      "hash": "58c80dbca695d6a6",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -24561,7 +24862,7 @@
       ]
     },
     "tests/stagnation.test.ts": {
-      "hash": "5b983acacb7f8f98",
+      "hash": "76a2dab7b5b121f0",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -24710,7 +25011,7 @@
       ]
     },
     "tests/status.test.ts": {
-      "hash": "3cd968bfb9da3293",
+      "hash": "041ea6bbf6e6a35e",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25014,7 +25315,7 @@
       ]
     },
     "tests/steering.measurement-path.test.ts": {
-      "hash": "75364a13c4ab5cef",
+      "hash": "05dc165d81941e20",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25185,7 +25486,7 @@
       ]
     },
     "tests/steering.steer-causality.test.ts": {
-      "hash": "ec8bd9b38cb554c6",
+      "hash": "b116a0761117c863",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25296,7 +25597,7 @@
       ]
     },
     "tests/steuerwert.gleich-nach-r6-entfernung.test.ts": {
-      "hash": "0a85fc356f5e2cea",
+      "hash": "eeb6f125f7f72cc7",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25644,7 +25945,7 @@
       ]
     },
     "tests/suggest.add-node.test.ts": {
-      "hash": "cb6290d7f456cab3",
+      "hash": "ee4b675eaab7c0ad",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25755,7 +26056,7 @@
       ]
     },
     "tests/suggest.gleiche-vorschlaege.test.ts": {
-      "hash": "360cab3588336758",
+      "hash": "2acf912393f89a61",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25866,7 +26167,7 @@
       ]
     },
     "tests/suggest.merge.test.ts": {
-      "hash": "4a11c2ffa481e14f",
+      "hash": "360d6c551b27e44b",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -25978,7 +26279,7 @@
       ]
     },
     "tests/suggest.ranks-the-delivered-edit.test.ts": {
-      "hash": "6ab76345575c1368",
+      "hash": "63e77853addbef21",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -26089,7 +26390,7 @@
       ]
     },
     "tests/suggest.rehang.test.ts": {
-      "hash": "ec324140df52f8b0",
+      "hash": "19830735389b8719",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -26226,7 +26527,7 @@
       ]
     },
     "tests/target-profile.test.ts": {
-      "hash": "6d0f34eb64d8f5b2",
+      "hash": "1374a2d3560813a5",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -26335,7 +26636,7 @@
       ]
     },
     "tests/task-analysen.test.ts": {
-      "hash": "f281e97eadd546d4",
+      "hash": "c1297b3ff313719b",
       "liest": [],
       "laedt": [
         ".claude/commands/se-conops.md",
@@ -26477,7 +26778,7 @@
       ]
     },
     "tests/test-auswahl.graph-tests-fehlende-datei.test.ts": {
-      "hash": "264eead4252c45e0",
+      "hash": "62d8ae1eefbb8102",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -26924,6 +27225,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -27005,6 +27307,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -27162,6 +27465,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/uid-schreibweise.test.ts",
@@ -27181,6 +27485,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -27199,17 +27504,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -27218,6 +27527,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -27286,7 +27597,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -27324,6 +27634,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -27399,6 +27711,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -27410,6 +27723,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -27487,6 +27802,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -27497,6 +27814,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -27506,6 +27824,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -27525,6 +27845,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -27541,9 +27862,8 @@
       ]
     },
     "tests/test-selection.audit.test.ts": {
-      "hash": "724dc7b066dee30d",
+      "hash": "46f8c44544b112be",
       "liest": [
-        "docs/cr/done/CR-GC-1224-modellieren-im-concept-talk-use-cases-un.md",
         "docs/cr/done/CR-GC-1242-typbindung-kernel-funktionen-nehmen-ihre.md",
         "docs/cr/done/CR-GC-1243-typbindung-berichte-und-sichten-nehmen-i.md",
         "docs/cr/done/CR-GC-1244-typbindung-jedes-verb-der-kommandozeile-.md",
@@ -27555,11 +27875,10 @@
         "docs/cr/done/CR-GC-1255-typbindung-antwortvertra-ge-der-werkzeug.md",
         "docs/cr/done/CR-GC-1256-au-enzugriffe-vollsta-ndig-ins-modell-fr.md",
         "docs/cr/done/CR-GC-1258-gemeinsam-genutzte-dateien-je-datei-eine.md",
+        "docs/cr/done/CR-GC-1259-grenzen-der-boxen-im-kern-vollsta-ndig-i.md",
+        "docs/cr/done/CR-GC-1260-grenzen-der-boxen-in-schleife-und-projek.md",
         "docs/cr/done/CR-GC-1262-testauswahl-spart-kaum-noch-laufzeit-tes.md",
-        "docs/cr/open/CR-GC-1220-spike-graphcode-nutzen-findet-der-agent-.md",
         "docs/cr/open/CR-GC-1257-rahmen-je-box-aus-dem-modell-nur-erlaubt.md",
-        "docs/cr/open/CR-GC-1259-grenzen-der-boxen-im-kern-vollsta-ndig-i.md",
-        "docs/cr/open/CR-GC-1260-grenzen-der-boxen-in-schleife-und-projek.md",
         "docs/cr/open/CR-GC-1261-grenzen-der-boxen-in-der-oberfla-che-vol.md",
         "docs/graph/",
         "docs/graph/graphcode.graph.json",
@@ -27889,6 +28208,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -27970,6 +28290,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -28128,6 +28449,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/typbindung/bindungen.ts",
@@ -28148,6 +28470,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -28166,17 +28489,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -28185,6 +28512,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -28253,7 +28582,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -28291,6 +28619,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -28366,6 +28696,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -28377,6 +28708,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -28454,6 +28787,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -28464,6 +28799,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -28473,6 +28809,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -28492,6 +28830,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -28822,6 +29161,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -28903,6 +29243,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -29060,6 +29401,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/uid-schreibweise.test.ts",
@@ -29079,6 +29421,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -29097,17 +29440,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -29116,6 +29463,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -29184,7 +29533,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -29222,6 +29570,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -29297,6 +29647,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -29308,6 +29659,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -29385,6 +29738,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -29395,6 +29750,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -29404,6 +29760,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -29423,6 +29781,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -29439,7 +29798,7 @@
       ]
     },
     "tests/test-von-hand.test.ts": {
-      "hash": "c5468922dc99723d",
+      "hash": "bb59b10ef0a38cee",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29549,7 +29908,7 @@
       ]
     },
     "tests/testreport.ingest-datei-und-faelle.test.ts": {
-      "hash": "915f9bae04c7c11f",
+      "hash": "e5c8cde44f82d248",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29658,7 +30017,7 @@
       ]
     },
     "tests/testreport.kopf-bindung.test.ts": {
-      "hash": "efaec9bd89f99ebc",
+      "hash": "8ef832dff52624cf",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29767,7 +30126,7 @@
       ]
     },
     "tests/testreport.ruecknahme.test.ts": {
-      "hash": "3dbcf5102a4067e8",
+      "hash": "4a92721eb430a33c",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29876,7 +30235,7 @@
       ]
     },
     "tests/testreport.test.ts": {
-      "hash": "31cd26e24c24018b",
+      "hash": "c30f679c00ede3d0",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -29985,7 +30344,7 @@
       ]
     },
     "tests/testreport.touched-uids.test.ts": {
-      "hash": "796cb376a49888ac",
+      "hash": "ed13e69f41bd2eb6",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -30171,7 +30530,7 @@
       ]
     },
     "tests/tool-context.test.ts": {
-      "hash": "2c8ab24f9dbc6d71",
+      "hash": "02a2590d5aad7612",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -30181,6 +30540,7 @@
         "src/kernel/build-stamp.ts",
         "src/kernel/call-edges.ts",
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/element-node.ts",
         "src/kernel/element-slice.ts",
         "src/kernel/export-marker.ts",
@@ -30196,7 +30556,9 @@
         "src/kernel/measure/",
         "src/kernel/measure/test-selection.ts",
         "src/kernel/measure/working-set.ts",
+        "src/kernel/modell-datei.ts",
         "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
         "src/kernel/schema-fingerprint-contract.ts",
         "src/kernel/schema-guard.ts",
         "src/kernel/snapshot-stamp.ts",
@@ -30205,6 +30567,7 @@
         "src/kernel/workspace.ts",
         "src/loop/",
         "src/projections/",
+        "src/projections/git.ts",
         "src/projections/trajectory.ts",
         "src/surface/",
         "src/surface/tool-context-contract.ts",
@@ -30324,7 +30687,7 @@
       ]
     },
     "tests/tool-description-params.test.ts": {
-      "hash": "03be06a0a7cdc8f0",
+      "hash": "aa571d2eca965d10",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -30568,7 +30931,7 @@
       ]
     },
     "tests/trajectory.feed-anchor.test.ts": {
-      "hash": "f0a3ec091227611f",
+      "hash": "434a769334886824",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -31011,6 +31374,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -31088,6 +31452,7 @@
         "tests/repo-lifecycle.integration.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -31246,6 +31611,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung/",
         "tests/typbindung/bindungen.ts",
         "tests/uid-schreibweise.test.ts",
@@ -31264,6 +31630,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -31282,17 +31649,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -31301,6 +31672,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -31369,7 +31742,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -31407,6 +31779,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -31482,6 +31856,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -31493,6 +31868,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -31570,6 +31947,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -31580,6 +31959,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -31589,6 +31969,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -31608,6 +31990,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -31669,7 +32052,7 @@
       ]
     },
     "tests/umbau-ausloeser.test.ts": {
-      "hash": "40389b5760910732",
+      "hash": "38b6800ab37b308e",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -31911,7 +32294,7 @@
       ]
     },
     "tests/upgrade.test.ts": {
-      "hash": "6e4d6203db9abc65",
+      "hash": "8b42092499728526",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -32386,6 +32769,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -32467,6 +32851,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -32625,6 +33010,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/typbindung/",
         "tests/uid-schreibweise.test.ts",
@@ -32643,6 +33029,7 @@
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -32661,17 +33048,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -32680,6 +33071,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -32748,7 +33141,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -32786,6 +33178,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -32861,6 +33255,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -32872,6 +33267,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -32949,6 +33346,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -32959,6 +33358,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -32968,6 +33368,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -32987,6 +33389,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -33010,9 +33413,11 @@
         "scripts/model-test-set.mjs",
         "scripts/model-test-set.trace.cjs",
         "tests/",
+        "tests/abnehmbare-regeln.test.ts",
         "tests/aenderungsmeldung.test.ts",
         "tests/answer-contracts-help-get-node.test.ts",
         "tests/apply-commands.kinds.test.ts",
+        "tests/arbeitsbereich.test.ts",
         "tests/aspice-zuordnung.test.ts",
         "tests/attributvertraege.test.ts",
         "tests/audit.code-state.test.ts",
@@ -33022,11 +33427,13 @@
         "tests/audit.skill-und-feuerbild.test.ts",
         "tests/audit.stats.test.ts",
         "tests/audit.trail-projection.test.ts",
+        "tests/ausgelassene-regeln.test.ts",
         "tests/aussenzugriffe.test.ts",
         "tests/auto-export.shutdown-flush.test.ts",
         "tests/auto-export.test.ts",
         "tests/befund-einordnen.test.ts",
         "tests/boot-stempel-prozess.test.ts",
+        "tests/boot-stempel.test.ts",
         "tests/bootstrap.test.ts",
         "tests/build-stamp.installierte-contracts.test.ts",
         "tests/build-stamp.neueste-aenderung.test.ts",
@@ -33135,6 +33542,7 @@
         "tests/init-verb.test.ts",
         "tests/intent-anchors-internal.test.ts",
         "tests/intent-anchors.wortart.test.ts",
+        "tests/is-alive.test.ts",
         "tests/kette-frage-im-bild-durchlauf.test.ts",
         "tests/knowledge-binding.test.ts",
         "tests/kongruenz.test.ts",
@@ -33143,6 +33551,7 @@
         "tests/list-elements.search.test.ts",
         "tests/live-feed.test.ts",
         "tests/lockfile-sync.test.ts",
+        "tests/manuell-werkzeug.test.ts",
         "tests/mcp.agent-agnostic.test.ts",
         "tests/mcp.authoring-guide.test.ts",
         "tests/mcp.compact-serialization.test.ts",
@@ -33215,6 +33624,7 @@
         "tests/repository-style.spike.test.ts",
         "tests/retro-kpi.test.ts",
         "tests/retro-verlauf.test.ts",
+        "tests/rewind-error.test.ts",
         "tests/rewind.test.ts",
         "tests/rig-measured.test.ts",
         "tests/rtm-ebene.test.ts",
@@ -33329,6 +33739,7 @@
         "tests/snapshot-drift.test.ts",
         "tests/snapshot-lesen.test.ts",
         "tests/stagnation.test.ts",
+        "tests/startwerte.test.ts",
         "tests/status.test.ts",
         "tests/steer-optimum.test.ts",
         "tests/steering-snapshot.test.ts",
@@ -33339,6 +33750,7 @@
         "tests/steering.steer-causality.test.ts",
         "tests/steuerwert.gleich-nach-r6-entfernung.test.ts",
         "tests/store-lock.test.ts",
+        "tests/store-ownership-error.test.ts",
         "tests/store-recovery.test.ts",
         "tests/store-zwei-schreiber.test.ts",
         "tests/suggest.add-node.test.ts",
@@ -33370,6 +33782,7 @@
         "tests/tool-description-params.test.ts",
         "tests/trajectory-stamps.test.ts",
         "tests/trajectory.feed-anchor.test.ts",
+        "tests/typbindung-nicht-pruefbar.test.ts",
         "tests/typbindung.test.ts",
         "tests/uid-schreibweise.test.ts",
         "tests/umbau-ausloeser.test.ts",
@@ -33379,11 +33792,14 @@
         "tests/verify-code-plan.test.ts",
         "tests/verlauf.test.ts",
         "tests/vertrag-ausdruck.test.ts",
+        "tests/vertrag/SCHEMA-abnehmbare-regeln.vertrag.test.ts",
         "tests/vertrag/SCHEMA-adapter-befund.vertrag.test.ts",
         "tests/vertrag/SCHEMA-anchor-coverage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-applied-delta.vertrag.test.ts",
         "tests/vertrag/SCHEMA-apply-reseed-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-arbeitsbereich.vertrag.test.ts",
         "tests/vertrag/SCHEMA-arbeitsmenge-aus-audit-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-record.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-audit-stats.vertrag.test.ts",
@@ -33391,6 +33807,8 @@
         "tests/vertrag/SCHEMA-audit-trail-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufruf-ohne-daten.vertrag.test.ts",
         "tests/vertrag/SCHEMA-aufrufbereich.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-ausgelassene-regeln-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-ausgelassene-regeln-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-authoring-guide-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-auto-export-anfrage.vertrag.test.ts",
@@ -33400,16 +33818,21 @@
         "tests/vertrag/SCHEMA-befund-einordnen-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-befund-einordnung.vertrag.test.ts",
         "tests/vertrag/SCHEMA-bericht-fehlt.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts",
         "tests/vertrag/SCHEMA-branch-merge-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-chain-metrics.vertrag.test.ts",
         "tests/vertrag/SCHEMA-changeset-tests-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cli-command.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-facts.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-lane-plan.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-code-urteil.vertrag.test.ts",
         "tests/vertrag/SCHEMA-codestand.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-commit-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-completeness.vertrag.test.ts",
         "tests/vertrag/SCHEMA-compute-steering-delta-anfrage.vertrag.test.ts",
@@ -33418,6 +33841,8 @@
         "tests/vertrag/SCHEMA-context-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-cr-groups.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-pfad.vertrag.test.ts",
         "tests/vertrag/SCHEMA-datei-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-dauer-anfrage.vertrag.test.ts",
@@ -33457,6 +33882,7 @@
         "tests/vertrag/SCHEMA-gate-outcome.vertrag.test.ts",
         "tests/vertrag/SCHEMA-geladene-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-geladenes-zielprofil.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-geltende-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generate-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generation-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-generation-step.vertrag.test.ts",
@@ -33485,7 +33911,6 @@
         "tests/vertrag/SCHEMA-grouped-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-gve-supervise-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-anfrage.vertrag.test.ts",
-        "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts",
         "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-health-report.vertrag.test.ts",
@@ -33523,6 +33948,8 @@
         "tests/vertrag/SCHEMA-installierte-contracts-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-intent-coverage-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-job-scheibe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-kanten-ohne-muster-anfrage.vertrag.test.ts",
@@ -33538,6 +33965,7 @@
         "tests/vertrag/SCHEMA-live-test-cases.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lock-owner.vertrag.test.ts",
         "tests/vertrag/SCHEMA-lock-vorhanden.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-manuell-werkzeug.vertrag.test.ts",
         "tests/vertrag/SCHEMA-markdown-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-markdown-view.vertrag.test.ts",
         "tests/vertrag/SCHEMA-mcp-eintrag.vertrag.test.ts",
@@ -33597,6 +34025,7 @@
         "tests/vertrag/SCHEMA-regelbefunde.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-regellauf-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-render-sysml-optionen.vertrag.test.ts",
@@ -33608,6 +34037,8 @@
         "tests/vertrag/SCHEMA-reseed-input.vertrag.test.ts",
         "tests/vertrag/SCHEMA-responds-to-violation.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rewind-summary.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-rule-catalogs.vertrag.test.ts",
@@ -33656,6 +34087,8 @@
         "tests/vertrag/SCHEMA-steering-snapshot.vertrag.test.ts",
         "tests/vertrag/SCHEMA-store-graph.vertrag.test.ts",
         "tests/vertrag/SCHEMA-store-lock-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-store-ownership-error-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-store-ownership-error.vertrag.test.ts",
         "tests/vertrag/SCHEMA-store-rebuild-notice.vertrag.test.ts",
         "tests/vertrag/SCHEMA-strip-json-comments-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-strip-json-comments-antwort.vertrag.test.ts",
@@ -33683,6 +34116,8 @@
         "tests/vertrag/SCHEMA-trajectory.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-eingabe.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-ergebnis.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-typbindung-nicht-pruefbar.vertrag.test.ts",
         "tests/vertrag/SCHEMA-typbindung-optionen.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-type-of-deleted-antwort.vertrag.test.ts",
@@ -33693,6 +34128,7 @@
         "tests/vertrag/SCHEMA-update-hook-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-upgrade-report.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-verlauf-ohne-host-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf-request.vertrag.test.ts",
         "tests/vertrag/SCHEMA-verlauf.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vermerkter-viewer.vertrag.test.ts",
@@ -33702,6 +34138,8 @@
         "tests/vertrag/SCHEMA-viewer-adresse.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-anfrage.vertrag.test.ts",
         "tests/vertrag/SCHEMA-viewer-config-antwort.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts",
+        "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht-text.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-bericht.vertrag.test.ts",
         "tests/vertrag/SCHEMA-vitest-dateien.vertrag.test.ts",
@@ -33721,6 +34159,7 @@
         "tests/vertragstest-paket-export.test.ts",
         "tests/vertragstest.test.ts",
         "tests/view-fmea.test.ts",
+        "tests/viewer-probe.test.ts",
         "tests/views.auditor.test.ts",
         "tests/views.conformance.test.ts",
         "tests/views.no-fork.test.ts",
@@ -33737,7 +34176,7 @@
       ]
     },
     "tests/verlauf.test.ts": {
-      "hash": "47b3d9ee92676c11",
+      "hash": "a42700276081c1df",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -33919,6 +34358,31 @@
       "liest": [],
       "laedt": [
         "src/kernel/measure/working-set.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-attach-gve-anfrage.vertrag.test.ts": {
+      "hash": "f421221cc285ed7b",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/viewer-config-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -34180,6 +34644,114 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-bind-tools-anfrage.vertrag.test.ts": {
+      "hash": "aa60b4bf710b0db6",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/read.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-boot-stempel.vertrag.test.ts": {
       "hash": "43f869492c954aa3",
       "liest": [],
@@ -34202,6 +34774,139 @@
       "liest": [],
       "laedt": [
         "src/kernel/merge.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-build-mcp-server-anfrage.vertrag.test.ts": {
+      "hash": "eba1d6300bfab8f3",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -34243,6 +34948,15 @@
       "liest": [],
       "laedt": [
         "src/surface/cli-args.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-cli-werkzeuge.vertrag.test.ts": {
+      "hash": "a803f3123bb46040",
+      "liest": [],
+      "laedt": [
+        "src/surface/service-verbs.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -34306,6 +35020,139 @@
         "src/kernel/export-pending-contract.ts",
         "src/kernel/workspace.ts",
         "src/projections/trajectory.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-collect-status-anfrage.vertrag.test.ts": {
+      "hash": "04a7a26a538b337d",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -34394,6 +35241,81 @@
       "liest": [],
       "laedt": [
         "src/loop/se-plan.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-create-harness-anfrage.vertrag.test.ts": {
+      "hash": "a77c0c469d0a64e5",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/config.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-create-tool-context-anfrage.vertrag.test.ts": {
+      "hash": "04803d5849a8fec3",
+      "liest": [],
+      "laedt": [
+        "src/kernel/apply-commands.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/workspace.ts",
+        "src/projections/git.ts",
+        "src/projections/trajectory.ts",
+        "src/surface/tool-context-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -35537,14 +36459,6 @@
         "tests/setup/git-env.ts"
       ]
     },
-    "tests/vertrag/SCHEMA-harness-config.vertrag.test.ts": {
-      "hash": "2e9cddb4f1d8f75a",
-      "liest": [],
-      "laedt": [
-        "tests/setup/git-env.setup.ts",
-        "tests/setup/git-env.ts"
-      ]
-    },
     "tests/vertrag/SCHEMA-harness-handle.vertrag.test.ts": {
       "hash": "d3cec1d518b39028",
       "liest": [],
@@ -36359,7 +37273,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-import-code-anfrage.vertrag.test.ts": {
-      "hash": "9552f217acaf9182",
+      "hash": "88d3aefd41cb21cf",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -36943,10 +37857,11 @@
       ]
     },
     "tests/vertrag/SCHEMA-init-anfrage.vertrag.test.ts": {
-      "hash": "7241aadc8233918d",
+      "hash": "0dc8cc86a26d504c",
       "liest": [],
       "laedt": [
         "src/kernel/config.ts",
+        "src/kernel/datei.ts",
         "src/kernel/package-version.ts",
         "src/kernel/repo-pfad-contract.ts",
         "src/kernel/workspace.ts",
@@ -36955,6 +37870,7 @@
         "src/surface/config-nachziehen.ts",
         "src/surface/gitignore.ts",
         "src/surface/init-verb.ts",
+        "src/surface/programm-lauf-contract.ts",
         "src/surface/scaffold-docs.ts",
         "src/surface/scaffold-templates.ts",
         "src/surface/scaffold.ts",
@@ -37053,6 +37969,44 @@
       "laedt": [
         "src/loop/target-profile-contract.ts",
         "src/loop/target-profile.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-is-alive-anfrage.vertrag.test.ts": {
+      "hash": "33fe6675d2e77a28",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-is-alive-antwort.vertrag.test.ts": {
+      "hash": "5a266617f2843155",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
       ]
@@ -38858,6 +39812,16 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/vertrag/SCHEMA-register-emitters-anfrage.vertrag.test.ts": {
+      "hash": "bf8253e342317495",
+      "liest": [],
+      "laedt": [
+        "src/kernel/hooks.ts",
+        "src/surface/emit.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/vertrag/SCHEMA-render-anfrage.vertrag.test.ts": {
       "hash": "3672cd342f2753b6",
       "liest": [],
@@ -39653,7 +40617,275 @@
       ]
     },
     "tests/vertrag/SCHEMA-rewind-anfrage.vertrag.test.ts": {
-      "hash": "1d78b31231021d08",
+      "hash": "f6172bd756dd5fcf",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/rewind.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-rewind-error-anfrage.vertrag.test.ts": {
+      "hash": "c1dc62db6e84e128",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/apply-commands.ts",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/call-edges.ts",
+        "src/kernel/config.ts",
+        "src/kernel/conformance.ts",
+        "src/kernel/datei.ts",
+        "src/kernel/element-node.ts",
+        "src/kernel/element-slice.ts",
+        "src/kernel/evaluation.ts",
+        "src/kernel/export-marker.ts",
+        "src/kernel/export-pending-contract.ts",
+        "src/kernel/format-e-commands.ts",
+        "src/kernel/gate-modus.ts",
+        "src/kernel/gate.ts",
+        "src/kernel/graph-store.ts",
+        "src/kernel/harness-handle-contract.ts",
+        "src/kernel/harness-import.ts",
+        "src/kernel/harness.ts",
+        "src/kernel/hooks.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/measure/fit-advisory.ts",
+        "src/kernel/measure/focus-set.ts",
+        "src/kernel/measure/steering-snapshot.ts",
+        "src/kernel/measure/test-selection.ts",
+        "src/kernel/measure/work-order.ts",
+        "src/kernel/measure/working-set.ts",
+        "src/kernel/measure/zug-bericht.ts",
+        "src/kernel/merge.ts",
+        "src/kernel/mode-machines.ts",
+        "src/kernel/modell-datei.ts",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/schema-fingerprint-contract.ts",
+        "src/kernel/schema-guard.ts",
+        "src/kernel/snapshot-stamp.ts",
+        "src/kernel/source-roots.ts",
+        "src/kernel/store-lock.ts",
+        "src/kernel/store-rebuild-notice.ts",
+        "src/kernel/tool-contract.ts",
+        "src/kernel/workspace.ts",
+        "src/loop/",
+        "src/loop/channel-rank.ts",
+        "src/loop/decisions.ts",
+        "src/loop/generate-klauseln.ts",
+        "src/loop/generate-step-core.ts",
+        "src/loop/generate.ts",
+        "src/loop/next-step.ts",
+        "src/loop/se-plan.ts",
+        "src/loop/sitzungsgedaechtnis.ts",
+        "src/loop/stagnation.ts",
+        "src/loop/suggest.ts",
+        "src/loop/target-profile-contract.ts",
+        "src/loop/target-profile.ts",
+        "src/loop/task-artifact.ts",
+        "src/loop/umbau-ausloeser.ts",
+        "src/projections/",
+        "src/projections/aspice.ts",
+        "src/projections/authoring-example.ts",
+        "src/projections/auto-export.ts",
+        "src/projections/export.ts",
+        "src/projections/exporter.ts",
+        "src/projections/frame-texts.ts",
+        "src/projections/git.ts",
+        "src/projections/graphcode.ts",
+        "src/projections/help-content.ts",
+        "src/projections/help.ts",
+        "src/projections/helpers.ts",
+        "src/projections/incose.ts",
+        "src/projections/metrics.ts",
+        "src/projections/panels.ts",
+        "src/projections/report-help.ts",
+        "src/projections/report.ts",
+        "src/projections/rtm.ts",
+        "src/projections/sicht-ablage-contract.ts",
+        "src/projections/sicht-ablage.ts",
+        "src/projections/sicht-werkzeug.ts",
+        "src/projections/sicht-zeichnen.ts",
+        "src/projections/srs.ts",
+        "src/projections/testreport.ts",
+        "src/projections/tool-help.ts",
+        "src/projections/trajectory.ts",
+        "src/projections/verification-report.ts",
+        "src/projections/verlauf-cache.ts",
+        "src/projections/verlauf-repo.ts",
+        "src/projections/verlauf.ts",
+        "src/surface/",
+        "src/surface/artifact-io.ts",
+        "src/surface/audit-stats.ts",
+        "src/surface/audit.ts",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/claude-md.ts",
+        "src/surface/config-nachziehen.ts",
+        "src/surface/create-harness.ts",
+        "src/surface/emit.ts",
+        "src/surface/gitignore.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/health.ts",
+        "src/surface/host-shim.ts",
+        "src/surface/host.ts",
+        "src/surface/import-doc-tool.ts",
+        "src/surface/live-feed.ts",
+        "src/surface/mcp-server.ts",
+        "src/surface/mcp-tools.ts",
+        "src/surface/mutate-answer.ts",
+        "src/surface/own-kuzu.ts",
+        "src/surface/read.ts",
+        "src/surface/rewind.ts",
+        "src/surface/scaffold-docs.ts",
+        "src/surface/scaffold-templates.ts",
+        "src/surface/scaffold.ts",
+        "src/surface/service-verbs.ts",
+        "src/surface/session-end-contract.ts",
+        "src/surface/session-lifecycle.ts",
+        "src/surface/skill-sync.ts",
+        "src/surface/status.ts",
+        "src/surface/tool-context-contract.ts",
+        "src/surface/tool-context.ts",
+        "src/surface/viewer-config-contract.ts",
+        "src/surface/wissensdatei.ts",
+        "src/surface/write.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-rewind-error.vertrag.test.ts": {
+      "hash": "b4197109d9e66a82",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -41410,7 +42642,7 @@
       ]
     },
     "tests/vertrag/SCHEMA-upgrade-anfrage.vertrag.test.ts": {
-      "hash": "8bb2938e2480911f",
+      "hash": "4e76daeaf7c6798a",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -41833,6 +43065,56 @@
       "hash": "41a75575932f885a",
       "liest": [],
       "laedt": [
+        "src/surface/viewer-config-contract.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-viewer-probe-anfrage.vertrag.test.ts": {
+      "hash": "369d894a9ff8f8d6",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/viewer-config-contract.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
+    "tests/vertrag/SCHEMA-viewer-probe-antwort.vertrag.test.ts": {
+      "hash": "8706618cc22e2441",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
         "src/surface/viewer-config-contract.ts",
         "tests/setup/git-env.setup.ts",
         "tests/setup/git-env.ts"
@@ -42315,6 +43597,31 @@
         "tests/setup/git-env.ts"
       ]
     },
+    "tests/viewer-probe.test.ts": {
+      "hash": "c565cc76ed2a4d0a",
+      "liest": [],
+      "laedt": [
+        "scripts/model-test-set.trace.cjs",
+        "src/",
+        "src/kernel/",
+        "src/kernel/build-stamp.ts",
+        "src/kernel/lock-owner-contract.ts",
+        "src/kernel/measure/",
+        "src/kernel/package-version.ts",
+        "src/kernel/repo-pfad-contract.ts",
+        "src/kernel/store-lock.ts",
+        "src/loop/",
+        "src/projections/",
+        "src/surface/",
+        "src/surface/aufruf-ohne-daten-contract.ts",
+        "src/surface/gve-session-contract.ts",
+        "src/surface/gve-sessions.ts",
+        "src/surface/gve.ts",
+        "src/surface/viewer-config-contract.ts",
+        "tests/setup/git-env.setup.ts",
+        "tests/setup/git-env.ts"
+      ]
+    },
     "tests/views.auditor.test.ts": {
       "hash": "81e6455ef10137d3",
       "liest": [
@@ -42526,7 +43833,7 @@
       ]
     },
     "tests/vorspann.test.ts": {
-      "hash": "b7db5242e7539dad",
+      "hash": "f8ec23f82b5a400e",
       "liest": [],
       "laedt": [
         ".claude/commands/",
@@ -42666,7 +43973,7 @@
       ]
     },
     "tests/werkzeug-eingang-geparst.test.ts": {
-      "hash": "69c4d76075e2d43c",
+      "hash": "4f19322bdbd379a3",
       "liest": [],
       "laedt": [
         "scripts/model-test-set.trace.cjs",
@@ -42907,7 +44214,7 @@
       ]
     },
     "tests/working-set.spezlauf.test.ts": {
-      "hash": "00434b314b5d6f71",
+      "hash": "18dc0a56c3e67aa2",
       "liest": [],
       "laedt": [
         "beispielgraphen/sigllm-v98.graph.json",

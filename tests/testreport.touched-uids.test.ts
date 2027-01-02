@@ -68,7 +68,7 @@ describe('TEST-ingest-beruehrte-elemente (CR-GC-1112): graph_test_ingest schreib
     // CR-GC-1194: ein neu gebundener testRef braucht die Datei, ein passed einen lebenden Fall.
     mkdirSync(join(repoRoot, 'tests'), { recursive: true });
     writeFileSync(join(repoRoot, 'tests/ingest-ziel.test.ts'), "it('a', () => {});\n");
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
     const first = (await tools.graph_mutate.handler({ formatE: alsFormatE(setup, harness), consumerId: 'agent-i', baseVersion: 0 })) as WriteResult;
     expect(first.success).toBe(true);
   });

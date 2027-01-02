@@ -40,8 +40,7 @@ describe('TEST-bridge-follows-lock: elected host serves the read-only bridge (CR
     // The elected MCP host: harness whose sink feeds the (later-attached)
     // bridge — the exact wiring electAndBoot uses.
     harness = await createHarness(
-      { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' } },
-      { onUpdateEvent: (event: LiveUpdateEvent) => bridge?.broadcast(event) },
+      { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, onUpdateEvent: (event: LiveUpdateEvent) => bridge?.broadcast(event) }
     );
     await harness.initialize();
     bridge = null;

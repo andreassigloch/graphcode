@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SichtBildSchema, type SichtBild } from '@sigloch/graph-api-core';
-import { isAlive } from '../src/surface/gve-sessions.js';
+import { isAlive } from '../src/kernel/store-lock.js';
 import { elementeImBild, gruppe, lies, mitKlasse } from './helpers/sicht-befund.js';
 import { starteSichtHost, type SichtHost } from './helpers/sicht-host.js';
 import { frageNach, zug } from './helpers/sicht-nachfrage.js';

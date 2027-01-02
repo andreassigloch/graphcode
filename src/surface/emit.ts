@@ -4,7 +4,7 @@
  * Eine post-apply-Hook-Fabrik: `makeUpdateEventHook` emittiert genau EIN
  * `LiveUpdateEvent` pro Mutation über eine `onEvent`-Senke (kein HTTP — den
  * SSE-Transport besitzt der Aufrufer, `surface/host.ts`). Verdrahtet wird sie
- * über `registerEmitters(hooks, opts)`.
+ * über `registerEmitters({ hooks, onEvent })`.
  *
  * Der Lernfeed wohnt seit CR-GC-447 NICHT mehr hier: `materializeTrajectory` ist
  * eine reine Projektion des Operations-Logs und damit `MOD-projections`
@@ -19,7 +19,6 @@
  */
 
 import { LiveUpdateEventSchema, type MutateResult, type UpdateDomain, type LiveUpdateEvent } from '@sigloch/contracts/harness';
-import type { HookSystem } from '../kernel/hooks.js';
 import { z } from 'zod/v4';
 import { AppliedDeltaSchema, type AppliedDelta, type HookData, type HookResult } from '../kernel/hooks.js';
 import { deltaToFormatE } from '@sigloch/graph-api-core';
@@ -150,15 +149,17 @@ export function makeResetEventHook(
 // registerEmitters — canonical wiring point (CR-GC-102 public surface).
 // ---------------------------------------------------------------------------
 
-export interface RegisterEmittersOptions {
+/** Die Anfrage an `registerEmitters` (SCHEMA-register-emitters-anfrage, CR-GC-1261). */
+export const RegisterEmittersAnfrageSchema = z.object({
+  /** Vom Hook-System das eine Mitglied, an dem angemeldet wird. */
+  hooks: z.object({ registerHook: z.function({ input: [z.any(), z.any(), z.any()], output: z.string() }) }),
   /**
    * SSE / event sink. Called once per mutation with the LiveUpdateEvent.
    * Production host wires the SSE broadcast here; tests capture events.
    * If omitted, update-event hook is still registered but no-ops.
    */
-  onEvent?: (event: LiveUpdateEvent) => void;
-}
-
+  onEvent: z.function({ input: [z.any()], output: z.any() }).optional(),
+});
 /**
  * Register the built-in live-update emitter on `hooks` (id: 'emit-update-event').
  * The learning feed is NOT a hook: it is materialized in the tool layer as a
@@ -167,18 +168,17 @@ export interface RegisterEmittersOptions {
  *
  * Hook order is deterministic (registration order, per REQ-hook-order-deterministic).
  */
-export function registerEmitters(
-  hooks: HookSystem,
-  opts: RegisterEmittersOptions = {},
-): { updateEventHookId: string } {
-  const sink = opts.onEvent ?? (() => { /* no-op when no SSE host */ });
-  const updateEventHookId = hooks.registerHook(
+export function registerEmitters({
+  hooks,
+  onEvent,
+}: z.infer<typeof RegisterEmittersAnfrageSchema>): void {
+  const sink = onEvent ?? (() => { /* no-op when no SSE host */ });
+  hooks.registerHook(
     'post-apply',
     makeUpdateEventHook({ onEvent: sink }),
     { id: 'emit-update-event' },
   );
   hooks.registerHook('post-reset', makeResetEventHook(sink), { id: 'emit-reset-event' });
-  return { updateEventHookId };
 }
 
 // ---------------------------------------------------------------------------

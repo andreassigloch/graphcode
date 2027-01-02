@@ -106,7 +106,7 @@ describe('CR-GC-910: graph_import_doc_structure', () => {
         { config: { repoRoot: tmp, scope: { workspaceId: 'w', systemId: 's' }, consumerType: 'agent', preCommitTimeout: 5000 }, storage }
       );
       await harness.initialize();
-      tools = bindToolsToHarness(harness);
+      tools = bindToolsToHarness({ harness });
     });
     afterEach(async () => {
       await harness.close();

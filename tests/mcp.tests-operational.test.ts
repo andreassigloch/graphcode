@@ -49,7 +49,7 @@ describe('TEST-graph-tests-operational: graph_tests operational on the committed
     harness = new GraphCodeHarness({ config: makeConfig(REPO_ROOT), storage, lockDir: tmp });
     await harness.initialize();
     await harness.seedFromJson(); // load the real committed graph through the gate
-    registry = bindToolsToHarness(harness);
+    registry = bindToolsToHarness({ harness });
   });
 
   afterAll(async () => {

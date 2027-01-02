@@ -17,8 +17,7 @@ const [repo, tag] = process.argv.slice(2);
 const sag = (o) => process.stdout.write(`${JSON.stringify(o)}\n`);
 
 const harness = await createHarness(
-  { repoRoot: repo, scope: { workspaceId: 'w', systemId: 'sys' }, consumerType: 'system', preCommitTimeout: 5000 },
-  { onLockLost: () => sag({ ereignis: 'lock-verloren' }) },
+  { repoRoot: repo, scope: { workspaceId: 'w', systemId: 'sys' }, consumerType: 'system', preCommitTimeout: 5000, onLockLost: () => sag({ ereignis: 'lock-verloren' }) }
 );
 await harness.initialize();
 sag({ ereignis: 'bereit' });

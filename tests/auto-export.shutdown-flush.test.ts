@@ -49,7 +49,7 @@ beforeEach(async () => {
   };
   harness = new GraphCodeHarness({ config, storage });
   await harness.initialize();
-  registry = bindToolsToHarness(harness);
+  registry = bindToolsToHarness({ harness });
   autoExport = registerAutoExport({ harness, graphExport: registry.graph_export });
 });
 

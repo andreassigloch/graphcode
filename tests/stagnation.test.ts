@@ -45,7 +45,7 @@ beforeEach(async () => {
   mkdirSync(join(repoRoot, '.graphcode'), { recursive: true });
   harness = await createHarness({ repoRoot, scope: { workspaceId: 'w', systemId: 's' } });
   await harness.initialize();
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
   // SYS + UC + ACTOR: die Saat ist durch, die Maschine steht in expand mit echten Funden.
   const r = (await tools.graph_mutate.handler({
     formatE: alsFormatE([

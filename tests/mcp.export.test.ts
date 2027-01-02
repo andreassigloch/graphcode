@@ -62,7 +62,7 @@ describe('TEST-mcp-export: graph_export writes commit-able docs from the live gr
   });
 
   it('exports canonical JSON + Markdown views under the repo root, round-trip clean', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     const applied = await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
     expect(applied.success).toBe(true);
 
@@ -100,7 +100,7 @@ describe('TEST-mcp-export: graph_export writes commit-able docs from the live gr
   });
 
   it('stamps graphVersion == ctx.graphVersion() at write time (CR-GC-300)', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     // Through the tool layer (not harness.mutate() directly) so ctx's audit-log-backed
     // counter actually advances — graph_export must read the SAME live counter.
     const mutateRes = await tools.graph_mutate.handler({ formatE: alsFormatE(SPEC, harness)});
@@ -124,7 +124,7 @@ describe('TEST-mcp-export: graph_export writes commit-able docs from the live gr
   });
 
   it('respects a custom name + view subset', async () => {
-    const tools = bindToolsToHarness(harness);
+    const tools = bindToolsToHarness({ harness });
     await tools.graph_mutate.handler(alsEingabe({ commands: SPEC, consumerId: 'test' }));
     const res = await tools.graph_export.handler({ name: 'member', views: ['srs'] });
     expect(res.graphJson.path).toBe(join('docs', 'graph', 'member.graph.json'));

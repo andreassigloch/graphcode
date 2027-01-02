@@ -29,10 +29,9 @@ describe('Zaehlung der Aussenzugriffe', () => {
       'src/surface/vertragstest-verb.ts:executeVertragstest',
     ]);
     expect(stellen(funde, 'netz')).toEqual([
-      'src/surface/gve.ts:probeViewer',
+      'src/surface/gve.ts:viewerProbe',
       'src/surface/host-shim.ts:startHostSocket',
       'src/surface/host.ts:HostBridge>start',
-      'src/surface/status.ts:readDashboardStatus',
     ]);
   });
 

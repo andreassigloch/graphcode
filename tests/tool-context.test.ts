@@ -37,7 +37,7 @@ describe('TEST-tool-context: Zugriffe des Kontexts und Uebergabe des Originals',
     harness = new GraphCodeHarness({ config, storage });
     await harness.initialize();
     log = new InMemoryAuditLog();
-    ctx = createToolContext(harness, log, { ownerPid: null });
+    ctx = createToolContext({ harness, auditLog: log, ownerPid: null });
   });
 
   afterAll(async () => {
@@ -63,7 +63,7 @@ describe('TEST-tool-context: Zugriffe des Kontexts und Uebergabe des Originals',
 
   it('die Besitzer-PID ist null, wenn die Ahnenkette unbekannt ist, und der gegebene Text sonst', () => {
     expect(ctx.ownerPid()).toBeNull();
-    expect(createToolContext(harness, new InMemoryAuditLog(), { ownerPid: '4711' }).ownerPid()).toBe('4711');
+    expect(createToolContext({ harness, auditLog: new InMemoryAuditLog(), ownerPid: '4711' }).ownerPid()).toBe('4711');
   });
 
   it('ein Kontext mit fremdem Schluessel wird abgewiesen', () => {

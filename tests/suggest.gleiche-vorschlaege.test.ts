@@ -50,7 +50,7 @@ async function mitRig<T>(fn: (h: GraphCodeHarness, res: GraphSuggestResult) => P
   try {
     await harness.initialize();
     await harness.importGraph(DIVERGENCE_FIXTURE);
-    const res = (await bindToolsToHarness(harness).graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
+    const res = (await bindToolsToHarness({ harness }).graph_suggest.handler({ k: 20 })) as GraphSuggestResult;
     return await fn(harness, res);
   } finally {
     await harness.close();

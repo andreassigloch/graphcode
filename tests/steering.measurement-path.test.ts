@@ -50,7 +50,7 @@ describe('T-0 (CR-GC-340): every steering surface measures the same graph', () =
     harness = new GraphCodeHarness({ config: makeSteeringConfig(tmp), storage });
     await harness.initialize();
     await harness.importGraph(ARCH_FIXTURE);
-    tools = bindToolsToHarness(harness);
+    tools = bindToolsToHarness({ harness });
   });
 
   afterAll(async () => {

@@ -24,6 +24,30 @@ import { arbeitsbereich } from '../kernel/workspace.js';
 
 const { kuzu: KUZU_DIR } = arbeitsbereich();
 
+/** Die Anfrage an `createHarness` (SCHEMA-create-harness-anfrage, CR-GC-1261): die Harness-Config und die Verdrahtung. */
+export const CreateHarnessAnfrageSchema = z.object({
+  ...HarnessConfigSchema.shape,
+  /** Empfaenger der Live-Meldungen; der Host haengt hier seinen Sendeweg an. */
+  onUpdateEvent: z.function({ input: [z.any()], output: z.any() }).optional(),
+  /** Store-Lock entzogen (CR-GC-372) — der Aufrufer beendet seine Session. */
+  onLockLost: z.function({ input: [], output: z.any() }).optional(),
+  /**
+   * Wo der Store liegt — Vorgabe `repoRoot` (CR-GC-496).
+   *
+   * `repoRoot` trug bis hierher DREI Bedeutungen in einer: die Urteilsquelle
+   * (`graphcode.config.jsonc`), die Auflösungsbasis (`realRef`/`testRefs` gegen den echten
+   * Quellbaum) und den Ort des Stores. Die ersten beiden zeigen auf ein echtes Repo; der
+   * dritte muss in ein Wegwerf-Verzeichnis zeigen können, wenn der Live-Store des Repos einem
+   * anderen Prozess gehört (`REQ-single-kuzu-owner`, CR-GC-218).
+   *
+   * Wer das brauchte, fiel aus dieser Fabrik heraus in den Konstruktor — und verlor damit
+   * still die Config-Ladung und den policy-gebauten Descriptor (CR-GC-491 §1). Store,
+   * `owner.lock` und Audit-Log ziehen gemeinsam hierher: der Lock bewacht weiterhin den
+   * Store, den er meint.
+   */
+  storeRoot: z.string().optional(),
+});
+
 /**
  * Wire a harness over a disk-backed Kuzu store at `<repoRoot>/.graphcode/kuzu`.
  * Caller must `await harness.initialize()` before mutating. NEVER `:memory:` —
@@ -38,31 +62,10 @@ const { kuzu: KUZU_DIR } = arbeitsbereich();
  * the same directory; for a harness on a foreign store they are not, and the repo's
  * feed stays untouched.
  */
-export async function createHarness(
-  config: z.input<typeof HarnessConfigSchema>,
-  opts?: {
-    onUpdateEvent?: (event: import('./emit.js').LiveUpdateEvent) => void;
-    /** Store-Lock entzogen (CR-GC-372) — der Aufrufer beendet seine Session. */
-    onLockLost?: () => void;
-    /**
-     * Wo der Store liegt — Vorgabe `config.repoRoot` (CR-GC-496).
-     *
-     * `repoRoot` trug bis hierher DREI Bedeutungen in einer: die Urteilsquelle
-     * (`graphcode.config.jsonc`), die Auflösungsbasis (`realRef`/`testRefs` gegen den echten
-     * Quellbaum) und den Ort des Stores. Die ersten beiden zeigen auf ein echtes Repo; der
-     * dritte muss in ein Wegwerf-Verzeichnis zeigen können, wenn der Live-Store des Repos einem
-     * anderen Prozess gehört (`REQ-single-kuzu-owner`, CR-GC-218).
-     *
-     * Wer das brauchte, fiel aus dieser Fabrik heraus in den Konstruktor — und verlor damit
-     * still die Config-Ladung und den policy-gebauten Descriptor (CR-GC-491 §1). Store,
-     * `owner.lock` und Audit-Log ziehen gemeinsam hierher: der Lock bewacht weiterhin den
-     * Store, den er meint.
-     */
-    storeRoot?: string;
-  },
-): Promise<GraphCodeHarness> {
+export async function createHarness(anfrage: z.input<typeof CreateHarnessAnfrageSchema>): Promise<GraphCodeHarness> {
+  const { onUpdateEvent, onLockLost, storeRoot, ...config } = anfrage;
   const cfg = HarnessConfigSchema.parse(config);
-  const kuzuPath = join(opts?.storeRoot ?? cfg.repoRoot, KUZU_DIR);
+  const kuzuPath = join(storeRoot ?? cfg.repoRoot, KUZU_DIR);
   // CR-GC-329: die Betriebs-Config des Repos — sie hält die Urteilsschwellen der
   // Architektur-Metriken. Fehlt die Datei, gilt der benannte contracts-Startwert
   // (`source: 'default'`); ist sie da und schemawidrig, bricht der Start hier ab,
@@ -79,9 +82,7 @@ export async function createHarness(
   });
   const hooks = new HookSystem({ preCommitTimeout: cfg.preCommitTimeout });
   HookSystemHandle.parse(hooks);
-  registerEmitters(hooks, {
-    onEvent: opts?.onUpdateEvent,
-  });
+  registerEmitters({ hooks, onEvent: onUpdateEvent });
   // O2 lock guards the store this factory just wired: <repoRoot>/.graphcode (CR-GC-218).
   // storePath enables the CR-GC-249 schema-drift guard (auto-reseed on meta-model change).
   // SCHEMA-harness-handle (CR-GC-523): der Griff, den jeder Konsument abholt, ist an seiner
@@ -93,7 +94,7 @@ export async function createHarness(
     lockDir: dirname(kuzuPath),
     storePath: kuzuPath,
     graphcodeConfig,
-    onLockLost: opts?.onLockLost,
+    onLockLost,
   });
   HarnessHandle.parse(harness);
   return harness;

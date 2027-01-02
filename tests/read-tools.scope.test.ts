@@ -58,7 +58,7 @@ beforeAll(async () => {
   harness = new GraphCodeHarness({ config: cfg, storage: new KuzuAdapter({ ontology: SE_DESCRIPTOR, path: join(tmp, 'kuzu') }), lockDir: tmp });
   await harness.initialize();
   await harness.seedFromJson();
-  tools = bindToolsToHarness(harness);
+  tools = bindToolsToHarness({ harness });
 }, 120_000);
 
 afterAll(async () => {
