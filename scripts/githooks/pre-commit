@@ -81,8 +81,8 @@ added=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' ')
 #      liegt neben dem Hook (nicht im Repo, das committet), damit es auch in einem Wegwerf-Repo laeuft, das
 #      core.hooksPath hierher zeigt. Ohne Build kann es nicht pruefen — dann bricht der Commit ab, statt
 #      ungeprueft durchzulassen.
+gc_root=$(cd "$(dirname "$0")/../.." && pwd)
 if git diff --cached --name-only --no-renames | grep -q '\.ts$'; then
-  gc_root=$(cd "$(dirname "$0")/../.." && pwd)
   if [ ! -f "$gc_root/dist/kernel/call-edges.js" ]; then
     echo "BLOCKED (CR-GC-848): $gc_root/dist fehlt — npm run build, dann erneut committen." >&2
     exit 1
@@ -105,7 +105,6 @@ fi
 #      `type-check` hat — ein Wegwerf-Repo der Tests, das diesen Hook nutzt, hat keins. Versionsstand der Lock-Eintraege prueft der Hook nicht:
 #      ein Floor vor dem Publish des Produzenten und der Release-Commit haben ihn rechtmaessig veraltet.
 staged_names=$(git diff --cached --name-only --no-renames)
-gc_root=$(cd "$(dirname "$0")/../.." && pwd)
 if printf '%s\n' "$staged_names" | grep -Eq '(^|/)package(-lock)?\.json$'; then
   node "$gc_root/scripts/lock-pruefung.mjs" || exit 1
 fi
@@ -169,7 +168,6 @@ fi
 # (4) CR-GC-1082 — die Testergebnisse der TEST, deren Code dieser Commit aendert, zuruecknehmen
 #     (`graph_test_ingest`, Variante withdraw; kein Testlauf). Das Skript blockiert nie: ohne Host oder Build meldet es
 #     auf stderr und der Commit laeuft (FAQ hook-blockiert-nicht). Es steht hinter allen Pruefungen, die brechen koennen.
-gc_root=$(cd "$(dirname "$0")/../.." && pwd)
 if [ -f "$gc_root/dist/projections/test-selection-audit.js" ]; then
   node "$gc_root/scripts/commit-ruecknahme.mjs" || echo "[pre-commit] Ruecknahme nicht gelaufen — Commit laeuft." >&2
 else

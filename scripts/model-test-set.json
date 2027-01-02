@@ -936,7 +936,6 @@
       "hash": "31be1bfd3ee28b89",
       "liest": [],
       "laedt": [
-        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -1047,7 +1046,6 @@
       "hash": "e8003a53978370d1",
       "liest": [],
       "laedt": [
-        ".graphcode/audit.jsonl",
         "scripts/model-test-set.trace.cjs",
         "src/",
         "src/kernel/",
@@ -18581,7 +18579,7 @@
       ]
     },
     "tests/rahmen-verb.test.ts": {
-      "hash": "52a4819a81e6efc2",
+      "hash": "773c79203d6ca9ca",
       "liest": [
         "docs/cr/done",
         "docs/cr/done/",
@@ -22148,7 +22146,6 @@
       ],
       "laedt": [
         ".git",
-        ".graphcode/kuzu",
         "graphcode.config.jsonc",
         "scripts/model-test-set.trace.cjs",
         "src/",

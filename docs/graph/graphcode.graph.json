@@ -2120,6 +2120,13 @@
       "status": "done"
     },
     {
+      "id": "CR-GC-1266",
+      "type": "CR",
+      "name": "Commit-Hook prüft den Rahmen auch bei reinem Modell-Commit",
+      "description": "docs/cr/done/CR-GC-1266-commit-hook-pru-ft-den-rahmen-auch-bei-r.md",
+      "status": "done"
+    },
+    {
       "id": "CR-GC-127",
       "type": "CR",
       "name": "graph_export als MCP-Tool — Agent-Loop ueber MCP geschlossen",
@@ -24773,7 +24780,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         },
         {
           "file": "tests/mode-machines.test.ts",
@@ -24787,7 +24794,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -24832,7 +24839,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -24847,7 +24854,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -25162,7 +25169,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -25207,7 +25214,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -26562,7 +26569,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -26938,7 +26945,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -26953,7 +26960,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -26968,7 +26975,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -27059,7 +27066,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -27438,7 +27445,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -27543,7 +27550,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -27558,7 +27565,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -28198,14 +28205,14 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         },
         {
           "file": "tests/readiness.steer.test.ts",
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -29261,7 +29268,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -29294,7 +29301,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -29408,7 +29415,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         },
         {
           "file": "tests/rig-measured.test.ts",
@@ -29511,7 +29518,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -29638,7 +29645,7 @@
           "tool": "vitest",
           "level": "integration",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -29653,7 +29660,7 @@
           "tool": "vitest",
           "level": "unit",
           "result": "passed",
-          "ranAt": "2027-01-02T01:54:05.516Z"
+          "ranAt": "2027-01-02T08:48:45.693Z"
         }
       ]
     },
@@ -40786,6 +40793,16 @@
     {
       "source": "CR-GC-1261",
       "target": "MOD-surface",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1266",
+      "target": "FUNC-rahmen-verb",
+      "type": "relation"
+    },
+    {
+      "source": "CR-GC-1266",
+      "target": "REQ-rahmen-verb",
       "type": "relation"
     },
     {
@@ -76074,5 +76091,5 @@
       "type": "compose"
     }
   ],
-  "graphVersion": 2675
+  "graphVersion": 2679
 }
