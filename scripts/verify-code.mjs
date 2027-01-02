@@ -75,6 +75,13 @@ if (result.command === null) {
 console.error(`[verify:code] -> ${result.command}`);
 if (plan) process.exit(0);
 
+// CR-GC-1257: bei jeder Änderung an Quellen oder Modell prüft `graphcode rahmen` den Code gegen den Rahmen
+// aus dem Modell, vor dem Testlauf.
+if (files.some((f) => f.startsWith('src/') || f.startsWith('docs/graph/'))) {
+  const rahmen = spawnSync('node', ['dist/cli.js', 'rahmen'], { stdio: 'inherit', cwd: repoRoot });
+  if (rahmen.status !== 0) process.exit(1);
+}
+
 // Seriell: die Parallelität der Modell-Spur ist dort per Test bewiesen (kein Test der
 // Menge öffnet den Repo-Store). Für eine BELIEBIGE Auswahl gilt dieser Beweis nicht —
 // Kuzu ist ein Schreiber pro Store, also fährt die CODE-Spur wie die volle Suite.

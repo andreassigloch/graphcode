@@ -49,7 +49,7 @@ describe('CR-GC-984: das Verb der CLI ist ein Schema', () => {
     // Ein Verb ohne `case` liefe in keinen Zweig, ein `case` ohne Verb nimmt `main` nie an.
     const quelle = readFileSync(join(__dirname, '..', 'src', 'surface', 'cli-dispatch.ts'), 'utf8');
     const schalter = quelle.slice(quelle.indexOf('switch (verb)'));
-    const faelle = [...schalter.matchAll(/^ {4}case '([a-z-]+)':/gm)].map((m) => m[1]);
+    const faelle = [...schalter.matchAll(/^ {6}case '([a-z-]+)':/gm)].map((m) => m[1]);
     expect([...CliVerbSchema.options].sort()).toEqual([...new Set(faelle)].sort());
     // Die Service-Verben sind Teil des Katalogs, nicht daneben.
     for (const verb of ServiceVerbSchema.options) expect(CliVerbSchema.options, verb).toContain(verb);

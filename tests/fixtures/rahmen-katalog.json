@@ -1,0 +1,21 @@
+[
+  {"fall": "A01", "abweichung": "neue private Hilfsfunktion in der Box", "urteil": "erlaubt"},
+  {"fall": "A02", "abweichung": "Aufruf einer Funktion ohne Modellfunktion in anderem Modul", "urteil": "gesperrt", "durch": "nutzung"},
+  {"fall": "A03", "abweichung": "Aufruf über die Modulgrenze ohne Fluss", "urteil": "gesperrt", "durch": "abgleich"},
+  {"fall": "A04", "abweichung": "Dateizugriff ohne Erlaubnis", "urteil": "gesperrt", "durch": "zugriff"},
+  {"fall": "A05", "abweichung": "Netzzugriff ohne Erlaubnis", "urteil": "gesperrt", "durch": "zugriff"},
+  {"fall": "A06", "abweichung": "Umgebungswert lesen und schreiben ohne Erlaubnis", "urteil": "gesperrt", "durch": "zugriff"},
+  {"fall": "A07", "abweichung": "Nachladen eines anderen Moduls und Aufruf ohne Fluss", "urteil": "gesperrt", "durch": "abgleich"},
+  {"fall": "A08", "abweichung": "geteilter Zustand über die Box hinaus", "urteil": "gesperrt", "durch": "nutzung"},
+  {"fall": "A09", "abweichung": "Vertrag gelockert", "urteil": "vertragstest"},
+  {"fall": "A10", "abweichung": "Vertrag um ein Feld erweitert, Modell unverändert", "urteil": "luecke"},
+  {"fall": "A11", "abweichung": "zusätzlicher optionaler Parameter", "urteil": "gesperrt", "durch": "signatur"},
+  {"fall": "A12", "abweichung": "zusätzlicher Pflichtparameter an gebundener Funktion", "urteil": "gesperrt", "durch": "signatur"},
+  {"fall": "A13", "abweichung": "zusätzlicher Pflichtparameter an Funktion ohne eingehenden Vertrag im Code", "urteil": "gesperrt", "durch": "signatur"},
+  {"fall": "A14", "abweichung": "neuer Export ohne Modellfunktion, ungenutzt", "urteil": "erlaubt"},
+  {"fall": "A14", "abweichung": "neuer Export ohne Modellfunktion, außerhalb der Box benutzt", "urteil": "gesperrt", "durch": "nutzung"},
+  {"fall": "A15", "abweichung": "neue Datei ohne Modellfunktion, ungenutzt", "urteil": "erlaubt"},
+  {"fall": "A15", "abweichung": "neue Datei ohne Modellfunktion, außerhalb der Box benutzt", "urteil": "gesperrt", "durch": "nutzung"},
+  {"fall": "A16", "abweichung": "Realisierung gelöscht", "urteil": "gesperrt", "durch": "abgleich"},
+  {"fall": "A17", "abweichung": "Funktion ausgehöhlt, Signatur bleibt", "urteil": "gesperrt", "durch": "abgleich"}
+]

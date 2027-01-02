@@ -48,6 +48,7 @@ import { checkVerbArgs, CliVerbSchema } from './cli-args.js';
 import { executeVertragstest, VertragstestAufrufFehler } from './vertragstest-verb.js';
 import { executeTypbindung, TypbindungAufrufFehler } from './typbindung-verb.js';
 import { TypbindungNichtPruefbar } from '../projections/typbindung.js';
+import { executeRahmen } from './rahmen-verb.js';
 import { executeServiceVerb, ServiceVerbError, ServiceVerbSchema } from './service-verbs.js';
 
 const USAGE = `graphcode — governed graph substrate (MCP-stdio)
@@ -86,6 +87,8 @@ Usage:
                     binden (CR-GC-1026), Ziel tests/typbindung/bindungen.ts;
                     npm run type-check meldet jede Abweichung.
                     Exit 2: Aufruf.
+  graphcode rahmen  prüft den Code gegen den Rahmen aus dem Modell (CR-GC-1257):
+                    nutzt er etwas, was das Modell nicht erlaubt, Exit 1
   graphcode merge|reseed|audit-trail|audit-stats [<json>]
                     Service-Operationen (CR-GC-1058): rufen den Handler des
                     laufenden Hosts. <json> = die Eingabe des Werkzeugs
@@ -111,112 +114,135 @@ Usage:
 `;
 
 export async function main(): Promise<void> {
-  const command = process.argv[2];
-  // CR-GC-984: das Verb wird an der Grenze geparst, nicht als roher String geschaltet.
-  const parsed = CliVerbSchema.safeParse(command);
-  if (!parsed.success) {
-    if (command === undefined || command === '-h' || command === '--help') {
+  try {
+    const command = process.argv[2];
+    // CR-GC-984: das Verb wird an der Grenze geparst, nicht als roher String geschaltet.
+    const parsed = CliVerbSchema.safeParse(command);
+    if (!parsed.success) {
+      if (command === undefined || command === '-h' || command === '--help') {
+        process.stderr.write(USAGE);
+        process.exit(0);
+      }
+      process.stderr.write(`graphcode: unknown command "${command}"\n\n${USAGE}`);
+      process.exit(1);
+    }
+    const verb = parsed.data;
+    // CR-GC-886: vor jedem Verb. Ein Verb darf nie mit Argumenten laufen, die es nicht kennt.
+    const verdict = checkVerbArgs(verb, process.argv.slice(3));
+    if (verdict.kind === 'help') {
       process.stderr.write(USAGE);
       process.exit(0);
     }
-    process.stderr.write(`graphcode: unknown command "${command}"\n\n${USAGE}`);
-    process.exit(1);
-  }
-  const verb = parsed.data;
-  // CR-GC-886: vor jedem Verb. Ein Verb darf nie mit Argumenten laufen, die es nicht kennt.
-  const verdict = checkVerbArgs(verb, process.argv.slice(3));
-  if (verdict.kind === 'help') {
-    process.stderr.write(USAGE);
-    process.exit(0);
-  }
-  if (verdict.kind === 'error') {
-    process.stderr.write(`graphcode ${command}: ${verdict.message}\n\n${USAGE}`);
-    process.exit(1);
-  }
-  switch (verb) {
-    case 'mcp':
-      await serveStdio({ repoRoot: process.cwd() });
-      return;
-    case 'host': {
-      // Bind the read-only bridge and keep the process alive; the host owns the
-      // single Kuzu store until the process is signalled to exit (CR-GC-114).
-      const portArg = Number(process.env.GRAPHCODE_HOST_PORT ?? 0);
-      try {
-        const bridge = await serveHost({ repoRoot: process.cwd(), port: Number.isFinite(portArg) ? portArg : 0 });
-        const shutdown = (): void => {
-          void bridge.stop().finally(() => process.exit(0));
-        };
-        process.on('SIGINT', shutdown);
-        process.on('SIGTERM', shutdown);
-        return; // event loop kept alive by the listening server
-      } catch (err) {
-        if (!(err instanceof StoreOwnershipError)) throw err;
-        // Not an error state (CR-GC-237): the elected host serves the bridge
-        // itself when GRAPHCODE_HOST_PORT is set (scaffolded into .mcp.json).
-        const hint = Number.isFinite(portArg) && portArg > 0
-          ? `check http://127.0.0.1:${portArg}/health`
-          : 'set GRAPHCODE_HOST_PORT in .mcp.json env (`graphcode upgrade` scaffolds it)';
-        process.stderr.write(
-          `graphcode host: store already owned by pid ${err.owner.pid} — the elected host serves the read-only bridge itself; ${hint}\n`,
-        );
-        process.exit(0);
-      }
+    if (verdict.kind === 'error') {
+      process.stderr.write(`graphcode ${command}: ${verdict.message}\n\n${USAGE}`);
+      process.exit(1);
     }
-    case 'import-code': {
-      // Deterministischer Code-Repo-Import (CR-GC-298): Reseed-Semantik mit
-      // automatischem Backup; Report auf stderr (stdout bleibt MCP-reserviert).
-      const dir = process.argv[3];
-      try {
-        const summary = await executeImportCode(
-          { repoRoot: process.cwd(), dir, trace: (line) => process.stderr.write(line + '\n') }
-        );
-        await berichteUndBeende(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`, summary.status === 'failed' ? 1 : 0);
-      } catch (err) {
-        if (err instanceof StoreOwnershipError) {
-          process.stderr.write(
-            `graphcode import-code: store already owned by pid ${err.owner.pid} — ` +
-              'stop the running MCP host (or the other run) first.\n',
-          );
-          process.exit(1);
-        }
-        throw err;
-      }
-    }
-    case 'import-sysml': {
-      // SysML-v2-Text einlesen (CR-GC-1084): nur Fehlendes, Trockenlauf ohne --apply. Report auf stderr.
-      const args = process.argv.slice(3);
-      const datei = args.find((a) => !a.startsWith('-'));
-      if (!datei) {
-        process.stderr.write(`graphcode import-sysml: die Datei ist Pflicht\n\n${USAGE}`);
-        process.exit(1);
-      }
-      try {
-        const summary = await executeImportSysml({ repoRoot: process.cwd(), datei, apply: args.includes('--apply') });
-        await berichteUndBeende(`graphcode import-sysml: ${JSON.stringify(summary, null, 2)}\n`, summary.gate !== null && !summary.gate.success ? 1 : 0);
-      } catch (err) {
-        if (err instanceof StoreOwnershipError) {
-          process.stderr.write(
-            `graphcode import-sysml: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
-          );
-          process.exit(1);
-        }
-        throw err;
-      }
-    }
-    case 'render': {
-      // Sicht als Datei (CR-GC-909): md, docx, pdf. Report auf stderr wie import-code.
-      const args = process.argv.slice(3);
-      const flag = (name: string): string | undefined => {
-        const i = args.indexOf(name);
-        return i >= 0 ? args[i + 1] : undefined;
-      };
-      const view = args.find((a, i) => !a.startsWith('-') && !['--format', '--out'].includes(args[i - 1] ?? ''));
-      if (view === 'sysml') {
-        // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports.
+    switch (verb) {
+      case 'mcp':
+        await serveStdio({ repoRoot: process.cwd() });
+        return;
+      case 'host': {
+        // Bind the read-only bridge and keep the process alive; the host owns the
+        // single Kuzu store until the process is signalled to exit (CR-GC-114).
+        const portArg = Number(process.env.GRAPHCODE_HOST_PORT ?? 0);
         try {
-          const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out') });
+          const bridge = await serveHost({ repoRoot: process.cwd(), port: Number.isFinite(portArg) ? portArg : 0 });
+          const shutdown = (): void => {
+            void bridge.stop().finally(() => process.exit(0));
+          };
+          process.on('SIGINT', shutdown);
+          process.on('SIGTERM', shutdown);
+          return; // event loop kept alive by the listening server
+        } catch (err) {
+          if (!(err instanceof StoreOwnershipError)) throw err;
+          // Not an error state (CR-GC-237): the elected host serves the bridge
+          // itself when GRAPHCODE_HOST_PORT is set (scaffolded into .mcp.json).
+          const hint = Number.isFinite(portArg) && portArg > 0
+            ? `check http://127.0.0.1:${portArg}/health`
+            : 'set GRAPHCODE_HOST_PORT in .mcp.json env (`graphcode upgrade` scaffolds it)';
+          process.stderr.write(
+            `graphcode host: store already owned by pid ${err.owner.pid} — the elected host serves the read-only bridge itself; ${hint}\n`,
+          );
+          process.exit(0);
+        }
+      }
+      case 'import-code': {
+        // Deterministischer Code-Repo-Import (CR-GC-298): Reseed-Semantik mit
+        // automatischem Backup; Report auf stderr (stdout bleibt MCP-reserviert).
+        const dir = process.argv[3];
+        try {
+          const summary = await executeImportCode(
+            { repoRoot: process.cwd(), dir, trace: (line) => process.stderr.write(line + '\n') }
+          );
+          await berichteUndBeende(`graphcode import-code: ${JSON.stringify(summary, null, 2)}\n`, summary.status === 'failed' ? 1 : 0);
+        } catch (err) {
+          if (err instanceof StoreOwnershipError) {
+            process.stderr.write(
+              `graphcode import-code: store already owned by pid ${err.owner.pid} — ` +
+                'stop the running MCP host (or the other run) first.\n',
+            );
+            process.exit(1);
+          }
+          throw err;
+        }
+      }
+      case 'import-sysml': {
+        // SysML-v2-Text einlesen (CR-GC-1084): nur Fehlendes, Trockenlauf ohne --apply. Report auf stderr.
+        const args = process.argv.slice(3);
+        const datei = args.find((a) => !a.startsWith('-'));
+        if (!datei) {
+          process.stderr.write(`graphcode import-sysml: die Datei ist Pflicht\n\n${USAGE}`);
+          process.exit(1);
+        }
+        try {
+          const summary = await executeImportSysml({ repoRoot: process.cwd(), datei, apply: args.includes('--apply') });
+          await berichteUndBeende(`graphcode import-sysml: ${JSON.stringify(summary, null, 2)}\n`, summary.gate !== null && !summary.gate.success ? 1 : 0);
+        } catch (err) {
+          if (err instanceof StoreOwnershipError) {
+            process.stderr.write(
+              `graphcode import-sysml: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
+            );
+            process.exit(1);
+          }
+          throw err;
+        }
+      }
+      case 'render': {
+        // Sicht als Datei (CR-GC-909): md, docx, pdf. Report auf stderr wie import-code.
+        const args = process.argv.slice(3);
+        const flag = (name: string): string | undefined => {
+          const i = args.indexOf(name);
+          return i >= 0 ? args[i + 1] : undefined;
+        };
+        const view = args.find((a, i) => !a.startsWith('-') && !['--format', '--out'].includes(args[i - 1] ?? ''));
+        if (view === 'sysml') {
+          // SysML-v2-Text (CR-GC-1084): kein --format, die Datei ist der Text des Exports.
+          try {
+            const summary = await executeRenderSysml({ repoRoot: process.cwd(), out: flag('--out') });
+            await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
+          } catch (err) {
+            if (err instanceof StoreOwnershipError) {
+              process.stderr.write(
+                `graphcode render: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
+              );
+              process.exit(1);
+            }
+            throw err;
+          }
+        }
+        const format = flag('--format');
+        if (!view || !format) {
+          process.stderr.write(`graphcode render: Sicht und --format sind Pflicht\n\n${USAGE}`);
+          process.exit(1);
+        }
+        try {
+          const summary = await executeRender({ repoRoot: process.cwd(), view, format, out: flag('--out') });
           await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
         } catch (err) {
+          if (err instanceof RenderToolMissingError) {
+            process.stderr.write(`graphcode render: ${err.message}\n`);
+            process.exit(2);
+          }
           if (err instanceof StoreOwnershipError) {
             process.stderr.write(
               `graphcode render: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
@@ -226,187 +252,188 @@ export async function main(): Promise<void> {
           throw err;
         }
       }
-      const format = flag('--format');
-      if (!view || !format) {
-        process.stderr.write(`graphcode render: Sicht und --format sind Pflicht\n\n${USAGE}`);
-        process.exit(1);
-      }
-      try {
-        const summary = await executeRender({ repoRoot: process.cwd(), view, format, out: flag('--out') });
-        await berichteUndBeende(`graphcode render: ${JSON.stringify(summary, null, 2)}\n`, 0);
-      } catch (err) {
-        if (err instanceof RenderToolMissingError) {
-          process.stderr.write(`graphcode render: ${err.message}\n`);
-          process.exit(2);
+      case 'vertragstest': {
+        // Vertragstests aus dem Modell (CR-GC-962). Bericht auf stderr wie render.
+        const args = process.argv.slice(3);
+        const zi = args.indexOf('--ziel');
+        const ziel = zi >= 0 ? args[zi + 1] : undefined;
+        const ids = args.filter((a, i) => !a.startsWith('-') && args[i - 1] !== '--ziel');
+        try {
+          const bericht = executeVertragstest({ repoRoot: process.cwd(), ids, ziel });
+          await berichteUndBeende(`graphcode vertragstest: ${JSON.stringify(bericht, null, 1)}\n`, bericht.some((b) => 'fehler' in b) ? 1 : 0);
+        } catch (err) {
+          if (err instanceof VertragstestAufrufFehler) {
+            process.stderr.write(`graphcode vertragstest: ${err.message}\n`);
+            process.exit(2);
+          }
+          throw err;
         }
-        if (err instanceof StoreOwnershipError) {
-          process.stderr.write(
-            `graphcode render: store already owned by pid ${err.owner.pid} — stop the running MCP host first.\n`,
-          );
-          process.exit(1);
+      }
+      case 'typbindung': {
+        // Typbindung je Blatt-FUNC (CR-GC-1026). Bericht auf stderr wie vertragstest.
+        const args = process.argv.slice(3);
+        const zi = args.indexOf('--ziel');
+        try {
+          const { gebunden } = executeTypbindung({ repoRoot: process.cwd(), ...(zi >= 0 ? { ziel: args[zi + 1] } : {}) });
+          process.stderr.write(`graphcode typbindung: gebunden ${gebunden.length}\n`);
+          process.exit(0);
+        } catch (err) {
+          if (err instanceof TypbindungAufrufFehler) {
+            process.stderr.write(`graphcode typbindung: ${err.message}\n`);
+            process.exit(2);
+          }
+          // CR-GC-1255: nicht prüfbar ist ein Fehler — je Funktion eine Zeile mit Grund, nichts geschrieben.
+          if (err instanceof TypbindungNichtPruefbar) {
+            process.stderr.write(`graphcode typbindung: nicht prüfbar\n${err.message}\n`);
+            process.exit(1);
+          }
+          throw err;
         }
-        throw err;
       }
-    }
-    case 'vertragstest': {
-      // Vertragstests aus dem Modell (CR-GC-962). Bericht auf stderr wie render.
-      const args = process.argv.slice(3);
-      const zi = args.indexOf('--ziel');
-      const ziel = zi >= 0 ? args[zi + 1] : undefined;
-      const ids = args.filter((a, i) => !a.startsWith('-') && args[i - 1] !== '--ziel');
-      try {
-        const bericht = executeVertragstest({ repoRoot: process.cwd(), ids, ziel });
-        await berichteUndBeende(`graphcode vertragstest: ${JSON.stringify(bericht, null, 1)}\n`, bericht.some((b) => 'fehler' in b) ? 1 : 0);
-      } catch (err) {
-        if (err instanceof VertragstestAufrufFehler) {
-          process.stderr.write(`graphcode vertragstest: ${err.message}\n`);
-          process.exit(2);
-        }
-        throw err;
-      }
-    }
-    case 'typbindung': {
-      // Typbindung je Blatt-FUNC (CR-GC-1026). Bericht auf stderr wie vertragstest.
-      const args = process.argv.slice(3);
-      const zi = args.indexOf('--ziel');
-      try {
-        const { gebunden } = executeTypbindung({ repoRoot: process.cwd(), ...(zi >= 0 ? { ziel: args[zi + 1] } : {}) });
-        process.stderr.write(`graphcode typbindung: gebunden ${gebunden.length}\n`);
-        process.exit(0);
-      } catch (err) {
-        if (err instanceof TypbindungAufrufFehler) {
-          process.stderr.write(`graphcode typbindung: ${err.message}\n`);
-          process.exit(2);
-        }
-        // CR-GC-1255: nicht prüfbar ist ein Fehler — je Funktion eine Zeile mit Grund, nichts geschrieben.
-        if (err instanceof TypbindungNichtPruefbar) {
-          process.stderr.write(`graphcode typbindung: nicht prüfbar\n${err.message}\n`);
-          process.exit(1);
-        }
-        throw err;
-      }
-    }
-    case 'rewind': {
-      // Recall (CR-GC-311): Graph-Stand eines Commits herstellen. Der Working-Tree
-      // bleibt unberührt — der Snapshot kommt per `git show` aus dem Objektspeicher,
-      // es gibt also keinen Zwischenzustand, aus dem zurückgekehrt werden müsste.
-      const ref = process.argv[3];
-      if (ref === undefined || ref.startsWith('-')) {
-        process.stderr.write(`graphcode rewind: missing <ref>\n\n${USAGE}`);
-        process.exit(1);
-      }
-      // --snapshot <pfad> (CR-GC-374): recall a snapshot committed under a deviating
-      // name. Not a fix — the derived default is right — but the escape hatch.
-      const snapIdx = process.argv.indexOf('--snapshot');
-      const snapshot = snapIdx >= 0 ? process.argv[snapIdx + 1] : undefined;
-      if (snapIdx >= 0 && (snapshot === undefined || snapshot.startsWith('-'))) {
-        process.stderr.write(`graphcode rewind: --snapshot requires a <pfad>\n\n${USAGE}`);
-        process.exit(1);
-      }
-      try {
-        const summary = await executeRewind(
-          { repoRoot: process.cwd(), ref, force: process.argv.includes('--force'), snapshot, trace: (line) => process.stderr.write(line + '\n') }
+      case 'rahmen': {
+        // Der Code darf nur, was das Modell ihm erlaubt (CR-GC-1257). Läuft im pre-commit und in der CI.
+        const { verstoesse, abgleich, ungeprueft, geteilt } = executeRahmen({ repoRoot: process.cwd() });
+        // Je Art eine Zeile mit ihren Dateien; die Verstöße stehen am Ende, damit sie im Hook sichtbar bleiben.
+        const arten = new Map<string, string[]>();
+        for (const u of ungeprueft) arten.set(u.was, [...(arten.get(u.was) ?? []), u.datei]);
+        const zeilen = [...arten]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([was, dateien]) => `nicht prüfbar: ${was} (${dateien.length}) — ${[...new Set(dateien)].join(', ')}`);
+        if (geteilt.length > 0) zeilen.push(`mehrere Boxen je Datei (${geteilt.length}) — ${geteilt.map((g) => g.datei).join(', ')}`);
+        for (const v of verstoesse)
+          zeilen.push(`${v.art} ${v.datei}:${v.zeile} ${v.mittel} — fehlt: ${v.fehlt}${v.funcs.length ? ` (${v.funcs.join(', ')})` : ''}`);
+        for (const a of abgleich) zeilen.push(`${a.regel} ${a.element} — ${a.text}`);
+        zeilen.push(
+          `graphcode rahmen: ${verstoesse.length + abgleich.length} Verstöße; nicht prüfbar ${ungeprueft.length} Stellen, ` +
+            `${geteilt.length} Dateien mit mehreren Boxen`,
         );
-        process.stderr.write(`graphcode rewind: ${JSON.stringify(summary, null, 2)}\n`);
-        process.exit(0);
-      } catch (err) {
-        if (err instanceof RewindError) {
-          process.stderr.write(`graphcode rewind: ${err.message}\n`);
+        await berichteUndBeende(`${zeilen.join('\n')}\n`, verstoesse.length + abgleich.length > 0 ? 1 : 0);
+      }
+      case 'rewind': {
+        // Recall (CR-GC-311): Graph-Stand eines Commits herstellen. Der Working-Tree
+        // bleibt unberührt — der Snapshot kommt per `git show` aus dem Objektspeicher,
+        // es gibt also keinen Zwischenzustand, aus dem zurückgekehrt werden müsste.
+        const ref = process.argv[3];
+        if (ref === undefined || ref.startsWith('-')) {
+          process.stderr.write(`graphcode rewind: missing <ref>\n\n${USAGE}`);
           process.exit(1);
         }
-        if (err instanceof StoreOwnershipError) {
-          process.stderr.write(
-            `graphcode rewind: store already owned by pid ${err.owner.pid} — ` +
-              'stop the running MCP host first.\n',
+        // --snapshot <pfad> (CR-GC-374): recall a snapshot committed under a deviating
+        // name. Not a fix — the derived default is right — but the escape hatch.
+        const snapIdx = process.argv.indexOf('--snapshot');
+        const snapshot = snapIdx >= 0 ? process.argv[snapIdx + 1] : undefined;
+        if (snapIdx >= 0 && (snapshot === undefined || snapshot.startsWith('-'))) {
+          process.stderr.write(`graphcode rewind: --snapshot requires a <pfad>\n\n${USAGE}`);
+          process.exit(1);
+        }
+        try {
+          const summary = await executeRewind(
+            { repoRoot: process.cwd(), ref, force: process.argv.includes('--force'), snapshot, trace: (line) => process.stderr.write(line + '\n') }
           );
+          process.stderr.write(`graphcode rewind: ${JSON.stringify(summary, null, 2)}\n`);
+          process.exit(0);
+        } catch (err) {
+          if (err instanceof RewindError) {
+            process.stderr.write(`graphcode rewind: ${err.message}\n`);
+            process.exit(1);
+          }
+          if (err instanceof StoreOwnershipError) {
+            process.stderr.write(
+              `graphcode rewind: store already owned by pid ${err.owner.pid} — ` +
+                'stop the running MCP host first.\n',
+            );
+            process.exit(1);
+          }
+          throw err;
+        }
+      }
+      case 'merge':
+      case 'reseed':
+      case 'audit-trail':
+      case 'audit-stats': {
+        // Service-Operationen (CR-GC-1058): derselbe Handler wie im Register, ueber den laufenden Host.
+        try {
+          const result = await executeServiceVerb({
+            repoRoot: process.cwd(),
+            verb: ServiceVerbSchema.parse(verb),
+            input: process.argv[3],
+          });
+          // Ergebnis ist die Ausgabe: stdout, wie `status`; kein JSON-RPC-Transport laeuft hier.
+          process.stdout.write(`${JSON.stringify(result)}\n`);
+          process.exitCode = 0;
+          return;
+        } catch (err) {
+          if (!(err instanceof ServiceVerbError)) throw err;
+          process.stderr.write(`graphcode ${command}: ${err.message}\n`);
           process.exit(1);
         }
-        throw err;
       }
-    }
-    case 'merge':
-    case 'reseed':
-    case 'audit-trail':
-    case 'audit-stats': {
-      // Service-Operationen (CR-GC-1058): derselbe Handler wie im Register, ueber den laufenden Host.
-      try {
-        const result = await executeServiceVerb({
-          repoRoot: process.cwd(),
-          verb: ServiceVerbSchema.parse(verb),
-          input: process.argv[3],
-        });
-        // Ergebnis ist die Ausgabe: stdout, wie `status`; kein JSON-RPC-Transport laeuft hier.
-        process.stdout.write(`${JSON.stringify(result)}\n`);
-        process.exitCode = 0;
-        return;
-      } catch (err) {
-        if (!(err instanceof ServiceVerbError)) throw err;
-        process.stderr.write(`graphcode ${command}: ${err.message}\n`);
-        process.exit(1);
+      case 'status': {
+        const status = await collectStatus({ repoRoot: process.cwd() });
+        // Einziges Verb, das auf stdout schreibt: hier läuft kein JSON-RPC-Transport,
+        // und die Adresse soll kopier- und pipebar sein (`graphcode status | grep`).
+        process.stdout.write(formatStatus(status));
+        process.exit(statusIsHealthy(status) ? 0 : 1);
       }
-    }
-    case 'status': {
-      const status = await collectStatus({ repoRoot: process.cwd() });
-      // Einziges Verb, das auf stdout schreibt: hier läuft kein JSON-RPC-Transport,
-      // und die Adresse soll kopier- und pipebar sein (`graphcode status | grep`).
-      process.stdout.write(formatStatus(status));
-      process.exit(statusIsHealthy(status) ? 0 : 1);
-    }
-    case 'upgrade': {
-      const flags = process.argv.slice(3);
-      // Interner Einstieg (CR-GC-377 Schritt 3): der frisch installierte Build wird von
-      // `executeUpgrade` re-exec't, damit die Artefakte aus SEINER Version stammen.
-      if (flags.includes('--refresh-only')) {
-        const result = await scaffold({ action: 'update', repoRoot: process.cwd() });
-        process.stderr.write(`graphcode upgrade --refresh-only: ${JSON.stringify(result, null, 2)}\n`);
+      case 'upgrade': {
+        const flags = process.argv.slice(3);
+        // Interner Einstieg (CR-GC-377 Schritt 3): der frisch installierte Build wird von
+        // `executeUpgrade` re-exec't, damit die Artefakte aus SEINER Version stammen.
+        if (flags.includes('--refresh-only')) {
+          const result = await scaffold({ action: 'update', repoRoot: process.cwd() });
+          process.stderr.write(`graphcode upgrade --refresh-only: ${JSON.stringify(result, null, 2)}\n`);
+          process.exit(0);
+        }
+        const check = flags.includes('--check');
+        const toIdx = flags.indexOf('--to');
+        try {
+          const report = await executeUpgrade({
+            repoRoot: process.cwd(),
+            check,
+            keepHost: flags.includes('--keep-host'),
+            global: flags.includes('--global'),
+            to: toIdx >= 0 ? flags[toIdx + 1] : undefined,
+          });
+          // Wie `status`: hier läuft kein JSON-RPC-Transport, der Bericht darf auf stdout.
+          process.stdout.write(formatUpgrade(report, check));
+          process.exit(check && report.drift ? 1 : 0);
+        } catch (err) {
+          if (!(err instanceof UpgradeError)) throw err;
+          process.stderr.write(`${err.message}\n`);
+          process.exit(1);
+        }
+      }
+      case 'init': {
+        // CR-GC-900: init installiert mit und berichtet fuer Menschen; JSON nur mit --json.
+        // Wie `status`/`upgrade`: hier laeuft kein JSON-RPC-Transport, der Bericht darf auf stdout.
+        const report = await executeInit({ repoRoot: process.cwd() });
+        process.stdout.write(
+          process.argv.includes('--json') ? `${JSON.stringify(report, null, 2)}\n` : formatInit(report),
+        );
+        process.exit(report.installOk ? 0 : 1);
+      }
+      case 'remove': {
+        const result = await scaffold({ action: 'remove', repoRoot: process.cwd() });
+        // stdout stays reserved for the MCP transport — report on stderr.
+        process.stderr.write(`graphcode ${command}: ${JSON.stringify(result, null, 2)}\n`);
         process.exit(0);
       }
-      const check = flags.includes('--check');
-      const toIdx = flags.indexOf('--to');
-      try {
-        const report = await executeUpgrade({
-          repoRoot: process.cwd(),
-          check,
-          keepHost: flags.includes('--keep-host'),
-          global: flags.includes('--global'),
-          to: toIdx >= 0 ? flags[toIdx + 1] : undefined,
-        });
-        // Wie `status`: hier läuft kein JSON-RPC-Transport, der Bericht darf auf stdout.
-        process.stdout.write(formatUpgrade(report, check));
-        process.exit(check && report.drift ? 1 : 0);
-      } catch (err) {
-        if (!(err instanceof UpgradeError)) throw err;
-        process.stderr.write(`${err.message}\n`);
-        process.exit(1);
+      case 'skills': {
+        // `graphcode skills sync` — re-copy the shipped se-* skills, overwriting only on a
+        // version mismatch (CR-GC-208 anti-drift). The only sub-verb today is `sync`.
+        const sub = process.argv[3];
+        if (sub !== 'sync') {
+          process.stderr.write(`graphcode skills: unknown subcommand "${sub ?? ''}"\n\n${USAGE}`);
+          process.exit(1);
+        }
+        const result = syncSkills({ repoRoot: process.cwd() });
+        // stdout stays reserved for the MCP transport — report on stderr.
+        process.stderr.write(`graphcode skills sync: ${JSON.stringify(result, null, 2)}\n`);
+        process.exit(0);
       }
     }
-    case 'init': {
-      // CR-GC-900: init installiert mit und berichtet fuer Menschen; JSON nur mit --json.
-      // Wie `status`/`upgrade`: hier laeuft kein JSON-RPC-Transport, der Bericht darf auf stdout.
-      const report = await executeInit({ repoRoot: process.cwd() });
-      process.stdout.write(
-        process.argv.includes('--json') ? `${JSON.stringify(report, null, 2)}\n` : formatInit(report),
-      );
-      process.exit(report.installOk ? 0 : 1);
-    }
-    case 'remove': {
-      const result = await scaffold({ action: 'remove', repoRoot: process.cwd() });
-      // stdout stays reserved for the MCP transport — report on stderr.
-      process.stderr.write(`graphcode ${command}: ${JSON.stringify(result, null, 2)}\n`);
-      process.exit(0);
-    }
-    case 'skills': {
-      // `graphcode skills sync` — re-copy the shipped se-* skills, overwriting only on a
-      // version mismatch (CR-GC-208 anti-drift). The only sub-verb today is `sync`.
-      const sub = process.argv[3];
-      if (sub !== 'sync') {
-        process.stderr.write(`graphcode skills: unknown subcommand "${sub ?? ''}"\n\n${USAGE}`);
-        process.exit(1);
-      }
-      const result = syncSkills({ repoRoot: process.cwd() });
-      // stdout stays reserved for the MCP transport — report on stderr.
-      process.stderr.write(`graphcode skills sync: ${JSON.stringify(result, null, 2)}\n`);
-      process.exit(0);
-    }
+  } catch (err) {
+    // Hier und nicht in cli.ts: die Datei hat keine Box und darf selbst nichts nach außen (CR-GC-1257).
+    await berichteUndBeende(`graphcode: ${err instanceof Error ? err.message : String(err)}\n`, 1);
   }
 }

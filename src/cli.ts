@@ -6,7 +6,4 @@
  */
 import { main } from './surface/cli-dispatch.js';
 
-main().catch((err: unknown) => {
-  process.stderr.write(`graphcode: ${err instanceof Error ? err.message : String(err)}\n`);
-  process.exit(1);
-});
+void main();
